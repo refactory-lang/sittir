@@ -21,13 +21,15 @@ fn padded(len: u32) -> u32 {
     len.next_multiple_of(4)
 }
 
-/// The text of the pool entry at `at` in `arena`.
+/// The bytes of the pool entry at `at` in `arena`, as written. No read
+/// checks them as UTF-8: a builder chunk JavaScript writes may hold any
+/// bytes, and whatever decodes the text replaces a bad sequence with U+FFFD.
 ///
 /// # Errors
 ///
 /// `ArenaError::Malformed` for an address in no string chunk or inside a
-/// word, an entry past its chunk's bytes, or bytes that are not UTF-8.
-pub fn text<A: ArenaRead + ?Sized>(arena: &A, at: Address) -> Result<&str, ArenaError> {
+/// word, or an entry past its chunk's bytes.
+pub fn text<A: ArenaRead + ?Sized>(arena: &A, at: Address) -> Result<&[u8], ArenaError> {
     let chunk = arena.string_chunk(at.chunk()).ok_or(malformed("pool chunk", at))?;
     let byte = at.word() as usize;
     if !byte.is_multiple_of(HEAD_BYTES as usize) {
@@ -35,8 +37,7 @@ pub fn text<A: ArenaRead + ?Sized>(arena: &A, at: Address) -> Result<&str, Arena
     }
     let head: [u8; 4] = chunk.get(byte..byte + HEAD_BYTES as usize).and_then(|head| head.try_into().ok()).ok_or(malformed("pool entry", at))?;
     let start = byte + HEAD_BYTES as usize;
-    let bytes = chunk.get(start..start + u32::from_le_bytes(head) as usize).ok_or(malformed("pool entry", at))?;
-    std::str::from_utf8(bytes).map_err(|_| malformed("pool text", at))
+    chunk.get(start..start + u32::from_le_bytes(head) as usize).ok_or(malformed("pool entry", at))
 }
 
 impl ArenaChunks {
@@ -140,7 +141,7 @@ mod tests {
         let (first, second) = (arena.intern(plain).expect("room"), arena.intern(found).expect("room"));
         assert_eq!(first.chunk(), second.chunk(), "two small texts share a chunk");
         assert_ne!(first, second);
-        assert_eq!((text(&arena, first), text(&arena, second)), (Ok(plain), Ok(found)));
+        assert_eq!((text(&arena, first), text(&arena, second)), (Ok(plain.as_bytes()), Ok(found.as_bytes())));
     }
 
     #[test]
@@ -151,7 +152,7 @@ mod tests {
         assert_ne!(own.chunk(), first.chunk());
         assert_eq!(own.word(), 0);
         assert_eq!(after.chunk(), first.chunk(), "the shared chunk stays open past a long text");
-        assert_eq!(text(&arena, own).map(str::len), Ok(long.len()));
+        assert_eq!(text(&arena, own).map(<[u8]>::len), Ok(long.len()));
     }
 
     #[test]
@@ -161,6 +162,6 @@ mod tests {
         arena.release(crate::arena::count::Held::Text(first), false).expect("the text's one count");
         let second = arena.intern("fn f() {}\n").expect("a chunk to write in");
         assert_ne!(second.chunk(), first.chunk(), "the freed chunk's entry is forgotten");
-        assert_eq!(text(&arena, second), Ok("fn f() {}\n"));
+        assert_eq!(text(&arena, second), Ok("fn f() {}\n".as_bytes()));
     }
 }

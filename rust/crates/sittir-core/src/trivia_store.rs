@@ -304,7 +304,7 @@ impl CompactEntry {
 /// The text of the `TextRef` of `kind` at `at` in `arena`, whose kind
 /// fields take `bits` bits.
 #[cfg(feature = "arena")]
-fn leaf_text(arena: &dyn ArenaRead, at: Address, kind: KindId) -> Result<&str, ArenaError> {
+fn leaf_text(arena: &dyn ArenaRead, at: Address, kind: KindId) -> Result<&[u8], ArenaError> {
     use crate::arena::{Cell, CellWord};
     match Cell::decode(CellWord::of(at, crate::slot::ChangedEdges::default())?, arena)? {
         Cell::Leaf { kind: found, text, .. } if found == kind => arena.resolve_text(text),
@@ -603,7 +603,7 @@ impl<T: Clone> TriviaStore<T> {
                         let member = T::from_layout(TriviaText::of(kind, "")).ok_or(ArenaError::Malformed { what: "layout member kind", word: u32::from(kind.0) })?;
                         TriviaEntry::new(SlotValue::Node(member))
                     }
-                    CompactEntry::Text { kind, at } => TriviaEntry::new(SlotValue::Node(T::from_text(TriviaText::of(kind, leaf_text(arena, at, kind)?)))),
+                    CompactEntry::Text { kind, at } => TriviaEntry::new(SlotValue::Node(T::from_text(TriviaText::of_bytes(kind, leaf_text(arena, at, kind)?)))),
                 })
             })
             .collect()
@@ -1612,7 +1612,7 @@ mod tests {
                         kept.iter()
                             .map(|entry| match *entry {
                                 CompactEntry::Layout { kind } if kind == NEWLINE => json!("newline"),
-                                CompactEntry::Text { kind, at } => json!({ "text": leaf_text(&*built, at, kind).expect("its text") }),
+                                CompactEntry::Text { kind, at } => json!({ "text": crate::utf8::string(leaf_text(&*built, at, kind).expect("its text")) }),
                                 other => panic!("{name} ({how}): {other:?} is no entry the fixture writes"),
                             })
                             .collect::<Vec<_>>()

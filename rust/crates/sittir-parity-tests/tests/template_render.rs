@@ -107,11 +107,11 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
     /// (`RenderSink::render_through_template`), reading templates through
     /// `sources`, under `options`.
     fn through_template(&self, sources: &dyn SourceTable, at: NodeIdOrCoordinate<'_>, options: &ResolvedOptions) -> Result<String, String> {
-        let mut text = String::new();
+        let mut text = Vec::new();
         let mut w = SpacingWriter::new(&mut text, WordMatcher::default_ident()).with_table(self.grammar.whitespace().0).with_indent(&options.indent).with_sources(sources).with_options(options);
         w.render_through_template(at).map_err(|e| e.to_string())?;
         w.finish().map_err(|e| e.to_string())?;
-        Ok(text)
+        Ok(String::from_utf8(text).unwrap())
     }
 
     /// Each named child of the root of `source` that has a record, written

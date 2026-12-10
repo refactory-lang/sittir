@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Arena, builtCell, cellFormatOf, chunkOf, decodeCell, unitCell, wordOf } from '@sittir/common/engine';
 import { builtRecordOf, childSlot, handleDispose, leafLiteral, positionWords, storeCell, storeList, storeListOptions } from '@sittir/common/utils';
-import { patchCell, sideEntryOf } from '../../common/src/built-arena.ts';
+import { grantBuilderBytes, patchCell, sideEntryOf, type ArenaChunk } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { packSite, siteOf } from '../../common/src/built-ref.ts';
 import { PLAIN_KINDS } from '../../common/src/node-data.ts';
@@ -42,11 +42,30 @@ function chunksOf() {
 	};
 }
 
+const decoder = new TextDecoder();
+type Builder = Omit<Records, 'entryText'> & { readonly bytes: (least: number) => ArenaChunk<Uint8Array> };
+
+function granted(records: Builder): Records {
+	const { bytes, ...rest } = records;
+	const strings = new Map<number, Uint8Array>();
+	const entryText = (entry: number): string => {
+		const data = strings.get(chunkOf(entry, format!))!;
+		const at = wordOf(entry, format!);
+		const start = at + format!.sourceEntry.headBytes;
+		return decoder.decode(data.subarray(start, start + new DataView(data.buffer, data.byteOffset).getUint32(at, true)));
+	};
+	return grantBuilderBytes({ ...rest, entryText }, (least) => {
+		const made = bytes(least);
+		strings.set(made.chunk, made.data);
+		return made;
+	});
+}
+
 const engineHandle = (current: object = {}): never => ({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} }) as never;
 
-const arenaOf = (views: Views = NO_VIEWS, chunks: Pick<Records, 'words' | 'bytes' | 'textRefs'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
+const arenaOf = (views: Views = NO_VIEWS, chunks: Pick<Builder, 'words' | 'bytes' | 'textRefs'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
 	new Arena(
-		{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read },
+		granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read }),
 		(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 		engineHandle(),
 		views
@@ -129,7 +148,7 @@ describe('a built arena', () => {
 		const record = new Uint32Array(2 ** format!.chunkShift);
 		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
 		const arena = new Arena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) },
+			granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) }),
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			engineHandle(),
 			NO_VIEWS
@@ -154,7 +173,7 @@ describe('a built arena', () => {
 			return { chunk: 1, data, meta: new Uint8Array(metaBytes(length)), freed };
 		};
 		const arena = new Arena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, onFreed: () => undefined, ...NO_READS },
+			granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, onFreed: () => undefined, ...NO_READS }),
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			engineHandle({ render: () => '' }),
 			NO_VIEWS
@@ -274,7 +293,7 @@ describe('a built arena', () => {
 	it("surfaces its engine's stored crossing failure at the first check that crosses, with no release of its own queued", () => {
 		const stored = new Error('a stored crossing failure');
 		const arena = new Arena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), bump: () => undefined, release: () => [], cross: () => { throw stored; }, onFreed: () => undefined, ...NO_READS },
+			granted({ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), bump: () => undefined, release: () => [], cross: () => { throw stored; }, onFreed: () => undefined, ...NO_READS }),
 			(data) => data,
 			engineHandle({ render: () => '' }),
 			NO_VIEWS

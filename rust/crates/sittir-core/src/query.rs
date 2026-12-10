@@ -206,7 +206,7 @@ pub enum Anchor {
 /// A [`PlanSpec`] with its patterns compiled.
 pub enum Plan {
     Eq { slots: Slots, text: String },
-    Match { slots: Slots, pattern: regex::Regex },
+    Match { slots: Slots, pattern: regex::bytes::Regex },
     Present { slots: Slots },
     Count { slots: Slots, min: u32 },
     Delimiter(crate::types::Delimiter),
@@ -230,11 +230,11 @@ pub enum Subject {
 /// list (`ReadNode::delimiter`), and the text of a unit that holds no bytes
 /// of the source, which is its kind's.
 pub struct QueryCtx<'a> {
-    pub source: &'a str,
+    pub source: &'a [u8],
     pub stamp: &'a dyn Fn(&Kid) -> crate::types::KindId,
     pub router: &'a dyn Fn(&Kid) -> Option<Router>,
     pub delimiter: &'a dyn Fn(&mut dyn Nodes<'_>, &Kid) -> Option<crate::types::Delimiter>,
-    pub unit_text: &'a dyn Fn(crate::types::KindId) -> Option<String>,
+    pub unit_text: &'a dyn Fn(crate::types::KindId) -> Option<Vec<u8>>,
 }
 
 /// One value a slot holds: its text, and the node that spells it, by its
@@ -243,7 +243,7 @@ pub struct QueryCtx<'a> {
 /// (`Router`), and the node's stamped kind otherwise.
 struct Hit<'s> {
     node: Option<(crate::types::NodeIndex, crate::types::KindId)>,
-    text: &'s str,
+    text: &'s [u8],
 }
 
 impl Plan {
@@ -254,7 +254,7 @@ impl Plan {
             PlanSpec::Eq { slots, text } => Plan::Eq { slots, text },
             PlanSpec::Match { slots, pattern } => Plan::Match {
                 slots,
-                pattern: regex::Regex::new(&pattern).map_err(|e| e.to_string())?,
+                pattern: regex::bytes::Regex::new(&pattern).map_err(|e| e.to_string())?,
             },
             PlanSpec::Present { slots } => Plan::Present { slots },
             PlanSpec::Count { slots, min } => Plan::Count { slots, min },
@@ -284,7 +284,7 @@ impl Plan {
     /// anchor keeps.
     pub fn holds(&self, nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>) -> bool {
         match self {
-            Plan::Eq { slots, text } => any_hit(nodes, at, ctx, slots, |hit| hit.text == text),
+            Plan::Eq { slots, text } => any_hit(nodes, at, ctx, slots, |hit| hit.text == text.as_bytes()),
             Plan::Match { slots, pattern } => any_hit(nodes, at, ctx, slots, |hit| pattern.is_match(hit.text)),
             Plan::Present { slots } => any_hit(nodes, at, ctx, slots, |_| true),
             Plan::Count { slots, min } => {
@@ -334,7 +334,7 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
     let (Some(&slot), Some(router)) = (slots.slots.get(&(ctx.stamp)(at)), (ctx.router)(at)) else {
         return false;
     };
-    let text = |kid: &Kid| ctx.source.get(kid.span().range()).unwrap_or("");
+    let text = |kid: &Kid| ctx.source.get(kid.span().range()).unwrap_or_default();
     let unit_text = |nodes: &mut dyn Nodes<'_>, kid: &Kid| nodes.is_unit(kid.index).then(|| (ctx.unit_text)(kid.grammar)).flatten();
     match router {
         Router::Children(route, unit, _) => {
@@ -355,7 +355,7 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
         Router::Interior(interior, captures) => {
             let Some(groups) = interior.captures(text(at)) else { return false };
             if let Some(group) = captures.get(slot.index()).and_then(|name| groups.name(name)) {
-                visit(Hit { node: None, text: group.as_str() });
+                visit(Hit { node: None, text: group.text().as_bytes() });
             }
             true
         }
@@ -433,10 +433,12 @@ mod tests {
     const UNITS: [crate::read::SlotUnit; 5] = [unit::<0>, unit::<1>, unit::<2>, unit::<3>, unit::<4>];
 
     static INTEGER: Interior = Interior::new("^(?<digits>[0-9]+)(?<suffix>u8|i32)?$");
+    static STRING: Interior = Interior::new("^\"(?<content>.*)\"$");
 
     fn router(at: &Kid) -> Option<Router> {
         match crate::read::kind_name(language(), at.display).unwrap_or("") {
             "integer_literal" => Some(Router::Interior(&INTEGER, &["digits", "suffix"])),
+            "string_literal" => Some(Router::Interior(&STRING, &["content"])),
             "match_pattern" => Some(Router::Envelope { unit: |_, _| None, inner: |_, _| None }),
             kind => TABLES.iter().position(|(name, ..)| *name == kind).map(|t| Router::Children(ROUTES[t], UNITS[t], |_, _| None)),
         }
@@ -462,9 +464,9 @@ mod tests {
         parser.set_language(language()).unwrap();
         let tree = parser.parse(source, None).unwrap();
         let stamp = |at: &Kid| at.display;
-        let ctx = QueryCtx { source, stamp: &stamp, router: &router, delimiter: &|_, _| None, unit_text: &|_| None };
+        let ctx = QueryCtx { source: source.as_bytes(), stamp: &stamp, router: &router, delimiter: &|_, _| None, unit_text: &|_| None };
         let work = crate::layout::LayoutWorkCounter::default();
-        let mut nodes = crate::nodes::TreeNodes::new(&tree, source, &work);
+        let mut nodes = crate::nodes::TreeNodes::new(&tree, source.as_bytes(), &work);
         let mut out = Vec::new();
         for index in (0..crate::read::descendant_count(&tree.root_node())).map(crate::types::NodeIndex::new) {
             let at = nodes.kid(index);
@@ -581,6 +583,24 @@ mod tests {
         assert_eq!(eval(&unsuffixed, source, "integer_literal"), [false, true]);
         let digits = plan(&format!(r#"{{"op":"match",{},"pattern":"^2$"}}"#, slots(&[("integer_literal", 0)])));
         assert_eq!(eval(&digits, source, "integer_literal"), [false, true]);
+    }
+
+    #[test]
+    fn a_pattern_and_an_interior_read_non_ascii_text_by_its_characters_at_its_byte_offsets() {
+        let source = "fn \u{e9}() {}\nfn \u{540d}\u{524d}() {}\nconst S: &str = \"\u{e9}\u{1f389}\";\nconst T: &str = \"ab\";\n";
+        let one = plan(&format!(r#"{{"op":"match",{},"pattern":"^.$"}}"#, slots(&[("function_item", 0)])));
+        assert_eq!(eval(&one, source, "function_item"), [true, false], "`.` takes a character, not a byte");
+        let named = plan(&format!(r#"{{"op":"eq",{},"text":"名前"}}"#, slots(&[("function_item", 0)])));
+        assert_eq!(eval(&named, source, "function_item"), [false, true]);
+        let emoji = plan(&format!(r#"{{"op":"match",{},"pattern":"^é.$"}}"#, slots(&[("string_literal", 0)])));
+        assert_eq!(eval(&emoji, source, "string_literal"), [true, false], "the interior's group holds the emoji whole");
+        let content = plan(&format!(r#"{{"op":"eq",{},"text":"é🎉"}}"#, slots(&[("string_literal", 0)])));
+        assert_eq!(eval(&content, source, "string_literal"), [true, false]);
+        let quoted = "\"\u{e9}\u{1f389}\"";
+        let by_bytes = STRING.captures(quoted.as_bytes()).and_then(|groups| groups.name("content")).map(|group| (group.start(), group.end(), group.text().as_bytes()));
+        let by_str = regex::Regex::new("^\"(?<content>.*)\"$").unwrap().captures(quoted).and_then(|groups| groups.name("content")).map(|group| (group.start(), group.end(), group.as_str().as_bytes()));
+        assert_eq!(by_bytes, by_str);
+        assert_eq!(by_bytes.map(|(start, end, _)| (start, end)), Some((1, 7)));
     }
 
     #[test]

@@ -28067,10 +28067,10 @@ fn prepare_string_start<N: StringStartPrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 impl ::sittir_core::delimiters::DelimiterToken for StringStartNode {
-    fn facet(&self) -> Option<&str> { StringStartFields::quote(self) }
+    fn facet(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringStartFields::quote(self) }
     fn opaque(&self) -> bool { StringStartFields::verbatim(self).is_some() }
     fn read(&self) -> bool { ::sittir_core::layout::BodyLayout::read(StringStartFields::layout(self)) }
-    fn gate(&self) -> Option<&str> { StringStartFields::prefix(self) }
+    fn gate(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringStartFields::prefix(self) }
 }
 
 impl ::sittir_core::delimiters::SetFacet for StringStartNode {
@@ -28079,10 +28079,10 @@ impl ::sittir_core::delimiters::SetFacet for StringStartNode {
 
 ::sittir_core::records_codec! {
 impl ::sittir_core::delimiters::DelimiterToken for StringStartNodeRecord<'_> {
-    fn facet(&self) -> Option<&str> { StringStartFields::quote(self) }
+    fn facet(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringStartFields::quote(self) }
     fn opaque(&self) -> bool { StringStartFields::verbatim(self).is_some() }
     fn read(&self) -> bool { ::sittir_core::layout::BodyLayout::read(StringStartFields::layout(self)) }
-    fn gate(&self) -> Option<&str> { StringStartFields::prefix(self) }
+    fn gate(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringStartFields::prefix(self) }
 }
 
 }
@@ -28307,8 +28307,8 @@ fn prepare_string_end<N: StringEndPrepare + ?Sized>(node: &mut N, overlay: &mut 
 }
 
 impl ::sittir_core::delimiters::DelimiterToken for StringEndNode {
-    fn facet(&self) -> Option<&str> { StringEndFields::quote(self) }
-    fn content(&self) -> Option<&str> { StringEndFields::content(self) }
+    fn facet(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringEndFields::quote(self) }
+    fn content(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringEndFields::content(self) }
     fn opaque(&self) -> bool { StringEndFields::verbatim(self).is_some() }
     fn read(&self) -> bool { ::sittir_core::layout::BodyLayout::read(StringEndFields::layout(self)) }
 }
@@ -28319,8 +28319,8 @@ impl ::sittir_core::delimiters::SetFacet for StringEndNode {
 
 ::sittir_core::records_codec! {
 impl ::sittir_core::delimiters::DelimiterToken for StringEndNodeRecord<'_> {
-    fn facet(&self) -> Option<&str> { StringEndFields::quote(self) }
-    fn content(&self) -> Option<&str> { StringEndFields::content(self) }
+    fn facet(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringEndFields::quote(self) }
+    fn content(&self) -> Option<::sittir_core::utf8::Text<'_>> { StringEndFields::content(self) }
     fn opaque(&self) -> bool { StringEndFields::verbatim(self).is_some() }
     fn read(&self) -> bool { ::sittir_core::layout::BodyLayout::read(StringEndFields::layout(self)) }
 }
@@ -37525,7 +37525,7 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
 /// wrap; a second entry point would be a second place the root seam
 /// policy could drift. A root of the grammar's root kind renders as a
 /// document.
-pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<String, ::sittir_core::render::RenderError> {
+pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| node.render(w))
 }
 
@@ -37535,8 +37535,8 @@ fn render_root(
     ctx: &::sittir_core::prepare::RenderContext<'_>,
     document: impl FnOnce(&dyn ::sittir_core::render::RenderSink) -> bool,
     root: impl FnOnce(&mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult,
-) -> Result<String, ::sittir_core::render::RenderError> {
-    let mut s = String::new();
+) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
+    let mut s = Vec::new();
     let w = ::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources).with_options(ctx.options);
     let document = document(&w);
     let mut w = w.with_document(document);
@@ -37556,7 +37556,7 @@ pub fn render_record(
     built: &dyn ::sittir_core::arena::ArenaRead,
     store: &::sittir_core::trivia_store::TriviaStore<TriviaNode>,
     ctx: &::sittir_core::prepare::RenderContext<'_>,
-) -> Result<String, ::sittir_core::render::RenderError> {
+) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     if let Some(at) = ::sittir_core::arena::source_root(root, built, reads, store, ctx.sources).map_err(::sittir_core::render::RenderError::Record)? {
         return render_source_root(at, ctx);
     }
@@ -37569,7 +37569,7 @@ pub fn render_record(
 pub fn render_source_root(
     at: ::sittir_core::slot::NodeIdOrCoordinate<'_>,
     ctx: &::sittir_core::prepare::RenderContext<'_>,
-) -> Result<String, ::sittir_core::render::RenderError> {
+) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     let at = ::sittir_core::prepare::prepared_source(at, ctx)?;
     render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| ::sittir_core::slot::write_coordinate(at, false, w))
 }
@@ -38838,7 +38838,7 @@ pub type RenderRoot = ::sittir_core::SlotValue<AnyNode>;
 pub fn render_node_parts(
     mut node: RenderRoot,
     ctx: &::sittir_core::prepare::RenderContext<'_>,
-) -> Result<(NodeSource, String), ::sittir_core::render::RenderError> {
+) -> Result<(NodeSource, Vec<u8>), ::sittir_core::render::RenderError> {
     let rendered = match ::sittir_core::prepare::Prepare::prepare(&mut node, ctx) {
         Ok(()) => render_node_dispatch(&node, ctx),
         Err(error) => Err(error),

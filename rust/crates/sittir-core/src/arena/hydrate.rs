@@ -135,7 +135,7 @@ pub struct Hydration<'a> {
     /// (`OpenRun::placed`), in document order within a record.
     placed: Vec<Placed>,
     /// The source the walk reads.
-    text: &'a str,
+    text: &'a [u8],
     /// Where each list item the source sets apart from the item after it
     /// with a blank line is kept, with the blank line's kind
     /// (`Hydration::list`).
@@ -757,7 +757,7 @@ impl OpenRun {
     /// that holds it, where the surface places it there
     /// (`SurfaceKinds::places_inner`), or where the node has an inside and a
     /// tree read places it there too (`read_siblings`).
-    fn placed(&self, kinds: Option<crate::trivia_table::SurfaceKinds>, text: &str, out: &mut Vec<Placed>) {
+    fn placed(&self, kinds: Option<crate::trivia_table::SurfaceKinds>, text: &[u8], out: &mut Vec<Placed>) {
         use crate::trivia_table::{owner, Owner, Sibling, TriviaSide};
         if self.within || self.beside.iter().all(|beside| beside.extra.is_none()) {
             return;
@@ -847,7 +847,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: "", apart: Vec::new(), places: false, spare: Vec::new(), starts: None, named_kind: |_| false, slot: None }
+        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, spare: Vec::new(), starts: None, named_kind: |_| false, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -1331,8 +1331,8 @@ fn sorted(mut starts: Vec<u32>) -> Vec<u32> {
 /// What navigation reads of `node`, `kid` its facts.
 /// Whether the token `kid` ends in a line break with the next token of the
 /// tree starting at its end.
-fn abuts_next(text: &str, kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>) -> bool {
-    if kid.count != 1 && !kid.entry() || kid.end == kid.start || text.as_bytes().get(kid.end as usize - 1) != Some(&b'\n') {
+fn abuts_next(text: &[u8], kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>) -> bool {
+    if kid.count != 1 && !kid.entry() || kid.end == kid.start || text.get(kid.end as usize - 1) != Some(&b'\n') {
         return false;
     }
     let mut at = *node;
@@ -1347,7 +1347,7 @@ fn abuts_next(text: &str, kid: &crate::nodes::Kid, node: &crate::tree_sitter::No
     }
 }
 
-fn facts_of(text: &str, kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>, stamp: Option<Stamp>) -> NodeFacts {
+fn facts_of(text: &[u8], kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>, stamp: Option<Stamp>) -> NodeFacts {
     let facts = NodeFacts { abuts_next: abuts_next(text, kid, node), ..NodeFacts::of(kid, node.is_missing(), node.has_error() || node.is_missing() || kid.error()) };
     match stamp {
         Some(decided) => NodeFacts { alias: Some(decided(kid.grammar, kid.display)).filter(|kind| *kind != kid.grammar), ..facts },
@@ -1586,7 +1586,7 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, named_kind: fn(KindId) -> bool, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source, places, starts: Some(Vec::new()), named_kind, ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), named_kind, ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;
@@ -1609,7 +1609,7 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
 ///
 /// What the hydration refuses; what it wrote before stays written.
 pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
-    let records = &mut Hydration { read, kinds: Some(kinds), places: true, stamp: Some(ctx.decided_kind), text: ctx.source, ..Hydration::new(into) };
+    let records = &mut Hydration { read, kinds: Some(kinds), places: true, stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), ..Hydration::new(into) };
     crate::read::goto(cursor, NodeIndex::ROOT);
     records.meet_whole(cursor)?;
     let root = records.errors.first().map(|&(draft, ..)| draft.at);

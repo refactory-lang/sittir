@@ -280,7 +280,7 @@ fn a_child_no_route_takes_is_refused_only_with_debug_checks() {
     let result = read_nth::<FunctionWithoutBody>(&tree, source, kind::FUNCTION_ITEM, 0, Depth::All);
     let mut cursor = tree.walk();
     assert!(cursor.goto_first_child());
-    let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source);
+    let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source.as_bytes());
     let at = nodes.here();
     let routes = FunctionWithoutBody::routes(&mut nodes, &at);
     if DEBUG_READ_CHECKS {
@@ -509,7 +509,7 @@ fn a_spelled_member_reports_as_its_unit_the_id_its_read_stores() {
         let tree = parse(&sittir_typescript::language(), source);
         let mut cursor = find(&tree, ts::PREDEFINED_TYPE, 0);
         let at = sittir_core::read::index_of(&cursor);
-        let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source);
+        let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source.as_bytes());
         let here = nodes.here();
         assert_eq!(Predefined::unit_id(&mut nodes, &here), Some(stored), "{source}");
         assert_eq!(sittir_core::read::index_of(&cursor), at, "the cursor ends where it started");

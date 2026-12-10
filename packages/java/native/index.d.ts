@@ -460,9 +460,10 @@ export type NodeIndex = number
  * r" leaves the source's text and every node's record in the
  * r" engine's built arena (`Engine::parse_records`), adopting the
  * r" source's style when `options` asks. As JSON `{ root, source,
- * r" errors }`: the address of the root's record, null when its
- * r" reader writes none; the address of the source's entry; and its
- * r" error regions. Refuses an engine in use, a parse that fails,
+ * r" length, read, errors }`: the address of the root's record, null
+ * r" when its reader writes none; the address of the source's entry
+ * r" and the bytes its text takes; the address of the read's own
+ * r" side record; and its error regions. Refuses an engine in use, a parse that fails,
  * r" and what the read or the arena refuses.
  */
 export declare function parseRecords(engine: object, source: string, options?: NativeParseOptions | undefined | null): string
@@ -487,6 +488,15 @@ export declare function planHolds(addresses: string, plan: string): Array<boolea
 export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | undefined | null): import('@sittir/types').WireNode
 
 /**
+ * r" The text of the entry at `entry` of the built arena, a read's
+ * r" or a builder's, as one string: V8 decodes its bytes, each
+ * r" sequence that is not UTF-8 read as U+FFFD (`boundary::js_string`).
+ * r" Refuses an engine already disposed and an address naming no
+ * r" entry the arena holds.
+ */
+export declare function readEntryText(engine: object, entry: number): string
+
+/**
  * r" The bytes of the unit the key `node` names, a site of a
  * r" record a read left, in that read's source, as `{ start, end }`.
  * r" Refuses an engine already disposed, a number that is no key,
@@ -498,10 +508,11 @@ export declare function readUnitSpan(engine: object, node: number): import('@sit
 /**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with
  * r" no copy: for a chunk of its records, `data`, a `Uint32Array`
- * r" over every word of it; for a chunk of its sources, `bytes`, a
- * r" `Uint8Array` over every byte of it; and `meta`, a `Uint8Array`
- * r" over its meta, as `arenaWords` answers a chunk. Null for a
- * r" chunk no read wrote. A chunk's memory never moves while the
+ * r" over every word of it; for a `TextRef` chunk, `refs`; and
+ * r" `meta`, a `Uint8Array` over its meta, as `arenaWords` answers a
+ * r" chunk. A chunk of its sources lends its meta alone: its text
+ * r" crosses through `readEntryText`. Null for a chunk no read
+ * r" wrote. A chunk's memory never moves while the
  * r" chunk lives, so a view taken once stays good and shows every
  * r" later write: the entries a later read appends past an earlier
  * r" one's in the open chunk they share, and a word written in
@@ -510,7 +521,7 @@ export declare function readUnitSpan(engine: object, node: number): import('@sit
  * r" the engine, detaches both. Refuses an engine already disposed
  * r" and a runtime that does not allow external array buffers.
  */
-export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | null
+export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | { meta: Uint8Array } | null
 
 /**
  * r" The bits a record header's flags take above its kind field;

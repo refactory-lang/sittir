@@ -156,7 +156,7 @@ pub struct EdgeLevel {
 
 /// The live trees a render may slice, keyed by the tag a handle carries.
 pub trait SourceTable {
-    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str>;
+    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]>;
 
     /// Whether `one` and `other` are nodes of one source as a tree or a read
     /// holds it: of one tree, or left by one read. Two reads of one text are
@@ -188,7 +188,7 @@ pub trait SourceTable {
     /// order, with its kind and source text; a visit that answers `false`
     /// skips that node's children. A table of bare sources knows no nodes and
     /// visits none.
-    fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &str) -> bool) {
+    fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         let _ = (coord, visit);
     }
 
@@ -420,7 +420,7 @@ pub trait SourceTable {
 pub struct ThroughTemplates<'a>(pub &'a dyn SourceTable);
 
 impl SourceTable for ThroughTemplates<'_> {
-    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
+    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
         self.0.source_of(at)
     }
 
@@ -436,7 +436,7 @@ impl SourceTable for ThroughTemplates<'_> {
         self.0.kind_of(coord)
     }
 
-    fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &str) -> bool) {
+    fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         self.0.for_each_descendant(coord, visit);
     }
 
@@ -635,7 +635,14 @@ impl JoinArm {
 }
 
 pub trait RenderSink {
-    fn text(&mut self, s: &str) -> RenderResult;
+    /// Writes `text`'s bytes as text. Native reads no text it writes as
+    /// UTF-8; a bad sequence reaches the output as it is, and the string
+    /// made from the output replaces it (`utf8::REPLACEMENT`).
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    fn text_bytes(&mut self, text: &[u8]) -> RenderResult;
     /// Arms the join test of the next write (`JoinArm`). Arms given before one
     /// write combine and that write takes them; an empty write leaves them for
     /// the one after it.
@@ -651,12 +658,12 @@ pub trait RenderSink {
     /// line break writes and a seam that stays on the line does not, unless
     /// a whitespace entry spells it. The text's last token counts as joining
     /// whatever is written after it (`JoinArm::next`).
-    fn verbatim(&mut self, before: Option<&str>, text: &str, after: Option<&str>) -> RenderResult {
+    fn verbatim(&mut self, before: Option<&[u8]>, text: &[u8], after: Option<&[u8]>) -> RenderResult {
         let s = [before.unwrap_or_default(), text, after.unwrap_or_default()].concat();
         if !s.is_empty() {
             self.join_arm(JoinArm::NEXT);
         }
-        self.text(&s)
+        self.text_bytes(&s)
     }
     /// The next text is a leaf whose pattern takes layout text only of the
     /// `LayoutKinds` bits in `leading` before it and `trailing` after it.
@@ -671,9 +678,9 @@ pub trait RenderSink {
     /// # Errors
     ///
     /// What writing the text refuses.
-    fn unit_text(&mut self, kind: KindId, text: &str) -> RenderResult {
+    fn unit_text(&mut self, kind: KindId, text: &[u8]) -> RenderResult {
         let _ = kind;
-        self.text(text)
+        self.text_bytes(text)
     }
     /// A parsed unit of `kind` that no row names has ended: the seam it
     /// stands for (`ResolvedOptions::token_seam`), when it stands for one, is
@@ -982,6 +989,18 @@ pub trait RenderSink {
     fn seat_trailing(&mut self) -> RenderResult;
 }
 
+impl dyn RenderSink + '_ {
+    /// Writes `text`, a string, the bytes of one or a `utf8::Text`, through
+    /// a sink of any type (`RenderSink::text_bytes`).
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    pub fn text(&mut self, text: impl AsRef<[u8]>) -> RenderResult {
+        self.text_bytes(text.as_ref())
+    }
+}
+
 /// A seam set aside from the sink: its kinds, the strength it holds, the
 /// whitespace token that wrote it, if any, and whether a list flank wrote it.
 #[derive(Debug, Clone)]
@@ -1022,6 +1041,18 @@ impl Render for String {
     }
 }
 
+impl Render for [u8] {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text_bytes(self)
+    }
+}
+
+impl Render for crate::utf8::Text<'_> {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text_bytes(self.as_bytes())
+    }
+}
+
 /// A unit variant that a list seats: its fixed text between the edges a
 /// list gap stamped on it (its seat, or the source class of the gap), so the
 /// gap after it lands on its own `after` edge. A unit kind has no edge row,
@@ -1034,18 +1065,20 @@ pub fn render_edged(kind: KindId, edges: &crate::options::Edges, w: &mut dyn Ren
     Ok(())
 }
 
-/// One writer, one render, one `finish`: the shape every root render has.
+/// One writer, one render, one `finish`: the shape every root render has,
+/// its text decoded once (`utf8::into_string`).
 pub fn render_to_string(
     value: &dyn Render,
     word: &WordMatcher,
     table: &WhitespaceTable,
     indent: &str,
 ) -> Result<String, RenderError> {
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, word)
         .with_table(table)
         .with_indent(indent);
     value.render(&mut w)?;
     w.finish()?;
-    Ok(out)
+    drop(w);
+    Ok(crate::utf8::into_string(out))
 }

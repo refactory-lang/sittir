@@ -20,7 +20,7 @@ import { coordinateOf, holdParsedTree, indexOf, rootEdges, toNodeData, type Kind
 import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { readOwnEntries, readOwnUnits, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { grantBuilderBytes, readOwnEntries, readOwnUnits, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import type { TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf } from './built-ref.ts';
 import { nodeStorageOf } from './engine-scope.ts';
@@ -199,8 +199,6 @@ export interface NativeEngineLike<TNode = unknown> {
 	text(treeId: number, span: ByteSpan): string;
 	/** A new zeroed chunk of `length` words of the engine's built arena, over its native memory, its number, and its meta, where its entries' counts are kept, with the chunk it sealed and that chunk's meta, now sized for its entries. Present when the addon carries the record codec. */
 	arenaWords?(length: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } };
-	/** A new zeroed chunk of `length` bytes of the engine's built arena's strings, over its native memory, its number, and its meta, its cell count. Present when the addon carries the record codec. */
-	arenaBytes?(least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] };
 	/** The chunk of the engine's built arena that builders append their leaves' whole TextRefs to, with at least `least` words of room, over its native memory, its number, and its meta, its count then the words written. Present when the addon carries the record codec. */
 	arenaTextRefs?(least: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[] };
 	/** `more` counts more of the built entry at `address`, whose count saturated. Present when the addon carries the record codec. */
@@ -215,8 +213,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	onFreed?(freed: (chunks: readonly number[]) => void): void;
 	/** Parses `source` and keeps no tree, adopting its style as the engine's options under `options.adoptStyle`: as JSON `{ root, source, errors }`, the address of the root's record in the built arena, null when its reader writes none, the address of the source's entry, and its error regions. Present when the addon carries the record codec. */
 	parseRecords?(source: string, options?: ParseOptions): string;
-	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `bytes` for a chunk of its sources, `refs` for a TextRef chunk; null for a chunk no read wrote. Present when the addon carries the record codec. */
+	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `refs` for a TextRef chunk, and the meta alone for a chunk of its sources, whose text crosses through `readEntryText`; null for a chunk no read wrote. Present when the addon carries the record codec. */
 	readWords?(chunk: number): ParsedChunk | null;
+	/** The text of the entry at `entry` of the built arena, a read's or a builder's, decoded by V8, each sequence that is not UTF-8 read as U+FFFD. Present when the addon carries the record codec. */
+	readEntryText?(entry: number): string;
 	/** `renderAt` for the node a read left in the built arena that the key `node` names, from the arena alone. Present when the addon carries the record codec. */
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean): string;
 	/** `descendants` for a node a read left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`. Present when the addon carries the record codec. */
@@ -354,11 +354,11 @@ const ENGINE_FUNCTIONS = [
 	'renderBuiltLeaf',
 	'renderBuiltLeafToFile',
 	'arenaWords',
-	'arenaBytes',
 	'arenaTextRefs',
 	'arenaBump',
 	'parseRecords',
 	'readWords',
+	'readEntryText',
 	'arenaRenderAt',
 	'arenaDescendants',
 	'arenaPlanHolds',
@@ -387,7 +387,11 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 } & Pick<NativeEngineLike<TNode>, TreeFunction> & { readonly [F in EngineFunction]?: OnHandle<NonNullable<NativeEngineLike<TNode>[F]>> } & {
 	/** Releases each entry `batch` names, as pairs of its address and its form, the form carrying the format's `dropped` tag for an entry whose count the caller already dropped to zero. Every entry is released and the first refusal is thrown. Answers the chunks freed since JavaScript was last told, null when there are none; a refused batch leaves them to be told next. Present when the addon carries the record codec. */
 	readonly arenaRelease?: (handle: EngineHandle, batch: Float64Array) => number[] | null;
+	/** The chunk of the built arena's strings that builders append text to, with at least `least` bytes of room, writable over its native memory, its number, and its meta, its cell count then the bytes written. Lent to the engine's arena alone, whose writes are the only ones. Present when the addon carries the record codec. */
+	readonly arenaBytes?: (handle: EngineHandle, least: number) => ArenaChunk<Uint8Array>;
 };
+
+const builderBytes = new WeakMap<object, (least: number) => ArenaChunk<Uint8Array>>();
 
 /**
  * A new engine of `native`, as {@link NativeEngineLike}: its module's tree functions as they are, and its engine
@@ -396,7 +400,7 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(native: NativeModuleLike<TNode, TEngine>, options?: { options?: object }): NativeEngineLike<TNode> {
 	const instance = new native.SittirEngine(options);
 	const { handle } = instance;
-	const { arenaBump, arenaRelease } = native;
+	const { arenaBump, arenaRelease, arenaBytes } = native;
 	const heldPast = new Map<number, number>();
 	let releases = new Float64Array(256);
 	let released = 0;
@@ -478,6 +482,11 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 				return call(handle, ...args);
 			});
 	}
+	if (arenaBytes !== undefined)
+		builderBytes.set(engine, (least) => {
+			settled();
+			return arenaBytes(handle, least);
+		});
 	return engine as unknown as NativeEngineLike<TNode>;
 }
 
@@ -815,7 +824,8 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaBytes, arenaTextRefs, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+	const { arenaWords, arenaTextRefs, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+	const arenaBytes = builderBytes.get(engine);
 	if (
 		holdSaturated === undefined ||
 		arenaRelease === undefined ||
@@ -826,6 +836,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaTextRefs === undefined ||
 		parseRecords === undefined ||
 		readWords === undefined ||
+		readEntryText === undefined ||
 		arenaDescendants === undefined ||
 		arenaPlanHolds === undefined ||
 		arenaSnapshotLayouts === undefined ||
@@ -835,26 +846,29 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaIsEmpty === undefined
 	)
 		throw new Error(ARENA_FEATURE_REFUSED);
-	return {
-		format,
-		owner: engine.handle,
-		kinds,
-		words: (length) => arenaWords.call(engine, length),
-		bytes: (least) => arenaBytes.call(engine, least),
-		textRefs: (least) => arenaTextRefs.call(engine, least),
-		bump: (at) => holdSaturated.call(engine, at),
-		release: (at, held) => arenaRelease.call(engine, at, held),
-		cross: () => crossReleases.call(engine),
-		onFreed: (freed) => onFreed.call(engine, freed),
-		read: (chunk) => readWords.call(engine, chunk) ?? undefined,
-		parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
-		query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
-		unitSpan: (node) => readUnitSpan.call(engine, node),
-		snapshotLayouts: (node, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte),
-		slotLayouts: (node) => arenaSlotLayouts.call(engine, node),
-		slotSeparator: (node) => arenaSlotSeparator.call(engine, node) ?? undefined,
-		isEmpty: (node) => arenaIsEmpty.call(engine, node)
-	};
+	return grantBuilderBytes(
+		{
+			format,
+			owner: engine.handle,
+			kinds,
+			words: (length) => arenaWords.call(engine, length),
+			textRefs: (least) => arenaTextRefs.call(engine, least),
+			bump: (at) => holdSaturated.call(engine, at),
+			release: (at, held) => arenaRelease.call(engine, at, held),
+			cross: () => crossReleases.call(engine),
+			onFreed: (freed) => onFreed.call(engine, freed),
+			read: (chunk) => readWords.call(engine, chunk) ?? undefined,
+			entryText: (entry) => readEntryText.call(engine, entry),
+			parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
+			query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
+			unitSpan: (node) => readUnitSpan.call(engine, node),
+			snapshotLayouts: (node, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte),
+			slotLayouts: (node) => arenaSlotLayouts.call(engine, node),
+			slotSeparator: (node) => arenaSlotSeparator.call(engine, node) ?? undefined,
+			isEmpty: (node) => arenaIsEmpty.call(engine, node)
+		},
+		arenaBytes
+	);
 }
 
 export function nativeLanguageEngine<API extends LanguageAPI, IndentChar extends string = never>(

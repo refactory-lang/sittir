@@ -57,7 +57,6 @@ type Wrap = (data: object, tree: TreeHandle) => unknown;
 
 export interface ArenaChunks {
 	readonly words: readonly WritableWords[];
-	readonly bytes: readonly Uint8Array[];
 }
 
 export interface ArenaChunk<A extends WritableWords | Uint8Array> {
@@ -73,13 +72,13 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	readonly owner: object;
 	readonly kinds: KindView;
 	words(length: number): ArenaChunk<WritableWords>;
-	bytes(least: number): ArenaChunk<Uint8Array>;
 	textRefs(least: number): ArenaChunk<WritableWords>;
 	bump(at: number): void;
 	release(at: number, held: number): void;
 	cross(): void;
 	onFreed(freed: (chunks: readonly number[]) => void): void;
 	read(chunk: number): ParsedChunk | undefined;
+	entryText(entry: number): string;
 	parse(source: string, options?: ParseOptions): ParsedRecords;
 	unitSpan(key: number): ByteSpan;
 	readonly query: TreeQuery;
@@ -90,16 +89,21 @@ interface CountAt {
 	readonly index: number;
 }
 
-export type ParsedChunk = { readonly data: WritableWords; readonly meta: Uint8Array } | { readonly bytes: Uint8Array; readonly meta: Uint8Array } | TextRefChunk;
+export type ParsedChunk = { readonly data: WritableWords; readonly meta: Uint8Array } | TextRefChunk | { readonly meta: Uint8Array };
 
 export interface TextRefChunk {
 	readonly refs: Uint32Array;
 	readonly meta: Uint8Array;
 }
 
+function holdsTextRefs(read: ParsedChunk): read is TextRefChunk {
+	return 'refs' in read;
+}
+
 export interface ParsedRecords {
 	readonly root: number | null;
 	readonly source: number;
+	readonly length: number;
 	readonly read: number;
 	readonly errors: readonly unknown[];
 }
@@ -117,7 +121,12 @@ interface CommitMark {
 }
 const releasedRecord = (at: number): string => `the node at ${at} was released: its record holds no count`;
 const encoder = new TextEncoder();
-const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+const builderBytes = new WeakMap<ArenaRecords, (least: number) => ArenaChunk<Uint8Array>>();
+
+export function grantBuilderBytes(records: ArenaRecords, bytes: (least: number) => ArenaChunk<Uint8Array>): ArenaRecords {
+	builderBytes.set(records, bytes);
+	return records;
+}
 
 interface ReplacedRange {
 	readonly node: number;
@@ -338,6 +347,7 @@ export class Arena {
 	readonly #wordMask: number;
 	readonly #releasedBit: number;
 	readonly #read: ArenaRecords['read'];
+	readonly #entryText: ArenaRecords['entryText'];
 	readonly #parse: ArenaRecords['parse'];
 	readonly #parsedChunks: (WritableWords | Uint8Array | undefined)[] = [];
 	readonly #roots = new Map<number, number>();
@@ -366,7 +376,10 @@ export class Arena {
 	#pruneAt = DEFERRED_PRUNE;
 	#scopes = 0;
 
-	constructor({ format, owner, kinds, words, bytes, textRefs, bump, release, cross, onFreed, read, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty }: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
+	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
+		const { format, owner, kinds, words, textRefs, bump, release, cross, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty } = records;
+		const bytes = builderBytes.get(records);
+		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
 		this.#wordMask = wordMaskOf(format);
 		this.#releasedBit = format.released;
@@ -379,6 +392,7 @@ export class Arena {
 		};
 		this.#cross = cross;
 		this.#read = read;
+		this.#entryText = entryText;
 		this.#parse = parse;
 		this.#wrap = wrap;
 		this.#handle = handle;
@@ -1560,7 +1574,7 @@ export class Arena {
 		return read instanceof Uint8Array ? undefined : read;
 	}
 
-	#parsedBytes(chunk: number): Uint8Array | undefined {
+	#parsedSources(chunk: number): Uint8Array | undefined {
 		const read = this.#parsedChunk(chunk);
 		return read instanceof Uint8Array ? read : undefined;
 	}
@@ -1579,11 +1593,11 @@ export class Arena {
 		this.#sweepIfFreed(chunk);
 		this.#words.vacate(chunk);
 		this.#bytes.vacate(chunk);
-		if ('refs' in read) {
+		if (holdsTextRefs(read)) {
 			this.#keepTextRefs(chunk, read);
 			return undefined;
 		}
-		if ('bytes' in read) return (this.#parsedChunks[chunk] = read.bytes);
+		if (!('data' in read)) return (this.#parsedChunks[chunk] = read.meta);
 		this.#tables[chunk] = { ...countViews(read.meta, read.data.length), ranked: 0 };
 		return (this.#parsedChunks[chunk] = read.data);
 	}
@@ -1609,9 +1623,7 @@ export class Arena {
 	}
 
 	chunks(): ArenaChunks {
-		const cut = <A extends WritableWords | Uint8Array>(table: Chunks<A>): A[] =>
-			table.chunks.map((chunk, n) => chunk.subarray(0, table.written(n)) as A);
-		return { words: cut(this.#words), bytes: cut(this.#bytes) };
+		return { words: this.#words.chunks.map((chunk, n) => chunk.subarray(0, this.#words.written(n))) };
 	}
 
 	#view(at: number, kind: number, words: WritableWords): object {
@@ -1715,8 +1727,7 @@ export class Arena {
 		const chunk = chunkOf(source, this.format);
 		const known = this.#sourceTexts[chunk]?.get(source);
 		if (known !== undefined) return known;
-		const bytes = this.#poolBytes(chunk);
-		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(node));
+		this.#entryChunk(chunk, node);
 		const text: SourceText = { at: source, raw: undefined, text: undefined, table: undefined, length: 0 };
 		(this.#sourceTexts[chunk] ??= new Map()).set(source, text);
 		return text;
@@ -1732,16 +1743,19 @@ export class Arena {
 	}
 
 	#wholeText(source: SourceText, node: number): string {
-		const bytes = this.#poolBytes(chunkOf(source.at, this.format));
-		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(node));
-		const at = wordOf(source.at, this.format);
-		const start = at + this.format.sourceEntry.headBytes;
-		const length = byteWord(bytes, at);
-		const text = typeof source.raw === 'string' ? source.raw.toWellFormed() : decoder.decode(bytes.subarray(start, start + length));
+		const built = this.#entryChunk(chunkOf(source.at, this.format), node);
+		const raw = source.raw;
+		const text = typeof raw === 'string' ? raw.toWellFormed() : this.#entryText(source.at);
 		source.raw = null;
-		source.length = length;
-		source.table = length === text.length ? null : undefined;
 		source.text = text;
+		if (built !== undefined) source.length = byteWord(built, wordOf(source.at, this.format));
+		else if (typeof raw !== 'string') {
+			const table = byteIndexTable(text);
+			source.table = table;
+			source.length = text.length + (table?.deltas.at(-1) ?? 0);
+			return text;
+		}
+		source.table = source.length === text.length ? null : undefined;
 		return text;
 	}
 
@@ -1760,14 +1774,17 @@ export class Arena {
 		if (held !== undefined && held.refs.length !== 0) return held;
 		if (held !== undefined) throw new Error(releasedRecord(textRef));
 		const read = chunk === 0 ? undefined : this.#read(chunk);
-		if (read === undefined || !('refs' in read)) throw new Error(`chunk ${chunk} holds no TextRefs, so no TextRef starts at ${textRef}`);
+		if (read === undefined || !holdsTextRefs(read)) throw new Error(`chunk ${chunk} holds no TextRefs, so no TextRef starts at ${textRef}`);
 		this.#sweepIfFreed(chunk);
 		return this.#keepTextRefs(chunk, read);
 	}
 
-	/** The bytes of the string chunk `chunk`, a builder's or a read's. */
-	#poolBytes(chunk: number): Uint8Array | undefined {
-		return this.#bytes.has(chunk) ? this.#bytes.chunks[chunk] : this.#parsedBytes(chunk);
+	/** The builder chunk `chunk` of entries, or undefined for a read's, refusing one the arena no longer holds. */
+	#entryChunk(chunk: number, node: number): Uint8Array | undefined {
+		const built = this.#bytes.has(chunk) ? this.#bytes.chunks[chunk] : undefined;
+		const held = built ?? this.#parsedSources(chunk);
+		if (held === undefined || held.length === 0) throw new Error(releasedRecord(node));
+		return built;
 	}
 
 	/** The address of the source entry the read's record at `at` was read from, the one its span names, `words` the chunk that holds the record when its caller already has it. */
@@ -1802,12 +1819,12 @@ export class Arena {
 
 	/** The root of `source`, parsed: a handle on the record its read left in this arena, with the source's error regions as `$errors`. No tree outlives the call. */
 	parse(source: string, options?: ParseOptions): object {
-		const { root, errors, source: entry, read } = this.#parse(source, options);
+		const { root, errors, source: entry, length, read } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
 		this.#roots.set(root, read);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
-		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length: 0 });
+		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length });
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(read, regions);

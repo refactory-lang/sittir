@@ -532,13 +532,13 @@ fn written_between_commas<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, o
         let id = records.node_names().and_then(|names| names.name(held.index)).expect("a named record");
         let write = |sources: &dyn sittir_core::render::SourceTable, at: NodeIdOrCoordinate<'_>| {
             let options = options();
-            let mut out = String::new();
+            let mut out = Vec::new();
             let mut writer = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(grammar.whitespace().0).with_indent(&options.indent).with_sources(sources).with_options(&options);
             writer.text(",").expect("the comma");
             at.write_between_edges(&mut writer, false).expect("the slice");
             writer.text(",").expect("the comma");
             writer.finish().expect("the render");
-            out
+            String::from_utf8(out).unwrap()
         };
         written = (write(&tree.seating(), (&coordinate).into()), write(&records.seating(), NodeIdOrCoordinate::of(id)));
     });

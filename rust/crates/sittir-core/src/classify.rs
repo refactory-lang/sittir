@@ -13,11 +13,11 @@ use crate::spacing::{seam_rank, SeamRank};
 /// spelling and has no class. Depth arms never classify: indentation is the
 /// writer's depth tracking, not a gap's spelling, and both depth arms spell
 /// a plain break, so they are excluded by kind id and never by text.
-pub fn classify_whitespace(ws: &str, allowed: &[KindId], table: &WhitespaceTable) -> Option<KindId> {
-    if !ws.chars().all(char::is_whitespace) {
+pub fn classify_whitespace(ws: &[u8], allowed: &[KindId], table: &WhitespaceTable) -> Option<KindId> {
+    if !crate::utf8::chars(ws).all(char::is_whitespace) {
         return None;
     }
-    classify(seam_rank(ws), |arm| (table.text_of)(arm) == ws, allowed, table)
+    classify(seam_rank(ws), |arm| (table.text_of)(arm).as_bytes() == ws, allowed, table)
 }
 
 /// The admitted arm that is the gap kind `kind` (`WhitespaceTable::gap_of`),
@@ -39,7 +39,7 @@ fn classify(want: SeamRank, spells: impl Fn(KindId) -> bool, allowed: &[KindId],
         .iter()
         .copied()
         .filter(|&arm| arm != table.indent && arm != table.dedent)
-        .map(|arm| (arm, seam_rank((table.text_of)(arm))))
+        .map(|arm| (arm, seam_rank((table.text_of)(arm).as_bytes())))
         .collect();
     if let Some(&(arm, _)) = ranked.iter().find(|&&(arm, _)| spells(arm)) {
         return Some(arm);

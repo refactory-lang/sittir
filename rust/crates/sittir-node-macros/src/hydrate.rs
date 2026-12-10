@@ -403,7 +403,7 @@ pub fn members(ident: &Ident) -> TokenStream {
                 records: &mut ::sittir_core::arena::Hydration<'_>,
             ) -> ::core::result::Result<::sittir_core::arena::Hydrated, ::sittir_core::arena::HydrateError> {
                 let at = ctx.current(cursor);
-                let member = __resolve(&mut __rt::LentCursor::new(cursor, ctx.source), &at).ok_or(__rt::ReadError::Unspelled { kind: at.grammar, index: at.index })?;
+                let member = __resolve(&mut __rt::LentCursor::new(cursor, ctx.source.as_bytes()), &at).ok_or(__rt::ReadError::Unspelled { kind: at.grammar, index: at.index })?;
                 records.meet_under(cursor, at.count)?;
                 ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: __id(&member), row: ::core::option::Option::Some(at.index) })
             }

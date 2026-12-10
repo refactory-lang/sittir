@@ -741,7 +741,7 @@ impl InferredOptions {
             .into_iter()
             .filter_map(|(site, ws)| {
                 let site = site?;
-                let arm = crate::classify::classify_whitespace(ws, (tables.allowed)(site), whitespace)?;
+                let arm = crate::classify::classify_whitespace(ws.as_bytes(), (tables.allowed)(site), whitespace)?;
                 (arm != base.spacing[site.index()].arm).then_some((site, arm))
             })
             .collect();

@@ -622,7 +622,7 @@ mod tests {
         assert_eq!((kind, open), (PAIR, 1));
         assert_eq!(side.slots, vec![SideSlot { word: 6, space_after: Some(KindId(2)), ..SideSlot::default() }], "the setting is in its slot's entry");
         let Cell::Leaf { kind: NAME, text, .. } = left else { panic!("a built leaf, not {left:?}") };
-        assert_eq!(chunks.resolve_text(text), Ok("x"));
+        assert_eq!(chunks.resolve_text(text), Ok("x".as_bytes()));
         assert_eq!(store.side(Place::site(Site { holder: record, word: 3, item: ItemIndex(0) }), TriviaSide::Trailing, &chunks).expect("read"), Some(vec![entry("// x")]), "a leaf has no record: its sides are kept at its site");
         assert_eq!(items, Vec::<Cell>::new());
     }
@@ -734,9 +734,9 @@ mod tests {
             (bare, VerbatimNode { text: "@@".to_owned(), kind: KindId::ERROR }.write_cell(&mut sink).expect("written"))
         };
         let Cell::Text { text } = decode(&chunks, bare) else { panic!("captured text") };
-        assert_eq!(chunks.resolve_text(text), Ok("a b"));
+        assert_eq!(chunks.resolve_text(text), Ok("a b".as_bytes()));
         let Cell::Leaf { kind: KindId::ERROR, text, changed } = decode(&chunks, error) else { panic!("an ERROR leaf") };
-        assert_eq!((chunks.resolve_text(text), changed), (Ok("@@"), ChangedEdges::default()));
+        assert_eq!((chunks.resolve_text(text), changed), (Ok("@@".as_bytes()), ChangedEdges::default()));
     }
 
     #[test]

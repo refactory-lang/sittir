@@ -26,7 +26,7 @@ impl<G: RecordGrammar> Engine<G> {
         self.read_named(crate::types::NodeId::record(record.0), |tree, index| {
             use crate::nodes::Nodes as _;
             let holder = tree.nodes().kid(index);
-            self.unit_span(crate::engine::Backing::source(tree), holder, name)
+            self.unit_span(crate::engine::Backing::source(tree).as_bytes(), holder, name)
         })?
         .ok_or(ArenaError::Malformed { what: "read node", word: record.0 })?
     }
@@ -43,7 +43,7 @@ impl<G: RecordGrammar> Engine<G> {
     ///
     /// `ArenaError::Malformed` for a source the parse finds no such node
     /// or unit in, or a kind that routes no children.
-    fn unit_span(&self, source: &str, holder: crate::read::Kid, name: crate::types::NodeId) -> Result<crate::types::Span, ArenaError> {
+    fn unit_span(&self, source: &[u8], holder: crate::read::Kid, name: crate::types::NodeId) -> Result<crate::types::Span, ArenaError> {
         use crate::nodes::Nodes as _;
         let Some([word, item]) = name.site() else { return Ok(holder.span()) };
         let malformed = |what| ArenaError::Malformed { what, word: name.address() };
@@ -179,7 +179,7 @@ impl<G: RecordGrammar> Engine<G> {
         changed: ChangedEdges,
         trees: &ReadSources<'_, G>,
         ctx: &RenderContext<'_>,
-    ) -> Result<String, RenderError> {
+    ) -> Result<Vec<u8>, RenderError> {
         let root = admitted_root::<G>(arena, at, changed, trees)?;
         G::render_record(self.grammar(), root, None, arena, self.written(), ctx)
     }
@@ -196,7 +196,7 @@ impl<G: RecordGrammar> Engine<G> {
     /// `RenderError::Record` for an address naming no record and for words
     /// `admit` refuses, a side's built record `entries` refuses, else what
     /// the record's render refuses.
-    pub fn render_at(&self, built: &super::ArenaChunks, at: Address, changed: ChangedEdges, options: &crate::options::ResolvedOptions, templates: bool, entries: crate::engine::AdmitEntry) -> Result<String, RenderError> {
+    pub fn render_at(&self, built: &super::ArenaChunks, at: Address, changed: ChangedEdges, options: &crate::options::ResolvedOptions, templates: bool, entries: crate::engine::AdmitEntry) -> Result<Vec<u8>, RenderError> {
         let root = root_at::<G>(built, at, changed)?;
         let trees = crate::engine::SourceRecords::new(self, built, entries);
         let read = ReadSources::over(&trees);
@@ -228,7 +228,7 @@ impl<G: RecordGrammar> Engine<G> {
         changed: ChangedEdges,
         options: &crate::options::ResolvedOptions,
         entries: crate::engine::AdmitEntry,
-    ) -> Result<String, RenderError> {
+    ) -> Result<Vec<u8>, RenderError> {
         let cell = admitted_leaf::<G>(built, kind, text, changed).map_err(RenderError::Record)?;
         let trees = crate::engine::SourceRecords::new(self, built, entries);
         let read = ReadSources::over(&trees);

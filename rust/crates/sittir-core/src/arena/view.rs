@@ -233,7 +233,7 @@ impl<'a, T> RecordCtx<'a, T> {
     /// # Errors
     ///
     /// What resolving the `TextRef` refuses.
-    pub fn text(self, text: Address) -> Result<&'a str, ArenaError> {
+    pub fn text(self, text: Address) -> Result<&'a [u8], ArenaError> {
         self.arena.resolve_text(text)
     }
 
@@ -243,9 +243,9 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// `ArenaError::Malformed` for a built arena, a node the render holds no
     /// source of, or a span that is no character range of it.
-    pub fn source_text(self, span: Span) -> Result<&'a str, ArenaError> {
+    pub fn source_text(self, span: Span) -> Result<&'a [u8], ArenaError> {
         let node = self.node.ok_or(malformed("parsed span in a built record", span.start))?;
-        let source: &'a str = self.sources.source_of(NodeIdOrCoordinate::of(node)).ok_or(malformed("record source", node.address()))?;
+        let source: &'a [u8] = self.sources.source_of(NodeIdOrCoordinate::of(node)).ok_or(malformed("record source", node.address()))?;
         source.get(span.range()).ok_or(malformed("cell span end", span.end))
     }
 
@@ -255,7 +255,7 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// `ArenaError::Malformed` for a cell that names no text, else what
     /// reading it refuses.
-    pub fn cell_text(self, cell: Cell) -> Result<&'a str, ArenaError> {
+    pub fn cell_text(self, cell: Cell) -> Result<&'a [u8], ArenaError> {
         match cell {
             Cell::Leaf { text, .. } | Cell::NamedLeaf { text, .. } | Cell::Text { text } => self.text(text),
             Cell::ReadLeaf { name, span, .. } => self.linked(name)?.source_text(span),
@@ -614,7 +614,7 @@ pub fn built_leaf_place(site: Option<Site<PrepPlace>>) -> Result<PrepPlace, Aren
 /// node's text with its kind, as a record holds it (`VerbatimNode`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct VerbatimRecord<'a> {
-    pub text: &'a str,
+    pub text: &'a [u8],
     pub kind: KindId,
 }
 
@@ -840,7 +840,7 @@ mod tests {
 
     /// A leaf's view, as the derive writes one: its text, from any text cell.
     #[derive(Clone, Copy)]
-    struct Word<'a>(&'a str);
+    struct Word<'a>(&'a [u8]);
 
     impl<'a, T> RecordView<'a, T> for Word<'a> {
         fn claims(kind: KindId) -> bool {
@@ -867,9 +867,9 @@ mod tests {
 
     struct Sources(HashMap<NodeId, Arc<str>>);
     impl SourceTable for Sources {
-        fn source_of(&self, at: NodeIdOrCoordinate<'_>) -> Option<&str> {
+        fn source_of(&self, at: NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
             let NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
-            self.0.get(&id).map(|source| &**source)
+            self.0.get(&id).map(|source| source.as_bytes())
         }
     }
 
@@ -973,13 +973,23 @@ mod tests {
         assert_eq!(rendered(&present).expect("rendered"), "name");
         let absent = WordSlot::of_shape(ctx, site(0), &holding(0), Address(1), SLOT);
         assert!(!absent.is_present());
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE);
         assert!(present.kind_in(&w, &[WORD]));
         assert!(!absent.kind_in(&w, &[WORD]));
         absent.write_slot("(", ")", &mut w).expect("nothing to write");
         w.finish().expect("finished");
-        assert_eq!(out, "");
+        assert_eq!(String::from_utf8_lossy(&out), "");
+    }
+
+    #[test]
+    fn a_text_that_is_not_utf8_renders_each_bad_sequence_as_a_replacement_character() {
+        let mut fixture = Fixture::new();
+        let entry = fixture.arena.entry(b"a\xffb\xe2\x82");
+        let text = built_cell(fixture.arena.text_ref(&crate::arena::TextRef::Whole { kind: KindId::BLANK, entry }), ChangedEdges::default());
+        let ctx = fixture.ctx();
+        let slot = WordSlot::of_shape(ctx, site(0), &holding(text), Address(1), SLOT);
+        assert_eq!(rendered(&slot).expect("rendered, not refused"), "a\u{FFFD}b\u{FFFD}");
     }
 
     #[test]
@@ -1036,7 +1046,7 @@ mod tests {
         let ctx = fixture.ctx();
         assert!(matches!(ctx.source_text(Span { start: 4, end: 5 }), Err(ArenaError::Malformed { what: "parsed span in a built record", .. })));
         let parsed = RecordCtx { node: Some(NodeId::record(4)), ..ctx };
-        assert_eq!(parsed.source_text(Span { start: 4, end: 5 }), Ok("x"));
+        assert_eq!(parsed.source_text(Span { start: 4, end: 5 }), Ok(&b"x"[..]));
         assert!(matches!(parsed.source_text(Span { start: 4, end: 40 }), Err(ArenaError::Malformed { what: "cell span end", .. })));
     }
 }

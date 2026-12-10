@@ -1012,12 +1012,12 @@ mod tests {
         assert!(std::ptr::eq(read.as_ptr(), first[1..].as_ptr()));
         assert_eq!(arena.word(Address::new(1, 1).expect("address")).expect("word"), 17);
         let value = arena.entry_text(Address::new(0, 0).expect("address")).expect("utf8");
-        assert_eq!(value, "λ🦀");
+        assert_eq!(value, "λ🦀".as_bytes());
         assert!(std::ptr::eq(value.as_ptr(), text[4..].as_ptr()));
     }
 
     #[test]
-    fn borrowed_storage_checks_written_bounds_and_utf8_on_every_read() {
+    fn borrowed_storage_checks_written_bounds_on_every_read_and_lends_any_bytes() {
         let words = [0, 3];
         let entries = [pool_entry(&[0xff], 1), pool_entry("λ".as_bytes(), 2), pool_entry(b"a", 9)];
         let chunks = [words.as_slice()];
@@ -1026,8 +1026,9 @@ mod tests {
         assert!(arena.words(Address::new(0, 1).expect("address"), 2).is_err());
         assert!(arena.words(Address::new(1, 0).expect("address"), 1).is_err());
         assert!(arena.words(Address::new(0, 1).expect("address"), u32::MAX).is_err());
-        assert_eq!(arena.entry_text(Address::new(1, 0).expect("address")), Ok("λ"));
-        for (chunk, byte) in [(0, 0), (1, 1), (1, 8), (2, 0), (3, 0)] {
+        assert_eq!(arena.entry_text(Address::new(0, 0).expect("address")), Ok(&[0xff][..]));
+        assert_eq!(arena.entry_text(Address::new(1, 0).expect("address")), Ok("λ".as_bytes()));
+        for (chunk, byte) in [(1, 1), (1, 8), (2, 0), (3, 0)] {
             let at = Address::new(chunk, byte).expect("address");
             assert!(arena.entry_text(at).is_err(), "{at:?}");
         }
@@ -1135,9 +1136,9 @@ mod tests {
         let start = at.word() as usize;
         assert_eq!(bytes[start..start + 4], 6u32.to_le_bytes(), "its length in bytes");
         assert_eq!(&bytes[start + 4..start + 10], "héllo".as_bytes());
-        assert_eq!(chunks.entry_text(at), Ok("héllo"));
+        assert_eq!(chunks.entry_text(at), Ok("héllo".as_bytes()));
         let empty = chunks.intern("").expect("room");
-        assert_eq!(chunks.entry_text(empty), Ok(""));
+        assert_eq!(chunks.entry_text(empty), Ok("".as_bytes()));
         assert!(empty.word().is_multiple_of(4) && at.word().is_multiple_of(4), "an entry starts on a word");
     }
 
@@ -1154,9 +1155,9 @@ mod tests {
         let mut chunks = pool();
         let long = "x".repeat(STRING_CHUNK_BYTES as usize + 3);
         let at = chunks.intern(&long).expect("room");
-        assert_eq!(chunks.entry_text(at), Ok(long.as_str()));
+        assert_eq!(chunks.entry_text(at), Ok(long.as_bytes()));
         let short = chunks.intern("y").expect("room");
-        assert_eq!(chunks.entry_text(short), Ok("y"));
+        assert_eq!(chunks.entry_text(short), Ok("y".as_bytes()));
         assert_ne!(short.chunk(), at.chunk(), "nothing shares an oversize text's chunk");
     }
 
@@ -1170,7 +1171,7 @@ mod tests {
         let entry = chunks.intern("name").expect("room");
         assert_eq!(chunks.text_ref_at(name), Ok(TextRef::Whole { kind: KindId(16), entry }));
         assert_eq!(chunks.text_ref_at(other), Ok(TextRef::Whole { kind: KindId(17), entry }), "one entry");
-        assert_eq!(chunks.resolve_text(name), Ok("name"));
+        assert_eq!(chunks.resolve_text(name), Ok("name".as_bytes()));
     }
 
     #[test]
@@ -1212,15 +1213,15 @@ mod tests {
         fn a_text_ref_resolves_to_its_bytes_of_its_entry_ascii_non_ascii_and_astral() {
             let source = "fn é() { \"日本🎉\" }";
             let (arena, at) = read(&[source], &[(0, 0, 2), (0, 3, 2), (0, 11, 6), (0, 17, 4), (0, u32::MAX, 0)]);
-            let texts: Vec<&str> = at.iter().map(|&at| arena.resolve_text(at).expect("resolved")).collect();
-            assert_eq!(texts, ["fn", "é", "日本", "🎉", source]);
-            assert_eq!(arena.entry_text(arena.text_ref_at(at[0]).expect("a TextRef").entry()), Ok(source));
+            let texts: Vec<&[u8]> = at.iter().map(|&at| arena.resolve_text(at).expect("resolved")).collect();
+            assert_eq!(texts, ["fn", "é", "日本", "🎉", source].map(str::as_bytes));
+            assert_eq!(arena.entry_text(arena.text_ref_at(at[0]).expect("a TextRef").entry()), Ok(source.as_bytes()));
         }
 
         #[test]
         fn an_empty_source_and_a_zero_width_span_resolve_to_nothing() {
             let (arena, at) = read(&["", "abc"], &[(0, u32::MAX, 0), (0, 0, 0), (1, 2, 0)]);
-            assert_eq!(at.iter().map(|&at| arena.resolve_text(at)).collect::<Vec<_>>(), [Ok(""), Ok(""), Ok("")]);
+            assert_eq!(at.iter().map(|&at| arena.resolve_text(at)).collect::<Vec<_>>(), [Ok("".as_bytes()), Ok("".as_bytes()), Ok("".as_bytes())]);
         }
 
         #[test]
@@ -1229,7 +1230,7 @@ mod tests {
             let source = format!("fn f() {{}}\n{comment}\n");
             let (arena, at) = read(&[&source], &[(0, 10, 70_000)]);
             assert_eq!(arena.text_ref_at(at[0]).map(|text| text.words()), Ok(4), "a slice past 65,533 bytes takes the extended form");
-            assert_eq!(arena.resolve_text(at[0]), Ok(comment.as_str()));
+            assert_eq!(arena.resolve_text(at[0]), Ok(comment.as_bytes()));
         }
 
         #[test]
@@ -1258,7 +1259,7 @@ mod tests {
                 "entries": at.iter().map(|&at| arena.text_ref_at(at).expect("a TextRef").entry().0).collect::<Vec<_>>(),
                 "at": at.iter().map(|at| at.0).collect::<Vec<_>>(),
                 "words": words,
-                "texts": at.iter().map(|&at| arena.resolve_text(at).ok()).collect::<Vec<_>>(),
+                "texts": at.iter().map(|&at| arena.resolve_text(at).ok().map(crate::utf8::string)).collect::<Vec<_>>(),
             });
             let expected = serde_json::json!({
                 "entries": refs.iter().map(|text| text["entry"].clone()).collect::<Vec<_>>(),

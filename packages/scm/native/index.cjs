@@ -752,6 +752,7 @@ module.exports.NODE_RECORD = nativeBinding.NODE_RECORD
 module.exports.parseRecords = nativeBinding.parseRecords
 module.exports.planHolds = nativeBinding.planHolds
 module.exports.read = nativeBinding.read
+module.exports.readEntryText = nativeBinding.readEntryText
 module.exports.readUnitSpan = nativeBinding.readUnitSpan
 module.exports.readWords = nativeBinding.readWords
 module.exports.RECORD_FLAG_BITS = nativeBinding.RECORD_FLAG_BITS

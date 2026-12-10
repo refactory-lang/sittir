@@ -22,7 +22,7 @@ use crate::tree_sitter::{Language, Node, TreeCursor};
 
 pub use crate::nodes::Kid;
 pub use crate::nodes::Nodes;
-pub use regex::Captures;
+pub use regex::bytes::Captures;
 
 /// Opt-in parser/model drift diagnostics after typed slot routing.
 pub const DEBUG_READ_CHECKS: bool = cfg!(feature = "read-debug-checks");
@@ -140,7 +140,7 @@ impl Depth {
 /// id its coordinates carry, and the display ids the grammar claims a node by
 /// (`ReadNode::decided_kind` of its nodes).
 pub struct ReadCtx<'s> {
-    pub source: &'s str,
+    pub source: crate::utf8::Text<'s>,
     pub tree_id: Option<crate::types::TreeId>,
     /// The kind a node with these grammar and display ids stamps
     /// (`EngineGrammar::decided_kind`).
@@ -337,8 +337,8 @@ pub enum Origin {
 }
 
 impl<'s> ReadCtx<'s> {
-    pub fn new(source: &'s str, tree_id: impl Into<Option<crate::types::TreeId>>, decided_kind: fn(KindId, KindId) -> KindId) -> Self {
-        Self { source, tree_id: tree_id.into(), decided_kind, snapshot: None, sides: None, changed: None, inline_units: false, inline_items: false, units_only: false, start: true, at: None, names: None, root_is_source: true, read_options: None }
+    pub fn new(source: impl Into<crate::utf8::Text<'s>>, tree_id: impl Into<Option<crate::types::TreeId>>, decided_kind: fn(KindId, KindId) -> KindId) -> Self {
+        Self { source: source.into(), tree_id: tree_id.into(), decided_kind, snapshot: None, sides: None, changed: None, inline_units: false, inline_items: false, units_only: false, start: true, at: None, names: None, root_is_source: true, read_options: None }
     }
 
     /// This read's context, reading with `options`.
@@ -693,10 +693,11 @@ impl<'s> ReadCtx<'s> {
         NodeCoordinate { kind: Some(self.stamped_kind(grammar, display)), ..NodeCoordinate::new(tree, index, index + count, span) }.named(self.names.and_then(|names| names.name(index)))
     }
 
-    /// The source text a node spans.
+    /// The source text a node spans, as the source names it
+    /// (`utf8::Text`).
     #[must_use]
-    pub fn text(&self, node: &Node<'_>) -> &'s str {
-        &self.source[Span::of(node).range()]
+    pub fn text(&self, node: &Node<'_>) -> crate::utf8::Text<'s> {
+        self.source.slice(Span::of(node).range())
     }
 }
 
@@ -853,12 +854,12 @@ pub fn survey(cursor: &mut TreeCursor<'_>) -> Vec<Kid> {
 /// where it started. The nodes' text is the reader's source.
 pub struct LentCursor<'c, 'n, 's> {
     cursor: &'c mut TreeCursor<'n>,
-    text: &'s str,
+    text: &'s [u8],
 }
 
 impl<'c, 'n, 's> LentCursor<'c, 'n, 's> {
     /// Navigation over `cursor`'s tree, parsed from `text`.
-    pub fn new(cursor: &'c mut TreeCursor<'n>, text: &'s str) -> Self {
+    pub fn new(cursor: &'c mut TreeCursor<'n>, text: &'s [u8]) -> Self {
         Self { cursor, text }
     }
 
@@ -878,7 +879,7 @@ impl<'c, 'n, 's> LentCursor<'c, 'n, 's> {
 }
 
 impl<'s> Nodes<'s> for LentCursor<'_, '_, 's> {
-    fn text(&self) -> &'s str {
+    fn text(&self) -> &'s [u8] {
         self.text
     }
 
@@ -1614,7 +1615,7 @@ macro_rules! text_slot {
                 false
             }
             fn take(acc: &mut Self::Acc, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, _: Depth, at: SlotSite) -> Result<(), ReadError> {
-                take_one(acc, at, || Ok(ctx.text(&cursor.node()).to_owned()))
+                take_one(acc, at, || Ok(ctx.text(&cursor.node()).owned()))
             }
             fn finish(acc: Self::Acc, at: SlotSite) -> Result<Self, ReadError> {
                 let finish: fn(Option<String>, SlotSite) -> Result<$ty, ReadError> = $finish;
@@ -1643,7 +1644,7 @@ impl<T: ReadNode, const A: bool> ReadRoot for SlotValue<T, A> {
 pub struct Interior {
     pattern: &'static str,
     affixed: Option<Affixed>,
-    compiled: OnceLock<regex::Regex>,
+    compiled: OnceLock<regex::bytes::Regex>,
 }
 
 /// An interior that is its one group between fixed affixes.
@@ -1683,8 +1684,8 @@ impl Interior {
             None => None,
         }
     }
-    fn compiled(&self) -> &regex::Regex {
-        self.compiled.get_or_init(|| regex::Regex::new(self.pattern).expect("the expansion compiled this pattern"))
+    fn compiled(&self) -> &regex::bytes::Regex {
+        self.compiled.get_or_init(|| regex::bytes::Regex::new(self.pattern).expect("the expansion compiled this pattern"))
     }
     /// The groups of the pattern in `text`, compiling it on first use: none
     /// when the pattern does not match. An affixed interior also has none for
@@ -1695,30 +1696,36 @@ impl Interior {
     ///
     /// If the pattern does not compile; the derive expansion compiled it
     /// already, so it does.
-    pub fn captures<'t>(&self, text: &'t str) -> Option<InteriorCaptures<'t>> {
+    pub fn captures<'t>(&self, text: impl Into<crate::utf8::Text<'t>>) -> Option<InteriorCaptures<'t>> {
+        let text = text.into();
+        let bytes = text.as_bytes();
         let Some(Affixed { group, open, close, checked }) = self.affixed else {
-            return self.compiled().captures(text).map(|captures| InteriorCaptures(Groups::Pattern(captures)));
+            return self.compiled().captures(bytes).map(|captures| InteriorCaptures { text, groups: Groups::Pattern(captures) });
         };
-        let content = text.strip_prefix(open)?.strip_suffix(close)?;
-        if text.is_empty() || (checked && !self.compiled().is_match(text)) {
+        let content = bytes.strip_prefix(open.as_bytes())?.strip_suffix(close.as_bytes())?;
+        if bytes.is_empty() || (checked && !self.compiled().is_match(bytes)) {
             return None;
         }
-        Some(InteriorCaptures(Groups::Affixed { text: content, group, start: open.len(), end: open.len() + content.len() }))
+        Some(InteriorCaptures { text, groups: Groups::Affixed { group, start: open.len(), end: open.len() + content.len() } })
     }
 }
 
-/// The groups an interior captured in a token's text.
-pub struct InteriorCaptures<'t>(Groups<'t>);
+/// The groups an interior captured in a token's text, which they slice.
+pub struct InteriorCaptures<'t> {
+    text: crate::utf8::Text<'t>,
+    groups: Groups<'t>,
+}
 
 enum Groups<'t> {
     Pattern(Captures<'t>),
-    Affixed { text: &'t str, group: &'static str, start: usize, end: usize },
+    Affixed { group: &'static str, start: usize, end: usize },
 }
 
-/// One captured group: where it lies in the token's text, and its text.
+/// One captured group: where it lies in the token's text, and its text, as
+/// the token's text names it.
 #[derive(Clone, Copy, Debug)]
 pub struct Group<'t> {
-    text: &'t str,
+    text: crate::utf8::Text<'t>,
     start: usize,
     end: usize,
 }
@@ -1733,7 +1740,7 @@ impl<'t> Group<'t> {
         self.end
     }
     #[must_use]
-    pub const fn as_str(&self) -> &'t str {
+    pub const fn text(&self) -> crate::utf8::Text<'t> {
         self.text
     }
 }
@@ -1742,40 +1749,41 @@ impl<'t> InteriorCaptures<'t> {
     /// The group named `name`, when it matched.
     #[must_use]
     pub fn name(&self, name: &str) -> Option<Group<'t>> {
-        match &self.0 {
-            Groups::Pattern(captures) => captures.name(name).map(|m| Group { text: m.as_str(), start: m.start(), end: m.end() }),
-            &Groups::Affixed { text, group, start, end } => (group == name).then_some(Group { text, start, end }),
-        }
+        let (start, end) = match &self.groups {
+            Groups::Pattern(captures) => captures.name(name).map(|m| (m.start(), m.end()))?,
+            &Groups::Affixed { group, start, end } => (group == name).then_some((start, end))?,
+        };
+        Some(Group { text: self.text.slice(start..end), start, end })
     }
 }
 
 /// How an interior slot's field stores its named capture.
 pub trait FromCapture: Sized {
-    fn from_capture(capture: Option<&str>, at: SlotSite) -> Result<Self, ReadError>;
+    fn from_capture(capture: Option<crate::utf8::Text<'_>>, at: SlotSite) -> Result<Self, ReadError>;
 }
 
 impl FromCapture for String {
-    fn from_capture(capture: Option<&str>, at: SlotSite) -> Result<Self, ReadError> {
-        capture.map(str::to_owned).ok_or_else(|| missing(at))
+    fn from_capture(capture: Option<crate::utf8::Text<'_>>, at: SlotSite) -> Result<Self, ReadError> {
+        capture.map(crate::utf8::Text::owned).ok_or_else(|| missing(at))
     }
 }
 
 impl FromCapture for Option<String> {
-    fn from_capture(capture: Option<&str>, _: SlotSite) -> Result<Self, ReadError> {
-        Ok(capture.map(str::to_owned))
+    fn from_capture(capture: Option<crate::utf8::Text<'_>>, _: SlotSite) -> Result<Self, ReadError> {
+        Ok(capture.map(crate::utf8::Text::owned))
     }
 }
 
 /// A flag: `true` when its group matched.
 impl FromCapture for bool {
-    fn from_capture(capture: Option<&str>, _: SlotSite) -> Result<Self, ReadError> {
+    fn from_capture(capture: Option<crate::utf8::Text<'_>>, _: SlotSite) -> Result<Self, ReadError> {
         Ok(capture.is_some())
     }
 }
 
 /// A capture slot's value.
 pub fn capture<F: FromCapture>(captures: &InteriorCaptures<'_>, name: &str, at: SlotSite) -> Result<F, ReadError> {
-    F::from_capture(captures.name(name).map(|m| m.as_str()), at)
+    F::from_capture(captures.name(name).map(|m| m.text()), at)
 }
 
 /// Where a capture lies in its tree's source, for the captures of the text
@@ -1850,7 +1858,7 @@ mod tests {
     }
 
     fn by_interior(interior: &Interior, text: &str) -> Option<Vec<Option<(usize, usize, String)>>> {
-        interior.captures(text).map(|groups| vec![groups.name("content").map(|m| (m.start(), m.end(), m.as_str().to_owned()))])
+        interior.captures(text).map(|groups| vec![groups.name("content").map(|m| (m.start(), m.end(), m.text().owned()))])
     }
 
     const LEXED_BLOCKS: [&str; 7] = ["/**/", "/***/", "/****/", "/* a */", "/** doc\n * more\n */", "/*a*b*/", "/* \u{e9} */"];
@@ -1860,10 +1868,10 @@ mod tests {
     fn a_checked_affixed_interior_reads_its_group_by_its_affixes_as_its_pattern_does() {
         let block = Interior::affixed(BLOCK, "content", "/*", "*/", true);
         let line = Interior::affixed(LINE, "content", "//", "", true);
-        for text in LEXED_BLOCKS.into_iter().chain(["/*/", "/* a */ b", "/* a */ */", "/* *", ""]) {
+        for text in LEXED_BLOCKS.into_iter().chain(["/*/", "/* a */ b", "/* a */ */", "/* *", "", "/* \u{e9}\u{1f389} */"]) {
             assert_eq!(by_interior(&block, text), by_regex(BLOCK, text), "{text:?}");
         }
-        for text in LEXED_LINES.into_iter().chain(["// a\r", "// a\n", "//a\u{2028}", "/", ""]) {
+        for text in LEXED_LINES.into_iter().chain(["// a\r", "// a\n", "//a\u{2028}", "/", "", "//\u{1f389}"]) {
             assert_eq!(by_interior(&line, text), by_regex(LINE, text), "{text:?}");
         }
         assert!(block.captures("/* a */").is_some_and(|groups| groups.name("other").is_none()), "a name the pattern lacks captures nothing");
@@ -1926,7 +1934,7 @@ mod tests {
         let mut parser = tree_sitter::Parser::new();
         parser.set_language(&tree_sitter_rust::LANGUAGE.into()).unwrap();
         let tree = parser.parse(source, None).unwrap();
-        let lines = LineTable::new(source);
+        let lines = LineTable::new(source.as_bytes());
         let measure = SnapshotCtx::new(&lines, None, NodeIndex::ROOT);
         let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar).snapshot(measure);
         let root = tree.walk();
@@ -1986,7 +1994,7 @@ mod tests {
     fn a_snapshot_keeps_the_runs_at_a_sides_outer_edge_but_its_own_nodes() {
         use crate::points::{LineTable, Point, PointSpan};
         let source = "a b";
-        let lines = LineTable::new(source);
+        let lines = LineTable::new(source.as_bytes());
         let at = Origin::Snapshot(PointSpan { start: Point::ZERO, end: Point::ZERO });
         let leading = |root: NodeIndex| {
             let measure = SnapshotCtx::new(&lines, None, root);
@@ -2002,7 +2010,7 @@ mod tests {
     fn a_snapshot_seats_an_extra_as_its_text_measured_from_the_context_holder_and_keeps_the_runs_inside_a_side() {
         use crate::points::{LineTable, Point, PointSpan};
         let source = "a\n  // x\nb";
-        let lines = LineTable::new(source);
+        let lines = LineTable::new(source.as_bytes());
         let measure = SnapshotCtx::new(&lines, Some(2), NodeIndex::ROOT);
         let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar).snapshot(measure).with_sides(&OneOfEach);
         let at = Origin::Snapshot(PointSpan { start: Point::ZERO, end: Point::ZERO });

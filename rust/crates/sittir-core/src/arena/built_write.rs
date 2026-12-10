@@ -486,7 +486,7 @@ mod tests {
     fn text_at(chunks: &ArenaChunks, at: Address) -> (KindId, String) {
         let cell = CellWord::of(at, ChangedEdges::default()).expect("a cell word");
         match Cell::decode(cell, chunks).expect("a leaf's TextRef") {
-            Cell::Leaf { kind, text, .. } => (kind, chunks.resolve_text(text).expect("its text").to_owned()),
+            Cell::Leaf { kind, text, .. } => (kind, crate::utf8::string(chunks.resolve_text(text).expect("its text"))),
             other => panic!("not a leaf: {other:?}"),
         }
     }
@@ -518,8 +518,8 @@ mod tests {
         assert_ne!(chunks.text_ref_at(native).expect("its TextRef").entry().chunk(), open);
         let after = write_as_javascript(&chunks, open, "after");
         assert_eq!(after, Address::new(open, 8).expect("an address"), "JavaScript appends right past its own entry");
-        assert_eq!(chunks.entry_text(javascript), Ok("js"));
-        assert_eq!(chunks.entry_text(after), Ok("after"));
+        assert_eq!(chunks.entry_text(javascript), Ok("js".as_bytes()));
+        assert_eq!(chunks.entry_text(after), Ok("after".as_bytes()));
     }
 
     #[test]

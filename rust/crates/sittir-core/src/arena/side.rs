@@ -516,8 +516,8 @@ impl NodeFacts {
     /// break, and the byte after it is no whitespace, a byte only the next
     /// token starts at.
     #[must_use]
-    pub fn abuts_next_in(text: &str, span: Span) -> bool {
-        let bytes = text.as_bytes();
+    pub fn abuts_next_in(text: &[u8], span: Span) -> bool {
+        let bytes = text;
         span.start < span.end && bytes.get(span.end as usize - 1) == Some(&b'\n') && bytes.get(span.end as usize).is_some_and(|byte| !byte.is_ascii_whitespace())
     }
 

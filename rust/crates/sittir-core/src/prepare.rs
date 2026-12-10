@@ -779,8 +779,8 @@ mod tests {
 
     struct Sources(HashMap<crate::types::TreeId, Arc<str>>);
     impl SourceTable for Sources {
-        fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
-            self.0.get(&at.tree()?).map(|source| &**source)
+        fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+            self.0.get(&at.tree()?).map(|source| source.as_bytes())
         }
     }
 
@@ -822,7 +822,7 @@ mod tests {
     /// A table that holds trees: the list a flank names resolved `resolved`, or the table cannot answer.
     struct ListTrees(Option<crate::types::Delimiter>);
     impl SourceTable for ListTrees {
-        fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
+        fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
             None
         }
         fn list_delimiter(&self, _: crate::slot::NodeIdOrCoordinate<'_>, _: KindId) -> Option<crate::types::Delimiter> {

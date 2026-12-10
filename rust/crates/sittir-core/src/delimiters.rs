@@ -60,9 +60,9 @@ pub struct ContentKind {
 /// record's view read it.
 pub trait DelimiterToken {
     /// The facet's text, when the token holds one.
-    fn facet(&self) -> Option<&str>;
+    fn facet(&self) -> Option<crate::utf8::Text<'_>>;
     /// Content the token holds ahead of its facet (a closer's escape pairs).
-    fn content(&self) -> Option<&str> {
+    fn content(&self) -> Option<crate::utf8::Text<'_>> {
         None
     }
     /// The token read as opaque text: its delimiters are its source's.
@@ -71,7 +71,7 @@ pub trait DelimiterToken {
     fn read(&self) -> bool;
     /// The text of the facet that decides whether the content's free text is
     /// checked (a python string's prefix), when the token holds one.
-    fn gate(&self) -> Option<&str> {
+    fn gate(&self) -> Option<crate::utf8::Text<'_>> {
         None
     }
 }
@@ -81,7 +81,8 @@ pub trait SetFacet: DelimiterToken + Prepare {
     fn set_facet(&mut self, text: String);
 }
 
-/// What the delimiter check reads of a token, held apart from the token.
+/// What the delimiter check reads of a token, held apart from the token, its
+/// texts owned as the token names them (`utf8::Text::owned`).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct TokenFacts {
     pub facet: Option<String>,
@@ -94,7 +95,7 @@ pub struct TokenFacts {
 impl TokenFacts {
     #[must_use]
     pub fn of<T: DelimiterToken + ?Sized>(token: &T) -> Self {
-        Self { facet: token.facet().map(str::to_owned), content: token.content().map(str::to_owned), opaque: token.opaque(), read: token.read(), gate: token.gate().map(str::to_owned) }
+        Self { facet: token.facet().map(crate::utf8::Text::owned), content: token.content().map(crate::utf8::Text::owned), opaque: token.opaque(), read: token.read(), gate: token.gate().map(crate::utf8::Text::owned) }
     }
 }
 
@@ -125,33 +126,42 @@ impl std::fmt::Display for DelimiterRefusal {
     }
 }
 
-fn closes_early(content: &str, closer: &str, escape: Option<char>) -> bool {
-    let text = format!("{content}{closer}");
-    let mut chars = text.char_indices();
-    while let Some((at, char)) = chars.next() {
+fn closes_early(content: &[u8], closer: &[u8], escape: Option<char>) -> bool {
+    let text = [content, closer].concat();
+    let mut at = 0;
+    while let Some((char, len)) = crate::utf8::next_char(&text[at..]) {
         if at >= content.len() {
             return false;
         }
         if Some(char) == escape {
-            match chars.next() {
-                Some((next, _)) if next >= content.len() => return true,
-                Some(_) => continue,
+            let next = at + len;
+            match crate::utf8::next_char(&text[next..]) {
+                Some(_) if next >= content.len() => return true,
+                Some((_, skip)) => {
+                    at = next + skip;
+                    continue;
+                }
                 None => return true,
             }
         }
         if text[at..].starts_with(closer) {
             return true;
         }
+        at += len;
     }
     false
 }
 
-fn breaks_line(content: &str, escape: Option<char>) -> bool {
-    let mut chars = content.chars().peekable();
-    while let Some(char) = chars.next() {
+fn breaks_line(content: &[u8], escape: Option<char>) -> bool {
+    let mut at = 0;
+    while let Some((char, len)) = crate::utf8::next_char(&content[at..]) {
+        at += len;
         if Some(char) == escape {
-            if chars.next() == Some('\r') {
-                chars.next_if_eq(&'\n');
+            if let Some((next, len)) = crate::utf8::next_char(&content[at..]) {
+                at += len;
+                if next == '\r' && content.get(at) == Some(&b'\n') {
+                    at += 1;
+                }
             }
         } else if char == '\n' || char == '\r' {
             return true;
@@ -160,31 +170,44 @@ fn breaks_line(content: &str, escape: Option<char>) -> bool {
     false
 }
 
-fn fits(spec: &DelimiterSpec, content: &str, facet: &str) -> bool {
+fn fits(spec: &DelimiterSpec, content: &[u8], facet: &str) -> bool {
     let breaks = breaks_line(content, spec.escape);
     if spec.arms.iter().any(|arm| arm.text == facet && arm.single_line && breaks) {
         return false;
     }
-    !closes_early(content, &format!("{}{facet}", spec.close_lead), spec.escape)
+    !closes_early(content, format!("{}{facet}", spec.close_lead).as_bytes(), spec.escape)
 }
 
-fn required_run(content: &str, lead: &str, run: char, escape: Option<char>) -> usize {
-    let mut chars = content.char_indices();
+fn required_run(content: &[u8], lead: &str, run: char, escape: Option<char>) -> usize {
     let mut longest: Option<usize> = None;
-    while let Some((at, char)) = chars.next() {
+    let mut at = 0;
+    while let Some((char, len)) = crate::utf8::next_char(&content[at..]) {
         if Some(char) == escape {
-            chars.next();
-        } else if content[at..].starts_with(lead) {
-            let held = content[at + lead.len()..].chars().take_while(|&c| c == run).count();
+            at += len;
+            at += crate::utf8::next_char(&content[at..]).map_or(0, |(_, skip)| skip);
+            continue;
+        }
+        if content[at..].starts_with(lead.as_bytes()) {
+            let mut held = 0;
+            let mut from = at + lead.len();
+            while let Some((_, len)) = crate::utf8::next_char(&content[from..]).filter(|&(char, _)| char == run) {
+                held += 1;
+                from += len;
+            }
             longest = Some(longest.map_or(held, |longest| longest.max(held)));
         }
+        at += len;
     }
     longest.map_or(0, |held| held + 1)
 }
 
 /// The delimiter facet the content takes: the carried one while it still
-/// fits, else the first arm that fits, or the shortest run.
-pub fn choose(spec: &DelimiterSpec, content: &str, carried: Option<&str>) -> Result<String, DelimiterRefusal> {
+/// fits, else the first arm that fits, or the shortest run. The content is
+/// read as bytes: every delimiter, escape and run character a grammar
+/// declares is found by its UTF-8 bytes, which no other character's bytes
+/// hold.
+pub fn choose(spec: &DelimiterSpec, content: impl AsRef<[u8]>, carried: Option<&str>) -> Result<String, DelimiterRefusal> {
+    let content = content.as_ref();
     if let Some(carried) = carried.filter(|carried| fits(spec, content, carried)) {
         return Ok(carried.to_owned());
     }
@@ -204,11 +227,18 @@ pub fn choose(spec: &DelimiterSpec, content: &str, carried: Option<&str>) -> Res
         .ok_or_else(|| DelimiterRefusal { kind: spec.kind, reason: refusal_reason(spec, content) })
 }
 
-fn ends_unpaired(content: &str, escape: Option<char>) -> bool {
-    escape.is_some_and(|escape| content.chars().rev().take_while(|&char| char == escape).count() % 2 == 1)
+fn ends_unpaired(content: &[u8], escape: Option<char>) -> bool {
+    let Some(escape) = escape else { return false };
+    let mut end = content.len();
+    let mut held = 0;
+    while let Some((_, len)) = crate::utf8::last_char(&content[..end]).filter(|&(char, _)| char == escape) {
+        held += 1;
+        end -= len;
+    }
+    held % 2 == 1
 }
 
-fn refusal_reason(spec: &DelimiterSpec, content: &str) -> String {
+fn refusal_reason(spec: &DelimiterSpec, content: &[u8]) -> String {
     if ends_unpaired(content, spec.escape) {
         return format!("no delimiter fits its content: it ends in an unpaired `{}`, which would escape any closer", spec.escape.unwrap_or_default());
     }
@@ -269,7 +299,7 @@ impl<T: SetFacet + NamedToken, const ADJACENT: bool> DelimiterSlot<()> for SlotV
     fn set_facet(&mut self, (): &mut (), facet: &str, ctx: &RenderContext<'_>) -> Result<(), RenderError> {
         match self {
             SlotValue::Node(node) => {
-                if node.facet() != Some(facet) {
+                if node.facet() != Some(crate::utf8::Text::Str(facet)) {
                     node.set_facet(facet.to_owned());
                 }
             }
@@ -279,7 +309,7 @@ impl<T: SetFacet + NamedToken, const ADJACENT: bool> DelimiterSlot<()> for SlotV
                 }
             }
             SlotValue::Coord(_) => {
-                if let Some(mut node) = read_token(self, ctx).filter(|node| node.facet() != Some(facet)) {
+                if let Some(mut node) = read_token(self, ctx).filter(|node| node.facet() != Some(crate::utf8::Text::Str(facet))) {
                     node.set_facet(facet.to_owned());
                     node.prepare(ctx)?;
                     *self = SlotValue::Node(node);
@@ -312,8 +342,8 @@ fn interpolates(spec: &DelimiterSpec, opener: &TokenFacts) -> bool {
     spec.gate.is_none_or(|spellings| opener.opaque || opener.gate.as_deref().is_some_and(|gate| spellings.contains(&gate)))
 }
 
-fn rendered(content: &dyn Render, spec: &DelimiterSpec, opener: &TokenFacts, ctx: &RenderContext<'_>) -> Result<Option<String>, RenderError> {
-    let mut out = String::new();
+fn rendered(content: &dyn Render, spec: &DelimiterSpec, opener: &TokenFacts, ctx: &RenderContext<'_>) -> Result<Option<Vec<u8>>, RenderError> {
+    let mut out = Vec::new();
     let admitted = interpolates(spec, opener);
     let probe = LeafProbe { leaves: if admitted { spec.free_text } else { &[] }, excluded: spec.excluded, nested: spec.id, arms: spec.opened, refuses_arms: !admitted };
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(spec.whitespace).with_options(ctx.options).with_sources(ctx.sources).with_leaf_probe(probe);
@@ -358,7 +388,8 @@ pub fn fill<O, Open: DelimiterSlot<O>, Close: DelimiterSlot<O>>(
     if opener.opaque || closer.opaque {
         return Ok(());
     }
-    let text = format!("{rendered}{}", closer.content.as_deref().unwrap_or(""));
+    let mut text = rendered;
+    text.extend_from_slice(closer.content.as_deref().unwrap_or_default().as_bytes());
     let facet = choose(spec, &text, opener.facet.as_deref()).map_err(RenderError::Delimiter)?;
     open.set_facet(overlay, &facet, ctx)?;
     close.set_facet(overlay, &facet, ctx)
@@ -451,7 +482,7 @@ mod tests {
 
     fn shortest_run_by_trial(spec: &DelimiterSpec, content: &str) -> Option<String> {
         let run = spec.run?;
-        (0..=content.chars().count() + 1).map(|n| run.to_string().repeat(n)).find(|facet| fits(spec, content, facet))
+        (0..=content.chars().count() + 1).map(|n| run.to_string().repeat(n)).find(|facet| fits(spec, content.as_bytes(), facet))
     }
 
     #[test]

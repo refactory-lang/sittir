@@ -186,7 +186,7 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     /// # Errors
     ///
     /// What the record's prepare or render refuses.
-    fn render_record(self, root: CellAt, reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<Self::Trivia>, ctx: &RenderContext<'_>) -> Result<String, RenderError>;
+    fn render_record(self, root: CellAt, reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<Self::Trivia>, ctx: &RenderContext<'_>) -> Result<Vec<u8>, RenderError>;
 
     /// Writes the built record `root` names into `w` as a trivia entry in
     /// the side that holds it: prepared into a fresh overlay of its own over
@@ -206,7 +206,7 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     /// # Errors
     ///
     /// What resolving the node's bytes or writing them refuses.
-    fn render_source(self, at: crate::slot::NodeIdOrCoordinate<'_>, ctx: &RenderContext<'_>) -> Result<String, RenderError>;
+    fn render_source(self, at: crate::slot::NodeIdOrCoordinate<'_>, ctx: &RenderContext<'_>) -> Result<Vec<u8>, RenderError>;
 
     /// The storage key of the slot a record of `kind` holds at `word`
     /// (`PrepareRecord::slot_key` of the grammar's node).

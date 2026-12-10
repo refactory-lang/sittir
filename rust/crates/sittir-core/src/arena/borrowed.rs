@@ -73,36 +73,41 @@ pub trait ArenaRead {
         Ok(super::TextRef::kind_of(words[word]))
     }
 
-    /// The text of the pool entry at `entry`, read through its head.
+    /// The bytes of the pool entry at `entry`, read through its head
+    /// (`source::text`).
     ///
     /// # Errors
     ///
     /// What reading the entry refuses (`source::text`).
-    fn entry_text(&self, entry: Address) -> Result<&str, ArenaError> {
+    fn entry_text(&self, entry: Address) -> Result<&[u8], ArenaError> {
         super::source::text(self, entry)
     }
 
-    /// The text the `TextRef` at `at` names (`text_of`).
+    /// The bytes the `TextRef` at `at` names (`text_of`).
     ///
     /// # Errors
     ///
     /// What `text_ref_at` and `text_of` refuse.
-    fn resolve_text(&self, at: Address) -> Result<&str, ArenaError> {
+    fn resolve_text(&self, at: Address) -> Result<&[u8], ArenaError> {
         self.text_of(self.text_ref_at(at)?)
     }
 
-    /// The text `text` names: its entry's whole text, or the bytes of its
+    /// The bytes `text` names: its entry's whole bytes, or those of its
     /// slice. No replacement applies.
     ///
     /// # Errors
     ///
     /// What `entry_text` refuses, and `ArenaError::Malformed` for a slice
-    /// past its entry's end or splitting a character.
-    fn text_of(&self, text: super::TextRef) -> Result<&str, ArenaError> {
+    /// past its entry's end, or starting or ending inside a character's
+    /// bytes.
+    fn text_of(&self, text: super::TextRef) -> Result<&[u8], ArenaError> {
         let whole = self.entry_text(text.entry())?;
         match text {
             super::TextRef::Whole { .. } => Ok(whole),
-            super::TextRef::Slice { offset, len, .. } => offset.checked_add(len).and_then(|end| whole.get(offset as usize..end as usize)).ok_or(ArenaError::Malformed { what: "TextRef slice", word: offset }),
+            super::TextRef::Slice { offset, len, .. } => offset
+                .checked_add(len)
+                .and_then(|end| crate::utf8::span(whole, offset as usize..end as usize))
+                .ok_or(ArenaError::Malformed { what: "TextRef slice", word: offset }),
         }
     }
 

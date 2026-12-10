@@ -113,7 +113,7 @@ impl RunTable {
 #[derive(Clone, Copy)]
 pub struct RunNodes<'t> {
     arena: &'t dyn ArenaRead,
-    text: &'t str,
+    text: &'t [u8],
     table: &'t RunTable,
     shape: super::ReadShape,
 }
@@ -186,7 +186,7 @@ impl<'t> RunNodes<'t> {
     /// What reading the record refuses, and `ArenaError::Malformed` for a
     /// record an `ERROR` holds, whose interior no view names
     /// (`SideRecord::held_by_error`).
-    pub fn holding(arena: &'t dyn ArenaRead, text: &'t str, record: Address, table: &'t RunTable, shape: super::ReadShape) -> Result<Self, ArenaError> {
+    pub fn holding(arena: &'t dyn ArenaRead, text: &'t [u8], record: Address, table: &'t RunTable, shape: super::ReadShape) -> Result<Self, ArenaError> {
         let nodes = Self { arena, text, table, shape };
         nodes.answering(|walk| {
             if walk.side(record)?.held_by_error {
@@ -200,7 +200,7 @@ impl<'t> RunNodes<'t> {
     /// Navigation over `table`, which a navigation of the source rooted
     /// (`holding`).
     #[must_use]
-    pub fn over(arena: &'t dyn ArenaRead, text: &'t str, table: &'t RunTable, shape: super::ReadShape) -> Self {
+    pub fn over(arena: &'t dyn ArenaRead, text: &'t [u8], table: &'t RunTable, shape: super::ReadShape) -> Self {
         Self { arena, text, table, shape }
     }
 
@@ -304,7 +304,7 @@ impl<'t> RunNodes<'t> {
     /// # Errors
     ///
     /// `ArenaError` for a record or run that does not read.
-    pub fn line_starts(&mut self, index: NodeIndex, source: &str) -> Result<Vec<u32>, ArenaError> {
+    pub fn line_starts(&mut self, index: NodeIndex, source: &[u8]) -> Result<Vec<u32>, ArenaError> {
         self.answering(|walk| walk.line_starts(index, source))
     }
 
@@ -1053,7 +1053,7 @@ impl<'a> Walk<'a> {
         }
     }
 
-    fn line_starts(&mut self, index: NodeIndex, source: &str) -> Result<Vec<u32>, ArenaError> {
+    fn line_starts(&mut self, index: NodeIndex, source: &[u8]) -> Result<Vec<u32>, ArenaError> {
         let (shape_of, _) = self.shape;
         let arena = self.arena;
         let met = &self.table.met[index.0 as usize];
@@ -1063,7 +1063,7 @@ impl<'a> Walk<'a> {
         let mut starts = Vec::new();
         let lines = |span: Span, starts: &mut Vec<u32>| {
             let mut from = span.start;
-            while let Some(found) = source.get(Span { start: from, end: span.end }.range()).and_then(|text| text.find('\n')) {
+            while let Some(found) = source.get(Span { start: from, end: span.end }.range()).and_then(|text| text.iter().position(|&byte| byte == b'\n')) {
                 let line = from + crate::types::narrow(found) + 1;
                 if line >= span.end {
                     break;
@@ -1264,7 +1264,7 @@ impl<'a> Walk<'a> {
 }
 
 impl<'t> Nodes<'t> for RunNodes<'t> {
-    fn text(&self) -> &'t str {
+    fn text(&self) -> &'t [u8] {
         self.text
     }
 

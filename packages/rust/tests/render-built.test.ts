@@ -20,7 +20,8 @@ function addon() {
 function arenaEngine() {
 	const native = nativeEngineOf(addon());
 	const format = cellFormatOf(addon());
-	const { arenaRender, renderBuiltLeaf, arenaWords, arenaBytes, arenaTextRefs } = native;
+	const { arenaBytes } = addon();
+	const { arenaRender, renderBuiltLeaf, arenaWords, arenaTextRefs } = native;
 	if (
 		format === undefined ||
 		arenaRender === undefined ||
@@ -37,10 +38,10 @@ function arenaEngine() {
 			chunk.data.set(values);
 			return chunk;
 		},
-		entry: (text: string) => {
-			const encoded = new TextEncoder().encode(text);
+		entry: (text: string | Uint8Array) => {
+			const encoded = typeof text === 'string' ? new TextEncoder().encode(text) : text;
 			const size = (4 + encoded.length + 3) & ~3;
-			const chunk = arenaBytes(size);
+			const chunk = arenaBytes(native.handle, size);
 			const marks = new Uint32Array(chunk.meta.buffer, chunk.meta.byteOffset, 2);
 			const at = marks[1]!;
 			new DataView(chunk.data.buffer, chunk.data.byteOffset).setUint32(at, encoded.length, true);
@@ -57,6 +58,7 @@ function arenaEngine() {
 			return addressOf(chunk.chunk, at, format);
 		},
 		arenaWords,
+		readEntryText: (entry: number) => native.readEntryText!(entry),
 		arenaRender: (address: number) => arenaRender(native.handle, address, false, false),
 		renderBuiltLeaf: (kind: number, text: number) => renderBuiltLeaf(native.handle, kind, text, null, false, false),
 		dispose: () => native.dispose()
@@ -93,6 +95,18 @@ describe('a built arena rendered natively', () => {
 		expect(native.renderBuiltLeaf(TSKindId.Identifier, x)).toBe('x');
 		expect(() => native.renderBuiltLeaf(60000, x)).toThrow(/built leaf kind 60000/);
 		expect(() => native.renderBuiltLeaf(TSKindId.Identifier, x + 64)).toThrow();
+	});
+
+	it('renders a built leaf whose bytes are no UTF-8 with U+FFFD for each bad sequence, and refuses nothing', () => {
+		const native = arenaEngine();
+		const bad = native.textRef(TSKindId.Identifier, native.entry(Uint8Array.of(0x61, 0xff, 0x62, 0xe2, 0x82)));
+		expect(native.renderBuiltLeaf(TSKindId.Identifier, bad)).toBe('a\uFFFDb\uFFFD');
+	});
+
+	it("reads an entry's text natively, with U+FFFD for each bad sequence", () => {
+		const native = arenaEngine();
+		expect(native.readEntryText(native.entry('héllo'))).toBe('héllo');
+		expect(native.readEntryText(native.entry(Uint8Array.of(0x61, 0xff, 0x62, 0xe2, 0x82)))).toBe('a\uFFFDb\uFFFD');
 	});
 
 	it('answers the string chunk an entry was written into while it has room, its written mark past that entry', () => {

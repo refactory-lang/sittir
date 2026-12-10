@@ -10,8 +10,8 @@ use sittir_core::{NodeCoordinate, SlotValue};
 
 struct Sources(HashMap<sittir_core::types::TreeId, Arc<str>>);
 impl SourceTable for Sources {
-    fn source_of(&self, at: sittir_core::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
-        self.0.get(&at.tree()?).map(|source| &**source)
+    fn source_of(&self, at: sittir_core::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+        self.0.get(&at.tree()?).map(|source| source.as_bytes())
     }
 }
 
@@ -167,7 +167,7 @@ const WS: WhitespaceTable = WhitespaceTable { text_of: ws_text, indent: KindId(0
 fn a_sink_writes_a_site_from_the_options_it_holds() {
     let mut opts = at_defaults(two_sites());
     opts.set_arm(SiteId(1), KindId(9));
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
         .with_table(&WS)
         .with_options(&opts);
@@ -175,7 +175,7 @@ fn a_sink_writes_a_site_from_the_options_it_holds() {
     w.site_at(SiteId(1));
     w.text("b").unwrap();
     w.finish().unwrap();
-    assert_eq!(out, "a b");
+    assert_eq!(String::from_utf8_lossy(&out), "a b");
 }
 
 static EDGE_ROWS: &[EdgeSite] = &[EdgeSite { before: Some(SiteId(0)), after: Some(SiteId(1)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] }];
@@ -523,13 +523,13 @@ fn filling_root_edges_keeps_a_side_the_wire_set() {
 
 static ROOT_SPECS: &[SiteSpec] = &[SiteSpec { default_arm: KindId(1), strength: SeamStrength::Cascade }, SiteSpec { default_arm: KindId(3), strength: SeamStrength::Cascade }];
 
-fn root_render(write: impl FnOnce(&mut SpacingWriter<'_, String>)) -> String {
+fn root_render(write: impl FnOnce(&mut SpacingWriter<'_>)) -> String {
     let opts = ResolvedOptions { edges: EDGE_ROWS, edge_rows: EDGE_ROW_OF, ..at_defaults(ROOT_SPECS) };
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&FLANKS).with_options(&opts);
     write(&mut w);
     w.finish().unwrap();
-    out
+    String::from_utf8(out).unwrap()
 }
 
 #[test]

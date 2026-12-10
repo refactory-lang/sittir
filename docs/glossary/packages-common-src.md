@@ -1187,7 +1187,7 @@ What the built arena of a language engine that reads trees as records is made wi
 
 ### `packages/common/src/engine.ts::arenaRecordsOf`
 
-The `ArenaRecords` of a native engine that reads trees as records: its cell format, its chunks and counts, the reads of a read's nodes that stay native, and the bytes a unit of a parsed node spans (`readUnitSpan`), which its cell does not keep. Every side, a built record's or a parsed node's, is read and written by the arena itself, in its chunks (`Arena.writeSide`). An addon without the record codec has none of these, and is refused.
+The `ArenaRecords` of a native engine that reads trees as records: its cell format, its chunks and counts, the reads of a read's nodes that stay native, the bytes a unit of a parsed node spans (`readUnitSpan`), which its cell does not keep, and an entry's text, which native decodes (`readEntryText`). The writable view of a builder's string chunk, which `nativeEngineOf` binds privately when it makes the engine, goes to the arena alone (`grantBuilderBytes`). Every side, a built record's or a parsed node's, is read and written by the arena itself, in its chunks (`Arena.writeSide`). An addon without the record codec has none of these, and is refused.
 
 ### `packages/common/src/engine.ts::saverOf`
 
@@ -1199,7 +1199,7 @@ Bound as `ArenaRecords.parse`, which `Arena.parse` calls; the native hydration p
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readWords`
 
-Bound as `ArenaRecords.read`, and typed as the `ParsedChunk` it answers. Both views, the words (or, for a chunk of a read's sources, the bytes; for a TextRef chunk, its TextRefs' words) and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words, sources or counts. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
+Bound as `ArenaRecords.read`, and typed as the `ParsedChunk` it answers. Its views, a chunk's words (for a TextRef chunk, its TextRefs' words) and its meta, are over native memory, so the arena holds one set per chunk and never copies a read's words or counts. A chunk of a read's sources lends its meta alone: JavaScript never holds a source's bytes, and reads an entry's text through `readEntryText`. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRenderAt`
 
@@ -1249,6 +1249,10 @@ Bound as `ArenaRecords.unitSpan`. A unit a parse kept as its kind alone has no r
 
 Names the function each crossing of releases hands the chunks it freed to. The built arena names its sweep through `ArenaRecords.onFreed` when it is made, one per engine. A crossing that frees nothing calls nothing, and a release that waits calls nothing until it crosses, so a read pays nothing for it. Present only when the addon carries `arenaRelease`.
 
+### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
+
+Bound as `ArenaRecords.entryText`. The addon's `read_entry_text` reads the entry's bytes in place and makes the string from them in one call (`boundary::js_string`): a one-byte string when every byte is ASCII, which V8 copies without decoding, and otherwise the string V8 decodes, so no bytes of a source are ever lent to JavaScript to decode there. Refuses an address naming no entry the arena holds.
+
 ### `packages/common/src/built-arena.ts::Arena::node`
 
 The view of the record at `at` that a child cell names, minted on each call: a read's record's through its parsed position, a built record's with its chunk's words view, as every built view is minted, so the views a slot read returns are the one record-view shape `Arena::liveAt` tests. It is not the handle the record's builder returned; the two are `$equals`.
@@ -1263,7 +1267,7 @@ Sets presence bits in a fresh record's flag word, so a builder's literal offset 
 
 ### `packages/common/src/built-arena.ts::ArenaRecords`
 
-What a built arena is made with, from the engine that owns it: the cell format its records are written in, and the trivia table its records' sides live in, keyed by record address. The arena puts the table on its tree handle (`Arena.tree`), so a built record's sides are read and written where a parsed node's are (`tableAt`), and the native render of a built record finds them in the same store (`arenaRender`).
+What a built arena is made with, from the engine that owns it: the cell format its records are written in, and the trivia table its records' sides live in, keyed by record address. The arena puts the table on its tree handle (`Arena.tree`), so a built record's sides are read and written where a parsed node's are (`tableAt`), and the native render of a built record finds them in the same store (`arenaRender`). The writable view of a builder's string chunk is no member of it: the engine grants it beside them (`grantBuilderBytes`), and only the arena made with them reads the grant.
 
 ### `packages/common/src/built-arena.ts::Arena::attempt`
 
@@ -1307,7 +1311,7 @@ The native parse that leaves a source's records in the built arena and keeps no 
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::read`
 
-A chunk a read wrote, its words (or a sources chunk's bytes) and its count table (`ParsedChunk`), as views over native memory (`NativeEngineLike.readWords`). `undefined` for a chunk no read wrote, which tells the arena the chunk is its builders' (`Arena.parsed`), and for a read's chunk since freed, whose views the arena keeps, detached, so its records answer as released.
+A chunk a read wrote, its words and its count table, or a sources chunk's meta alone (`ParsedChunk`), as views over native memory (`NativeEngineLike.readWords`). `undefined` for a chunk no read wrote, which tells the arena the chunk is its builders' (`Arena.parsed`), and for a read's chunk since freed, whose views the arena keeps, detached, so its records answer as released.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::textRefs`
 
@@ -1315,11 +1319,11 @@ Opens a `TextRef` chunk for the arena's builders to write whole `TextRef`s into 
 
 ### `packages/common/src/built-arena.ts::ParsedRecords`
 
-What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, which the arena keeps the source's text by (`SourceText`), the address of the read's own side record, which it keeps the root and the error regions by, and the source's error regions.
+What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, which the arena keeps the source's text by (`SourceText`), the bytes its text takes (`length`), which every span of it is checked against, the address of the read's own side record, which it keeps the root and the error regions by, and the source's error regions.
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 
-A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, `bytes`, the bytes of a chunk of its sources, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a link record or side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
+A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk. A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a link record or side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
 
 ### `packages/common/src/built-arena.ts::Arena::adopt`
 
@@ -1339,7 +1343,7 @@ Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`)
 
 ### `packages/common/src/built-arena.ts::Arena::textOf`
 
-The text a TextRef names, its pool entry's whole text or its slice of it, read from the arena's views with no native call: the one path TypeScript resolves a leaf's, a captured text's and a composite's text by, as Rust's `ArenaRead::resolve_text` does. It trusts its address to start a TextRef: only the engine's writer hands one out, and Rust's resolver refuses an address inside a TextRef under `read-debug-checks`. The entry's text comes through its `SourceText`, one per pool entry, and a slice through `spanText`, which refuses a slice past the entry's end; like `readText`, it does not refuse a slice that splits a character, which Rust's resolver does. Its views of a TextRef chunk are kept apart from a read's record chunks (`TextRefChunk`), and a freed chunk's view refuses as released. The two resolvers read one shared fixture, `text-resolution.json`, which a Rust test writes and resolves.
+The text a TextRef names, its pool entry's whole text or its slice of it, read from the arena's views, its entry's whole text crossing once for an entry the arena keeps no string of (`ArenaRecords.entryText`): the one path TypeScript resolves a leaf's, a captured text's and a composite's text by, as Rust's `ArenaRead::resolve_text` does. It trusts its address to start a TextRef: only the engine's writer hands one out, and Rust's resolver refuses an address inside a TextRef under `read-debug-checks`. The entry's text comes through its `SourceText`, one per pool entry, and a slice through `spanText`, which refuses a slice past the entry's end; like `readText`, it does not refuse a slice that splits a character, which Rust's resolver does. Its views of a TextRef chunk are kept apart from a read's record chunks (`TextRefChunk`), and a freed chunk's view refuses as released. The two resolvers read one shared fixture, `text-resolution.json`, which a Rust test writes and resolves.
 
 ### `packages/common/src/built-arena.ts::Arena::textRefs`
 
@@ -1437,7 +1441,7 @@ Writes a count into its word of a built record that an edit is patching. A count
 
 ### `packages/common/src/built-arena.ts::SourceText`
 
-One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or decodes the entry's bytes once for a source read with no string, and notes whether it is ASCII (`table` `null`). A source that is not ASCII gets its `ByteIndexTable` at its first slice (`spanText`), so a text only ever read whole never builds one. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: the read's own side record holds a count of it and every record the read left holds a count of that side record, so the source's chunk is freed only after every record of the read is released, which a leaf's release check refuses first, and a read past it finds the source's bytes gone (`#wholeText`).
+One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and the bytes the source takes, from the parse's answer (`ParsedRecords.length`), and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or, for an entry the arena keeps no string of, the text native decodes from it (`ArenaRecords.entryText`), and notes whether it is ASCII (`table` `null`): a builder's entry by the length its head holds, and a read's source with no string by its table, built then, whose last delta gives its length. A source that is not ASCII otherwise gets its `ByteIndexTable` at its first slice (`spanText`), so a text only ever read whole never builds one. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: the read's own side record holds a count of it and every record the read left holds a count of that side record, so the source's chunk is freed only after every record of the read is released, which a leaf's release check refuses first, and a read past it finds the source's chunk gone (`#entryChunk`).
 
 ### `packages/common/src/built-arena.ts::Arena::liveWords`
 
@@ -1502,6 +1506,18 @@ The place row of a slot held in a cell, `[word, run, storageKey]`: the cell's wo
 ### `packages/common/src/built-arena.ts::isCellPlace`
 
 Whether a place row is a cell's (`CellPlaceRow`): three long and not the side row. The finders that look a slot up by word or storage key take only cell rows through it.
+
+### `packages/common/src/built-arena.ts::grantBuilderBytes`
+
+Gives `records` the writable view of a builder's string chunk (`arenaBytes`), kept in a map private to this module and keyed by the records object itself, and answers `records`. Only the `Arena` constructor reads the grant, so the arena made with those records holds the only writable view of a builder's text, and its encoder (`TextEncoder.encodeInto`) is the only writer: a builder's entry is UTF-8 by construction, and neither side checks it. Native still reads any byte it holds without undefined behaviour, a sequence that is not UTF-8 read as U+FFFD (`readEntryText`). `arenaRecordsOf` grants the view it bound privately when the engine was made; the view is on no public member of the engine, of `ArenaRecords` or of the arena (`Arena.chunks` answers words alone). The raw addon's `arenaBytes` stays callable by anything holding the addon, which tests that write bytes directly use.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::entryText`
+
+The whole text of the entry at `entry`, a read's or a builder's, as one string native makes from its bytes (`NativeEngineLike.readEntryText`): V8's decode is the only one, and a sequence that is not UTF-8 reads as U+FFFD. The arena calls it once per entry it keeps no string of, the first time the entry's text is read (`#wholeText`), and keeps the answer on its `SourceText`; a parse's source, whose caller's string the arena keeps, never crosses.
+
+### `packages/common/src/built-arena.ts::holdsTextRefs`
+
+Whether a chunk a read wrote is a TextRef chunk, as a type guard. A chunk of a read's sources answers its meta alone, a type every other form of `ParsedChunk` extends, so a union of them reduces to it wherever TypeScript reduces a union (a conditional's result, for one), and an `in` test on the reduced type cannot narrow to `TextRefChunk`; the guard narrows either way.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
@@ -2072,6 +2088,10 @@ A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafM
 ### `packages/common/src/record-cell.ts::TextRefFormat`
 
 A TextRef head's split and its two reserved length values, as `cellFormatOf` reads them from the addon's `TEXT_REF_LENGTH_BITS`, `TEXT_REF_WHOLE` and `TEXT_REF_EXTENDED` (napi consts over `arena::text_ref`): the head is `kind | length`, the length field `lengthBits` wide; a whole string's length field is `whole`, and an extended slice's is `extended`.
+
+### `packages/common/src/record-cell.ts::sideFieldWords`
+
+The words one field of a side record takes at `at`: a fixed field its format's count, and a span field the words of the TextRef that starts there (`textRefWords`), a whole TextRef or a slice, read from its head word. `sideFieldOffset` sums it over the fields ahead of the one it finds. Refuses a span field whose head lies past `words`.
 
 ### `packages/common/src/text-ref.ts::TextRefFields`
 

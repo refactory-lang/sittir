@@ -185,7 +185,7 @@ fn placed_records<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: &mut 
 /// (`trivia_table::walk`) and its entries, each an extra or an `ERROR` taken
 /// whole. In source order, each offset once.
 #[must_use]
-pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &str) -> Vec<u32> {
+pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Vec<u32> {
     let walk = crate::trivia_table::walk(nodes, index, source);
     let mut spans: Vec<(u32, u32)> = walk.tokens.iter().map(|token| (token.start, token.end)).collect();
     spans.extend(walk.entries.iter().map(|&entry| walk.span(entry)));
@@ -197,7 +197,7 @@ pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, so
             starts.push(start);
         }
         let mut at = start;
-        while let Some(found) = source.get(Span { start: at, end }.range()).and_then(|text| text.find('\n')) {
+        while let Some(found) = source.get(Span { start: at, end }.range()).and_then(|text| text.iter().position(|&byte| byte == b'\n')) {
             let line = at + crate::types::narrow(found) + 1;
             if line >= end {
                 break;
@@ -206,7 +206,7 @@ pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, so
             at = line;
         }
         if end > start {
-            previous_end = source.as_bytes().get(end as usize - 1).filter(|byte| **byte == b'\n').map(|_| end);
+            previous_end = source.get(end as usize - 1).filter(|byte| **byte == b'\n').map(|_| end);
         }
     }
     starts.dedup();
@@ -412,8 +412,9 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// The grammar the source was parsed with.
     fn grammar(&self) -> G;
 
-    /// The source text.
-    fn source(&self) -> &str;
+    /// The source's text, as its read wrote it and as the backer holds it
+    /// (`utf8::Text`): a parsed tree's `str`, or a source entry's bytes.
+    fn source(&self) -> crate::utf8::Text<'_>;
 
     /// Whether the source spells every line break `\n`, holding no `\r`
     /// (`SourceTable::breaks_spelled_lf`).
@@ -560,7 +561,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
 
     /// The text a unit of `kind` writes, for a backer whose units hold no
     /// bytes of the source; none for any other.
-    fn unit_text(&self, kind: KindId) -> Option<String> {
+    fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
         let _ = kind;
         None
     }
@@ -602,7 +603,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     fn lines(&self) -> &crate::points::LineTable {
         self.caches().lines.get_or_init(|| {
             self.grew();
-            if Self::KEEPS_BLANK_ROWS { crate::points::LineTable::with_blank_rows(self.source()) } else { crate::points::LineTable::new(self.source()) }
+            if Self::KEEPS_BLANK_ROWS { crate::points::LineTable::with_blank_rows(self.source().as_bytes()) } else { crate::points::LineTable::new(self.source().as_bytes()) }
         })
     }
 
@@ -630,7 +631,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
 
     fn error_at(&self, error: &Kid, ctx: &crate::read::ReadCtx<'_>) -> Option<crate::ErrorRead> {
         let span = ctx.span_at(error.index, error.span());
-        let text = self.source()[span.range()].to_owned();
+        let text = self.source().slice(span.range()).owned();
         Some(crate::ErrorRead { text, kind: Some(ctx.stamped_kind(error.grammar, error.display)), at: self.error_origin(error, ctx)? })
     }
 
@@ -775,7 +776,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let router = |at: &Kid| self.grammar().router(at.grammar, at.display);
         let delimiter = |nodes: &mut dyn Nodes<'_>, at: &Kid| self.grammar().delimiter(nodes, at);
         let unit_text = |kind: KindId| self.unit_text(kind);
-        let query = crate::query::QueryCtx { source: self.source(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text };
+        let query = crate::query::QueryCtx { source: self.source().as_bytes(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text };
         let mut nodes = self.nodes();
         addresses
             .iter()
@@ -832,7 +833,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let router = |at: &Kid| self.grammar().router(at.grammar, at.display);
         let delimiter = |nodes: &mut dyn Nodes<'_>, at: &Kid| self.grammar().delimiter(nodes, at);
         let unit_text = |kind: KindId| self.unit_text(kind);
-        let query = crate::query::QueryCtx { source: self.source(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text };
+        let query = crate::query::QueryCtx { source: self.source().as_bytes(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text };
         let surface = self.grammar().surface_kinds();
         let options = self.options();
         let own_text = |at: &Kid| options.kind_has(stamp(at), crate::options::KindFlags::OWN_TEXT);
@@ -907,11 +908,11 @@ pub trait Backing<G: EngineGrammar>: Sized {
         error_regions(&mut self.nodes())
     }
 
-    /// The text `span` covers in the source, or `None` when it is not a
-    /// span of the source: past its end, reversed, or splitting a character.
+    /// The bytes `span` covers in the source, or `None` when it is not a
+    /// character range of the source (`utf8::span`).
     #[must_use]
-    fn text(&self, span: crate::types::Span) -> Option<&str> {
-        self.source().get(span.range())
+    fn text(&self, span: crate::types::Span) -> Option<&[u8]> {
+        crate::utf8::span(self.source().as_bytes(), span.range())
     }
 
     /// The work the tree's layout reads have done so far.
@@ -944,9 +945,9 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// The whitespace member a run reads as: among the grammar's layout kinds
     /// whose text holds a line break when the run holds one, and none when it
     /// does not, the one of its seam rank (`classify_whitespace`).
-    fn layout_kind(&self, run: &str) -> Option<KindId> {
+    fn layout_kind(&self, run: &[u8]) -> Option<KindId> {
         let (table, kinds) = self.grammar().whitespace();
-        let breaks = run.contains('\n');
+        let breaks = run.contains(&b'\n');
         let class: Vec<KindId> = kinds.iter().copied().filter(|&kind| (table.text_of)(kind).contains('\n') == breaks).collect();
         crate::classify::classify_whitespace(run, &class, table)
     }
@@ -1039,8 +1040,8 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
         self.grammar
     }
 
-    fn source(&self) -> &str {
-        &self.source
+    fn source(&self) -> crate::utf8::Text<'_> {
+        crate::utf8::Text::Str(&self.source)
     }
 
     fn breaks_lf(&self) -> bool {
@@ -1208,16 +1209,16 @@ pub struct Records<'a, G: EngineGrammar> {
     /// starts and its list of replaced ranges, and which each of its records
     /// names.
     read: crate::arena::Address,
-    text: &'a str,
+    text: &'a [u8],
     breaks_lf: bool,
     caches: ReadCaches,
     options: &'a ResolvedOptions,
     store: TriviaStore<G::Trivia>,
     work: crate::layout::LayoutWorkCounter,
     /// Renders a unit of a kind on its own.
-    render_unit: fn(&Self, KindId) -> Option<String>,
+    render_unit: fn(&Self, KindId) -> Option<Vec<u8>>,
     /// The text of each unit kind the call asked about.
-    unit_texts: PerCall<HashMap<KindId, Option<String>, crate::heap::IndexState>>,
+    unit_texts: PerCall<HashMap<KindId, Option<Vec<u8>>, crate::heap::IndexState>>,
     /// The read's list of replaced ranges, read on the call's first ask
     /// (`Backing::replaced_list`).
     replaced: std::cell::OnceCell<crate::arena::CellWord>,
@@ -1277,8 +1278,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         self.grammar
     }
 
-    fn source(&self) -> &str {
-        self.text
+    fn source(&self) -> crate::utf8::Text<'_> {
+        crate::utf8::Text::Bytes(self.text)
     }
 
     fn breaks_lf(&self) -> bool {
@@ -1449,7 +1450,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         Some(self)
     }
 
-    fn unit_text(&self, kind: KindId) -> Option<String> {
+    fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
         self.unit_texts.with(|texts| texts.entry(kind).or_insert_with(|| (self.render_unit)(self, kind)).clone())
     }
 
@@ -1533,10 +1534,10 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     }
 
     /// A unit of `kind` rendered on its own: its kind's text.
-    fn rendered_unit(&self, kind: KindId) -> Option<String> {
+    fn rendered_unit(&self, kind: KindId) -> Option<Vec<u8>> {
         struct NoSources;
         impl SourceTable for NoSources {
-            fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
+            fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
                 None
             }
         }
@@ -1890,7 +1891,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// through.
     #[must_use]
     pub fn tree_nodes(&self) -> TreeNodes<'_> {
-        TreeNodes::new(self.tree(), &self.source, &self.work)
+        TreeNodes::new(self.tree(), self.source.as_bytes(), &self.work)
     }
 }
 
@@ -2294,7 +2295,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             let routed = if tree.lines().holds_blank_line(at.span()) == Some(false) { None } else { tree.grammar().slot_routes(&mut self.nodes, &at) };
             if let Some(routed) = routed {
                 self.apart.extend(routed.children.iter().map(|child| (child.index, None)));
-                for (item, kind) in crate::list_slots::list_items(&routed, tree.source()) {
+                for (item, kind) in crate::list_slots::list_items(&routed, tree.source().as_bytes()) {
                     let mut at = item;
                     while let Some(inner) = self.edge_item(at, TriviaSide::Trailing) {
                         self.apart.entry(at).or_insert(None);
@@ -2336,7 +2337,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             .iter()
             .filter_map(|&assigned| {
                 let kid = self.kid(assigned.index())?;
-                let (before, after) = crate::trivia_table::line_breaks_beside(tree.source(), kid.span(), kid.grammar);
+                let (before, after) = crate::trivia_table::line_breaks_beside(tree.source().as_bytes(), kid.span(), kid.grammar);
                 let breaks = (before, crate::trivia_table::beyond_own_break(after, tree.options().ends_line(kid.grammar)));
                 if let crate::trivia_table::Assigned::Error(_) = assigned {
                     let text = TriviaText::of_source(kid.grammar, tree.source(), kid.span(), None);
@@ -2615,7 +2616,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     }
 
     fn line_node(&mut self, holder: Kid, node: Kid) -> NodeIndex {
-        let line = crate::types::narrow(self.tree.source()[..node.start as usize].rfind('\n').map_or(0, |at| at + 1));
+        let line = crate::types::narrow(self.tree.source().as_bytes()[..node.start as usize].iter().rposition(|&byte| byte == b'\n').map_or(0, |at| at + 1));
         let tree = self.tree;
         let mut at = holder;
         while at.index != node.index && at.start < line {
@@ -2652,16 +2653,16 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// What `SourceTable::for_each_descendant` answers for the node at
     /// `index`: each node of its subtree in preorder, below a node `visit`
     /// refuses none.
-    fn for_each_descendant(&mut self, index: NodeIndex, visit: &mut dyn FnMut(KindId, &str) -> bool) {
+    fn for_each_descendant(&mut self, index: NodeIndex, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         if self.kid(index).is_none() {
             return;
         }
-        let source = self.tree.source();
+        let source = self.tree.source().as_bytes();
         self.nodes.walk(index, &mut |step, kid| {
             if step == Step::Leave {
                 return Visit::Pass;
             }
-            if visit(kid.grammar, source.get(kid.span().range()).unwrap_or("")) {
+            if visit(kid.grammar, source.get(kid.span().range()).unwrap_or_default()) {
                 Visit::Enter
             } else {
                 Visit::Pass
@@ -2675,9 +2676,9 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         self.kid(index)?;
         #[cfg(feature = "arena")]
         if let Navigation::Runs(runs) = &mut self.nodes {
-            return runs.line_starts(index, self.tree.source()).ok();
+            return runs.line_starts(index, self.tree.source().as_bytes()).ok();
         }
-        Some(line_starts_inside_tokens(&mut self.nodes, index, self.tree.source()))
+        Some(line_starts_inside_tokens(&mut self.nodes, index, self.tree.source().as_bytes()))
     }
 
     /// What `SourceTable::list_delimiter` answers: the delimiter of the node
@@ -2857,9 +2858,9 @@ fn frames_of<T: crate::trivia::TriviaItem>(levels: Vec<[Vec<SideEntry<T>>; 3]>) 
 /// One source as a render's source table: the nodes it holds resolve, any
 /// other's do not.
 impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
-    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
+    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
         let tree = self.tree();
-        tree.holds(at).then_some(tree.source())
+        tree.holds(at).then_some(tree.source().as_bytes())
     }
 
     fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -2872,7 +2873,7 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
         lookups.kid(named.index).map(|kid| kid.grammar)
     }
 
-    fn for_each_descendant(&self, at: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &str) -> bool) {
+    fn for_each_descendant(&self, at: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         if let Some((mut lookups, named)) = self.own(at) {
             lookups.for_each_descendant(named.index, visit);
         }
@@ -3168,7 +3169,7 @@ impl<G: EngineGrammar> Engine<G> {
         })?;
         let root = tree.root_node();
         let work = crate::layout::LayoutWorkCounter::default();
-        let errors = error_regions(&mut TreeNodes::new(&tree, source, &work));
+        let errors = error_regions(&mut TreeNodes::new(&tree, source.as_bytes(), &work));
         let grammar = self.grammar;
         let mut built = self.written.built_mut();
         let entry = built.intern(source).map_err(|refusal| refusal.to_string())?;
@@ -3178,7 +3179,7 @@ impl<G: EngineGrammar> Engine<G> {
             Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
         };
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
-        let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
+        let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
         let root = if root.is_error() {
             let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), &mut writer) {
                 Ok(root) => root,
@@ -3227,7 +3228,7 @@ impl<G: EngineGrammar> Engine<G> {
         let kinds = self.grammar.surface_kinds();
         let answer = match root {
             Some(root) => self
-                .read_node(root, |parsed, at| crate::arena::runs_agree::<G, N>(parsed, at, &mut TreeNodes::new(&tree, source, &work), kinds))
+                .read_node(root, |parsed, at| crate::arena::runs_agree::<G, N>(parsed, at, &mut TreeNodes::new(&tree, source.as_bytes(), &work), kinds))
                 .map_err(|refusal| refusal.to_string())?
                 .ok_or("the read left no record at its root")?,
             None => Ok(crate::arena::BackerParity::default()),
@@ -3421,7 +3422,7 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
     fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::arena::ArenaRead;
         if self.built.read_record(record.at) && G::shape(record.kind).is_none() {
-            let unread = || -> Result<&str, crate::arena::ArenaError> {
+            let unread = || -> Result<&[u8], crate::arena::ArenaError> {
                 let span = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, record.at)?)?.at.ok_or(crate::arena::ArenaError::Malformed { what: "parsed record span", word: record.at.0 })?;
                 self.built.text_of(span)
             };
@@ -3574,8 +3575,8 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         self.trees.record_root(id)
     }
 
-    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
-        Some(self.holding(at)?.source())
+    fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+        Some(self.holding(at)?.source().as_bytes())
     }
 
     fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -3586,7 +3587,7 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         self.seating(at).and_then(|seating| seating.kind_of(at)).or_else(|| self.trees.built_kind(at))
     }
 
-    fn for_each_descendant(&self, at: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &str) -> bool) {
+    fn for_each_descendant(&self, at: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         if let Some(seating) = self.seating(at) {
             seating.for_each_descendant(at, visit);
         }
@@ -3897,7 +3898,7 @@ mod tests {
         let y = source.find("  y").unwrap();
         let close = source.find("*/").unwrap();
         let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source, &work), NodeIndex::ROOT, source), vec![crate::types::narrow(b), crate::types::narrow(y), crate::types::narrow(close)]);
+        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes()), vec![crate::types::narrow(b), crate::types::narrow(y), crate::types::narrow(close)]);
     }
 
     #[test]
@@ -3905,7 +3906,7 @@ mod tests {
         let source = "fn f() {\n    g();\n    // c\n    h();\n}\n// d\nfn i() {}\n";
         let tree = rust_tree(source);
         let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source, &work), NodeIndex::ROOT, source), Vec::<u32>::new());
+        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes()), Vec::<u32>::new());
     }
 
     const FNS: &str = "fn a() {}\nmod m { fn b() -> u8 { 0 } fn _c() {} }\nfn _d() { fn e() {} }\n";
@@ -3974,7 +3975,7 @@ mod tests {
         found
             .iter()
             .map(|item| match item {
-                QueryItem::Node(coord) => tree.source()[coord.span.range()].lines().next().unwrap_or("").to_string(),
+                QueryItem::Node(coord) => tree.source().slice(coord.span.range()).owned().lines().next().unwrap_or("").to_owned(),
                 QueryItem::Unit(kind) => format!("#{kind:?}"),
             })
             .collect()
@@ -4391,12 +4392,12 @@ mod tests {
         let sources = ReadSources::new(&trees);
         let scans = || crate::line_endings::SCANS.with(std::cell::Cell::get);
         let before = scans();
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut out, crate::spacing::WordMatcher::default_ident()).with_sources(&sources);
         crate::render::Render::render(&SlotValue::<TestTrivia>::Coord(root), &mut w).expect("a render");
         w.finish().expect("a finished render");
         drop(w);
-        (out, scans() - before)
+        (String::from_utf8(out).unwrap(), scans() - before)
     }
 
     #[test]
@@ -4475,7 +4476,7 @@ mod tests {
         let trees = table(tree);
         let sources = ReadSources::new(&trees);
         let mut read = None;
-        assert!(sources.read_node(&at(id, NodeIndex::ROOT), &mut |cursor, ctx| read = Some(format!("{}: {}", cursor.node().kind(), ctx.text(&cursor.node())))));
+        assert!(sources.read_node(&at(id, NodeIndex::ROOT), &mut |cursor, ctx| read = Some(format!("{}: {}", cursor.node().kind(), ctx.text(&cursor.node()).owned()))));
         assert_eq!(read.as_deref(), Some("source_file: fn f() {}\n"));
         assert!(!sources.read_node(&at(TreeId(id.0 + 1), NodeIndex::ROOT), &mut |_, _| {}), "no tree");
         assert!(!sources.read_node(&at(id, past), &mut |_, _| {}), "no node");

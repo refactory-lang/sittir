@@ -688,8 +688,8 @@ impl Span {
     /// The bytes of the whole of `source`, which tree-sitter parsed and so
     /// spans in `u32` offsets.
     #[must_use]
-    pub fn whole(source: &str) -> Self {
-        Self { start: 0, end: narrow(source.len()) }
+    pub fn whole(source: impl AsRef<[u8]>) -> Self {
+        Self { start: 0, end: narrow(source.as_ref().len()) }
     }
 
     /// The span as a range that slices its source.

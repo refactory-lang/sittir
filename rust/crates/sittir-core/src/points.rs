@@ -165,10 +165,10 @@ pub fn blank_row_scans() -> u64 {
 impl BlankRows {
     /// The blank rows of `source`, found in one scan of it, which this
     /// thread counts (`blank_row_scans`).
-    fn of(source: &str) -> Self {
+    fn of(source: &[u8]) -> Self {
         BLANK_ROW_SCANS.with(|scans| scans.set(scans.get() + 1));
         let (mut rows, mut row, mut blank_so_far) = (Vec::new(), 0u32, false);
-        for byte in source.bytes() {
+        for &byte in source {
             if byte == b'\n' {
                 if blank_so_far {
                     rows.push(row);
@@ -186,15 +186,15 @@ impl BlankRows {
 impl LineTable {
     /// The row starts of `source`.
     #[must_use]
-    pub fn new(source: &str) -> Self {
+    pub fn new(source: &[u8]) -> Self {
         let mut starts = vec![0];
-        starts.extend((1u32..).zip(source.bytes()).filter(|&(_, byte)| byte == b'\n').map(|(past, _)| past));
+        starts.extend((1u32..).zip(source.iter().copied()).filter(|&(_, byte)| byte == b'\n').map(|(past, _)| past));
         Self { starts, len: crate::types::Span::whole(source).end, blank: None }
     }
 
     /// The row starts of `source` and its blank rows, kept with them.
     #[must_use]
-    pub fn with_blank_rows(source: &str) -> Self {
+    pub fn with_blank_rows(source: &[u8]) -> Self {
         Self { blank: Some(BlankRows::of(source)), ..Self::new(source) }
     }
 
@@ -263,7 +263,7 @@ mod tests {
     #[test]
     fn line_table_counts_rows_by_line_feed_only() {
         let src = "é = 1;\nfoo\r\nbar";
-        let lines = LineTable::new(src);
+        let lines = LineTable::new(src.as_bytes());
         assert_eq!(lines.point(0), Some(p(0, 0)));
         assert_eq!(lines.point(2), Some(p(0, 2))); // after the two-byte 'é'
         assert_eq!(lines.point(8), Some(p(1, 0)));
@@ -277,13 +277,13 @@ mod tests {
     #[test]
     fn the_source_end_is_a_point_and_past_it_is_not() {
         let src = "ab\ncd";
-        let lines = LineTable::new(src);
+        let lines = LineTable::new(src.as_bytes());
         assert_eq!(lines.point(5), Some(p(1, 2)));
         assert_eq!(lines.point(6), None);
         assert_eq!(lines.byte(p(1, 2)), Some(5));
         assert_eq!(lines.byte(p(1, 3)), None);
         assert_eq!(lines.byte(p(2, 0)), None);
-        let trailing = LineTable::new("ab\n");
+        let trailing = LineTable::new(b"ab\n");
         assert_eq!(trailing.point(3), Some(p(1, 0)));
         assert_eq!(trailing.byte(p(1, 0)), Some(3));
     }
@@ -291,7 +291,7 @@ mod tests {
     #[test]
     fn a_span_holds_a_blank_line_only_where_two_breaks_meet_inside_it_with_only_blanks_between() {
         let span = |start, end| crate::types::Span { start, end };
-        let holds = |source: &str, span: crate::types::Span| LineTable::with_blank_rows(source).holds_blank_line(span) == Some(true);
+        let holds = |source: &str, span: crate::types::Span| LineTable::with_blank_rows(source.as_bytes()).holds_blank_line(span) == Some(true);
         for source in ["a\n\nb", "a\n \t\r\n b", "a # t\n\nb", "a(); /* m\n\nn */\nb();", "\n\n"] {
             assert!(holds(source, crate::types::Span::whole(source)), "{source:?}");
         }
@@ -308,14 +308,14 @@ mod tests {
 
     #[test]
     fn a_column_past_the_offset_width_names_no_byte() {
-        let lines = LineTable::new("\na");
+        let lines = LineTable::new(b"\na");
         assert_eq!(lines.byte(p(1, u32::MAX)), None);
     }
 
     #[test]
     fn point_and_byte_invert_each_other_over_a_source() {
         let src = "fn f() {\n    x\n}\n";
-        let lines = LineTable::new(src);
+        let lines = LineTable::new(src.as_bytes());
         for byte in 0..=crate::types::Span::whole(src).end {
             let point = lines.point(byte).unwrap();
             assert_eq!(lines.byte(point), Some(byte), "byte {byte}");

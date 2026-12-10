@@ -732,7 +732,7 @@ mod tests {
             let mut words = vec![0; text.words() as usize];
             text.write(&mut words);
             assert_eq!(words, fixture_numbers::<u32>(entry, "textRef"), "{entry}");
-            assert_eq!(image.resolve_text(at), Ok(entry["string"].as_str().expect("a string")), "{entry}");
+            assert_eq!(image.resolve_text(at), Ok(entry["string"].as_str().expect("a string").as_bytes()), "{entry}");
         }
         let forms: std::collections::BTreeSet<&str> = cells.iter().map(|entry| entry["form"].as_str().expect("a form")).collect();
         assert_eq!(forms, ["absent", "child", "leaf", "text", "unit"].into(), "the fixture holds every form");

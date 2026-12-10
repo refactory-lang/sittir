@@ -170,9 +170,9 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
         (Role::Slot(slot), Shape::Text) => {
             let (_, shape) = shape_of(slot)?;
             ViewField {
-                member: quote!(#name: &'a str,),
+                member: quote!(#name: &'a [u8],),
                 init: quote!(#name: ctx.cell_text(ctx.slot_cell(words, at, #shape)?)?,),
-                accessor: quote!(fn #name(&self) -> &str { self.#name }),
+                accessor: quote!(fn #name(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.#name) }),
             }
         }
         (Role::Slot(slot), Shape::OptionalText) => {
@@ -180,23 +180,23 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
             let stored = quote! {
                 match ctx.slot_cell(words, at, #shape)? {
                     ::sittir_core::arena::Cell::Absent => ::core::option::Option::None,
-                    cell => ::core::option::Option::Some(ctx.cell_text(cell)?),
+                    cell => ::core::option::Option::Some(::sittir_core::utf8::Text::Bytes(ctx.cell_text(cell)?)),
                 }
             };
             let read = if facet == Some(name) {
                 quote!(match site.map_or_else(|| ctx.prepared().root_facet(), |site| ctx.prepared().facet(site)) {
-                    ::core::option::Option::Some(filled) => ::core::option::Option::Some(filled),
+                    ::core::option::Option::Some(filled) => ::core::option::Option::Some(::sittir_core::utf8::Text::Str(filled)),
                     ::core::option::Option::None => #stored,
                 })
             } else {
                 stored
             };
             ViewField {
-                member: quote!(#name: ::core::option::Option<&'a str>,),
+                member: quote!(#name: ::core::option::Option<::sittir_core::utf8::Text<'a>>,),
                 init: quote! {
                     #name: #read,
                 },
-                accessor: quote!(fn #name(&self) -> ::core::option::Option<&str> { self.#name }),
+                accessor: quote!(fn #name(&self) -> ::core::option::Option<::sittir_core::utf8::Text<'_>> { self.#name }),
             }
         }
         (Role::Slot(slot), Shape::Value) if slot.cell.count => {
@@ -294,7 +294,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
     for field in fields {
         if text_leaf && matches!(field.role, Role::Text) {
             let name = field.ident;
-            parts.push(ViewField { member: quote!(#name: &'a str,), init: TokenStream::new(), accessor: quote!(fn #name(&self) -> &str { self.#name }) });
+            parts.push(ViewField { member: quote!(#name: &'a [u8],), init: TokenStream::new(), accessor: quote!(fn #name(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.#name) }) });
             continue;
         }
         if attrs.content_list && attrs.content.as_ref() == Some(field.ident) {
@@ -921,7 +921,7 @@ mod tests {
         })
         .expect("expands");
         assert!(has(&out, r#"whole: ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, run: false, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)?,"#));
-        assert!(has(&out, "::sittir_core::arena::Cell::Absent => ::core::option::Option::None, cell => ::core::option::Option::Some(ctx.cell_text(cell)?),"));
+        assert!(has(&out, "::sittir_core::arena::Cell::Absent => ::core::option::Option::None, cell => ::core::option::Option::Some(::sittir_core::utf8::Text::Bytes(ctx.cell_text(cell)?)),"));
         assert!(!has(&out, "__words: &'a [u32]"));
     }
 
@@ -946,7 +946,7 @@ mod tests {
         assert!(has(&out, "::sittir_core::arena::Cell::ReadLeaf { kind, at: record, name, span, changed } if (kind == kind::IDENTIFIER) =>"));
         assert!(has(&out, "text: ctx.linked(name)?.source_text(span)?,"));
         assert!(has(&out, "text: ctx.text(text)?,"));
-        assert!(has(&out, "fn text(&self) -> &str { self.text }"));
+        assert!(has(&out, "fn text(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.text) }"));
     }
 
     #[test]

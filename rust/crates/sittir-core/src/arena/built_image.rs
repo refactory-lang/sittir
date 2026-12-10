@@ -53,9 +53,10 @@ impl BuiltImage {
 
     /// The pool entry of `text`: its length word, then its bytes padded to
     /// a word.
-    pub(crate) fn entry(&mut self, text: &str) -> Address {
+    pub(crate) fn entry(&mut self, text: impl AsRef<[u8]>) -> Address {
+        let text = text.as_ref();
         let mut bytes = u32::try_from(text.len()).expect("a text length").to_le_bytes().to_vec();
-        bytes.extend_from_slice(text.as_bytes());
+        bytes.extend_from_slice(text);
         bytes.resize(bytes.len().next_multiple_of(4), 0);
         let n = self.chunks.len() - 1;
         if let Some(Some(ImageChunk::Bytes(last))) = self.chunks.last_mut() {

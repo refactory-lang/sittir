@@ -587,7 +587,7 @@ fn edge_item<T, N: PrepareRecord<T>>(prep: &RecordPrep<'_, T>, item: Item) -> Ed
 /// whitespace, so the item is the source between its outer whitespace.
 fn unit_edge<T>(prep: &RecordPrep<'_, T>, node: NodeId) -> EdgeItem<'static> {
     let Some(source) = prep.sources.source_of(NodeIdOrCoordinate::of(node)) else { return EdgeItem::Rebuilt };
-    let span = crate::types::Span { start: crate::types::narrow(source.len() - source.trim_start().len()), end: crate::types::narrow(source.trim_end().len()) };
+    let span = crate::types::Span { start: crate::types::narrow(source.len() - crate::utf8::trim_start(source).len()), end: crate::types::narrow(crate::utf8::trim_end(source).len()) };
     EdgeItem::Bytes { node: crate::slot::NodeIdOrOwnedCoordinate::NodeId(node), span }
 }
 
@@ -908,7 +908,7 @@ mod tests {
     struct NoSources;
 
     impl SourceTable for NoSources {
-        fn source_of(&self, _: NodeIdOrCoordinate<'_>) -> Option<&str> { None }
+        fn source_of(&self, _: NodeIdOrCoordinate<'_>) -> Option<&[u8]> { None }
     }
 
     #[test]
