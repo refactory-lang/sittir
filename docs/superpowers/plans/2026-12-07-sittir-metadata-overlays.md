@@ -472,7 +472,7 @@ rule.metadata;
 
 ### Task 11: The split moved, and changed nothing
 
-**Status:** done 2026-12-09, over all eight grammars. Every exported declaration appears once; `Ir` is identical once each `Overlay.Group` is expanded; `buildTable` differs only in line wrapping; the tables and `ir` modules differ only in their import path. Validation rows differ from the committed baseline only for python and typescript, which this phase's moves do not reach; the base commit was not validated separately.
+**Status:** done 2026-12-09, over all eight grammars. Every exported declaration appears once; `Ir` is identical once each `Overlay.Group` is expanded; `buildTable` differs only in line wrapping; the tables and `ir` modules differ only in their import path. `validate:native` rows and the collected baseline are identical on the base commit and on the head.
 
 **Files:**
 - Create: `packages/tools/src/scripts/declaration-moves.ts`. It takes two trees and lists each exported declaration's (name, normalized text) per file.
