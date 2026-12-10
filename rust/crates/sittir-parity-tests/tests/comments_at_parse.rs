@@ -311,7 +311,7 @@ fn nothing_under_an_error_is_placed() {
         ("a comment inside a python ERROR", 1, placed_entries::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "def f(x # c\n  :\n")),
         ("a comment inside a rust ERROR", 1, placed_entries::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "@@ /* c */ @@ x\n")),
         ("a regex source wholly an ERROR", 0, placed_entries::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, "*")),
-        ("a rust source wholly an ERROR", 0, placed_entries::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "const default")),
+        ("a rust source wholly an ERROR", 0, placed_entries::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}")),
     ];
     for (case, outermost, placed) in placed {
         assert_eq!(placed, outermost, "{case}: the outermost ERROR alone is placed, unless it is the root, which renders its own span");
