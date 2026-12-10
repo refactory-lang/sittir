@@ -5932,6 +5932,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'expression.collection.list': { readonly type: 'type.array' };
 		readonly 'type.generic': { readonly type: 'identifier.qualified' };
 	};
+	readonly narrowings: {};
 	readonly tails: {
 		readonly 'clause.import.wildcard': {
 			readonly path: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };

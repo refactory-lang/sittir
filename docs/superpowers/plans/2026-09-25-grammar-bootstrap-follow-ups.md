@@ -83,7 +83,11 @@ arity disagreement hasn't been traced. The shipped grammar avoids it with
   multiplicities; alternatively, assemble should reject the shape with a
   diagnostic before the crate is emitted.
 
-## 4. A codegen change silently stales unstable grammars' manifests
+## 4. A codegen change silently stales unstable grammars' manifests (fixed)
+
+`regen:all` regenerates every grammar (`allGrammars`), stable or not, so a codegen
+change no longer leaves an unstable grammar's manifest stale. `stable` gates only
+`validate counts`, the censuses and the baseline ratchets.
 
 Each grammar's `.sittir/generated.manifest.json` records a `source_hash` over
 the codegen source. `regen:all` regenerates only stable grammars, so any

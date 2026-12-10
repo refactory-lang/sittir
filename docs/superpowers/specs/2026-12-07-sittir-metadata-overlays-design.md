@@ -212,14 +212,14 @@ The emitted wiring moves out of `factories/build-table.ts` and `factories/combin
 
 The types name the wiring as overlay:
 - a flat entry is `Table['buildX'] & Overlay.Routes<Table>['x']`;
-- a group is `ir.declaration: Overlay.Group<Table, 'declaration'>`.
+- a group is `ir.expression: Overlay.Group<Table, 'expression'>`. Typescript's groups are `expression`, `primaryExpression`, `type`, `primaryType` and `layout`; `ir.declaration` is a `Routes` entry.
 
 The overlays stay generic over `Table`, so one table per engine is kept.
 
 | | today | after |
 |---|---|---|
 | export-default route | `ir.exportStatementDefaultDeclaration.class({…})` | unchanged |
-| supertype group | `ir.declaration.class({…})` | unchanged |
+| supertype group | `ir.expression.await({…})` | unchanged |
 | rust seat | `ir.expressionStatement.block({…})` | unchanged |
 | emitted files | `factories/build-table.ts`, `factories/combinators.ts` | `factories/overlays/{routes,groups,ir}.ts` |
 

@@ -757,11 +757,11 @@ Every grammar package under `packages/`, sorted by name, each resolved by `gramm
 
 ### `packages/codegen/src/grammars.ts::allGrammars`
 
-Every grammar on disk. The set a user-supplied grammar name is checked against (CLI `--grammar` choices, `isGrammar`, `assertGrammar`).
+Every grammar on disk. The set a user-supplied grammar name is checked against (CLI `--grammar` choices, `isGrammar`, `assertGrammar`), and the set `regen:all` regenerates: a validator that loads any grammar first checks its generated output against its sources (`assertGeneratedManifestsClean`), so a codegen change stales every grammar, stable or not.
 
 ### `packages/codegen/src/grammars.ts::stableGrammars`
 
-The grammars whose `package.json` sets `"sittir": { "stable": true }` — the default set wherever a command runs "every grammar": `regen:all`, `validate counts`, censuses, benches, baseline ratchets and the per-grammar test sweeps. A newly bootstrapped grammar is generatable and validatable by name but stays out of the default gates until it is marked stable.
+The grammars whose `package.json` sets `"sittir": { "stable": true }` — the default set wherever a command runs "every grammar": `validate counts`, censuses, benches, baseline ratchets and the per-grammar test sweeps. A newly bootstrapped grammar is generatable and validatable by name but stays out of the default gates until it is marked stable.
 
 ### `packages/codegen/src/grammars.ts::isStableGrammar`
 
