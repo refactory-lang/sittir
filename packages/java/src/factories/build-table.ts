@@ -10,22 +10,6 @@ import type * as StrictTable from './strict.js';
 export type AnyTable = typeof LooseTable | typeof StrictTable;
 
 export interface Routes<Table extends AnyTable> {
-	readonly decimalFloatingPointLiteral: Table['buildDecimalFloatingPointLiteral'] & {
-		readonly arm1: Table['buildDecimalFloatingPointLiteralArm1'];
-		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm2;
-	};
-	readonly hexFloatingPointLiteral$arm1: Seat<
-		ArgsOf<Table['buildHexFloatingPointLiteralArm1']>,
-		ReturnType<typeof F.buildHexFloatingPointLiteral>
-	>;
-	readonly hexFloatingPointLiteral$arm2: Seat<
-		ArgsOf<Table['buildHexFloatingPointLiteralArm2']>,
-		ReturnType<typeof F.buildHexFloatingPointLiteral>
-	>;
-	readonly hexFloatingPointLiteral: Table['buildHexFloatingPointLiteral'] & {
-		readonly arm1: Routes<Table>['hexFloatingPointLiteral$arm1'];
-		readonly arm2: Routes<Table>['hexFloatingPointLiteral$arm2'];
-	};
 	readonly multilineStringLiteralArm1$arm1: Seat<
 		ArgsOf<typeof F.buildEscapeSequenceArm1>,
 		ReturnType<typeof F.buildMultilineStringLiteralArm1>
@@ -446,6 +430,10 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm1: typeof F.buildDecimalIntegerLiteralArm1;
 		readonly arm2: typeof F.buildDecimalIntegerLiteralArm2;
 	};
+	readonly hexFloatingPointLiteral: typeof F.buildHexFloatingPointLiteralArm1 & {
+		readonly arm1: typeof F.buildHexFloatingPointLiteralArm1;
+		readonly arm2: Table['buildHexFloatingPointLiteralArm2'];
+	};
 	readonly stringLiteral: Table['buildStringLiteralLine'] & {
 		readonly line: Table['buildStringLiteralLine'];
 		readonly textBlock: Table['buildStringLiteralTextBlock'];
@@ -493,6 +481,12 @@ export interface Routes<Table extends AnyTable> {
 	readonly decimalFloatingPointLiteralArm4: typeof F.buildDecimalFloatingPointLiteralArm4Arm1 & {
 		readonly arm1: typeof F.buildDecimalFloatingPointLiteralArm4Arm1;
 		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm4Arm2;
+	};
+	readonly decimalFloatingPointLiteral: typeof F.buildDecimalFloatingPointLiteralArm2 & {
+		readonly arm1: Table['buildDecimalFloatingPointLiteralArm1'];
+		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm2;
+		readonly arm3: Routes<Table>['decimalFloatingPointLiteralArm3'];
+		readonly arm4: Routes<Table>['decimalFloatingPointLiteralArm4'];
 	};
 	readonly literal: {
 		readonly decimalInteger: Routes<Table>['decimalIntegerLiteral'];
@@ -1097,8 +1091,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly program: Table['buildProgram'];
 	readonly octalIntegerLiteral: Table['buildOctalIntegerLiteral'];
 	readonly binaryIntegerLiteral: Table['buildBinaryIntegerLiteral'];
-	readonly decimalFloatingPointLiteral: Routes<Table>['decimalFloatingPointLiteral'];
-	readonly hexFloatingPointLiteral: Routes<Table>['hexFloatingPointLiteral'];
 	readonly stringInterpolation: Table['buildStringInterpolation'];
 	readonly multilineStringLiteralArm1: Routes<Table>['multilineStringLiteralArm1'];
 	readonly castExpression: Routes<Table>['castExpression'];
@@ -1214,8 +1206,10 @@ export interface Ir<Table extends AnyTable> {
 	readonly localVariableDeclaration: Table['buildLocalVariableDeclaration'];
 	readonly methodDeclaration: Routes<Table>['methodDeclaration'];
 	readonly compactConstructorDeclaration: Table['buildCompactConstructorDeclaration'];
+	readonly decimalFloatingPointLiteralArm1: Table['buildDecimalFloatingPointLiteralArm1'];
 	readonly decimalFloatingPointLiteralArm3Arm1: Table['buildDecimalFloatingPointLiteralArm3Arm1'];
 	readonly decimalFloatingPointLiteralArm3Arm2: Table['buildDecimalFloatingPointLiteralArm3Arm2'];
+	readonly hexFloatingPointLiteralArm2: Table['buildHexFloatingPointLiteralArm2'];
 	readonly resources: Table['buildResources'];
 	readonly elementValues: Table['buildElementValues'];
 	readonly enumConstants: Table['buildEnumConstants'];
@@ -1231,6 +1225,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly updateExpressionPostfix: Table['buildUpdateExpressionPostfix'];
 	readonly updateExpressionPrefix: Table['buildUpdateExpressionPrefix'];
 	readonly decimalIntegerLiteral: Routes<Table>['decimalIntegerLiteral'];
+	readonly hexFloatingPointLiteral: Routes<Table>['hexFloatingPointLiteral'];
 	readonly stringLiteral: Routes<Table>['stringLiteral'];
 	readonly escapeSequence: Routes<Table>['escapeSequence'];
 	readonly updateExpression: Routes<Table>['updateExpression'];
@@ -1240,9 +1235,10 @@ export interface Ir<Table extends AnyTable> {
 	readonly formalParameters: Routes<Table>['formalParameters'];
 	readonly decimalFloatingPointLiteralArm3: Routes<Table>['decimalFloatingPointLiteralArm3'];
 	readonly decimalFloatingPointLiteralArm4: Routes<Table>['decimalFloatingPointLiteralArm4'];
+	readonly decimalFloatingPointLiteral: Routes<Table>['decimalFloatingPointLiteral'];
+	readonly statement: Routes<Table>['statement'];
 	readonly literal: Routes<Table>['literal'];
 	readonly primaryExpression: Routes<Table>['primaryExpression'];
-	readonly statement: Routes<Table>['statement'];
 	readonly expression: Routes<Table>['expression'];
 	readonly true: typeof F.buildTrue;
 	readonly false: typeof F.buildFalse;
@@ -1256,6 +1252,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly escapeSequenceText: typeof F.buildEscapeSequenceText;
 	readonly lineComment: typeof F.buildLineComment;
 	readonly blockComment: typeof F.buildBlockComment;
+	readonly decimalFloatingPointLiteralArm2: typeof F.buildDecimalFloatingPointLiteralArm2;
 	readonly escapeSequenceArm1: typeof F.buildEscapeSequenceArm1;
 	readonly escapeSequenceArm2: typeof F.buildEscapeSequenceArm2;
 	readonly escapeSequenceArm3: typeof F.buildEscapeSequenceArm3;
@@ -1294,26 +1291,6 @@ export interface Ir<Table extends AnyTable> {
 
 export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const $at = <K extends keyof Table>(key: K): Table[K] => $table[key];
-	const decimalFloatingPointLiteral: Routes<Table>['decimalFloatingPointLiteral'] = Object.freeze(
-		Object.assign(delegate($at('buildDecimalFloatingPointLiteral')), {
-			arm1: $at('buildDecimalFloatingPointLiteralArm1'),
-			arm2: F.buildDecimalFloatingPointLiteralArm2
-		} as const)
-	);
-	const hexFloatingPointLiteral$arm1: Routes<Table>['hexFloatingPointLiteral$arm1'] = K.hexFloatingPointLiteral$arm1(
-		F.buildHexFloatingPointLiteral,
-		$at('buildHexFloatingPointLiteralArm1')
-	);
-	const hexFloatingPointLiteral$arm2: Routes<Table>['hexFloatingPointLiteral$arm2'] = K.hexFloatingPointLiteral$arm2(
-		F.buildHexFloatingPointLiteral,
-		$at('buildHexFloatingPointLiteralArm2')
-	);
-	const hexFloatingPointLiteral: Routes<Table>['hexFloatingPointLiteral'] = Object.freeze(
-		Object.assign(delegate($at('buildHexFloatingPointLiteral')), {
-			arm1: hexFloatingPointLiteral$arm1,
-			arm2: hexFloatingPointLiteral$arm2
-		} as const)
-	);
 	const multilineStringLiteralArm1$arm1: Routes<Table>['multilineStringLiteralArm1$arm1'] =
 		K.multilineStringLiteralArm1$arm1(F.buildMultilineStringLiteralArm1, F.buildEscapeSequenceArm1);
 	const multilineStringLiteralArm1$arm2: Routes<Table>['multilineStringLiteralArm1$arm2'] =
@@ -1610,6 +1587,12 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm2: F.buildDecimalIntegerLiteralArm2
 		} as const)
 	);
+	const hexFloatingPointLiteral: Routes<Table>['hexFloatingPointLiteral'] = Object.freeze(
+		Object.assign(delegate(F.buildHexFloatingPointLiteralArm1), {
+			arm1: F.buildHexFloatingPointLiteralArm1,
+			arm2: $at('buildHexFloatingPointLiteralArm2')
+		} as const)
+	);
 	const stringLiteral: Routes<Table>['stringLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildStringLiteralLine')), {
 			line: $at('buildStringLiteralLine'),
@@ -1666,6 +1649,14 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		Object.assign(delegate(F.buildDecimalFloatingPointLiteralArm4Arm1), {
 			arm1: F.buildDecimalFloatingPointLiteralArm4Arm1,
 			arm2: F.buildDecimalFloatingPointLiteralArm4Arm2
+		} as const)
+	);
+	const decimalFloatingPointLiteral: Routes<Table>['decimalFloatingPointLiteral'] = Object.freeze(
+		Object.assign(delegate(F.buildDecimalFloatingPointLiteralArm2), {
+			arm1: $at('buildDecimalFloatingPointLiteralArm1'),
+			arm2: F.buildDecimalFloatingPointLiteralArm2,
+			arm3: decimalFloatingPointLiteralArm3,
+			arm4: decimalFloatingPointLiteralArm4
 		} as const)
 	);
 	const literal: Routes<Table>['literal'] = Object.freeze({
@@ -1966,8 +1957,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		program: $at('buildProgram'),
 		octalIntegerLiteral: $at('buildOctalIntegerLiteral'),
 		binaryIntegerLiteral: $at('buildBinaryIntegerLiteral'),
-		decimalFloatingPointLiteral: decimalFloatingPointLiteral,
-		hexFloatingPointLiteral: hexFloatingPointLiteral,
 		stringInterpolation: $at('buildStringInterpolation'),
 		multilineStringLiteralArm1: multilineStringLiteralArm1,
 		castExpression: castExpression,
@@ -2083,8 +2072,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		localVariableDeclaration: $at('buildLocalVariableDeclaration'),
 		methodDeclaration: methodDeclaration,
 		compactConstructorDeclaration: $at('buildCompactConstructorDeclaration'),
+		decimalFloatingPointLiteralArm1: $at('buildDecimalFloatingPointLiteralArm1'),
 		decimalFloatingPointLiteralArm3Arm1: $at('buildDecimalFloatingPointLiteralArm3Arm1'),
 		decimalFloatingPointLiteralArm3Arm2: $at('buildDecimalFloatingPointLiteralArm3Arm2'),
+		hexFloatingPointLiteralArm2: $at('buildHexFloatingPointLiteralArm2'),
 		resources: $at('buildResources'),
 		elementValues: $at('buildElementValues'),
 		enumConstants: $at('buildEnumConstants'),
@@ -2100,6 +2091,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		updateExpressionPostfix: $at('buildUpdateExpressionPostfix'),
 		updateExpressionPrefix: $at('buildUpdateExpressionPrefix'),
 		decimalIntegerLiteral: decimalIntegerLiteral,
+		hexFloatingPointLiteral: hexFloatingPointLiteral,
 		stringLiteral: stringLiteral,
 		escapeSequence: escapeSequence,
 		updateExpression: updateExpression,
@@ -2109,9 +2101,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		formalParameters: formalParameters,
 		decimalFloatingPointLiteralArm3: decimalFloatingPointLiteralArm3,
 		decimalFloatingPointLiteralArm4: decimalFloatingPointLiteralArm4,
+		decimalFloatingPointLiteral: decimalFloatingPointLiteral,
+		statement: statement,
 		literal: literal,
 		primaryExpression: primaryExpression,
-		statement: statement,
 		expression: expression,
 		true: F.buildTrue,
 		false: F.buildFalse,
@@ -2125,6 +2118,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		escapeSequenceText: F.buildEscapeSequenceText,
 		lineComment: F.buildLineComment,
 		blockComment: F.buildBlockComment,
+		decimalFloatingPointLiteralArm2: F.buildDecimalFloatingPointLiteralArm2,
 		escapeSequenceArm1: F.buildEscapeSequenceArm1,
 		escapeSequenceArm2: F.buildEscapeSequenceArm2,
 		escapeSequenceArm3: F.buildEscapeSequenceArm3,

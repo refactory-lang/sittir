@@ -82,6 +82,7 @@ const node = (kind: string, extra: Partial<ModelNode> = {}): ModelNode => ({
 	textLeavesThrough: [],
 	shownAs: [],
 	spells: [],
+	templateLayout: { SEQ: [] },
 	...extra
 });
 const RELAXING_MODEL: SlotModel = new Map([
@@ -328,7 +329,7 @@ describe('deriveGrammarBindings', () => {
 				['call', named(...call)],
 				['let_item', named(...letItem)]
 			]);
-		const derive = (facts: BindingFacts, routedSlots: ReadonlyMap<string, readonly SlotRoute[]>, model: SlotModel = NO_MODEL) =>
+		const derive = (facts: BindingFacts, routedSlots: ReadonlyMap<string, readonly SlotRoute[]>, model: SlotModel = new Map([['call', node('call')], ['let_item', node('let_item')]])) =>
 			bind({ file: FILE, facts, base, vocabSlots: vocab, routes: { slots: routedSlots, vocabOf: new Map([['call', 'expression.call'], ['let_item', 'expression.call']]) }, model });
 
 		it("merges both under the path's name when they supply the same slots, as a form restricted to a context does", () => {
@@ -368,6 +369,22 @@ describe('deriveGrammarBindings', () => {
 			expect(apart.bindings.merges).toEqual([]);
 			expect(apart.report.residue).toContainEqual({ cause: 'kinds of one path differ in shape, so each keeps its grammar name', row: 'call → expression.call' });
 			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'path'))).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+		});
+
+		it('keeps both kinds under their own grammar names when the model holds no template layout for one: no record of it, or a kind that is not a compound', () => {
+			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
+			const compound = (kind: string) => node(kind, { slots: [slot], templateLayout: { SEQ: [{ slot: 'x', multiplicity: 'one' }] } });
+			const supertype = (kind: string) => node(kind, { modelType: 'supertype', templateLayout: undefined });
+			for (const model of [
+				new Map([['call', compound('call')]]),
+				new Map([['call', compound('call')], ['let_item', supertype('let_item')]]),
+				new Map([['call', supertype('call')], ['let_item', supertype('let_item')]])
+			]) {
+				const { bindings, report } = derive(sharing([]), routed([], []), model);
+				expect(bindings.merges).toEqual([]);
+				expect(report.residue).toContainEqual({ cause: 'the model holds no template layout for a kind of one path, so each keeps its grammar name', row: 'call → expression.call' });
+			}
+			expect(derive(sharing([]), routed([], []), new Map([['call', compound('call')], ['let_item', compound('let_item')]])).bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'] }]);
 		});
 
 		it('keeps the further kind apart when it supplies a slot the first does not, captured or not', () => {
@@ -571,7 +588,8 @@ describe('deriveGrammarBindings', () => {
 			claims: [claim('statement.block', 'list_x'), claim('statement.block', 'inline_x'), claim('declaration.method', 'fn_x', { toplevel: false, within: ['list_x', 'trait_x'] })],
 			slots: []
 		};
-		const { bindings, report } = bind({ file: FILE, facts, base: { ...base, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
+		const model: SlotModel = new Map([['list_x', node('list_x')], ['inline_x', node('inline_x')]]);
+		const { bindings, report } = bind({ file: FILE, facts, base: { ...base, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model } as never);
 		expect(report.aliases).toEqual({ list_x: 'block_statement', inline_x: 'block_statement' });
 		expect(bindings.splits).toEqual([
 			{ owner: 'trait_x', path: [{ field: 'body', kind: 'block_statement', as: 'trait_x_body' }, { field: null, kind: 'fn_x', as: null }], as: 'method_declaration' }

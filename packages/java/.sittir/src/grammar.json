@@ -81,32 +81,22 @@
           }
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "decimal_floating_point_literal",
-            "annotations": {
-              "variant": "decimal_floating_point",
-              "variantOf": "_literal",
-              "definedBy": "enrich"
-            }
-          },
-          "named": true,
-          "value": "float_number_literal"
+          "type": "SYMBOL",
+          "name": "decimal_floating_point_literal",
+          "annotations": {
+            "variant": "decimal_floating_point",
+            "variantOf": "_literal",
+            "definedBy": "enrich"
+          }
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "hex_floating_point_literal",
-            "annotations": {
-              "variant": "hex_floating_point",
-              "variantOf": "_literal",
-              "definedBy": "enrich"
-            }
-          },
-          "named": true,
-          "value": "float_number_literal"
+          "type": "SYMBOL",
+          "name": "hex_floating_point_literal",
+          "annotations": {
+            "variant": "hex_floating_point",
+            "variantOf": "_literal",
+            "definedBy": "enrich"
+          }
         },
         {
           "type": "SYMBOL",

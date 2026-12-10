@@ -357,6 +357,7 @@ type expression_assignment_compound_add$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -561,18 +562,16 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.add.right', 'float');
+		return unnumbered('expression.assignment.compound.add.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -754,7 +753,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -834,6 +833,7 @@ type expression_assignment_compound_bitwise_and$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -1040,18 +1040,19 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.bitwise_and.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.bitwise_and.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -1233,7 +1234,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -1313,6 +1314,7 @@ type expression_assignment_compound_bitwise_or$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -1519,18 +1521,19 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.bitwise_or.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.bitwise_or.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -1712,7 +1715,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -1792,6 +1795,7 @@ type expression_assignment_compound_bitwise_xor$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -1998,18 +2002,19 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.bitwise_xor.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.bitwise_xor.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -2191,7 +2196,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -2266,6 +2271,7 @@ type expression_assignment_compound_divide$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -2472,18 +2478,16 @@ const expression_assignment_compound_divide$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.divide.right', 'float');
+		return unnumbered('expression.assignment.compound.divide.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -2665,7 +2669,7 @@ const expression_assignment_compound_divide$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -2740,6 +2744,7 @@ type expression_assignment_compound_modulo$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -2946,18 +2951,16 @@ const expression_assignment_compound_modulo$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.modulo.right', 'float');
+		return unnumbered('expression.assignment.compound.modulo.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -3139,7 +3142,7 @@ const expression_assignment_compound_modulo$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -3219,6 +3222,7 @@ type expression_assignment_compound_multiply$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -3425,18 +3429,19 @@ const expression_assignment_compound_multiply$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.multiply.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.multiply.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -3618,7 +3623,7 @@ const expression_assignment_compound_multiply$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -3698,6 +3703,7 @@ type expression_assignment_compound_shift_left$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -3904,18 +3910,19 @@ const expression_assignment_compound_shift_left$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.shift_left.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.shift_left.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -4097,7 +4104,7 @@ const expression_assignment_compound_shift_left$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -4177,6 +4184,7 @@ type expression_assignment_compound_shift_right$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -4383,18 +4391,19 @@ const expression_assignment_compound_shift_right$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.shift_right.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.shift_right.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -4576,7 +4585,7 @@ const expression_assignment_compound_shift_right$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -4656,6 +4665,7 @@ type expression_assignment_compound_shift_right_unsigned$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -4862,18 +4872,19 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.shift_right_unsigned.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.shift_right_unsigned.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -5055,7 +5066,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -5135,6 +5146,7 @@ type expression_assignment_compound_subtract$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -5341,18 +5353,19 @@ const expression_assignment_compound_subtract$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.assignment.compound.subtract.right', 'float');
+		return unnumbered(
+			'expression.assignment.compound.subtract.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -5534,7 +5547,7 @@ const expression_assignment_compound_subtract$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -5566,6 +5579,7 @@ type expression_binary_arithmetic_add$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -5770,18 +5784,16 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.add.left', 'float');
+		return unnumbered('expression.binary.arithmetic.add.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -5963,7 +5975,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -5995,6 +6007,7 @@ type expression_binary_arithmetic_add$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -6199,18 +6212,16 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.add.right', 'float');
+		return unnumbered('expression.binary.arithmetic.add.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -6392,7 +6403,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -6424,6 +6435,7 @@ type expression_binary_arithmetic_divide$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -6628,18 +6640,16 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.divide.left', 'float');
+		return unnumbered('expression.binary.arithmetic.divide.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -6821,7 +6831,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -6853,6 +6863,7 @@ type expression_binary_arithmetic_divide$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -7057,18 +7068,16 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.divide.right', 'float');
+		return unnumbered('expression.binary.arithmetic.divide.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -7250,7 +7259,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -7282,6 +7291,7 @@ type expression_binary_arithmetic_modulo$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -7486,18 +7496,16 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.modulo.left', 'float');
+		return unnumbered('expression.binary.arithmetic.modulo.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -7679,7 +7687,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -7711,6 +7719,7 @@ type expression_binary_arithmetic_modulo$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -7915,18 +7924,16 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.modulo.right', 'float');
+		return unnumbered('expression.binary.arithmetic.modulo.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -8108,7 +8115,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -8140,6 +8147,7 @@ type expression_binary_arithmetic_multiply$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -8344,18 +8352,16 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.multiply.left', 'float');
+		return unnumbered('expression.binary.arithmetic.multiply.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -8537,7 +8543,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -8569,6 +8575,7 @@ type expression_binary_arithmetic_multiply$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -8775,18 +8782,16 @@ const expression_binary_arithmetic_multiply$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.multiply.right', 'float');
+		return unnumbered('expression.binary.arithmetic.multiply.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -8968,7 +8973,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -9000,6 +9005,7 @@ type expression_binary_arithmetic_subtract$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -9204,18 +9210,16 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.subtract.left', 'float');
+		return unnumbered('expression.binary.arithmetic.subtract.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -9397,7 +9401,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -9429,6 +9433,7 @@ type expression_binary_arithmetic_subtract$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -9635,18 +9640,16 @@ const expression_binary_arithmetic_subtract$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.arithmetic.subtract.right', 'float');
+		return unnumbered('expression.binary.arithmetic.subtract.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -9828,7 +9831,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -9860,6 +9863,7 @@ type expression_binary_bitwise_and$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -10064,18 +10068,16 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.bitwise.and.left', 'float');
+		return unnumbered('expression.binary.bitwise.and.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -10257,7 +10259,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -10289,6 +10291,7 @@ type expression_binary_bitwise_and$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -10493,18 +10496,16 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.bitwise.and.right', 'float');
+		return unnumbered('expression.binary.bitwise.and.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -10686,7 +10687,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -10718,6 +10719,7 @@ type expression_binary_bitwise_or$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -10922,18 +10924,16 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.bitwise.or.left', 'float');
+		return unnumbered('expression.binary.bitwise.or.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -11115,7 +11115,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -11147,6 +11147,7 @@ type expression_binary_bitwise_or$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -11351,18 +11352,16 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.bitwise.or.right', 'float');
+		return unnumbered('expression.binary.bitwise.or.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -11544,7 +11543,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -11576,6 +11575,7 @@ type expression_binary_bitwise_xor$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -11780,18 +11780,16 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.bitwise.xor.left', 'float');
+		return unnumbered('expression.binary.bitwise.xor.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -11973,7 +11971,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -12005,6 +12003,7 @@ type expression_binary_bitwise_xor$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -12209,18 +12208,16 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.bitwise.xor.right', 'float');
+		return unnumbered('expression.binary.bitwise.xor.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -12402,7 +12399,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -12434,6 +12431,7 @@ type expression_binary_comparison_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -12638,18 +12636,16 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.equal.left', 'float');
+		return unnumbered('expression.binary.comparison.equal.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -12831,7 +12827,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -12863,6 +12859,7 @@ type expression_binary_comparison_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -13067,18 +13064,16 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.equal.right', 'float');
+		return unnumbered('expression.binary.comparison.equal.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -13260,7 +13255,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -13292,6 +13287,7 @@ type expression_binary_comparison_greater$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -13496,18 +13492,16 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.greater.left', 'float');
+		return unnumbered('expression.binary.comparison.greater.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -13689,7 +13683,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -13721,6 +13715,7 @@ type expression_binary_comparison_greater$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -13925,18 +13920,16 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.greater.right', 'float');
+		return unnumbered('expression.binary.comparison.greater.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -14118,7 +14111,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -14150,6 +14143,7 @@ type expression_binary_comparison_greater_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -14356,18 +14350,19 @@ const expression_binary_comparison_greater_equal$175_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.greater_equal.left', 'float');
+		return unnumbered(
+			'expression.binary.comparison.greater_equal.left',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -14549,7 +14544,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -14581,6 +14576,7 @@ type expression_binary_comparison_greater_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -14787,18 +14783,19 @@ const expression_binary_comparison_greater_equal$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.greater_equal.right', 'float');
+		return unnumbered(
+			'expression.binary.comparison.greater_equal.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -14980,7 +14977,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -15012,6 +15009,7 @@ type expression_binary_comparison_less$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -15216,18 +15214,16 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.less.left', 'float');
+		return unnumbered('expression.binary.comparison.less.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -15409,7 +15405,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -15441,6 +15437,7 @@ type expression_binary_comparison_less$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -15645,18 +15642,16 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.less.right', 'float');
+		return unnumbered('expression.binary.comparison.less.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -15838,7 +15833,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -15870,6 +15865,7 @@ type expression_binary_comparison_less_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -16076,18 +16072,19 @@ const expression_binary_comparison_less_equal$175_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.less_equal.left', 'float');
+		return unnumbered(
+			'expression.binary.comparison.less_equal.left',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -16269,7 +16266,7 @@ const expression_binary_comparison_less_equal$175_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -16301,6 +16298,7 @@ type expression_binary_comparison_less_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -16507,18 +16505,19 @@ const expression_binary_comparison_less_equal$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.less_equal.right', 'float');
+		return unnumbered(
+			'expression.binary.comparison.less_equal.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -16700,7 +16699,7 @@ const expression_binary_comparison_less_equal$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -16732,6 +16731,7 @@ type expression_binary_comparison_not_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -16938,18 +16938,16 @@ const expression_binary_comparison_not_equal$175_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.not_equal.left', 'float');
+		return unnumbered('expression.binary.comparison.not_equal.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -17131,7 +17129,7 @@ const expression_binary_comparison_not_equal$175_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -17163,6 +17161,7 @@ type expression_binary_comparison_not_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -17369,18 +17368,19 @@ const expression_binary_comparison_not_equal$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.comparison.not_equal.right', 'float');
+		return unnumbered(
+			'expression.binary.comparison.not_equal.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -17562,7 +17562,7 @@ const expression_binary_comparison_not_equal$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -17594,6 +17594,7 @@ type expression_binary_logical_and$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -17798,18 +17799,16 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.logical.and.left', 'float');
+		return unnumbered('expression.binary.logical.and.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -17991,7 +17990,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -18023,6 +18022,7 @@ type expression_binary_logical_and$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -18227,18 +18227,16 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.logical.and.right', 'float');
+		return unnumbered('expression.binary.logical.and.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -18420,7 +18418,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -18452,6 +18450,7 @@ type expression_binary_logical_or$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -18656,18 +18655,16 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.logical.or.left', 'float');
+		return unnumbered('expression.binary.logical.or.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -18849,7 +18846,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -18881,6 +18878,7 @@ type expression_binary_logical_or$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -19085,18 +19083,16 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.logical.or.right', 'float');
+		return unnumbered('expression.binary.logical.or.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -19278,7 +19274,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -19310,6 +19306,7 @@ type expression_binary_membership_instanceof$176_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -19516,18 +19513,19 @@ const expression_binary_membership_instanceof$176_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.binary.membership.instanceof.left', 'float');
+		return unnumbered(
+			'expression.binary.membership.instanceof.left',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -19709,7 +19707,7 @@ const expression_binary_membership_instanceof$176_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -19842,6 +19840,7 @@ type expression_call$192_arguments$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -20047,18 +20046,16 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.argumentList(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
-		}
-		return unnumbered('expression.call.arguments', 'float');
+		return unnumbered('expression.call.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -20240,7 +20237,7 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 			return b.argumentList(literal_null$16(value));
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(literal_number_float$128(value));
 		case 'integer':
 		case 'literal.number.integer':
 			return b.argumentList(literal_number_integer$121(value));
@@ -20272,6 +20269,7 @@ type expression_call$192_arguments$item$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -20476,18 +20474,16 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.call.arguments', 'float');
+		return unnumbered('expression.call.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -20669,7 +20665,7 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.call.arguments', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -20724,6 +20720,7 @@ type expression_call_member$192_arguments$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -20929,18 +20926,16 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.argumentList(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
-		}
-		return unnumbered('expression.call.member.arguments', 'float');
+		return unnumbered('expression.call.member.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -21122,7 +21117,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 			return b.argumentList(literal_null$16(value));
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.call.member.arguments', value);
+			return b.argumentList(literal_number_float$128(value));
 		case 'integer':
 		case 'literal.number.integer':
 			return b.argumentList(literal_number_integer$121(value));
@@ -21154,6 +21149,7 @@ type expression_call_member$192_arguments$item$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -21358,18 +21354,16 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.call.member.arguments', 'float');
+		return unnumbered('expression.call.member.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -21551,7 +21545,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.call.member.arguments', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -21684,6 +21678,7 @@ type expression_conditional$179_alternative$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -21888,18 +21883,16 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.conditional.alternative', 'float');
+		return unnumbered('expression.conditional.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -22081,7 +22074,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.conditional.alternative', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -22113,6 +22106,7 @@ type expression_conditional$179_condition$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -22317,18 +22311,16 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.conditional.condition', 'float');
+		return unnumbered('expression.conditional.condition', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -22510,7 +22502,7 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.conditional.condition', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -22542,6 +22534,7 @@ type expression_conditional$179_consequence$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -22746,18 +22739,16 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.conditional.consequence', 'float');
+		return unnumbered('expression.conditional.consequence', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -22939,7 +22930,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.conditional.consequence', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -22971,6 +22962,7 @@ type expression_interpolation$169_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23175,18 +23167,16 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.interpolation.expression', 'float');
+		return unnumbered('expression.interpolation.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -23368,7 +23358,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.interpolation.expression', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -23402,6 +23392,7 @@ type expression_member$189_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23485,18 +23476,15 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.member.object', 'float');
+		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191,
-					192, 194, 326, 327, 330, 331
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165,
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 327, 330, 331
 				]
 			)
 		)
@@ -23556,7 +23544,7 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.member.object', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -23614,6 +23602,7 @@ type expression_member$319$192_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23697,18 +23686,15 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.member.object', 'float');
+		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191,
-					192, 194, 326, 327, 330, 331
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165,
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 327, 330, 331
 				]
 			)
 		)
@@ -23768,7 +23754,7 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.member.object', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -23826,6 +23812,7 @@ type expression_member$326_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23986,6 +23973,7 @@ type expression_member$327_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -24183,6 +24171,7 @@ type expression_member_reference$194_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| Text<JavaMap, 'type.primitive.boolean'>
@@ -24296,18 +24285,16 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.member_reference.object', 'float');
+		return unnumbered('expression.member_reference.object', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 161, 162, 163, 164, 165,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291, 292, 293, 294, 295, 326, 327, 330, 331
+					1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 122, 123, 124, 125, 126,
+					127, 128, 129, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291,
+					292, 293, 294, 295, 307, 308, 326, 327, 330, 331
 				]
 			)
 		)
@@ -24366,7 +24353,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.member_reference.object', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -24482,6 +24469,7 @@ type expression_parenthesized$185_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -24686,18 +24674,16 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.parenthesized.expression', 'float');
+		return unnumbered('expression.parenthesized.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -24879,7 +24865,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -25201,6 +25187,7 @@ type statement_block$211_statements$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -25481,10 +25468,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
-		}
-		return unnumbered('statement.block.statements', 'float');
+		return unnumbered('statement.block.statements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -25501,8 +25485,9 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 327, 330,
+					331, 334, 335
 				]
 			)
 		)
@@ -25707,7 +25692,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			return b.expressionStatement(literal_null$16(value));
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(literal_number_float$128(value));
 		case 'integer':
 		case 'literal.number.integer':
 			return b.expressionStatement(literal_number_integer$121(value));
@@ -25865,6 +25850,7 @@ type statement_return$218_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -26069,18 +26055,16 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('statement.return.expression', 'float');
+		return unnumbered('statement.return.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -26262,7 +26246,7 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('statement.return.expression', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -26294,6 +26278,7 @@ type statement_throw$221_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -26498,18 +26483,16 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('statement.throw.expression', 'float');
+		return unnumbered('statement.throw.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -26691,7 +26674,7 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return unbuilt('statement.throw.expression', value);
+			return literal_number_float$128(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -27360,6 +27343,14 @@ const literal_null$16 = (input: PathInput<JavaMap, 'literal.null', 'null'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
 	return 16;
+};
+const literal_number_float$128 = (
+	input: PathInput<JavaMap, 'literal.number.float', 'float'>
+): ReturnType<typeof b.hexFloatingPointLiteral.arm1> => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('literal.number.float', unroutedSlot);
+	const value = input.$value;
+	return typeof value === 'bigint' ? b.hexFloatingPointLiteral.arm1(value) : b.hexFloatingPointLiteral.arm1(value);
 };
 const literal_number_integer$121 = (
 	input: PathInput<JavaMap, 'literal.number.integer', 'integer'>

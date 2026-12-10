@@ -316,13 +316,15 @@ function sameShapeAs(
 	return [first, ...rest.filter(same)];
 }
 
+function mergeShapeOf(model: SlotModel, kind: string): MergeShape | undefined {
+	const node = model.get(kind);
+	if (node?.templateLayout === undefined) return undefined;
+	return { kind, slots: node.slots.map(({ required, multiple }) => ({ name: '', required, multiple })), template: withoutSlotNames(node.templateLayout) };
+}
+
 function differsInShape(first: string, kind: string, model: SlotModel): boolean {
-	const shapeOf = (name: string): MergeShape => ({
-		kind: name,
-		slots: (model.get(name)?.slots ?? []).map(({ required, multiple }) => ({ name: '', required, multiple })),
-		template: withoutSlotNames(model.get(name)?.templateLayout)
-	});
-	return mergeDifference(shapeOf(first), shapeOf(kind)) !== undefined;
+	const [held, given] = [mergeShapeOf(model, first), mergeShapeOf(model, kind)];
+	return held === undefined || given === undefined || mergeDifference(held, given) !== undefined;
 }
 
 export function deriveGrammarBindings(input: GrammarBindingsInput): {
@@ -502,8 +504,14 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			left('kind kept apart by its shape', row);
 			continue;
 		}
-		if (merged.length === 1 && (mergedByNameOfPath.get(c.vocab) ?? []).length > 1) {
-			left('kinds of one path differ in shape, so each keeps its grammar name', row);
+		const mergedByName = mergedByNameOfPath.get(c.vocab) ?? [];
+		if (merged.length === 1 && mergedByName.length > 1) {
+			left(
+				mergedByName.every((kind) => mergeShapeOf(model, kind) !== undefined)
+					? 'kinds of one path differ in shape, so each keeps its grammar name'
+					: 'the model holds no template layout for a kind of one path, so each keeps its grammar name',
+				row
+			);
 			continue;
 		}
 		if (merged.length > 1) {

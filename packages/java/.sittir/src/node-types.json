@@ -12,6 +12,10 @@
         "named": true
       },
       {
+        "type": "decimal_floating_point_literal",
+        "named": true
+      },
+      {
         "type": "decimal_integer_literal",
         "named": true
       },
@@ -20,7 +24,7 @@
         "named": true
       },
       {
-        "type": "float_number_literal",
+        "type": "hex_floating_point_literal",
         "named": true
       },
       {
@@ -2406,41 +2410,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "float_number_literal",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "decimal_floating_point_literal_arm1",
-          "named": true
-        },
-        {
-          "type": "decimal_floating_point_literal_arm2",
-          "named": true
-        },
-        {
-          "type": "decimal_floating_point_literal_arm3",
-          "named": true
-        },
-        {
-          "type": "decimal_floating_point_literal_arm4",
-          "named": true
-        },
-        {
-          "type": "hex_floating_point_literal_arm1",
-          "named": true
-        },
-        {
-          "type": "hex_floating_point_literal_arm2",
-          "named": true
-        }
-      ]
     }
   },
   {

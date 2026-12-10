@@ -545,121 +545,6 @@ function withBinaryIntegerLiteral(node: object, setter: string, args: readonly u
 	throw new Error(`binary_integer_literal has no $with.${setter}`);
 }
 
-export function buildDecimalFloatingPointLiteral<
-	V extends Admit<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>
->(value: V & RefuseUndeclared<V>): T.DecimalFloatingPointLiteral.Bound;
-export function buildDecimalFloatingPointLiteral(
-	value: Admit<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>
-): T.DecimalFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'decimal_floating_point_literal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DecimalFloatingPointLiteral as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.DecimalFloatingPointLiteral as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.DecimalFloatingPointLiteral.Bound;
-	});
-}
-
-function buildDecimalFloatingPointLiteral$patch(
-	source: object,
-	value: Admit<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>
-): T.DecimalFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'decimal_floating_point_literal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DecimalFloatingPointLiteral as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.DecimalFloatingPointLiteral as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.DecimalFloatingPointLiteral.Bound;
-	});
-}
-function withDecimalFloatingPointLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						| T.DecimalFloatingPointLiteralArm1
-						| T.DecimalFloatingPointLiteralArm2
-						| T.DecimalFloatingPointLiteralArm3
-						| T.DecimalFloatingPointLiteralArm4
-					>
-				) => rebuilt(node, handle, () => buildDecimalFloatingPointLiteral$patch(node, value))
-			);
-	}
-	throw new Error(`decimal_floating_point_literal has no $with.${setter}`);
-}
-
-export function buildHexFloatingPointLiteral<
-	V extends Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>
->(value: V & RefuseUndeclared<V>): T.HexFloatingPointLiteral.Bound;
-export function buildHexFloatingPointLiteral(
-	value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>
-): T.HexFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'hex_floating_point_literal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.HexFloatingPointLiteral as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.HexFloatingPointLiteral as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.HexFloatingPointLiteral.Bound;
-	});
-}
-
-function buildHexFloatingPointLiteral$patch(
-	source: object,
-	value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>
-): T.HexFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'hex_floating_point_literal', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.HexFloatingPointLiteral as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.HexFloatingPointLiteral as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.HexFloatingPointLiteral.Bound;
-	});
-}
-function withHexFloatingPointLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>) =>
-				rebuilt(node, handle, () => buildHexFloatingPointLiteral$patch(node, value))
-			);
-	}
-	throw new Error(`hex_floating_point_literal has no $with.${setter}`);
-}
-
 export const buildTrue: TSKindId.True = TSKindId.True;
 
 export const buildFalse: TSKindId.False = TSKindId.False;
@@ -18627,8 +18512,6 @@ export type FluentKindMap = {
 	hex_integer_literal: T.HexIntegerLiteral;
 	octal_integer_literal: T.OctalIntegerLiteral.Bound;
 	binary_integer_literal: T.BinaryIntegerLiteral.Bound;
-	decimal_floating_point_literal: T.DecimalFloatingPointLiteral.Bound;
-	hex_floating_point_literal: T.HexFloatingPointLiteral.Bound;
 	true: T.True;
 	false: T.False;
 	character_literal: T.CharacterLiteral.Bound;
@@ -18817,8 +18700,6 @@ export const _factoryMap = {
 	hex_integer_literal: buildHexIntegerLiteral,
 	octal_integer_literal: buildOctalIntegerLiteral,
 	binary_integer_literal: buildBinaryIntegerLiteral,
-	decimal_floating_point_literal: buildDecimalFloatingPointLiteral,
-	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
 	character_literal: buildCharacterLiteral,
@@ -19022,8 +18903,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: withEscapeSequenceArm4,
 		134: withEscapeSequenceArm5,
 		159: withProgram,
-		163: withDecimalFloatingPointLiteral,
-		164: withHexFloatingPointLiteral,
 		169: withStringInterpolation,
 		170: withMultilineStringLiteralArm1,
 		173: withCastExpression,
@@ -19185,8 +19064,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: 4,
 		134: 4,
 		159: 3,
-		163: 3,
-		164: 3,
 		169: 3,
 		170: 3,
 		173: 5,
@@ -19348,8 +19225,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: 2,
 		134: 2,
 		159: 2,
-		163: 2,
-		164: 2,
 		169: 2,
 		170: 2,
 		173: 2,
@@ -19534,8 +19409,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: [[2, 2, 2, 4, 0, '_content']],
 		134: [[2, 2, 2, 4, 0, '_content']],
 		159: [[2, 2, 1, 3, 1, '_toplevel_statements']],
-		163: [[2, 2, 1, 1, 0, '_content']],
-		164: [[2, 2, 1, 1, 0, '_content']],
 		169: [[2, 2, 1, 3, 0, '_expression']],
 		170: [[2, 2, 1, 1, 0, '_content']],
 		173: [

@@ -5629,7 +5629,7 @@ The storage kind id an alias-site reference records. At a fold's display it is t
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::templateLayout`
 
-The structure of the compound's template: its render rule's fixed tokens and slot multiplicities (`layoutOf`). The fold check compares it between a fold's kinds, the node model writes it on each compound's record, and the bindings derivation reads it back from the previous generation's record to choose which kinds to merge, so all three read one derivation.
+The structure of the compound's template: its render rule's fixed tokens and slot multiplicities (`layoutOf`). The fold check compares it between a fold's kinds, the node model writes it on each compound's record, and the bindings derivation reads it from the record of the grammar compiled without its bindings to choose which kinds to merge, so all three read one derivation.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::narrowing`
 

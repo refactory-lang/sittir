@@ -586,7 +586,7 @@ Whether a rule can produce a node shown as `display`: a symbol of that name, a n
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::differsInShape`
 
-Whether two kinds differ in the shape `mergeDifference` checks, read from the previous generation's model: each slot's requiredness and multiplicity, then the template layout the record holds (`templateLayout`), slot names erased in both (`withoutSlotNames`). `sameShapeAs` asks it when it groups kinds by shape, so the kinds it proposes to merge are ones the compile-time merge check accepts.
+Whether two kinds differ in the shape `mergeDifference` checks, over each kind's `mergeShapeOf` read from the model of the grammar compiled without its bindings: each slot's requiredness and multiplicity, then the template layout, slot names erased in both. A kind with no merge shape (the model holds no template layout for it, as for a supertype, a leaf or a kind with no record) differs from every kind, because the compile's fold check sees such a kind with the grammar's bindings applied, where it can be a compound whose template the unbound model never shows (java's `decimal_floating_point_literal` and `hex_floating_point_literal` are supertypes unbound and compounds with different arms bound). `sameShapeAs` asks it when it groups kinds by shape, so the kinds it proposes to merge are ones the compile-time merge check accepts.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergesOf`
 
@@ -595,6 +595,10 @@ The merges the bindings propose, from the alias map (kind → shared display nam
 ### `packages/codegen/src/bindings/grammar-bindings.ts::relaxedFamilyOf`
 
 The family of a literal split: the contextual keywords of the slot the claim names its kind by, read from the model (`ModelSlot::contextualKeywords`). A new contextual keyword has to stay a name wherever the whole family already is one, which is what `relaxSitesOf` looks for. A globally reserved word is not in the family: where one is admitted as a name (a property key), it never becomes a name elsewhere, so it says nothing about where the new keyword must stay one.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::mergeShapeOf`
+
+A kind's merge shape as the derivation compares it (`MergeShape`): its slots' requiredness and multiplicity with names erased, and its template layout with slot names erased (`withoutSlotNames`), both from the model record. Undefined when the record holds no template layout, so only compounds fold by shape. `differsInShape` compares two of them, and the residue for a path whose kinds stay apart says which reason holds.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 

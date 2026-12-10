@@ -494,120 +494,6 @@ export function objectBinaryIntegerLiteral$with$suffix(this: WithMembers, ...arg
 	return callSetter(this, 'suffix', args);
 }
 
-export function buildDecimalFloatingPointLiteral<
-	V extends Admit<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>
->(value: V & RefuseUndeclared<V>): T.DecimalFloatingPointLiteral.Bound;
-export function buildDecimalFloatingPointLiteral(
-	value: Admit<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>
-): T.DecimalFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'decimal_floating_point_literal', { content: _content });
-	const node = {
-		$type: TSKindId.DecimalFloatingPointLiteral as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectDecimalFloatingPointLiteral$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildDecimalFloatingPointLiteral$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectDecimalFloatingPointLiteral$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DecimalFloatingPointLiteral.Bound;
-}
-
-function buildDecimalFloatingPointLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						| T.DecimalFloatingPointLiteralArm1
-						| T.DecimalFloatingPointLiteralArm2
-						| T.DecimalFloatingPointLiteralArm3
-						| T.DecimalFloatingPointLiteralArm4
-					>
-				) => rebuilt(node, handle, () => buildDecimalFloatingPointLiteral(value))
-			);
-	}
-	throw new Error(`decimal_floating_point_literal has no $with.${setter}`);
-}
-export function objectDecimalFloatingPointLiteral$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectDecimalFloatingPointLiteral$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildHexFloatingPointLiteral<
-	V extends Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>
->(value: V & RefuseUndeclared<V>): T.HexFloatingPointLiteral.Bound;
-export function buildHexFloatingPointLiteral(
-	value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>
-): T.HexFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'hex_floating_point_literal', { content: _content });
-	const node = {
-		$type: TSKindId.HexFloatingPointLiteral as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectHexFloatingPointLiteral$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildHexFloatingPointLiteral$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectHexFloatingPointLiteral$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.HexFloatingPointLiteral.Bound;
-}
-
-function buildHexFloatingPointLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>) =>
-				rebuilt(node, handle, () => buildHexFloatingPointLiteral(value))
-			);
-	}
-	throw new Error(`hex_floating_point_literal has no $with.${setter}`);
-}
-export function objectHexFloatingPointLiteral$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectHexFloatingPointLiteral$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
 export const buildTrue: TSKindId.True = TSKindId.True;
 
 export const buildFalse: TSKindId.False = TSKindId.False;
@@ -14495,8 +14381,6 @@ export type FluentKindMap = {
 	hex_integer_literal: T.HexIntegerLiteral;
 	octal_integer_literal: T.OctalIntegerLiteral.Bound;
 	binary_integer_literal: T.BinaryIntegerLiteral.Bound;
-	decimal_floating_point_literal: T.DecimalFloatingPointLiteral.Bound;
-	hex_floating_point_literal: T.HexFloatingPointLiteral.Bound;
 	true: T.True;
 	false: T.False;
 	character_literal: T.CharacterLiteral.Bound;
@@ -14685,8 +14569,6 @@ export const _factoryMap = {
 	hex_integer_literal: buildHexIntegerLiteral,
 	octal_integer_literal: buildOctalIntegerLiteral,
 	binary_integer_literal: buildBinaryIntegerLiteral,
-	decimal_floating_point_literal: buildDecimalFloatingPointLiteral,
-	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
 	character_literal: buildCharacterLiteral,

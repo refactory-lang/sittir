@@ -24,8 +24,6 @@ export const records = {
 		suffix: { word: 6, width: 2, forms: 4, built: 4 },
 		verbatim: { word: 8, width: 2, forms: 4, built: 5 }
 	},
-	DecimalFloatingPointLiteralNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
-	HexFloatingPointLiteralNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	CharacterLiteralNode: {
 		words: 6,
 		builtWords: 4,

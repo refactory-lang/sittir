@@ -10,8 +10,6 @@ export {
 	buildHexIntegerLiteral,
 	buildOctalIntegerLiteral,
 	buildBinaryIntegerLiteral,
-	buildDecimalFloatingPointLiteral,
-	buildHexFloatingPointLiteral,
 	buildTrue,
 	buildFalse,
 	buildCharacterLiteral,

@@ -11,8 +11,6 @@ export const buildProgram = dispatched(() => backend().buildProgram);
 export const buildHexIntegerLiteral = dispatched(() => backend().buildHexIntegerLiteral);
 export const buildOctalIntegerLiteral = dispatched(() => backend().buildOctalIntegerLiteral);
 export const buildBinaryIntegerLiteral = dispatched(() => backend().buildBinaryIntegerLiteral);
-export const buildDecimalFloatingPointLiteral = dispatched(() => backend().buildDecimalFloatingPointLiteral);
-export const buildHexFloatingPointLiteral = dispatched(() => backend().buildHexFloatingPointLiteral);
 export const buildTrue = O.buildTrue;
 export const buildFalse = O.buildFalse;
 export const buildCharacterLiteral = dispatched(() => backend().buildCharacterLiteral);
@@ -214,8 +212,6 @@ export const _factoryMap = {
 	hex_integer_literal: buildHexIntegerLiteral,
 	octal_integer_literal: buildOctalIntegerLiteral,
 	binary_integer_literal: buildBinaryIntegerLiteral,
-	decimal_floating_point_literal: buildDecimalFloatingPointLiteral,
-	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
 	character_literal: buildCharacterLiteral,

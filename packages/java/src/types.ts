@@ -42,7 +42,7 @@ import type {
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
-import type * as T from './types.js';
+import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
 
@@ -50,8 +50,8 @@ export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
 	[TSKindId.DecimalIntegerLiteralArm2]: number | bigint;
-	[TSKindId.DecimalFloatingPointLiteralArm1]: number;
 	[TSKindId.DecimalFloatingPointLiteralArm2]: number;
+	[TSKindId.DecimalFloatingPointLiteralArm1]: number;
 	[TSKindId.DecimalFloatingPointLiteralArm3Arm2]: number;
 };
 
@@ -724,8 +724,8 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[160, '_toplevel_statement'],
 	[161, '_literal'],
 	[162, 'decimal_integer_literal'],
-	[163, 'float_number_literal'],
-	[164, 'float_number_literal'],
+	[163, 'decimal_floating_point_literal'],
+	[164, 'hex_floating_point_literal'],
 	[165, 'string_literal'],
 	[166, '_string_literal'],
 	[167, '_multiline_string_literal'],
@@ -1915,8 +1915,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.PlusPlus;
 		case '--':
 			return TSKindId.DashDash;
-		case 'float_number_literal':
-			return TSKindId.DecimalFloatingPointLiteral;
 		case 'unqualified_object_creation_expression':
 			return TSKindId.UnqualifiedObjectCreationExpression;
 		default:
@@ -1964,6 +1962,18 @@ export enum LiteralKind {
 export enum DecimalIntegerLiteralKind {
 	DecimalIntegerLiteralArm1 = 'decimal_integer_literal_arm1',
 	DecimalIntegerLiteralArm2 = 'decimal_integer_literal_arm2'
+}
+
+export enum DecimalFloatingPointLiteralKind {
+	DecimalFloatingPointLiteralArm1 = 'decimal_floating_point_literal_arm1',
+	DecimalFloatingPointLiteralArm2 = 'decimal_floating_point_literal_arm2',
+	DecimalFloatingPointLiteralArm3 = 'decimal_floating_point_literal_arm3',
+	DecimalFloatingPointLiteralArm4 = 'decimal_floating_point_literal_arm4'
+}
+
+export enum HexFloatingPointLiteralKind {
+	HexFloatingPointLiteralArm1 = 'hex_floating_point_literal_arm1',
+	HexFloatingPointLiteralArm2 = 'hex_floating_point_literal_arm2'
 }
 
 export enum StringLiteralKind {
@@ -2178,43 +2188,6 @@ export interface BinaryIntegerLiteral {
 	readonly prefix: () => '0b' | '0B';
 	readonly content: () => string;
 	readonly suffix: () => 'l' | 'L' | undefined;
-}
-
-export interface DecimalFloatingPointLiteral {
-	readonly $type: TSKindId.DecimalFloatingPointLiteral;
-	readonly _content:
-		| DecimalFloatingPointLiteralArm1
-		| DecimalFloatingPointLiteralArm2
-		| DecimalFloatingPointLiteralArm3
-		| DecimalFloatingPointLiteralArm4;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<
-			| T.DecimalFloatingPointLiteralArm1
-			| T.DecimalFloatingPointLiteralArm2
-			| T.DecimalFloatingPointLiteralArm3
-			| T.DecimalFloatingPointLiteralArm4
-		>;
-	};
-	readonly content: () =>
-		| DecimalFloatingPointLiteralArm1
-		| DecimalFloatingPointLiteralArm2
-		| DecimalFloatingPointLiteralArm3
-		| DecimalFloatingPointLiteralArm4;
-}
-
-export interface HexFloatingPointLiteral {
-	readonly $type: TSKindId.HexFloatingPointLiteral;
-	readonly _content: HexFloatingPointLiteralArm1 | HexFloatingPointLiteralArm2;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>;
-	};
-	readonly content: () => HexFloatingPointLiteralArm1 | HexFloatingPointLiteralArm2;
 }
 
 export interface CharacterLiteral {
@@ -7055,6 +7028,14 @@ export type Literal =
 
 export type DecimalIntegerLiteral = DecimalIntegerLiteralArm1 | DecimalIntegerLiteralArm2;
 
+export type DecimalFloatingPointLiteral =
+	| DecimalFloatingPointLiteralArm1
+	| DecimalFloatingPointLiteralArm2
+	| DecimalFloatingPointLiteralArm3
+	| DecimalFloatingPointLiteralArm4;
+
+export type HexFloatingPointLiteral = HexFloatingPointLiteralArm1 | HexFloatingPointLiteralArm2;
+
 export type StringLiteral = StringLiteralLine | StringLiteralTextBlock;
 
 export type EscapeSequence =
@@ -7173,6 +7154,18 @@ export namespace DecimalIntegerLiteral {
 	export type Kind = 'decimal_integer_literal';
 	export type Bound = SupertypeSurface<DecimalIntegerLiteral, BoundByKindId>;
 	export type Parsed = SupertypeSurface<DecimalIntegerLiteral, ParsedByKindId>;
+}
+
+export namespace DecimalFloatingPointLiteral {
+	export type Kind = 'decimal_floating_point_literal';
+	export type Bound = SupertypeSurface<DecimalFloatingPointLiteral, BoundByKindId>;
+	export type Parsed = SupertypeSurface<DecimalFloatingPointLiteral, ParsedByKindId>;
+}
+
+export namespace HexFloatingPointLiteral {
+	export type Kind = 'hex_floating_point_literal';
+	export type Bound = SupertypeSurface<HexFloatingPointLiteral, BoundByKindId>;
+	export type Parsed = SupertypeSurface<HexFloatingPointLiteral, ParsedByKindId>;
 }
 
 export namespace StringLiteral {
@@ -9702,34 +9695,6 @@ export interface BinaryIntegerLiteralNs extends NodeNs<
 	readonly BuildArgs: BinaryIntegerLiteral.BuildArgs;
 	readonly LooseArgs: BinaryIntegerLiteral.LooseArgs;
 }
-export interface DecimalFloatingPointLiteralNs extends NodeNs<
-	DecimalFloatingPointLiteral,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	DecimalFloatingPointLiteral.Bound,
-	'content',
-	TSKindId.DecimalFloatingPointLiteral,
-	DecimalFloatingPointLiteral.Parsed,
-	never
-> {
-	readonly BuildArgs: DecimalFloatingPointLiteral.BuildArgs;
-	readonly LooseArgs: DecimalFloatingPointLiteral.LooseArgs;
-}
-export interface HexFloatingPointLiteralNs extends NodeNs<
-	HexFloatingPointLiteral,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	HexFloatingPointLiteral.Bound,
-	'content',
-	TSKindId.HexFloatingPointLiteral,
-	HexFloatingPointLiteral.Parsed,
-	never
-> {
-	readonly BuildArgs: HexFloatingPointLiteral.BuildArgs;
-	readonly LooseArgs: HexFloatingPointLiteral.LooseArgs;
-}
 export interface CharacterLiteralNs extends NodeNs<
 	CharacterLiteral,
 	LeafScalarMap,
@@ -11992,8 +11957,6 @@ export interface NamespaceMap {
 	[TSKindId.Program]: ProgramNs;
 	[TSKindId.OctalIntegerLiteral]: OctalIntegerLiteralNs;
 	[TSKindId.BinaryIntegerLiteral]: BinaryIntegerLiteralNs;
-	[TSKindId.DecimalFloatingPointLiteral]: DecimalFloatingPointLiteralNs;
-	[TSKindId.HexFloatingPointLiteral]: HexFloatingPointLiteralNs;
 	[TSKindId.CharacterLiteral]: CharacterLiteralNs;
 	[TSKindId.StringInterpolation]: StringInterpolationNs;
 	[TSKindId.MultilineStringLiteralArm1]: MultilineStringLiteralArm1Ns;
@@ -12182,8 +12145,6 @@ export interface BoundByKindId {
 	[TSKindId.Program]: Program.Bound;
 	[TSKindId.OctalIntegerLiteral]: OctalIntegerLiteral.Bound;
 	[TSKindId.BinaryIntegerLiteral]: BinaryIntegerLiteral.Bound;
-	[TSKindId.DecimalFloatingPointLiteral]: DecimalFloatingPointLiteral.Bound;
-	[TSKindId.HexFloatingPointLiteral]: HexFloatingPointLiteral.Bound;
 	[TSKindId.CharacterLiteral]: CharacterLiteral.Bound;
 	[TSKindId.StringInterpolation]: StringInterpolation.Bound;
 	[TSKindId.MultilineStringLiteralArm1]: MultilineStringLiteralArm1.Bound;
@@ -12356,8 +12317,6 @@ export interface ParsedByKindId {
 	[TSKindId.Program]: Program.Parsed;
 	[TSKindId.OctalIntegerLiteral]: OctalIntegerLiteral.Parsed;
 	[TSKindId.BinaryIntegerLiteral]: BinaryIntegerLiteral.Parsed;
-	[TSKindId.DecimalFloatingPointLiteral]: DecimalFloatingPointLiteral.Parsed;
-	[TSKindId.HexFloatingPointLiteral]: HexFloatingPointLiteral.Parsed;
 	[TSKindId.CharacterLiteral]: CharacterLiteral.Parsed;
 	[TSKindId.StringInterpolation]: StringInterpolation.Parsed;
 	[TSKindId.MultilineStringLiteralArm1]: MultilineStringLiteralArm1.Parsed;
@@ -12661,8 +12620,6 @@ export interface TypeKeyOf {
 	[TSKindId.Program]: 'program';
 	[TSKindId.OctalIntegerLiteral]: 'octalIntegerLiteral';
 	[TSKindId.BinaryIntegerLiteral]: 'binaryIntegerLiteral';
-	[TSKindId.DecimalFloatingPointLiteral]: 'decimalFloatingPointLiteral';
-	[TSKindId.HexFloatingPointLiteral]: 'hexFloatingPointLiteral';
 	[TSKindId.CharacterLiteral]: 'characterLiteral';
 	[TSKindId.StringInterpolation]: 'stringInterpolation';
 	[TSKindId.MultilineStringLiteralArm1]: 'multilineStringLiteralArm1';
@@ -12949,63 +12906,6 @@ export namespace BinaryIntegerLiteral {
 	export type BuildArgs = [config: WidenSlots<ConfigOf<T.BinaryIntegerLiteral>, { content: number | bigint }>];
 	export type LooseArgs = [config: T.BinaryIntegerLiteral.Loose];
 	export type Kind = TSKindId.BinaryIntegerLiteral;
-}
-export namespace DecimalFloatingPointLiteral {
-	export type Config = ConfigFor<TSKindId.DecimalFloatingPointLiteral>;
-	export interface Bound extends BoundOf<T.DecimalFloatingPointLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.DecimalFloatingPointLiteral['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.DecimalFloatingPointLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.DecimalFloatingPointLiteral['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.DecimalFloatingPointLiteral['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.DecimalFloatingPointLiteral>;
-	export type LooseConfig = LooseConfigFor<TSKindId.DecimalFloatingPointLiteral>;
-	export type BuildArgs = [
-		value: Admit<
-			| T.DecimalFloatingPointLiteralArm1
-			| T.DecimalFloatingPointLiteralArm2
-			| T.DecimalFloatingPointLiteralArm3
-			| T.DecimalFloatingPointLiteralArm4
-		>
-	];
-	export type LooseArgs = [value: T.DecimalFloatingPointLiteral.Loose];
-	export type Kind = TSKindId.DecimalFloatingPointLiteral;
-}
-export namespace HexFloatingPointLiteral {
-	export type Config = ConfigFor<TSKindId.HexFloatingPointLiteral>;
-	export interface Bound extends BoundOf<T.HexFloatingPointLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.HexFloatingPointLiteral['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.HexFloatingPointLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.HexFloatingPointLiteral['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.HexFloatingPointLiteral['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.HexFloatingPointLiteral>;
-	export type LooseConfig = LooseConfigFor<TSKindId.HexFloatingPointLiteral>;
-	export type BuildArgs = [value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>];
-	export type LooseArgs = [value: T.HexFloatingPointLiteral.Loose];
-	export type Kind = TSKindId.HexFloatingPointLiteral;
 }
 export namespace CharacterLiteral {
 	export type Config = ConfigFor<TSKindId.CharacterLiteral>;
