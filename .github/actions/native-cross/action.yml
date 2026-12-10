@@ -28,15 +28,15 @@ runs:
     # The engine's Linux link passes `-fuse-ld=lld`: rustc gives a dylib one
     # version script and GNU ld refuses a second. napi's bundled glibc cross
     # toolchain predates that flag, so the glibc arm64 build links with the
-    # distribution's cross gcc and lld. A cross gcc looks for lld under its
-    # target prefix (`-fuse-ld=lld` finds aarch64-linux-gnu-ld.lld), and the
-    # package installs only ld.lld.
+    # distribution's cross gcc and the ld.lld the rust-toolchain action leaves on
+    # PATH. A cross gcc looks for lld under its target prefix (`-fuse-ld=lld`
+    # finds aarch64-linux-gnu-ld.lld), so it is linked under that name.
     - name: Cross linker (aarch64 glibc)
       if: inputs.target == 'aarch64-unknown-linux-gnu'
       shell: bash
       run: |
         sudo apt-get update
-        sudo apt-get install -y gcc-aarch64-linux-gnu lld
+        sudo apt-get install -y gcc-aarch64-linux-gnu
         sudo ln -sf "$(command -v ld.lld)" /usr/local/bin/aarch64-linux-gnu-ld.lld
         echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
     - name: How to build for ${{ inputs.target }}
