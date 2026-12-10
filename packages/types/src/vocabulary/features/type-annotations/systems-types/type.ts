@@ -40,7 +40,7 @@ export namespace Type {
 		readonly trait: Slot<G, K, 'trait', V.Type.AnyWithBounds<G>>;
 	}
 	export namespace Generic {
-		export interface Turbofish<G extends GrammarMap, K extends Under<'type.generic.turbofish'> = 'type.generic.turbofish'> extends SubKindOf<V.Type.Generic<G, K>, 'type' | 'typeArguments'> {
+		export interface Turbofish<G extends GrammarMap, K extends Under<'type.generic.turbofish'> = 'type.generic.turbofish'> extends SubKindOf<V.Type.Generic<G, K>, 'typeArguments'> {
 			// claimed by r
 			readonly $path: K;
 			readonly type: Slot<G, K, 'type', V.Identifier.Any<G>>;
@@ -84,10 +84,10 @@ export namespace Type {
 	export interface Qualified<G extends GrammarMap, K extends Under<'type.qualified'> = 'type.qualified'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by r
 		readonly $path: K;
-		readonly alias: Slot<
+		readonly trait: Slot<
 			G,
 			K,
-			'alias',
+			'trait',
 			| V.Clause.Bounds.Removed<G>
 			| V.Expression.Call.Macro<G>
 			| V.Identifier.Any<G>

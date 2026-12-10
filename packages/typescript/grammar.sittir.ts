@@ -269,7 +269,7 @@ export default grammar(enrich(base), wire({
 		method_signature_plain: { 'optional:/before': preference('tight') },
 		abstract_method_signature_plain: { 'optional:/before': preference('tight') },
 		method_definition_plain: { 'optional:/before': preference('tight') },
-		public_field_definition_plain: { 'optionality:/before': preference('tight') },
+		public_field_definition_plain: { '"?"/before': preference('tight'), '"!"/before': preference('tight') },
 		setter_parameters: { 'trailing_comma:': preference('blank') },
 		variable_declarator_definite: { '"!"/before': preference('tight') },
 		optional_tuple_parameter: { '"?"/before': preference('tight') },
@@ -454,7 +454,7 @@ export default grammar(enrich(base), wire({
 			{ 1: field('properties') },
 			{ '1/properties:/0/0/0': reservedShorthand, '1/properties:/0/1/0/1/0': reservedShorthand }
 		],
-		object_assignment_pattern: { '0/left:': reservedShorthand },
+		object_assignment_pattern: { '0/0': reservedShorthand },
 		switch_body: {
 			1: field('cases')
 		},
@@ -744,7 +744,7 @@ export default grammar(enrich(base), wire({
 		abstract_class_declaration: { '5/0': field('heritage') },
 		import_require_clause: { 0: field('name') },
 		index_type_query: { 1: field('type') },
-		array_type: { 0: field('type') },
+		array_type: { 0: field('element') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 		export_statement_equals_export: { 3: field('terminator') },
 
@@ -860,7 +860,7 @@ export default grammar(enrich(base), wire({
 						'plain',
 						edit(
 							original,
-							{ '1/0/0/1/0': field('accessibility_modifier'), '1/0/1/0': field('accessibility_modifier'), '2/0/1/0': field('override'), '4/0': field('optionality') },
+							{ '1/0/0/1/0': field('accessibility_modifier'), '1/0/1/0': field('accessibility_modifier'), '2/0/1/0': field('override') },
 							{
 								2: (_$: unknown, member: ChoiceRule) => {
 									const [staticArm, abstractArm, readonlyFirst] = member.members as [SeqRule, SeqRule, GrammarRule, ...GrammarRule[]];

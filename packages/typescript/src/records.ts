@@ -32,7 +32,7 @@ export const records = {
 		builtWords: 6,
 		type_keyword: { word: 2, bit: 0 },
 		module_specifier: { word: 3, width: 1, forms: 1, built: 3 },
-		import_attribute: { word: 4, width: 1, forms: 1, built: 4 },
+		attributes: { word: 4, width: 1, forms: 1, built: 4 },
 		terminator: { word: 5, width: 1, forms: 2, built: 5 }
 	},
 	ImportClauseNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -185,8 +185,8 @@ export const records = {
 	AssignmentPatternNode: {
 		words: 4,
 		builtWords: 4,
-		left: { word: 2, width: 1, forms: 1, built: 2 },
-		right: { word: 3, width: 1, forms: 3, built: 3 }
+		name: { word: 2, width: 1, forms: 1, built: 2 },
+		default: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ObjectAssignmentPatternNode: {
 		words: 4,
@@ -565,8 +565,8 @@ export const records = {
 	ConditionalTypeNode: {
 		words: 6,
 		builtWords: 6,
-		left: { word: 2, width: 1, forms: 3, built: 2 },
-		right: { word: 3, width: 1, forms: 3, built: 3 },
+		check_type: { word: 2, width: 1, forms: 3, built: 2 },
+		extends_type: { word: 3, width: 1, forms: 3, built: 3 },
 		consequence: { word: 4, width: 1, forms: 3, built: 4 },
 		alternative: { word: 5, width: 1, forms: 3, built: 5 }
 	},
@@ -671,7 +671,7 @@ export const records = {
 		parameters: { word: 4, width: 1, forms: 1, built: 4 },
 		type_: { word: 5, width: 1, forms: 1, built: 5 }
 	},
-	ArrayTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
+	ArrayTypeNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, forms: 3, built: 2 } },
 	TupleTypeNode: { words: 3, builtWords: 3, tuple_type_members: { word: 2, width: 1, forms: 1, built: 2 } },
 	ReadonlyTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	UnionTypeNode: {
@@ -1154,14 +1154,14 @@ export const records = {
 		words: 9,
 		builtWords: 9,
 		decorator: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
-		declare: { word: 2, bit: 0 },
+		ambient: { word: 2, bit: 0 },
 		accessibility_modifier: { word: 4, width: 1, forms: 2, built: 4 },
 		static_: { word: 2, bit: 1 },
 		abstract_: { word: 2, bit: 2 },
 		override_: { word: 2, bit: 3 },
 		readonly: { word: 2, bit: 4 },
 		name: { word: 5, width: 1, forms: 1, built: 5 },
-		optionality: { word: 6, width: 1, forms: 2, built: 6 },
+		operator: { word: 6, width: 1, forms: 2, built: 6 },
 		type_: { word: 7, width: 1, forms: 1, built: 7 },
 		value: { word: 8, width: 1, forms: 3, built: 8 }
 	},

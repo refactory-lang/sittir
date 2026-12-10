@@ -9937,13 +9937,13 @@
       ],
       "slots": [
         {
-          "name": "forLifetimes",
+          "name": "typeParameters",
           "route": "slot",
-          "slot": "for_lifetimes",
+          "slot": "type_parameters",
           "path": [
             {
               "owner": "function_type_fn_form",
-              "slot": "for_lifetimes"
+              "slot": "type_parameters"
             }
           ]
         },
@@ -10112,13 +10112,13 @@
       ],
       "slots": [
         {
-          "name": "forLifetimes",
+          "name": "typeParameters",
           "route": "slot",
-          "slot": "for_lifetimes",
+          "slot": "type_parameters",
           "path": [
             {
               "owner": "function_type_trait_form",
-              "slot": "for_lifetimes"
+              "slot": "type_parameters"
             }
           ]
         },
@@ -10397,13 +10397,13 @@
       ],
       "slots": [
         {
-          "name": "type",
+          "name": "name",
           "route": "slot",
-          "slot": "type",
+          "slot": "name",
           "path": [
             {
               "owner": "generic_type",
-              "slot": "type"
+              "slot": "name"
             }
           ]
         },
@@ -10433,13 +10433,13 @@
       ],
       "slots": [
         {
-          "name": "type",
+          "name": "name",
           "route": "slot",
-          "slot": "type",
+          "slot": "name",
           "path": [
             {
               "owner": "generic_type_with_turbofish",
-              "slot": "type"
+              "slot": "name"
             }
           ]
         },
@@ -14557,13 +14557,13 @@
           ]
         },
         {
-          "name": "alias",
+          "name": "trait",
           "route": "slot",
-          "slot": "alias",
+          "slot": "trait",
           "path": [
             {
               "owner": "qualified_type",
-              "slot": "alias"
+              "slot": "trait"
             }
           ]
         }
@@ -20445,13 +20445,27 @@
       ],
       "slots": [
         {
-          "name": "types",
-          "route": "slot",
-          "slot": "types",
+          "name": "elements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "types",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "types",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "tuple_type",
               "slot": "types"
+            },
+            {
+              "owner": "types",
+              "slot": "item"
             }
           ]
         }
@@ -21993,7 +22007,7 @@
           ]
         },
         {
-          "name": "body",
+          "name": "fields",
           "route": "slot",
           "slot": "body",
           "path": [
@@ -22801,13 +22815,27 @@
       ],
       "slots": [
         {
-          "name": "useClauses",
-          "route": "slot",
-          "slot": "use_clauses",
+          "name": "items",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "use_clauses",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "use_clauses",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "use_list",
               "slot": "use_clauses"
+            },
+            {
+              "owner": "use_clauses",
+              "slot": "item"
             }
           ]
         }

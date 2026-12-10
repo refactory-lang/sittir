@@ -1622,6 +1622,22 @@ export interface Routes<Builders extends AnyBuilders> {
 			};
 		};
 	};
+	readonly publicFieldDefinitionPlain$qmark: <
+		const V extends OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildPublicFieldDefinitionPlain']>
+	) => ReturnType<Builders['buildPublicFieldDefinitionPlain']>;
+	readonly publicFieldDefinitionPlain$bang: <
+		const V extends OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildPublicFieldDefinitionPlain']>
+	) => ReturnType<Builders['buildPublicFieldDefinitionPlain']>;
+	readonly publicFieldDefinitionPlain: Builders['buildPublicFieldDefinitionPlain'] & {
+		readonly qmark: Overlay.Routes<Builders>['publicFieldDefinitionPlain$qmark'];
+		readonly bang: Overlay.Routes<Builders>['publicFieldDefinitionPlain$bang'];
+	};
 	readonly formalParametersElementsReceiver: Builders['formalParametersElementsReceiver$seated'];
 	readonly declaration: {
 		readonly function: Builders['buildFunctionDeclaration'];
@@ -1866,7 +1882,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly setter: Builders['buildMethodDefinitionSetter'];
 	};
 	readonly publicFieldDefinition: {
-		readonly plain: Builders['buildPublicFieldDefinitionPlain'];
+		readonly plain: Overlay.Routes<Builders>['publicFieldDefinitionPlain'];
 		readonly accessor: Builders['buildPublicFieldDefinitionAccessor'];
 	};
 	readonly methodSignature: {
@@ -3098,6 +3114,15 @@ export const exportStatementDefaultDeclaration$defaultKw$value$semi =
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
+
+export const publicFieldDefinitionPlain$qmark =
+	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
+export const publicFieldDefinitionPlain$bang =
+	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
 
 export const formalParametersElementsReceiver$formalParametersElementsReceiverGroup = <
 	PF extends (config: never) => unknown,

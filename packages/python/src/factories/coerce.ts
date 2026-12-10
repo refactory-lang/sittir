@@ -4011,9 +4011,9 @@ export function coerceToClassPattern(input: T.ClassPattern.Loose): ReturnType<ty
 	});
 }
 
-export function resolveComplexPattern_sign(
-	value: T.ComplexPattern.LooseConfig['sign']
-): Admit<T.ComplexPattern['_sign']> {
+export function resolveComplexPattern_negative(
+	value: T.ComplexPattern.LooseConfig['negative']
+): Admit<T.ComplexPattern['_negative']> {
 	return _resolveBooleanKeyword(value);
 }
 
@@ -4046,7 +4046,7 @@ export function coerceToComplexPattern(input: T.ComplexPattern.Loose): ReturnTyp
 		return input as unknown as ReturnType<typeof F.buildComplexPattern>;
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [input]);
 	return F.buildComplexPattern({
-		sign: resolveComplexPattern_sign(input.sign),
+		negative: resolveComplexPattern_negative(input.negative),
 		real: resolveComplexPattern_real(input.real),
 		operator: resolveComplexPattern_operator(input.operator),
 		imaginary: resolveComplexPattern_imaginary(input.imaginary)
@@ -5551,15 +5551,15 @@ export function resolveInterpolation_debug(
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveInterpolation_typeConversion(
-	value: T.Interpolation.LooseConfig['typeConversion']
-): Admit<T.Interpolation['_type_conversion']> {
+export function resolveInterpolation_conversion(
+	value: T.Interpolation.LooseConfig['conversion']
+): Admit<T.Interpolation['_conversion']> {
 	return _resolveOneLeaf<T.TypeConversion>(value, 'type_conversion');
 }
 
-export function resolveInterpolation_formatSpecifier(
-	value: T.Interpolation.LooseConfig['formatSpecifier']
-): Admit<T.Interpolation['_format_specifier']> {
+export function resolveInterpolation_formatSpec(
+	value: T.Interpolation.LooseConfig['formatSpec']
+): Admit<T.Interpolation['_format_spec']> {
 	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier', undefined, true);
 }
 
@@ -5573,8 +5573,8 @@ export function coerceToInterpolation(input: T.Interpolation.Loose): ReturnType<
 	return F.buildInterpolation({
 		expression: resolveInterpolation_expression(input.expression),
 		debug: resolveInterpolation_debug(input.debug),
-		typeConversion: resolveInterpolation_typeConversion(input.typeConversion),
-		formatSpecifier: resolveInterpolation_formatSpecifier(input.formatSpecifier)
+		conversion: resolveInterpolation_conversion(input.conversion),
+		formatSpec: resolveInterpolation_formatSpec(input.formatSpec)
 	});
 }
 
@@ -9132,15 +9132,15 @@ export function resolveFormatExpression_debug(
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveFormatExpression_typeConversion(
-	value: T.FormatExpression.LooseConfig['typeConversion']
-): Admit<T.FormatExpression['_type_conversion']> {
+export function resolveFormatExpression_conversion(
+	value: T.FormatExpression.LooseConfig['conversion']
+): Admit<T.FormatExpression['_conversion']> {
 	return _resolveOneLeaf<T.TypeConversion>(value, 'type_conversion');
 }
 
-export function resolveFormatExpression_formatSpecifier(
-	value: T.FormatExpression.LooseConfig['formatSpecifier']
-): Admit<T.FormatExpression['_format_specifier']> {
+export function resolveFormatExpression_formatSpec(
+	value: T.FormatExpression.LooseConfig['formatSpec']
+): Admit<T.FormatExpression['_format_spec']> {
 	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier', undefined, true);
 }
 
@@ -9154,8 +9154,8 @@ export function coerceToFormatExpression(input: T.FormatExpression.Loose): Retur
 	return F.buildFormatExpression({
 		expression: resolveFormatExpression_expression(input.expression),
 		debug: resolveFormatExpression_debug(input.debug),
-		typeConversion: resolveFormatExpression_typeConversion(input.typeConversion),
-		formatSpecifier: resolveFormatExpression_formatSpecifier(input.formatSpecifier)
+		conversion: resolveFormatExpression_conversion(input.conversion),
+		formatSpec: resolveFormatExpression_formatSpec(input.formatSpec)
 	});
 }
 
@@ -9761,7 +9761,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		key_value_pattern: ['key', 'value'],
 		keyword_pattern: ['name', 'pattern'],
 		class_pattern: ['type', 'arguments'],
-		complex_pattern: ['sign', 'real', 'operator', 'imaginary'],
+		complex_pattern: ['negative', 'real', 'operator', 'imaginary'],
 		parameters_elements: ['items'],
 		patterns: ['items'],
 		tuple_pattern: ['elements'],
@@ -9805,7 +9805,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		concatenated_string: ['strings'],
 		string: ['stringStart', 'contents', 'stringEnd', 'quote'],
 		string_content: ['elements'],
-		interpolation: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
+		interpolation: ['expression', 'debug', 'conversion', 'formatSpec'],
 		format_specifier: ['elements'],
 		await: ['expression'],
 		comment: ['content'],
@@ -9880,7 +9880,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		map_rest_pattern: ['pattern'],
 		as_pattern_target: ['content'],
 		lambda_expression: ['parameters', 'body'],
-		format_expression: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
+		format_expression: ['expression', 'debug', 'conversion', 'formatSpec'],
 		method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
 		string_start: ['prefix', 'quote'],
 		string_end: ['content', 'quote']

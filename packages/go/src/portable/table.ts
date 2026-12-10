@@ -103291,17 +103291,17 @@ export const build: PortableBuildTable = {
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'type',
+							name: 'name',
 							steps: [
 								{
-									key: 'type'
+									key: 'name'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [157, 'type'],
+									at: [157, 'name'],
 									kinds: [1, 225],
 									leaf: 'identifier',
 									texts: [1],
@@ -107975,7 +107975,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['type', 'typeArguments']
+							required: ['name', 'typeArguments']
 						}
 					]
 				}

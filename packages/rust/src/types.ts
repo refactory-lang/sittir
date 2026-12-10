@@ -5775,10 +5775,10 @@ export interface BracketedType {
 export interface QualifiedType {
 	readonly $type: TSKindId.QualifiedType;
 	readonly _type: Type;
-	readonly _alias: Type;
+	readonly _trait: Type;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
-		readonly _alias: 'alias';
+		readonly _trait: 'trait';
 	};
 	readonly __inputHints__?: {
 		readonly type:
@@ -5821,7 +5821,7 @@ export interface QualifiedType {
 					| TSKindId.CharKeyword
 			  >
 			| Type;
-		readonly alias:
+		readonly trait:
 			| KindEnum<
 					| '!'
 					| 'u8'
@@ -5864,10 +5864,10 @@ export interface QualifiedType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.QualifiedType.Config>['type']>;
-		readonly alias: SlotHint<NonNullable<T.QualifiedType.Config>['alias']>;
+		readonly trait: SlotHint<NonNullable<T.QualifiedType.Config>['trait']>;
 	};
 	readonly type: () => Type;
-	readonly alias: () => Type;
+	readonly trait: () => Type;
 }
 
 export interface Lifetime {
@@ -6027,10 +6027,10 @@ export interface GenericFunction {
 
 export interface GenericType {
 	readonly $type: TSKindId.GenericType;
-	readonly _type: Identifier | ScopedTypeIdentifier;
+	readonly _name: Identifier | ScopedTypeIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
-		readonly _type: 'type';
+		readonly _name: 'name';
 		readonly _type_arguments: 'typeArguments';
 	};
 	readonly __inputHints__?: {
@@ -6043,7 +6043,7 @@ export interface GenericType {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.Identifier | T.ScopedTypeIdentifier>;
+		readonly name: SlotHint<T.Identifier | T.ScopedTypeIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<
@@ -6053,16 +6053,16 @@ export interface GenericType {
 			>;
 		};
 	};
-	readonly type: () => Identifier | ScopedTypeIdentifier;
+	readonly name: () => Identifier | ScopedTypeIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
 export interface GenericTypeWithTurbofish {
 	readonly $type: TSKindId.GenericTypeWithTurbofish;
-	readonly _type: Identifier | ScopedIdentifier;
+	readonly _name: Identifier | ScopedIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
-		readonly _type: 'type';
+		readonly _name: 'name';
 		readonly _type_arguments: 'typeArguments';
 	};
 	readonly __inputHints__?: {
@@ -6075,7 +6075,7 @@ export interface GenericTypeWithTurbofish {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericTypeWithTurbofish.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<
@@ -6085,7 +6085,7 @@ export interface GenericTypeWithTurbofish {
 			>;
 		};
 	};
-	readonly type: () => Identifier | ScopedIdentifier;
+	readonly name: () => Identifier | ScopedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -9311,18 +9311,18 @@ export interface VisibilityModifierPub {
 
 export interface FunctionTypeTraitForm {
 	readonly $type: TSKindId.FunctionTypeTraitForm;
-	readonly _for_lifetimes?: ForLifetimes;
+	readonly _type_parameters?: ForLifetimes;
 	readonly _trait: Identifier | ScopedTypeIdentifier;
 	readonly _parameters: Parameters;
 	readonly _return_type?: Type;
 	readonly __slotNames__?: {
-		readonly _for_lifetimes: 'forLifetimes';
+		readonly _type_parameters: 'typeParameters';
 		readonly _trait: 'trait';
 		readonly _parameters: 'parameters';
 		readonly _return_type: 'returnType';
 	};
 	readonly __inputHints__?: {
-		readonly for_lifetimes?: readonly Lifetime[] | undefined;
+		readonly type_parameters?: readonly Lifetime[] | undefined;
 		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
 			| KindEnum<
@@ -9366,20 +9366,20 @@ export interface FunctionTypeTraitForm {
 			| Type;
 	};
 	readonly __wrapperHints__?: {
-		readonly for_lifetimes: ForLifetimes;
+		readonly type_parameters: ForLifetimes;
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
+		readonly type_parameters?: NonEmptyArray<Lifetime> | Lifetimes;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 	};
 	readonly __slotHints__?: {
-		readonly forLifetimes: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['forLifetimes'], true>;
+		readonly typeParameters: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['typeParameters'], true>;
 		readonly trait: SlotHint<T.Identifier | T.ScopedTypeIdentifier>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['returnType'], true>;
 		readonly $listSlots: {
-			readonly forLifetimes: ListSlotHint<T.Lifetime, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeParameters: ListSlotHint<T.Lifetime, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 			readonly parameters: ListSlotHint<
 				T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type,
 				{ delimiter?: Delimiter.None | Delimiter.Trailing },
@@ -9387,7 +9387,7 @@ export interface FunctionTypeTraitForm {
 			>;
 		};
 	};
-	readonly forLifetimes: () => readonly Lifetime[] | undefined;
+	readonly typeParameters: () => readonly Lifetime[] | undefined;
 	readonly trait: () => Identifier | ScopedTypeIdentifier;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;
@@ -9395,18 +9395,18 @@ export interface FunctionTypeTraitForm {
 
 export interface FunctionTypeFnForm {
 	readonly $type: TSKindId.FunctionTypeFnForm;
-	readonly _for_lifetimes?: ForLifetimes;
+	readonly _type_parameters?: ForLifetimes;
 	readonly _function_modifiers?: FunctionModifiers;
 	readonly _parameters: Parameters;
 	readonly _return_type?: Type;
 	readonly __slotNames__?: {
-		readonly _for_lifetimes: 'forLifetimes';
+		readonly _type_parameters: 'typeParameters';
 		readonly _function_modifiers: 'functionModifiers';
 		readonly _parameters: 'parameters';
 		readonly _return_type: 'returnType';
 	};
 	readonly __inputHints__?: {
-		readonly for_lifetimes?: readonly Lifetime[] | undefined;
+		readonly type_parameters?: readonly Lifetime[] | undefined;
 		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
 			| KindEnum<
@@ -9450,21 +9450,21 @@ export interface FunctionTypeFnForm {
 			| Type;
 	};
 	readonly __wrapperHints__?: {
-		readonly for_lifetimes: ForLifetimes;
+		readonly type_parameters: ForLifetimes;
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
+		readonly type_parameters?: NonEmptyArray<Lifetime> | Lifetimes;
 		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 	};
 	readonly __slotHints__?: {
-		readonly forLifetimes: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['forLifetimes'], true>;
+		readonly typeParameters: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['typeParameters'], true>;
 		readonly functionModifiers: SlotHint<T.FunctionModifiers, true>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['returnType'], true>;
 		readonly $listSlots: {
-			readonly forLifetimes: ListSlotHint<T.Lifetime, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeParameters: ListSlotHint<T.Lifetime, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 			readonly parameters: ListSlotHint<
 				T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type,
 				{ delimiter?: Delimiter.None | Delimiter.Trailing },
@@ -9472,7 +9472,7 @@ export interface FunctionTypeFnForm {
 			>;
 		};
 	};
-	readonly forLifetimes: () => readonly Lifetime[] | undefined;
+	readonly typeParameters: () => readonly Lifetime[] | undefined;
 	readonly functionModifiers: () => FunctionModifiers | undefined;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;

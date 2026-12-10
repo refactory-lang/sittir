@@ -3567,27 +3567,27 @@ export interface ClassPattern {
 
 export interface ComplexPattern {
 	readonly $type: TSKindId.ComplexPattern;
-	readonly _sign: boolean;
+	readonly _negative: boolean;
 	readonly _real: Integer | Float;
 	readonly _operator: TSKindId.Plus | TSKindId.Dash;
 	readonly _imaginary: Integer | Float;
 	readonly __slotNames__?: {
-		readonly _sign: 'sign';
+		readonly _negative: 'negative';
 		readonly _real: 'real';
 		readonly _operator: 'operator';
 		readonly _imaginary: 'imaginary';
 	};
 	readonly __inputHints__?: {
-		readonly sign?: BaseBooleanKeyword<'-'>;
+		readonly negative?: BaseBooleanKeyword<'-'>;
 		readonly operator: KindEnum<'+' | '-', TSKindId.Plus | TSKindId.Dash>;
 	};
 	readonly __slotHints__?: {
-		readonly sign: SlotHint<NonNullable<T.ComplexPattern.Config>['sign'], true>;
+		readonly negative: SlotHint<NonNullable<T.ComplexPattern.Config>['negative'], true>;
 		readonly real: SlotHint<T.Integer | T.Float>;
 		readonly operator: SlotHint<NonNullable<T.ComplexPattern.Config>['operator']>;
 		readonly imaginary: SlotHint<T.Integer | T.Float>;
 	};
-	readonly sign: () => boolean;
+	readonly negative: () => boolean;
 	readonly real: () => Integer | Float;
 	readonly operator: () => TSKindId.Plus | TSKindId.Dash;
 	readonly imaginary: () => Integer | Float;
@@ -4751,13 +4751,13 @@ export interface Interpolation {
 	readonly $type: TSKindId.Interpolation;
 	readonly _expression: Expression | ExpressionList | PatternList | Yield;
 	readonly _debug: boolean;
-	readonly _type_conversion?: TypeConversion;
-	readonly _format_specifier?: FormatSpecifier;
+	readonly _conversion?: TypeConversion;
+	readonly _format_spec?: FormatSpecifier;
 	readonly __slotNames__?: {
 		readonly _expression: 'expression';
 		readonly _debug: 'debug';
-		readonly _type_conversion: 'typeConversion';
-		readonly _format_specifier: 'formatSpecifier';
+		readonly _conversion: 'conversion';
+		readonly _format_spec: 'formatSpec';
 	};
 	readonly __inputHints__?: {
 		readonly expression:
@@ -4769,18 +4769,18 @@ export interface Interpolation {
 		readonly debug?: BaseBooleanKeyword<'='>;
 	};
 	readonly __looseHints__?: {
-		readonly format_specifier?: readonly (FormatSpecifierText | FormatExpression)[];
+		readonly format_spec?: readonly (FormatSpecifierText | FormatExpression)[];
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Interpolation.Config>['expression']>;
 		readonly debug: SlotHint<NonNullable<T.Interpolation.Config>['debug'], true>;
-		readonly typeConversion: SlotHint<T.TypeConversion, true>;
-		readonly formatSpecifier: SlotHint<T.FormatSpecifier, true>;
+		readonly conversion: SlotHint<T.TypeConversion, true>;
+		readonly formatSpec: SlotHint<T.FormatSpecifier, true>;
 	};
 	readonly expression: () => Expression | ExpressionList | PatternList | Yield;
 	readonly debug: () => boolean;
-	readonly typeConversion: () => TypeConversion | undefined;
-	readonly formatSpecifier: () => FormatSpecifier | undefined;
+	readonly conversion: () => TypeConversion | undefined;
+	readonly formatSpec: () => FormatSpecifier | undefined;
 }
 
 export interface FormatSpecifier {
@@ -6379,13 +6379,13 @@ export interface FormatExpression {
 	readonly $type: TSKindId.FormatExpression;
 	readonly _expression: Expression | ExpressionList | PatternList | Yield;
 	readonly _debug: boolean;
-	readonly _type_conversion?: TypeConversion;
-	readonly _format_specifier?: FormatSpecifier;
+	readonly _conversion?: TypeConversion;
+	readonly _format_spec?: FormatSpecifier;
 	readonly __slotNames__?: {
 		readonly _expression: 'expression';
 		readonly _debug: 'debug';
-		readonly _type_conversion: 'typeConversion';
-		readonly _format_specifier: 'formatSpecifier';
+		readonly _conversion: 'conversion';
+		readonly _format_spec: 'formatSpec';
 	};
 	readonly __inputHints__?: {
 		readonly expression:
@@ -6397,18 +6397,18 @@ export interface FormatExpression {
 		readonly debug?: BaseBooleanKeyword<'='>;
 	};
 	readonly __looseHints__?: {
-		readonly format_specifier?: readonly (FormatSpecifierText | FormatExpression)[];
+		readonly format_spec?: readonly (FormatSpecifierText | FormatExpression)[];
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.FormatExpression.Config>['expression']>;
 		readonly debug: SlotHint<NonNullable<T.FormatExpression.Config>['debug'], true>;
-		readonly typeConversion: SlotHint<T.TypeConversion, true>;
-		readonly formatSpecifier: SlotHint<T.FormatSpecifier, true>;
+		readonly conversion: SlotHint<T.TypeConversion, true>;
+		readonly formatSpec: SlotHint<T.FormatSpecifier, true>;
 	};
 	readonly expression: () => Expression | ExpressionList | PatternList | Yield;
 	readonly debug: () => boolean;
-	readonly typeConversion: () => TypeConversion | undefined;
-	readonly formatSpecifier: () => FormatSpecifier | undefined;
+	readonly conversion: () => TypeConversion | undefined;
+	readonly formatSpec: () => FormatSpecifier | undefined;
 }
 
 export interface MethodDeclaration {
@@ -7512,8 +7512,8 @@ export namespace ComplexPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
+			readonly negative?: { readonly after?: WhitespaceKindId };
 			readonly operator?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly sign?: { readonly after?: WhitespaceKindId };
 		};
 	}
 }

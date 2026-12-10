@@ -1801,7 +1801,7 @@
     "type": "array_type",
     "named": true,
     "fields": {
-      "type": {
+      "element": {
         "multiple": false,
         "required": true,
         "types": [
@@ -1975,22 +1975,22 @@
     "type": "assignment_pattern",
     "named": true,
     "fields": {
-      "left": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "pattern",
-            "named": true
-          }
-        ]
-      },
-      "right": {
+      "default": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "pattern",
             "named": true
           }
         ]
@@ -2894,6 +2894,16 @@
           }
         ]
       },
+      "check_type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      },
       "consequence": {
         "multiple": false,
         "required": true,
@@ -2904,17 +2914,7 @@
           }
         ]
       },
-      "left": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      },
-      "right": {
+      "extends_type": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3488,17 +3488,16 @@
   {
     "type": "export_clause",
     "named": true,
-    "fields": {
-      "export_specifiers": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "export_specifiers",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "export_specifiers",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -5173,7 +5172,7 @@
     "type": "import_statement",
     "named": true,
     "fields": {
-      "import_attribute": {
+      "attributes": {
         "multiple": false,
         "required": false,
         "types": [
@@ -7476,7 +7475,7 @@
           }
         ]
       },
-      "declare": {
+      "ambient": {
         "multiple": false,
         "required": false,
         "types": [
@@ -7519,20 +7518,6 @@
           {
             "type": "string",
             "named": true
-          }
-        ]
-      },
-      "optionality": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "!",
-            "named": false
-          },
-          {
-            "type": "?",
-            "named": false
           }
         ]
       },
@@ -8506,17 +8491,16 @@
   {
     "type": "tuple_type",
     "named": true,
-    "fields": {
-      "tuple_type_members": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "tuple_type_members",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "tuple_type_members",
+          "named": true
+        }
+      ]
     }
   },
   {

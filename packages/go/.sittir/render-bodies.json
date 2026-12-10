@@ -1469,7 +1469,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "name"
 		},
 		{
 			"kind": "slot",

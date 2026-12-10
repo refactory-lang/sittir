@@ -788,6 +788,7 @@ type attribute_call$286_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -821,9 +822,9 @@ type attribute_call$286_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -833,20 +834,20 @@ type attribute_call$286_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -1004,9 +1005,9 @@ const attribute_call$286_typeArguments$item = (value: attribute_call$286_typeArg
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -1016,20 +1017,20 @@ const attribute_call$286_typeArguments$item = (value: attribute_call$286_typeArg
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('attribute.call.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -3568,6 +3569,7 @@ type clause_default$371_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -3601,9 +3603,9 @@ type clause_default$371_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -3613,20 +3615,20 @@ type clause_default$371_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -3784,9 +3786,9 @@ const clause_default$371_type = (value: clause_default$371_type$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -3796,20 +3798,20 @@ const clause_default$371_type = (value: clause_default$371_type$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('clause.default.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -3823,23 +3825,23 @@ const clause_default$371_type = (value: clause_default$371_type$Item) => {
 			return unbuilt('clause.default.type', value);
 	}
 };
-type clause_export$192_exportSpecifiers$item$Item =
+type clause_export$192_specifiers$item$Item =
 	| PathInput<TypeScriptMap, 'clause.export.specifier'>
 	| TypeScriptMap['nodes']['clause.export.specifier'];
-const clause_export$192_exportSpecifiers$item = (value: clause_export$192_exportSpecifiers$item$Item) => {
+const clause_export$192_specifiers$item = (value: clause_export$192_specifiers$item$Item) => {
 	if (typeof value === 'string') {
-		return untexted('clause.export.exportSpecifiers', value);
+		return untexted('clause.export.specifiers', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('clause.export.exportSpecifiers', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('clause.export.specifiers', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [193])) return value;
-		return unseated('clause.export.exportSpecifiers', value);
+		return unseated('clause.export.specifiers', value);
 	}
 	return clause_export_specifier$193(value);
 };
-type clause_export_namespace$191_moduleExportName$Item =
+type clause_export_namespace$191_name$Item =
 	| 'default'
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
@@ -3847,7 +3849,7 @@ type clause_export_namespace$191_moduleExportName$Item =
 	| PathInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string'];
-const clause_export_namespace$191_moduleExportName = (value: clause_export_namespace$191_moduleExportName$Item) => {
+const clause_export_namespace$191_name = (value: clause_export_namespace$191_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'default':
@@ -3863,11 +3865,11 @@ const clause_export_namespace$191_moduleExportName = (value: clause_export_names
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('clause.export.namespace.moduleExportName', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('clause.export.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 7, 272, 425, 426])) return value;
-		return unseated('clause.export.namespace.moduleExportName', value);
+		return unseated('clause.export.namespace.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -3880,7 +3882,7 @@ const clause_export_namespace$191_moduleExportName = (value: clause_export_names
 				return literal_string$425(value);
 			return literal_string$426(value);
 		default:
-			return unbuilt('clause.export.namespace.moduleExportName', value);
+			return unbuilt('clause.export.namespace.name', value);
 	}
 };
 type clause_export_specifier$193_alias$Item =
@@ -4039,6 +4041,7 @@ type clause_implements$311_types$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -4072,9 +4075,9 @@ type clause_implements$311_types$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -4084,20 +4087,20 @@ type clause_implements$311_types$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -4255,9 +4258,9 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -4267,20 +4270,20 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('clause.implements.types', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -4293,6 +4296,22 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 		default:
 			return unbuilt('clause.implements.types', value);
 	}
+};
+type clause_import_attribute_legacy$203_object$Item =
+	| PathInput<TypeScriptMap, 'expression.collection.object'>
+	| TypeScriptMap['nodes']['expression.collection.object'];
+const clause_import_attribute_legacy$203_object = (value: clause_import_attribute_legacy$203_object$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.attribute.legacy.object', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('clause.import.attribute.legacy.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [237])) return value;
+		return unseated('clause.import.attribute.legacy.object', value);
+	}
+	return expression_collection_object$237(value);
 };
 type clause_import_namespace$200_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
@@ -4490,6 +4509,7 @@ type clause_mapped_type$360_alias$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -4523,9 +4543,9 @@ type clause_mapped_type$360_alias$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -4535,20 +4555,20 @@ type clause_mapped_type$360_alias$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -4706,9 +4726,9 @@ const clause_mapped_type$360_alias = (value: clause_mapped_type$360_alias$Item) 
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -4718,20 +4738,20 @@ const clause_mapped_type$360_alias = (value: clause_mapped_type$360_alias$Item) 
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('clause.mapped_type.alias', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -4787,6 +4807,7 @@ type clause_mapped_type$360_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -4820,9 +4841,9 @@ type clause_mapped_type$360_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -4832,20 +4853,20 @@ type clause_mapped_type$360_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -5003,9 +5024,9 @@ const clause_mapped_type$360_type = (value: clause_mapped_type$360_type$Item) =>
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -5015,20 +5036,20 @@ const clause_mapped_type$360_type = (value: clause_mapped_type$360_type$Item) =>
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('clause.mapped_type.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -11243,6 +11264,7 @@ type declaration_member_signature_construct$373_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -11276,9 +11298,9 @@ type declaration_member_signature_construct$373_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -11288,20 +11310,20 @@ type declaration_member_signature_construct$373_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -11461,9 +11483,9 @@ const declaration_member_signature_construct$373_type = (
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -11473,20 +11495,20 @@ const declaration_member_signature_construct$373_type = (
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.member.signature.construct.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -11535,6 +11557,7 @@ type declaration_member_signature_index$410_indexType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -11568,9 +11591,9 @@ type declaration_member_signature_index$410_indexType$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -11580,20 +11603,20 @@ type declaration_member_signature_index$410_indexType$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -11756,9 +11779,9 @@ const declaration_member_signature_index$410_indexType = (
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -11768,20 +11791,20 @@ const declaration_member_signature_index$410_indexType = (
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.member.signature.index.indexType', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -11858,6 +11881,7 @@ type declaration_member_signature_index$410_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -11891,9 +11915,9 @@ type declaration_member_signature_index$410_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -11903,20 +11927,20 @@ type declaration_member_signature_index$410_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -12092,9 +12116,9 @@ const declaration_member_signature_index$410_type = (value: declaration_member_s
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -12104,20 +12128,20 @@ const declaration_member_signature_index$410_type = (value: declaration_member_s
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.member.signature.index.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -12192,6 +12216,7 @@ type declaration_member_signature_index_mapped$411_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -12225,9 +12250,9 @@ type declaration_member_signature_index_mapped$411_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -12237,20 +12262,20 @@ type declaration_member_signature_index_mapped$411_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -12431,9 +12456,9 @@ const declaration_member_signature_index_mapped$411_type = (
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -12443,20 +12468,20 @@ const declaration_member_signature_index_mapped$411_type = (
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.member.signature.index.mapped.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -15402,6 +15427,7 @@ type declaration_module_property$397_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -15435,9 +15461,9 @@ type declaration_module_property$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -15447,20 +15473,20 @@ type declaration_module_property$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -15618,9 +15644,9 @@ const declaration_module_property$397_type = (value: declaration_module_property
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -15630,20 +15656,20 @@ const declaration_module_property$397_type = (value: declaration_module_property
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.module_property.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -16433,6 +16459,7 @@ type declaration_parameter$327_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -16466,9 +16493,9 @@ type declaration_parameter$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -16478,20 +16505,20 @@ type declaration_parameter$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -16649,9 +16676,9 @@ const declaration_parameter$327_type = (value: declaration_parameter$327_type$It
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -16661,20 +16688,20 @@ const declaration_parameter$327_type = (value: declaration_parameter$327_type$It
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -17469,6 +17496,7 @@ type declaration_parameter$328_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -17502,9 +17530,9 @@ type declaration_parameter$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -17514,20 +17542,20 @@ type declaration_parameter$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -17685,9 +17713,9 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -17697,20 +17725,20 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -18500,6 +18528,7 @@ type declaration_parameter_private$327_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -18533,9 +18562,9 @@ type declaration_parameter_private$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -18545,20 +18574,20 @@ type declaration_parameter_private$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -18716,9 +18745,9 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -18728,20 +18757,20 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.private.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -19536,6 +19565,7 @@ type declaration_parameter_private$328_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -19569,9 +19599,9 @@ type declaration_parameter_private$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -19581,20 +19611,20 @@ type declaration_parameter_private$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -19752,9 +19782,9 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -19764,20 +19794,20 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.private.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -20567,6 +20597,7 @@ type declaration_parameter_protected$327_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -20600,9 +20631,9 @@ type declaration_parameter_protected$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -20612,20 +20643,20 @@ type declaration_parameter_protected$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -20783,9 +20814,9 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -20795,20 +20826,20 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.protected.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -21603,6 +21634,7 @@ type declaration_parameter_protected$328_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -21636,9 +21668,9 @@ type declaration_parameter_protected$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -21648,20 +21680,20 @@ type declaration_parameter_protected$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -21819,9 +21851,9 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -21831,20 +21863,20 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.protected.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -22634,6 +22666,7 @@ type declaration_parameter_public$327_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -22667,9 +22700,9 @@ type declaration_parameter_public$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -22679,20 +22712,20 @@ type declaration_parameter_public$327_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -22850,9 +22883,9 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -22862,20 +22895,20 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.public.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -23670,6 +23703,7 @@ type declaration_parameter_public$328_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -23703,9 +23737,9 @@ type declaration_parameter_public$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -23715,20 +23749,20 @@ type declaration_parameter_public$328_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -23886,9 +23920,9 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -23898,20 +23932,20 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.public.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -24628,6 +24662,7 @@ type declaration_parameter_receiver$481_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -24661,9 +24696,9 @@ type declaration_parameter_receiver$481_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -24673,20 +24708,20 @@ type declaration_parameter_receiver$481_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -24844,9 +24879,9 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -24856,20 +24891,20 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.parameter.receiver.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -24942,6 +24977,7 @@ type declaration_type_parameter$370_bounds$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -24975,9 +25011,9 @@ type declaration_type_parameter$370_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -24987,20 +25023,20 @@ type declaration_type_parameter$370_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -25158,9 +25194,9 @@ const declaration_type_parameter$370_bounds = (value: declaration_type_parameter
 		case 'import':
 		case 'type.import':
 			return b.constraint(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.constraint(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.constraint(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.constraint(type_infer$348(value));
@@ -25170,20 +25206,20 @@ const declaration_type_parameter$370_bounds = (value: declaration_type_parameter
 		case 'literal':
 		case 'type.literal':
 			return b.constraint(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.type_parameter.bounds', value);
 		case 'type.object':
 			return b.constraint(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.constraint(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.constraint(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.constraint(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.constraint(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.constraint(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.constraint(type_template$347(value));
@@ -25309,6 +25345,7 @@ type declaration_type_type_alias$324_value$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -25342,9 +25379,9 @@ type declaration_type_type_alias$324_value$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -25354,20 +25391,20 @@ type declaration_type_type_alias$324_value$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -25525,9 +25562,9 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -25537,20 +25574,20 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.type.type_alias.value', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -25671,6 +25708,7 @@ type declaration_variable$439_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -25704,9 +25742,9 @@ type declaration_variable$439_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -25716,20 +25754,20 @@ type declaration_variable$439_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -25887,9 +25925,9 @@ const declaration_variable$439_type = (value: declaration_variable$439_type$Item
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -25899,20 +25937,20 @@ const declaration_variable$439_type = (value: declaration_variable$439_type$Item
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.variable.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -26611,6 +26649,7 @@ type declaration_variable$440_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -26644,9 +26683,9 @@ type declaration_variable$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -26656,20 +26695,20 @@ type declaration_variable$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -26827,9 +26866,9 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -26839,20 +26878,20 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.variable.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -27123,6 +27162,7 @@ type declaration_variable_pattern$439_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -27156,9 +27196,9 @@ type declaration_variable_pattern$439_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -27168,20 +27208,20 @@ type declaration_variable_pattern$439_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -27339,9 +27379,9 @@ const declaration_variable_pattern$439_type = (value: declaration_variable_patte
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -27351,20 +27391,20 @@ const declaration_variable_pattern$439_type = (value: declaration_variable_patte
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('declaration.variable.pattern.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -28930,6 +28970,7 @@ type element_template_substitution$346_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -28954,9 +28995,9 @@ type element_template_substitution$346_type$Item =
 	| BuildInput<TypeScriptMap, 'type.generic'>
 	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
 	| TypeScriptMap['nodes']['type.generic']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -28966,11 +29007,11 @@ type element_template_substitution$346_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
@@ -29054,9 +29095,9 @@ const element_template_substitution$346_type = (value: element_template_substitu
 		case 'generic':
 		case 'type.generic':
 			return type_generic$350(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -29066,11 +29107,11 @@ const element_template_substitution$346_type = (value: element_template_substitu
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('element.template.substitution.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
@@ -29139,6 +29180,7 @@ type element_tuple_member$339_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -29172,9 +29214,9 @@ type element_tuple_member$339_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -29184,20 +29226,20 @@ type element_tuple_member$339_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -29355,9 +29397,9 @@ const element_tuple_member$339_type = (value: element_tuple_member$339_type$Item
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -29367,20 +29409,20 @@ const element_tuple_member$339_type = (value: element_tuple_member$339_type$Item
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('element.tuple.member.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -29436,6 +29478,7 @@ type element_tuple_member_optional$340_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -29469,9 +29512,9 @@ type element_tuple_member_optional$340_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -29481,20 +29524,20 @@ type element_tuple_member_optional$340_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -29652,9 +29695,9 @@ const element_tuple_member_optional$340_type = (value: element_tuple_member_opti
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -29664,20 +29707,20 @@ const element_tuple_member_optional$340_type = (value: element_tuple_member_opti
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('element.tuple.member.optional.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -75804,6 +75847,7 @@ type expression_call$422_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -75837,9 +75881,9 @@ type expression_call$422_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -75849,20 +75893,20 @@ type expression_call$422_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -76020,9 +76064,9 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -76032,20 +76076,20 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.call.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -78014,6 +78058,7 @@ type expression_call$424_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -78047,9 +78092,9 @@ type expression_call$424_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -78059,20 +78104,20 @@ type expression_call$424_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -78230,9 +78275,9 @@ const expression_call$424_typeArguments$item = (value: expression_call$424_typeA
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -78242,20 +78287,20 @@ const expression_call$424_typeArguments$item = (value: expression_call$424_typeA
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.call.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -79212,6 +79257,7 @@ type expression_call_construct$256_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -79245,9 +79291,9 @@ type expression_call_construct$256_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -79257,20 +79303,20 @@ type expression_call_construct$256_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -79430,9 +79476,9 @@ const expression_call_construct$256_typeArguments$item = (
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -79442,20 +79488,20 @@ const expression_call_construct$256_typeArguments$item = (
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.call.construct.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -79762,6 +79808,7 @@ type expression_call_construct_bare$256_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -79795,9 +79842,9 @@ type expression_call_construct_bare$256_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -79807,20 +79854,20 @@ type expression_call_construct_bare$256_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -79983,9 +80030,9 @@ const expression_call_construct_bare$256_typeArguments$item = (
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -79995,20 +80042,20 @@ const expression_call_construct_bare$256_typeArguments$item = (
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -80986,6 +81033,7 @@ type expression_cast_assertion$305_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -81019,9 +81067,9 @@ type expression_cast_assertion$305_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -81031,20 +81079,20 @@ type expression_cast_assertion$305_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -81202,9 +81250,9 @@ const expression_cast_assertion$305_type = (value: expression_cast_assertion$305
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -81214,20 +81262,20 @@ const expression_cast_assertion$305_type = (value: expression_cast_assertion$305
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.cast.assertion.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -81900,6 +81948,7 @@ type expression_cast_assertion_angle_bracket$304_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -81933,9 +81982,9 @@ type expression_cast_assertion_angle_bracket$304_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -81945,20 +81994,20 @@ type expression_cast_assertion_angle_bracket$304_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -82121,9 +82170,9 @@ const expression_cast_assertion_angle_bracket$304_type = (
 		case 'import':
 		case 'type.import':
 			return b.typeArguments(b.types(type_import$335(value)));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeArguments(b.types(type_index_query$358(value)));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeArguments(b.types(type_indexed_access$359(value)));
 		case 'infer':
 		case 'type.infer':
 			return b.typeArguments(b.types(type_infer$348(value)));
@@ -82133,20 +82182,20 @@ const expression_cast_assertion_angle_bracket$304_type = (
 		case 'literal':
 		case 'type.literal':
 			return b.typeArguments(b.types(type_literal$361(value)));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 		case 'type.object':
 			return b.typeArguments(b.types(type_object$366(value)));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeArguments(b.types(type_operator_keyof$358(value)));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeArguments(b.types(type_operator_readonly$377(value)));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeArguments(b.types(type_parenthesized$363(value)));
 		case 'query':
 		case 'type.query':
 			return b.typeArguments(b.types(type_query$357(value)));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeArguments(b.types(type_readonly$377(value)));
 		case 'template':
 		case 'type.template':
 			return b.typeArguments(b.types(type_template$347(value)));
@@ -82174,6 +82223,7 @@ type expression_cast_assertion_angle_bracket$304_type$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -82207,9 +82257,9 @@ type expression_cast_assertion_angle_bracket$304_type$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -82219,20 +82269,20 @@ type expression_cast_assertion_angle_bracket$304_type$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -82395,9 +82445,9 @@ const expression_cast_assertion_angle_bracket$304_type$item = (
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -82407,20 +82457,20 @@ const expression_cast_assertion_angle_bracket$304_type$item = (
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -83734,6 +83784,7 @@ type expression_cast_satisfies$306_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -83767,9 +83818,9 @@ type expression_cast_satisfies$306_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -83779,20 +83830,20 @@ type expression_cast_satisfies$306_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -83950,9 +84001,9 @@ const expression_cast_satisfies$306_type = (value: expression_cast_satisfies$306
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -83962,20 +84013,20 @@ const expression_cast_satisfies$306_type = (value: expression_cast_satisfies$306
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.cast.satisfies.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -87345,6 +87396,7 @@ type expression_instantiation$307_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -87378,9 +87430,9 @@ type expression_instantiation$307_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -87390,20 +87442,20 @@ type expression_instantiation$307_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -87563,9 +87615,9 @@ const expression_instantiation$307_typeArguments$item = (
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -87575,20 +87627,20 @@ const expression_instantiation$307_typeArguments$item = (
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.instantiation.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -88211,6 +88263,7 @@ type expression_instantiation$356_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -88244,9 +88297,9 @@ type expression_instantiation$356_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -88256,20 +88309,20 @@ type expression_instantiation$356_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -88429,9 +88482,9 @@ const expression_instantiation$356_typeArguments$item = (
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -88441,20 +88494,20 @@ const expression_instantiation$356_typeArguments$item = (
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.instantiation.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -89780,6 +89833,7 @@ type expression_parenthesized$417_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -89813,9 +89867,9 @@ type expression_parenthesized$417_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -89825,20 +89879,20 @@ type expression_parenthesized$417_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -89996,9 +90050,9 @@ const expression_parenthesized$417_type = (value: expression_parenthesized$417_t
 		case 'import':
 		case 'type.import':
 			return b.typeAnnotation(type_import$335(value));
-		case 'index_query':
-		case 'type.index_query':
-			return b.typeAnnotation(type_index_query$358(value));
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return b.typeAnnotation(type_indexed_access$359(value));
 		case 'infer':
 		case 'type.infer':
 			return b.typeAnnotation(type_infer$348(value));
@@ -90008,20 +90062,20 @@ const expression_parenthesized$417_type = (value: expression_parenthesized$417_t
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$361(value));
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('expression.parenthesized.type', value);
 		case 'type.object':
 			return b.typeAnnotation(type_object$366(value));
+		case 'keyof':
+		case 'type.operator.keyof':
+			return b.typeAnnotation(type_operator_keyof$358(value));
+		case 'readonly':
+		case 'type.operator.readonly':
+			return b.typeAnnotation(type_operator_readonly$377(value));
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return b.typeAnnotation(type_parenthesized$363(value));
 		case 'query':
 		case 'type.query':
 			return b.typeAnnotation(type_query$357(value));
-		case 'readonly':
-		case 'type.readonly':
-			return b.typeAnnotation(type_readonly$377(value));
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$347(value));
@@ -101171,78 +101225,7 @@ const literal_string_interpolated$273_elements = (value: literal_string_interpol
 			return unbuilt('literal.string.interpolated.elements', value);
 	}
 };
-type pattern_assignment$239_left$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
-	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
-	| TypeScriptMap['nodes']['expression.member']
-	| BuildInput<TypeScriptMap, 'expression.subscript'>
-	| TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>
-	| TypeScriptMap['nodes']['expression.subscript']
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
-	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object']
-	| BuildInput<TypeScriptMap, 'pattern.rest'>
-	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
-	| TypeScriptMap['nodes']['pattern.rest'];
-const pattern_assignment$239_left = (value: pattern_assignment$239_left$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.lhsExpression(b.identifier(value));
-		return b.lhsExpression(b.identifier(value));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [290, 291])) return value;
-		if (seated(value, [1, 109, 238, 242, 258, 259, 299])) return b.lhsExpression(value);
-		return unseated('pattern.assignment.left', value);
-	}
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$299(value));
-		case 'member':
-		case 'expression.member':
-			return unbuilt('pattern.assignment.left', value);
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$259(value));
-		case 'identifier':
-			return b.lhsExpression(identifier$1(value));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$109(value));
-		case 'list':
-		case 'pattern.list':
-			return b.lhsExpression(pattern_list$242(value));
-		case 'object':
-		case 'pattern.object':
-			return b.lhsExpression(pattern_object$238(value));
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$291(value);
-		default:
-			return unbuilt('pattern.assignment.left', value);
-	}
-};
-type pattern_assignment$239_right$Item =
+type pattern_assignment$239_default$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -101531,7 +101514,7 @@ type pattern_assignment$239_right$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const pattern_assignment$239_right = (value: pattern_assignment$239_right$Item) => {
+const pattern_assignment$239_default = (value: pattern_assignment$239_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -101577,7 +101560,7 @@ const pattern_assignment$239_right = (value: pattern_assignment$239_right$Item) 
 			)
 		)
 			return value;
-		return unseated('pattern.assignment.right', value);
+		return unseated('pattern.assignment.default', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
@@ -101723,7 +101706,7 @@ const pattern_assignment$239_right = (value: pattern_assignment$239_right$Item) 
 			return expression_call_construct_bare$256(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$423(value);
@@ -101741,7 +101724,7 @@ const pattern_assignment$239_right = (value: pattern_assignment$239_right$Item) 
 			return expression_cast_satisfies$306(value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$241(value);
@@ -101753,15 +101736,15 @@ const pattern_assignment$239_right = (value: pattern_assignment$239_right$Item) 
 			return expression_conditional$267(value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
 		case 'instantiation':
 		case 'expression.instantiation':
 			return expression_instantiation$307(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
 		case 'expression.member':
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -101811,7 +101794,7 @@ const pattern_assignment$239_right = (value: pattern_assignment$239_right$Item) 
 			return expression_yield$236(value);
 		case 'delegate':
 		case 'expression.yield.delegate':
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'false':
@@ -101880,9 +101863,80 @@ const pattern_assignment$239_right = (value: pattern_assignment$239_right$Item) 
 				}
 				return literal_number$139({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
 		default:
-			return unbuilt('pattern.assignment.right', value);
+			return unbuilt('pattern.assignment.default', value);
+	}
+};
+type pattern_assignment$239_name$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
+	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| BuildInput<TypeScriptMap, 'expression.member'>
+	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| TypeScriptMap['nodes']['expression.member']
+	| BuildInput<TypeScriptMap, 'expression.subscript'>
+	| TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'pattern.list'>
+	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
+	| TypeScriptMap['nodes']['pattern.list']
+	| BuildInput<TypeScriptMap, 'pattern.object'>
+	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
+	| TypeScriptMap['nodes']['pattern.object']
+	| BuildInput<TypeScriptMap, 'pattern.rest'>
+	| TailInput<TypeScriptMap, 'pattern.rest', 'rest'>
+	| TypeScriptMap['nodes']['pattern.rest'];
+const pattern_assignment$239_name = (value: pattern_assignment$239_name$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.lhsExpression(b.identifier(value));
+		return b.lhsExpression(b.identifier(value));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('pattern.assignment.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [290, 291])) return value;
+		if (seated(value, [1, 109, 238, 242, 258, 259, 299])) return b.lhsExpression(value);
+		return unseated('pattern.assignment.name', value);
+	}
+	switch (value.$path) {
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.lhsExpression(expression_cast_non_null$299(value));
+		case 'member':
+		case 'expression.member':
+			return unbuilt('pattern.assignment.name', value);
+		case 'subscript':
+		case 'expression.subscript':
+			return b.lhsExpression(expression_subscript$259(value));
+		case 'identifier':
+			return b.lhsExpression(identifier$1(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.lhsExpression(literal_null_undefined$109(value));
+		case 'list':
+		case 'pattern.list':
+			return b.lhsExpression(pattern_list$242(value));
+		case 'object':
+		case 'pattern.object':
+			return b.lhsExpression(pattern_object$238(value));
+		case 'rest':
+		case 'pattern.rest':
+			return pattern_rest$291(value);
+		default:
+			return unbuilt('pattern.assignment.name', value);
 	}
 };
 type pattern_list$242_elements$Item =
@@ -101999,7 +102053,7 @@ const pattern_object$238_properties = (value: pattern_object$238_properties$Item
 			return identifier$1(value);
 		case 'assignment':
 		case 'pattern.object.assignment':
-			return pattern_object_assignment$240(value);
+			return unbuilt('pattern.object.properties', value);
 		case 'pair':
 		case 'pattern.object.pair':
 			return unbuilt('pattern.object.properties', value);
@@ -102008,689 +102062,6 @@ const pattern_object$238_properties = (value: pattern_object$238_properties$Item
 			return pattern_rest$291(value);
 		default:
 			return unbuilt('pattern.object.properties', value);
-	}
-};
-type pattern_object_assignment$240_left$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
-const pattern_object_assignment$240_left = (value: pattern_object_assignment$240_left$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.object.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 238, 242])) return value;
-		return unseated('pattern.object.assignment.left', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'list':
-		case 'pattern.list':
-			return pattern_list$242(value);
-		case 'object':
-		case 'pattern.object':
-			return pattern_object$238(value);
-		default:
-			return unbuilt('pattern.object.assignment.left', value);
-	}
-};
-type pattern_object_assignment$240_right$Item =
-	| 'import.meta'
-	| 'new.target'
-	| 'super'
-	| 'this'
-	| Text<TypeScriptMap, 'expression.meta'>
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'identifier.receiver'>
-	| Text<TypeScriptMap, 'identifier.super'>
-	| Text<TypeScriptMap, 'literal.number.integer'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<TypeScriptMap, 'expression.assignment'>
-	| TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>
-	| TypeScriptMap['nodes']['expression.assignment']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
-	| BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
-	| TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
-	| BuildInput<TypeScriptMap, 'expression.await'>
-	| TailInput<TypeScriptMap, 'expression.await', 'await'>
-	| TypeScriptMap['nodes']['expression.await']
-	| BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
-	| TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
-	| TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
-	| BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>
-	| TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>
-	| TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
-	| TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<TypeScriptMap, 'expression.binary.coalesce'>
-	| TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
-	| BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<TypeScriptMap, 'expression.binary.logical.and'>
-	| TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
-	| BuildInput<TypeScriptMap, 'expression.binary.logical.or'>
-	| TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
-	| BuildInput<TypeScriptMap, 'expression.binary.membership.in'>
-	| TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
-	| BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
-	| TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
-	| BuildInput<TypeScriptMap, 'expression.binary.shift.left'>
-	| TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
-	| BuildInput<TypeScriptMap, 'expression.binary.shift.right'>
-	| TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
-	| BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
-	| TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
-	| BuildInput<TypeScriptMap, 'expression.call'>
-	| TailInput<TypeScriptMap, 'expression.call', 'call'>
-	| TypeScriptMap['nodes']['expression.call']
-	| BuildInput<TypeScriptMap, 'expression.call.construct'>
-	| TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>
-	| TypeScriptMap['nodes']['expression.call.construct']
-	| BuildInput<TypeScriptMap, 'expression.call.construct.bare'>
-	| TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
-	| BuildInput<TypeScriptMap, 'expression.call.member'>
-	| TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>
-	| TypeScriptMap['nodes']['expression.call.member']
-	| BuildInput<TypeScriptMap, 'expression.call.template'>
-	| TailInput<TypeScriptMap, 'expression.call.template', 'template'>
-	| TypeScriptMap['nodes']['expression.call.template']
-	| BuildInput<TypeScriptMap, 'expression.cast.assertion'>
-	| TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
-	| BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
-	| TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
-	| BuildInput<TypeScriptMap, 'expression.cast.non_null'>
-	| TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.cast.satisfies'>
-	| TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
-	| BuildInput<TypeScriptMap, 'expression.class'>
-	| TailInput<TypeScriptMap, 'expression.class', 'class'>
-	| TypeScriptMap['nodes']['expression.class']
-	| BuildInput<TypeScriptMap, 'expression.collection.list'>
-	| TailInput<TypeScriptMap, 'expression.collection.list', 'list'>
-	| TypeScriptMap['nodes']['expression.collection.list']
-	| BuildInput<TypeScriptMap, 'expression.collection.object'>
-	| TailInput<TypeScriptMap, 'expression.collection.object', 'object'>
-	| TypeScriptMap['nodes']['expression.collection.object']
-	| BuildInput<TypeScriptMap, 'expression.conditional'>
-	| TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['expression.conditional']
-	| BuildInput<TypeScriptMap, 'expression.function'>
-	| TailInput<TypeScriptMap, 'expression.function', 'function'>
-	| TypeScriptMap['nodes']['expression.function']
-	| BuildInput<TypeScriptMap, 'expression.instantiation'>
-	| TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>
-	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
-	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TypeScriptMap['nodes']['expression.member']
-	| BuildInput<TypeScriptMap, 'expression.parenthesized'>
-	| TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['expression.parenthesized']
-	| BuildInput<TypeScriptMap, 'expression.subscript'>
-	| TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>
-	| TypeScriptMap['nodes']['expression.subscript']
-	| BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>
-	| TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
-	| BuildInput<TypeScriptMap, 'expression.unary.delete'>
-	| TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>
-	| TypeScriptMap['nodes']['expression.unary.delete']
-	| BuildInput<TypeScriptMap, 'expression.unary.negation'>
-	| TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>
-	| TypeScriptMap['nodes']['expression.unary.negation']
-	| BuildInput<TypeScriptMap, 'expression.unary.not'>
-	| TailInput<TypeScriptMap, 'expression.unary.not', 'not'>
-	| TypeScriptMap['nodes']['expression.unary.not']
-	| BuildInput<TypeScriptMap, 'expression.unary.plus'>
-	| TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>
-	| TypeScriptMap['nodes']['expression.unary.plus']
-	| BuildInput<TypeScriptMap, 'expression.unary.typeof'>
-	| TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'expression.unary.void'>
-	| TailInput<TypeScriptMap, 'expression.unary.void', 'void'>
-	| TypeScriptMap['nodes']['expression.unary.void']
-	| BuildInput<TypeScriptMap, 'expression.update.decrement'>
-	| TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>
-	| TypeScriptMap['nodes']['expression.update.decrement']
-	| BuildInput<TypeScriptMap, 'expression.update.increment'>
-	| TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>
-	| TypeScriptMap['nodes']['expression.update.increment']
-	| BuildInput<TypeScriptMap, 'expression.yield'>
-	| TailInput<TypeScriptMap, 'expression.yield', 'yield'>
-	| TypeScriptMap['nodes']['expression.yield']
-	| BuildInput<TypeScriptMap, 'expression.yield.delegate'>
-	| TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
-	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
-	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
-	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
-	| BuildInput<TypeScriptMap, 'literal.null'>
-	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
-	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
-	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'literal.number.float'>
-	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
-	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
-	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
-	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
-	| BuildInput<TypeScriptMap, 'literal.number.integer'>
-	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
-	| BuildInput<TypeScriptMap, 'literal.regex'>
-	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
-	| BuildInput<TypeScriptMap, 'literal.string'>
-	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
-	| BuildInput<TypeScriptMap, 'literal.string.interpolated'>
-	| TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
-	| {
-			readonly $path: 'literal.number';
-			readonly $value: number | bigint;
-	  };
-const pattern_object_assignment$240_right = (value: pattern_object_assignment$240_right$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'import.meta':
-				return 442;
-			case 'new.target':
-				return 441;
-			case 'super':
-				return 279;
-			case 'this':
-				return 278;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'bigint') {
-		return literal_number$149({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number$143({ $path: 'literal.number', $value: value });
-		}
-		return literal_number$139({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$280({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$281({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 109, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 233, 234, 235, 236, 237, 241, 244, 247,
-					249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277, 278, 279, 280, 281,
-					282, 299, 304, 305, 306, 307, 402, 403, 404, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442
-				]
-			)
-		)
-			return value;
-		return unseated('pattern.object.assignment.right', value);
-	}
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$261(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$263(value);
-		case 'compound.and':
-		case 'expression.assignment.compound.and':
-			return expression_assignment_compound_and$263(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$263(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$263(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$263(value);
-		case 'compound.coalesce':
-		case 'expression.assignment.compound.coalesce':
-			return expression_assignment_compound_coalesce$263(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$263(value);
-		case 'compound.exponent':
-		case 'expression.assignment.compound.exponent':
-			return expression_assignment_compound_exponent$263(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$263(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$263(value);
-		case 'compound.or':
-		case 'expression.assignment.compound.or':
-			return expression_assignment_compound_or$263(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$263(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$263(value);
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return expression_assignment_compound_shift_right_unsigned$263(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$263(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$257(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$404(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$404(value);
-		case 'arithmetic.exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$404(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$404(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$404(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$404(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$404(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$404(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$404(value);
-		case 'binary.coalesce':
-		case 'expression.binary.coalesce':
-			return expression_binary_coalesce$404(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$404(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$404(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$404(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$404(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$404(value);
-		case 'loose_equal':
-		case 'expression.binary.comparison.loose_equal':
-			return expression_binary_comparison_loose_equal$404(value);
-		case 'loose_not_equal':
-		case 'expression.binary.comparison.loose_not_equal':
-			return expression_binary_comparison_loose_not_equal$404(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$404(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$404(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$404(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return expression_binary_membership_in$403(value);
-		case 'instanceof':
-		case 'expression.binary.membership.instanceof':
-			return expression_binary_membership_instanceof$404(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$404(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$404(value);
-		case 'right_unsigned':
-		case 'expression.binary.shift.right_unsigned':
-			return expression_binary_shift_right_unsigned$404(value);
-		case 'call':
-		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
-				return expression_call$424(value);
-			return expression_call$422(value);
-		case 'construct':
-		case 'expression.call.construct':
-			return expression_call_construct$256(value);
-		case 'bare':
-		case 'expression.call.construct.bare':
-			return expression_call_construct_bare$256(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return unbuilt('pattern.object.assignment.right', value);
-		case 'template':
-		case 'expression.call.template':
-			return expression_call_template$423(value);
-		case 'assertion':
-		case 'expression.cast.assertion':
-			return expression_cast_assertion$305(value);
-		case 'angle_bracket':
-		case 'expression.cast.assertion.angle_bracket':
-			return expression_cast_assertion_angle_bracket$304(value);
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return expression_cast_non_null$299(value);
-		case 'satisfies':
-		case 'expression.cast.satisfies':
-			return expression_cast_satisfies$306(value);
-		case 'class':
-		case 'expression.class':
-			return unbuilt('pattern.object.assignment.right', value);
-		case 'list':
-		case 'expression.collection.list':
-			return expression_collection_list$241(value);
-		case 'object':
-		case 'expression.collection.object':
-			return expression_collection_object$237(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$267(value);
-		case 'function':
-		case 'expression.function':
-			return unbuilt('pattern.object.assignment.right', value);
-		case 'instantiation':
-		case 'expression.instantiation':
-			return expression_instantiation$307(value);
-		case 'lambda':
-		case 'expression.lambda':
-			return unbuilt('pattern.object.assignment.right', value);
-		case 'expression.member':
-			return unbuilt('pattern.object.assignment.right', value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			if (
-				(value.expression === undefined ||
-					[271].includes(expression_parenthesized$418_expression$kind(value.expression) ?? -1)) &&
-				value.expression !== undefined &&
-				value.type === undefined
-			)
-				return expression_parenthesized$418(value);
-			return expression_parenthesized$417(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$259(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$269(value);
-		case 'delete':
-		case 'expression.unary.delete':
-			return expression_unary_delete$269(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$269(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$269(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$269(value);
-		case 'typeof':
-		case 'expression.unary.typeof':
-			return expression_unary_typeof$269(value);
-		case 'void':
-		case 'expression.unary.void':
-			return expression_unary_void$269(value);
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_decrement$428(value);
-			return expression_update_decrement$427(value);
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_increment$428(value);
-			return expression_update_increment$427(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$236(value);
-		case 'delegate':
-		case 'expression.yield.delegate':
-			return unbuilt('pattern.object.assignment.right', value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$281(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$280(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$282(value);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return literal_null_undefined$109(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$139(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$140(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$141(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$143(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$149(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$147(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$146(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$148(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$144(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$138(value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$145(value);
-		case 'regex':
-		case 'literal.regex':
-			return literal_regex$275(value);
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$425(value);
-			return literal_string$426(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$273(value);
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return literal_number$149({ $path: 'literal.number', $value: value.$value });
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$143({ $path: 'literal.number', $value: value.$value });
-				}
-				return literal_number$139({ $path: 'literal.number', $value: value.$value });
-			}
-			return unbuilt('pattern.object.assignment.right', value);
-		default:
-			return unbuilt('pattern.object.assignment.right', value);
 	}
 };
 type pattern_rest$291_pattern$Item =
@@ -119803,7 +119174,7 @@ const statement_try$219_statements$item = (value: statement_try$219_statements$i
 			return unbuilt('statement.try.statements', value);
 	}
 };
-type type_array$375_type$Item =
+type type_array$375_element$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -119817,6 +119188,7 @@ type type_array$375_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -119841,20 +119213,20 @@ type type_array$375_type$Item =
 	| BuildInput<TypeScriptMap, 'type.generic'>
 	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
 	| TypeScriptMap['nodes']['type.generic']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.intersection'>
 	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
 	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
@@ -119870,7 +119242,7 @@ type type_array$375_type$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_array$375_type = (value: type_array$375_type$Item) => {
+const type_array$375_element = (value: type_array$375_element$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -119908,7 +119280,7 @@ const type_array$375_type = (value: type_array$375_type$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.array.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.array.element', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -119921,7 +119293,7 @@ const type_array$375_type = (value: type_array$375_type$Item) => {
 			)
 		)
 			return value;
-		return unseated('type.array.type', value);
+		return unseated('type.array.element', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -119938,20 +119310,20 @@ const type_array$375_type = (value: type_array$375_type$Item) => {
 		case 'generic':
 		case 'type.generic':
 			return type_generic$350(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'intersection':
 		case 'type.intersection':
 			return type_intersection$379(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.array.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
@@ -119968,7 +119340,7 @@ const type_array$375_type = (value: type_array$375_type$Item) => {
 		case 'type.union':
 			return type_union$378(value);
 		default:
-			return unbuilt('type.array.type', value);
+			return unbuilt('type.array.element', value);
 	}
 };
 type type_conditional$349_alternative$Item =
@@ -119985,6 +119357,7 @@ type type_conditional$349_alternative$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -120018,9 +119391,9 @@ type type_conditional$349_alternative$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -120030,20 +119403,20 @@ type type_conditional$349_alternative$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -120201,9 +119574,9 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -120213,20 +119586,20 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.conditional.alternative', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -120240,7 +119613,7 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 			return unbuilt('type.conditional.alternative', value);
 	}
 };
-type type_conditional$349_consequence$Item =
+type type_conditional$349_checkType$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -120254,6 +119627,7 @@ type type_conditional$349_consequence$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -120287,9 +119661,9 @@ type type_conditional$349_consequence$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -120299,20 +119673,290 @@ type type_conditional$349_consequence$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
+	| BuildInput<TypeScriptMap, 'type.template'>
+	| TailInput<TypeScriptMap, 'type.template', 'template'>
+	| TypeScriptMap['nodes']['type.template']
+	| BuildInput<TypeScriptMap, 'type.tuple'>
+	| TailInput<TypeScriptMap, 'type.tuple', 'tuple'>
+	| TypeScriptMap['nodes']['type.tuple']
+	| BuildInput<TypeScriptMap, 'type.union'>
+	| TailInput<TypeScriptMap, 'type.union', 'union'>
+	| TypeScriptMap['nodes']['type.union'];
+const type_conditional$349_checkType = (value: type_conditional$349_checkType$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 38;
+			case 'boolean':
+				return 40;
+			case 'const':
+				return 67;
+			case 'never':
+				return 126;
+			case 'number':
+				return 39;
+			case 'object':
+				return 44;
+			case 'string':
+				return 41;
+			case 'symbol':
+				return 42;
+			case 'this':
+				return 513;
+			case 'unique symbol':
+				return 124;
+			case 'unknown':
+				return 125;
+			case 'void':
+				return 78;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.conditional.checkType', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
+				]
+			)
+		)
+			return value;
+		return unseated('type.conditional.checkType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			if (
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				value.name !== undefined &&
+				value.qualifier !== undefined
+			)
+				return identifier_qualified$334(value);
+			return identifier_qualified$318(value);
+		case 'array':
+		case 'type.array':
+			return type_array$375(value);
+		case 'conditional':
+		case 'type.conditional':
+			return type_conditional$349(value);
+		case 'function':
+		case 'type.function':
+			return unbuilt('type.conditional.checkType', value);
+		case 'constructor':
+		case 'type.function.constructor':
+			return unbuilt('type.conditional.checkType', value);
+		case 'generic':
+		case 'type.generic':
+			return type_generic$350(value);
+		case 'import':
+		case 'type.import':
+			return type_import$335(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
+		case 'infer':
+		case 'type.infer':
+			return type_infer$348(value);
+		case 'intersection':
+		case 'type.intersection':
+			return type_intersection$379(value);
+		case 'literal':
+		case 'type.literal':
+			return type_literal$361(value);
+		case 'type.object':
+			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
+		case 'parenthesized':
+		case 'type.parenthesized':
+			return type_parenthesized$363(value);
+		case 'query':
+		case 'type.query':
+			return type_query$357(value);
+		case 'template':
+		case 'type.template':
+			return type_template$347(value);
+		case 'tuple':
+		case 'type.tuple':
+			return type_tuple$376(value);
+		case 'union':
+		case 'type.union':
+			return type_union$378(value);
+		default:
+			return unbuilt('type.conditional.checkType', value);
+	}
+};
+type type_conditional$349_consequence$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.array'>
+	| TailInput<TypeScriptMap, 'type.array', 'array'>
+	| TypeScriptMap['nodes']['type.array']
+	| BuildInput<TypeScriptMap, 'type.conditional'>
+	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
+	| TypeScriptMap['nodes']['type.conditional']
+	| BuildInput<TypeScriptMap, 'type.function'>
+	| TailInput<TypeScriptMap, 'type.function', 'function'>
+	| TypeScriptMap['nodes']['type.function']
+	| BuildInput<TypeScriptMap, 'type.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.function.constructor']
+	| BuildInput<TypeScriptMap, 'type.generic'>
+	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
+	| TypeScriptMap['nodes']['type.generic']
+	| BuildInput<TypeScriptMap, 'type.import'>
+	| TailInput<TypeScriptMap, 'type.import', 'import'>
+	| TypeScriptMap['nodes']['type.import']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
+	| BuildInput<TypeScriptMap, 'type.infer'>
+	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
+	| TypeScriptMap['nodes']['type.infer']
+	| BuildInput<TypeScriptMap, 'type.intersection'>
+	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
+	| TypeScriptMap['nodes']['type.intersection']
+	| BuildInput<TypeScriptMap, 'type.literal'>
+	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
+	| TypeScriptMap['nodes']['type.literal']
+	| BuildInput<TypeScriptMap, 'type.object'>
+	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
+	| BuildInput<TypeScriptMap, 'type.parenthesized'>
+	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
+	| TypeScriptMap['nodes']['type.parenthesized']
+	| BuildInput<TypeScriptMap, 'type.query'>
+	| TailInput<TypeScriptMap, 'type.query', 'query'>
+	| TypeScriptMap['nodes']['type.query']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -120470,9 +120114,9 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -120482,20 +120126,20 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.conditional.consequence', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -120509,7 +120153,7 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 			return unbuilt('type.conditional.consequence', value);
 	}
 };
-type type_conditional$349_left$Item =
+type type_conditional$349_extendsType$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -120523,6 +120167,7 @@ type type_conditional$349_left$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -120556,9 +120201,9 @@ type type_conditional$349_left$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -120568,20 +120213,20 @@ type type_conditional$349_left$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -120591,7 +120236,7 @@ type type_conditional$349_left$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
+const type_conditional$349_extendsType = (value: type_conditional$349_extendsType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -120629,7 +120274,7 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.conditional.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.conditional.extendsType', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -120642,7 +120287,7 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 			)
 		)
 			return value;
-		return unseated('type.conditional.left', value);
+		return unseated('type.conditional.extendsType', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -120729,19 +120374,19 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 			return type_conditional$349(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.conditional.left', value);
+			return unbuilt('type.conditional.extendsType', value);
 		case 'constructor':
 		case 'type.function.constructor':
-			return unbuilt('type.conditional.left', value);
+			return unbuilt('type.conditional.extendsType', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$350(value);
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -120751,20 +120396,20 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.conditional.left', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -120775,276 +120420,7 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 		case 'type.union':
 			return type_union$378(value);
 		default:
-			return unbuilt('type.conditional.left', value);
-	}
-};
-type type_conditional$349_right$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.array'>
-	| TailInput<TypeScriptMap, 'type.array', 'array'>
-	| TypeScriptMap['nodes']['type.array']
-	| BuildInput<TypeScriptMap, 'type.conditional'>
-	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['type.conditional']
-	| BuildInput<TypeScriptMap, 'type.function'>
-	| TailInput<TypeScriptMap, 'type.function', 'function'>
-	| TypeScriptMap['nodes']['type.function']
-	| BuildInput<TypeScriptMap, 'type.function.constructor'>
-	| TailInput<TypeScriptMap, 'type.function.constructor', 'constructor'>
-	| TypeScriptMap['nodes']['type.function.constructor']
-	| BuildInput<TypeScriptMap, 'type.generic'>
-	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
-	| TypeScriptMap['nodes']['type.generic']
-	| BuildInput<TypeScriptMap, 'type.import'>
-	| TailInput<TypeScriptMap, 'type.import', 'import'>
-	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
-	| BuildInput<TypeScriptMap, 'type.infer'>
-	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
-	| TypeScriptMap['nodes']['type.infer']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
-	| BuildInput<TypeScriptMap, 'type.object'>
-	| TypeScriptMap['nodes']['type.object']
-	| BuildInput<TypeScriptMap, 'type.parenthesized'>
-	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['type.parenthesized']
-	| BuildInput<TypeScriptMap, 'type.query'>
-	| TailInput<TypeScriptMap, 'type.query', 'query'>
-	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
-	| BuildInput<TypeScriptMap, 'type.template'>
-	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.tuple'>
-	| TailInput<TypeScriptMap, 'type.tuple', 'tuple'>
-	| TypeScriptMap['nodes']['type.tuple']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
-const type_conditional$349_right = (value: type_conditional$349_right$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return 38;
-			case 'boolean':
-				return 40;
-			case 'const':
-				return 67;
-			case 'never':
-				return 126;
-			case 'number':
-				return 39;
-			case 'object':
-				return 44;
-			case 'string':
-				return 41;
-			case 'symbol':
-				return 42;
-			case 'this':
-				return 513;
-			case 'unique symbol':
-				return 124;
-			case 'unknown':
-				return 125;
-			case 'void':
-				return 78;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.conditional.right', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
-				]
-			)
-		)
-			return value;
-		return unseated('type.conditional.right', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			if (
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				value.name !== undefined &&
-				value.qualifier !== undefined
-			)
-				return identifier_qualified$334(value);
-			return identifier_qualified$318(value);
-		case 'array':
-		case 'type.array':
-			return type_array$375(value);
-		case 'conditional':
-		case 'type.conditional':
-			return type_conditional$349(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.conditional.right', value);
-		case 'constructor':
-		case 'type.function.constructor':
-			return unbuilt('type.conditional.right', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$350(value);
-		case 'import':
-		case 'type.import':
-			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
-		case 'infer':
-		case 'type.infer':
-			return type_infer$348(value);
-		case 'intersection':
-		case 'type.intersection':
-			return type_intersection$379(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.conditional.right', value);
-		case 'type.object':
-			return type_object$366(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$363(value);
-		case 'query':
-		case 'type.query':
-			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
-		case 'template':
-		case 'type.template':
-			return type_template$347(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$376(value);
-		case 'union':
-		case 'type.union':
-			return type_union$378(value);
-		default:
-			return unbuilt('type.conditional.right', value);
+			return unbuilt('type.conditional.extendsType', value);
 	}
 };
 type type_generic$350_name$Item =
@@ -121096,6 +120472,7 @@ type type_generic$350_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -121129,9 +120506,9 @@ type type_generic$350_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -121141,20 +120518,20 @@ type type_generic$350_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -121312,9 +120689,9 @@ const type_generic$350_typeArguments$item = (value: type_generic$350_typeArgumen
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -121324,20 +120701,20 @@ const type_generic$350_typeArguments$item = (value: type_generic$350_typeArgumen
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.generic.typeArguments', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -121485,7 +120862,7 @@ const type_import$355_source = (value: type_import$355_source$Item) => {
 			return unbuilt('type.import.source', value);
 	}
 };
-type type_index_query$358_type$Item =
+type type_indexed_access$359_indexType$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -121499,6 +120876,7 @@ type type_index_query$358_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -121520,23 +120898,38 @@ type type_index_query$358_type$Item =
 	| BuildInput<TypeScriptMap, 'type.conditional'>
 	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
 	| TypeScriptMap['nodes']['type.conditional']
+	| BuildInput<TypeScriptMap, 'type.function'>
+	| TailInput<TypeScriptMap, 'type.function', 'function'>
+	| TypeScriptMap['nodes']['type.function']
+	| BuildInput<TypeScriptMap, 'type.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.function.constructor']
 	| BuildInput<TypeScriptMap, 'type.generic'>
 	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
 	| TypeScriptMap['nodes']['type.generic']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.import'>
+	| TailInput<TypeScriptMap, 'type.import', 'import'>
+	| TypeScriptMap['nodes']['type.import']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
+	| BuildInput<TypeScriptMap, 'type.infer'>
+	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
+	| TypeScriptMap['nodes']['type.infer']
 	| BuildInput<TypeScriptMap, 'type.intersection'>
 	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
 	| TypeScriptMap['nodes']['type.intersection']
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
@@ -121552,7 +120945,7 @@ type type_index_query$358_type$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
+const type_indexed_access$359_indexType = (value: type_indexed_access$359_indexType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -121590,26 +120983,97 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.index_query.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.indexed_access.indexType', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 366,
-					375, 376, 378, 379, 513
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
 				]
 			)
 		)
 			return value;
-		return unseated('type.index_query.type', value);
+		return unseated('type.indexed_access.indexType', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
+			if (
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				value.name !== undefined &&
+				value.qualifier !== undefined
+			)
+				return identifier_qualified$334(value);
 			return identifier_qualified$318(value);
 		case 'array':
 		case 'type.array':
@@ -121617,23 +121081,38 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 		case 'conditional':
 		case 'type.conditional':
 			return type_conditional$349(value);
+		case 'function':
+		case 'type.function':
+			return unbuilt('type.indexed_access.indexType', value);
+		case 'constructor':
+		case 'type.function.constructor':
+			return unbuilt('type.indexed_access.indexType', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$350(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'import':
+		case 'type.import':
+			return type_import$335(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
+		case 'infer':
+		case 'type.infer':
+			return type_infer$348(value);
 		case 'intersection':
 		case 'type.intersection':
 			return type_intersection$379(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.index_query.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
@@ -121650,7 +121129,176 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 		case 'type.union':
 			return type_union$378(value);
 		default:
-			return unbuilt('type.index_query.type', value);
+			return unbuilt('type.indexed_access.indexType', value);
+	}
+};
+type type_indexed_access$359_objectType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.array'>
+	| TailInput<TypeScriptMap, 'type.array', 'array'>
+	| TypeScriptMap['nodes']['type.array']
+	| BuildInput<TypeScriptMap, 'type.conditional'>
+	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
+	| TypeScriptMap['nodes']['type.conditional']
+	| BuildInput<TypeScriptMap, 'type.generic'>
+	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
+	| TypeScriptMap['nodes']['type.generic']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
+	| BuildInput<TypeScriptMap, 'type.intersection'>
+	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
+	| TypeScriptMap['nodes']['type.intersection']
+	| BuildInput<TypeScriptMap, 'type.literal'>
+	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
+	| TypeScriptMap['nodes']['type.literal']
+	| BuildInput<TypeScriptMap, 'type.object'>
+	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.parenthesized'>
+	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
+	| TypeScriptMap['nodes']['type.parenthesized']
+	| BuildInput<TypeScriptMap, 'type.query'>
+	| TailInput<TypeScriptMap, 'type.query', 'query'>
+	| TypeScriptMap['nodes']['type.query']
+	| BuildInput<TypeScriptMap, 'type.template'>
+	| TailInput<TypeScriptMap, 'type.template', 'template'>
+	| TypeScriptMap['nodes']['type.template']
+	| BuildInput<TypeScriptMap, 'type.tuple'>
+	| TailInput<TypeScriptMap, 'type.tuple', 'tuple'>
+	| TypeScriptMap['nodes']['type.tuple']
+	| BuildInput<TypeScriptMap, 'type.union'>
+	| TailInput<TypeScriptMap, 'type.union', 'union'>
+	| TypeScriptMap['nodes']['type.union'];
+const type_indexed_access$359_objectType = (value: type_indexed_access$359_objectType$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 38;
+			case 'boolean':
+				return 40;
+			case 'const':
+				return 67;
+			case 'never':
+				return 126;
+			case 'number':
+				return 39;
+			case 'object':
+				return 44;
+			case 'string':
+				return 41;
+			case 'symbol':
+				return 42;
+			case 'this':
+				return 513;
+			case 'unique symbol':
+				return 124;
+			case 'unknown':
+				return 125;
+			case 'void':
+				return 78;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.indexed_access.objectType', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 366,
+					375, 376, 378, 379, 513
+				]
+			)
+		)
+			return value;
+		return unseated('type.indexed_access.objectType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$318(value);
+		case 'array':
+		case 'type.array':
+			return type_array$375(value);
+		case 'conditional':
+		case 'type.conditional':
+			return type_conditional$349(value);
+		case 'generic':
+		case 'type.generic':
+			return type_generic$350(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
+		case 'intersection':
+		case 'type.intersection':
+			return type_intersection$379(value);
+		case 'literal':
+		case 'type.literal':
+			return type_literal$361(value);
+		case 'type.object':
+			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'parenthesized':
+		case 'type.parenthesized':
+			return type_parenthesized$363(value);
+		case 'query':
+		case 'type.query':
+			return type_query$357(value);
+		case 'template':
+		case 'type.template':
+			return type_template$347(value);
+		case 'tuple':
+		case 'type.tuple':
+			return type_tuple$376(value);
+		case 'union':
+		case 'type.union':
+			return type_union$378(value);
+		default:
+			return unbuilt('type.indexed_access.objectType', value);
 	}
 };
 type type_infer$348_name$Item =
@@ -121695,6 +121343,7 @@ type type_infer$348_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -121728,9 +121377,9 @@ type type_infer$348_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -121740,20 +121389,20 @@ type type_infer$348_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -121911,9 +121560,9 @@ const type_infer$348_type = (value: type_infer$348_type$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -121923,20 +121572,20 @@ const type_infer$348_type = (value: type_infer$348_type$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.infer.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -121964,6 +121613,7 @@ type type_intersection$379_left$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -121997,9 +121647,9 @@ type type_intersection$379_left$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -122009,20 +121659,20 @@ type type_intersection$379_left$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -122180,9 +121830,9 @@ const type_intersection$379_left = (value: type_intersection$379_left$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -122192,20 +121842,20 @@ const type_intersection$379_left = (value: type_intersection$379_left$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.intersection.left', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -122233,6 +121883,7 @@ type type_intersection$379_right$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -122266,9 +121917,9 @@ type type_intersection$379_right$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -122278,20 +121929,20 @@ type type_intersection$379_right$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -122449,9 +122100,9 @@ const type_intersection$379_right = (value: type_intersection$379_right$Item) =>
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -122461,20 +122112,20 @@ const type_intersection$379_right = (value: type_intersection$379_right$Item) =>
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.intersection.right', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -122868,7 +122519,7 @@ const type_object$366_opening = (value: type_object$366_opening$Item) => {
 	}
 	throw new Error('type.object.opening takes no structure');
 };
-type type_optional$341_type$Item =
+type type_operator_keyof$358_type$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -122882,6 +122533,176 @@ type type_optional$341_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.array'>
+	| TailInput<TypeScriptMap, 'type.array', 'array'>
+	| TypeScriptMap['nodes']['type.array']
+	| BuildInput<TypeScriptMap, 'type.conditional'>
+	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
+	| TypeScriptMap['nodes']['type.conditional']
+	| BuildInput<TypeScriptMap, 'type.generic'>
+	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
+	| TypeScriptMap['nodes']['type.generic']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
+	| BuildInput<TypeScriptMap, 'type.intersection'>
+	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
+	| TypeScriptMap['nodes']['type.intersection']
+	| BuildInput<TypeScriptMap, 'type.literal'>
+	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
+	| TypeScriptMap['nodes']['type.literal']
+	| BuildInput<TypeScriptMap, 'type.object'>
+	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.parenthesized'>
+	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
+	| TypeScriptMap['nodes']['type.parenthesized']
+	| BuildInput<TypeScriptMap, 'type.query'>
+	| TailInput<TypeScriptMap, 'type.query', 'query'>
+	| TypeScriptMap['nodes']['type.query']
+	| BuildInput<TypeScriptMap, 'type.template'>
+	| TailInput<TypeScriptMap, 'type.template', 'template'>
+	| TypeScriptMap['nodes']['type.template']
+	| BuildInput<TypeScriptMap, 'type.tuple'>
+	| TailInput<TypeScriptMap, 'type.tuple', 'tuple'>
+	| TypeScriptMap['nodes']['type.tuple']
+	| BuildInput<TypeScriptMap, 'type.union'>
+	| TailInput<TypeScriptMap, 'type.union', 'union'>
+	| TypeScriptMap['nodes']['type.union'];
+const type_operator_keyof$358_type = (value: type_operator_keyof$358_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 38;
+			case 'boolean':
+				return 40;
+			case 'const':
+				return 67;
+			case 'never':
+				return 126;
+			case 'number':
+				return 39;
+			case 'object':
+				return 44;
+			case 'string':
+				return 41;
+			case 'symbol':
+				return 42;
+			case 'this':
+				return 513;
+			case 'unique symbol':
+				return 124;
+			case 'unknown':
+				return 125;
+			case 'void':
+				return 78;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.operator.keyof.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 366,
+					375, 376, 378, 379, 513
+				]
+			)
+		)
+			return value;
+		return unseated('type.operator.keyof.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$318(value);
+		case 'array':
+		case 'type.array':
+			return type_array$375(value);
+		case 'conditional':
+		case 'type.conditional':
+			return type_conditional$349(value);
+		case 'generic':
+		case 'type.generic':
+			return type_generic$350(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
+		case 'intersection':
+		case 'type.intersection':
+			return type_intersection$379(value);
+		case 'literal':
+		case 'type.literal':
+			return type_literal$361(value);
+		case 'type.object':
+			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'parenthesized':
+		case 'type.parenthesized':
+			return type_parenthesized$363(value);
+		case 'query':
+		case 'type.query':
+			return type_query$357(value);
+		case 'template':
+		case 'type.template':
+			return type_template$347(value);
+		case 'tuple':
+		case 'type.tuple':
+			return type_tuple$376(value);
+		case 'union':
+		case 'type.union':
+			return type_union$378(value);
+		default:
+			return unbuilt('type.operator.keyof.type', value);
+	}
+};
+type type_operator_readonly$377_type$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -122915,9 +122736,9 @@ type type_optional$341_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -122927,20 +122748,290 @@ type type_optional$341_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
+	| BuildInput<TypeScriptMap, 'type.template'>
+	| TailInput<TypeScriptMap, 'type.template', 'template'>
+	| TypeScriptMap['nodes']['type.template']
+	| BuildInput<TypeScriptMap, 'type.tuple'>
+	| TailInput<TypeScriptMap, 'type.tuple', 'tuple'>
+	| TypeScriptMap['nodes']['type.tuple']
+	| BuildInput<TypeScriptMap, 'type.union'>
+	| TailInput<TypeScriptMap, 'type.union', 'union'>
+	| TypeScriptMap['nodes']['type.union'];
+const type_operator_readonly$377_type = (value: type_operator_readonly$377_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 38;
+			case 'boolean':
+				return 40;
+			case 'const':
+				return 67;
+			case 'never':
+				return 126;
+			case 'number':
+				return 39;
+			case 'object':
+				return 44;
+			case 'string':
+				return 41;
+			case 'symbol':
+				return 42;
+			case 'this':
+				return 513;
+			case 'unique symbol':
+				return 124;
+			case 'unknown':
+				return 125;
+			case 'void':
+				return 78;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.operator.readonly.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
+				]
+			)
+		)
+			return value;
+		return unseated('type.operator.readonly.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			if (
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				(value.qualifier === undefined ||
+					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
+				value.name !== undefined &&
+				value.qualifier !== undefined
+			)
+				return identifier_qualified$334(value);
+			return identifier_qualified$318(value);
+		case 'array':
+		case 'type.array':
+			return type_array$375(value);
+		case 'conditional':
+		case 'type.conditional':
+			return type_conditional$349(value);
+		case 'function':
+		case 'type.function':
+			return unbuilt('type.operator.readonly.type', value);
+		case 'constructor':
+		case 'type.function.constructor':
+			return unbuilt('type.operator.readonly.type', value);
+		case 'generic':
+		case 'type.generic':
+			return type_generic$350(value);
+		case 'import':
+		case 'type.import':
+			return type_import$335(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
+		case 'infer':
+		case 'type.infer':
+			return type_infer$348(value);
+		case 'intersection':
+		case 'type.intersection':
+			return type_intersection$379(value);
+		case 'literal':
+		case 'type.literal':
+			return type_literal$361(value);
+		case 'type.object':
+			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
+		case 'parenthesized':
+		case 'type.parenthesized':
+			return type_parenthesized$363(value);
+		case 'query':
+		case 'type.query':
+			return type_query$357(value);
+		case 'template':
+		case 'type.template':
+			return type_template$347(value);
+		case 'tuple':
+		case 'type.tuple':
+			return type_tuple$376(value);
+		case 'union':
+		case 'type.union':
+			return type_union$378(value);
+		default:
+			return unbuilt('type.operator.readonly.type', value);
+	}
+};
+type type_optional$341_type$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'type.array'>
+	| TailInput<TypeScriptMap, 'type.array', 'array'>
+	| TypeScriptMap['nodes']['type.array']
+	| BuildInput<TypeScriptMap, 'type.conditional'>
+	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
+	| TypeScriptMap['nodes']['type.conditional']
+	| BuildInput<TypeScriptMap, 'type.function'>
+	| TailInput<TypeScriptMap, 'type.function', 'function'>
+	| TypeScriptMap['nodes']['type.function']
+	| BuildInput<TypeScriptMap, 'type.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.function.constructor']
+	| BuildInput<TypeScriptMap, 'type.generic'>
+	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
+	| TypeScriptMap['nodes']['type.generic']
+	| BuildInput<TypeScriptMap, 'type.import'>
+	| TailInput<TypeScriptMap, 'type.import', 'import'>
+	| TypeScriptMap['nodes']['type.import']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
+	| BuildInput<TypeScriptMap, 'type.infer'>
+	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
+	| TypeScriptMap['nodes']['type.infer']
+	| BuildInput<TypeScriptMap, 'type.intersection'>
+	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
+	| TypeScriptMap['nodes']['type.intersection']
+	| BuildInput<TypeScriptMap, 'type.literal'>
+	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
+	| TypeScriptMap['nodes']['type.literal']
+	| BuildInput<TypeScriptMap, 'type.object'>
+	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
+	| BuildInput<TypeScriptMap, 'type.parenthesized'>
+	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
+	| TypeScriptMap['nodes']['type.parenthesized']
+	| BuildInput<TypeScriptMap, 'type.query'>
+	| TailInput<TypeScriptMap, 'type.query', 'query'>
+	| TypeScriptMap['nodes']['type.query']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -123098,9 +123189,9 @@ const type_optional$341_type = (value: type_optional$341_type$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -123110,20 +123201,20 @@ const type_optional$341_type = (value: type_optional$341_type$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.optional.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -123151,6 +123242,7 @@ type type_parenthesized$363_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -123184,9 +123276,9 @@ type type_parenthesized$363_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -123196,20 +123288,20 @@ type type_parenthesized$363_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -123367,9 +123459,9 @@ const type_parenthesized$363_type = (value: type_parenthesized$363_type$Item) =>
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -123379,20 +123471,20 @@ const type_parenthesized$363_type = (value: type_parenthesized$363_type$Item) =>
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.parenthesized.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -123420,6 +123512,7 @@ type type_predicate$351_name$Item =
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -123494,6 +123587,7 @@ type type_predicate$351_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -123527,9 +123621,9 @@ type type_predicate$351_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -123539,20 +123633,20 @@ type type_predicate$351_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -123710,9 +123804,9 @@ const type_predicate$351_type = (value: type_predicate$351_type$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -123722,20 +123816,20 @@ const type_predicate$351_type = (value: type_predicate$351_type$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.predicate.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -123803,275 +123897,6 @@ const type_query$357_expression = (value: type_query$357_expression$Item) => {
 			return unbuilt('type.query.expression', value);
 	}
 };
-type type_readonly$377_type$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.array'>
-	| TailInput<TypeScriptMap, 'type.array', 'array'>
-	| TypeScriptMap['nodes']['type.array']
-	| BuildInput<TypeScriptMap, 'type.conditional'>
-	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['type.conditional']
-	| BuildInput<TypeScriptMap, 'type.function'>
-	| TailInput<TypeScriptMap, 'type.function', 'function'>
-	| TypeScriptMap['nodes']['type.function']
-	| BuildInput<TypeScriptMap, 'type.function.constructor'>
-	| TailInput<TypeScriptMap, 'type.function.constructor', 'constructor'>
-	| TypeScriptMap['nodes']['type.function.constructor']
-	| BuildInput<TypeScriptMap, 'type.generic'>
-	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
-	| TypeScriptMap['nodes']['type.generic']
-	| BuildInput<TypeScriptMap, 'type.import'>
-	| TailInput<TypeScriptMap, 'type.import', 'import'>
-	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
-	| BuildInput<TypeScriptMap, 'type.infer'>
-	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
-	| TypeScriptMap['nodes']['type.infer']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
-	| BuildInput<TypeScriptMap, 'type.object'>
-	| TypeScriptMap['nodes']['type.object']
-	| BuildInput<TypeScriptMap, 'type.parenthesized'>
-	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['type.parenthesized']
-	| BuildInput<TypeScriptMap, 'type.query'>
-	| TailInput<TypeScriptMap, 'type.query', 'query'>
-	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
-	| BuildInput<TypeScriptMap, 'type.template'>
-	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.tuple'>
-	| TailInput<TypeScriptMap, 'type.tuple', 'tuple'>
-	| TypeScriptMap['nodes']['type.tuple']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
-const type_readonly$377_type = (value: type_readonly$377_type$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return 38;
-			case 'boolean':
-				return 40;
-			case 'const':
-				return 67;
-			case 'never':
-				return 126;
-			case 'number':
-				return 39;
-			case 'object':
-				return 44;
-			case 'string':
-				return 41;
-			case 'symbol':
-				return 42;
-			case 'this':
-				return 513;
-			case 'unique symbol':
-				return 124;
-			case 'unknown':
-				return 125;
-			case 'void':
-				return 78;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.readonly.type', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
-				]
-			)
-		)
-			return value;
-		return unseated('type.readonly.type', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			if (
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[196, 334, 335].includes(identifier_qualified$334_qualifier$kind(value.qualifier) ?? -1)) &&
-				value.name !== undefined &&
-				value.qualifier !== undefined
-			)
-				return identifier_qualified$334(value);
-			return identifier_qualified$318(value);
-		case 'array':
-		case 'type.array':
-			return type_array$375(value);
-		case 'conditional':
-		case 'type.conditional':
-			return type_conditional$349(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.readonly.type', value);
-		case 'constructor':
-		case 'type.function.constructor':
-			return unbuilt('type.readonly.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$350(value);
-		case 'import':
-		case 'type.import':
-			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
-		case 'infer':
-		case 'type.infer':
-			return type_infer$348(value);
-		case 'intersection':
-		case 'type.intersection':
-			return type_intersection$379(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.readonly.type', value);
-		case 'type.object':
-			return type_object$366(value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return type_parenthesized$363(value);
-		case 'query':
-		case 'type.query':
-			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
-		case 'template':
-		case 'type.template':
-			return type_template$347(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$376(value);
-		case 'union':
-		case 'type.union':
-			return type_union$378(value);
-		default:
-			return unbuilt('type.readonly.type', value);
-	}
-};
 type type_rest$342_type$Item =
 	| 'any'
 	| 'boolean'
@@ -124086,6 +123911,7 @@ type type_rest$342_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -124119,9 +123945,9 @@ type type_rest$342_type$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -124131,20 +123957,20 @@ type type_rest$342_type$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -124302,9 +124128,9 @@ const type_rest$342_type = (value: type_rest$342_type$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -124314,20 +124140,20 @@ const type_rest$342_type = (value: type_rest$342_type$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.rest.type', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -124373,7 +124199,7 @@ const type_template$347_elements = (value: type_template$347_elements$Item) => {
 			return unbuilt('type.template.elements', value);
 	}
 };
-type type_tuple$376_tupleTypeMembers$item$Item =
+type type_tuple$376_elements$item$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -124387,6 +124213,7 @@ type type_tuple$376_tupleTypeMembers$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -124426,9 +124253,9 @@ type type_tuple$376_tupleTypeMembers$item$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -124438,11 +124265,14 @@ type type_tuple$376_tupleTypeMembers$item$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.optional'>
 	| TypeScriptMap['nodes']['type.optional']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
@@ -124451,9 +124281,6 @@ type type_tuple$376_tupleTypeMembers$item$Item =
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.rest'>
 	| TailInput<TypeScriptMap, 'type.rest', 'rest'>
 	| TypeScriptMap['nodes']['type.rest']
@@ -124466,7 +124293,7 @@ type type_tuple$376_tupleTypeMembers$item$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_tuple$376_tupleTypeMembers$item = (value: type_tuple$376_tupleTypeMembers$item$Item) => {
+const type_tuple$376_elements$item = (value: type_tuple$376_elements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -124504,7 +124331,7 @@ const type_tuple$376_tupleTypeMembers$item = (value: type_tuple$376_tupleTypeMem
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.tuple.tupleTypeMembers', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.tuple.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -124517,7 +124344,7 @@ const type_tuple$376_tupleTypeMembers$item = (value: type_tuple$376_tupleTypeMem
 			)
 		)
 			return value;
-		return unseated('type.tuple.tupleTypeMembers', value);
+		return unseated('type.tuple.elements', value);
 	}
 	switch (value.$path) {
 		case 'member':
@@ -124610,19 +124437,19 @@ const type_tuple$376_tupleTypeMembers$item = (value: type_tuple$376_tupleTypeMem
 			return type_conditional$349(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.tuple.tupleTypeMembers', value);
+			return unbuilt('type.tuple.elements', value);
 		case 'constructor':
 		case 'type.function.constructor':
-			return unbuilt('type.tuple.tupleTypeMembers', value);
+			return unbuilt('type.tuple.elements', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$350(value);
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -124632,11 +124459,14 @@ const type_tuple$376_tupleTypeMembers$item = (value: type_tuple$376_tupleTypeMem
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.tuple.tupleTypeMembers', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'type.optional':
 			return type_optional$341(value);
 		case 'parenthesized':
@@ -124645,9 +124475,6 @@ const type_tuple$376_tupleTypeMembers$item = (value: type_tuple$376_tupleTypeMem
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'rest':
 		case 'type.rest':
 			return type_rest$342(value);
@@ -124661,7 +124488,7 @@ const type_tuple$376_tupleTypeMembers$item = (value: type_tuple$376_tupleTypeMem
 		case 'type.union':
 			return type_union$378(value);
 		default:
-			return unbuilt('type.tuple.tupleTypeMembers', value);
+			return unbuilt('type.tuple.elements', value);
 	}
 };
 type type_union$378_left$Item =
@@ -124678,6 +124505,7 @@ type type_union$378_left$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -124711,9 +124539,9 @@ type type_union$378_left$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -124723,20 +124551,20 @@ type type_union$378_left$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -124894,9 +124722,9 @@ const type_union$378_left = (value: type_union$378_left$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -124906,20 +124734,20 @@ const type_union$378_left = (value: type_union$378_left$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.union.left', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -124947,6 +124775,7 @@ type type_union$378_right$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'type.operator.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
 	| Text<TypeScriptMap, 'type.primitive.never'>
@@ -124980,9 +124809,9 @@ type type_union$378_right$Item =
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TailInput<TypeScriptMap, 'type.import', 'import'>
 	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.index_query'>
-	| TailInput<TypeScriptMap, 'type.index_query', 'index_query'>
-	| TypeScriptMap['nodes']['type.index_query']
+	| BuildInput<TypeScriptMap, 'type.indexed_access'>
+	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+	| TypeScriptMap['nodes']['type.indexed_access']
 	| BuildInput<TypeScriptMap, 'type.infer'>
 	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
 	| TypeScriptMap['nodes']['type.infer']
@@ -124992,20 +124821,20 @@ type type_union$378_right$Item =
 	| BuildInput<TypeScriptMap, 'type.literal'>
 	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
 	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.lookup'>
-	| TailInput<TypeScriptMap, 'type.lookup', 'lookup'>
-	| TypeScriptMap['nodes']['type.lookup']
 	| BuildInput<TypeScriptMap, 'type.object'>
 	| TypeScriptMap['nodes']['type.object']
+	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
+	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
 	| BuildInput<TypeScriptMap, 'type.query'>
 	| TailInput<TypeScriptMap, 'type.query', 'query'>
 	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.readonly'>
-	| TailInput<TypeScriptMap, 'type.readonly', 'readonly'>
-	| TypeScriptMap['nodes']['type.readonly']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
 	| TypeScriptMap['nodes']['type.template']
@@ -125163,9 +124992,9 @@ const type_union$378_right = (value: type_union$378_right$Item) => {
 		case 'import':
 		case 'type.import':
 			return type_import$335(value);
-		case 'index_query':
-		case 'type.index_query':
-			return type_index_query$358(value);
+		case 'indexed_access':
+		case 'type.indexed_access':
+			return type_indexed_access$359(value);
 		case 'infer':
 		case 'type.infer':
 			return type_infer$348(value);
@@ -125175,20 +125004,20 @@ const type_union$378_right = (value: type_union$378_right$Item) => {
 		case 'literal':
 		case 'type.literal':
 			return type_literal$361(value);
-		case 'lookup':
-		case 'type.lookup':
-			return unbuilt('type.union.right', value);
 		case 'type.object':
 			return type_object$366(value);
+		case 'keyof':
+		case 'type.operator.keyof':
+			return type_operator_keyof$358(value);
+		case 'readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$377(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$363(value);
 		case 'query':
 		case 'type.query':
 			return type_query$357(value);
-		case 'readonly':
-		case 'type.readonly':
-			return type_readonly$377(value);
 		case 'template':
 		case 'type.template':
 			return type_template$347(value);
@@ -125281,25 +125110,25 @@ const clause_default$371 = (input: PathInput<TypeScriptMap, 'clause.default'>): 
 const clause_export$192 = (
 	input: PathInput<TypeScriptMap, 'clause.export', 'export'>
 ): ReturnType<typeof b.exportClause> => {
-	const unroutedSlot = unroutedIn(input, ['exportSpecifiers']);
+	const unroutedSlot = unroutedIn(input, ['specifiers']);
 	if (unroutedSlot !== undefined) return unrouted('clause.export', unroutedSlot);
-	const exportSpecifiers$first = (input.exportSpecifiers ?? [])[0];
-	const exportSpecifiers$rest = (input.exportSpecifiers ?? []).slice(1);
+	const specifiers$first = (input.specifiers ?? [])[0];
+	const specifiers$rest = (input.specifiers ?? []).slice(1);
 	return b.exportClause(
-		exportSpecifiers$first === undefined
+		specifiers$first === undefined
 			? undefined
 			: b.exportSpecifiers(
-					clause_export$192_exportSpecifiers$item(exportSpecifiers$first),
-					...exportSpecifiers$rest.map(clause_export$192_exportSpecifiers$item)
+					clause_export$192_specifiers$item(specifiers$first),
+					...specifiers$rest.map(clause_export$192_specifiers$item)
 				)
 	);
 };
 const clause_export_namespace$191 = (
 	input: PathInput<TypeScriptMap, 'clause.export.namespace', 'namespace'>
 ): ReturnType<typeof b.namespaceExport> => {
-	const unroutedSlot = unroutedIn(input, ['moduleExportName']);
+	const unroutedSlot = unroutedIn(input, ['name']);
 	if (unroutedSlot !== undefined) return unrouted('clause.export.namespace', unroutedSlot);
-	return b.namespaceExport(clause_export_namespace$191_moduleExportName(input.moduleExportName));
+	return b.namespaceExport(clause_export_namespace$191_name(input.name));
 };
 const clause_export_specifier$193 = (
 	input: PathInput<TypeScriptMap, 'clause.export.specifier'>
@@ -125334,6 +125163,13 @@ const clause_implements$311 = (
 	return b.implementsClause(
 		...nonEmpty('clause.implements.types', (input.types ?? []).map(clause_implements$311_types))
 	);
+};
+const clause_import_attribute_legacy$203 = (
+	input: PathInput<TypeScriptMap, 'clause.import.attribute.legacy', 'legacy'>
+): ReturnType<typeof b.importAttribute> => {
+	const unroutedSlot = unroutedIn(input, ['object']);
+	if (unroutedSlot !== undefined) return unrouted('clause.import.attribute.legacy', unroutedSlot);
+	return b.importAttribute({ object: clause_import_attribute_legacy$203_object(input.object), operator: 11 });
 };
 const clause_import_namespace$200 = (
 	input: PathInput<TypeScriptMap, 'clause.import.namespace', 'namespace'>
@@ -127481,11 +127317,11 @@ const modifier_visibility_public$32 = (input: PathInput<TypeScriptMap, 'modifier
 const pattern_assignment$239 = (
 	input: PathInput<TypeScriptMap, 'pattern.assignment', 'assignment'>
 ): ReturnType<typeof b.assignmentPattern> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
+	const unroutedSlot = unroutedIn(input, ['default', 'name']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.assignment', unroutedSlot);
 	return b.assignmentPattern({
-		left: pattern_assignment$239_left(input.left),
-		right: pattern_assignment$239_right(input.right)
+		name: pattern_assignment$239_name(input.name),
+		default: pattern_assignment$239_default(input.default)
 	});
 };
 const pattern_list$242 = (
@@ -127501,16 +127337,6 @@ const pattern_object$238 = (
 	const unroutedSlot = unroutedIn(input, ['properties']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.object', unroutedSlot);
 	return b.objectPattern(...(input.properties ?? []).map(pattern_object$238_properties));
-};
-const pattern_object_assignment$240 = (
-	input: PathInput<TypeScriptMap, 'pattern.object.assignment', 'assignment'>
-): ReturnType<typeof b.objectAssignmentPattern> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.object.assignment', unroutedSlot);
-	return b.objectAssignmentPattern({
-		left: pattern_object_assignment$240_left(input.left),
-		right: pattern_object_assignment$240_right(input.right)
-	});
 };
 const pattern_rest$291 = (
 	input: PathInput<TypeScriptMap, 'pattern.rest', 'rest'>
@@ -127822,18 +127648,20 @@ const statement_try$219 = (
 	throw new Error('statement.try: no form of arm 219 takes the slots it states together');
 };
 const type_array$375 = (input: PathInput<TypeScriptMap, 'type.array', 'array'>): ReturnType<typeof b.arrayType> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
+	const unroutedSlot = unroutedIn(input, ['element']);
 	if (unroutedSlot !== undefined) return unrouted('type.array', unroutedSlot);
-	return b.arrayType(input.type === undefined ? missing('type.array.type') : type_array$375_type(input.type));
+	return b.arrayType(
+		input.element === undefined ? missing('type.array.element') : type_array$375_element(input.element)
+	);
 };
 const type_conditional$349 = (
 	input: PathInput<TypeScriptMap, 'type.conditional', 'conditional'>
 ): ReturnType<typeof b.conditionalType> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'consequence', 'left', 'right']);
+	const unroutedSlot = unroutedIn(input, ['alternative', 'checkType', 'consequence', 'extendsType']);
 	if (unroutedSlot !== undefined) return unrouted('type.conditional', unroutedSlot);
 	return b.conditionalType({
-		left: type_conditional$349_left(input.left),
-		right: type_conditional$349_right(input.right),
+		checkType: type_conditional$349_checkType(input.checkType),
+		extendsType: type_conditional$349_extendsType(input.extendsType),
 		consequence: type_conditional$349_consequence(input.consequence),
 		alternative: type_conditional$349_alternative(input.alternative)
 	});
@@ -127866,12 +127694,15 @@ const type_import$355 = (
 	if (unroutedSlot !== undefined) return unrouted('type.import', unroutedSlot);
 	return b.typeQueryCallExpression(type_import$355_source(input.source));
 };
-const type_index_query$358 = (
-	input: PathInput<TypeScriptMap, 'type.index_query', 'index_query'>
-): ReturnType<typeof b.indexTypeQuery> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.index_query', unroutedSlot);
-	return b.indexTypeQuery(type_index_query$358_type(input.type));
+const type_indexed_access$359 = (
+	input: PathInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
+): ReturnType<typeof b.lookupType> => {
+	const unroutedSlot = unroutedIn(input, ['indexType', 'objectType']);
+	if (unroutedSlot !== undefined) return unrouted('type.indexed_access', unroutedSlot);
+	return b.lookupType({
+		objectType: type_indexed_access$359_objectType(input.objectType),
+		indexType: type_indexed_access$359_indexType(input.indexType)
+	});
 };
 const type_infer$348 = (input: PathInput<TypeScriptMap, 'type.infer', 'infer'>): ReturnType<typeof b.inferType> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
@@ -127914,6 +127745,25 @@ const type_object$366 = (input: PathInput<TypeScriptMap, 'type.object'>): Return
 					),
 		closing: type_object$366_closing(input.closing)
 	});
+};
+const type_operator_keyof$358 = (
+	input: PathInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
+): ReturnType<typeof b.indexTypeQuery> => {
+	const unroutedSlot = unroutedIn(input, ['type']);
+	if (unroutedSlot !== undefined) return unrouted('type.operator.keyof', unroutedSlot);
+	return b.indexTypeQuery(type_operator_keyof$358_type(input.type));
+};
+const type_operator_readonly$377 = (
+	input: PathInput<TypeScriptMap, 'type.operator.readonly', 'readonly'>
+): ReturnType<typeof b.readonlyType> => {
+	const unroutedSlot = unroutedIn(input, ['type']);
+	if (unroutedSlot !== undefined) return unrouted('type.operator.readonly', unroutedSlot);
+	return b.readonlyType(type_operator_readonly$377_type(input.type));
+};
+const type_operator_unique$124 = (input: PathInput<TypeScriptMap, 'type.operator.unique', 'unique'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.operator.unique', unroutedSlot);
+	return 124;
 };
 const type_optional$341 = (input: PathInput<TypeScriptMap, 'type.optional'>): ReturnType<typeof b.optionalType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
@@ -128016,11 +127866,6 @@ const type_primitive_string$41 = (input: PathInput<TypeScriptMap, 'type.primitiv
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
 	return 41;
 };
-const type_primitive_symbol$124 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol', 'symbol'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.symbol', unroutedSlot);
-	return 124;
-};
 const type_primitive_symbol$42 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol', 'symbol'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.symbol', unroutedSlot);
@@ -128046,13 +127891,6 @@ const type_query$357 = (input: PathInput<TypeScriptMap, 'type.query', 'query'>):
 	if (unroutedSlot !== undefined) return unrouted('type.query', unroutedSlot);
 	return b.typeQuery(type_query$357_expression(input.expression));
 };
-const type_readonly$377 = (
-	input: PathInput<TypeScriptMap, 'type.readonly', 'readonly'>
-): ReturnType<typeof b.readonlyType> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.readonly', unroutedSlot);
-	return b.readonlyType(type_readonly$377_type(input.type));
-};
 const type_receiver$513 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.receiver', unroutedSlot);
@@ -128071,16 +127909,16 @@ const type_template$347 = (
 	return b.templateLiteralType(...(input.elements ?? []).map(type_template$347_elements));
 };
 const type_tuple$376 = (input: PathInput<TypeScriptMap, 'type.tuple', 'tuple'>): ReturnType<typeof b.tupleType> => {
-	const unroutedSlot = unroutedIn(input, ['tupleTypeMembers']);
+	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('type.tuple', unroutedSlot);
-	const tupleTypeMembers$first = (input.tupleTypeMembers ?? [])[0];
-	const tupleTypeMembers$rest = (input.tupleTypeMembers ?? []).slice(1);
+	const elements$first = (input.elements ?? [])[0];
+	const elements$rest = (input.elements ?? []).slice(1);
 	return b.tupleType(
-		tupleTypeMembers$first === undefined
+		elements$first === undefined
 			? undefined
 			: b.tupleTypeMembers(
-					type_tuple$376_tupleTypeMembers$item(tupleTypeMembers$first),
-					...tupleTypeMembers$rest.map(type_tuple$376_tupleTypeMembers$item)
+					type_tuple$376_elements$item(elements$first),
+					...elements$rest.map(type_tuple$376_elements$item)
 				)
 	);
 };
@@ -128128,6 +127966,9 @@ const clause_extends_type = (input: PathInput<TypeScriptMap, 'clause.extends.typ
 };
 const clause_implements = (input: PathInput<TypeScriptMap, 'clause.implements'>) => {
 	return clause_implements$311(input);
+};
+const clause_import_attribute_legacy = (input: PathInput<TypeScriptMap, 'clause.import.attribute.legacy'>) => {
+	return clause_import_attribute_legacy$203(input);
 };
 const clause_import_namespace = (input: PathInput<TypeScriptMap, 'clause.import.namespace'>) => {
 	return clause_import_namespace$200(input);
@@ -128635,9 +128476,6 @@ const pattern_list = (input: PathInput<TypeScriptMap, 'pattern.list'>) => {
 const pattern_object = (input: PathInput<TypeScriptMap, 'pattern.object'>) => {
 	return pattern_object$238(input);
 };
-const pattern_object_assignment = (input: PathInput<TypeScriptMap, 'pattern.object.assignment'>) => {
-	return pattern_object_assignment$240(input);
-};
 const pattern_rest = (input: PathInput<TypeScriptMap, 'pattern.rest'>) => {
 	return pattern_rest$291(input);
 };
@@ -128710,8 +128548,8 @@ const type_conditional = (input: PathInput<TypeScriptMap, 'type.conditional'>) =
 const type_generic = (input: PathInput<TypeScriptMap, 'type.generic'>) => {
 	return type_generic$350(input);
 };
-const type_index_query = (input: PathInput<TypeScriptMap, 'type.index_query'>) => {
-	return type_index_query$358(input);
+const type_indexed_access = (input: PathInput<TypeScriptMap, 'type.indexed_access'>) => {
+	return type_indexed_access$359(input);
 };
 const type_infer = (input: PathInput<TypeScriptMap, 'type.infer'>) => {
 	return type_infer$348(input);
@@ -128724,6 +128562,15 @@ const type_literal = (input: PathInput<TypeScriptMap, 'type.literal'>) => {
 };
 const type_object = (input: PathInput<TypeScriptMap, 'type.object'>) => {
 	return type_object$366(input);
+};
+const type_operator_keyof = (input: PathInput<TypeScriptMap, 'type.operator.keyof'>) => {
+	return type_operator_keyof$358(input);
+};
+const type_operator_readonly = (input: PathInput<TypeScriptMap, 'type.operator.readonly'>) => {
+	return type_operator_readonly$377(input);
+};
+const type_operator_unique = (input: PathInput<TypeScriptMap, 'type.operator.unique'>) => {
+	return type_operator_unique$124(input);
 };
 const type_optional = (input: PathInput<TypeScriptMap, 'type.optional'>) => {
 	return type_optional$341(input);
@@ -128763,9 +128610,7 @@ const type_primitive_string = (input: PathInput<TypeScriptMap, 'type.primitive.s
 	return type_primitive_string$41(input);
 };
 const type_primitive_symbol = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
-	if (input === 'symbol') return type_primitive_symbol$42(input);
-	if (input === 'unique symbol') return type_primitive_symbol$124(input);
-	throw noFormBuildsError('typescript', 'type.primitive.symbol', input, []);
+	return type_primitive_symbol$42(input);
 };
 const type_primitive_unchecked = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
 	return type_primitive_unchecked$38(input);
@@ -128778,9 +128623,6 @@ const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.voi
 };
 const type_query = (input: PathInput<TypeScriptMap, 'type.query'>) => {
 	return type_query$357(input);
-};
-const type_readonly = (input: PathInput<TypeScriptMap, 'type.readonly'>) => {
-	return type_readonly$377(input);
 };
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
 	return type_receiver$513(input);
@@ -128805,7 +128647,12 @@ export const portableBuild = {
 		export: Object.assign(clause_export, { namespace: clause_export_namespace, specifier: clause_export_specifier }),
 		extends: Object.assign(clause_extends, { type: clause_extends_type }),
 		implements: clause_implements,
-		import: { namespace: clause_import_namespace, require: clause_import_require, specifier: clause_import_specifier },
+		import: {
+			attribute: { legacy: clause_import_attribute_legacy },
+			namespace: clause_import_namespace,
+			require: clause_import_require,
+			specifier: clause_import_specifier
+		},
 		mapped_type: clause_mapped_type
 	},
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), html: comment_html, line: comment_line },
@@ -128961,12 +128808,7 @@ export const portableBuild = {
 			public: modifier_visibility_public
 		})
 	},
-	pattern: {
-		assignment: pattern_assignment,
-		list: pattern_list,
-		object: Object.assign(pattern_object, { assignment: pattern_object_assignment }),
-		rest: pattern_rest
-	},
+	pattern: { assignment: pattern_assignment, list: pattern_list, object: pattern_object, rest: pattern_rest },
 	statement: {
 		block: statement_block,
 		break: statement_break,
@@ -128992,11 +128834,12 @@ export const portableBuild = {
 		array: type_array,
 		conditional: type_conditional,
 		generic: type_generic,
-		index_query: type_index_query,
+		indexed_access: type_indexed_access,
 		infer: type_infer,
 		intersection: type_intersection,
 		literal: type_literal,
 		object: type_object,
+		operator: { keyof: type_operator_keyof, readonly: type_operator_readonly, unique: type_operator_unique },
 		optional: type_optional,
 		parenthesized: type_parenthesized,
 		predicate: type_predicate,
@@ -129012,7 +128855,6 @@ export const portableBuild = {
 			void: type_primitive_void
 		}),
 		query: type_query,
-		readonly: type_readonly,
 		receiver: type_receiver,
 		rest: type_rest,
 		template: type_template,

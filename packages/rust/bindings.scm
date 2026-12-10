@@ -117,6 +117,7 @@
 (enum_variant body: (ordered_field_declaration_list elements: (_) @fields))
 (attributed_enum_variant (attribute_item)* @attributes (_) @element)
 (union_item) @declaration.type.union
+(union_item body: (field_declaration_list elements: (_) @fields))
 (union_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.type.union.private
 (union_item (visibility_modifier (visibility_modifier_pub))) @declaration.type.union.public
 (union_item (visibility_modifier (crate_visibility_modifier))) @declaration.type.union.public.crate
@@ -274,6 +275,7 @@
 (use_as_clause alias: (_) @rename)
 (use_as_clause path: (_) @name)
 (use_list) @clause.import.list
+(use_list (use_clauses item: (_) @items))
 (scoped_use_list) @clause.import.list.scoped
 (use_wildcard) @clause.import.wildcard
 (use_wildcard (use_wildcard_group path: (_) @path))
@@ -453,7 +455,9 @@
 ((primitive_type) @type.primitive.char (#eq? @type.primitive.char "char"))
 ((primitive_type) @type.primitive.str (#eq? @type.primitive.str "str"))
 (generic_type) @type.generic
+(generic_type type: (_) @name)
 (generic_type_with_turbofish) @type.generic.turbofish
+(generic_type_with_turbofish type: (_) @name)
 (type_argument) @element.type_argument
 (type_argument . (_) @argument)
 (type_argument (trait_bounds bounds: (_) @bounds))
@@ -463,10 +467,13 @@
 (pointer_type_mut (mutable_specifier) @writable)
 (array_type) @type.array
 (tuple_type) @type.tuple
+(tuple_type (types item: (_) @elements))
 (unit_type) @type.unit
 (never_type) @type.primitive.never
 (function_type_trait_form) @type.function
 (function_type_fn_form) @type.function
+(function_type_trait_form for_lifetimes: (_) @typeParameters)
+(function_type_fn_form for_lifetimes: (_) @typeParameters)
 (function_type_trait_form trait: (_) @trait)
 (function_type_fn_form (function_modifiers "unsafe" @unsafe))
 (function_type_fn_form (function_modifiers (extern_modifier) @extern))
@@ -474,6 +481,7 @@
 (dynamic_type) @type.dynamic
 (bounded_type) @type.bounded
 (qualified_type) @type.qualified
+(qualified_type alias: (_) @trait)
 (bracketed_type) @type.bracketed
 (scoped_type_identifier) @identifier.scoped
 (scoped_type_identifier path: (_) @qualifier)

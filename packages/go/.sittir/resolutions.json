@@ -17,7 +17,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["type_parameter_declaration","_simple_type","generic_type","_expression"]},"step":"upstream-declared","sourceChains":[["type_parameter_declaration"],["_simple_type"],["generic_type"],["_expression"]],"conflict":{"symbolSequence":["'type'","identifier","'['","identifier"],"lookahead":"'['","interpretations":["type_parameter_declaration","_simple_type","generic_type","_expression"]}}
 	],
 	"bound": {
-		"grammarHash": "92680740f22ee60ca98704685ee2ca535be13ed81e1b412f1b6cedfb630a4955",
+		"grammarHash": "5d52ceced23cbcef32b1d2be3ab3c75ea5481c63cd58cf7602a1dc4a86abe7f3",
 		"resolutions": []
 	}
 }

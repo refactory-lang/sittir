@@ -37,7 +37,7 @@ export namespace Pattern {
 			| V.Literal.Number.Integer.Imaginary<G>
 			| V.Literal.Number.Integer.Octal<G>
 		>;
-		readonly sign?: Flag;
+		readonly negative?: Flag;
 	}
 	export namespace Complex {
 		export interface Add<G extends GrammarMap, K extends Under<'pattern.complex.add'> = 'pattern.complex.add'> extends SubKindOf<V.Pattern.Complex<G, K>> {

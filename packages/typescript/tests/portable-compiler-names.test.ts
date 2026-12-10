@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { portableRuntime } from '@sittir/common/engine';
+import { sharedEngine } from '@sittir/common/testing';
+import language from '../src/index.ts';
+
+type Read = { readonly $path?: string; readonly [slot: string]: unknown };
+
+const engines = {
+	arena: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'arena' })),
+	object: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'object' }))
+};
+
+const readsAt = (value: unknown, path: string, found: Read[] = []): Read[] => {
+	if (Array.isArray(value)) for (const item of value) readsAt(item, path, found);
+	else if (value !== null && typeof value === 'object' && !('$type' in value)) {
+		if ((value as Read).$path === path) found.push(value as Read);
+		for (const member of Object.values(value)) readsAt(member, path, found);
+	}
+	return found;
+};
+
+const integer = { $path: 'literal.number.integer' };
+
+const rows: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, gone: readonly string[]]> = [
+	['N16', 'type A = T extends string ? 1 : 2;\n', 'type.conditional', { checkType: 'T', extendsType: 'string' }, ['left', 'right']],
+	['N17', 'class C {\n  declare x: number;\n}\n', 'declaration.member.field', { $modifiers: ['ambient'] }, ['$flags']],
+	['N18', 'type A = T["a"];\n', 'type.indexed_access', { objectType: 'T', indexType: { $path: 'type.literal' } }, ['type']],
+	['N19', 'type A = keyof T;\n', 'type.operator.keyof', { type: 'T' }, []],
+	['N27', 'type A = readonly string[];\n', 'type.operator.readonly', { type: { $path: 'type.array' } }, []],
+	['N20', 'export { a as b };\n', 'clause.export', { specifiers: [{ $path: 'clause.export.specifier' }] }, ['exportSpecifiers']],
+	['N21', 'export * as ns from "m";\n', 'clause.export.namespace', { name: 'ns' }, ['moduleExportName']],
+	['N22', 'let [a = 1] = x;\n', 'pattern.assignment', { name: 'a', default: integer }, ['left', 'right']],
+	['N22', 'let { a = 1 } = x;\n', 'pattern.object.assignment', { name: 'a', default: integer }, ['left', 'right']],
+	['N24', 'import j from "a" assert { type: "json" };\n', 'clause.import.attribute.legacy', { object: { $path: 'expression.collection.object' } }, ['attributeKind', 'operator']],
+	['N24', 'import j from "a" with { type: "json" };\n', 'clause.import.attribute', { object: { $path: 'expression.collection.object' } }, ['attributeKind', 'operator']],
+	['N25', 'import j from "a" with { type: "json" };\n', 'statement.import', { attributes: { $path: 'clause.import.attribute' } }, ['importAttribute']],
+	['N29', 'class C {\n  accessor x = 1;\n}\n', 'declaration.member.property', { name: 'x', value: integer }, ['accessor']],
+	['N29', 'class C {\n  x = 1;\n}\n', 'declaration.member.field', { name: 'x', value: integer }, ['accessor']],
+	['U1', 'type A = string[];\n', 'type.array', { element: 'string' }, ['type']],
+	['U3', 'type A = [string, number];\n', 'type.tuple', { elements: ['string', 'number'] }, ['tupleTypeMembers']],
+	['U5', 'class C {\n  x?: number;\n}\n', 'declaration.member.field.optional', { name: 'x', type: 'number' }, ['optionality', '$flags']],
+	['U5', 'class C {\n  x!: number;\n}\n', 'declaration.member.field.definite', { name: 'x', type: 'number' }, ['optionality', '$flags']]
+];
+
+describe.each(Object.entries(engines))('typescript reads take the compiler names, and build back, in %s storage', (_, engine) => {
+	const runtime = portableRuntime(engine);
+
+	it.each(rows)('%s: %j reads %s', async (_row, source, path, read, gone) => {
+		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
+		expect(parsed.$errors).toHaveLength(0);
+		const { read: readOf, build } = await runtime;
+		const [found] = readsAt(readOf(parsed as never), path);
+		expect(found, path).toBeDefined();
+		expect(found).toMatchObject(read);
+		for (const member of gone) expect(found).not.toHaveProperty(member);
+		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(source);
+	});
+
+	it('N28: unique symbol is the unique type operator', async () => {
+		const { is } = await runtime;
+		const guards = is as unknown as { type: { operator: { unique: (value: unknown) => boolean } } };
+		expect(guards.type.operator?.unique?.('unique symbol')).toBe(true);
+	});
+});

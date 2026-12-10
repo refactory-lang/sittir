@@ -2285,13 +2285,13 @@
       ],
       "slots": [
         {
-          "name": "type",
+          "name": "name",
           "route": "slot",
-          "slot": "type",
+          "slot": "name",
           "path": [
             {
               "owner": "generic_type",
-              "slot": "type"
+              "slot": "name"
             }
           ]
         },

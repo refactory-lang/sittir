@@ -13,6 +13,7 @@
 (function_definition body: (_) @dropped)
 (constructor_declaration body: (suite_block (block statements: (_) @statements)))
 (constructor_declaration body: (suite_inline elements: (_) @statements))
+(constructor_declaration body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
 (function_definition body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
 (class_definition superclasses: (_)? @bases) @declaration.type.class
 (class_definition type_parameters: (type_params (_) @typeParameters))
@@ -29,7 +30,7 @@
 ((decorated_definition_class_declaration (decorator (attribute object: (identifier) @_module attribute: (identifier) @_fact)) definition: (method_declaration) @declaration.member.method.override) (#eq? @_module "typing") (#eq? @_fact "override"))
 ((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))
 (constructor_declaration) @declaration.member.constructor
-((method_declaration name: (identifier) @name) @declaration.member.method.special (#match? @name "^__(?<stem>.*)__$"))
+((method_declaration name: (identifier) @name) @declaration.member.method.special (#match? @name "^__.*__$"))
 ((method_declaration name: (identifier) @name) @declaration.member.method.privateName (#match? @name "^__(?<name>.*[^_]_?)$"))
 (decorated_definition (decorator)* @decorators definition: (_) @element)
 (typed_parameter) @declaration.parameter.typed
@@ -101,6 +102,7 @@
 (with_statement body: (_) @dropped)
 (assert_statement) @statement.assert
 (delete_statement) @statement.delete
+(delete_statement (_) @targets)
 (pass_statement) @statement.pass
 (break_statement) @statement.break
 (continue_statement) @statement.continue
@@ -114,12 +116,14 @@
 (future_import_statement [(import_list) (parenthesized_import_list)] @names)
 (print_statement_plain) @statement.print
 (print_statement_plain (print_arguments) @arguments)
-(print_statement_plain (print_arguments "," @trailingComma .))
+(print_statement_plain (print_arguments "," @suppressNewline .))
 (print_statement_chevron) @statement.print
 (print_statement_chevron chevron: (chevron expression: (_) @destination))
 (print_statement_chevron (print_chevron_arguments) @arguments)
-(print_statement_chevron (print_chevron_arguments "," @trailingComma .))
+(print_statement_chevron (print_chevron_arguments "," @suppressNewline .))
 (exec_statement) @statement.exec
+(exec_statement (exec_statement_group globals: (_) @globals))
+(exec_statement (exec_statement_group locals: (_) @locals))
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
 (elif_clause) @statement.if
@@ -249,6 +253,8 @@
 (yield_from_clause (_) @expression) @expression.yield.delegate
 (interpolation) @expression.interpolation
 (format_expression) @expression.interpolation
+(interpolation type_conversion: (_) @conversion)
+(interpolation format_specifier: (_) @formatSpec)
 (list_comprehension) @expression.comprehension.list
 (set_comprehension) @expression.comprehension.set
 (dictionary_comprehension) @expression.comprehension.dictionary
@@ -289,7 +295,7 @@
 (keyword_pattern value: (_) @pattern) @pattern.struct.field
 (wildcard_pattern) @pattern.wildcard
 (complex_pattern) @pattern.complex
-(complex_pattern negative: _ @sign)
+(complex_pattern negative: _ @negative)
 (complex_pattern operator: "+") @pattern.complex.add
 (complex_pattern operator: "-") @pattern.complex.subtract
 (case_tuple_pattern) @pattern.tuple

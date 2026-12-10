@@ -481,7 +481,7 @@ export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): 
 		$with: undefined as unknown as object,
 		typeKeyword: O.objectImportStatement$typeKeyword,
 		moduleSpecifier: O.objectImportStatement$moduleSpecifier,
-		importAttribute: O.objectImportStatement$importAttribute,
+		attributes: O.objectImportStatement$attributes,
 		terminator: O.objectImportStatement$terminator,
 		$render: objectRender,
 		toString: handleToString,
@@ -502,7 +502,7 @@ export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): 
 	node.$with = {
 		typeKeyword: O.objectImportStatement$with$typeKeyword,
 		moduleSpecifier: O.objectImportStatement$with$moduleSpecifier,
-		importAttribute: O.objectImportStatement$with$importAttribute,
+		attributes: O.objectImportStatement$with$attributes,
 		terminator: O.objectImportStatement$with$terminator,
 		[RECEIVER]: node
 	};
@@ -532,11 +532,11 @@ function wrapImportStatement$with(node: Held, setter: string, args: readonly unk
 					)
 				)
 			);
-		case 'importAttribute':
-			return applySetter(args, (v: NonNullable<T.ImportStatement['_import_attribute']>) =>
+		case 'attributes':
+			return applySetter(args, (v: NonNullable<T.ImportStatement['_attributes']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportStatement(
-						{ ...$edited(data), _import_attribute: admitSlot(handle, TSKindId.ImportStatement, 'importAttribute', v) },
+						{ ...$edited(data), _attributes: admitSlot(handle, TSKindId.ImportStatement, 'attributes', v) },
 						tree
 					)
 				)
@@ -2601,8 +2601,8 @@ export function wrapAssignmentPattern(data: T.AssignmentPattern, tree: TreeHandl
 		...data,
 		$type: TSKindId.AssignmentPattern as const,
 		$with: undefined as unknown as object,
-		left: O.objectAssignmentPattern$left,
-		right: O.objectAssignmentPattern$right,
+		name: O.objectAssignmentPattern$name,
+		default: O.objectAssignmentPattern$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2620,8 +2620,8 @@ export function wrapAssignmentPattern(data: T.AssignmentPattern, tree: TreeHandl
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		left: O.objectAssignmentPattern$with$left,
-		right: O.objectAssignmentPattern$with$right,
+		name: O.objectAssignmentPattern$with$name,
+		default: O.objectAssignmentPattern$with$default,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2632,20 +2632,20 @@ function wrapAssignmentPattern$with(node: Held, setter: string, args: readonly u
 	const data = node[INPUT] as T.AssignmentPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.AssignmentPattern['_left']>) =>
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.AssignmentPattern['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssignmentPattern(
-						{ ...$edited(data), _left: admitSlot(handle, TSKindId.AssignmentPattern, 'left', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.AssignmentPattern, 'name', v) },
 						tree
 					)
 				)
 			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.AssignmentPattern['_right']>) =>
+		case 'default':
+			return applySetter(args, (v: NonNullable<T.AssignmentPattern['_default']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssignmentPattern(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.AssignmentPattern, 'right', v) },
+						{ ...$edited(data), _default: admitSlot(handle, TSKindId.AssignmentPattern, 'default', v) },
 						tree
 					)
 				)
@@ -8797,8 +8797,8 @@ export function wrapConditionalType(data: T.ConditionalType, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.ConditionalType as const,
 		$with: undefined as unknown as object,
-		left: O.objectConditionalType$left,
-		right: O.objectConditionalType$right,
+		checkType: O.objectConditionalType$checkType,
+		extendsType: O.objectConditionalType$extendsType,
 		consequence: O.objectConditionalType$consequence,
 		alternative: O.objectConditionalType$alternative,
 		$render: objectRender,
@@ -8818,8 +8818,8 @@ export function wrapConditionalType(data: T.ConditionalType, tree: TreeHandle): 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		left: O.objectConditionalType$with$left,
-		right: O.objectConditionalType$with$right,
+		checkType: O.objectConditionalType$with$checkType,
+		extendsType: O.objectConditionalType$with$extendsType,
 		consequence: O.objectConditionalType$with$consequence,
 		alternative: O.objectConditionalType$with$alternative,
 		[RECEIVER]: node
@@ -8832,17 +8832,20 @@ function wrapConditionalType$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.ConditionalType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.ConditionalType['_left']>) =>
-				rebuilt(node, handle, () =>
-					wrapConditionalType({ ...$edited(data), _left: admitSlot(handle, TSKindId.ConditionalType, 'left', v) }, tree)
-				)
-			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.ConditionalType['_right']>) =>
+		case 'checkType':
+			return applySetter(args, (v: NonNullable<T.ConditionalType['_check_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapConditionalType(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.ConditionalType, 'right', v) },
+						{ ...$edited(data), _check_type: admitSlot(handle, TSKindId.ConditionalType, 'checkType', v) },
+						tree
+					)
+				)
+			);
+		case 'extendsType':
+			return applySetter(args, (v: NonNullable<T.ConditionalType['_extends_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapConditionalType(
+						{ ...$edited(data), _extends_type: admitSlot(handle, TSKindId.ConditionalType, 'extendsType', v) },
 						tree
 					)
 				)
@@ -10656,7 +10659,7 @@ export function wrapArrayType(data: T.ArrayType, tree: TreeHandle): T.ArrayType.
 		...data,
 		$type: TSKindId.ArrayType as const,
 		$with: undefined as unknown as object,
-		type: O.objectArrayType$type,
+		element: O.objectArrayType$element,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10673,7 +10676,7 @@ export function wrapArrayType(data: T.ArrayType, tree: TreeHandle): T.ArrayType.
 		[WITH]: wrapArrayType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: O.objectArrayType$with$type, [RECEIVER]: node };
+	node.$with = { element: O.objectArrayType$with$element, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Parsed;
 }
@@ -10682,10 +10685,10 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 	const data = node[INPUT] as T.ArrayType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.ArrayType['_type']>) =>
+		case 'element':
+			return applySetter(args, (v: NonNullable<T.ArrayType['_element']>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayType({ ...$edited(data), _type: admitSlot(handle, TSKindId.ArrayType, 'type', v) }, tree)
+					wrapArrayType({ ...$edited(data), _element: admitSlot(handle, TSKindId.ArrayType, 'element', v) }, tree)
 				)
 			);
 	}
@@ -17854,14 +17857,14 @@ export function wrapPublicFieldDefinitionPlain(
 		$type: TSKindId.PublicFieldDefinitionPlain as const,
 		$with: undefined as unknown as object,
 		decorators: O.objectPublicFieldDefinitionPlain$decorators,
-		declare: O.objectPublicFieldDefinitionPlain$declare,
+		ambient: O.objectPublicFieldDefinitionPlain$ambient,
 		accessibilityModifier: O.objectPublicFieldDefinitionPlain$accessibilityModifier,
 		static: O.objectPublicFieldDefinitionPlain$static,
 		abstract: O.objectPublicFieldDefinitionPlain$abstract,
 		override: O.objectPublicFieldDefinitionPlain$override,
 		readonly: O.objectPublicFieldDefinitionPlain$readonly,
 		name: O.objectPublicFieldDefinitionPlain$name,
-		optionality: O.objectPublicFieldDefinitionPlain$optionality,
+		operator: O.objectPublicFieldDefinitionPlain$operator,
 		type: O.objectPublicFieldDefinitionPlain$type,
 		value: O.objectPublicFieldDefinitionPlain$value,
 		$render: objectRender,
@@ -17882,14 +17885,14 @@ export function wrapPublicFieldDefinitionPlain(
 	};
 	node.$with = {
 		decorators: O.objectPublicFieldDefinitionPlain$with$decorators,
-		declare: O.objectPublicFieldDefinitionPlain$with$declare,
+		ambient: O.objectPublicFieldDefinitionPlain$with$ambient,
 		accessibilityModifier: O.objectPublicFieldDefinitionPlain$with$accessibilityModifier,
 		static: O.objectPublicFieldDefinitionPlain$with$static,
 		abstract: O.objectPublicFieldDefinitionPlain$with$abstract,
 		override: O.objectPublicFieldDefinitionPlain$with$override,
 		readonly: O.objectPublicFieldDefinitionPlain$with$readonly,
 		name: O.objectPublicFieldDefinitionPlain$with$name,
-		optionality: O.objectPublicFieldDefinitionPlain$with$optionality,
+		operator: O.objectPublicFieldDefinitionPlain$with$operator,
 		type: O.objectPublicFieldDefinitionPlain$with$type,
 		value: O.objectPublicFieldDefinitionPlain$with$value,
 		[RECEIVER]: node
@@ -17934,11 +17937,11 @@ function wrapPublicFieldDefinitionPlain$with(node: Held, setter: string, args: r
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildDecorator(v), TSKindId.Decorator)),
 				TSKindId.Decorator
 			);
-		case 'declare':
-			return applySetter(args, (v: NonNullable<T.PublicFieldDefinitionPlain['_declare']>) =>
+		case 'ambient':
+			return applySetter(args, (v: NonNullable<T.PublicFieldDefinitionPlain['_ambient']>) =>
 				rebuilt(node, handle, () =>
 					wrapPublicFieldDefinitionPlain(
-						{ ...$edited(data), _declare: admitSlot(handle, TSKindId.PublicFieldDefinitionPlain, 'declare', v) },
+						{ ...$edited(data), _ambient: admitSlot(handle, TSKindId.PublicFieldDefinitionPlain, 'ambient', v) },
 						tree
 					)
 				)
@@ -18005,14 +18008,11 @@ function wrapPublicFieldDefinitionPlain$with(node: Held, setter: string, args: r
 					)
 				)
 			);
-		case 'optionality':
-			return applySetter(args, (v: NonNullable<T.PublicFieldDefinitionPlain['_optionality']>) =>
+		case 'operator':
+			return applySetter(args, (v: NonNullable<T.PublicFieldDefinitionPlain['_operator']>) =>
 				rebuilt(node, handle, () =>
 					wrapPublicFieldDefinitionPlain(
-						{
-							...$edited(data),
-							_optionality: admitSlot(handle, TSKindId.PublicFieldDefinitionPlain, 'optionality', v)
-						},
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.PublicFieldDefinitionPlain, 'operator', v) },
 						tree
 					)
 				)
@@ -19097,7 +19097,7 @@ function viewImportStatement$typeKeyword(this: RecordHandle) {
 function viewImportStatement$moduleSpecifier(this: RecordHandle) {
 	return viewSlot<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>(this, 3, 1, 1, 3);
 }
-function viewImportStatement$importAttribute(this: RecordHandle) {
+function viewImportStatement$attributes(this: RecordHandle) {
 	return viewSlot<T.ImportAttribute | undefined>(this, 4, 1, 1, 4);
 }
 function viewImportStatement$terminator(this: RecordHandle) {
@@ -19113,7 +19113,7 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 		$_layout: data.$_layout,
 		typeKeyword: viewImportStatement$typeKeyword,
 		moduleSpecifier: viewImportStatement$moduleSpecifier,
-		importAttribute: viewImportStatement$importAttribute,
+		attributes: viewImportStatement$attributes,
 		terminator: viewImportStatement$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -19129,7 +19129,7 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 	node.$with = {
 		typeKeyword: $with$typeKeyword,
 		moduleSpecifier: $with$moduleSpecifier,
-		importAttribute: $with$importAttribute,
+		attributes: $with$attributes,
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
@@ -20409,10 +20409,10 @@ function viewObjectPattern(data: RecordPosition, tree: TreeHandle): T.ObjectPatt
 	return node as unknown as T.ObjectPattern.Parsed;
 }
 
-function viewAssignmentPattern$left(this: RecordHandle) {
+function viewAssignmentPattern$name(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 2, 1, 1, 2);
 }
-function viewAssignmentPattern$right(this: RecordHandle) {
+function viewAssignmentPattern$default(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
 }
 function viewAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.AssignmentPattern.Parsed {
@@ -20423,8 +20423,8 @@ function viewAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.Assign
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewAssignmentPattern$left,
-		right: viewAssignmentPattern$right,
+		name: viewAssignmentPattern$name,
+		default: viewAssignmentPattern$default,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -20436,7 +20436,7 @@ function viewAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.Assign
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
+	node.$with = { name: $with$name, default: $with$default, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AssignmentPattern.Parsed;
 }
@@ -23629,10 +23629,10 @@ function viewInferType(data: RecordPosition, tree: TreeHandle): T.InferType.Pars
 	return node as unknown as T.InferType.Parsed;
 }
 
-function viewConditionalType$left(this: RecordHandle) {
+function viewConditionalType$checkType(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2, 1, 3, 2);
 }
-function viewConditionalType$right(this: RecordHandle) {
+function viewConditionalType$extendsType(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3, 1, 3, 3);
 }
 function viewConditionalType$consequence(this: RecordHandle) {
@@ -23649,8 +23649,8 @@ function viewConditionalType(data: RecordPosition, tree: TreeHandle): T.Conditio
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewConditionalType$left,
-		right: viewConditionalType$right,
+		checkType: viewConditionalType$checkType,
+		extendsType: viewConditionalType$extendsType,
 		consequence: viewConditionalType$consequence,
 		alternative: viewConditionalType$alternative,
 		$with: undefined as unknown as object,
@@ -23665,8 +23665,8 @@ function viewConditionalType(data: RecordPosition, tree: TreeHandle): T.Conditio
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		left: $with$left,
-		right: $with$right,
+		checkType: $with$checkType,
+		extendsType: $with$extendsType,
 		consequence: $with$consequence,
 		alternative: $with$alternative,
 		[RECEIVER]: node
@@ -24682,7 +24682,7 @@ function viewConstructSignature(data: RecordPosition, tree: TreeHandle): T.Const
 	return node as unknown as T.ConstructSignature.Parsed;
 }
 
-function viewArrayType$type(this: RecordHandle) {
+function viewArrayType$element(this: RecordHandle) {
 	return viewSlot<T.PrimaryType>(this, 2, 1, 3, 2);
 }
 function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Parsed {
@@ -24693,7 +24693,7 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewArrayType$type,
+		element: viewArrayType$element,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -24705,7 +24705,7 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, [RECEIVER]: node };
+	node.$with = { element: $with$element, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Parsed;
 }
@@ -28600,7 +28600,7 @@ function viewPublicFieldDefinitionPlain$decorators(this: RecordHandle) {
 		true
 	);
 }
-function viewPublicFieldDefinitionPlain$declare(this: RecordHandle) {
+function viewPublicFieldDefinitionPlain$ambient(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewPublicFieldDefinitionPlain$accessibilityModifier(this: RecordHandle) {
@@ -28627,7 +28627,7 @@ function viewPublicFieldDefinitionPlain$name(this: RecordHandle) {
 		5
 	);
 }
-function viewPublicFieldDefinitionPlain$optionality(this: RecordHandle) {
+function viewPublicFieldDefinitionPlain$operator(this: RecordHandle) {
 	return childSlot(this, 6, 1, 2, 6);
 }
 function viewPublicFieldDefinitionPlain$type(this: RecordHandle) {
@@ -28659,14 +28659,14 @@ function viewPublicFieldDefinitionPlain(data: RecordPosition, tree: TreeHandle):
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		decorators: viewPublicFieldDefinitionPlain$decorators,
-		declare: viewPublicFieldDefinitionPlain$declare,
+		ambient: viewPublicFieldDefinitionPlain$ambient,
 		accessibilityModifier: viewPublicFieldDefinitionPlain$accessibilityModifier,
 		static: viewPublicFieldDefinitionPlain$static,
 		abstract: viewPublicFieldDefinitionPlain$abstract,
 		override: viewPublicFieldDefinitionPlain$override,
 		readonly: viewPublicFieldDefinitionPlain$readonly,
 		name: viewPublicFieldDefinitionPlain$name,
-		optionality: viewPublicFieldDefinitionPlain$optionality,
+		operator: viewPublicFieldDefinitionPlain$operator,
 		type: viewPublicFieldDefinitionPlain$type,
 		value: viewPublicFieldDefinitionPlain$value,
 		$with: undefined as unknown as object,
@@ -28682,14 +28682,14 @@ function viewPublicFieldDefinitionPlain(data: RecordPosition, tree: TreeHandle):
 	};
 	node.$with = {
 		decorators: $with$decorators,
-		declare: $with$declare,
+		ambient: $with$ambient,
 		accessibilityModifier: $with$accessibilityModifier,
 		static: $with$static,
 		abstract: $with$abstract,
 		override: $with$override,
 		readonly: $with$readonly,
 		name: $with$name,
-		optionality: $with$optionality,
+		operator: $with$operator,
 		type: $with$type,
 		value: $with$value,
 		[RECEIVER]: node
@@ -29146,6 +29146,9 @@ function $with$alias(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$alternative(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.alternative'), _wrap, 'alternative', args);
 }
+function $with$ambient(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.ambient'), _wrap, 'ambient', args);
+}
 function $with$argument(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.argument'), _wrap, 'argument', args);
 }
@@ -29158,6 +29161,9 @@ function $with$asserts(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$async(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.async'), _wrap, 'async', args);
 }
+function $with$attributes(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.attributes'), _wrap, 'attributes', args);
+}
 function $with$automaticSemicolon(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.automaticSemicolon'), _wrap, 'automaticSemicolon', args);
 }
@@ -29169,6 +29175,9 @@ function $with$cases(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$catchClauseGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.catchClauseGroup'), _wrap, 'catchClauseGroup', args);
+}
+function $with$checkType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.checkType'), _wrap, 'checkType', args);
 }
 function $with$condition(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.condition'), _wrap, 'condition', args);
@@ -29188,9 +29197,6 @@ function $with$content(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$declarators(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.declarators'), _wrap, 'declarators', args);
 }
-function $with$declare(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.declare'), _wrap, 'declare', args);
-}
 function $with$decorators(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.decorators'), _wrap, 'decorators', args);
 }
@@ -29199,6 +29205,9 @@ function $with$default(this: Received<RecordPosition>, ...args: unknown[]): unkn
 }
 function $with$delimiter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.delimiter'), _wrap, 'delimiter', args);
+}
+function $with$element(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.element'), _wrap, 'element', args);
 }
 function $with$elements(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.elements'), _wrap, 'elements', args);
@@ -29223,6 +29232,9 @@ function $with$expressions(this: Received<RecordPosition>, ...args: unknown[]): 
 }
 function $with$extendsClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.extendsClause'), _wrap, 'extendsClause', args);
+}
+function $with$extendsType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.extendsType'), _wrap, 'extendsType', args);
 }
 function $with$extendsTypeClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.extendsTypeClause'), _wrap, 'extendsTypeClause', args);
@@ -29261,9 +29273,6 @@ function $with$identifier(this: Received<RecordPosition>, ...args: unknown[]): u
 }
 function $with$implementsClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.implementsClause'), _wrap, 'implementsClause', args);
-}
-function $with$importAttribute(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.importAttribute'), _wrap, 'importAttribute', args);
 }
 function $with$importClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.importClause'), _wrap, 'importClause', args);
@@ -29357,9 +29366,6 @@ function $with$optional(this: Received<RecordPosition>, ...args: unknown[]): unk
 }
 function $with$optionalChain(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.optionalChain'), _wrap, 'optionalChain', args);
-}
-function $with$optionality(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.optionality'), _wrap, 'optionality', args);
 }
 function $with$override(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.override'), _wrap, 'override', args);

@@ -548,14 +548,6 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.exec.execStatementGroup: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
     "code": "portable-value-unshaped",
     "severity": "warning",
     "canProceed": true,
@@ -676,7 +668,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.special: a template-spelled slot (name)"
+    "message": "declaration.member.method.special: name has no exact set"
   },
   {
     "scope": "grammar",
@@ -996,7 +988,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.exec: execStatementGroup has no exact set"
+    "message": "statement.exec: globals's step at execStatementGroup is flattened, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1012,7 +1004,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.print: flag trailingComma spells text, a delimiter of a list in a slot or an unset preset"
+    "message": "statement.print: flag suppressNewline spells text, a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",
@@ -1028,6 +1020,6 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:91171: TS4023 Exported variable 'pattern_rest_map' has or is using name 'NarrowingMember' from external module \"/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-portable/packages/types/src/node-surface\" but cannot be named."
+    "message": "portable/build.ts:91536: TS4023 Exported variable 'pattern_rest_map' has or is using name 'NarrowingMember' from external module \"/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-portable/packages/types/src/node-surface\" but cannot be named."
   }
 ]

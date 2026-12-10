@@ -5816,18 +5816,23 @@ export function buildComplexPattern<
 ): T.ComplexPattern.Bound;
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
-	const _sign = strictBooleanStorage(config.sign);
+	const _negative = strictBooleanStorage(config.negative);
 	const _real = config.real;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
 	const _imaginary = config.imaginary;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'complex_pattern', { sign: _sign, real: _real, operator: _operator, imaginary: _imaginary });
+		admitChildren(handle, 'complex_pattern', {
+			negative: _negative,
+			real: _real,
+			operator: _operator,
+			imaginary: _imaginary
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _sign, _real, _operator, _imaginary });
+	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _real, _operator, _imaginary });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ComplexPattern as const);
-		if (_sign) storeFlag(record.data, record.base + 2, 1);
+		if (_negative) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _real);
 		storeCell(arena, record, 4, _operator);
 		storeCell(arena, record, 5, _imaginary);
@@ -5838,18 +5843,23 @@ export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexP
 
 function buildComplexPattern$patch(source: object, config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
-	const _sign = strictBooleanStorage(config.sign);
+	const _negative = strictBooleanStorage(config.negative);
 	const _real = config.real;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
 	const _imaginary = config.imaginary;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'complex_pattern', { sign: _sign, real: _real, operator: _operator, imaginary: _imaginary });
+		admitChildren(handle, 'complex_pattern', {
+			negative: _negative,
+			real: _real,
+			operator: _operator,
+			imaginary: _imaginary
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _sign, _real, _operator, _imaginary });
+	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _real, _operator, _imaginary });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ComplexPattern as const);
-		patchFlag(record, 2, 1, _sign);
+		patchFlag(record, 2, 1, _negative);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'real', _real));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
 		patchCell(arena, record, 5, 5, carriedSlot(source, 'imaginary', _imaginary));
@@ -5860,7 +5870,7 @@ function buildComplexPattern$patch(source: object, config: T.ComplexPattern.Conf
 function buildComplexPattern$set(
 	source: object,
 	...[slot, input]:
-		| ['sign', Partial<T.ComplexPattern.Config>]
+		| ['negative', Partial<T.ComplexPattern.Config>]
 		| ['real', Partial<T.ComplexPattern.Config>]
 		| ['operator', Partial<T.ComplexPattern.Config>]
 		| ['imaginary', Partial<T.ComplexPattern.Config>]
@@ -5868,7 +5878,7 @@ function buildComplexPattern$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'sign':
+			case 'negative':
 			case 'real':
 			case 'operator':
 			case 'imaginary':
@@ -5876,16 +5886,16 @@ function buildComplexPattern$set(
 		}
 	}
 	switch (slot) {
-		case 'sign': {
+		case 'negative': {
 			const config = input;
-			const _sign = strictBooleanStorage(config.sign);
+			const _negative = strictBooleanStorage(config.negative);
 			return setSlot(
 				source,
 				TSKindId.ComplexPattern as const,
 				'complex_pattern',
 				0,
-				'sign',
-				_sign
+				'negative',
+				_negative
 			) as unknown as T.ComplexPattern.Bound;
 		}
 		case 'real': {
@@ -5929,9 +5939,9 @@ function buildComplexPattern$set(
 function withComplexPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'sign':
-			return applySetter(args, (value?: Admit<NonNullable<T.ComplexPattern.Config>['sign']>) =>
-				rebuilt(node, handle, () => buildComplexPattern$set(node, 'sign', { sign: value }))
+		case 'negative':
+			return applySetter(args, (value?: Admit<NonNullable<T.ComplexPattern.Config>['negative']>) =>
+				rebuilt(node, handle, () => buildComplexPattern$set(node, 'negative', { negative: value }))
 			);
 		case 'real':
 			return applySetter(args, (value: Admit<T.Integer | T.Float>) =>
@@ -10346,36 +10356,36 @@ function withStringContent(node: object, setter: string, args: readonly unknown[
 
 export function buildInterpolation<
 	ExpressionSlot extends T.Interpolation.Config['expression'],
-	TypeConversionSlot extends T.Interpolation.Config['typeConversion'],
-	FormatSpecifierSlot extends T.Interpolation.Config['formatSpecifier']
+	ConversionSlot extends T.Interpolation.Config['conversion'],
+	FormatSpecSlot extends T.Interpolation.Config['formatSpec']
 >(
 	config: RefusingConfig<
 		T.Interpolation.Config,
-		{ expression: ExpressionSlot; typeConversion: TypeConversionSlot; formatSpecifier: FormatSpecifierSlot }
+		{ expression: ExpressionSlot; conversion: ConversionSlot; formatSpec: FormatSpecSlot }
 	>
 ): T.Interpolation.Bound;
 export function buildInterpolation(config: T.Interpolation.Config): T.Interpolation.Bound {
 	currentHandle()?.admit?.(TSKindId.Interpolation, [config]);
 	const _expression = kindIdStorage<NonNullable<T.Interpolation['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'interpolation', {
 			expression: _expression,
 			debug: _debug,
-			typeConversion: _type_conversion,
-			formatSpecifier: _format_specifier
+			conversion: _conversion,
+			formatSpec: _format_spec
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Interpolation as const, { _expression, _debug, _type_conversion, _format_specifier });
+	handle?.verifyStored?.(TSKindId.Interpolation as const, { _expression, _debug, _conversion, _format_spec });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Interpolation as const);
 		storeCell(arena, record, 3, _expression);
 		if (_debug) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, _type_conversion);
-		storeCell(arena, record, 5, _format_specifier);
+		storeCell(arena, record, 4, _conversion);
+		storeCell(arena, record, 5, _format_spec);
 		const node = arena.view(record);
 		return node as unknown as T.Interpolation.Bound;
 	});
@@ -10385,24 +10395,24 @@ function buildInterpolation$patch(source: object, config: T.Interpolation.Config
 	currentHandle()?.admit?.(TSKindId.Interpolation, [config]);
 	const _expression = kindIdStorage<NonNullable<T.Interpolation['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'interpolation', {
 			expression: _expression,
 			debug: _debug,
-			typeConversion: _type_conversion,
-			formatSpecifier: _format_specifier
+			conversion: _conversion,
+			formatSpec: _format_spec
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Interpolation as const, { _expression, _debug, _type_conversion, _format_specifier });
+	handle?.verifyStored?.(TSKindId.Interpolation as const, { _expression, _debug, _conversion, _format_spec });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Interpolation as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'expression', _expression));
 		patchFlag(record, 2, 1, _debug);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeConversion', _type_conversion));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'formatSpecifier', _format_specifier));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'conversion', _conversion));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'formatSpec', _format_spec));
 		const node = arena.view(record);
 		return node as unknown as T.Interpolation.Bound;
 	});
@@ -10412,16 +10422,16 @@ function buildInterpolation$set(
 	...[slot, input]:
 		| ['expression', Partial<T.Interpolation.Config>]
 		| ['debug', Partial<T.Interpolation.Config>]
-		| ['typeConversion', Partial<T.Interpolation.Config>]
-		| ['formatSpecifier', Partial<T.Interpolation.Config>]
+		| ['conversion', Partial<T.Interpolation.Config>]
+		| ['formatSpec', Partial<T.Interpolation.Config>]
 ): T.Interpolation.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'expression':
 			case 'debug':
-			case 'typeConversion':
-			case 'formatSpecifier':
+			case 'conversion':
+			case 'formatSpec':
 				return buildInterpolation$patch(source, { ...(inputs.config as T.Interpolation.Config), ...input });
 		}
 	}
@@ -10450,28 +10460,28 @@ function buildInterpolation$set(
 				_debug
 			) as unknown as T.Interpolation.Bound;
 		}
-		case 'typeConversion': {
+		case 'conversion': {
 			const config = input;
-			const _type_conversion = config.typeConversion;
+			const _conversion = config.conversion;
 			return setSlot(
 				source,
 				TSKindId.Interpolation as const,
 				'interpolation',
 				2,
-				'typeConversion',
-				_type_conversion
+				'conversion',
+				_conversion
 			) as unknown as T.Interpolation.Bound;
 		}
-		case 'formatSpecifier': {
+		case 'formatSpec': {
 			const config = input;
-			const _format_specifier = config.formatSpecifier;
+			const _format_spec = config.formatSpec;
 			return setSlot(
 				source,
 				TSKindId.Interpolation as const,
 				'interpolation',
 				3,
-				'formatSpecifier',
-				_format_specifier
+				'formatSpec',
+				_format_spec
 			) as unknown as T.Interpolation.Bound;
 		}
 	}
@@ -10487,13 +10497,13 @@ function withInterpolation(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (value?: Admit<NonNullable<T.Interpolation.Config>['debug']>) =>
 				rebuilt(node, handle, () => buildInterpolation$set(node, 'debug', { debug: value }))
 			);
-		case 'typeConversion':
+		case 'conversion':
 			return applySetter(args, (value?: Admit<T.TypeConversion>) =>
-				rebuilt(node, handle, () => buildInterpolation$set(node, 'typeConversion', { typeConversion: value }))
+				rebuilt(node, handle, () => buildInterpolation$set(node, 'conversion', { conversion: value }))
 			);
-		case 'formatSpecifier':
+		case 'formatSpec':
 			return applySetter(args, (value?: Admit<T.FormatSpecifier>) =>
-				rebuilt(node, handle, () => buildInterpolation$set(node, 'formatSpecifier', { formatSpecifier: value }))
+				rebuilt(node, handle, () => buildInterpolation$set(node, 'formatSpec', { formatSpec: value }))
 			);
 	}
 	throw new Error(`interpolation has no $with.${setter}`);
@@ -19285,41 +19295,36 @@ function withLambdaExpression(node: object, setter: string, args: readonly unkno
 
 export function buildFormatExpression<
 	ExpressionSlot extends T.FormatExpression.Config['expression'],
-	TypeConversionSlot extends T.FormatExpression.Config['typeConversion'],
-	FormatSpecifierSlot extends T.FormatExpression.Config['formatSpecifier']
+	ConversionSlot extends T.FormatExpression.Config['conversion'],
+	FormatSpecSlot extends T.FormatExpression.Config['formatSpec']
 >(
 	config: RefusingConfig<
 		T.FormatExpression.Config,
-		{ expression: ExpressionSlot; typeConversion: TypeConversionSlot; formatSpecifier: FormatSpecifierSlot }
+		{ expression: ExpressionSlot; conversion: ConversionSlot; formatSpec: FormatSpecSlot }
 	>
 ): T.FormatExpression.Bound;
 export function buildFormatExpression(config: T.FormatExpression.Config): T.FormatExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.FormatExpression, [config]);
 	const _expression = kindIdStorage<NonNullable<T.FormatExpression['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'format_expression', {
 			expression: _expression,
 			debug: _debug,
-			typeConversion: _type_conversion,
-			formatSpecifier: _format_specifier
+			conversion: _conversion,
+			formatSpec: _format_spec
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormatExpression as const, {
-		_expression,
-		_debug,
-		_type_conversion,
-		_format_specifier
-	});
+	handle?.verifyStored?.(TSKindId.FormatExpression as const, { _expression, _debug, _conversion, _format_spec });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FormatExpression as const);
 		storeCell(arena, record, 3, _expression);
 		if (_debug) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, _type_conversion);
-		storeCell(arena, record, 5, _format_specifier);
+		storeCell(arena, record, 4, _conversion);
+		storeCell(arena, record, 5, _format_spec);
 		const node = arena.view(record);
 		return node as unknown as T.FormatExpression.Bound;
 	});
@@ -19329,29 +19334,24 @@ function buildFormatExpression$patch(source: object, config: T.FormatExpression.
 	currentHandle()?.admit?.(TSKindId.FormatExpression, [config]);
 	const _expression = kindIdStorage<NonNullable<T.FormatExpression['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'format_expression', {
 			expression: _expression,
 			debug: _debug,
-			typeConversion: _type_conversion,
-			formatSpecifier: _format_specifier
+			conversion: _conversion,
+			formatSpec: _format_spec
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormatExpression as const, {
-		_expression,
-		_debug,
-		_type_conversion,
-		_format_specifier
-	});
+	handle?.verifyStored?.(TSKindId.FormatExpression as const, { _expression, _debug, _conversion, _format_spec });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FormatExpression as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'expression', _expression));
 		patchFlag(record, 2, 1, _debug);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeConversion', _type_conversion));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'formatSpecifier', _format_specifier));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'conversion', _conversion));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'formatSpec', _format_spec));
 		const node = arena.view(record);
 		return node as unknown as T.FormatExpression.Bound;
 	});
@@ -19361,16 +19361,16 @@ function buildFormatExpression$set(
 	...[slot, input]:
 		| ['expression', Partial<T.FormatExpression.Config>]
 		| ['debug', Partial<T.FormatExpression.Config>]
-		| ['typeConversion', Partial<T.FormatExpression.Config>]
-		| ['formatSpecifier', Partial<T.FormatExpression.Config>]
+		| ['conversion', Partial<T.FormatExpression.Config>]
+		| ['formatSpec', Partial<T.FormatExpression.Config>]
 ): T.FormatExpression.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'expression':
 			case 'debug':
-			case 'typeConversion':
-			case 'formatSpecifier':
+			case 'conversion':
+			case 'formatSpec':
 				return buildFormatExpression$patch(source, { ...(inputs.config as T.FormatExpression.Config), ...input });
 		}
 	}
@@ -19399,28 +19399,28 @@ function buildFormatExpression$set(
 				_debug
 			) as unknown as T.FormatExpression.Bound;
 		}
-		case 'typeConversion': {
+		case 'conversion': {
 			const config = input;
-			const _type_conversion = config.typeConversion;
+			const _conversion = config.conversion;
 			return setSlot(
 				source,
 				TSKindId.FormatExpression as const,
 				'format_expression',
 				2,
-				'typeConversion',
-				_type_conversion
+				'conversion',
+				_conversion
 			) as unknown as T.FormatExpression.Bound;
 		}
-		case 'formatSpecifier': {
+		case 'formatSpec': {
 			const config = input;
-			const _format_specifier = config.formatSpecifier;
+			const _format_spec = config.formatSpec;
 			return setSlot(
 				source,
 				TSKindId.FormatExpression as const,
 				'format_expression',
 				3,
-				'formatSpecifier',
-				_format_specifier
+				'formatSpec',
+				_format_spec
 			) as unknown as T.FormatExpression.Bound;
 		}
 	}
@@ -19436,13 +19436,13 @@ function withFormatExpression(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (value?: Admit<NonNullable<T.FormatExpression.Config>['debug']>) =>
 				rebuilt(node, handle, () => buildFormatExpression$set(node, 'debug', { debug: value }))
 			);
-		case 'typeConversion':
+		case 'conversion':
 			return applySetter(args, (value?: Admit<T.TypeConversion>) =>
-				rebuilt(node, handle, () => buildFormatExpression$set(node, 'typeConversion', { typeConversion: value }))
+				rebuilt(node, handle, () => buildFormatExpression$set(node, 'conversion', { conversion: value }))
 			);
-		case 'formatSpecifier':
+		case 'formatSpec':
 			return applySetter(args, (value?: Admit<T.FormatSpecifier>) =>
-				rebuilt(node, handle, () => buildFormatExpression$set(node, 'formatSpecifier', { formatSpecifier: value }))
+				rebuilt(node, handle, () => buildFormatExpression$set(node, 'formatSpec', { formatSpec: value }))
 			);
 	}
 	throw new Error(`format_expression has no $with.${setter}`);
@@ -21159,8 +21159,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		254: [
 			[3, 3, 1, 3, 0, '_expression'],
 			[2, 0],
-			[4, 4, 1, 1, 0, '_type_conversion'],
-			[5, 5, 1, 1, 0, '_format_specifier']
+			[4, 4, 1, 1, 0, '_conversion'],
+			[5, 5, 1, 1, 0, '_format_spec']
 		],
 		258: [[2, 2, 1, 1, 1, '_elements']],
 		261: [[2, 2, 1, 3, 0, '_expression']],
@@ -21299,8 +21299,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		360: [
 			[3, 3, 1, 3, 0, '_expression'],
 			[2, 0],
-			[4, 4, 1, 1, 0, '_type_conversion'],
-			[5, 5, 1, 1, 0, '_format_specifier']
+			[4, 4, 1, 1, 0, '_conversion'],
+			[5, 5, 1, 1, 0, '_format_spec']
 		],
 		361: [
 			[2, 0],

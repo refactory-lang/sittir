@@ -651,11 +651,11 @@ export const buildImport: TSKindId.Import = TSKindId.Import;
 
 export function buildImportStatement<
 	ModuleSpecifierSlot extends T.ImportStatement.Config['moduleSpecifier'],
-	ImportAttributeSlot extends T.ImportStatement.Config['importAttribute']
+	AttributesSlot extends T.ImportStatement.Config['attributes']
 >(
 	config: RefusingConfig<
 		T.ImportStatement.Config,
-		{ moduleSpecifier: ModuleSpecifierSlot; importAttribute: ImportAttributeSlot }
+		{ moduleSpecifier: ModuleSpecifierSlot; attributes: AttributesSlot }
 	>,
 	options?: T.ImportStatement.Options
 ): T.ImportStatement.Bound;
@@ -666,7 +666,7 @@ export function buildImportStatement(
 	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
 	const _type_keyword = strictBooleanStorage(config.typeKeyword);
 	const _module_specifier = config.moduleSpecifier;
-	const _import_attribute = config.importAttribute;
+	const _attributes = config.attributes;
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
@@ -676,20 +676,20 @@ export function buildImportStatement(
 		admitChildren(handle, 'import_statement', {
 			typeKeyword: _type_keyword,
 			moduleSpecifier: _module_specifier,
-			importAttribute: _import_attribute,
+			attributes: _attributes,
 			terminator: _terminator
 		});
 	const node = {
 		$type: TSKindId.ImportStatement as const,
 		_type_keyword,
 		_module_specifier,
-		_import_attribute,
+		_attributes,
 		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		typeKeyword: objectImportStatement$typeKeyword,
 		moduleSpecifier: objectImportStatement$moduleSpecifier,
-		importAttribute: objectImportStatement$importAttribute,
+		attributes: objectImportStatement$attributes,
 		terminator: objectImportStatement$terminator,
 		$render: objectRender,
 		toString: handleToString,
@@ -707,7 +707,7 @@ export function buildImportStatement(
 	node.$with = {
 		typeKeyword: objectImportStatement$with$typeKeyword,
 		moduleSpecifier: objectImportStatement$with$moduleSpecifier,
-		importAttribute: objectImportStatement$with$importAttribute,
+		attributes: objectImportStatement$with$attributes,
 		terminator: objectImportStatement$with$terminator,
 		[RECEIVER]: node
 	};
@@ -728,9 +728,9 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>) =>
 				rebuilt(node, handle, () => buildImportStatement({ ...config, moduleSpecifier: value }, options))
 			);
-		case 'importAttribute':
+		case 'attributes':
 			return applySetter(args, (value?: Admit<T.ImportAttribute>) =>
-				rebuilt(node, handle, () => buildImportStatement({ ...config, importAttribute: value }, options))
+				rebuilt(node, handle, () => buildImportStatement({ ...config, attributes: value }, options))
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
@@ -745,8 +745,8 @@ export function objectImportStatement$typeKeyword(this: Held & Readonly<Record<s
 export function objectImportStatement$moduleSpecifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_module_specifier');
 }
-export function objectImportStatement$importAttribute(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_import_attribute');
+export function objectImportStatement$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_attributes');
 }
 export function objectImportStatement$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._terminator;
@@ -757,8 +757,8 @@ export function objectImportStatement$with$typeKeyword(this: WithMembers, ...arg
 export function objectImportStatement$with$moduleSpecifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'moduleSpecifier', args);
 }
-export function objectImportStatement$with$importAttribute(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'importAttribute', args);
+export function objectImportStatement$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectImportStatement$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
@@ -3396,28 +3396,30 @@ export function objectObjectPattern$with$properties(this: WithMembers, ...args: 
 }
 
 export function buildAssignmentPattern<
-	LeftSlot extends T.AssignmentPattern.Config['left'],
-	RightSlot extends T.AssignmentPattern.Config['right']
->(config: RefusingConfig<T.AssignmentPattern.Config, { left: LeftSlot; right: RightSlot }>): T.AssignmentPattern.Bound;
+	NameSlot extends T.AssignmentPattern.Config['name'],
+	DefaultSlot extends T.AssignmentPattern.Config['default']
+>(
+	config: RefusingConfig<T.AssignmentPattern.Config, { name: NameSlot; default: DefaultSlot }>
+): T.AssignmentPattern.Bound;
 export function buildAssignmentPattern(config: T.AssignmentPattern.Config): T.AssignmentPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentPattern, [config]);
-	const _left = config.left;
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.AssignmentPattern['_right']>>(config.right),
-		'AssignmentPattern.right',
+	const _name = config.name;
+	const _default = rejectReservedText(
+		kindIdStorage<NonNullable<T.AssignmentPattern['_default']>>(config.default),
+		'AssignmentPattern.default',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_pattern', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'assignment_pattern', { name: _name, default: _default });
 	const node = {
 		$type: TSKindId.AssignmentPattern as const,
-		_left,
-		_right,
+		_name,
+		_default,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		left: objectAssignmentPattern$left,
-		right: objectAssignmentPattern$right,
+		name: objectAssignmentPattern$name,
+		default: objectAssignmentPattern$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3430,7 +3432,11 @@ export function buildAssignmentPattern(config: T.AssignmentPattern.Config): T.As
 		[WITH]: buildAssignmentPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: objectAssignmentPattern$with$left, right: objectAssignmentPattern$with$right, [RECEIVER]: node };
+	node.$with = {
+		name: objectAssignmentPattern$with$name,
+		default: objectAssignmentPattern$with$default,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AssignmentPattern.Bound;
 }
@@ -3439,28 +3445,28 @@ function buildAssignmentPattern$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.AssignmentPattern.Config;
 	switch (setter) {
-		case 'left':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Pattern>) =>
-				rebuilt(node, handle, () => buildAssignmentPattern({ ...config, left: value }))
+				rebuilt(node, handle, () => buildAssignmentPattern({ ...config, name: value }))
 			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.AssignmentPattern.Config>['right']>) =>
-				rebuilt(node, handle, () => buildAssignmentPattern({ ...config, right: value }))
+		case 'default':
+			return applySetter(args, (value: Admit<NonNullable<T.AssignmentPattern.Config>['default']>) =>
+				rebuilt(node, handle, () => buildAssignmentPattern({ ...config, default: value }))
 			);
 	}
 	throw new Error(`assignment_pattern has no $with.${setter}`);
 }
-export function objectAssignmentPattern$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
+export function objectAssignmentPattern$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
 }
-export function objectAssignmentPattern$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
+export function objectAssignmentPattern$default(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_default');
 }
-export function objectAssignmentPattern$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
+export function objectAssignmentPattern$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
-export function objectAssignmentPattern$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+export function objectAssignmentPattern$with$default(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'default', args);
 }
 
 export function buildObjectAssignmentPattern<
@@ -11453,27 +11459,32 @@ export function objectInferType$with$type(this: WithMembers, ...args: unknown[])
 }
 
 export function buildConditionalType<
-	LeftSlot extends T.ConditionalType.Config['left'],
-	RightSlot extends T.ConditionalType.Config['right'],
+	CheckTypeSlot extends T.ConditionalType.Config['checkType'],
+	ExtendsTypeSlot extends T.ConditionalType.Config['extendsType'],
 	ConsequenceSlot extends T.ConditionalType.Config['consequence'],
 	AlternativeSlot extends T.ConditionalType.Config['alternative']
 >(
 	config: RefusingConfig<
 		T.ConditionalType.Config,
-		{ left: LeftSlot; right: RightSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot }
+		{
+			checkType: CheckTypeSlot;
+			extendsType: ExtendsTypeSlot;
+			consequence: ConsequenceSlot;
+			alternative: AlternativeSlot;
+		}
 	>
 ): T.ConditionalType.Bound;
 export function buildConditionalType(config: T.ConditionalType.Config): T.ConditionalType.Bound {
 	currentHandle()?.admit?.(TSKindId.ConditionalType, [config]);
-	const _left = rejectReservedText(
-		kindIdStorage<NonNullable<T.ConditionalType['_left']>>(config.left),
-		'ConditionalType.left',
+	const _check_type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ConditionalType['_check_type']>>(config.checkType),
+		'ConditionalType.checkType',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ConditionalType['_right']>>(config.right),
-		'ConditionalType.right',
+	const _extends_type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ConditionalType['_extends_type']>>(config.extendsType),
+		'ConditionalType.extendsType',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -11492,21 +11503,21 @@ export function buildConditionalType(config: T.ConditionalType.Config): T.Condit
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'conditional_type', {
-			left: _left,
-			right: _right,
+			checkType: _check_type,
+			extendsType: _extends_type,
 			consequence: _consequence,
 			alternative: _alternative
 		});
 	const node = {
 		$type: TSKindId.ConditionalType as const,
-		_left,
-		_right,
+		_check_type,
+		_extends_type,
 		_consequence,
 		_alternative,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		left: objectConditionalType$left,
-		right: objectConditionalType$right,
+		checkType: objectConditionalType$checkType,
+		extendsType: objectConditionalType$extendsType,
 		consequence: objectConditionalType$consequence,
 		alternative: objectConditionalType$alternative,
 		$render: objectRender,
@@ -11522,8 +11533,8 @@ export function buildConditionalType(config: T.ConditionalType.Config): T.Condit
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		left: objectConditionalType$with$left,
-		right: objectConditionalType$with$right,
+		checkType: objectConditionalType$with$checkType,
+		extendsType: objectConditionalType$with$extendsType,
 		consequence: objectConditionalType$with$consequence,
 		alternative: objectConditionalType$with$alternative,
 		[RECEIVER]: node
@@ -11536,13 +11547,13 @@ function buildConditionalType$with(node: Held, setter: string, args: readonly un
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ConditionalType.Config;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.ConditionalType.Config>['left']>) =>
-				rebuilt(node, handle, () => buildConditionalType({ ...config, left: value }))
+		case 'checkType':
+			return applySetter(args, (value: Admit<NonNullable<T.ConditionalType.Config>['checkType']>) =>
+				rebuilt(node, handle, () => buildConditionalType({ ...config, checkType: value }))
 			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ConditionalType.Config>['right']>) =>
-				rebuilt(node, handle, () => buildConditionalType({ ...config, right: value }))
+		case 'extendsType':
+			return applySetter(args, (value: Admit<NonNullable<T.ConditionalType.Config>['extendsType']>) =>
+				rebuilt(node, handle, () => buildConditionalType({ ...config, extendsType: value }))
 			);
 		case 'consequence':
 			return applySetter(args, (value: Admit<NonNullable<T.ConditionalType.Config>['consequence']>) =>
@@ -11555,11 +11566,11 @@ function buildConditionalType$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`conditional_type has no $with.${setter}`);
 }
-export function objectConditionalType$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
+export function objectConditionalType$checkType(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_check_type');
 }
-export function objectConditionalType$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
+export function objectConditionalType$extendsType(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_extends_type');
 }
 export function objectConditionalType$consequence(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_consequence');
@@ -11567,11 +11578,11 @@ export function objectConditionalType$consequence(this: Held & Readonly<Record<s
 export function objectConditionalType$alternative(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_alternative');
 }
-export function objectConditionalType$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
+export function objectConditionalType$with$checkType(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'checkType', args);
 }
-export function objectConditionalType$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+export function objectConditionalType$with$extendsType(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'extendsType', args);
 }
 export function objectConditionalType$with$consequence(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'consequence', args);
@@ -14042,20 +14053,20 @@ export function objectConstructSignature$with$type(this: WithMembers, ...args: u
 
 export function buildArrayType<V extends Admit<T.PrimaryType>>(value: V & RefuseUndeclared<V>): T.ArrayType.Bound;
 export function buildArrayType(value: Admit<T.PrimaryType>): T.ArrayType.Bound {
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.ArrayType['_type']>>(value),
-		'ArrayType.type',
+	const _element = rejectReservedText(
+		kindIdStorage<NonNullable<T.ArrayType['_element']>>(value),
+		'ArrayType.element',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type', { type: _type });
+	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element });
 	const node = {
 		$type: TSKindId.ArrayType as const,
-		_type,
+		_element,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		type: objectArrayType$type,
+		element: objectArrayType$element,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14067,7 +14078,7 @@ export function buildArrayType(value: Admit<T.PrimaryType>): T.ArrayType.Bound {
 		[WITH]: buildArrayType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: objectArrayType$with$type, [RECEIVER]: node };
+	node.$with = { element: objectArrayType$with$element, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Bound;
 }
@@ -14075,18 +14086,18 @@ export function buildArrayType(value: Admit<T.PrimaryType>): T.ArrayType.Bound {
 function buildArrayType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'type':
+		case 'element':
 			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType>>) =>
 				rebuilt(node, handle, () => buildArrayType(value))
 			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
 }
-export function objectArrayType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
+export function objectArrayType$element(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_element');
 }
-export function objectArrayType$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
+export function objectArrayType$with$element(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'element', args);
 }
 
 export function buildTupleType(): T.EmptyTupleType;
@@ -23143,7 +23154,7 @@ export function buildPublicFieldDefinitionPlain(
 	const _decorator = listStorage<NonNullable<T.PublicFieldDefinitionPlain['_decorator']>>(
 		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
-	const _declare = strictBooleanStorage(config.declare);
+	const _ambient = strictBooleanStorage(config.ambient);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -23152,7 +23163,7 @@ export function buildPublicFieldDefinitionPlain(
 	const _override = strictBooleanStorage(config.override);
 	const _readonly = strictBooleanStorage(config.readonly);
 	const _name = config.name;
-	const _optionality = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_optionality']>>(config.optionality);
+	const _operator = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_operator']>>(config.operator);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = rejectReservedText(
 		kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_value']>>(config.value),
@@ -23164,41 +23175,41 @@ export function buildPublicFieldDefinitionPlain(
 	if (handle !== undefined)
 		admitChildren(handle, 'public_field_definition_plain', {
 			decorators: _decorator,
-			declare: _declare,
+			ambient: _ambient,
 			accessibilityModifier: _accessibility_modifier,
 			static: _static,
 			abstract: _abstract,
 			override: _override,
 			readonly: _readonly,
 			name: _name,
-			optionality: _optionality,
+			operator: _operator,
 			type: _type,
 			value: _value
 		});
 	const node = {
 		$type: TSKindId.PublicFieldDefinitionPlain as const,
 		_decorator,
-		_declare,
+		_ambient,
 		_accessibility_modifier,
 		_static,
 		_abstract,
 		_override,
 		_readonly,
 		_name,
-		_optionality,
+		_operator,
 		_type,
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		decorators: objectPublicFieldDefinitionPlain$decorators,
-		declare: objectPublicFieldDefinitionPlain$declare,
+		ambient: objectPublicFieldDefinitionPlain$ambient,
 		accessibilityModifier: objectPublicFieldDefinitionPlain$accessibilityModifier,
 		static: objectPublicFieldDefinitionPlain$static,
 		abstract: objectPublicFieldDefinitionPlain$abstract,
 		override: objectPublicFieldDefinitionPlain$override,
 		readonly: objectPublicFieldDefinitionPlain$readonly,
 		name: objectPublicFieldDefinitionPlain$name,
-		optionality: objectPublicFieldDefinitionPlain$optionality,
+		operator: objectPublicFieldDefinitionPlain$operator,
 		type: objectPublicFieldDefinitionPlain$type,
 		value: objectPublicFieldDefinitionPlain$value,
 		$render: objectRender,
@@ -23215,14 +23226,14 @@ export function buildPublicFieldDefinitionPlain(
 	};
 	node.$with = {
 		decorators: objectPublicFieldDefinitionPlain$with$decorators,
-		declare: objectPublicFieldDefinitionPlain$with$declare,
+		ambient: objectPublicFieldDefinitionPlain$with$ambient,
 		accessibilityModifier: objectPublicFieldDefinitionPlain$with$accessibilityModifier,
 		static: objectPublicFieldDefinitionPlain$with$static,
 		abstract: objectPublicFieldDefinitionPlain$with$abstract,
 		override: objectPublicFieldDefinitionPlain$with$override,
 		readonly: objectPublicFieldDefinitionPlain$with$readonly,
 		name: objectPublicFieldDefinitionPlain$with$name,
-		optionality: objectPublicFieldDefinitionPlain$with$optionality,
+		operator: objectPublicFieldDefinitionPlain$with$operator,
 		type: objectPublicFieldDefinitionPlain$with$type,
 		value: objectPublicFieldDefinitionPlain$with$value,
 		[RECEIVER]: node
@@ -23265,9 +23276,9 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(v), TSKindId.Decorator)),
 				TSKindId.Decorator
 			);
-		case 'declare':
-			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionPlain.Config>['declare']>) =>
-				rebuilt(node, handle, () => buildPublicFieldDefinitionPlain({ ...config, declare: value }))
+		case 'ambient':
+			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionPlain.Config>['ambient']>) =>
+				rebuilt(node, handle, () => buildPublicFieldDefinitionPlain({ ...config, ambient: value }))
 			);
 		case 'accessibilityModifier':
 			return applySetter(
@@ -23297,9 +23308,9 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildPublicFieldDefinitionPlain({ ...config, name: value }))
 			);
-		case 'optionality':
-			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionPlain.Config>['optionality']>) =>
-				rebuilt(node, handle, () => buildPublicFieldDefinitionPlain({ ...config, optionality: value }))
+		case 'operator':
+			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionPlain.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildPublicFieldDefinitionPlain({ ...config, operator: value }))
 			);
 		case 'type':
 			return hoistedWith(
@@ -23333,8 +23344,8 @@ const objectPublicFieldDefinitionPlain$decorators$hops: readonly HoistHop[] = [
 export function objectPublicFieldDefinitionPlain$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlots(this, '_decorator'), objectPublicFieldDefinitionPlain$decorators$hops, true);
 }
-export function objectPublicFieldDefinitionPlain$declare(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._declare;
+export function objectPublicFieldDefinitionPlain$ambient(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._ambient;
 }
 export function objectPublicFieldDefinitionPlain$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
@@ -23356,8 +23367,8 @@ export function objectPublicFieldDefinitionPlain$readonly(this: Held & Readonly<
 export function objectPublicFieldDefinitionPlain$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-export function objectPublicFieldDefinitionPlain$optionality(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._optionality;
+export function objectPublicFieldDefinitionPlain$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._operator;
 }
 const objectPublicFieldDefinitionPlain$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectPublicFieldDefinitionPlain$type(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -23369,8 +23380,8 @@ export function objectPublicFieldDefinitionPlain$value(this: Held & Readonly<Rec
 export function objectPublicFieldDefinitionPlain$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'decorators', args);
 }
-export function objectPublicFieldDefinitionPlain$with$declare(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'declare', args);
+export function objectPublicFieldDefinitionPlain$with$ambient(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'ambient', args);
 }
 export function objectPublicFieldDefinitionPlain$with$accessibilityModifier(
 	this: WithMembers,
@@ -23393,8 +23404,8 @@ export function objectPublicFieldDefinitionPlain$with$readonly(this: WithMembers
 export function objectPublicFieldDefinitionPlain$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectPublicFieldDefinitionPlain$with$optionality(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'optionality', args);
+export function objectPublicFieldDefinitionPlain$with$operator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'operator', args);
 }
 export function objectPublicFieldDefinitionPlain$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);

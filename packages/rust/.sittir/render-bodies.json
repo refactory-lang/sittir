@@ -3294,11 +3294,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "for_lifetimes",
+					"test": "type_parameters",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "for_lifetimes"
+							"name": "type_parameters"
 						}
 					]
 				}
@@ -3384,11 +3384,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "for_lifetimes",
+					"test": "type_parameters",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "for_lifetimes"
+							"name": "type_parameters"
 						}
 					]
 				}
@@ -3554,7 +3554,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "name"
 		},
 		{
 			"kind": "slot",
@@ -3576,7 +3576,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "name"
 		},
 		{
 			"kind": "seam",
@@ -5846,7 +5846,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "alias"
+			"name": "trait"
 		},
 		{
 			"kind": "seam",

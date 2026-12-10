@@ -214,9 +214,9 @@ pub const SITE_COMPARISON_OPERATOR_COMPARATOR_IS_NOT_BEFORE: SiteId = SiteId(204
 pub const SITE_COMPARISON_OPERATOR_COMPARATOR_NOT_IN_BEFORE: SiteId = SiteId(205);
 pub const SITE_COMPARISON_OPERATOR_COMPARATOR_COMPARISON_OPERATOR_COMPARATOR_BEFORE: SiteId = SiteId(206);
 pub const SITE_COMPARISON_OPERATOR_COMPARATOR_COMPARISON_OPERATOR_COMPARATOR_AFTER: SiteId = SiteId(207);
-pub const SITE_COMPLEX_PATTERN_OPERATOR_BEFORE: SiteId = SiteId(208);
-pub const SITE_COMPLEX_PATTERN_OPERATOR_AFTER: SiteId = SiteId(209);
-pub const SITE_COMPLEX_PATTERN_SIGN_AFTER: SiteId = SiteId(210);
+pub const SITE_COMPLEX_PATTERN_NEGATIVE_AFTER: SiteId = SiteId(208);
+pub const SITE_COMPLEX_PATTERN_OPERATOR_BEFORE: SiteId = SiteId(209);
+pub const SITE_COMPLEX_PATTERN_OPERATOR_AFTER: SiteId = SiteId(210);
 pub const SITE_COMPLEX_PATTERN_COMPLEX_PATTERN_BEFORE: SiteId = SiteId(211);
 pub const SITE_COMPLEX_PATTERN_COMPLEX_PATTERN_AFTER: SiteId = SiteId(212);
 pub const SITE_COMPREHENSION_CLAUSES_CONTENT_FOR_IN_CLAUSE_AFTER: SiteId = SiteId(213);
@@ -1270,9 +1270,9 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("comparison_operator_comparator", "not_in_before", "not_in_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("comparison_operator_comparator", "comparison_operator_comparator_before", "comparison_operator_comparator_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("comparison_operator_comparator", "comparison_operator_comparator_after", "comparison_operator_comparator_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("complex_pattern", "negative_after", "negative_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("complex_pattern", "operator_before", "operator_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("complex_pattern", "operator_after", "operator_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
-    ("complex_pattern", "sign_after", "sign_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("complex_pattern", "complex_pattern_before", "complex_pattern_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("complex_pattern", "complex_pattern_after", "complex_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("comprehension_clauses", "content_for_in_clause_after", "for_in_clause_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
@@ -2538,9 +2538,9 @@ pub static SITE_SPECS: &[::sittir_core::options::SiteSpec] = &[
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(128), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Declared },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
@@ -4642,12 +4642,12 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
     ::sittir_core::options::AddressNode::Branch { key: "complexPattern", path: "(complex_pattern)", children: &[
         ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_COMPLEX_PATTERN_COMPLEX_PATTERN_AFTER, path: "(complex_pattern)/after" }] },
         ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_COMPLEX_PATTERN_COMPLEX_PATTERN_BEFORE, path: "(complex_pattern)/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "negative", path: "(complex_pattern)/negative:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_COMPLEX_PATTERN_NEGATIVE_AFTER, path: "(complex_pattern)/negative:/after" }] },
+        ] },
         ::sittir_core::options::AddressNode::Branch { key: "operator", path: "(complex_pattern)/operator:", children: &[
             ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_COMPLEX_PATTERN_OPERATOR_AFTER, path: "(complex_pattern)/operator:/after" }] },
             ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_COMPLEX_PATTERN_OPERATOR_BEFORE, path: "(complex_pattern)/operator:/before" }] },
-        ] },
-        ::sittir_core::options::AddressNode::Branch { key: "sign", path: "(complex_pattern)/sign:", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_COMPLEX_PATTERN_SIGN_AFTER, path: "(complex_pattern)/sign:/after" }] },
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "comprehensionClauses", path: "(comprehension_clauses)", children: &[

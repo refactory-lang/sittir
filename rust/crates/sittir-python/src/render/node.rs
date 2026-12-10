@@ -18742,16 +18742,16 @@ fn prepare_class_pattern<N: ClassPatternPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMPLEX_PATTERN, words = 6, built_words = 6, order = [sign, real, operator, imaginary], edges = ([slot(sign), slot(real)], [slot(imaginary)]), fields = ComplexPatternFields, prepare = ComplexPatternPrepare, view = ComplexPatternNodeRecord, prepare_fn = prepare_complex_pattern)]
+#[node(kind = kind::COMPLEX_PATTERN, words = 6, built_words = 6, order = [negative, real, operator, imaginary], edges = ([slot(negative), slot(real)], [slot(imaginary)]), fields = ComplexPatternFields, prepare = ComplexPatternPrepare, view = ComplexPatternNodeRecord, prepare_fn = prepare_complex_pattern)]
 pub struct ComplexPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_sign")]
-    #[slot(field = field::SIGN, presence = kind::DASH, word = 2, bit = 0)]
-    pub sign: bool,
+    #[wire(key = "_negative")]
+    #[slot(field = field::NEGATIVE, presence = kind::DASH, word = 2, bit = 0)]
+    pub negative: bool,
     #[wire(key = "_real")]
     #[slot(field = field::REAL, word = 3, width = 1, forms = 1, built = 3)]
     pub real: ::sittir_core::SlotValue<ComplexPatternRealNodeSlot>,
@@ -22309,7 +22309,7 @@ fn prepare_string_content<N: StringContentPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERPOLATION, displays = [kind::_FORMAT_EXPRESSION], layout = [kind::LBRACE, kind::RBRACE], words = 6, built_words = 6, order = [expression, debug, type_conversion, format_specifier], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = InterpolationFields, prepare = InterpolationPrepare, view = InterpolationNodeRecord, prepare_fn = prepare_interpolation)]
+#[node(kind = kind::INTERPOLATION, displays = [kind::_FORMAT_EXPRESSION], layout = [kind::LBRACE, kind::RBRACE], words = 6, built_words = 6, order = [expression, debug, conversion, format_spec], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = InterpolationFields, prepare = InterpolationPrepare, view = InterpolationNodeRecord, prepare_fn = prepare_interpolation)]
 pub struct InterpolationNode {
     #[wire(key = "$type")]
     pub kind: KindId,
@@ -22324,12 +22324,12 @@ pub struct InterpolationNode {
     #[wire(key = "_debug")]
     #[slot(field = field::DEBUG, presence = kind::EQ, word = 2, bit = 0)]
     pub debug: bool,
-    #[wire(key = "_type_conversion")]
-    #[slot(field = field::TYPE_CONVERSION, word = 4, width = 1, forms = 1, built = 4)]
-    pub type_conversion: Option<::sittir_core::SlotValue<TypeConversionNode>>,
-    #[wire(key = "_format_specifier")]
-    #[slot(field = field::FORMAT_SPECIFIER, word = 5, width = 1, forms = 1, built = 5)]
-    pub format_specifier: Option<::sittir_core::SlotValue<FormatSpecifierNode>>,
+    #[wire(key = "_conversion")]
+    #[slot(field = field::CONVERSION, word = 4, width = 1, forms = 1, built = 4)]
+    pub conversion: Option<::sittir_core::SlotValue<TypeConversionNode>>,
+    #[wire(key = "_format_spec")]
+    #[slot(field = field::FORMAT_SPEC, word = 5, width = 1, forms = 1, built = 5)]
+    pub format_spec: Option<::sittir_core::SlotValue<FormatSpecifierNode>>,
 }
 
 impl ::sittir_core::view::KindOf for InterpolationNode {
@@ -22390,8 +22390,8 @@ fn prepare_interpolation<N: InterpolationPrepare + ?Sized>(node: &mut N, overlay
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.expression, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_conversion, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.format_specifier, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.conversion, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.format_spec, overlay, ctx)?;
     Ok(())
 }
 
@@ -35093,13 +35093,13 @@ fn render_class_pattern<N: ClassPatternFields + ?Sized>(node: &N, w: &mut dyn ::
 
 fn render_complex_pattern<N: ComplexPatternFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let imaginary = node.imaginary();
+    let negative = View::new(node.negative(), "-");
     let operator = node.operator();
     let real = node.real();
-    let sign = View::new(node.sign(), "-");
     w.edge(::sittir_core::types::KindId(196), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    if sign.is_present() {
-        sign.render(w)?;
-        w.site_at(options::SITE_COMPLEX_PATTERN_SIGN_AFTER);
+    if negative.is_present() {
+        negative.render(w)?;
+        w.site_at(options::SITE_COMPLEX_PATTERN_NEGATIVE_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_real", ::sittir_core::types::ItemIndex(0), w, |w| real.render(w))?;
     w.site_at(options::SITE_COMPLEX_PATTERN_OPERATOR_BEFORE);
@@ -35746,10 +35746,10 @@ fn render_string_content<N: StringContentFields + ?Sized>(node: &N, w: &mut dyn 
 }
 
 fn render_interpolation<N: InterpolationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let conversion = View::new(node.conversion(), "{}");
     let debug = View::new(node.debug(), "=");
     let expression = node.expression();
-    let format_specifier = View::new(node.format_specifier(), "{}");
-    let type_conversion = View::new(node.type_conversion(), "{}");
+    let format_spec = View::new(node.format_spec(), "{}");
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
     w.text("{")?;
     w.site_at(options::SITE_INTERPOLATION_LBRACE_AFTER);
@@ -35760,9 +35760,9 @@ fn render_interpolation<N: InterpolationFields + ?Sized>(node: &N, w: &mut dyn :
         debug.render(w)?;
         w.site_at(options::SITE_INTERPOLATION_DEBUG_AFTER);
     }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_conversion", ::sittir_core::types::ItemIndex(0), w, |w| type_conversion.render(w))?;
-    if format_specifier.is_present() {
-        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_format_specifier", ::sittir_core::types::ItemIndex(0), w, |w| format_specifier.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_conversion", ::sittir_core::types::ItemIndex(0), w, |w| conversion.render(w))?;
+    if format_spec.is_present() {
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_format_spec", ::sittir_core::types::ItemIndex(0), w, |w| format_spec.render(w))?;
     } else {
         w.site_at(options::SITE_INTERPOLATION_RBRACE_BEFORE);
     }

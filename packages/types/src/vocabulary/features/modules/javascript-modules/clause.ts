@@ -5,13 +5,13 @@ export namespace Clause {
 	export interface Export<G extends GrammarMap, K extends Under<'clause.export'> = 'clause.export'> extends SubKindOf<V.Clause<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly exportSpecifiers?: Slot<G, K, 'exportSpecifiers', V.Clause.Export.Specifier.Any<G>>[];
+		readonly specifiers?: Slot<G, K, 'specifiers', V.Clause.Export.Specifier.Any<G>>[];
 	}
 	export namespace Export {
 		export interface Namespace<G extends GrammarMap, K extends Under<'clause.export.namespace'> = 'clause.export.namespace'> extends SubKindOf<V.Clause.Export<G, K>> {
 			// claimed by t
 			readonly $path: K;
-			readonly moduleExportName: Slot<G, K, 'moduleExportName', V.Identifier.Any<G> | V.Literal.String<G>>;
+			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G>>;
 		}
 		export interface Specifier<G extends GrammarMap, K extends Under<'clause.export.specifier'> = 'clause.export.specifier'> extends SubKindOf<V.Clause.Export<G, K>> {
 			// claimed by t
@@ -30,8 +30,13 @@ export namespace Clause {
 		export interface Attribute<G extends GrammarMap, K extends Under<'clause.import.attribute'> = 'clause.import.attribute'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by t
 			readonly $path: K;
-			readonly attributeKind: Slot<G, K, 'attributeKind', string>;
 			readonly object: Slot<G, K, 'object', V.Expression.Collection.Object<G>>;
+		}
+		export namespace Attribute {
+			export interface Legacy<G extends GrammarMap, K extends Under<'clause.import.attribute.legacy'> = 'clause.import.attribute.legacy'> extends SubKindOf<V.Clause.Import.Attribute<G, K>> {
+				// claimed by t
+				readonly $path: K;
+			}
 		}
 		export interface Names<G extends GrammarMap, K extends Under<'clause.import.names'> = 'clause.import.names'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by t

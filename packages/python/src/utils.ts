@@ -323,7 +323,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['arguments', 1, undefined, '_arguments']
 	],
 	196: [
-		['sign', 0, '-', '_sign', 49],
+		['negative', 0, '-', '_negative', 49],
 		['real', 1, undefined, '_real'],
 		['operator', 2, undefined, '_operator'],
 		['imaginary', 3, undefined, '_imaginary']
@@ -472,8 +472,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	254: [
 		['expression', 0, undefined, '_expression'],
 		['debug', 1, '=', '_debug', 40],
-		['typeConversion', 2, undefined, '_type_conversion'],
-		['formatSpecifier', 3, undefined, '_format_specifier']
+		['conversion', 2, undefined, '_conversion'],
+		['formatSpec', 3, undefined, '_format_spec']
 	],
 	258: [['elements', 0, undefined, '_elements']],
 	261: [['expression', 0, undefined, '_expression']],
@@ -564,8 +564,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	360: [
 		['expression', 0, undefined, '_expression'],
 		['debug', 1, '=', '_debug', 40],
-		['typeConversion', 2, undefined, '_type_conversion'],
-		['formatSpecifier', 3, undefined, '_format_specifier']
+		['conversion', 2, undefined, '_conversion'],
+		['formatSpec', 3, undefined, '_format_spec']
 	],
 	361: [
 		['async', 0, 'async', '_async', 73],
@@ -1591,9 +1591,9 @@ export const structure: StructureTable = Object.freeze({
 			['_real', 'ComplexPattern.real', 'a built Integer / Float', [259, 260]],
 			['_imaginary', 'ComplexPattern.imaginary', 'a built Integer / Float', [259, 260]]
 		],
-		booleans: [['_sign', 'ComplexPattern.sign']],
+		booleans: [['_negative', 'ComplexPattern.negative']],
 		kindIds: [['_operator', 'ComplexPattern.operator', [48, 49]]],
-		config: ['sign', 'real', 'operator', 'imaginary']
+		config: ['negative', 'real', 'operator', 'imaginary']
 	},
 	197: {
 		kind: 'parameters_elements',
@@ -2331,8 +2331,8 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_expression', 'expression']],
 		single: [
 			['_expression', 'Interpolation.expression'],
-			['_type_conversion', 'Interpolation.typeConversion'],
-			['_format_specifier', 'Interpolation.formatSpecifier']
+			['_conversion', 'Interpolation.conversion'],
+			['_format_spec', 'Interpolation.formatSpec']
 		],
 		nodeOnly: [
 			[
@@ -2341,8 +2341,8 @@ export const structure: StructureTable = Object.freeze({
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
 				[186, 209, 222, 224]
 			],
-			['_type_conversion', 'Interpolation.typeConversion', 'buildTypeConversion(\u2026)', [66]],
-			['_format_specifier', 'Interpolation.formatSpecifier', 'a built FormatSpecifier', [258]]
+			['_conversion', 'Interpolation.conversion', 'buildTypeConversion(\u2026)', [66]],
+			['_format_spec', 'Interpolation.formatSpec', 'a built FormatSpecifier', [258]]
 		],
 		booleans: [['_debug', 'Interpolation.debug']],
 		folds: [
@@ -2350,7 +2350,7 @@ export const structure: StructureTable = Object.freeze({
 			['_expression', 'interpolation.expression', 205, ['list_splat_pattern']],
 			['_expression', 'interpolation.expression', 222, ['pattern_list']]
 		],
-		config: ['expression', 'debug', 'typeConversion', 'formatSpecifier']
+		config: ['expression', 'debug', 'conversion', 'formatSpec']
 	},
 	258: {
 		kind: 'format_specifier',
@@ -2918,8 +2918,8 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_expression', 'expression']],
 		single: [
 			['_expression', 'FormatExpression.expression'],
-			['_type_conversion', 'FormatExpression.typeConversion'],
-			['_format_specifier', 'FormatExpression.formatSpecifier']
+			['_conversion', 'FormatExpression.conversion'],
+			['_format_spec', 'FormatExpression.formatSpec']
 		],
 		nodeOnly: [
 			[
@@ -2928,8 +2928,8 @@ export const structure: StructureTable = Object.freeze({
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
 				[186, 209, 222, 224]
 			],
-			['_type_conversion', 'FormatExpression.typeConversion', 'buildTypeConversion(\u2026)', [66]],
-			['_format_specifier', 'FormatExpression.formatSpecifier', 'a built FormatSpecifier', [258]]
+			['_conversion', 'FormatExpression.conversion', 'buildTypeConversion(\u2026)', [66]],
+			['_format_spec', 'FormatExpression.formatSpec', 'a built FormatSpecifier', [258]]
 		],
 		booleans: [['_debug', 'FormatExpression.debug']],
 		folds: [
@@ -2937,7 +2937,7 @@ export const structure: StructureTable = Object.freeze({
 			['_expression', 'format_expression.expression', 205, ['list_splat_pattern']],
 			['_expression', 'format_expression.expression', 222, ['pattern_list']]
 		],
-		config: ['expression', 'debug', 'typeConversion', 'formatSpecifier']
+		config: ['expression', 'debug', 'conversion', 'formatSpec']
 	},
 	361: {
 		kind: 'method_declaration',

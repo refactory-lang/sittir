@@ -2468,6 +2468,68 @@ export const build: PortableBuildTable = {
 								true: 'literal.boolean.true',
 								false: 'literal.boolean.false'
 							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [311],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135]
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147]
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209,
+										210, 211, 212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+										245, 246, 250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+									],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
 					],
 					readOnly: [
@@ -2556,6 +2618,10 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
+					],
+					owners: [
+						[0, 1, 2, 3],
+						[0, 1, 2, 4]
 					],
 					presets: [],
 					flags: {
@@ -3598,12 +3664,6 @@ export const build: PortableBuildTable = {
 								}
 							]
 						}
-					},
-					template: {
-						slot: 'name',
-						pattern: '__${string}__',
-						holes: ['stem'],
-						match: '^__(?<stem>.*)__$'
 					},
 					facts: [
 						{
@@ -11975,10 +12035,10 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'typeConversion',
+							name: 'conversion',
 							steps: [
 								{
-									key: 'typeConversion',
+									key: 'conversion',
 									optional: true
 								}
 							],
@@ -11986,7 +12046,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [254, 'typeConversion'],
+									at: [254, 'conversion'],
 									kinds: [66],
 									leaf: 'typeConversion',
 									texts: [66],
@@ -11998,10 +12058,10 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'formatSpecifier',
+							name: 'formatSpec',
 							steps: [
 								{
-									key: 'formatSpecifier',
+									key: 'formatSpec',
 									optional: true
 								}
 							],
@@ -12009,7 +12069,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [254, 'formatSpecifier'],
+									at: [254, 'formatSpec'],
 									kinds: [258]
 								}
 							]
@@ -12079,10 +12139,10 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'typeConversion',
+							name: 'conversion',
 							steps: [
 								{
-									key: 'typeConversion',
+									key: 'conversion',
 									optional: true
 								}
 							],
@@ -12090,7 +12150,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [360, 'typeConversion'],
+									at: [360, 'conversion'],
 									kinds: [66],
 									leaf: 'typeConversion',
 									texts: [66],
@@ -12102,10 +12162,10 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'formatSpecifier',
+							name: 'formatSpec',
 							steps: [
 								{
-									key: 'formatSpecifier',
+									key: 'formatSpec',
 									optional: true
 								}
 							],
@@ -12113,7 +12173,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [360, 'formatSpecifier'],
+									at: [360, 'formatSpec'],
 									kinds: [258]
 								}
 							]
@@ -15603,7 +15663,7 @@ export const build: PortableBuildTable = {
 		'pattern.complex': {
 			root: false,
 			arms: [],
-			flags: ['sign']
+			flags: ['negative']
 		},
 		'pattern.complex.add': {
 			root: true,
@@ -15666,12 +15726,12 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {
-						sign: {
+						negative: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'sign',
+											key: 'negative',
 											optional: true
 										}
 									],
@@ -15689,7 +15749,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['sign']
+			flags: ['negative']
 		},
 		'pattern.complex.subtract': {
 			root: true,
@@ -15752,12 +15812,12 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {
-						sign: {
+						negative: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'sign',
+											key: 'negative',
 											optional: true
 										}
 									],
@@ -15775,7 +15835,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['sign']
+			flags: ['negative']
 		},
 		'pattern.expression.call.construct': {
 			root: true,
@@ -17434,7 +17494,7 @@ export const build: PortableBuildTable = {
 					builder: 'deleteStatement',
 					slots: [
 						{
-							name: 'expressions',
+							name: 'targets',
 							steps: [
 								{
 									key: 'expressions'
@@ -17472,7 +17532,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['expressions']
+							required: ['targets']
 						}
 					]
 				}
@@ -17520,20 +17580,82 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'execStatementGroup',
+							name: 'globals',
 							steps: [
 								{
 									key: 'execStatementGroup',
+									optional: true,
+									flatten: true
+								},
+								{
+									key: 'globals'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [315, 'globals'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209,
+										210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+										251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+									],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'locals',
+							steps: [
+								{
+									key: 'execStatementGroup',
+									optional: true,
+									flatten: true
+								},
+								{
+									key: 'locals',
 									optional: true
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [177, 'execStatementGroup'],
-									kinds: [315]
+									at: [315, 'locals'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209,
+										210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+										251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+									],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
 								}
-							]
+							],
+							requires: [['globals']],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
 					],
 					presets: [],
@@ -20323,7 +20445,7 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {
-						trailingComma: {
+						suppressNewline: {
 							presets: [],
 							delimiter: 2,
 							list: [
@@ -20432,7 +20554,7 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {
-						trailingComma: {
+						suppressNewline: {
 							presets: [],
 							delimiter: 2,
 							list: [
@@ -20452,7 +20574,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['trailingComma']
+			flags: ['suppressNewline']
 		},
 		'statement.resource': {
 			root: true,

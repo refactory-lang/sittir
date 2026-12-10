@@ -1,14 +1,14 @@
 import type { GrammarMap, Slot, Text } from '../../../map.ts';
-import type { Flagged, SubKindOf, Under } from '../../../utils.ts';
+import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Type {
 	export interface Conditional<G extends GrammarMap, K extends Under<'type.conditional'> = 'type.conditional'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;
 		readonly alternative: Slot<G, K, 'alternative', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly checkType: Slot<G, K, 'checkType', V.Identifier.Any<G> | V.Type.Any<G>>;
 		readonly consequence: Slot<G, K, 'consequence', V.Identifier.Any<G> | V.Type.Any<G>>;
-		readonly left: Slot<G, K, 'left', V.Identifier.Any<G> | V.Type.Any<G>>;
-		readonly right: Slot<G, K, 'right', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly extendsType: Slot<G, K, 'extendsType', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	// claimed by t
 	export type Existential<G extends GrammarMap> = Text<G, 'type.existential'>;
@@ -29,10 +29,11 @@ export namespace Type {
 			readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 		}
 	}
-	export interface IndexQuery<G extends GrammarMap, K extends Under<'type.index_query'> = 'type.index_query'> extends SubKindOf<V.Type<G, K>> {
+	export interface IndexedAccess<G extends GrammarMap, K extends Under<'type.indexed_access'> = 'type.indexed_access'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly indexType: Slot<G, K, 'indexType', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly objectType: Slot<G, K, 'objectType', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	export interface Infer<G extends GrammarMap, K extends Under<'type.infer'> = 'type.infer'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
@@ -51,18 +52,31 @@ export namespace Type {
 		readonly $path: K;
 		readonly value: Slot<G, K, 'value', unknown>;
 	}
-	export interface Lookup<G extends GrammarMap, K extends Under<'type.lookup'> = 'type.lookup'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly indexType: Slot<G, K, 'indexType', V.Identifier.Any<G> | V.Type.Any<G>>;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-	}
 	export interface Object<G extends GrammarMap, K extends Under<'type.object'> = 'type.object'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;
 		readonly closing: Slot<G, K, 'closing', string>;
 		readonly members?: Slot<G, K, 'members', V.Declaration.Any<G> | V.Statement.Export.Any<G>>[];
 		readonly opening: Slot<G, K, 'opening', string>;
+	}
+	export interface Operator<G extends GrammarMap, K extends Under<'type.operator'> = 'type.operator'> extends SubKindOf<V.Type<G, K>> {
+		// claimed by t
+		readonly $path: K;
+		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+	}
+	export namespace Operator {
+		export interface Keyof<G extends GrammarMap, K extends Under<'type.operator.keyof'> = 'type.operator.keyof'> extends SubKindOf<V.Type.Operator<G, K>, 'type'> {
+			// claimed by t
+			readonly $path: K;
+			readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+		}
+		export interface Readonly<G extends GrammarMap, K extends Under<'type.operator.readonly'> = 'type.operator.readonly'> extends SubKindOf<V.Type.Operator<G, K>, 'type'> {
+			// claimed by t
+			readonly $path: K;
+			readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+		}
+		// claimed by t
+		export type Unique<G extends GrammarMap> = Text<G, 'type.operator.unique'>;
 	}
 	export interface Optional<G extends GrammarMap, K extends Under<'type.optional'> = 'type.optional'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
@@ -91,7 +105,7 @@ export namespace Type {
 		// claimed by t
 		export type Object<G extends GrammarMap> = Text<G, 'type.primitive.object'>;
 		// claimed by t
-		export type Symbol<G extends GrammarMap> = Flagged<Text<G, 'type.primitive.symbol'>, 'unique'>;
+		export type Symbol<G extends GrammarMap> = Text<G, 'type.primitive.symbol'>;
 		// claimed by t
 		export type Unchecked<G extends GrammarMap> = Text<G, 'type.primitive.unchecked'>;
 		// claimed by t
@@ -103,11 +117,6 @@ export namespace Type {
 		// claimed by t
 		readonly $path: K;
 		readonly expression: Slot<G, K, 'expression', unknown>;
-	}
-	export interface Readonly<G extends GrammarMap, K extends Under<'type.readonly'> = 'type.readonly'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	export interface Template<G extends GrammarMap, K extends Under<'type.template'> = 'type.template'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t

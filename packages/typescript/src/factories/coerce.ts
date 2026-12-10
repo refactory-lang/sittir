@@ -2474,9 +2474,9 @@ export function resolveImportStatement_moduleSpecifier(
 	return _resolveOne<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>(value, _K2, _K4, 'string_double');
 }
 
-export function resolveImportStatement_importAttribute(
-	value: T.ImportStatement.LooseConfig['importAttribute']
-): Admit<T.ImportStatement['_import_attribute']> {
+export function resolveImportStatement_attributes(
+	value: T.ImportStatement.LooseConfig['attributes']
+): Admit<T.ImportStatement['_attributes']> {
 	return _resolveOneBranch<T.ImportAttribute>(value, 'import_attribute', undefined, true);
 }
 
@@ -2506,7 +2506,7 @@ export function coerceToImportStatement(
 		{
 			typeKeyword: resolveImportStatement_typeKeyword(input.typeKeyword),
 			moduleSpecifier: resolveImportStatement_moduleSpecifier(input.moduleSpecifier),
-			importAttribute: resolveImportStatement_importAttribute(input.importAttribute)
+			attributes: resolveImportStatement_attributes(input.attributes)
 		},
 		options
 	);
@@ -3799,15 +3799,15 @@ export function coerceToObjectPattern(...input: T.ObjectPattern.LooseArgs): Retu
 	);
 }
 
-export function resolveAssignmentPattern_left(
-	value: T.AssignmentPattern.LooseConfig['left']
-): Admit<T.AssignmentPattern['_left']> {
+export function resolveAssignmentPattern_name(
+	value: T.AssignmentPattern.LooseConfig['name']
+): Admit<T.AssignmentPattern['_name']> {
 	return _resolveOne<T.Pattern>(value, _K2, _super_pattern);
 }
 
-export function resolveAssignmentPattern_right(
-	value: T.AssignmentPattern.LooseConfig['right']
-): Admit<T.AssignmentPattern['_right']> {
+export function resolveAssignmentPattern_default(
+	value: T.AssignmentPattern.LooseConfig['default']
+): Admit<T.AssignmentPattern['_default']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.Expression>(value, _K7, _K19)),
 		[]
@@ -3824,8 +3824,8 @@ export function coerceToAssignmentPattern(
 		return input as unknown as ReturnType<typeof F.buildAssignmentPattern>;
 	currentHandle()?.admit?.(TSKindId.AssignmentPattern, [input]);
 	return F.buildAssignmentPattern({
-		left: resolveAssignmentPattern_left(input.left),
-		right: resolveAssignmentPattern_right(input.right)
+		name: resolveAssignmentPattern_name(input.name),
+		default: resolveAssignmentPattern_default(input.default)
 	});
 }
 
@@ -6977,18 +6977,18 @@ export function coerceToInferType(input: T.InferType.Loose): ReturnType<typeof F
 	});
 }
 
-export function resolveConditionalType_left(
-	value: T.ConditionalType.LooseConfig['left']
-): Admit<T.ConditionalType['_left']> {
+export function resolveConditionalType_checkType(
+	value: T.ConditionalType.LooseConfig['checkType']
+): Admit<T.ConditionalType['_check_type']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K44, _K45)),
 		[]
 	);
 }
 
-export function resolveConditionalType_right(
-	value: T.ConditionalType.LooseConfig['right']
-): Admit<T.ConditionalType['_right']> {
+export function resolveConditionalType_extendsType(
+	value: T.ConditionalType.LooseConfig['extendsType']
+): Admit<T.ConditionalType['_extends_type']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K44, _K45)),
 		[]
@@ -7021,8 +7021,8 @@ export function coerceToConditionalType(input: T.ConditionalType.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildConditionalType>;
 	currentHandle()?.admit?.(TSKindId.ConditionalType, [input]);
 	return F.buildConditionalType({
-		left: resolveConditionalType_left(input.left),
-		right: resolveConditionalType_right(input.right),
+		checkType: resolveConditionalType_checkType(input.checkType),
+		extendsType: resolveConditionalType_extendsType(input.extendsType),
 		consequence: resolveConditionalType_consequence(input.consequence),
 		alternative: resolveConditionalType_alternative(input.alternative)
 	});
@@ -8084,7 +8084,7 @@ export function coerceToConstructSignature(
 	});
 }
 
-export function resolveArrayType_type(value: T.ArrayType.LooseConfig['type']): Admit<T.ArrayType['_type']> {
+export function resolveArrayType_element(value: T.ArrayType.LooseConfig['element']): Admit<T.ArrayType['_element']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.PrimaryType>(value, _K44, _K66)),
 		[]
@@ -8095,16 +8095,16 @@ export function coerceToArrayType<const I extends T.ArrayType.Loose>(
 	input: RefusingInput<I, T.ArrayType.Loose>
 ): ReturnType<typeof F.buildArrayType>;
 export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F.buildArrayType> {
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.ArrayType))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'element', TSKindId.ArrayType))
 		currentHandle()?.admit?.(TSKindId.ArrayType, [input], undefined, true);
 	return F.buildArrayType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'type', () => input, TSKindId.ArrayType),
+				configFieldOr(input, 'element', () => input, TSKindId.ArrayType),
 				[],
 				() =>
 					_resolveOne<T.PrimaryType>(
-						configFieldOr(input, 'type', () => input, TSKindId.ArrayType),
+						configFieldOr(input, 'element', () => input, TSKindId.ArrayType),
 						_K44,
 						_K66
 					)
@@ -11989,9 +11989,9 @@ export function resolvePublicFieldDefinitionPlain_decorators(
 	) as unknown as T.PublicFieldDefinitionPlain.Config['decorators'];
 }
 
-export function resolvePublicFieldDefinitionPlain_declare(
-	value: T.PublicFieldDefinitionPlain.LooseConfig['declare']
-): Admit<T.PublicFieldDefinitionPlain['_declare']> {
+export function resolvePublicFieldDefinitionPlain_ambient(
+	value: T.PublicFieldDefinitionPlain.LooseConfig['ambient']
+): Admit<T.PublicFieldDefinitionPlain['_ambient']> {
 	return _resolveBooleanKeyword(value);
 }
 
@@ -12048,9 +12048,9 @@ export function resolvePublicFieldDefinitionPlain_name(
 	);
 }
 
-export function resolvePublicFieldDefinitionPlain_optionality(
-	value: T.PublicFieldDefinitionPlain.LooseConfig['optionality']
-): Admit<T.PublicFieldDefinitionPlain['_optionality']> {
+export function resolvePublicFieldDefinitionPlain_operator(
+	value: T.PublicFieldDefinitionPlain.LooseConfig['operator']
+): Admit<T.PublicFieldDefinitionPlain['_operator']> {
 	return coerceKindEnumStorage<TSKindId.Qmark | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'?' | '!'>(value, _K2, _K2)),
 		[['?', TSKindId.Qmark] as const, ['!', TSKindId.Bang] as const]
@@ -12088,14 +12088,14 @@ export function coerceToPublicFieldDefinitionPlain(
 	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionPlain, [input]);
 	return F.buildPublicFieldDefinitionPlain({
 		decorators: resolvePublicFieldDefinitionPlain_decorators(input.decorators),
-		declare: resolvePublicFieldDefinitionPlain_declare(input.declare),
+		ambient: resolvePublicFieldDefinitionPlain_ambient(input.ambient),
 		accessibilityModifier: resolvePublicFieldDefinitionPlain_accessibilityModifier(input.accessibilityModifier),
 		static: resolvePublicFieldDefinitionPlain_static(input.static),
 		abstract: resolvePublicFieldDefinitionPlain_abstract(input.abstract),
 		override: resolvePublicFieldDefinitionPlain_override(input.override),
 		readonly: resolvePublicFieldDefinitionPlain_readonly(input.readonly),
 		name: resolvePublicFieldDefinitionPlain_name(input.name),
-		optionality: resolvePublicFieldDefinitionPlain_optionality(input.optionality),
+		operator: resolvePublicFieldDefinitionPlain_operator(input.operator),
 		type: resolvePublicFieldDefinitionPlain_type(input.type),
 		value: resolvePublicFieldDefinitionPlain_value(input.value)
 	});
@@ -13182,7 +13182,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		namespace_export: ['moduleExportName'],
 		export_clause: ['exportSpecifiers'],
 		export_specifier: ['typeOnly', 'name', 'alias'],
-		import_statement: ['typeKeyword', 'moduleSpecifier', 'importAttribute', 'terminator'],
+		import_statement: ['typeKeyword', 'moduleSpecifier', 'attributes', 'terminator'],
 		import_clause: ['content'],
 		namespace_import: ['name'],
 		named_imports: ['importSpecifiers'],
@@ -13215,7 +13215,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		yield_expression: ['expression'],
 		object: ['properties'],
 		object_pattern: ['properties'],
-		assignment_pattern: ['left', 'right'],
+		assignment_pattern: ['name', 'default'],
 		object_assignment_pattern: ['left', 'right'],
 		array: ['elements'],
 		array_pattern: ['elements'],
@@ -13302,7 +13302,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		template_type: ['type'],
 		template_literal_type: ['elements'],
 		infer_type: ['name', 'type'],
-		conditional_type: ['left', 'right', 'consequence', 'alternative'],
+		conditional_type: ['checkType', 'extendsType', 'consequence', 'alternative'],
 		generic_type: ['name', 'typeArguments'],
 		type_predicate: ['name', 'type'],
 		type_predicate_annotation: ['typePredicate'],
@@ -13325,7 +13325,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		default_type: ['type'],
 		constraint: ['operator', 'type'],
 		construct_signature: ['abstract', 'typeParameters', 'parameters', 'type'],
-		array_type: ['type'],
+		array_type: ['element'],
 		tuple_type: ['tupleTypeMembers'],
 		readonly_type: ['type'],
 		union_type: ['left', 'right'],
@@ -13446,14 +13446,14 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		abstract_method_signature_setter: ['accessibilityModifier', 'override', 'name', 'parameter'],
 		public_field_definition_plain: [
 			'decorators',
-			'declare',
+			'ambient',
 			'accessibilityModifier',
 			'static',
 			'abstract',
 			'override',
 			'readonly',
 			'name',
-			'optionality',
+			'operator',
 			'type',
 			'value'
 		],

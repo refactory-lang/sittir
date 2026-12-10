@@ -103,17 +103,10 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
+              "type": "SYMBOL",
               "name": "export_specifiers",
-              "content": {
-                "type": "SYMBOL",
-                "name": "export_specifiers",
-                "annotations": {
-                  "symbolSource": "group-lift"
-                }
-              },
               "annotations": {
-                "fieldSource": "override"
+                "symbolSource": "group-lift"
               }
             },
             {
@@ -433,13 +426,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "import_attribute",
+              "name": "attributes",
               "content": {
                 "type": "SYMBOL",
                 "name": "import_attribute"
               },
               "annotations": {
-                "fieldSource": "enriched"
+                "fieldSource": "override"
               }
             },
             {
@@ -3948,10 +3941,13 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "left",
+          "name": "name",
           "content": {
             "type": "SYMBOL",
             "name": "pattern"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -3960,10 +3956,13 @@
         },
         {
           "type": "FIELD",
-          "name": "right",
+          "name": "default",
           "content": {
             "type": "SYMBOL",
             "name": "expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -10690,10 +10689,13 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "left",
+            "name": "check_type",
             "content": {
               "type": "SYMBOL",
               "name": "type"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           },
           {
@@ -10702,10 +10704,13 @@
           },
           {
             "type": "FIELD",
-            "name": "right",
+            "name": "extends_type",
             "content": {
               "type": "SYMBOL",
               "name": "type"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           },
           {
@@ -11969,7 +11974,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "type",
+          "name": "element",
           "content": {
             "type": "SYMBOL",
             "name": "primary_type"
@@ -11999,17 +12004,10 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
+              "type": "SYMBOL",
               "name": "tuple_type_members",
-              "content": {
-                "type": "SYMBOL",
-                "name": "tuple_type_members",
-                "annotations": {
-                  "symbolSource": "group-lift"
-                }
-              },
               "annotations": {
-                "fieldSource": "override"
+                "symbolSource": "group-lift"
               }
             },
             {
@@ -19369,13 +19367,13 @@
                   "members": [
                     {
                       "type": "FIELD",
-                      "name": "declare",
+                      "name": "ambient",
                       "content": {
                         "type": "SYMBOL",
                         "name": "_kw_declare"
                       },
                       "annotations": {
-                        "fieldSource": "enriched"
+                        "fieldSource": "override"
                       }
                     },
                     {
@@ -19422,13 +19420,13 @@
                       "members": [
                         {
                           "type": "FIELD",
-                          "name": "declare",
+                          "name": "ambient",
                           "content": {
                             "type": "SYMBOL",
                             "name": "_kw_declare"
                           },
                           "annotations": {
-                            "fieldSource": "enriched"
+                            "fieldSource": "override"
                           }
                         },
                         {
@@ -19595,24 +19593,25 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
-              "name": "optionality",
-              "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "?"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "!"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "?",
+                  "annotations": {
+                    "variantOf": "public_field_definition",
+                    "definedBy": "enrich"
                   }
-                ]
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
+                },
+                {
+                  "type": "STRING",
+                  "value": "!",
+                  "annotations": {
+                    "variantOf": "public_field_definition",
+                    "definedBy": "enrich"
+                  }
+                }
+              ]
             },
             {
               "type": "BLANK"

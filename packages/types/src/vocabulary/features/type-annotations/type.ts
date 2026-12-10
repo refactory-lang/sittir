@@ -6,9 +6,6 @@ export namespace Type {
 		// claimed by prt
 		readonly $path: K;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | string | V.Identifier.Qualified<G>>;
-		// pt only
-		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | string | V.Identifier.Qualified<G>>;
-		// r only
 		readonly typeArguments?: Slot<G, K, 'typeArguments', V.Type.AnyWithTypeArgument<G>>[];
 	}
 }

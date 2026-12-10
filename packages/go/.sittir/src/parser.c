@@ -2366,7 +2366,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_arguments, 1},
     {field_function, 0},
   [17] =
-    {field_type, 0},
+    {field_name, 0},
     {field_type_arguments, 1},
   [19] =
     {field_body, 1},

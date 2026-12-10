@@ -1555,6 +1555,16 @@
           }
         ]
       },
+      "negative": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "-",
+            "named": false
+          }
+        ]
+      },
       "operator": {
         "multiple": false,
         "required": true,
@@ -1580,16 +1590,6 @@
           {
             "type": "integer",
             "named": true
-          }
-        ]
-      },
-      "sign": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "-",
-            "named": false
           }
         ]
       }
@@ -2504,6 +2504,16 @@
     "type": "format_expression",
     "named": true,
     "fields": {
+      "conversion": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_conversion",
+            "named": true
+          }
+        ]
+      },
       "debug": {
         "multiple": false,
         "required": false,
@@ -2536,22 +2546,12 @@
           }
         ]
       },
-      "format_specifier": {
+      "format_spec": {
         "multiple": false,
         "required": false,
         "types": [
           {
             "type": "format_specifier",
-            "named": true
-          }
-        ]
-      },
-      "type_conversion": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type_conversion",
             "named": true
           }
         ]
@@ -2885,6 +2885,16 @@
     "type": "interpolation",
     "named": true,
     "fields": {
+      "conversion": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_conversion",
+            "named": true
+          }
+        ]
+      },
       "debug": {
         "multiple": false,
         "required": false,
@@ -2917,22 +2927,12 @@
           }
         ]
       },
-      "format_specifier": {
+      "format_spec": {
         "multiple": false,
         "required": false,
         "types": [
           {
             "type": "format_specifier",
-            "named": true
-          }
-        ]
-      },
-      "type_conversion": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type_conversion",
             "named": true
           }
         ]

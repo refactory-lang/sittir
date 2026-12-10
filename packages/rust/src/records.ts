@@ -257,7 +257,7 @@ export const records = {
 		words: 4,
 		builtWords: 4,
 		type_: { word: 2, width: 1, forms: 3, built: 2 },
-		alias: { word: 3, width: 1, forms: 3, built: 3 }
+		trait_: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	LifetimeNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, forms: 1, built: 2 } },
 	ArrayTypeNode: {
@@ -277,13 +277,13 @@ export const records = {
 	GenericTypeNode: {
 		words: 4,
 		builtWords: 4,
-		type_: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	GenericTypeWithTurbofishNode: {
 		words: 4,
 		builtWords: 4,
-		type_: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	BoundedTypeNode: {
@@ -742,7 +742,7 @@ export const records = {
 	FunctionTypeTraitFormNode: {
 		words: 6,
 		builtWords: 6,
-		for_lifetimes: { word: 2, width: 1, forms: 1, built: 2 },
+		type_parameters: { word: 2, width: 1, forms: 1, built: 2 },
 		trait_: { word: 3, width: 1, forms: 1, built: 3 },
 		parameters: { word: 4, width: 1, forms: 1, built: 4 },
 		return_type: { word: 5, width: 1, forms: 3, built: 5 }
@@ -750,7 +750,7 @@ export const records = {
 	FunctionTypeFnFormNode: {
 		words: 6,
 		builtWords: 6,
-		for_lifetimes: { word: 2, width: 1, forms: 1, built: 2 },
+		type_parameters: { word: 2, width: 1, forms: 1, built: 2 },
 		function_modifiers: { word: 3, width: 1, forms: 1, built: 3 },
 		parameters: { word: 4, width: 1, forms: 1, built: 4 },
 		return_type: { word: 5, width: 1, forms: 3, built: 5 }

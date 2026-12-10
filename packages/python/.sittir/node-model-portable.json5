@@ -2875,14 +2875,14 @@
           ]
         },
         {
-          "name": "sign",
+          "name": "negative",
           "route": "presence",
           "via": [],
           "token": "-",
           "path": [
             {
               "owner": "complex_pattern",
-              "slot": "sign"
+              "slot": "negative"
             }
           ],
           "flag": true
@@ -3132,6 +3132,73 @@
               "slot": "statements"
             }
           ]
+        },
+        {
+          "name": "doc",
+          "route": "nested",
+          "via": [
+            {
+              "field": "item",
+              "kind": "expression_statement",
+              "after": null,
+              "anchor": "first"
+            },
+            {
+              "field": null,
+              "kind": "simple_statements_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "simple_statements",
+              "after": null,
+              "anchor": "first"
+            },
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_statement",
+          "slot": "content",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "constructor_declaration",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements",
+              "anchor": "first"
+            },
+            {
+              "owner": "_simple_statements",
+              "slot": "statements"
+            },
+            {
+              "owner": "simple_statements_elements",
+              "slot": "item",
+              "anchor": "first"
+            },
+            {
+              "owner": "expression_statement",
+              "slot": "content"
+            }
+          ]
         }
       ]
     },
@@ -3282,7 +3349,7 @@
       ],
       "slots": [
         {
-          "name": "expressions",
+          "name": "targets",
           "route": "slot",
           "slot": "expressions",
           "path": [
@@ -4053,13 +4120,52 @@
           ]
         },
         {
-          "name": "execStatementGroup",
-          "route": "slot",
-          "slot": "exec_statement_group",
+          "name": "globals",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "exec_statement_group",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "exec_statement_group",
+          "slot": "globals",
+          "multiple": false,
           "path": [
             {
               "owner": "exec_statement",
               "slot": "exec_statement_group"
+            },
+            {
+              "owner": "exec_statement_group",
+              "slot": "globals"
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "exec_statement_group",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "exec_statement_group",
+          "slot": "locals",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "exec_statement",
+              "slot": "exec_statement_group"
+            },
+            {
+              "owner": "exec_statement_group",
+              "slot": "locals"
             }
           ]
         }
@@ -4570,24 +4676,24 @@
           "flag": true
         },
         {
-          "name": "typeConversion",
+          "name": "conversion",
           "route": "slot",
-          "slot": "type_conversion",
+          "slot": "conversion",
           "path": [
             {
               "owner": "format_expression",
-              "slot": "type_conversion"
+              "slot": "conversion"
             }
           ]
         },
         {
-          "name": "formatSpecifier",
+          "name": "formatSpec",
           "route": "slot",
-          "slot": "format_specifier",
+          "slot": "format_spec",
           "path": [
             {
               "owner": "format_expression",
-              "slot": "format_specifier"
+              "slot": "format_spec"
             }
           ]
         }
@@ -5544,24 +5650,24 @@
           "flag": true
         },
         {
-          "name": "typeConversion",
+          "name": "conversion",
           "route": "slot",
-          "slot": "type_conversion",
+          "slot": "conversion",
           "path": [
             {
               "owner": "interpolation",
-              "slot": "type_conversion"
+              "slot": "conversion"
             }
           ]
         },
         {
-          "name": "formatSpecifier",
+          "name": "formatSpec",
           "route": "slot",
-          "slot": "format_specifier",
+          "slot": "format_spec",
           "path": [
             {
               "owner": "interpolation",
-              "slot": "format_specifier"
+              "slot": "format_spec"
             }
           ]
         }
@@ -6273,20 +6379,13 @@
               "via": [],
               "plan": {
                 "op": "match",
-                "pattern": "^__(?<stem>.*)__$",
+                "pattern": "^__.*__$",
                 "slots": {
                   "361": 1
                 }
               }
             }
-          ],
-          "template": {
-            "target": "name",
-            "template": "__${string}__",
-            "holes": [
-              "stem"
-            ]
-          }
+          ]
         },
         {
           "vocab": "declaration.member.method",
@@ -6938,7 +7037,7 @@
           ]
         },
         {
-          "name": "trailingComma",
+          "name": "suppressNewline",
           "route": "delimiter",
           "delimiter": 2,
           "path": [
@@ -6975,7 +7074,7 @@
           ]
         },
         {
-          "name": "trailingComma",
+          "name": "suppressNewline",
           "route": "delimiter",
           "delimiter": 2,
           "path": [

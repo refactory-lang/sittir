@@ -4788,7 +4788,7 @@ const table: PortableTable = {
 			{
 				path: 'declaration.member.method.special',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<stem>.*)__$', slots: { '361': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__.*__$', slots: { '361': 1 } } }]
 			},
 			{ path: 'declaration.member.method', within: [], test: [] }
 		],
@@ -5220,7 +5220,7 @@ export const queryFlags: QueryFlags = Object.freeze({
 			]
 		}
 	},
-	[TSKindId.ComplexPattern]: { sign: { op: 'present', slots: { '196': 0 } } },
+	[TSKindId.ComplexPattern]: { negative: { op: 'present', slots: { '196': 0 } } },
 	[TSKindId.ConstructorDeclaration]: { async: { op: 'present', slots: { '319': 0 } } },
 	[TSKindId.ExceptClause]: { group: { op: 'present', slots: { '165': 0 } } },
 	[TSKindId.ExpressionList]: {
@@ -5265,10 +5265,10 @@ export const queryFlags: QueryFlags = Object.freeze({
 		}
 	},
 	[TSKindId.PrintStatementChevron]: {
-		trailingComma: { op: 'child', slots: { '288': 1 }, of: { op: 'delimiter', delimiter: 2 } }
+		suppressNewline: { op: 'child', slots: { '288': 1 }, of: { op: 'delimiter', delimiter: 2 } }
 	},
 	[TSKindId.PrintStatementPlain]: {
-		trailingComma: { op: 'child', slots: { '289': 0 }, of: { op: 'delimiter', delimiter: 2 } }
+		suppressNewline: { op: 'child', slots: { '289': 0 }, of: { op: 'delimiter', delimiter: 2 } }
 	},
 	[TSKindId.Subjects]: {
 		trailingComma: {
@@ -5295,7 +5295,7 @@ export const rows: PortableRows = Object.freeze({ table, querySlots, flags: quer
 
 export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	133: { statements: { async: { types: [], kinds: [162, 167, 170] } } },
-	144: { content: { trailingComma: { types: [], kinds: [288, 289] } } },
+	144: { content: { suppressNewline: { types: [], kinds: [288, 289] } } },
 	145: { expression: { privateName: { types: [], kinds: [225] } } },
 	146: {
 		condition: { privateName: { types: [], kinds: [225] } },
@@ -5325,10 +5325,10 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	184: { expression: { privateName: { types: [], kinds: [225] } } },
 	185: { statements: { async: { types: [], kinds: [162, 167, 170] } } },
 	186: { elements: { privateName: { types: [], kinds: [225] } } },
-	189: { content: { sign: { types: [], kinds: [196] } } },
-	191: { left: { sign: { types: [], kinds: [196] } }, right: { sign: { types: [], kinds: [196] } } },
-	193: { key: { sign: { types: [], kinds: [196] } } },
-	194: { pattern: { sign: { types: [], kinds: [196] } } },
+	189: { content: { negative: { types: [], kinds: [196] } } },
+	191: { left: { negative: { types: [], kinds: [196] } }, right: { negative: { types: [], kinds: [196] } } },
+	193: { key: { negative: { types: [], kinds: [196] } } },
+	194: { pattern: { negative: { types: [], kinds: [196] } } },
 	198: { items: { privateName: { types: [], kinds: [225] } } },
 	203: { default: { privateName: { types: [], kinds: [225] } } },
 	204: { default: { privateName: { types: [], kinds: [225] } } },
@@ -5427,7 +5427,7 @@ declare module '../types.js' {
 		readonly __flags__?: 'trailingComma';
 	}
 	interface ComplexPattern {
-		readonly __flags__?: 'sign';
+		readonly __flags__?: 'negative';
 	}
 	interface ConstructorDeclaration {
 		readonly __flags__?: 'async';
@@ -5460,10 +5460,10 @@ declare module '../types.js' {
 		readonly __flags__?: 'async' | 'privateName';
 	}
 	interface PrintStatementChevron {
-		readonly __flags__?: 'trailingComma';
+		readonly __flags__?: 'suppressNewline';
 	}
 	interface PrintStatementPlain {
-		readonly __flags__?: 'trailingComma';
+		readonly __flags__?: 'suppressNewline';
 	}
 	interface Subjects {
 		readonly __flags__?: 'trailingComma';
@@ -5478,7 +5478,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly statements: 'async' };
 	}
 	interface PrintStatement {
-		readonly __slotFlags__?: { readonly content: 'trailingComma' };
+		readonly __slotFlags__?: { readonly content: 'suppressNewline' };
 	}
 	interface Chevron {
 		readonly __slotFlags__?: { readonly expression: 'privateName' };
@@ -5541,16 +5541,16 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly elements: 'privateName' };
 	}
 	interface SimplePattern {
-		readonly __slotFlags__?: { readonly content: 'sign' };
+		readonly __slotFlags__?: { readonly content: 'negative' };
 	}
 	interface UnionPattern {
-		readonly __slotFlags__?: { readonly left: 'sign'; readonly right: 'sign' };
+		readonly __slotFlags__?: { readonly left: 'negative'; readonly right: 'negative' };
 	}
 	interface KeyValuePattern {
-		readonly __slotFlags__?: { readonly key: 'sign' };
+		readonly __slotFlags__?: { readonly key: 'negative' };
 	}
 	interface KeywordPattern {
-		readonly __slotFlags__?: { readonly pattern: 'sign' };
+		readonly __slotFlags__?: { readonly pattern: 'negative' };
 	}
 	interface Patterns {
 		readonly __slotFlags__?: { readonly items: 'privateName' };

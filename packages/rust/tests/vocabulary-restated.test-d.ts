@@ -493,7 +493,6 @@ export declare namespace Type.Generic.Turbofish {
 	type Child = V.Type.Generic.Turbofish<RustMap>;
 	type Parent = V.Type.Generic<RustMap, 'type.generic.turbofish'>;
 	interface Restated {
-		readonly type: Fit<Child['type'], Parent['type']>;
 		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
 	}
 }

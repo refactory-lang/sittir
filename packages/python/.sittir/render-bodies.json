@@ -914,15 +914,15 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "sign",
+					"test": "negative",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "sign"
+							"name": "negative"
 						},
 						{
 							"kind": "seam",
-							"field": "sign_after"
+							"field": "negative_after"
 						}
 					]
 				}
@@ -2424,11 +2424,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_conversion",
+					"test": "conversion",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "type_conversion"
+							"name": "conversion"
 						}
 					]
 				}
@@ -2438,11 +2438,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "format_specifier",
+					"test": "format_spec",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "format_specifier"
+							"name": "format_spec"
 						}
 					]
 				}
@@ -3058,11 +3058,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_conversion",
+					"test": "conversion",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "type_conversion"
+							"name": "conversion"
 						}
 					]
 				}
@@ -3072,11 +3072,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "format_specifier",
+					"test": "format_spec",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "format_specifier"
+							"name": "format_spec"
 						}
 					]
 				}

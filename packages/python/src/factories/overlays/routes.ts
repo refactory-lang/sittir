@@ -3921,7 +3921,7 @@ export const keywordPattern$complexPattern =
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'sign' || key === 'real' || key === 'operator' || key === 'imaginary') inner[key] = value;
+			if (key === 'negative' || key === 'real' || key === 'operator' || key === 'imaginary') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
@@ -4577,7 +4577,7 @@ export const keyValuePattern$complexPattern =
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'sign' || key === 'real' || key === 'operator' || key === 'imaginary') inner[key] = value;
+			if (key === 'negative' || key === 'real' || key === 'operator' || key === 'imaginary') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);

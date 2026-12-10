@@ -53594,7 +53594,7 @@
                         "$text": "b",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
@@ -53620,7 +53620,7 @@
                         "$text": "c",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
@@ -53664,7 +53664,7 @@
                         "$text": "b",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
@@ -53738,7 +53738,7 @@
                         "$text": "a",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
@@ -53817,7 +53817,7 @@
                         "$text": "a",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
@@ -53861,11 +53861,15 @@
                         "$text": "value",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
                             "$type": 360,
+                            "_conversion": {
+                              "$text": "!r",
+                              "$type": 66
+                            },
                             "_debug": false,
                             "_expression": {
                               "$type": 213,
@@ -53878,10 +53882,6 @@
                                 "$text": "padding",
                                 "$type": 1
                               }
-                            },
-                            "_type_conversion": {
-                              "$text": "!r",
-                              "$type": 66
                             }
                           },
                           {
@@ -53923,7 +53923,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end)))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end)))) (newline)))",
     "expectedSourceOut": "\nf\"a {b:2} {c:34.5}\"\nf\"{b:{c.d}.{d.e}}\"\nf\"{a:#06x}\"\nf\"{a=}\"\nf\"{a=:.2f}\"\nf\"{value:{width + padding !r}.{precision}}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -53962,7 +53962,7 @@
                     "$text": "b",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -53988,7 +53988,7 @@
                     "$text": "c",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -54020,7 +54020,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
     "expectedSourceOut": "f\"a {b:2} {c:34.5}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54050,7 +54050,7 @@
                     "$text": "b",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -54112,7 +54112,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end)))) (newline))",
     "expectedSourceOut": "f\"{b:{c.d}.{d.e}}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54142,7 +54142,7 @@
                     "$text": "a",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -54174,7 +54174,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
     "expectedSourceOut": "f\"{a:#06x}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54257,7 +54257,7 @@
                     "$text": "a",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -54289,7 +54289,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
     "expectedSourceOut": "f\"{a=:.2f}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54319,11 +54319,15 @@
                     "$text": "value",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
                         "$type": 360,
+                        "_conversion": {
+                          "$text": "!r",
+                          "$type": 66
+                        },
                         "_debug": false,
                         "_expression": {
                           "$type": 213,
@@ -54336,10 +54340,6 @@
                             "$text": "padding",
                             "$type": 1
                           }
-                        },
-                        "_type_conversion": {
-                          "$text": "!r",
-                          "$type": 66
                         }
                       },
                       {
@@ -54379,7 +54379,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end)))) (newline))",
     "expectedSourceOut": "f\"{value:{width + padding !r}.{precision}}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54416,7 +54416,7 @@
                   "$text": "b",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
@@ -54442,7 +54442,7 @@
                   "$text": "c",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
@@ -54473,7 +54473,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
     "expectedSourceOut": "f\"a {b:2} {c:34.5}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54501,7 +54501,7 @@
                   "$text": "b",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
@@ -54562,7 +54562,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end))))",
     "expectedSourceOut": "f\"{b:{c.d}.{d.e}}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54590,7 +54590,7 @@
                   "$text": "a",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
@@ -54621,7 +54621,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
     "expectedSourceOut": "f\"{a:#06x}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54699,7 +54699,7 @@
                   "$text": "a",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
@@ -54730,7 +54730,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
     "expectedSourceOut": "f\"{a=:.2f}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54758,11 +54758,15 @@
                   "$text": "value",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
                       "$type": 360,
+                      "_conversion": {
+                        "$text": "!r",
+                        "$type": 66
+                      },
                       "_debug": false,
                       "_expression": {
                         "$type": 213,
@@ -54775,10 +54779,6 @@
                           "$text": "padding",
                           "$type": 1
                         }
-                      },
-                      "_type_conversion": {
-                        "$text": "!r",
-                        "$type": 66
                       }
                     },
                     {
@@ -54817,7 +54817,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end))))",
     "expectedSourceOut": "f\"{value:{width + padding !r}.{precision}}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54850,7 +54850,7 @@
               "$text": "b",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -54876,7 +54876,7 @@
               "$text": "c",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -54905,7 +54905,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
+    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
     "expectedSourceOut": "f\"a {b:2} {c:34.5}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -54929,7 +54929,7 @@
               "$text": "b",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -54988,7 +54988,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end)))",
+    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end)))",
     "expectedSourceOut": "f\"{b:{c.d}.{d.e}}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55012,7 +55012,7 @@
               "$text": "a",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -55041,7 +55041,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
+    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
     "expectedSourceOut": "f\"{a:#06x}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55109,7 +55109,7 @@
               "$text": "a",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -55138,7 +55138,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
+    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
     "expectedSourceOut": "f\"{a=:.2f}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55162,11 +55162,15 @@
               "$text": "value",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
                   "$type": 360,
+                  "_conversion": {
+                    "$text": "!r",
+                    "$type": 66
+                  },
                   "_debug": false,
                   "_expression": {
                     "$type": 213,
@@ -55179,10 +55183,6 @@
                       "$text": "padding",
                       "$type": 1
                     }
-                  },
-                  "_type_conversion": {
-                    "$text": "!r",
-                    "$type": 66
                   }
                 },
                 {
@@ -55219,7 +55219,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end)))",
+    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end)))",
     "expectedSourceOut": "f\"{value:{width + padding !r}.{precision}}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55250,7 +55250,7 @@
             "$text": "b",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -55276,7 +55276,7 @@
             "$text": "c",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -55304,7 +55304,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
     "expectedSourceOut": "f\"a {b:2} {c:34.5}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55326,7 +55326,7 @@
             "$text": "b",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -55384,7 +55384,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier))))) string_end: (string_end))",
     "expectedSourceOut": "f\"{b:{c.d}.{d.e}}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55406,7 +55406,7 @@
             "$text": "a",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -55434,7 +55434,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
     "expectedSourceOut": "f\"{a:#06x}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55497,7 +55497,7 @@
             "$text": "a",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -55525,7 +55525,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
     "expectedSourceOut": "f\"{a=:.2f}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55547,11 +55547,15 @@
             "$text": "value",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
                 "$type": 360,
+                "_conversion": {
+                  "$text": "!r",
+                  "$type": 66
+                },
                 "_debug": false,
                 "_expression": {
                   "$type": 213,
@@ -55564,10 +55568,6 @@
                     "$text": "padding",
                     "$type": 1
                   }
-                },
-                "_type_conversion": {
-                  "$text": "!r",
-                  "$type": 66
                 }
               },
               {
@@ -55603,7 +55603,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))) string_end: (string_end))",
     "expectedSourceOut": "f\"{value:{width + padding !r}.{precision}}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55622,7 +55622,7 @@
         "$text": "b",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -55638,7 +55638,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{b:2}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55657,7 +55657,7 @@
         "$text": "c",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -55673,7 +55673,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{c:34.5}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55692,7 +55692,7 @@
         "$text": "b",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -55738,7 +55738,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier)))))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (attribute object: (identifier) property: (identifier))) elements: (format_specifier_text) elements: (format_expression expression: (attribute object: (identifier) property: (identifier)))))",
     "expectedSourceOut": "{b:{c.d}.{d.e}}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55757,7 +55757,7 @@
         "$text": "a",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -55773,7 +55773,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{a:#06x}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55818,7 +55818,7 @@
         "$text": "a",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -55834,7 +55834,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{a=:.2f}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -55853,11 +55853,15 @@
         "$text": "value",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
             "$type": 360,
+            "_conversion": {
+              "$text": "!r",
+              "$type": 66
+            },
             "_debug": false,
             "_expression": {
               "$type": 213,
@@ -55870,10 +55874,6 @@
                 "$text": "padding",
                 "$type": 1
               }
-            },
-            "_type_conversion": {
-              "$text": "!r",
-              "$type": 66
             }
           },
           {
@@ -55897,7 +55897,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier))))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier))))",
     "expectedSourceOut": "{value:{width + padding !r}.{precision}}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -56079,6 +56079,10 @@
       "_elements": [
         {
           "$type": 360,
+          "_conversion": {
+            "$text": "!r",
+            "$type": 66
+          },
           "_debug": false,
           "_expression": {
             "$type": 213,
@@ -56091,10 +56095,6 @@
               "$text": "padding",
               "$type": 1
             }
-          },
-          "_type_conversion": {
-            "$text": "!r",
-            "$type": 66
           }
         },
         {
@@ -56117,7 +56117,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))",
+    "expectedReparseTree": "(format_specifier elements: (format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion)) elements: (format_specifier_text) elements: (format_expression expression: (identifier)))",
     "expectedSourceOut": ":{width + padding !r}.{precision}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -56197,6 +56197,10 @@
     "grammar": "python",
     "input": {
       "$type": 360,
+      "_conversion": {
+        "$text": "!r",
+        "$type": 66
+      },
       "_debug": false,
       "_expression": {
         "$type": 213,
@@ -56209,10 +56213,6 @@
           "$text": "padding",
           "$type": 1
         }
-      },
-      "_type_conversion": {
-        "$text": "!r",
-        "$type": 66
       }
     },
     "kind": "render",
@@ -56221,7 +56221,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(format_expression expression: (binary_operator left: (identifier) right: (identifier)) type_conversion: (type_conversion))",
+    "expectedReparseTree": "(format_expression expression: (binary_operator left: (identifier) right: (identifier)) conversion: (type_conversion))",
     "expectedSourceOut": "{width + padding !r}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -56448,7 +56448,7 @@
                         "$text": "b",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
@@ -56474,7 +56474,7 @@
                         "$text": "c",
                         "$type": 1
                       },
-                      "_format_specifier": {
+                      "_format_spec": {
                         "$type": 258,
                         "_elements": [
                           {
@@ -56718,7 +56718,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (binary_operator left: (identifier) right: (identifier))) string_end: (string_end)))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (binary_operator left: (identifier) right: (identifier))) string_end: (string_end)))) (newline)))",
     "expectedSourceOut": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\ntr\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -56845,7 +56845,7 @@
                     "$text": "b",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -56871,7 +56871,7 @@
                     "$text": "c",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -56903,7 +56903,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline))",
     "expectedSourceOut": "t\"a {b:2} {c:34.5}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -57307,7 +57307,7 @@
                   "$text": "b",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
@@ -57333,7 +57333,7 @@
                   "$text": "c",
                   "$type": 1
                 },
-                "_format_specifier": {
+                "_format_spec": {
                   "$type": 258,
                   "_elements": [
                     {
@@ -57364,7 +57364,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
     "expectedSourceOut": "t\"a {b:2} {c:34.5}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -57746,7 +57746,7 @@
               "$text": "b",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -57772,7 +57772,7 @@
               "$text": "c",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -57801,7 +57801,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
+    "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
     "expectedSourceOut": "t\"a {b:2} {c:34.5}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -58154,7 +58154,7 @@
             "$text": "b",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -58180,7 +58180,7 @@
             "$text": "c",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -58208,7 +58208,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
     "expectedSourceOut": "t\"a {b:2} {c:34.5}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -58513,7 +58513,7 @@
         "$text": "b",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -58529,7 +58529,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{b:2}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -58548,7 +58548,7 @@
         "$text": "c",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -58564,7 +58564,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{c:34.5}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -82815,14 +82815,14 @@
                                           },
                                           {
                                             "$type": 254,
+                                            "_conversion": {
+                                              "$text": "!r",
+                                              "$type": 66
+                                            },
                                             "_debug": false,
                                             "_expression": {
                                               "$text": "command",
                                               "$type": 1
-                                            },
-                                            "_type_conversion": {
-                                              "$text": "!r",
-                                              "$type": 66
                                             }
                                           }
                                         ],
@@ -82890,7 +82890,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(module statements: (match_statement subject: (subjects elements: (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "\nmatch command.split():\n    # ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print (f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83158,14 +83158,14 @@
                                       },
                                       {
                                         "$type": 254,
+                                        "_conversion": {
+                                          "$text": "!r",
+                                          "$type": 66
+                                        },
                                         "_debug": false,
                                         "_expression": {
                                           "$text": "command",
                                           "$type": 1
-                                        },
-                                        "_type_conversion": {
-                                          "$text": "!r",
-                                          "$type": 66
                                         }
                                       }
                                     ],
@@ -83231,7 +83231,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_statement subject: (subjects elements: (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent)))",
+    "expectedReparseTree": "(match_statement subject: (subjects elements: (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list))) body: (match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent)))",
     "expectedSourceOut": "match command.split():\n    # ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print (f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83623,14 +83623,14 @@
                                     },
                                     {
                                       "$type": 254,
+                                      "_conversion": {
+                                        "$text": "!r",
+                                        "$type": 66
+                                      },
                                       "_debug": false,
                                       "_expression": {
                                         "$text": "command",
                                         "$type": 1
-                                      },
-                                      "_type_conversion": {
-                                        "$text": "!r",
-                                        "$type": 66
                                       }
                                     }
                                   ],
@@ -83672,7 +83672,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
+    "expectedReparseTree": "(match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (rest_pattern pattern: (identifier)))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
     "expectedSourceOut": "# ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print (f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -83979,14 +83979,14 @@
                                 },
                                 {
                                   "$type": 254,
+                                  "_conversion": {
+                                    "$text": "!r",
+                                    "$type": 66
+                                  },
                                   "_debug": false,
                                   "_expression": {
                                     "$text": "command",
                                     "$type": 1
-                                  },
-                                  "_type_conversion": {
-                                    "$text": "!r",
-                                    "$type": 66
                                   }
                                 }
                               ],
@@ -84026,7 +84026,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent))))",
     "expectedSourceOut": "case _:\n    print (f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -85324,14 +85324,14 @@
         },
         {
           "$type": 254,
+          "_conversion": {
+            "$text": "!r",
+            "$type": 66
+          },
           "_debug": false,
           "_expression": {
             "$text": "command",
             "$type": 1
-          },
-          "_type_conversion": {
-            "$text": "!r",
-            "$type": 66
           }
         }
       ],
@@ -85352,7 +85352,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))",
     "expectedSourceOut": "f\"Sorry, I couldn't understand {command!r}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -85577,14 +85577,14 @@
                       },
                       {
                         "$type": 254,
+                        "_conversion": {
+                          "$text": "!r",
+                          "$type": 66
+                        },
                         "_debug": false,
                         "_expression": {
                           "$text": "command",
                           "$type": 1
-                        },
-                        "_type_conversion": {
-                          "$text": "!r",
-                          "$type": 66
                         }
                       }
                     ],
@@ -85612,7 +85612,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end)))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end)))))))",
     "expectedSourceOut": "print (f\"Sorry, I couldn't understand {command!r}\")",
     "grammar": "python",
     "kind": "roundtrip",
@@ -85731,14 +85731,14 @@
                               },
                               {
                                 "$type": 254,
+                                "_conversion": {
+                                  "$text": "!r",
+                                  "$type": 66
+                                },
                                 "_debug": false,
                                 "_expression": {
                                   "$text": "command",
                                   "$type": 1
-                                },
-                                "_type_conversion": {
-                                  "$text": "!r",
-                                  "$type": 66
                                 }
                               }
                             ],
@@ -85770,7 +85770,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))",
+    "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))",
     "expectedSourceOut": "print (f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -85815,14 +85815,14 @@
                             },
                             {
                               "$type": 254,
+                              "_conversion": {
+                                "$text": "!r",
+                                "$type": 66
+                              },
                               "_debug": false,
                               "_expression": {
                                 "$text": "command",
                                 "$type": 1
-                              },
-                              "_type_conversion": {
-                                "$text": "!r",
-                                "$type": 66
                               }
                             }
                           ],
@@ -85853,7 +85853,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent))",
+    "expectedReparseTree": "(block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent))",
     "expectedSourceOut": "print (f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -85895,14 +85895,14 @@
                         },
                         {
                           "$type": 254,
+                          "_conversion": {
+                            "$text": "!r",
+                            "$type": 66
+                          },
                           "_debug": false,
                           "_expression": {
                             "$text": "command",
                             "$type": 1
-                          },
-                          "_type_conversion": {
-                            "$text": "!r",
-                            "$type": 66
                           }
                         }
                       ],
@@ -85931,7 +85931,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))) (newline))",
     "expectedSourceOut": "print (f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -85967,14 +85967,14 @@
                   },
                   {
                     "$type": 254,
+                    "_conversion": {
+                      "$text": "!r",
+                      "$type": 66
+                    },
                     "_debug": false,
                     "_expression": {
                       "$text": "command",
                       "$type": 1
-                    },
-                    "_type_conversion": {
-                      "$text": "!r",
-                      "$type": 66
                     }
                   }
                 ],
@@ -86000,7 +86000,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))",
+    "expectedReparseTree": "(print_statement (print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))))",
     "expectedSourceOut": "print (f\"Sorry, I couldn't understand {command!r}\")",
     "grammar": "python",
     "kind": "roundtrip",
@@ -86034,14 +86034,14 @@
                 },
                 {
                   "$type": 254,
+                  "_conversion": {
+                    "$text": "!r",
+                    "$type": 66
+                  },
                   "_debug": false,
                   "_expression": {
                     "$text": "command",
                     "$type": 1
-                  },
-                  "_type_conversion": {
-                    "$text": "!r",
-                    "$type": 66
                   }
                 }
               ],
@@ -86066,7 +86066,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end)))))",
+    "expectedReparseTree": "(print_statement_plain arguments: (print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end)))))",
     "expectedSourceOut": "print (f\"Sorry, I couldn't understand {command!r}\")",
     "grammar": "python",
     "kind": "roundtrip",
@@ -86098,14 +86098,14 @@
               },
               {
                 "$type": 254,
+                "_conversion": {
+                  "$text": "!r",
+                  "$type": 66
+                },
                 "_debug": false,
                 "_expression": {
                   "$text": "command",
                   "$type": 1
-                },
-                "_type_conversion": {
-                  "$text": "!r",
-                  "$type": 66
                 }
               }
             ],
@@ -86129,7 +86129,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))",
+    "expectedReparseTree": "(print_arguments item: (parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end))))",
     "expectedSourceOut": "(f\"Sorry, I couldn't understand {command!r}\")",
     "grammar": "python",
     "kind": "roundtrip",
@@ -86157,14 +86157,14 @@
           },
           {
             "$type": 254,
+            "_conversion": {
+              "$text": "!r",
+              "$type": 66
+            },
             "_debug": false,
             "_expression": {
               "$text": "command",
               "$type": 1
-            },
-            "_type_conversion": {
-              "$text": "!r",
-              "$type": 66
             }
           }
         ],
@@ -86186,7 +86186,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end)))",
+    "expectedReparseTree": "(parenthesized_expression expression: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) conversion: (type_conversion)) string_end: (string_end)))",
     "expectedSourceOut": "(f\"Sorry, I couldn't understand {command!r}\")",
     "grammar": "python",
     "kind": "roundtrip",
@@ -86200,14 +86200,14 @@
     "grammar": "python",
     "input": {
       "$type": 254,
+      "_conversion": {
+        "$text": "!r",
+        "$type": 66
+      },
       "_debug": false,
       "_expression": {
         "$text": "command",
         "$type": 1
-      },
-      "_type_conversion": {
-        "$text": "!r",
-        "$type": 66
       }
     },
     "kind": "render",
@@ -86216,7 +86216,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) type_conversion: (type_conversion))",
+    "expectedReparseTree": "(interpolation expression: (identifier) conversion: (type_conversion))",
     "expectedSourceOut": "{command!r}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -151342,12 +151342,12 @@
                         "$text": "5j",
                         "$type": 99
                       },
+                      "_negative": true,
                       "_operator": 48,
                       "_real": {
                         "$text": "3",
                         "$type": 100
-                      },
-                      "_sign": true
+                      }
                     }
                   }
                 }
@@ -151386,12 +151386,12 @@
                             "$text": "5j",
                             "$type": 99
                           },
+                          "_negative": true,
                           "_operator": 48,
                           "_real": {
                             "$text": "3",
                             "$type": 100
-                          },
-                          "_sign": true
+                          }
                         }
                       }
                     },
@@ -151460,12 +151460,12 @@
                                 "$text": "5j",
                                 "$type": 99
                               },
+                              "_negative": true,
                               "_operator": 48,
                               "_real": {
                                 "$text": "3",
                                 "$type": 100
-                              },
-                              "_sign": true
+                              }
                             }
                           }
                         },
@@ -151508,12 +151508,12 @@
                         "$text": "5j",
                         "$type": 99
                       },
+                      "_negative": true,
                       "_operator": 48,
                       "_real": {
                         "$type": 101,
                         "_integer": "3"
-                      },
-                      "_sign": true
+                      }
                     }
                   }
                 }
@@ -151549,12 +151549,12 @@
                         "_imaginary": "j",
                         "_integer": "5"
                       },
+                      "_negative": false,
                       "_operator": 49,
                       "_real": {
                         "$text": "3",
                         "$type": 100
-                      },
-                      "_sign": false
+                      }
                     }
                   }
                 }
@@ -151627,12 +151627,12 @@
                     "$text": "5j",
                     "$type": 99
                   },
+                  "_negative": true,
                   "_operator": 48,
                   "_real": {
                     "$text": "3",
                     "$type": 100
-                  },
-                  "_sign": true
+                  }
                 }
               }
             }
@@ -151671,12 +151671,12 @@
                         "$text": "5j",
                         "$type": 99
                       },
+                      "_negative": true,
                       "_operator": 48,
                       "_real": {
                         "$text": "3",
                         "$type": 100
-                      },
-                      "_sign": true
+                      }
                     }
                   }
                 },
@@ -151745,12 +151745,12 @@
                             "$text": "5j",
                             "$type": 99
                           },
+                          "_negative": true,
                           "_operator": 48,
                           "_real": {
                             "$text": "3",
                             "$type": 100
-                          },
-                          "_sign": true
+                          }
                         }
                       }
                     },
@@ -151793,12 +151793,12 @@
                     "$text": "5j",
                     "$type": 99
                   },
+                  "_negative": true,
                   "_operator": 48,
                   "_real": {
                     "$type": 101,
                     "_integer": "3"
-                  },
-                  "_sign": true
+                  }
                 }
               }
             }
@@ -151834,12 +151834,12 @@
                     "_imaginary": "j",
                     "_integer": "5"
                   },
+                  "_negative": false,
                   "_operator": 49,
                   "_real": {
                     "$text": "3",
                     "$type": 100
-                  },
-                  "_sign": false
+                  }
                 }
               }
             }
@@ -151936,12 +151936,12 @@
                   "$text": "5j",
                   "$type": 99
                 },
+                "_negative": true,
                 "_operator": 48,
                 "_real": {
                   "$text": "3",
                   "$type": 100
-                },
-                "_sign": true
+                }
               }
             }
           }
@@ -151980,12 +151980,12 @@
                       "$text": "5j",
                       "$type": 99
                     },
+                    "_negative": true,
                     "_operator": 48,
                     "_real": {
                       "$text": "3",
                       "$type": 100
-                    },
-                    "_sign": true
+                    }
                   }
                 }
               },
@@ -152054,12 +152054,12 @@
                           "$text": "5j",
                           "$type": 99
                         },
+                        "_negative": true,
                         "_operator": 48,
                         "_real": {
                           "$text": "3",
                           "$type": 100
-                        },
-                        "_sign": true
+                        }
                       }
                     }
                   },
@@ -152102,12 +152102,12 @@
                   "$text": "5j",
                   "$type": 99
                 },
+                "_negative": true,
                 "_operator": 48,
                 "_real": {
                   "$type": 101,
                   "_integer": "3"
-                },
-                "_sign": true
+                }
               }
             }
           }
@@ -152143,12 +152143,12 @@
                   "_imaginary": "j",
                   "_integer": "5"
                 },
+                "_negative": false,
                 "_operator": 49,
                 "_real": {
                   "$text": "3",
                   "$type": 100
-                },
-                "_sign": false
+                }
               }
             }
           }
@@ -152203,12 +152203,12 @@
               "$text": "5j",
               "$type": 99
             },
+            "_negative": true,
             "_operator": 48,
             "_real": {
               "$text": "3",
               "$type": 100
-            },
-            "_sign": true
+            }
           }
         }
       }
@@ -152265,12 +152265,12 @@
                   "$text": "5j",
                   "$type": 99
                 },
+                "_negative": true,
                 "_operator": 48,
                 "_real": {
                   "$text": "3",
                   "$type": 100
-                },
-                "_sign": true
+                }
               }
             }
           },
@@ -152357,12 +152357,12 @@
                       "$text": "5j",
                       "$type": 99
                     },
+                    "_negative": true,
                     "_operator": 48,
                     "_real": {
                       "$text": "3",
                       "$type": 100
-                    },
-                    "_sign": true
+                    }
                   }
                 }
               },
@@ -152423,12 +152423,12 @@
               "$text": "5j",
               "$type": 99
             },
+            "_negative": true,
             "_operator": 48,
             "_real": {
               "$type": 101,
               "_integer": "3"
-            },
-            "_sign": true
+            }
           }
         }
       }
@@ -152482,12 +152482,12 @@
               "_imaginary": "j",
               "_integer": "5"
             },
+            "_negative": false,
             "_operator": 49,
             "_real": {
               "$text": "3",
               "$type": 100
-            },
-            "_sign": false
+            }
           }
         }
       }
@@ -152520,12 +152520,12 @@
             "$text": "5j",
             "$type": 99
           },
+          "_negative": true,
           "_operator": 48,
           "_real": {
             "$text": "3",
             "$type": 100
-          },
-          "_sign": true
+          }
         }
       }
     },
@@ -152561,12 +152561,12 @@
                 "$text": "5j",
                 "$type": 99
               },
+              "_negative": true,
               "_operator": 48,
               "_real": {
                 "$text": "3",
                 "$type": 100
-              },
-              "_sign": true
+              }
             }
           }
         },
@@ -152604,12 +152604,12 @@
             "$text": "5j",
             "$type": 99
           },
+          "_negative": true,
           "_operator": 48,
           "_real": {
             "$text": "3",
             "$type": 100
-          },
-          "_sign": true
+          }
         }
       }
     },
@@ -152711,12 +152711,12 @@
                 "$text": "5j",
                 "$type": 99
               },
+              "_negative": true,
               "_operator": 48,
               "_real": {
                 "$text": "3",
                 "$type": 100
-              },
-              "_sign": true
+              }
             }
           }
         },
@@ -152754,12 +152754,12 @@
             "$text": "5j",
             "$type": 99
           },
+          "_negative": true,
           "_operator": 48,
           "_real": {
             "$text": "3",
             "$type": 100
-          },
-          "_sign": true
+          }
         }
       }
     },
@@ -152791,12 +152791,12 @@
             "$text": "5j",
             "$type": 99
           },
+          "_negative": true,
           "_operator": 48,
           "_real": {
             "$type": 101,
             "_integer": "3"
-          },
-          "_sign": true
+          }
         }
       }
     },
@@ -152829,12 +152829,12 @@
             "_imaginary": "j",
             "_integer": "5"
           },
+          "_negative": false,
           "_operator": 49,
           "_real": {
             "$text": "3",
             "$type": 100
-          },
-          "_sign": false
+          }
         }
       }
     },
@@ -152864,12 +152864,12 @@
           "$text": "5j",
           "$type": 99
         },
+        "_negative": true,
         "_operator": 48,
         "_real": {
           "$text": "3",
           "$type": 100
-        },
-        "_sign": true
+        }
       }
     },
     "kind": "render",
@@ -152898,12 +152898,12 @@
           "$text": "5j",
           "$type": 99
         },
+        "_negative": true,
         "_operator": 48,
         "_real": {
           "$text": "3",
           "$type": 100
-        },
-        "_sign": true
+        }
       }
     },
     "kind": "render",
@@ -152957,12 +152957,12 @@
           "$text": "5j",
           "$type": 99
         },
+        "_negative": true,
         "_operator": 48,
         "_real": {
           "$text": "3",
           "$type": 100
-        },
-        "_sign": true
+        }
       }
     },
     "kind": "render",
@@ -152991,12 +152991,12 @@
           "$text": "5j",
           "$type": 99
         },
+        "_negative": true,
         "_operator": 48,
         "_real": {
           "$type": 101,
           "_integer": "3"
-        },
-        "_sign": true
+        }
       }
     },
     "kind": "render",
@@ -153026,12 +153026,12 @@
           "_imaginary": "j",
           "_integer": "5"
         },
+        "_negative": false,
         "_operator": 49,
         "_real": {
           "$text": "3",
           "$type": 100
-        },
-        "_sign": false
+        }
       }
     },
     "kind": "render",
@@ -153058,12 +153058,12 @@
         "$text": "5j",
         "$type": 99
       },
+      "_negative": true,
       "_operator": 48,
       "_real": {
         "$text": "3",
         "$type": 100
-      },
-      "_sign": true
+      }
     },
     "kind": "render",
     "pattern": "complex_pattern",
@@ -153089,12 +153089,12 @@
         "$text": "5j",
         "$type": 99
       },
+      "_negative": true,
       "_operator": 48,
       "_real": {
         "$text": "3",
         "$type": 100
-      },
-      "_sign": true
+      }
     },
     "kind": "render",
     "pattern": "complex_pattern",
@@ -153120,12 +153120,12 @@
         "$text": "5j",
         "$type": 99
       },
+      "_negative": true,
       "_operator": 48,
       "_real": {
         "$text": "3",
         "$type": 100
-      },
-      "_sign": true
+      }
     },
     "kind": "render",
     "pattern": "complex_pattern",
@@ -153151,12 +153151,12 @@
         "$text": "5j",
         "$type": 99
       },
+      "_negative": true,
       "_operator": 48,
       "_real": {
         "$type": 101,
         "_integer": "3"
-      },
-      "_sign": true
+      }
     },
     "kind": "render",
     "pattern": "complex_pattern",
@@ -153183,12 +153183,12 @@
         "_imaginary": "j",
         "_integer": "5"
       },
+      "_negative": false,
       "_operator": 49,
       "_real": {
         "$text": "3",
         "$type": 100
-      },
-      "_sign": false
+      }
     },
     "kind": "render",
     "pattern": "complex_pattern",
@@ -153830,12 +153830,12 @@
               "$text": "5j",
               "$type": 99
             },
+            "_negative": true,
             "_operator": 48,
             "_real": {
               "$text": "3",
               "$type": 100
-            },
-            "_sign": true
+            }
           }
         }
       },
@@ -153909,12 +153909,12 @@
               "$text": "5j",
               "$type": 99
             },
+            "_negative": true,
             "_operator": 48,
             "_real": {
               "$text": "3",
               "$type": 100
-            },
-            "_sign": true
+            }
           }
         }
       },
@@ -153979,12 +153979,12 @@
                     "$text": "5j",
                     "$type": 99
                   },
+                  "_negative": true,
                   "_operator": 48,
                   "_real": {
                     "$text": "3",
                     "$type": 100
-                  },
-                  "_sign": true
+                  }
                 }
               }
             },
@@ -208301,7 +208301,7 @@
                           "$text": "x",
                           "$type": 1
                         },
-                        "_format_specifier": {
+                        "_format_spec": {
                           "$type": 258,
                           "_elements": [
                             {
@@ -208361,7 +208361,7 @@
                           "$text": "val",
                           "$type": 1
                         },
-                        "_format_specifier": {
+                        "_format_spec": {
                           "$type": 258,
                           "_elements": [
                             {
@@ -208405,7 +208405,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment)) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment)) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment)) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment)) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment) elements: (escape_sequence_simple) elements: (string_fragment)) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment)) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))))) (newline)))",
     "expectedSourceOut": "\nx = \"a\\nb\\tc\"\ny = 'It\\'s\\ttabbed'\nz = \"bad \\q escape\"\na = f\"{x:>10}\"\nb = f\"pre{val:.2f}post\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -208658,7 +208658,7 @@
                       "$text": "x",
                       "$type": 1
                     },
-                    "_format_specifier": {
+                    "_format_spec": {
                       "$type": 258,
                       "_elements": [
                         {
@@ -208691,7 +208691,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))) (newline))",
     "expectedSourceOut": "a = f\"{x:>10}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -208736,7 +208736,7 @@
                       "$text": "val",
                       "$type": 1
                     },
-                    "_format_specifier": {
+                    "_format_spec": {
                       "$type": 258,
                       "_elements": [
                         {
@@ -208778,7 +208778,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))))) (newline))",
     "expectedSourceOut": "b = f\"pre{val:.2f}post\"\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -209020,7 +209020,7 @@
                     "$text": "x",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -209052,7 +209052,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))))",
     "expectedSourceOut": "a = f\"{x:>10}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -209095,7 +209095,7 @@
                     "$text": "val",
                     "$type": 1
                   },
-                  "_format_specifier": {
+                  "_format_spec": {
                     "$type": 258,
                     "_elements": [
                       {
@@ -209136,7 +209136,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end)))))",
     "expectedSourceOut": "b = f\"pre{val:.2f}post\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -209356,7 +209356,7 @@
                 "$text": "x",
                 "$type": 1
               },
-              "_format_specifier": {
+              "_format_spec": {
                 "$type": 258,
                 "_elements": [
                   {
@@ -209386,7 +209386,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))))",
     "expectedSourceOut": "a = f\"{x:>10}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -209425,7 +209425,7 @@
                 "$text": "val",
                 "$type": 1
               },
-              "_format_specifier": {
+              "_format_spec": {
                 "$type": 258,
                 "_elements": [
                   {
@@ -209464,7 +209464,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))))",
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))))",
     "expectedSourceOut": "b = f\"pre{val:.2f}post\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -209673,7 +209673,7 @@
               "$text": "x",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -209702,7 +209702,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))",
     "expectedSourceOut": "a = f\"{x:>10}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -209739,7 +209739,7 @@
               "$text": "val",
               "$type": 1
             },
-            "_format_specifier": {
+            "_format_spec": {
               "$type": 258,
               "_elements": [
                 {
@@ -209777,7 +209777,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end)))",
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end)))",
     "expectedSourceOut": "b = f\"pre{val:.2f}post\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -209959,7 +209959,7 @@
             "$text": "x",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -209987,7 +209987,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) string_end: (string_end))",
     "expectedSourceOut": "f\"{x:>10}\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -210018,7 +210018,7 @@
             "$text": "val",
             "$type": 1
           },
-          "_format_specifier": {
+          "_format_spec": {
             "$type": 258,
             "_elements": [
               {
@@ -210055,7 +210055,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))",
+    "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) string_end: (string_end))",
     "expectedSourceOut": "f\"pre{val:.2f}post\"",
     "grammar": "python",
     "kind": "roundtrip",
@@ -210074,7 +210074,7 @@
         "$text": "x",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -210090,7 +210090,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{x:>10}",
     "grammar": "python",
     "kind": "roundtrip",
@@ -210109,7 +210109,7 @@
         "$text": "val",
         "$type": 1
       },
-      "_format_specifier": {
+      "_format_spec": {
         "$type": 258,
         "_elements": [
           {
@@ -210125,7 +210125,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text)))",
+    "expectedReparseTree": "(interpolation expression: (identifier) format_spec: (format_specifier elements: (format_specifier_text)))",
     "expectedSourceOut": "{val:.2f}",
     "grammar": "python",
     "kind": "roundtrip",

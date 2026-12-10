@@ -99,8 +99,9 @@
 (property_signature (accessibility_modifier "protected")) @declaration.member.field.signature.protected
 (property_signature (accessibility_modifier "public")) @declaration.member.field.signature.public
 (public_field_definition_plain) @declaration.member.field
-(public_field_definition_plain "?" @optional)
-(public_field_definition_plain "!" @definite)
+(public_field_definition_plain declare: _ @ambient)
+(public_field_definition_plain "?") @declaration.member.field.optional
+(public_field_definition_plain "!") @declaration.member.field.definite
 (public_field_definition_plain name: (private_property_identifier) @name @privateName)
 (public_field_definition_plain name: (computed_property_name) @name @computed)
 (public_field_definition_plain (accessibility_modifier "private")) @declaration.member.field.private
@@ -250,6 +251,7 @@
 (throw_statement) @statement.throw
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
+(import_statement import_attribute: (_) @attributes)
 (import_statement module_specifier: (import_statement_clause_from source: (_) @source))
 (import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
 (export_statement) @statement.export
@@ -294,6 +296,7 @@
 (extends_type_clause) @clause.extends.type
 (implements_clause) @clause.implements
 (export_clause) @clause.export
+(export_clause (export_specifiers item: (_) @specifiers))
 (import_clause) @clause.import.names
 (import_clause [(namespace_import) (named_imports)] @specifiers)
 (import_clause (import_clause_default_import (identifier) @default))
@@ -304,8 +307,10 @@
 (import_specifier_name type_keyword: "type" @typeOnly)
 (import_specifier_as type_keyword: "type" @typeOnly)
 (import_attribute) @clause.import.attribute
+(import_attribute "assert") @clause.import.attribute.legacy
 (import_alias) @statement.import.alias
 (namespace_export) @clause.export.namespace
+(namespace_export (_) @name)
 (export_specifier) @clause.export.specifier
 (export_specifier type_keyword: "type" @typeOnly)
 (mapped_type_clause) @clause.mapped_type
@@ -436,12 +441,14 @@
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (object_pattern) @pattern.object
 (object_assignment_pattern) @pattern.object.assignment
+(object_assignment_pattern left: (_) @name right: (_) @default)
 (pair_pattern) @pattern.object.pair
 (pair_pattern key: (computed_property_name) @key @computed)
 (array_pattern) @pattern.array
 (rest_pattern) @pattern.rest
 (rest_pattern (_) @pattern)
 (assignment_pattern) @pattern.assignment
+(assignment_pattern left: (_) @name right: (_) @default)
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (this_type) @type.receiver
@@ -451,7 +458,7 @@
 ((predefined_type) @type.primitive.boolean (#eq? @type.primitive.boolean "boolean"))
 ((predefined_type) @type.primitive.string (#eq? @type.primitive.string "string"))
 ((predefined_type) @type.primitive.symbol (#eq? @type.primitive.symbol "symbol"))
-((predefined_type) @type.primitive.symbol.unique (#match? @type.primitive.symbol.unique "^unique"))
+((predefined_type) @type.operator.unique (#match? @type.operator.unique "^unique"))
 ((predefined_type) @type.primitive.void (#eq? @type.primitive.void "void"))
 ((predefined_type) @type.primitive.unknown (#eq? @type.primitive.unknown "unknown"))
 ((predefined_type) @type.primitive.never (#eq? @type.primitive.never "never"))
@@ -461,14 +468,16 @@
 (intersection_type) @type.intersection
 (array_type) @type.array
 (tuple_type) @type.tuple
+(tuple_type (tuple_type_members item: (_) @elements))
 (function_type) @type.function
 (constructor_type) @type.function.constructor
 (constructor_type "abstract" @abstract)
 (object_type) @type.object
 (literal_type) @type.literal
 (literal_type (_) @value)
-(lookup_type) @type.lookup
+(lookup_type) @type.indexed_access
 (conditional_type) @type.conditional
+(conditional_type left: (_) @checkType right: (_) @extendsType)
 (infer_type) @type.infer
 (type_query) @type.query
 ((type_query_call_expression_in_type_annotation function: (import) arguments: (arguments . (string) .)) @type.import)
@@ -481,12 +490,12 @@
 (type_query_member_expression_in_type_annotation) @identifier.qualified
 (type_query_member_expression_in_type_annotation object: (_) @qualifier property: (_) @name)
 (type_predicate) @type.predicate
-(readonly_type) @type.readonly
+(readonly_type) @type.operator.readonly
 (optional_type) @type.optional
 (rest_type) @type.rest
 (parenthesized_type) @type.parenthesized
 (template_literal_type) @type.template
-(index_type_query) @type.index_query
+(index_type_query) @type.operator.keyof
 (asserts) @type.predicate.asserts
 
 ; ── literal ────────────────────────────────────────────────────────────────────

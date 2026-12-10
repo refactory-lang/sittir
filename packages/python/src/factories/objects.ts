@@ -5137,22 +5137,27 @@ export function buildComplexPattern<
 ): T.ComplexPattern.Bound;
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
-	const _sign = strictBooleanStorage(config.sign);
+	const _negative = strictBooleanStorage(config.negative);
 	const _real = config.real;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
 	const _imaginary = config.imaginary;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'complex_pattern', { sign: _sign, real: _real, operator: _operator, imaginary: _imaginary });
+		admitChildren(handle, 'complex_pattern', {
+			negative: _negative,
+			real: _real,
+			operator: _operator,
+			imaginary: _imaginary
+		});
 	const node = {
 		$type: TSKindId.ComplexPattern as const,
-		_sign,
+		_negative,
 		_real,
 		_operator,
 		_imaginary,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		sign: objectComplexPattern$sign,
+		negative: objectComplexPattern$negative,
 		real: objectComplexPattern$real,
 		operator: objectComplexPattern$operator,
 		imaginary: objectComplexPattern$imaginary,
@@ -5169,7 +5174,7 @@ export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexP
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		sign: objectComplexPattern$with$sign,
+		negative: objectComplexPattern$with$negative,
 		real: objectComplexPattern$with$real,
 		operator: objectComplexPattern$with$operator,
 		imaginary: objectComplexPattern$with$imaginary,
@@ -5183,9 +5188,9 @@ function buildComplexPattern$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ComplexPattern.Config;
 	switch (setter) {
-		case 'sign':
-			return applySetter(args, (value?: Admit<NonNullable<T.ComplexPattern.Config>['sign']>) =>
-				rebuilt(node, handle, () => buildComplexPattern({ ...config, sign: value }))
+		case 'negative':
+			return applySetter(args, (value?: Admit<NonNullable<T.ComplexPattern.Config>['negative']>) =>
+				rebuilt(node, handle, () => buildComplexPattern({ ...config, negative: value }))
 			);
 		case 'real':
 			return applySetter(args, (value: Admit<T.Integer | T.Float>) =>
@@ -5202,8 +5207,8 @@ function buildComplexPattern$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`complex_pattern has no $with.${setter}`);
 }
-export function objectComplexPattern$sign(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._sign;
+export function objectComplexPattern$negative(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._negative;
 }
 export function objectComplexPattern$real(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_real');
@@ -5214,8 +5219,8 @@ export function objectComplexPattern$operator(this: Held & Readonly<Record<strin
 export function objectComplexPattern$imaginary(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_imaginary');
 }
-export function objectComplexPattern$with$sign(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'sign', args);
+export function objectComplexPattern$with$negative(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'negative', args);
 }
 export function objectComplexPattern$with$real(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'real', args);
@@ -9048,40 +9053,40 @@ export function objectStringContent$with$elements(this: WithMembers, ...args: un
 
 export function buildInterpolation<
 	ExpressionSlot extends T.Interpolation.Config['expression'],
-	TypeConversionSlot extends T.Interpolation.Config['typeConversion'],
-	FormatSpecifierSlot extends T.Interpolation.Config['formatSpecifier']
+	ConversionSlot extends T.Interpolation.Config['conversion'],
+	FormatSpecSlot extends T.Interpolation.Config['formatSpec']
 >(
 	config: RefusingConfig<
 		T.Interpolation.Config,
-		{ expression: ExpressionSlot; typeConversion: TypeConversionSlot; formatSpecifier: FormatSpecifierSlot }
+		{ expression: ExpressionSlot; conversion: ConversionSlot; formatSpec: FormatSpecSlot }
 	>
 ): T.Interpolation.Bound;
 export function buildInterpolation(config: T.Interpolation.Config): T.Interpolation.Bound {
 	currentHandle()?.admit?.(TSKindId.Interpolation, [config]);
 	const _expression = kindIdStorage<NonNullable<T.Interpolation['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'interpolation', {
 			expression: _expression,
 			debug: _debug,
-			typeConversion: _type_conversion,
-			formatSpecifier: _format_specifier
+			conversion: _conversion,
+			formatSpec: _format_spec
 		});
 	const node = {
 		$type: TSKindId.Interpolation as const,
 		_expression,
 		_debug,
-		_type_conversion,
-		_format_specifier,
+		_conversion,
+		_format_spec,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		expression: objectInterpolation$expression,
 		debug: objectInterpolation$debug,
-		typeConversion: objectInterpolation$typeConversion,
-		formatSpecifier: objectInterpolation$formatSpecifier,
+		conversion: objectInterpolation$conversion,
+		formatSpec: objectInterpolation$formatSpec,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9097,8 +9102,8 @@ export function buildInterpolation(config: T.Interpolation.Config): T.Interpolat
 	node.$with = {
 		expression: objectInterpolation$with$expression,
 		debug: objectInterpolation$with$debug,
-		typeConversion: objectInterpolation$with$typeConversion,
-		formatSpecifier: objectInterpolation$with$formatSpecifier,
+		conversion: objectInterpolation$with$conversion,
+		formatSpec: objectInterpolation$with$formatSpec,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9117,13 +9122,13 @@ function buildInterpolation$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<NonNullable<T.Interpolation.Config>['debug']>) =>
 				rebuilt(node, handle, () => buildInterpolation({ ...config, debug: value }))
 			);
-		case 'typeConversion':
+		case 'conversion':
 			return applySetter(args, (value?: Admit<T.TypeConversion>) =>
-				rebuilt(node, handle, () => buildInterpolation({ ...config, typeConversion: value }))
+				rebuilt(node, handle, () => buildInterpolation({ ...config, conversion: value }))
 			);
-		case 'formatSpecifier':
+		case 'formatSpec':
 			return applySetter(args, (value?: Admit<T.FormatSpecifier>) =>
-				rebuilt(node, handle, () => buildInterpolation({ ...config, formatSpecifier: value }))
+				rebuilt(node, handle, () => buildInterpolation({ ...config, formatSpec: value }))
 			);
 	}
 	throw new Error(`interpolation has no $with.${setter}`);
@@ -9134,11 +9139,11 @@ export function objectInterpolation$expression(this: Held & Readonly<Record<stri
 export function objectInterpolation$debug(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._debug;
 }
-export function objectInterpolation$typeConversion(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type_conversion');
+export function objectInterpolation$conversion(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_conversion');
 }
-export function objectInterpolation$formatSpecifier(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_format_specifier');
+export function objectInterpolation$formatSpec(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_format_spec');
 }
 export function objectInterpolation$with$expression(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'expression', args);
@@ -9146,11 +9151,11 @@ export function objectInterpolation$with$expression(this: WithMembers, ...args: 
 export function objectInterpolation$with$debug(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'debug', args);
 }
-export function objectInterpolation$with$typeConversion(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeConversion', args);
+export function objectInterpolation$with$conversion(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'conversion', args);
 }
-export function objectInterpolation$with$formatSpecifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'formatSpecifier', args);
+export function objectInterpolation$with$formatSpec(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'formatSpec', args);
 }
 
 export const buildNotEscapeSequence: TSKindId.NotEscapeSequence = TSKindId.NotEscapeSequence;
@@ -16842,40 +16847,40 @@ export function objectLambdaExpression$with$body(this: WithMembers, ...args: unk
 
 export function buildFormatExpression<
 	ExpressionSlot extends T.FormatExpression.Config['expression'],
-	TypeConversionSlot extends T.FormatExpression.Config['typeConversion'],
-	FormatSpecifierSlot extends T.FormatExpression.Config['formatSpecifier']
+	ConversionSlot extends T.FormatExpression.Config['conversion'],
+	FormatSpecSlot extends T.FormatExpression.Config['formatSpec']
 >(
 	config: RefusingConfig<
 		T.FormatExpression.Config,
-		{ expression: ExpressionSlot; typeConversion: TypeConversionSlot; formatSpecifier: FormatSpecifierSlot }
+		{ expression: ExpressionSlot; conversion: ConversionSlot; formatSpec: FormatSpecSlot }
 	>
 ): T.FormatExpression.Bound;
 export function buildFormatExpression(config: T.FormatExpression.Config): T.FormatExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.FormatExpression, [config]);
 	const _expression = kindIdStorage<NonNullable<T.FormatExpression['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'format_expression', {
 			expression: _expression,
 			debug: _debug,
-			typeConversion: _type_conversion,
-			formatSpecifier: _format_specifier
+			conversion: _conversion,
+			formatSpec: _format_spec
 		});
 	const node = {
 		$type: TSKindId.FormatExpression as const,
 		_expression,
 		_debug,
-		_type_conversion,
-		_format_specifier,
+		_conversion,
+		_format_spec,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		expression: objectFormatExpression$expression,
 		debug: objectFormatExpression$debug,
-		typeConversion: objectFormatExpression$typeConversion,
-		formatSpecifier: objectFormatExpression$formatSpecifier,
+		conversion: objectFormatExpression$conversion,
+		formatSpec: objectFormatExpression$formatSpec,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16891,8 +16896,8 @@ export function buildFormatExpression(config: T.FormatExpression.Config): T.Form
 	node.$with = {
 		expression: objectFormatExpression$with$expression,
 		debug: objectFormatExpression$with$debug,
-		typeConversion: objectFormatExpression$with$typeConversion,
-		formatSpecifier: objectFormatExpression$with$formatSpecifier,
+		conversion: objectFormatExpression$with$conversion,
+		formatSpec: objectFormatExpression$with$formatSpec,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -16911,13 +16916,13 @@ function buildFormatExpression$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (value?: Admit<NonNullable<T.FormatExpression.Config>['debug']>) =>
 				rebuilt(node, handle, () => buildFormatExpression({ ...config, debug: value }))
 			);
-		case 'typeConversion':
+		case 'conversion':
 			return applySetter(args, (value?: Admit<T.TypeConversion>) =>
-				rebuilt(node, handle, () => buildFormatExpression({ ...config, typeConversion: value }))
+				rebuilt(node, handle, () => buildFormatExpression({ ...config, conversion: value }))
 			);
-		case 'formatSpecifier':
+		case 'formatSpec':
 			return applySetter(args, (value?: Admit<T.FormatSpecifier>) =>
-				rebuilt(node, handle, () => buildFormatExpression({ ...config, formatSpecifier: value }))
+				rebuilt(node, handle, () => buildFormatExpression({ ...config, formatSpec: value }))
 			);
 	}
 	throw new Error(`format_expression has no $with.${setter}`);
@@ -16928,11 +16933,11 @@ export function objectFormatExpression$expression(this: Held & Readonly<Record<s
 export function objectFormatExpression$debug(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._debug;
 }
-export function objectFormatExpression$typeConversion(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type_conversion');
+export function objectFormatExpression$conversion(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_conversion');
 }
-export function objectFormatExpression$formatSpecifier(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_format_specifier');
+export function objectFormatExpression$formatSpec(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_format_spec');
 }
 export function objectFormatExpression$with$expression(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'expression', args);
@@ -16940,11 +16945,11 @@ export function objectFormatExpression$with$expression(this: WithMembers, ...arg
 export function objectFormatExpression$with$debug(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'debug', args);
 }
-export function objectFormatExpression$with$typeConversion(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeConversion', args);
+export function objectFormatExpression$with$conversion(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'conversion', args);
 }
-export function objectFormatExpression$with$formatSpecifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'formatSpecifier', args);
+export function objectFormatExpression$with$formatSpec(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'formatSpec', args);
 }
 
 export function buildMethodDeclaration<

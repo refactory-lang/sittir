@@ -1121,19 +1121,19 @@
       ],
       "slots": [
         {
-          "name": "type",
+          "name": "element",
           "route": "slot",
-          "slot": "type",
+          "slot": "element",
           "path": [
             {
               "owner": "array_type",
-              "slot": "type"
+              "slot": "element"
             }
           ]
         }
       ],
       "container": {
-        "slot": "type",
+        "slot": "element",
         "kinds": [
           "primary_type"
         ],
@@ -1531,24 +1531,24 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "name",
           "route": "slot",
-          "slot": "left",
+          "slot": "name",
           "path": [
             {
               "owner": "assignment_pattern",
-              "slot": "left"
+              "slot": "name"
             }
           ]
         },
         {
-          "name": "right",
+          "name": "default",
           "route": "slot",
-          "slot": "right",
+          "slot": "default",
           "path": [
             {
               "owner": "assignment_pattern",
-              "slot": "right"
+              "slot": "default"
             }
           ]
         }
@@ -3740,24 +3740,24 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "checkType",
           "route": "slot",
-          "slot": "left",
+          "slot": "check_type",
           "path": [
             {
               "owner": "conditional_type",
-              "slot": "left"
+              "slot": "check_type"
             }
           ]
         },
         {
-          "name": "right",
+          "name": "extendsType",
           "route": "slot",
-          "slot": "right",
+          "slot": "extends_type",
           "path": [
             {
               "owner": "conditional_type",
-              "slot": "right"
+              "slot": "extends_type"
             }
           ]
         },
@@ -4803,13 +4803,27 @@
       ],
       "slots": [
         {
-          "name": "exportSpecifiers",
-          "route": "slot",
-          "slot": "export_specifiers",
+          "name": "specifiers",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "export_specifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "export_specifiers",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "export_clause",
               "slot": "export_specifiers"
+            },
+            {
+              "owner": "export_specifiers",
+              "slot": "item"
             }
           ]
         }
@@ -7466,6 +7480,31 @@
       "vocab": "clause.import.attribute",
       "read": [
         {
+          "vocab": "clause.import.attribute.legacy",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "assert"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "assert",
+                "slots": {
+                  "203": 0
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "clause.import.attribute",
           "toplevel": true,
           "within": [],
@@ -7767,13 +7806,13 @@
           ]
         },
         {
-          "name": "importAttribute",
+          "name": "attributes",
           "route": "slot",
-          "slot": "import_attribute",
+          "slot": "attributes",
           "path": [
             {
               "owner": "import_statement",
-              "slot": "import_attribute"
+              "slot": "attributes"
             }
           ]
         },
@@ -7979,10 +8018,10 @@
       ]
     },
     "index_type_query": {
-      "vocab": "type.index_query",
+      "vocab": "type.operator.keyof",
       "read": [
         {
-          "vocab": "type.index_query",
+          "vocab": "type.operator.keyof",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8571,10 +8610,10 @@
       }
     },
     "lookup_type": {
-      "vocab": "type.lookup",
+      "vocab": "type.indexed_access",
       "read": [
         {
-          "vocab": "type.lookup",
+          "vocab": "type.indexed_access",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10432,7 +10471,7 @@
       ],
       "slots": [
         {
-          "name": "moduleExportName",
+          "name": "name",
           "route": "slot",
           "slot": "module_export_name",
           "path": [
@@ -11003,7 +11042,7 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "name",
           "route": "slot",
           "slot": "left",
           "path": [
@@ -11014,7 +11053,7 @@
           ]
         },
         {
-          "name": "right",
+          "name": "default",
           "route": "slot",
           "slot": "right",
           "path": [
@@ -12277,6 +12316,56 @@
           ]
         },
         {
+          "vocab": "declaration.member.field.optional",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "?"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "?",
+                "slots": {
+                  "471": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.field.definite",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "!"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "!",
+                "slots": {
+                  "471": 8
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.field",
           "toplevel": true,
           "within": [],
@@ -12295,18 +12384,6 @@
               "slot": "decorator"
             }
           ]
-        },
-        {
-          "name": "declare",
-          "route": "slot",
-          "slot": "declare",
-          "path": [
-            {
-              "owner": "public_field_definition_plain",
-              "slot": "declare"
-            }
-          ],
-          "flag": true
         },
         {
           "name": "static",
@@ -12368,17 +12445,6 @@
           ]
         },
         {
-          "name": "optionality",
-          "route": "slot",
-          "slot": "optionality",
-          "path": [
-            {
-              "owner": "public_field_definition_plain",
-              "slot": "optionality"
-            }
-          ]
-        },
-        {
           "name": "type",
           "route": "slot",
           "slot": "type",
@@ -12401,27 +12467,14 @@
           ]
         },
         {
-          "name": "optional",
+          "name": "ambient",
           "route": "presence",
           "via": [],
-          "token": "?",
+          "token": "declare",
           "path": [
             {
               "owner": "public_field_definition_plain",
-              "slot": "optionality"
-            }
-          ],
-          "flag": true
-        },
-        {
-          "name": "definite",
-          "route": "presence",
-          "via": [],
-          "token": "!",
-          "path": [
-            {
-              "owner": "public_field_definition_plain",
-              "slot": "optionality"
+              "slot": "ambient"
             }
           ],
           "flag": true
@@ -12473,10 +12526,10 @@
       "slots": []
     },
     "readonly_type": {
-      "vocab": "type.readonly",
+      "vocab": "type.operator.readonly",
       "read": [
         {
-          "vocab": "type.readonly",
+          "vocab": "type.operator.readonly",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -14021,13 +14074,27 @@
       ],
       "slots": [
         {
-          "name": "tupleTypeMembers",
-          "route": "slot",
-          "slot": "tuple_type_members",
+          "name": "elements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "tuple_type_members",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "tuple_type_members",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "tuple_type",
               "slot": "tuple_type_members"
+            },
+            {
+              "owner": "tuple_type_members",
+              "slot": "item"
             }
           ]
         }
@@ -14933,7 +15000,7 @@
       "vocab": "type.primitive",
       "read": [
         {
-          "vocab": "type.primitive.symbol",
+          "vocab": "type.operator.unique",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15537,21 +15604,21 @@
       },
       {
         "depth": 2,
-        "paths": 97,
-        "kinds": 136,
+        "paths": 96,
+        "kinds": 134,
         "refinements": 3
       },
       {
         "depth": 3,
-        "paths": 94,
-        "kinds": 88,
+        "paths": 97,
+        "kinds": 90,
         "refinements": 63
       },
       {
         "depth": 4,
-        "paths": 72,
-        "kinds": 31,
-        "refinements": 43
+        "paths": 75,
+        "kinds": 32,
+        "refinements": 46
       },
       {
         "depth": 5,

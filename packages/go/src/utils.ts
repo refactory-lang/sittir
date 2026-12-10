@@ -160,7 +160,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	154: [['expressions', 0, undefined, '_expression']],
 	155: [['type', 0, undefined, '_type']],
 	157: [
-		['type', 0, undefined, '_type'],
+		['name', 0, undefined, '_name'],
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	158: [['typeElems', 0, undefined, '_type_elems']],
@@ -896,19 +896,19 @@ export const structure: StructureTable = Object.freeze({
 	157: {
 		kind: 'generic_type',
 		required: [
-			['_type', 'type'],
+			['_name', 'name'],
 			['_type_arguments', 'typeArguments']
 		],
 		single: [
-			['_type', 'GenericType.type'],
+			['_name', 'GenericType.name'],
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_type', 'GenericType.type', 'buildIdentifier(\u2026)', [1, 225]],
+			['_name', 'GenericType.name', 'buildIdentifier(\u2026)', [1, 225]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [158]]
 		],
 		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [158, 169, 242]]],
-		config: ['type', 'typeArguments']
+		config: ['name', 'typeArguments']
 	},
 	158: {
 		kind: 'type_arguments',

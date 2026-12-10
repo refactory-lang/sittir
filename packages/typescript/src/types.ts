@@ -2979,12 +2979,12 @@ export interface ImportStatement {
 	readonly $type: TSKindId.ImportStatement;
 	readonly _type_keyword: boolean;
 	readonly _module_specifier: ImportStatementClauseFrom | ImportRequireClause | String;
-	readonly _import_attribute?: ImportAttribute;
+	readonly _attributes?: ImportAttribute;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _type_keyword: 'typeKeyword';
 		readonly _module_specifier: 'moduleSpecifier';
-		readonly _import_attribute: 'importAttribute';
+		readonly _attributes: 'attributes';
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
@@ -2994,12 +2994,12 @@ export interface ImportStatement {
 	readonly __slotHints__?: {
 		readonly typeKeyword: SlotHint<NonNullable<T.ImportStatement.Config>['typeKeyword'], true>;
 		readonly moduleSpecifier: SlotHint<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>;
-		readonly importAttribute: SlotHint<T.ImportAttribute, true>;
+		readonly attributes: SlotHint<T.ImportAttribute, true>;
 		readonly terminator: SlotHint<NonNullable<T.ImportStatement.Options>['terminator']>;
 	};
 	readonly typeKeyword: () => boolean;
 	readonly moduleSpecifier: () => ImportStatementClauseFrom | ImportRequireClause | String;
-	readonly importAttribute: () => ImportAttribute | undefined;
+	readonly attributes: () => ImportAttribute | undefined;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 
@@ -4113,14 +4113,14 @@ export interface ObjectPattern {
 
 export interface AssignmentPattern {
 	readonly $type: TSKindId.AssignmentPattern;
-	readonly _left: Pattern;
-	readonly _right: Expression;
+	readonly _name: Pattern;
+	readonly _default: Expression;
 	readonly __slotNames__?: {
-		readonly _left: 'left';
-		readonly _right: 'right';
+		readonly _name: 'name';
+		readonly _default: 'default';
 	};
 	readonly __inputHints__?: {
-		readonly right:
+		readonly default:
 			| KindEnum<
 					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
 					| TSKindId.Undefined
@@ -4133,11 +4133,11 @@ export interface AssignmentPattern {
 			| Expression;
 	};
 	readonly __slotHints__?: {
-		readonly left: SlotHint<T.Pattern>;
-		readonly right: SlotHint<NonNullable<T.AssignmentPattern.Config>['right']>;
+		readonly name: SlotHint<T.Pattern>;
+		readonly default: SlotHint<NonNullable<T.AssignmentPattern.Config>['default']>;
 	};
-	readonly left: () => Pattern;
-	readonly right: () => Expression;
+	readonly name: () => Pattern;
+	readonly default: () => Expression;
 }
 
 export interface ObjectAssignmentPattern {
@@ -6931,18 +6931,18 @@ export interface InferType {
 
 export interface ConditionalType {
 	readonly $type: TSKindId.ConditionalType;
-	readonly _left: Type;
-	readonly _right: Type;
+	readonly _check_type: Type;
+	readonly _extends_type: Type;
 	readonly _consequence: Type;
 	readonly _alternative: Type;
 	readonly __slotNames__?: {
-		readonly _left: 'left';
-		readonly _right: 'right';
+		readonly _check_type: 'checkType';
+		readonly _extends_type: 'extendsType';
 		readonly _consequence: 'consequence';
 		readonly _alternative: 'alternative';
 	};
 	readonly __inputHints__?: {
-		readonly left:
+		readonly check_type:
 			| KindEnum<
 					| 'any'
 					| 'number'
@@ -6970,7 +6970,7 @@ export interface ConditionalType {
 					| TSKindId.ConstKeyword
 			  >
 			| Type;
-		readonly right:
+		readonly extends_type:
 			| KindEnum<
 					| 'any'
 					| 'number'
@@ -7056,13 +7056,13 @@ export interface ConditionalType {
 			| Type;
 	};
 	readonly __slotHints__?: {
-		readonly left: SlotHint<NonNullable<T.ConditionalType.Config>['left']>;
-		readonly right: SlotHint<NonNullable<T.ConditionalType.Config>['right']>;
+		readonly checkType: SlotHint<NonNullable<T.ConditionalType.Config>['checkType']>;
+		readonly extendsType: SlotHint<NonNullable<T.ConditionalType.Config>['extendsType']>;
 		readonly consequence: SlotHint<NonNullable<T.ConditionalType.Config>['consequence']>;
 		readonly alternative: SlotHint<NonNullable<T.ConditionalType.Config>['alternative']>;
 	};
-	readonly left: () => Type;
-	readonly right: () => Type;
+	readonly checkType: () => Type;
+	readonly extendsType: () => Type;
 	readonly consequence: () => Type;
 	readonly alternative: () => Type;
 }
@@ -8112,12 +8112,12 @@ export interface ConstructSignature {
 
 export interface ArrayType {
 	readonly $type: TSKindId.ArrayType;
-	readonly _type: PrimaryType;
+	readonly _element: PrimaryType;
 	readonly __slotNames__?: {
-		readonly _type: 'type';
+		readonly _element: 'element';
 	};
 	readonly __inputHints__?: {
-		readonly type:
+		readonly element:
 			| KindEnum<
 					| 'any'
 					| 'number'
@@ -8147,9 +8147,9 @@ export interface ArrayType {
 			| PrimaryType;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<NonNullable<T.PrimaryType>>;
+		readonly element: SlotHint<NonNullable<T.PrimaryType>>;
 	};
-	readonly type: () => PrimaryType;
+	readonly element: () => PrimaryType;
 }
 
 export interface TupleType {
@@ -10851,26 +10851,26 @@ export interface AbstractMethodSignatureSetter {
 export interface PublicFieldDefinitionPlain {
 	readonly $type: TSKindId.PublicFieldDefinitionPlain;
 	readonly _decorator: readonly Decorator[];
-	readonly _declare: boolean;
+	readonly _ambient: boolean;
 	readonly _accessibility_modifier?: TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword;
 	readonly _static: boolean;
 	readonly _abstract: boolean;
 	readonly _override: boolean;
 	readonly _readonly: boolean;
 	readonly _name: Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly _optionality?: TSKindId.Qmark | TSKindId.Bang;
+	readonly _operator?: TSKindId.Qmark | TSKindId.Bang;
 	readonly _type?: TypeAnnotation;
 	readonly _value?: Expression;
 	readonly __slotNames__?: {
 		readonly _decorator: 'decorators';
-		readonly _declare: 'declare';
+		readonly _ambient: 'ambient';
 		readonly _accessibility_modifier: 'accessibilityModifier';
 		readonly _static: 'static';
 		readonly _abstract: 'abstract';
 		readonly _override: 'override';
 		readonly _readonly: 'readonly';
 		readonly _name: 'name';
-		readonly _optionality: 'optionality';
+		readonly _operator: 'operator';
 		readonly _type: 'type';
 		readonly _value: 'value';
 	};
@@ -10881,7 +10881,7 @@ export interface PublicFieldDefinitionPlain {
 			| DecoratorCallExpression
 			| DecoratorParenthesizedExpression
 		)[];
-		readonly declare?: BaseBooleanKeyword<'declare'>;
+		readonly ambient?: BaseBooleanKeyword<'declare'>;
 		readonly accessibility_modifier?: KindEnum<
 			'public' | 'private' | 'protected',
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
@@ -10890,7 +10890,7 @@ export interface PublicFieldDefinitionPlain {
 		readonly abstract?: BaseBooleanKeyword<'abstract'>;
 		readonly override?: BaseBooleanKeyword<'override'>;
 		readonly readonly?: BaseBooleanKeyword<'readonly'>;
-		readonly optionality?: KindEnum<'?' | '!', TSKindId.Qmark | TSKindId.Bang>;
+		readonly operator?: KindEnum<'?' | '!', TSKindId.Qmark | TSKindId.Bang>;
 		readonly type?: Type | undefined;
 		readonly value?:
 			| KindEnum<
@@ -10921,7 +10921,7 @@ export interface PublicFieldDefinitionPlain {
 			true,
 			true
 		>;
-		readonly declare: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['declare'], true>;
+		readonly ambient: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['ambient'], true>;
 		readonly accessibilityModifier: SlotHint<
 			NonNullable<T.PublicFieldDefinitionPlain.Config>['accessibilityModifier'],
 			true
@@ -10931,7 +10931,7 @@ export interface PublicFieldDefinitionPlain {
 		readonly override: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['override'], true>;
 		readonly readonly: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['readonly'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
-		readonly optionality: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['optionality'], true>;
+		readonly operator: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['operator'], true>;
 		readonly type: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['type'], true>;
 		readonly value: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['value'], true>;
 	};
@@ -10941,7 +10941,7 @@ export interface PublicFieldDefinitionPlain {
 		| DecoratorCallExpression
 		| DecoratorParenthesizedExpression
 	)[];
-	readonly declare: () => boolean;
+	readonly ambient: () => boolean;
 	readonly accessibilityModifier: () =>
 		| TSKindId.PublicKeyword
 		| TSKindId.PrivateKeyword
@@ -10952,7 +10952,7 @@ export interface PublicFieldDefinitionPlain {
 	readonly override: () => boolean;
 	readonly readonly: () => boolean;
 	readonly name: () => Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly optionality: () => TSKindId.Qmark | TSKindId.Bang | undefined;
+	readonly operator: () => TSKindId.Qmark | TSKindId.Bang | undefined;
 	readonly type: () => Type | undefined;
 	readonly value: () => Expression | undefined;
 }
@@ -14745,8 +14745,9 @@ export namespace PublicFieldDefinitionPlain {
 		readonly __optionsHint__?: {
 			readonly accessibilityModifier?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly after?: LayoutKindId;
+			readonly ambient?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly bang?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly before?: LayoutKindId;
-			readonly declareKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly decorator?: {
 				readonly decorator?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
@@ -14754,7 +14755,7 @@ export namespace PublicFieldDefinitionPlain {
 				readonly start?: LayoutKindId;
 			};
 			readonly eq?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly optionality?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly qmark?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -16855,7 +16856,7 @@ export interface ArrayTypeNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	ArrayType.Bound,
-	'type',
+	'element',
 	TSKindId.ArrayType,
 	ArrayType.Parsed,
 	never

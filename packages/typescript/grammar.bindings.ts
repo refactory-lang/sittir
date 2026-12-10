@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "f6b848e5cac0d00dd891329bc9fe3d38340d3c7cf6c9be49a6c134eea069eb05";
+export const hash = "ed9a970ddc324c17a753fd6712b553f8d29cd17d9234f75b79c745af453d836d";
 
 export const renames = {
 	program: "file",
@@ -77,10 +77,12 @@ export const renames = {
 	array_pattern: "list_pattern",
 	predefined_type: "primitive_type",
 	constructor_type: "constructor_function_type",
+	lookup_type: "indexed_access_type",
 	type_query: "query_type",
 	type_predicate: "predicate_type",
+	readonly_type: "readonly_operator_type",
 	template_literal_type: "template_type",
-	index_type_query: "index_query_type",
+	index_type_query: "keyof_operator_type",
 	asserts: "asserts_predicate_type",
 	string: "string_literal",
 	escape_sequence: "escape_string_literal",
@@ -127,8 +129,9 @@ export default grammar(
 			abstract_class_declaration: { "1": field("abstract") },
 			abstract_method_signature_plain: { "3/0": field("generator") },
 			as_expression: { "2": field("type") },
+			assignment_pattern: { "0": field("name"), "2": field("default") },
 			call_expression_member: { "1": field("optional_chain") },
-			export_clause: { "1/0": field("export_specifiers") },
+			conditional_type: { "0": field("check_type"), "2": field("extends_type") },
 			export_specifier: { "0/0": field("type_only") },
 			export_statement_default_from: { "1": field("type_only") },
 			export_statement_equals_export: { "2": field("value") },
@@ -138,6 +141,7 @@ export default grammar(
 			generator_function_declaration: { "2": field("generator") },
 			import_specifier_as: { "0/0": field("type_only") },
 			import_specifier_name: { "0/0": field("type_only") },
+			import_statement: { "3/0": field("attributes") },
 			index_signature_mapped_type_clause: { "2": field("mapped_type_clause") },
 			instantiation_expression: { "0": field("function") },
 			method_definition_plain: { "5/0": field("generator") },
@@ -148,11 +152,11 @@ export default grammar(
 			optional_parameter: { "1": field("optional") },
 			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },
+			public_field_definition_plain: { "1/0/0/0": field("ambient"), "1/0/1/1/0": field("ambient") },
 			satisfies_expression: { "2": field("type") },
 			switch_case: { "1": field("labels"), "3": field("statements") },
 			switch_default: { "2": field("statements") },
 			try_statement: { "2/0": field("handlers") },
-			tuple_type: { "1/0": field("tuple_type_members") },
 			type_parameter: { "3": field("default") },
 			using_declaration: { "0/0/0": field("async"), "0/1": field("disposable") },
 			variable_declarator_definite: { "1": field("definite") },

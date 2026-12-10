@@ -209,7 +209,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly abstractMethodSignaturePlain: Builders['buildAbstractMethodSignaturePlain'];
 	readonly abstractMethodSignatureGetter: Builders['buildAbstractMethodSignatureGetter'];
 	readonly abstractMethodSignatureSetter: Builders['buildAbstractMethodSignatureSetter'];
-	readonly publicFieldDefinitionPlain: Builders['buildPublicFieldDefinitionPlain'];
+	readonly publicFieldDefinitionPlain: Overlay.Routes<Builders>['publicFieldDefinitionPlain'];
 	readonly publicFieldDefinitionAccessor: Builders['buildPublicFieldDefinitionAccessor'];
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
@@ -1229,6 +1229,16 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				)
 			} as const)
 		);
+	const publicFieldDefinitionPlain$qmark: Overlay.Routes<Builders>['publicFieldDefinitionPlain$qmark'] =
+		K.publicFieldDefinitionPlain$qmark($at('buildPublicFieldDefinitionPlain'), TSKindId.Qmark);
+	const publicFieldDefinitionPlain$bang: Overlay.Routes<Builders>['publicFieldDefinitionPlain$bang'] =
+		K.publicFieldDefinitionPlain$bang($at('buildPublicFieldDefinitionPlain'), TSKindId.Bang);
+	const publicFieldDefinitionPlain: Overlay.Routes<Builders>['publicFieldDefinitionPlain'] = Object.freeze(
+		Object.assign(delegate($at('buildPublicFieldDefinitionPlain')), {
+			qmark: publicFieldDefinitionPlain$qmark,
+			bang: publicFieldDefinitionPlain$bang
+		} as const)
+	);
 	const formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'] = $at(
 		'formalParametersElementsReceiver$seated'
 	);
@@ -1417,7 +1427,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		setter: $at('buildMethodDefinitionSetter')
 	} as const);
 	const publicFieldDefinition: Overlay.Routes<Builders>['publicFieldDefinition'] = Object.freeze({
-		plain: $at('buildPublicFieldDefinitionPlain'),
+		plain: publicFieldDefinitionPlain,
 		accessor: $at('buildPublicFieldDefinitionAccessor')
 	} as const);
 	const methodSignature: Overlay.Routes<Builders>['methodSignature'] = Object.freeze({
@@ -1809,7 +1819,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		abstractMethodSignaturePlain: $at('buildAbstractMethodSignaturePlain'),
 		abstractMethodSignatureGetter: $at('buildAbstractMethodSignatureGetter'),
 		abstractMethodSignatureSetter: $at('buildAbstractMethodSignatureSetter'),
-		publicFieldDefinitionPlain: $at('buildPublicFieldDefinitionPlain'),
+		publicFieldDefinitionPlain: publicFieldDefinitionPlain,
 		publicFieldDefinitionAccessor: $at('buildPublicFieldDefinitionAccessor'),
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),

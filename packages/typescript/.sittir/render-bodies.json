@@ -654,7 +654,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "element"
 		},
 		{
 			"kind": "seam",
@@ -870,7 +870,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left",
+			"name": "name",
 			"join": {
 				"previous": false,
 				"next": true
@@ -894,7 +894,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right",
+			"name": "default",
 			"join": {
 				"previous": false,
 				"next": true
@@ -1723,7 +1723,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "check_type"
 		},
 		{
 			"kind": "seam",
@@ -1739,7 +1739,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right",
+			"name": "extends_type",
 			"join": {
 				"previous": false,
 				"next": true
@@ -4536,11 +4536,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "import_attribute",
+					"test": "attributes",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "import_attribute"
+							"name": "attributes"
 						}
 					]
 				}
@@ -7611,19 +7611,19 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "declare",
+					"test": "ambient",
 					"body": [
 						{
 							"kind": "seam",
-							"field": "declare_before"
+							"field": "ambient_before"
 						},
 						{
 							"kind": "slot",
-							"name": "declare"
+							"name": "ambient"
 						},
 						{
 							"kind": "seam",
-							"field": "declare_after"
+							"field": "ambient_after"
 						}
 					]
 				}
@@ -7715,19 +7715,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "optionality",
+					"test": "operator",
 					"body": [
 						{
-							"kind": "seam",
-							"field": "optionality_before"
-						},
-						{
 							"kind": "slot",
-							"name": "optionality"
-						},
-						{
-							"kind": "seam",
-							"field": "optionality_after"
+							"name": "operator"
 						}
 					]
 				}

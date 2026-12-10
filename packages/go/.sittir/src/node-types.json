@@ -1620,7 +1620,7 @@
     "type": "generic_type",
     "named": true,
     "fields": {
-      "type": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [

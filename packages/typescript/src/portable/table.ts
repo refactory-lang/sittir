@@ -1088,30 +1088,24 @@ export const build: PortableBuildTable = {
 					builder: 'exportClause',
 					slots: [
 						{
-							name: 'exportSpecifiers',
+							name: 'specifiers',
 							steps: [
 								{
 									key: 'exportSpecifiers',
 									stored: '_export_specifiers',
+									builder: 'exportSpecifiers',
 									optional: true
+								},
+								{
+									key: 'items'
 								}
 							],
 							multiple: false,
 							list: true,
 							seats: [
 								{
-									at: [192, 'exportSpecifiers'],
-									kinds: []
-								},
-								{
 									at: [381, 'items'],
 									kinds: [193],
-									within: [
-										{
-											builder: 'exportSpecifiers',
-											key: 'items'
-										}
-									],
 									many: true
 								}
 							]
@@ -1131,7 +1125,7 @@ export const build: PortableBuildTable = {
 					builder: 'namespaceExport',
 					slots: [
 						{
-							name: 'moduleExportName',
+							name: 'name',
 							steps: [
 								{
 									key: 'moduleExportName'
@@ -1162,7 +1156,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['moduleExportName']
+							required: ['name']
 						}
 					]
 				}
@@ -1448,6 +1442,51 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['object', 'operator']
+						}
+					]
+				}
+			]
+		},
+		'clause.import.attribute.legacy': {
+			root: true,
+			arms: [
+				{
+					kind: 203,
+					builder: 'importAttribute',
+					slots: [
+						{
+							name: 'object',
+							steps: [
+								{
+									key: 'object',
+									stored: '_object'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [203, 'object'],
+									kinds: [237]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator'
+								}
+							],
+							kind: 11
+						}
+					],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['object']
 						}
 					]
 				}
@@ -3994,27 +4033,6 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'optionality',
-							steps: [
-								{
-									key: 'optionality',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [471, 'optionality'],
-									kinds: [95, 120],
-									tokens: {
-										'!': 95,
-										'?': 120
-									}
-								}
-							]
-						},
-						{
 							name: 'type',
 							steps: [
 								{
@@ -4111,20 +4129,6 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {
-						declare: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'declare',
-											optional: true
-										}
-									],
-									kind: 29,
-									presence: true
-								}
-							]
-						},
 						static: {
 							presets: [
 								{
@@ -4181,29 +4185,17 @@ export const build: PortableBuildTable = {
 								}
 							]
 						},
-						optional: {
+						ambient: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'optionality',
+											key: 'ambient',
 											optional: true
 										}
 									],
-									kind: 120
-								}
-							]
-						},
-						definite: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'optionality',
-											optional: true
-										}
-									],
-									kind: 95
+									kind: 29,
+									presence: true
 								}
 							]
 						},
@@ -4240,19 +4232,9 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'computed',
-				'privateName',
-				'abstract',
-				'override',
-				'static',
-				'readonly',
-				'declare',
-				'definite',
-				'optional'
-			]
+			flags: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
 		},
-		'declaration.member.field.private': {
+		'declaration.member.field.definite': {
 			root: true,
 			arms: [
 				{
@@ -4356,10 +4338,11 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'optionality',
+							name: 'type',
 							steps: [
 								{
-									key: 'optionality',
+									key: 'type',
+									stored: '_type',
 									optional: true
 								}
 							],
@@ -4367,14 +4350,622 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'optionality'],
-									kinds: [95, 120],
+									at: [471, 'type'],
+									kinds: []
+								},
+								{
+									at: [333, 'type'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
+										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
+									],
+									leaf: 'identifier',
+									texts: [1],
 									tokens: {
-										'!': 95,
-										'?': 120
-									}
+										any: 38,
+										boolean: 40,
+										const: 67,
+										never: 126,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 513,
+										'unique symbol': 124,
+										unknown: 125,
+										void: 78
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
 								}
 							]
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [471, 'value'],
+									kinds: [
+										1, 109, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 233, 234, 235, 236, 237, 241,
+										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
+										278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 402, 403, 404, 417, 418, 422, 423, 424, 425, 426,
+										427, 428, 441, 442
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 442,
+										'new.target': 441,
+										super: 279,
+										this: 278
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 95
+						}
+					],
+					flags: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 50,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 133,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 326,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 29,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			flags: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
+		'declaration.member.field.optional': {
+			root: true,
+			arms: [
+				{
+					kind: 471,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'decorators',
+							steps: [
+								{
+									key: 'decorators',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [471, 'decorators'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [284, 'expression'],
+									kinds: [1, 285, 286, 303],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'decorator',
+											key: 'expression'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [471, 'name'],
+									kinds: [1, 108, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 272, 276, 402, 425, 426],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'108': 'content'
+									}
+								},
+								{
+									at: [296, 'expression'],
+									kinds: [
+										1, 109, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 233, 234, 235, 236, 237, 241,
+										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
+										278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 402, 403, 404, 417, 418, 422, 423, 424, 425, 426,
+										427, 428, 441, 442
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 442,
+										'new.target': 441,
+										super: 279,
+										this: 278
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [471, 'type'],
+									kinds: []
+								},
+								{
+									at: [333, 'type'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
+										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 67,
+										never: 126,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 513,
+										'unique symbol': 124,
+										unknown: 125,
+										void: 78
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [471, 'value'],
+									kinds: [
+										1, 109, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 233, 234, 235, 236, 237, 241,
+										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
+										278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 402, 403, 404, 417, 418, 422, 423, 424, 425, 426,
+										427, 428, 441, 442
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 442,
+										'new.target': 441,
+										super: 279,
+										this: 278
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 120
+						}
+					],
+					flags: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 50,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 133,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 326,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 36,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 29,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			flags: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
+		'declaration.member.field.private': {
+			root: true,
+			arms: [
+				{
+					kind: 471,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'decorators',
+							steps: [
+								{
+									key: 'decorators',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [471, 'decorators'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [284, 'expression'],
+									kinds: [1, 285, 286, 303],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'decorator',
+											key: 'expression'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [471, 'name'],
+									kinds: [1, 108, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 272, 276, 402, 425, 426],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'108': 'content'
+									}
+								},
+								{
+									at: [296, 'expression'],
+									kinds: [
+										1, 109, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 233, 234, 235, 236, 237, 241,
+										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
+										278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 402, 403, 404, 417, 418, 422, 423, 424, 425, 426,
+										427, 428, 441, 442
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 442,
+										'new.target': 441,
+										super: 279,
+										this: 278
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						},
 						{
 							name: 'type',
@@ -4483,20 +5074,6 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {
-						declare: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'declare',
-											optional: true
-										}
-									],
-									kind: 29,
-									presence: true
-								}
-							]
-						},
 						static: {
 							presets: [
 								{
@@ -4553,29 +5130,17 @@ export const build: PortableBuildTable = {
 								}
 							]
 						},
-						optional: {
+						ambient: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'optionality',
+											key: 'ambient',
 											optional: true
 										}
 									],
-									kind: 120
-								}
-							]
-						},
-						definite: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'optionality',
-											optional: true
-										}
-									],
-									kind: 95
+									kind: 29,
+									presence: true
 								}
 							]
 						},
@@ -4612,17 +5177,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'computed',
-				'privateName',
-				'abstract',
-				'override',
-				'static',
-				'readonly',
-				'declare',
-				'definite',
-				'optional'
-			]
+			flags: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
 		},
 		'declaration.member.field.protected': {
 			root: true,
@@ -4726,27 +5281,6 @@ export const build: PortableBuildTable = {
 								true: 'literal.boolean.true',
 								false: 'literal.boolean.false'
 							}
-						},
-						{
-							name: 'optionality',
-							steps: [
-								{
-									key: 'optionality',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [471, 'optionality'],
-									kinds: [95, 120],
-									tokens: {
-										'!': 95,
-										'?': 120
-									}
-								}
-							]
 						},
 						{
 							name: 'type',
@@ -4855,20 +5389,6 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {
-						declare: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'declare',
-											optional: true
-										}
-									],
-									kind: 29,
-									presence: true
-								}
-							]
-						},
 						static: {
 							presets: [
 								{
@@ -4925,29 +5445,17 @@ export const build: PortableBuildTable = {
 								}
 							]
 						},
-						optional: {
+						ambient: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'optionality',
+											key: 'ambient',
 											optional: true
 										}
 									],
-									kind: 120
-								}
-							]
-						},
-						definite: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'optionality',
-											optional: true
-										}
-									],
-									kind: 95
+									kind: 29,
+									presence: true
 								}
 							]
 						},
@@ -4984,17 +5492,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'computed',
-				'privateName',
-				'abstract',
-				'override',
-				'static',
-				'readonly',
-				'declare',
-				'definite',
-				'optional'
-			]
+			flags: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
 		},
 		'declaration.member.field.public': {
 			root: true,
@@ -5098,27 +5596,6 @@ export const build: PortableBuildTable = {
 								true: 'literal.boolean.true',
 								false: 'literal.boolean.false'
 							}
-						},
-						{
-							name: 'optionality',
-							steps: [
-								{
-									key: 'optionality',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [471, 'optionality'],
-									kinds: [95, 120],
-									tokens: {
-										'!': 95,
-										'?': 120
-									}
-								}
-							]
 						},
 						{
 							name: 'type',
@@ -5227,20 +5704,6 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {
-						declare: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'declare',
-											optional: true
-										}
-									],
-									kind: 29,
-									presence: true
-								}
-							]
-						},
 						static: {
 							presets: [
 								{
@@ -5297,29 +5760,17 @@ export const build: PortableBuildTable = {
 								}
 							]
 						},
-						optional: {
+						ambient: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'optionality',
+											key: 'ambient',
 											optional: true
 										}
 									],
-									kind: 120
-								}
-							]
-						},
-						definite: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'optionality',
-											optional: true
-										}
-									],
-									kind: 95
+									kind: 29,
+									presence: true
 								}
 							]
 						},
@@ -5356,17 +5807,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'computed',
-				'privateName',
-				'abstract',
-				'override',
-				'static',
-				'readonly',
-				'declare',
-				'definite',
-				'optional'
-			]
+			flags: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
 		},
 		'declaration.member.field.signature': {
 			root: true,
@@ -5580,17 +6021,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'override',
-				'static',
-				'readonly',
-				'optional',
-				'computed',
-				'privateName',
-				'abstract',
-				'declare',
-				'definite'
-			]
+			flags: ['override', 'static', 'readonly', 'optional', 'computed', 'privateName', 'abstract', 'ambient']
 		},
 		'declaration.member.field.signature.private': {
 			root: true,
@@ -5814,17 +6245,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'override',
-				'static',
-				'readonly',
-				'optional',
-				'computed',
-				'privateName',
-				'abstract',
-				'declare',
-				'definite'
-			]
+			flags: ['override', 'static', 'readonly', 'optional', 'computed', 'privateName', 'abstract', 'ambient']
 		},
 		'declaration.member.field.signature.protected': {
 			root: true,
@@ -6048,17 +6469,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'override',
-				'static',
-				'readonly',
-				'optional',
-				'computed',
-				'privateName',
-				'abstract',
-				'declare',
-				'definite'
-			]
+			flags: ['override', 'static', 'readonly', 'optional', 'computed', 'privateName', 'abstract', 'ambient']
 		},
 		'declaration.member.field.signature.public': {
 			root: true,
@@ -6282,17 +6693,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'override',
-				'static',
-				'readonly',
-				'optional',
-				'computed',
-				'privateName',
-				'abstract',
-				'declare',
-				'definite'
-			]
+			flags: ['override', 'static', 'readonly', 'optional', 'computed', 'privateName', 'abstract', 'ambient']
 		},
 		'declaration.member.method': {
 			root: true,
@@ -11625,7 +12026,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.getter': {
 			root: true,
@@ -11929,7 +12330,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.getter.private': {
 			root: true,
@@ -12243,7 +12644,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.getter.protected': {
 			root: true,
@@ -12557,7 +12958,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.getter.public': {
 			root: true,
@@ -12871,7 +13272,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.private': {
 			root: true,
@@ -13144,7 +13545,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.protected': {
 			root: true,
@@ -13417,7 +13818,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.public': {
 			root: true,
@@ -13690,7 +14091,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.setter': {
 			root: true,
@@ -13945,7 +14346,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.setter.private': {
 			root: true,
@@ -14210,7 +14611,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.setter.protected': {
 			root: true,
@@ -14475,7 +14876,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.setter.public': {
 			root: true,
@@ -14740,7 +15141,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract': {
 			root: true,
@@ -15014,7 +15415,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.getter': {
 			root: true,
@@ -15205,7 +15606,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.getter.private': {
 			root: true,
@@ -15406,7 +15807,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.getter.protected': {
 			root: true,
@@ -15607,7 +16008,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.getter.public': {
 			root: true,
@@ -15808,7 +16209,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.setter': {
 			root: true,
@@ -15950,7 +16351,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.setter.private': {
 			root: true,
@@ -16102,7 +16503,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.setter.protected': {
 			root: true,
@@ -16254,7 +16655,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.abstract.setter.public': {
 			root: true,
@@ -16406,7 +16807,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.getter': {
 			root: true,
@@ -16611,7 +17012,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.getter.private': {
 			root: true,
@@ -16826,7 +17227,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.getter.protected': {
 			root: true,
@@ -17041,7 +17442,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.getter.public': {
 			root: true,
@@ -17256,7 +17657,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.setter': {
 			root: true,
@@ -17412,7 +17813,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.setter.private': {
 			root: true,
@@ -17578,7 +17979,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.setter.protected': {
 			root: true,
@@ -17744,7 +18145,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.property.signature.setter.public': {
 			root: true,
@@ -17910,7 +18311,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['computed', 'privateName', 'override', 'static', 'definite']
+			flags: ['computed', 'privateName', 'override', 'static']
 		},
 		'declaration.member.signature.call': {
 			root: true,
@@ -34743,8 +35144,8 @@ export const build: PortableBuildTable = {
 						[342, 'type'],
 						[344, 'type'],
 						[348, 'type'],
-						[349, 'left'],
-						[349, 'right'],
+						[349, 'checkType'],
+						[349, 'extendsType'],
 						[349, 'consequence'],
 						[349, 'alternative'],
 						[351, 'type'],
@@ -35040,8 +35441,8 @@ export const build: PortableBuildTable = {
 						[344, 'type'],
 						[346, 'type'],
 						[348, 'type'],
-						[349, 'left'],
-						[349, 'right'],
+						[349, 'checkType'],
+						[349, 'extendsType'],
 						[349, 'consequence'],
 						[349, 'alternative'],
 						[350, 'name'],
@@ -35054,7 +35455,7 @@ export const build: PortableBuildTable = {
 						[363, 'type'],
 						[371, 'type'],
 						[372, 'type'],
-						[375, 'type'],
+						[375, 'element'],
 						[377, 'type'],
 						[378, 'left'],
 						[378, 'right'],
@@ -36188,17 +36589,17 @@ export const build: PortableBuildTable = {
 					builder: 'assignmentPattern',
 					slots: [
 						{
-							name: 'left',
+							name: 'name',
 							steps: [
 								{
-									key: 'left'
+									key: 'name'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [239, 'left'],
+									at: [239, 'name'],
 									kinds: [290, 291]
 								},
 								{
@@ -36221,17 +36622,17 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'right',
+							name: 'default',
 							steps: [
 								{
-									key: 'right'
+									key: 'default'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [239, 'right'],
+									at: [239, 'default'],
 									kinds: [
 										1, 109, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -36267,7 +36668,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['left', 'right']
+							required: ['default', 'name']
 						}
 					]
 				}
@@ -36369,14 +36770,13 @@ export const build: PortableBuildTable = {
 					builder: 'objectAssignmentPattern',
 					slots: [
 						{
-							name: 'left',
+							name: 'name',
 							steps: [
 								{
 									key: 'left'
 								}
 							],
 							multiple: false,
-							list: false,
 							seats: [
 								{
 									at: [240, 'left'],
@@ -36392,14 +36792,13 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'right',
+							name: 'default',
 							steps: [
 								{
 									key: 'right'
 								}
 							],
 							multiple: false,
-							list: false,
 							seats: [
 								{
 									at: [240, 'right'],
@@ -36438,7 +36837,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['left', 'right']
+							required: ['default', 'name']
 						}
 					]
 				}
@@ -37858,10 +38257,10 @@ export const build: PortableBuildTable = {
 							reads: [308, 425, 426]
 						},
 						{
-							name: 'importAttribute',
+							name: 'attributes',
 							steps: [
 								{
-									key: 'importAttribute',
+									key: 'attributes',
 									optional: true
 								}
 							],
@@ -37869,7 +38268,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [197, 'importAttribute'],
+									at: [197, 'attributes'],
 									kinds: [203]
 								}
 							]
@@ -40160,17 +40559,17 @@ export const build: PortableBuildTable = {
 					builder: 'arrayType',
 					slots: [
 						{
-							name: 'type',
+							name: 'element',
 							steps: [
 								{
-									key: 'type'
+									key: 'element'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [375, 'type'],
+									at: [375, 'element'],
 									kinds: [
 										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
 										364, 366, 375, 376, 378, 379, 513
@@ -40205,7 +40604,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['type']
+							required: ['element']
 						}
 					]
 				}
@@ -40219,17 +40618,17 @@ export const build: PortableBuildTable = {
 					builder: 'conditionalType',
 					slots: [
 						{
-							name: 'left',
+							name: 'checkType',
 							steps: [
 								{
-									key: 'left'
+									key: 'checkType'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [349, 'left'],
+									at: [349, 'checkType'],
 									kinds: [
 										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
 										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
@@ -40259,17 +40658,17 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'right',
+							name: 'extendsType',
 							steps: [
 								{
-									key: 'right'
+									key: 'extendsType'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [349, 'right'],
+									at: [349, 'extendsType'],
 									kinds: [
 										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
 										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
@@ -40384,7 +40783,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['alternative', 'consequence', 'left', 'right']
+							required: ['alternative', 'checkType', 'consequence', 'extendsType']
 						}
 					]
 				}
@@ -41035,8 +41434,8 @@ export const build: PortableBuildTable = {
 						[342, 'type'],
 						[344, 'type'],
 						[348, 'type'],
-						[349, 'left'],
-						[349, 'right'],
+						[349, 'checkType'],
+						[349, 'extendsType'],
 						[349, 'consequence'],
 						[349, 'alternative'],
 						[351, 'type'],
@@ -41060,28 +41459,68 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.index_query': {
+		'type.indexed_access': {
 			root: true,
 			arms: [
 				{
-					kind: 358,
-					builder: 'indexTypeQuery',
+					kind: 359,
+					builder: 'lookupType',
 					slots: [
 						{
-							name: 'type',
+							name: 'objectType',
 							steps: [
 								{
-									key: 'type'
+									key: 'objectType'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [358, 'type'],
+									at: [359, 'objectType'],
 									kinds: [
 										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
 										364, 366, 375, 376, 378, 379, 513
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 67,
+										never: 126,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 513,
+										'unique symbol': 124,
+										unknown: 125,
+										void: 78
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'indexType',
+							steps: [
+								{
+									key: 'indexType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [359, 'indexType'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
+										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41113,7 +41552,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['type']
+							required: ['indexType', 'objectType']
 						}
 					]
 				}
@@ -41347,104 +41786,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.lookup': {
-			root: true,
-			arms: [
-				{
-					kind: 359,
-					builder: 'lookupType',
-					slots: [
-						{
-							name: 'objectType',
-							steps: [
-								{
-									key: 'objectType'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [359, 'objectType'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
-										364, 366, 375, 376, 378, 379, 513
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 67,
-										never: 126,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 513,
-										'unique symbol': 124,
-										unknown: 125,
-										void: 78
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'indexType',
-							steps: [
-								{
-									key: 'indexType'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [359, 'indexType'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 67,
-										never: 126,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 513,
-										'unique symbol': 124,
-										unknown: 125,
-										void: 78
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['indexType', 'objectType']
-						}
-					]
-				}
-			]
-		},
 		'type.object': {
 			root: true,
 			arms: [
@@ -41530,6 +41871,136 @@ export const build: PortableBuildTable = {
 							required: ['closing', 'opening']
 						}
 					]
+				}
+			]
+		},
+		'type.operator.keyof': {
+			root: true,
+			arms: [
+				{
+					kind: 358,
+					builder: 'indexTypeQuery',
+					slots: [
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [358, 'type'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
+										364, 366, 375, 376, 378, 379, 513
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 67,
+										never: 126,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 513,
+										'unique symbol': 124,
+										unknown: 125,
+										void: 78
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['type']
+						}
+					]
+				}
+			]
+		},
+		'type.operator.readonly': {
+			root: true,
+			arms: [
+				{
+					kind: 377,
+					builder: 'readonlyType',
+					slots: [
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [377, 'type'],
+									kinds: [
+										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
+										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 38,
+										boolean: 40,
+										const: 67,
+										never: 126,
+										number: 39,
+										object: 44,
+										string: 41,
+										symbol: 42,
+										this: 513,
+										'unique symbol': 124,
+										unknown: 125,
+										void: 78
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['type']
+						}
+					]
+				}
+			]
+		},
+		'type.operator.unique': {
+			root: true,
+			arms: [
+				{
+					kind: 124,
+					slots: [],
+					presets: [],
+					flags: {},
+					when: []
 				}
 			]
 		},
@@ -41973,25 +42444,9 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [
-						{
-							text: 'symbol'
-						}
-					]
-				},
-				{
-					kind: 124,
-					slots: [],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							text: 'unique symbol'
-						}
-					]
+					when: []
 				}
-			],
-			flags: ['unique']
+			]
 		},
 		'type.primitive.unchecked': {
 			root: true,
@@ -42069,65 +42524,6 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['expression']
-						}
-					]
-				}
-			]
-		},
-		'type.readonly': {
-			root: true,
-			arms: [
-				{
-					kind: 377,
-					builder: 'readonlyType',
-					slots: [
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'type'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [377, 'type'],
-									kinds: [
-										1, 38, 39, 40, 41, 42, 44, 67, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 366, 375, 376, 377, 378, 379, 380, 513
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										any: 38,
-										boolean: 40,
-										const: 67,
-										never: 126,
-										number: 39,
-										object: 44,
-										string: 41,
-										symbol: 42,
-										this: 513,
-										'unique symbol': 124,
-										unknown: 125,
-										void: 78
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['type']
 						}
 					]
 				}
@@ -42250,21 +42646,21 @@ export const build: PortableBuildTable = {
 					builder: 'tupleType',
 					slots: [
 						{
-							name: 'tupleTypeMembers',
+							name: 'elements',
 							steps: [
 								{
 									key: 'tupleTypeMembers',
 									stored: '_tuple_type_members',
+									builder: 'tupleTypeMembers',
 									optional: true
+								},
+								{
+									key: 'items'
 								}
 							],
 							multiple: false,
 							list: true,
 							seats: [
-								{
-									at: [376, 'tupleTypeMembers'],
-									kinds: []
-								},
 								{
 									at: [390, 'items'],
 									kinds: [
@@ -42292,12 +42688,6 @@ export const build: PortableBuildTable = {
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
 										flags: 'u'
 									},
-									within: [
-										{
-											builder: 'tupleTypeMembers',
-											key: 'items'
-										}
-									],
 									many: true
 								}
 							]
@@ -42431,7 +42821,7 @@ export const build: PortableBuildTable = {
 		'225': ['expression'],
 		'229': ['labels'],
 		'236': ['expression'],
-		'239': ['right'],
+		'239': ['default'],
 		'240': ['right'],
 		'241': ['elements'],
 		'251': ['body'],

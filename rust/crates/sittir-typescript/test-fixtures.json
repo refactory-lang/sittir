@@ -36,7 +36,7 @@
                   "_member": {
                     "$type": 471,
                     "_abstract": false,
-                    "_declare": false,
+                    "_ambient": false,
                     "_decorator": [],
                     "_name": {
                       "$text": "constructor",
@@ -426,7 +426,7 @@
                   "_member": {
                     "$type": 471,
                     "_abstract": false,
-                    "_declare": false,
+                    "_ambient": false,
                     "_decorator": [],
                     "_name": {
                       "$text": "greeting",
@@ -731,7 +731,7 @@
               "_member": {
                 "$type": 471,
                 "_abstract": false,
-                "_declare": false,
+                "_ambient": false,
                 "_decorator": [],
                 "_name": {
                   "$text": "constructor",
@@ -1176,7 +1176,7 @@
               "_member": {
                 "$type": 471,
                 "_abstract": false,
-                "_declare": false,
+                "_ambient": false,
                 "_decorator": [],
                 "_name": {
                   "$text": "greeting",
@@ -1512,7 +1512,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "constructor",
@@ -1618,7 +1618,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "greeting",
@@ -1693,7 +1693,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "constructor",
@@ -1790,7 +1790,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "greeting",
@@ -1855,7 +1855,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "constructor",
@@ -1958,7 +1958,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "greeting",
@@ -2037,7 +2037,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "constructor",
@@ -2075,7 +2075,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "greeting",
@@ -8986,7 +8986,7 @@
                   "_member": {
                     "$type": 471,
                     "_abstract": false,
-                    "_declare": false,
+                    "_ambient": false,
                     "_decorator": [],
                     "_name": {
                       "$text": "findConfiguration",
@@ -9050,7 +9050,7 @@
               "_member": {
                 "$type": 471,
                 "_abstract": false,
-                "_declare": false,
+                "_ambient": false,
                 "_decorator": [],
                 "_name": {
                   "$text": "findConfiguration",
@@ -9110,7 +9110,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "findConfiguration",
@@ -9167,7 +9167,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "findConfiguration",
@@ -9214,7 +9214,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "findConfiguration",
@@ -9257,7 +9257,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "findConfiguration",
@@ -10206,7 +10206,7 @@
                     "$type": 471,
                     "_abstract": false,
                     "_accessibility_modifier": 32,
-                    "_declare": false,
+                    "_ambient": false,
                     "_decorator": [],
                     "_name": {
                       "$text": "id",
@@ -10345,7 +10345,7 @@
                 "$type": 471,
                 "_abstract": false,
                 "_accessibility_modifier": 32,
-                "_declare": false,
+                "_ambient": false,
                 "_decorator": [],
                 "_name": {
                   "$text": "id",
@@ -10790,7 +10790,7 @@
               "$type": 471,
               "_abstract": false,
               "_accessibility_modifier": 32,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "id",
@@ -10846,7 +10846,7 @@
             "$type": 471,
             "_abstract": false,
             "_accessibility_modifier": 32,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "id",
@@ -10892,7 +10892,7 @@
         "$type": 471,
         "_abstract": false,
         "_accessibility_modifier": 32,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "id",
@@ -10934,7 +10934,7 @@
       "$type": 471,
       "_abstract": false,
       "_accessibility_modifier": 32,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "id",
@@ -13446,7 +13446,7 @@
             },
             "_type": {
               "$type": 375,
-              "_type": 39
+              "_element": 39
             }
           },
           "_terminator": 174
@@ -13476,7 +13476,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (as_expression expression: (as_expression expression: (identifier) type: (predefined_type)) type: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (predefined_type))))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (array_type type: (predefined_type))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (as_expression expression: (string_double elements: (string_fragment))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (as_expression expression: (as_expression expression: (identifier) type: (predefined_type)) type: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (predefined_type))))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (satisfies_expression expression: (identifier) type: (array_type element: (predefined_type))) terminator: (automatic_semicolon)) statements: (expression_statement expression: (as_expression expression: (string_double elements: (string_fragment))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nfoo as any as Array<number>\nbar satisfies number[]\n\"foobar\" as const\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -13548,7 +13548,7 @@
         },
         "_type": {
           "$type": 375,
-          "_type": 39
+          "_element": 39
         }
       },
       "_terminator": 174
@@ -13559,7 +13559,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (satisfies_expression expression: (identifier) type: (array_type type: (predefined_type))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(expression_statement expression: (satisfies_expression expression: (identifier) type: (array_type element: (predefined_type))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "bar satisfies number[]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -13805,7 +13805,7 @@
       },
       "_type": {
         "$type": 375,
-        "_type": 39
+        "_element": 39
       }
     },
     "kind": "render",
@@ -13814,7 +13814,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(satisfies_expression expression: (identifier) type: (array_type type: (predefined_type)))",
+    "expectedReparseTree": "(satisfies_expression expression: (identifier) type: (array_type element: (predefined_type)))",
     "expectedSourceOut": "bar satisfies number[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -13828,7 +13828,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": 39
+      "_element": 39
     },
     "kind": "render",
     "pattern": "array_type",
@@ -13836,7 +13836,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (predefined_type))",
+    "expectedReparseTree": "(array_type element: (predefined_type))",
     "expectedSourceOut": "number[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -22292,7 +22292,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$text": "2",
@@ -22314,7 +22314,7 @@
                   "$type": 471,
                   "_abstract": false,
                   "_accessibility_modifier": 32,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$text": "2",
@@ -22345,7 +22345,7 @@
                   "$type": 471,
                   "_abstract": false,
                   "_accessibility_modifier": 32,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$type": 426,
@@ -22356,7 +22356,7 @@
                       }
                     ]
                   },
-                  "_optionality": 120,
+                  "_operator": 120,
                   "_override": false,
                   "_readonly": true,
                   "_static": true,
@@ -22384,7 +22384,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$type": 426,
@@ -22395,7 +22395,7 @@
                       }
                     ]
                   },
-                  "_optionality": 120,
+                  "_operator": 120,
                   "_override": false,
                   "_readonly": true,
                   "_static": true,
@@ -22423,7 +22423,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$type": 426,
@@ -22434,7 +22434,7 @@
                       }
                     ]
                   },
-                  "_optionality": 120,
+                  "_operator": 120,
                   "_override": false,
                   "_readonly": true,
                   "_static": false,
@@ -22496,7 +22496,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "2",
@@ -22518,7 +22518,7 @@
               "$type": 471,
               "_abstract": false,
               "_accessibility_modifier": 32,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "2",
@@ -22549,7 +22549,7 @@
               "$type": 471,
               "_abstract": false,
               "_accessibility_modifier": 32,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$type": 426,
@@ -22560,7 +22560,7 @@
                   }
                 ]
               },
-              "_optionality": 120,
+              "_operator": 120,
               "_override": false,
               "_readonly": true,
               "_static": true,
@@ -22588,7 +22588,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$type": 426,
@@ -22599,7 +22599,7 @@
                   }
                 ]
               },
-              "_optionality": 120,
+              "_operator": 120,
               "_override": false,
               "_readonly": true,
               "_static": true,
@@ -22627,7 +22627,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$type": 426,
@@ -22638,7 +22638,7 @@
                   }
                 ]
               },
-              "_optionality": 120,
+              "_operator": 120,
               "_override": false,
               "_readonly": true,
               "_static": false,
@@ -22696,7 +22696,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "2",
@@ -22718,7 +22718,7 @@
             "$type": 471,
             "_abstract": false,
             "_accessibility_modifier": 32,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "2",
@@ -22749,7 +22749,7 @@
             "$type": 471,
             "_abstract": false,
             "_accessibility_modifier": 32,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$type": 426,
@@ -22760,7 +22760,7 @@
                 }
               ]
             },
-            "_optionality": 120,
+            "_operator": 120,
             "_override": false,
             "_readonly": true,
             "_static": true,
@@ -22788,7 +22788,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$type": 426,
@@ -22799,7 +22799,7 @@
                 }
               ]
             },
-            "_optionality": 120,
+            "_operator": 120,
             "_override": false,
             "_readonly": true,
             "_static": true,
@@ -22827,7 +22827,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$type": 426,
@@ -22838,7 +22838,7 @@
                 }
               ]
             },
-            "_optionality": 120,
+            "_operator": 120,
             "_override": false,
             "_readonly": true,
             "_static": false,
@@ -22886,7 +22886,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "2",
@@ -22926,7 +22926,7 @@
         "$type": 471,
         "_abstract": false,
         "_accessibility_modifier": 32,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "2",
@@ -22975,7 +22975,7 @@
         "$type": 471,
         "_abstract": false,
         "_accessibility_modifier": 32,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$type": 426,
@@ -22986,7 +22986,7 @@
             }
           ]
         },
-        "_optionality": 120,
+        "_operator": 120,
         "_override": false,
         "_readonly": true,
         "_static": true,
@@ -23032,7 +23032,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$type": 426,
@@ -23043,7 +23043,7 @@
             }
           ]
         },
-        "_optionality": 120,
+        "_operator": 120,
         "_override": false,
         "_readonly": true,
         "_static": true,
@@ -23089,7 +23089,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$type": 426,
@@ -23100,7 +23100,7 @@
             }
           ]
         },
-        "_optionality": 120,
+        "_operator": 120,
         "_override": false,
         "_readonly": true,
         "_static": false,
@@ -23144,7 +23144,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "2",
@@ -23180,7 +23180,7 @@
       "$type": 471,
       "_abstract": false,
       "_accessibility_modifier": 32,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "2",
@@ -23225,7 +23225,7 @@
       "$type": 471,
       "_abstract": false,
       "_accessibility_modifier": 32,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$type": 426,
@@ -23236,7 +23236,7 @@
           }
         ]
       },
-      "_optionality": 120,
+      "_operator": 120,
       "_override": false,
       "_readonly": true,
       "_static": true,
@@ -23278,7 +23278,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$type": 426,
@@ -23289,7 +23289,7 @@
           }
         ]
       },
-      "_optionality": 120,
+      "_operator": 120,
       "_override": false,
       "_readonly": true,
       "_static": true,
@@ -23331,7 +23331,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$type": 426,
@@ -23342,7 +23342,7 @@
           }
         ]
       },
-      "_optionality": 120,
+      "_operator": 120,
       "_override": false,
       "_readonly": true,
       "_static": false,
@@ -24281,7 +24281,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [
                     {
                       "$type": 284,
@@ -24311,7 +24311,7 @@
                   "$type": 471,
                   "_abstract": false,
                   "_accessibility_modifier": 32,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [
                     {
                       "$type": 284,
@@ -24368,7 +24368,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [
                     {
                       "$type": 284,
@@ -24387,7 +24387,7 @@
                       }
                     ]
                   },
-                  "_optionality": 120,
+                  "_operator": 120,
                   "_override": false,
                   "_readonly": true,
                   "_static": false,
@@ -24554,7 +24554,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [
                 {
                   "$type": 284,
@@ -24584,7 +24584,7 @@
               "$type": 471,
               "_abstract": false,
               "_accessibility_modifier": 32,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [
                 {
                   "$type": 284,
@@ -24641,7 +24641,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [
                 {
                   "$type": 284,
@@ -24660,7 +24660,7 @@
                   }
                 ]
               },
-              "_optionality": 120,
+              "_operator": 120,
               "_override": false,
               "_readonly": true,
               "_static": false,
@@ -25042,7 +25042,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [
               {
                 "$type": 284,
@@ -25072,7 +25072,7 @@
             "$type": 471,
             "_abstract": false,
             "_accessibility_modifier": 32,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [
               {
                 "$type": 284,
@@ -25129,7 +25129,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [
               {
                 "$type": 284,
@@ -25148,7 +25148,7 @@
                 }
               ]
             },
-            "_optionality": 120,
+            "_operator": 120,
             "_override": false,
             "_readonly": true,
             "_static": false,
@@ -25286,7 +25286,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [
           {
             "$type": 284,
@@ -25334,7 +25334,7 @@
         "$type": 471,
         "_abstract": false,
         "_accessibility_modifier": 32,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [
           {
             "$type": 284,
@@ -25409,7 +25409,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [
           {
             "$type": 284,
@@ -25428,7 +25428,7 @@
             }
           ]
         },
-        "_optionality": 120,
+        "_operator": 120,
         "_override": false,
         "_readonly": true,
         "_static": false,
@@ -25472,7 +25472,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [
         {
           "$type": 284,
@@ -25516,7 +25516,7 @@
       "$type": 471,
       "_abstract": false,
       "_accessibility_modifier": 32,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [
         {
           "$type": 284,
@@ -25587,7 +25587,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [
         {
           "$type": 284,
@@ -25606,7 +25606,7 @@
           }
         ]
       },
-      "_optionality": 120,
+      "_operator": 120,
       "_override": false,
       "_readonly": true,
       "_static": false,
@@ -26463,7 +26463,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$text": "bar",
@@ -26715,7 +26715,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "bar",
@@ -27180,7 +27180,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "bar",
@@ -27383,7 +27383,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "bar",
@@ -27420,7 +27420,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "bar",
@@ -29367,7 +29367,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": true,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$text": "prop",
@@ -29388,13 +29388,13 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$text": "requiredProp",
                     "$type": 1
                   },
-                  "_optionality": 95,
+                  "_operator": 95,
                   "_override": false,
                   "_readonly": false,
                   "_static": false,
@@ -29616,7 +29616,7 @@
             "_member": {
               "$type": 471,
               "_abstract": true,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "prop",
@@ -29637,13 +29637,13 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "requiredProp",
                 "$type": 1
               },
-              "_optionality": 95,
+              "_operator": 95,
               "_override": false,
               "_readonly": false,
               "_static": false,
@@ -29871,7 +29871,7 @@
           "_member": {
             "$type": 471,
             "_abstract": true,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "prop",
@@ -29892,13 +29892,13 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "requiredProp",
               "$type": 1
             },
-            "_optionality": 95,
+            "_operator": 95,
             "_override": false,
             "_readonly": false,
             "_static": false,
@@ -30079,7 +30079,7 @@
       "_member": {
         "$type": 471,
         "_abstract": true,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "prop",
@@ -30118,13 +30118,13 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "requiredProp",
           "$type": 1
         },
-        "_optionality": 95,
+        "_operator": 95,
         "_override": false,
         "_readonly": false,
         "_static": false,
@@ -30269,7 +30269,7 @@
     "input": {
       "$type": 471,
       "_abstract": true,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "prop",
@@ -30304,13 +30304,13 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "requiredProp",
         "$type": 1
       },
-      "_optionality": 95,
+      "_operator": 95,
       "_override": false,
       "_readonly": false,
       "_static": false,
@@ -45576,7 +45576,7 @@
                     "$type": 333,
                     "_type": {
                       "$type": 375,
-                      "_type": {
+                      "_element": {
                         "$text": "T",
                         "$type": 1
                       }
@@ -45642,7 +45642,7 @@
             "$type": 333,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "U",
                 "$type": 1
               }
@@ -45716,7 +45716,7 @@
                   "$type": 333,
                   "_type": {
                     "$type": 375,
-                    "_type": {
+                    "_element": {
                       "$text": "T",
                       "$type": 1
                     }
@@ -45729,7 +45729,7 @@
             "$type": 333,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "U",
                 "$type": 1
               }
@@ -45863,7 +45863,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (string_double elements: (string_fragment)) right: (identifier))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier)) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type type: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier)))))) return_type: (type_annotation type: (array_type type: (identifier))) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type type: (identifier)))))) return_type: (type_annotation type: (array_type type: (identifier))) body: (statement_block statements: (return_statement expression: (array) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (string_double elements: (string_fragment)) right: (identifier))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier)) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type element: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier)))))) return_type: (type_annotation type: (array_type element: (identifier))) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type element: (identifier)))))) return_type: (type_annotation type: (array_type element: (identifier))) body: (statement_block statements: (return_statement expression: (array) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -46074,7 +46074,7 @@
                 "$type": 333,
                 "_type": {
                   "$type": 375,
-                  "_type": {
+                  "_element": {
                     "$text": "T",
                     "$type": 1
                   }
@@ -46140,7 +46140,7 @@
         "$type": 333,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "U",
             "$type": 1
           }
@@ -46179,7 +46179,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type type: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier)))))) return_type: (type_annotation type: (array_type type: (identifier))) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type element: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier)))))) return_type: (type_annotation type: (array_type element: (identifier))) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
     "expectedSourceOut": "function foo<T, U>(a: T[], f: (x: T) => U): U[] {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -46225,7 +46225,7 @@
               "$type": 333,
               "_type": {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$text": "T",
                   "$type": 1
                 }
@@ -46238,7 +46238,7 @@
         "$type": 333,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "U",
             "$type": 1
           }
@@ -46277,7 +46277,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type type: (identifier)))))) return_type: (type_annotation type: (array_type type: (identifier))) body: (statement_block statements: (return_statement expression: (array) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type element: (identifier)))))) return_type: (type_annotation type: (array_type element: (identifier))) body: (statement_block statements: (return_statement expression: (array) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
     "expectedSourceOut": "function foo<T, U>(this: T[]): U[] {\n  return []\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -46513,7 +46513,7 @@
               "$type": 333,
               "_type": {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$text": "T",
                   "$type": 1
                 }
@@ -46581,7 +46581,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type type: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier))))))",
+    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type element: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier))))))",
     "expectedSourceOut": "(a: T[], f: (x: T) => U)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -46653,7 +46653,7 @@
             "$type": 333,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "T",
                 "$type": 1
               }
@@ -46668,7 +46668,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type type: (identifier))))))",
+    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type element: (identifier))))))",
     "expectedSourceOut": "(this: T[])",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -46852,7 +46852,7 @@
             "$type": 333,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "T",
                 "$type": 1
               }
@@ -46919,7 +46919,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type type: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier)))))",
+    "expectedReparseTree": "(formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type element: (identifier)))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (function_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (identifier)))))",
     "expectedSourceOut": "a: T[], f: (x: T) => U",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -47128,7 +47128,7 @@
         "$type": 333,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "T",
             "$type": 1
           }
@@ -47141,7 +47141,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (array_type element: (identifier))))",
     "expectedSourceOut": "a: T[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -47588,7 +47588,7 @@
       "$type": 333,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "T",
           "$type": 1
         }
@@ -47600,7 +47600,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(type_annotation type: (array_type element: (identifier)))",
     "expectedSourceOut": ": T[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -47698,7 +47698,7 @@
       "$type": 333,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "U",
           "$type": 1
         }
@@ -47710,7 +47710,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(type_annotation type: (array_type element: (identifier)))",
     "expectedSourceOut": ": U[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -47726,7 +47726,7 @@
       "$type": 333,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "T",
           "$type": 1
         }
@@ -47738,7 +47738,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(type_annotation type: (array_type element: (identifier)))",
     "expectedSourceOut": ": T[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -47754,7 +47754,7 @@
       "$type": 333,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "U",
           "$type": 1
         }
@@ -47766,7 +47766,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(type_annotation type: (array_type element: (identifier)))",
     "expectedSourceOut": ": U[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48616,7 +48616,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "T",
         "$type": 1
       }
@@ -48627,7 +48627,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "T[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48641,7 +48641,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "U",
         "$type": 1
       }
@@ -48652,7 +48652,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "U[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48666,7 +48666,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "T",
         "$type": 1
       }
@@ -48677,7 +48677,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "T[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48691,7 +48691,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "U",
         "$type": 1
       }
@@ -48702,7 +48702,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "U[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48779,7 +48779,7 @@
           "$type": 333,
           "_type": {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$text": "T",
               "$type": 1
             }
@@ -48793,7 +48793,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type type: (identifier)))))",
+    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type element: (identifier)))))",
     "expectedSourceOut": "this: T[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48814,7 +48814,7 @@
         "$type": 333,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "T",
             "$type": 1
           }
@@ -48827,7 +48827,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(receiver_parameter_declaration name: (this) type: (type_annotation type: (array_type element: (identifier))))",
     "expectedSourceOut": "this: T[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49243,7 +49243,7 @@
                 "_item": [
                   {
                     "$type": 375,
-                    "_type": {
+                    "_element": {
                       "$type": 243,
                       "_name": {
                         "$text": "D",
@@ -49269,7 +49269,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type tuple_type_members: (tuple_type_members item: (identifier))))) arguments: (arguments))) statements: (expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type type: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))))",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments))) statements: (expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))))",
     "expectedSourceOut": "\na.b<[C]>();\na<C.D[]>();\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49332,7 +49332,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type tuple_type_members: (tuple_type_members item: (identifier))))) arguments: (arguments)))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments)))",
     "expectedSourceOut": "a.b<[C]>();",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49364,7 +49364,7 @@
             "_item": [
               {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$type": 243,
                   "_name": {
                     "$text": "D",
@@ -49388,7 +49388,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type type: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments)))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments)))",
     "expectedSourceOut": "a<C.D[]>();",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49447,7 +49447,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type tuple_type_members: (tuple_type_members item: (identifier))))) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments))",
     "expectedSourceOut": "a.b<[C]>()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49477,7 +49477,7 @@
           "_item": [
             {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$type": 243,
                 "_name": {
                   "$text": "D",
@@ -49499,7 +49499,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type type: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))",
     "expectedSourceOut": "a<C.D[]>()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49569,7 +49569,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (types item: (tuple_type tuple_type_members: (tuple_type_members item: (identifier)))))",
+    "expectedReparseTree": "(type_arguments (types item: (tuple_type (tuple_type_members item: (identifier)))))",
     "expectedSourceOut": "<[C]>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49589,7 +49589,7 @@
         "_item": [
           {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$type": 243,
               "_name": {
                 "$text": "D",
@@ -49610,7 +49610,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (types item: (array_type type: (qualified_identifier qualifier: (identifier) name: (identifier)))))",
+    "expectedReparseTree": "(type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier)))))",
     "expectedSourceOut": "<C.D[]>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49647,7 +49647,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (tuple_type tuple_type_members: (tuple_type_members item: (identifier))))",
+    "expectedReparseTree": "(types item: (tuple_type (tuple_type_members item: (identifier))))",
     "expectedSourceOut": "[C]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49665,7 +49665,7 @@
       "_item": [
         {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$type": 243,
             "_name": {
               "$text": "D",
@@ -49685,7 +49685,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (array_type type: (qualified_identifier qualifier: (identifier) name: (identifier))))",
+    "expectedReparseTree": "(types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))",
     "expectedSourceOut": "C.D[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49716,7 +49716,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type tuple_type_members: (tuple_type_members item: (identifier)))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (identifier)))",
     "expectedSourceOut": "[C]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49802,7 +49802,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$type": 243,
         "_name": {
           "$text": "D",
@@ -49820,7 +49820,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (qualified_identifier qualifier: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(array_type element: (qualified_identifier qualifier: (identifier) name: (identifier)))",
     "expectedSourceOut": "C.D[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -61872,7 +61872,7 @@
                 "$type": 333,
                 "_type": {
                   "$type": 375,
-                  "_type": {
+                  "_element": {
                     "$text": "X",
                     "$type": 1
                   }
@@ -61891,7 +61891,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (array_type type: (identifier))))))",
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (array_type element: (identifier))))))",
     "expectedSourceOut": "\nlet x: X[];\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -61916,7 +61916,7 @@
             "$type": 333,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "X",
                 "$type": 1
               }
@@ -61933,7 +61933,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (array_type type: (identifier)))))",
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (array_type element: (identifier)))))",
     "expectedSourceOut": "let x: X[];",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -61955,7 +61955,7 @@
         "$type": 333,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "X",
             "$type": 1
           }
@@ -61968,7 +61968,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (array_type element: (identifier))))",
     "expectedSourceOut": "x: X[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -61984,7 +61984,7 @@
       "$type": 333,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "X",
           "$type": 1
         }
@@ -61996,7 +61996,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(type_annotation type: (array_type element: (identifier)))",
     "expectedSourceOut": ": X[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -62010,7 +62010,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "X",
         "$type": 1
       }
@@ -62021,7 +62021,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "X[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65742,7 +65742,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon)) statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))) statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon)) statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))) statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nexport type { UserType }\nexport type { UserType } from \"./User.js\";\nexport type { A, B, C as D } from 'mymodule';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65785,7 +65785,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "export type { UserType }\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65837,7 +65837,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment))))",
     "expectedSourceOut": "export type { UserType } from \"./User.js\";",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65909,7 +65909,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "export type { A, B, C as D } from 'mymodule';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65947,7 +65947,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)))))",
+    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))))",
     "expectedSourceOut": "{ UserType }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65994,7 +65994,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))",
     "expectedSourceOut": "{ UserType } from \"./User.js\"",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -66061,7 +66061,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ A, B, C as D } from 'mymodule'",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -66096,7 +66096,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier))))",
+    "expectedReparseTree": "(export_clause (export_specifiers item: (export_specifier name: (identifier))))",
     "expectedSourceOut": "{ UserType }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -66131,7 +66131,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier))))",
+    "expectedReparseTree": "(export_clause (export_specifiers item: (export_specifier name: (identifier))))",
     "expectedSourceOut": "{ UserType }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -66186,7 +66186,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier))))",
+    "expectedReparseTree": "(export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier))))",
     "expectedSourceOut": "{ A, B, C as D }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -66836,7 +66836,7 @@
                     "$type": 333,
                     "_type": {
                       "$type": 375,
-                      "_type": {
+                      "_element": {
                         "$text": "ConflictInfo",
                         "$type": 1
                       }
@@ -66937,7 +66937,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type type: (identifier)))) (automatic_semicolon))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) (automatic_semicolon))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type element: (identifier)))) (automatic_semicolon))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) (automatic_semicolon))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\ntype FileMergeData = {\n  document: Doc,\n  headDocument: Doc,\n  baseDocument: Doc,\n  conflicts: ConflictInfo[]\n}\n\ntype ConflictInfo = {\n  start?: LineHandle,\n  middle?: LineHandle,\n  end?: LineHandle\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -67039,7 +67039,7 @@
                 "$type": 333,
                 "_type": {
                   "$type": 375,
-                  "_type": {
+                  "_element": {
                     "$text": "ConflictInfo",
                     "$type": 1
                   }
@@ -67057,7 +67057,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type type: (identifier)))) (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type element: (identifier)))) (automatic_semicolon))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type FileMergeData = {\n  document: Doc,\n  headDocument: Doc,\n  baseDocument: Doc,\n  conflicts: ConflictInfo[]\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -67251,7 +67251,7 @@
               "$type": 333,
               "_type": {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$text": "ConflictInfo",
                   "$type": 1
                 }
@@ -67268,7 +67268,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type type: (identifier)))) (automatic_semicolon)))",
+    "expectedReparseTree": "(object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type element: (identifier)))) (automatic_semicolon)))",
     "expectedSourceOut": "{\n  document: Doc,\n  headDocument: Doc,\n  baseDocument: Doc,\n  conflicts: ConflictInfo[]\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -67451,7 +67451,7 @@
             "$type": 333,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "ConflictInfo",
                 "$type": 1
               }
@@ -67466,7 +67466,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type type: (identifier)))) (automatic_semicolon))",
+    "expectedReparseTree": "(object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (array_type element: (identifier)))) (automatic_semicolon))",
     "expectedSourceOut": "document: Doc,\nheadDocument: Doc,\nbaseDocument: Doc,\nconflicts: ConflictInfo[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -67686,7 +67686,7 @@
         "$type": 333,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "ConflictInfo",
             "$type": 1
           }
@@ -67699,7 +67699,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(property_signature name: (identifier) type: (type_annotation type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(property_signature name: (identifier) type: (type_annotation type: (array_type element: (identifier))))",
     "expectedSourceOut": "conflicts: ConflictInfo[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -67898,7 +67898,7 @@
       "$type": 333,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "ConflictInfo",
           "$type": 1
         }
@@ -67910,7 +67910,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(type_annotation type: (array_type element: (identifier)))",
     "expectedSourceOut": ": ConflictInfo[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -67999,7 +67999,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "ConflictInfo",
         "$type": 1
       }
@@ -68010,7 +68010,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "ConflictInfo[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84386,7 +84386,7 @@
           "_terminator": 174,
           "_value": {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$text": "a",
               "$type": 1
             }
@@ -84403,7 +84403,7 @@
             "$type": 377,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "a",
                 "$type": 1
               }
@@ -84421,9 +84421,9 @@
             "$type": 377,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$text": "a",
                   "$type": 1
                 }
@@ -84440,13 +84440,13 @@
           "_terminator": 174,
           "_value": {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$type": 363,
               "_type": {
                 "$type": 377,
                 "_type": {
                   "$type": 375,
-                  "_type": {
+                  "_element": {
                     "$text": "a",
                     "$type": 1
                   }
@@ -84466,13 +84466,13 @@
             "$type": 377,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$type": 363,
                 "_type": {
                   "$type": 377,
                   "_type": {
                     "$type": 375,
-                    "_type": {
+                    "_element": {
                       "$text": "a",
                       "$type": 1
                     }
@@ -84490,7 +84490,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (array_type type: (identifier)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (array_type type: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (array_type type: (array_type type: (identifier)))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (array_type type: (parenthesized_type type: (readonly_type type: (array_type type: (identifier))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (array_type type: (parenthesized_type type: (readonly_type type: (array_type type: (identifier)))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (array_type element: (identifier)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (array_type element: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (array_type element: (array_type element: (identifier)))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (array_type element: (parenthesized_type type: (readonly_type type: (array_type element: (identifier))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (array_type element: (parenthesized_type type: (readonly_type type: (array_type element: (identifier)))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\ntype t = a[]\ntype t = readonly a[]\ntype t = readonly a[][]\ntype t = (readonly a[])[]\ntype t = readonly (readonly a[])[]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84511,7 +84511,7 @@
       "_terminator": 174,
       "_value": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "a",
           "$type": 1
         }
@@ -84523,7 +84523,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (array_type type: (identifier)) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (array_type element: (identifier)) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = a[]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84546,7 +84546,7 @@
         "$type": 377,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "a",
             "$type": 1
           }
@@ -84559,7 +84559,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (array_type type: (identifier))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (array_type element: (identifier))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = readonly a[]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84582,9 +84582,9 @@
         "$type": 377,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$text": "a",
               "$type": 1
             }
@@ -84598,7 +84598,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (array_type type: (array_type type: (identifier)))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (array_type element: (array_type element: (identifier)))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = readonly a[][]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84619,13 +84619,13 @@
       "_terminator": 174,
       "_value": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$type": 363,
           "_type": {
             "$type": 377,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "a",
                 "$type": 1
               }
@@ -84640,7 +84640,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (array_type type: (parenthesized_type type: (readonly_type type: (array_type type: (identifier))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (array_type element: (parenthesized_type type: (readonly_type type: (array_type element: (identifier))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = (readonly a[])[]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84663,13 +84663,13 @@
         "$type": 377,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$type": 363,
             "_type": {
               "$type": 377,
               "_type": {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$text": "a",
                   "$type": 1
                 }
@@ -84685,7 +84685,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (array_type type: (parenthesized_type type: (readonly_type type: (array_type type: (identifier)))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (array_type element: (parenthesized_type type: (readonly_type type: (array_type element: (identifier)))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = readonly (readonly a[])[]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84699,7 +84699,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "a",
         "$type": 1
       }
@@ -84710,7 +84710,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84724,7 +84724,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "a",
         "$type": 1
       }
@@ -84735,7 +84735,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84749,9 +84749,9 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "a",
           "$type": 1
         }
@@ -84763,7 +84763,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(array_type element: (array_type element: (identifier)))",
     "expectedSourceOut": "a[][]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84777,7 +84777,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "a",
         "$type": 1
       }
@@ -84788,7 +84788,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84802,13 +84802,13 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$type": 363,
         "_type": {
           "$type": 377,
           "_type": {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$text": "a",
               "$type": 1
             }
@@ -84822,7 +84822,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (parenthesized_type type: (readonly_type type: (array_type type: (identifier)))))",
+    "expectedReparseTree": "(array_type element: (parenthesized_type type: (readonly_type type: (array_type element: (identifier)))))",
     "expectedSourceOut": "(readonly a[])[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84836,7 +84836,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "a",
         "$type": 1
       }
@@ -84847,7 +84847,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84861,13 +84861,13 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$type": 363,
         "_type": {
           "$type": 377,
           "_type": {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$text": "a",
               "$type": 1
             }
@@ -84881,7 +84881,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (parenthesized_type type: (readonly_type type: (array_type type: (identifier)))))",
+    "expectedReparseTree": "(array_type element: (parenthesized_type type: (readonly_type type: (array_type element: (identifier)))))",
     "expectedSourceOut": "(readonly a[])[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84895,7 +84895,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "a",
         "$type": 1
       }
@@ -84906,7 +84906,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84922,7 +84922,7 @@
       "$type": 377,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "a",
           "$type": 1
         }
@@ -84934,7 +84934,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(readonly_type type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(readonly_type type: (array_type element: (identifier)))",
     "expectedSourceOut": "readonly a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84950,9 +84950,9 @@
       "$type": 377,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "a",
             "$type": 1
           }
@@ -84965,7 +84965,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(readonly_type type: (array_type type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(readonly_type type: (array_type element: (array_type element: (identifier))))",
     "expectedSourceOut": "readonly a[][]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -84981,7 +84981,7 @@
       "$type": 377,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "a",
           "$type": 1
         }
@@ -84993,7 +84993,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(readonly_type type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(readonly_type type: (array_type element: (identifier)))",
     "expectedSourceOut": "readonly a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85009,13 +85009,13 @@
       "$type": 377,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$type": 363,
           "_type": {
             "$type": 377,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "a",
                 "$type": 1
               }
@@ -85030,7 +85030,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(readonly_type type: (array_type type: (parenthesized_type type: (readonly_type type: (array_type type: (identifier))))))",
+    "expectedReparseTree": "(readonly_type type: (array_type element: (parenthesized_type type: (readonly_type type: (array_type element: (identifier))))))",
     "expectedSourceOut": "readonly (readonly a[])[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85046,7 +85046,7 @@
       "$type": 377,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "a",
           "$type": 1
         }
@@ -85058,7 +85058,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(readonly_type type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(readonly_type type: (array_type element: (identifier)))",
     "expectedSourceOut": "readonly a[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85076,7 +85076,7 @@
         "$type": 377,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "a",
             "$type": 1
           }
@@ -85089,7 +85089,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parenthesized_type type: (readonly_type type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(parenthesized_type type: (readonly_type type: (array_type element: (identifier))))",
     "expectedSourceOut": "(readonly a[])",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85107,7 +85107,7 @@
         "$type": 377,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "a",
             "$type": 1
           }
@@ -85120,7 +85120,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parenthesized_type type: (readonly_type type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(parenthesized_type type: (readonly_type type: (array_type element: (identifier))))",
     "expectedSourceOut": "(readonly a[])",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85224,7 +85224,7 @@
                 "_item": [
                   {
                     "$type": 375,
-                    "_type": {
+                    "_element": {
                       "$text": "A",
                       "$type": 1
                     }
@@ -85350,7 +85350,7 @@
                     "$type": 333,
                     "_type": {
                       "$type": 375,
-                      "_type": {
+                      "_element": {
                         "$text": "C",
                         "$type": 1
                       }
@@ -85369,7 +85369,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (tuple_type) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (union_type left: (identifier) right: (identifier)) item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (tuple_type tuple_type_members: (tuple_type_members item: (array_type type: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier)))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type type: (identifier)))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (tuple_type) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (union_type left: (identifier) right: (identifier)) item: (identifier))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (readonly_type type: (tuple_type (tuple_type_members item: (array_type element: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier)))) terminator: (automatic_semicolon)) (comment_line) statements: (type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type element: (identifier)))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\ntype t = []\ntype t = [A,]\ntype t = [A | B, C]\ntype t = readonly [A[], B.C]\n\n// special optional and rest type syntax\ntype t = [string?, ...B]\n\n// labeled elements\ntype t = [a: A, b?: B, ...c: C[]]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85437,7 +85437,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (identifier))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (identifier))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = [A,]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85487,7 +85487,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (union_type left: (identifier) right: (identifier)) item: (identifier))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (union_type left: (identifier) right: (identifier)) item: (identifier))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = [A | B, C]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85516,7 +85516,7 @@
             "_item": [
               {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$text": "A",
                   "$type": 1
                 }
@@ -85543,7 +85543,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (tuple_type tuple_type_members: (tuple_type_members item: (array_type type: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (readonly_type type: (tuple_type (tuple_type_members item: (array_type element: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = readonly [A[], B.C]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85589,7 +85589,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier)))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier)))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = [string?, ...B]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85655,7 +85655,7 @@
                 "$type": 333,
                 "_type": {
                   "$type": 375,
-                  "_type": {
+                  "_element": {
                     "$text": "C",
                     "$type": 1
                   }
@@ -85672,7 +85672,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type tuple_type_members: (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type type: (identifier)))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (tuple_type (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type element: (identifier)))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type t = [a: A, b?: B, ...c: C[]]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85724,7 +85724,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type tuple_type_members: (tuple_type_members item: (identifier)))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (identifier)))",
     "expectedSourceOut": "[A,]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85766,7 +85766,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type tuple_type_members: (tuple_type_members item: (union_type left: (identifier) right: (identifier)) item: (identifier)))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (union_type left: (identifier) right: (identifier)) item: (identifier)))",
     "expectedSourceOut": "[A | B, C]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85786,7 +85786,7 @@
         "_item": [
           {
             "$type": 375,
-            "_type": {
+            "_element": {
               "$text": "A",
               "$type": 1
             }
@@ -85811,7 +85811,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type tuple_type_members: (tuple_type_members item: (array_type type: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (array_type element: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier))))",
     "expectedSourceOut": "[A[], B.C]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85849,7 +85849,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type tuple_type_members: (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier))))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (optional_type type: (predefined_type)) item: (rest_type type: (identifier))))",
     "expectedSourceOut": "[string?, ...B]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -85908,7 +85908,7 @@
               "$type": 333,
               "_type": {
                 "$type": 375,
-                "_type": {
+                "_element": {
                   "$text": "C",
                   "$type": 1
                 }
@@ -85924,7 +85924,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type tuple_type_members: (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type type: (identifier))))))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type element: (identifier))))))",
     "expectedSourceOut": "[a: A, b?: B, ...c: C[]]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86009,7 +86009,7 @@
       "_item": [
         {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "A",
             "$type": 1
           }
@@ -86033,7 +86033,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type_members item: (array_type type: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(tuple_type_members item: (array_type element: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier)))",
     "expectedSourceOut": "A[], B.C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86125,7 +86125,7 @@
             "$type": 333,
             "_type": {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "C",
                 "$type": 1
               }
@@ -86140,7 +86140,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type type: (identifier)))))",
+    "expectedReparseTree": "(tuple_type_members item: (tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (optional_tuple_parameter name: (identifier) type: (type_annotation type: (identifier))) item: (tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type element: (identifier)))))",
     "expectedSourceOut": "a: A, b?: B, ...c: C[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86191,7 +86191,7 @@
           "_item": [
             {
               "$type": 375,
-              "_type": {
+              "_element": {
                 "$text": "A",
                 "$type": 1
               }
@@ -86217,7 +86217,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(readonly_type type: (tuple_type tuple_type_members: (tuple_type_members item: (array_type type: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier)))))",
+    "expectedReparseTree": "(readonly_type type: (tuple_type (tuple_type_members item: (array_type element: (identifier)) item: (qualified_identifier qualifier: (identifier) name: (identifier)))))",
     "expectedSourceOut": "readonly [A[], B.C]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86231,7 +86231,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "A",
         "$type": 1
       }
@@ -86242,7 +86242,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "A[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86256,7 +86256,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 375,
-      "_type": {
+      "_element": {
         "$text": "C",
         "$type": 1
       }
@@ -86267,7 +86267,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(array_type type: (identifier))",
+    "expectedReparseTree": "(array_type element: (identifier))",
     "expectedSourceOut": "C[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86400,7 +86400,7 @@
         "$type": 333,
         "_type": {
           "$type": 375,
-          "_type": {
+          "_element": {
             "$text": "C",
             "$type": 1
           }
@@ -86413,7 +86413,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type type: (identifier))))",
+    "expectedReparseTree": "(tuple_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (array_type element: (identifier))))",
     "expectedSourceOut": "...c: C[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86479,7 +86479,7 @@
       "$type": 333,
       "_type": {
         "$type": 375,
-        "_type": {
+        "_element": {
           "$text": "C",
           "$type": 1
         }
@@ -86491,7 +86491,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (array_type type: (identifier)))",
+    "expectedReparseTree": "(type_annotation type: (array_type element: (identifier)))",
     "expectedSourceOut": ": C[]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -86769,9 +86769,17 @@
           "_value": {
             "$type": 349,
             "_alternative": 126,
+            "_check_type": {
+              "$text": "B",
+              "$type": 1
+            },
             "_consequence": {
               "$type": 349,
               "_alternative": 126,
+              "_check_type": {
+                "$text": "C",
+                "$type": 1
+              },
               "_consequence": {
                 "$type": 347,
                 "_elements": [
@@ -86798,6 +86806,13 @@
                           ]
                         }
                       },
+                      "_check_type": {
+                        "$type": 361,
+                        "_content": {
+                          "$type": 425,
+                          "_elements": []
+                        }
+                      },
                       "_consequence": {
                         "$type": 361,
                         "_content": {
@@ -86805,14 +86820,7 @@
                           "_elements": []
                         }
                       },
-                      "_left": {
-                        "$type": 361,
-                        "_content": {
-                          "$type": 425,
-                          "_elements": []
-                        }
-                      },
-                      "_right": {
+                      "_extends_type": {
                         "$text": "C",
                         "$type": 1
                       }
@@ -86827,17 +86835,9 @@
                   }
                 ]
               },
-              "_left": {
-                "$text": "C",
-                "$type": 1
-              },
-              "_right": 41
+              "_extends_type": 41
             },
-            "_left": {
-              "$text": "B",
-              "$type": 1
-            },
-            "_right": {
+            "_extends_type": {
               "$text": "C",
               "$type": 1
             }
@@ -86878,6 +86878,10 @@
               "$text": "S",
               "$type": 1
             },
+            "_check_type": {
+              "$text": "S",
+              "$type": 1
+            },
             "_consequence": {
               "$type": 350,
               "_name": {
@@ -86898,11 +86902,7 @@
                 }
               }
             },
-            "_left": {
-              "$text": "S",
-              "$type": 1
-            },
-            "_right": {
+            "_extends_type": {
               "$type": 347,
               "_elements": [
                 {
@@ -86996,15 +86996,15 @@
           "_value": {
             "$type": 349,
             "_alternative": 126,
+            "_check_type": {
+              "$text": "S",
+              "$type": 1
+            },
             "_consequence": {
               "$text": "N",
               "$type": 1
             },
-            "_left": {
-              "$text": "S",
-              "$type": 1
-            },
-            "_right": {
+            "_extends_type": {
               "$type": 347,
               "_elements": [
                 {
@@ -87030,7 +87030,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (lookup_type object_type: (identifier) index_type: (literal_type (number_decimal)))) elements: (string_fragment) elements: (template_type type: (identifier)) elements: (string_fragment) elements: (template_type type: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (string_fragment) elements: (template_type type: (literal_type (string_single elements: (string_fragment)))) elements: (template_type type: (literal_type (number_decimal))) elements: (string_fragment)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type left: (identifier) right: (identifier) consequence: (conditional_type left: (identifier) right: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type left: (literal_type (string_double)) right: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type left: (identifier) right: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (intersection_type left: (literal_type (true)) right: (parenthesized_type type: (union_type left: (literal_type (string_single elements: (string_fragment))) right: (literal_type (false)))))))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type left: (identifier) right: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (lookup_type object_type: (identifier) index_type: (literal_type (number_decimal)))) elements: (string_fragment) elements: (template_type type: (identifier)) elements: (string_fragment) elements: (template_type type: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (string_fragment) elements: (template_type type: (literal_type (string_single elements: (string_fragment)))) elements: (template_type type: (literal_type (number_decimal))) elements: (string_fragment)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type check_type: (identifier) extends_type: (identifier) consequence: (conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon)) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))) statements: (type_alias_declaration name: (identifier) value: (template_literal_type elements: (template_type type: (intersection_type left: (literal_type (true)) right: (parenthesized_type type: (union_type left: (literal_type (string_single elements: (string_fragment))) right: (literal_type (false)))))))) statements: (type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))))",
     "expectedSourceOut": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C ? C extends string ? `${C}${\"\" extends C ? \"\" : \".\"}${B}` : never : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R> : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -87301,9 +87301,17 @@
       "_value": {
         "$type": 349,
         "_alternative": 126,
+        "_check_type": {
+          "$text": "B",
+          "$type": 1
+        },
         "_consequence": {
           "$type": 349,
           "_alternative": 126,
+          "_check_type": {
+            "$text": "C",
+            "$type": 1
+          },
           "_consequence": {
             "$type": 347,
             "_elements": [
@@ -87330,6 +87338,13 @@
                       ]
                     }
                   },
+                  "_check_type": {
+                    "$type": 361,
+                    "_content": {
+                      "$type": 425,
+                      "_elements": []
+                    }
+                  },
                   "_consequence": {
                     "$type": 361,
                     "_content": {
@@ -87337,14 +87352,7 @@
                       "_elements": []
                     }
                   },
-                  "_left": {
-                    "$type": 361,
-                    "_content": {
-                      "$type": 425,
-                      "_elements": []
-                    }
-                  },
-                  "_right": {
+                  "_extends_type": {
                     "$text": "C",
                     "$type": 1
                   }
@@ -87359,17 +87367,9 @@
               }
             ]
           },
-          "_left": {
-            "$text": "C",
-            "$type": 1
-          },
-          "_right": 41
+          "_extends_type": 41
         },
-        "_left": {
-          "$text": "B",
-          "$type": 1
-        },
-        "_right": {
+        "_extends_type": {
           "$text": "C",
           "$type": 1
         }
@@ -87381,7 +87381,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type left: (identifier) right: (identifier) consequence: (conditional_type left: (identifier) right: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type left: (literal_type (string_double)) right: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) value: (conditional_type check_type: (identifier) extends_type: (identifier) consequence: (conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type)) terminator: (automatic_semicolon))",
     "expectedSourceOut": "type A<B, C> = B extends C ? C extends string ? `${C}${\"\" extends C ? \"\" : \".\"}${B}` : never : never\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -87428,6 +87428,10 @@
           "$text": "S",
           "$type": 1
         },
+        "_check_type": {
+          "$text": "S",
+          "$type": 1
+        },
         "_consequence": {
           "$type": 350,
           "_name": {
@@ -87448,11 +87452,7 @@
             }
           }
         },
-        "_left": {
-          "$text": "S",
-          "$type": 1
-        },
-        "_right": {
+        "_extends_type": {
           "$type": 347,
           "_elements": [
             {
@@ -87475,7 +87475,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type left: (identifier) right: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier)))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier)))",
     "expectedSourceOut": "type Trim<S extends string> = S extends `${infer R}` ? Trim<R> : S;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -87582,15 +87582,15 @@
       "_value": {
         "$type": 349,
         "_alternative": 126,
+        "_check_type": {
+          "$text": "S",
+          "$type": 1
+        },
         "_consequence": {
           "$text": "N",
           "$type": 1
         },
-        "_left": {
-          "$text": "S",
-          "$type": 1
-        },
-        "_right": {
+        "_extends_type": {
           "$type": 347,
           "_elements": [
             {
@@ -87614,7 +87614,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type left: (identifier) right: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type)))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (predefined_type))))) value: (conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type)))",
     "expectedSourceOut": "type StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -88313,6 +88313,13 @@
                 ]
               }
             },
+            "_check_type": {
+              "$type": 361,
+              "_content": {
+                "$type": 425,
+                "_elements": []
+              }
+            },
             "_consequence": {
               "$type": 361,
               "_content": {
@@ -88320,14 +88327,7 @@
                 "_elements": []
               }
             },
-            "_left": {
-              "$type": 361,
-              "_content": {
-                "$type": 425,
-                "_elements": []
-              }
-            },
-            "_right": {
+            "_extends_type": {
               "$text": "C",
               "$type": 1
             }
@@ -88348,7 +88348,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type left: (literal_type (string_double)) right: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier)))",
+    "expectedReparseTree": "(template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier)))",
     "expectedSourceOut": "`${C}${\"\" extends C ? \"\" : \".\"}${B}`",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -88739,6 +88739,13 @@
             ]
           }
         },
+        "_check_type": {
+          "$type": 361,
+          "_content": {
+            "$type": 425,
+            "_elements": []
+          }
+        },
         "_consequence": {
           "$type": 361,
           "_content": {
@@ -88746,14 +88753,7 @@
             "_elements": []
           }
         },
-        "_left": {
-          "$type": 361,
-          "_content": {
-            "$type": 425,
-            "_elements": []
-          }
-        },
-        "_right": {
+        "_extends_type": {
           "$text": "C",
           "$type": 1
         }
@@ -88765,7 +88765,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(template_type type: (conditional_type left: (literal_type (string_double)) right: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment)))))",
+    "expectedReparseTree": "(template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment)))))",
     "expectedSourceOut": "${\"\" extends C ? \"\" : \".\"}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89438,9 +89438,17 @@
     "input": {
       "$type": 349,
       "_alternative": 126,
+      "_check_type": {
+        "$text": "B",
+        "$type": 1
+      },
       "_consequence": {
         "$type": 349,
         "_alternative": 126,
+        "_check_type": {
+          "$text": "C",
+          "$type": 1
+        },
         "_consequence": {
           "$type": 347,
           "_elements": [
@@ -89467,6 +89475,13 @@
                     ]
                   }
                 },
+                "_check_type": {
+                  "$type": 361,
+                  "_content": {
+                    "$type": 425,
+                    "_elements": []
+                  }
+                },
                 "_consequence": {
                   "$type": 361,
                   "_content": {
@@ -89474,14 +89489,7 @@
                     "_elements": []
                   }
                 },
-                "_left": {
-                  "$type": 361,
-                  "_content": {
-                    "$type": 425,
-                    "_elements": []
-                  }
-                },
-                "_right": {
+                "_extends_type": {
                   "$text": "C",
                   "$type": 1
                 }
@@ -89496,17 +89504,9 @@
             }
           ]
         },
-        "_left": {
-          "$text": "C",
-          "$type": 1
-        },
-        "_right": 41
+        "_extends_type": 41
       },
-      "_left": {
-        "$text": "B",
-        "$type": 1
-      },
-      "_right": {
+      "_extends_type": {
         "$text": "C",
         "$type": 1
       }
@@ -89517,7 +89517,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(conditional_type left: (identifier) right: (identifier) consequence: (conditional_type left: (identifier) right: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type left: (literal_type (string_double)) right: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type))",
+    "expectedReparseTree": "(conditional_type check_type: (identifier) extends_type: (identifier) consequence: (conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type)) alternative: (predefined_type))",
     "expectedSourceOut": "B extends C ? C extends string ? `${C}${\"\" extends C ? \"\" : \".\"}${B}` : never : never",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89532,6 +89532,10 @@
     "input": {
       "$type": 349,
       "_alternative": 126,
+      "_check_type": {
+        "$text": "C",
+        "$type": 1
+      },
       "_consequence": {
         "$type": 347,
         "_elements": [
@@ -89558,6 +89562,13 @@
                   ]
                 }
               },
+              "_check_type": {
+                "$type": 361,
+                "_content": {
+                  "$type": 425,
+                  "_elements": []
+                }
+              },
               "_consequence": {
                 "$type": 361,
                 "_content": {
@@ -89565,14 +89576,7 @@
                   "_elements": []
                 }
               },
-              "_left": {
-                "$type": 361,
-                "_content": {
-                  "$type": 425,
-                  "_elements": []
-                }
-              },
-              "_right": {
+              "_extends_type": {
                 "$text": "C",
                 "$type": 1
               }
@@ -89587,11 +89591,7 @@
           }
         ]
       },
-      "_left": {
-        "$text": "C",
-        "$type": 1
-      },
-      "_right": 41
+      "_extends_type": 41
     },
     "kind": "render",
     "pattern": "conditional_type",
@@ -89599,7 +89599,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(conditional_type left: (identifier) right: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type left: (literal_type (string_double)) right: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type))",
+    "expectedReparseTree": "(conditional_type check_type: (identifier) extends_type: (predefined_type) consequence: (template_literal_type elements: (template_type type: (identifier)) elements: (template_type type: (conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))) elements: (template_type type: (identifier))) alternative: (predefined_type))",
     "expectedSourceOut": "C extends string ? `${C}${\"\" extends C ? \"\" : \".\"}${B}` : never",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89625,6 +89625,13 @@
           ]
         }
       },
+      "_check_type": {
+        "$type": 361,
+        "_content": {
+          "$type": 425,
+          "_elements": []
+        }
+      },
       "_consequence": {
         "$type": 361,
         "_content": {
@@ -89632,14 +89639,7 @@
           "_elements": []
         }
       },
-      "_left": {
-        "$type": 361,
-        "_content": {
-          "$type": 425,
-          "_elements": []
-        }
-      },
-      "_right": {
+      "_extends_type": {
         "$text": "C",
         "$type": 1
       }
@@ -89650,7 +89650,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(conditional_type left: (literal_type (string_double)) right: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(conditional_type check_type: (literal_type (string_double)) extends_type: (identifier) consequence: (literal_type (string_double)) alternative: (literal_type (string_double elements: (string_fragment))))",
     "expectedSourceOut": "\"\" extends C ? \"\" : \".\"",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89665,6 +89665,10 @@
     "input": {
       "$type": 349,
       "_alternative": {
+        "$text": "S",
+        "$type": 1
+      },
+      "_check_type": {
         "$text": "S",
         "$type": 1
       },
@@ -89688,11 +89692,7 @@
           }
         }
       },
-      "_left": {
-        "$text": "S",
-        "$type": 1
-      },
-      "_right": {
+      "_extends_type": {
         "$type": 347,
         "_elements": [
           {
@@ -89714,7 +89714,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(conditional_type left: (identifier) right: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))",
+    "expectedReparseTree": "(conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier)))) consequence: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) alternative: (identifier))",
     "expectedSourceOut": "S extends `${infer R}` ? Trim<R> : S",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -89729,15 +89729,15 @@
     "input": {
       "$type": 349,
       "_alternative": 126,
+      "_check_type": {
+        "$text": "S",
+        "$type": 1
+      },
       "_consequence": {
         "$text": "N",
         "$type": 1
       },
-      "_left": {
-        "$text": "S",
-        "$type": 1
-      },
-      "_right": {
+      "_extends_type": {
         "$type": 347,
         "_elements": [
           {
@@ -89760,7 +89760,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(conditional_type left: (identifier) right: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))",
+    "expectedReparseTree": "(conditional_type check_type: (identifier) extends_type: (template_literal_type elements: (template_type type: (infer_type name: (identifier) type: (predefined_type)))) consequence: (identifier) alternative: (predefined_type))",
     "expectedSourceOut": "S extends `${infer N extends number}` ? N : never",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -96418,7 +96418,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$text": "colors",
@@ -96518,7 +96518,7 @@
                 "_member": {
                   "$type": 471,
                   "_abstract": false,
-                  "_declare": false,
+                  "_ambient": false,
                   "_decorator": [],
                   "_name": {
                     "$text": "color",
@@ -96586,7 +96586,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type tuple_type_members: (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon)) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (lookup_type object_type: (parenthesized_type type: (type_query expression: (type_query_member_expression object: (this) property: (identifier)))) index_type: (predefined_type))) value: (subscript_expression object: (member_expression object: (this) property: (identifier)) index: (number_decimal))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon)) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (lookup_type object_type: (parenthesized_type type: (type_query expression: (type_query_member_expression object: (this) property: (identifier)))) index_type: (predefined_type))) value: (subscript_expression object: (member_expression object: (this) property: (identifier)) index: (number_decimal))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nclass A {\n  colors: [{\n    color: \"green\",\n    code: \"#E5F8F2\"\n  }]\n  color: (typeof this.colors)[number] = this.colors[0]\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -96608,7 +96608,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "colors",
@@ -96708,7 +96708,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "color",
@@ -96774,7 +96774,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type tuple_type_members: (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon)) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (lookup_type object_type: (parenthesized_type type: (type_query expression: (type_query_member_expression object: (this) property: (identifier)))) index_type: (predefined_type))) value: (subscript_expression object: (member_expression object: (this) property: (identifier)) index: (number_decimal))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon)) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (lookup_type object_type: (parenthesized_type type: (type_query expression: (type_query_member_expression object: (this) property: (identifier)))) index_type: (predefined_type))) value: (subscript_expression object: (member_expression object: (this) property: (identifier)) index: (number_decimal))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class A {\n  colors: [{\n    color: \"green\",\n    code: \"#E5F8F2\"\n  }]\n  color: (typeof this.colors)[number] = this.colors[0]\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -96794,7 +96794,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "colors",
@@ -96894,7 +96894,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "color",
@@ -96953,7 +96953,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type tuple_type_members: (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon)) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (lookup_type object_type: (parenthesized_type type: (type_query expression: (type_query_member_expression object: (this) property: (identifier)))) index_type: (predefined_type))) value: (subscript_expression object: (member_expression object: (this) property: (identifier)) index: (number_decimal))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon)) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (lookup_type object_type: (parenthesized_type type: (type_query expression: (type_query_member_expression object: (this) property: (identifier)))) index_type: (predefined_type))) value: (subscript_expression object: (member_expression object: (this) property: (identifier)) index: (number_decimal))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "{\n  colors: [{\n    color: \"green\",\n    code: \"#E5F8F2\"\n  }]\n  color: (typeof this.colors)[number] = this.colors[0]\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -96970,7 +96970,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "colors",
@@ -97071,7 +97071,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type tuple_type_members: (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "colors: [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -97088,7 +97088,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "color",
@@ -97160,7 +97160,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "colors",
@@ -97259,7 +97259,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type tuple_type_members: (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon)))))))",
+    "expectedReparseTree": "(public_field_definition_plain name: (identifier) type: (type_annotation type: (tuple_type (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon)))))))",
     "expectedSourceOut": "colors: [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -97274,7 +97274,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "color",
@@ -97430,7 +97430,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_annotation type: (tuple_type tuple_type_members: (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))",
+    "expectedReparseTree": "(type_annotation type: (tuple_type (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon))))))",
     "expectedSourceOut": ": [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -97634,7 +97634,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type tuple_type_members: (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon)))))",
+    "expectedReparseTree": "(tuple_type (tuple_type_members item: (object_type members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) item: (property_signature name: (identifier) type: (type_annotation type: (literal_type (string_double elements: (string_fragment))))) (automatic_semicolon)))))",
     "expectedSourceOut": "[{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -98830,7 +98830,7 @@
       "_statements": [
         {
           "$type": 197,
-          "_import_attribute": {
+          "_attributes": {
             "$type": 203,
             "_object": {
               "$type": 237,
@@ -98888,7 +98888,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment))) import_attribute: (import_attribute object: (object properties: (pair key: (identifier) value: (string_single elements: (string_fragment))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment))) attributes: (import_attribute object: (object properties: (pair key: (identifier) value: (string_single elements: (string_fragment))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nimport something from 'foo.css' assert { type: 'css' }\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -98902,7 +98902,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 197,
-      "_import_attribute": {
+      "_attributes": {
         "$type": 203,
         "_object": {
           "$type": 237,
@@ -98958,7 +98958,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment))) import_attribute: (import_attribute object: (object properties: (pair key: (identifier) value: (string_single elements: (string_fragment))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment))) attributes: (import_attribute object: (object properties: (pair key: (identifier) value: (string_single elements: (string_fragment))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "import something from 'foo.css' assert { type: 'css' }\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -100315,7 +100315,7 @@
                   "_member": {
                     "$type": 471,
                     "_abstract": false,
-                    "_declare": false,
+                    "_ambient": false,
                     "_decorator": [],
                     "_name": {
                       "$text": "constructor",
@@ -100705,7 +100705,7 @@
                   "_member": {
                     "$type": 471,
                     "_abstract": false,
-                    "_declare": false,
+                    "_ambient": false,
                     "_decorator": [],
                     "_name": {
                       "$text": "greeting",
@@ -101055,7 +101055,7 @@
               "_member": {
                 "$type": 471,
                 "_abstract": false,
-                "_declare": false,
+                "_ambient": false,
                 "_decorator": [],
                 "_name": {
                   "$text": "constructor",
@@ -101500,7 +101500,7 @@
               "_member": {
                 "$type": 471,
                 "_abstract": false,
-                "_declare": false,
+                "_ambient": false,
                 "_decorator": [],
                 "_name": {
                   "$text": "greeting",
@@ -101881,7 +101881,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "constructor",
@@ -101987,7 +101987,7 @@
             "_member": {
               "$type": 471,
               "_abstract": false,
-              "_declare": false,
+              "_ambient": false,
               "_decorator": [],
               "_name": {
                 "$text": "greeting",
@@ -102062,7 +102062,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "constructor",
@@ -102159,7 +102159,7 @@
           "_member": {
             "$type": 471,
             "_abstract": false,
-            "_declare": false,
+            "_ambient": false,
             "_decorator": [],
             "_name": {
               "$text": "greeting",
@@ -102224,7 +102224,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "constructor",
@@ -102327,7 +102327,7 @@
       "_member": {
         "$type": 471,
         "_abstract": false,
-        "_declare": false,
+        "_ambient": false,
         "_decorator": [],
         "_name": {
           "$text": "greeting",
@@ -102406,7 +102406,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "constructor",
@@ -102444,7 +102444,7 @@
     "input": {
       "$type": 471,
       "_abstract": false,
-      "_declare": false,
+      "_ambient": false,
       "_decorator": [],
       "_name": {
         "$text": "greeting",
@@ -107725,7 +107725,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nexport type { A } from './z.ts';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -107777,7 +107777,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "export type { A } from './z.ts';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -107824,7 +107824,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ A } from './z.ts'",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -107859,7 +107859,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_clause export_specifiers: (export_specifiers item: (export_specifier name: (identifier))))",
+    "expectedReparseTree": "(export_clause (export_specifiers item: (export_specifier name: (identifier))))",
     "expectedSourceOut": "{ A }",
     "grammar": "typescript",
     "kind": "roundtrip",

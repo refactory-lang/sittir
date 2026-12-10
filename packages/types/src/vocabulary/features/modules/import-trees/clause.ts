@@ -6,10 +6,10 @@ export namespace Clause {
 		export interface List<G extends GrammarMap, K extends Under<'clause.import.list'> = 'clause.import.list'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by r
 			readonly $path: K;
-			readonly useClauses?: Slot<
+			readonly items?: Slot<
 				G,
 				K,
-				'useClauses',
+				'items',
 				| V.Identifier.Any<G>
 				| V.Clause.Import.Alias<G>
 				| V.Clause.Import.List.Any<G>

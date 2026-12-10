@@ -2809,7 +2809,7 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "sign",
+            "name": "negative",
             "content": {
               "type": "CHOICE",
               "members": [
@@ -6045,10 +6045,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "type_conversion",
+              "name": "conversion",
               "content": {
                 "type": "SYMBOL",
                 "name": "type_conversion"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             },
             {
@@ -6061,10 +6064,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "format_specifier",
+              "name": "format_spec",
               "content": {
                 "type": "SYMBOL",
                 "name": "format_specifier"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             },
             {

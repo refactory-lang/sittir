@@ -9856,7 +9856,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [390], kinds: [] }
 		},
-		alias: {
+		trait: {
 			exclusive: { types: [], kinds: [252] },
 			unsafe: { types: [], kinds: [384] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
@@ -10800,7 +10800,7 @@ declare module '../types.js' {
 	interface QualifiedType {
 		readonly __slotFlags__?: {
 			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
-			readonly alias: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly trait: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface ArrayType {

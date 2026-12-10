@@ -52,6 +52,7 @@ export interface PortableIds {
 		| TSKindId.ImportSpecifierName
 		| TSKindId.NamespaceImport;
 	'clause.import.attribute': TSKindId.ImportAttribute;
+	'clause.import.attribute.legacy': TSKindId.ImportAttribute;
 	'clause.import.names': TSKindId.ImportClause;
 	'clause.import.namespace': TSKindId.NamespaceImport;
 	'clause.import.require': TSKindId.ImportRequireClause;
@@ -145,6 +146,8 @@ export interface PortableIds {
 	'declaration.member.constructor.public': TSKindId.ConstructorDeclaration;
 	'declaration.member.enum_member': TSKindId.EnumAssignment | TSKindId.EnumBodyElementName;
 	'declaration.member.field': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.definite': TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.optional': TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.private': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.protected': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.public': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
@@ -1135,12 +1138,15 @@ export interface PortableIds {
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
 	'type.import': TSKindId.TypeQueryCallExpression | TSKindId.TypeQueryCallExpressionInTypeAnnotation;
-	'type.index_query': TSKindId.IndexTypeQuery;
+	'type.indexed_access': TSKindId.LookupType;
 	'type.infer': TSKindId.InferType;
 	'type.intersection': TSKindId.IntersectionType;
 	'type.literal': TSKindId.LiteralType;
-	'type.lookup': TSKindId.LookupType;
 	'type.object': TSKindId.ObjectType;
+	'type.operator': TSKindId.IndexTypeQuery | TSKindId.ReadonlyType | TSKindId.Unique;
+	'type.operator.keyof': TSKindId.IndexTypeQuery;
+	'type.operator.readonly': TSKindId.ReadonlyType;
+	'type.operator.unique': TSKindId.Unique;
 	'type.optional': TSKindId.OptionalType;
 	'type.parenthesized': TSKindId.ParenthesizedType;
 	'type.predicate': TSKindId.Asserts | TSKindId.TypePredicate;
@@ -1162,12 +1168,11 @@ export interface PortableIds {
 	'type.primitive.never': TSKindId.NeverKeyword;
 	'type.primitive.object': TSKindId.ObjectKeyword;
 	'type.primitive.string': TSKindId.StringKeyword;
-	'type.primitive.symbol': TSKindId.SymbolKeyword | TSKindId.Unique;
+	'type.primitive.symbol': TSKindId.SymbolKeyword;
 	'type.primitive.unchecked': TSKindId.AnyKeyword;
 	'type.primitive.unknown': TSKindId.UnknownKeyword;
 	'type.primitive.void': TSKindId.VoidKeyword;
 	'type.query': TSKindId.TypeQuery;
-	'type.readonly': TSKindId.ReadonlyType;
 	'type.receiver': TSKindId.ThisType;
 	'type.rest': TSKindId.RestType;
 	'type.template': TSKindId.TemplateLiteralType;
@@ -1195,6 +1200,7 @@ export interface PortableTexts {
 	'clause.implements': never;
 	'clause.import': never;
 	'clause.import.attribute': never;
+	'clause.import.attribute.legacy': never;
 	'clause.import.names': never;
 	'clause.import.namespace': never;
 	'clause.import.require': never;
@@ -1216,6 +1222,8 @@ export interface PortableTexts {
 	'declaration.member.constructor.public': never;
 	'declaration.member.enum_member': never;
 	'declaration.member.field': never;
+	'declaration.member.field.definite': never;
+	'declaration.member.field.optional': never;
 	'declaration.member.field.private': never;
 	'declaration.member.field.protected': never;
 	'declaration.member.field.public': never;
@@ -1484,12 +1492,15 @@ export interface PortableTexts {
 	'type.generic': never;
 	'type.identifier': 'default' | 'super' | 'this';
 	'type.import': never;
-	'type.index_query': never;
+	'type.indexed_access': never;
 	'type.infer': never;
 	'type.intersection': never;
 	'type.literal': never;
-	'type.lookup': never;
 	'type.object': never;
+	'type.operator': 'unique symbol';
+	'type.operator.keyof': never;
+	'type.operator.readonly': never;
+	'type.operator.unique': 'unique symbol';
 	'type.optional': never;
 	'type.parenthesized': never;
 	'type.predicate': never;
@@ -1511,12 +1522,11 @@ export interface PortableTexts {
 	'type.primitive.never': 'never';
 	'type.primitive.object': 'object';
 	'type.primitive.string': 'string';
-	'type.primitive.symbol': 'symbol' | 'unique symbol';
+	'type.primitive.symbol': 'symbol';
 	'type.primitive.unchecked': 'any';
 	'type.primitive.unknown': 'unknown';
 	'type.primitive.void': 'void';
 	'type.query': never;
-	'type.readonly': never;
 	'type.receiver': 'this';
 	'type.rest': never;
 	'type.template': never;
@@ -1576,7 +1586,11 @@ export interface PortableKindsAt {
 		readonly require: PortableKindsAt['clause.import.require'];
 		readonly specifier: PortableKindsAt['clause.import.specifier'];
 	};
-	'clause.import.attribute': { readonly $path: 'clause.import.attribute' };
+	'clause.import.attribute': {
+		readonly $path: 'clause.import.attribute';
+		readonly legacy: PortableKindsAt['clause.import.attribute.legacy'];
+	};
+	'clause.import.attribute.legacy': { readonly $path: 'clause.import.attribute.legacy' };
 	'clause.import.names': { readonly $path: 'clause.import.names' };
 	'clause.import.namespace': { readonly $path: 'clause.import.namespace' };
 	'clause.import.require': { readonly $path: 'clause.import.require' };
@@ -1632,11 +1646,15 @@ export interface PortableKindsAt {
 	'declaration.member.enum_member': { readonly $path: 'declaration.member.enum_member' };
 	'declaration.member.field': {
 		readonly $path: 'declaration.member.field';
+		readonly definite: PortableKindsAt['declaration.member.field.definite'];
+		readonly optional: PortableKindsAt['declaration.member.field.optional'];
 		readonly private: PortableKindsAt['declaration.member.field.private'];
 		readonly protected: PortableKindsAt['declaration.member.field.protected'];
 		readonly public: PortableKindsAt['declaration.member.field.public'];
 		readonly signature: PortableKindsAt['declaration.member.field.signature'];
 	};
+	'declaration.member.field.definite': { readonly $path: 'declaration.member.field.definite' };
+	'declaration.member.field.optional': { readonly $path: 'declaration.member.field.optional' };
 	'declaration.member.field.private': { readonly $path: 'declaration.member.field.private' };
 	'declaration.member.field.protected': { readonly $path: 'declaration.member.field.protected' };
 	'declaration.member.field.public': { readonly $path: 'declaration.member.field.public' };
@@ -2261,18 +2279,17 @@ export interface PortableKindsAt {
 		readonly generic: PortableKindsAt['type.generic'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly import: PortableKindsAt['type.import'];
-		readonly index_query: PortableKindsAt['type.index_query'];
+		readonly indexed_access: PortableKindsAt['type.indexed_access'];
 		readonly infer: PortableKindsAt['type.infer'];
 		readonly intersection: PortableKindsAt['type.intersection'];
 		readonly literal: PortableKindsAt['type.literal'];
-		readonly lookup: PortableKindsAt['type.lookup'];
 		readonly object: PortableKindsAt['type.object'];
+		readonly operator: PortableKindsAt['type.operator'];
 		readonly optional: PortableKindsAt['type.optional'];
 		readonly parenthesized: PortableKindsAt['type.parenthesized'];
 		readonly predicate: PortableKindsAt['type.predicate'];
 		readonly primitive: PortableKindsAt['type.primitive'];
 		readonly query: PortableKindsAt['type.query'];
-		readonly readonly: PortableKindsAt['type.readonly'];
 		readonly receiver: PortableKindsAt['type.receiver'];
 		readonly rest: PortableKindsAt['type.rest'];
 		readonly template: PortableKindsAt['type.template'];
@@ -2289,12 +2306,20 @@ export interface PortableKindsAt {
 	'type.generic': { readonly $path: 'type.generic' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.import': { readonly $path: 'type.import' };
-	'type.index_query': { readonly $path: 'type.index_query' };
+	'type.indexed_access': { readonly $path: 'type.indexed_access' };
 	'type.infer': { readonly $path: 'type.infer' };
 	'type.intersection': { readonly $path: 'type.intersection' };
 	'type.literal': { readonly $path: 'type.literal' };
-	'type.lookup': { readonly $path: 'type.lookup' };
 	'type.object': { readonly $path: 'type.object' };
+	'type.operator': {
+		readonly $path: 'type.operator';
+		readonly keyof: PortableKindsAt['type.operator.keyof'];
+		readonly readonly: PortableKindsAt['type.operator.readonly'];
+		readonly unique: PortableKindsAt['type.operator.unique'];
+	};
+	'type.operator.keyof': { readonly $path: 'type.operator.keyof' };
+	'type.operator.readonly': { readonly $path: 'type.operator.readonly' };
+	'type.operator.unique': { readonly $path: 'type.operator.unique' };
 	'type.optional': { readonly $path: 'type.optional' };
 	'type.parenthesized': { readonly $path: 'type.parenthesized' };
 	'type.predicate': { readonly $path: 'type.predicate'; readonly asserts: PortableKindsAt['type.predicate.asserts'] };
@@ -2325,7 +2350,6 @@ export interface PortableKindsAt {
 	'type.primitive.unknown': { readonly $path: 'type.primitive.unknown' };
 	'type.primitive.void': { readonly $path: 'type.primitive.void' };
 	'type.query': { readonly $path: 'type.query' };
-	'type.readonly': { readonly $path: 'type.readonly' };
 	'type.receiver': { readonly $path: 'type.receiver' };
 	'type.rest': { readonly $path: 'type.rest' };
 	'type.template': { readonly $path: 'type.template' };
@@ -2457,6 +2481,12 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['clause.import.attribute']
+	> & { readonly legacy: PortableIsAt['clause.import.attribute.legacy'] };
+	'clause.import.attribute.legacy': PortableGuard<
+		PortableIds['clause.import.attribute.legacy'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['clause.import.attribute.legacy']
 	> & {};
 	'clause.import.names': PortableGuard<
 		PortableIds['clause.import.names'],
@@ -2600,11 +2630,25 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.field']
 	> & {
+		readonly definite: PortableIsAt['declaration.member.field.definite'];
+		readonly optional: PortableIsAt['declaration.member.field.optional'];
 		readonly private: PortableIsAt['declaration.member.field.private'];
 		readonly protected: PortableIsAt['declaration.member.field.protected'];
 		readonly public: PortableIsAt['declaration.member.field.public'];
 		readonly signature: PortableIsAt['declaration.member.field.signature'];
 	};
+	'declaration.member.field.definite': PortableGuard<
+		PortableIds['declaration.member.field.definite'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.definite']
+	> & {};
+	'declaration.member.field.optional': PortableGuard<
+		PortableIds['declaration.member.field.optional'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.optional']
+	> & {};
 	'declaration.member.field.private': PortableGuard<
 		PortableIds['declaration.member.field.private'],
 		TypescriptNode,
@@ -4308,18 +4352,17 @@ export interface PortableIsAt {
 		readonly generic: PortableIsAt['type.generic'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly import: PortableIsAt['type.import'];
-		readonly index_query: PortableIsAt['type.index_query'];
+		readonly indexed_access: PortableIsAt['type.indexed_access'];
 		readonly infer: PortableIsAt['type.infer'];
 		readonly intersection: PortableIsAt['type.intersection'];
 		readonly literal: PortableIsAt['type.literal'];
-		readonly lookup: PortableIsAt['type.lookup'];
 		readonly object: PortableIsAt['type.object'];
+		readonly operator: PortableIsAt['type.operator'];
 		readonly optional: PortableIsAt['type.optional'];
 		readonly parenthesized: PortableIsAt['type.parenthesized'];
 		readonly predicate: PortableIsAt['type.predicate'];
 		readonly primitive: PortableIsAt['type.primitive'];
 		readonly query: PortableIsAt['type.query'];
-		readonly readonly: PortableIsAt['type.readonly'];
 		readonly receiver: PortableIsAt['type.receiver'];
 		readonly rest: PortableIsAt['type.rest'];
 		readonly template: PortableIsAt['type.template'];
@@ -4358,11 +4401,11 @@ export interface PortableIsAt {
 		PortableTexts['type.identifier']
 	> & {};
 	'type.import': PortableGuard<PortableIds['type.import'], TypescriptNode, TSKindId, PortableTexts['type.import']> & {};
-	'type.index_query': PortableGuard<
-		PortableIds['type.index_query'],
+	'type.indexed_access': PortableGuard<
+		PortableIds['type.indexed_access'],
 		TypescriptNode,
 		TSKindId,
-		PortableTexts['type.index_query']
+		PortableTexts['type.indexed_access']
 	> & {};
 	'type.infer': PortableGuard<PortableIds['type.infer'], TypescriptNode, TSKindId, PortableTexts['type.infer']> & {};
 	'type.intersection': PortableGuard<
@@ -4377,8 +4420,35 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.literal']
 	> & {};
-	'type.lookup': PortableGuard<PortableIds['type.lookup'], TypescriptNode, TSKindId, PortableTexts['type.lookup']> & {};
 	'type.object': PortableGuard<PortableIds['type.object'], TypescriptNode, TSKindId, PortableTexts['type.object']> & {};
+	'type.operator': PortableGuard<
+		PortableIds['type.operator'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.operator']
+	> & {
+		readonly keyof: PortableIsAt['type.operator.keyof'];
+		readonly readonly: PortableIsAt['type.operator.readonly'];
+		readonly unique: PortableIsAt['type.operator.unique'];
+	};
+	'type.operator.keyof': PortableGuard<
+		PortableIds['type.operator.keyof'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.operator.keyof']
+	> & {};
+	'type.operator.readonly': PortableGuard<
+		PortableIds['type.operator.readonly'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.operator.readonly']
+	> & {};
+	'type.operator.unique': PortableGuard<
+		PortableIds['type.operator.unique'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.operator.unique']
+	> & {};
 	'type.optional': PortableGuard<
 		PortableIds['type.optional'],
 		TypescriptNode,
@@ -4480,12 +4550,6 @@ export interface PortableIsAt {
 		PortableTexts['type.primitive.void']
 	> & {};
 	'type.query': PortableGuard<PortableIds['type.query'], TypescriptNode, TSKindId, PortableTexts['type.query']> & {};
-	'type.readonly': PortableGuard<
-		PortableIds['type.readonly'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['type.readonly']
-	> & {};
 	'type.receiver': PortableGuard<
 		PortableIds['type.receiver'],
 		TypescriptNode,
@@ -4595,6 +4659,7 @@ const table: PortableTable = {
 			exact: true
 		},
 		'clause.import.attribute': { ids: [TSKindId.ImportAttribute], exact: true },
+		'clause.import.attribute.legacy': { ids: [TSKindId.ImportAttribute], exact: false },
 		'clause.import.names': { ids: [TSKindId.ImportClause], exact: true },
 		'clause.import.namespace': { ids: [TSKindId.NamespaceImport], exact: true },
 		'clause.import.require': { ids: [TSKindId.ImportRequireClause], exact: true },
@@ -4696,6 +4761,8 @@ const table: PortableTable = {
 		'declaration.member.constructor.public': { ids: [TSKindId.ConstructorDeclaration], exact: false },
 		'declaration.member.enum_member': { ids: [TSKindId.EnumAssignment, TSKindId.EnumBodyElementName], exact: true },
 		'declaration.member.field': { ids: [TSKindId.PropertySignature, TSKindId.PublicFieldDefinitionPlain], exact: true },
+		'declaration.member.field.definite': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
+		'declaration.member.field.optional': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
 		'declaration.member.field.private': {
 			ids: [TSKindId.PropertySignature, TSKindId.PublicFieldDefinitionPlain],
 			exact: false
@@ -5941,12 +6008,15 @@ const table: PortableTable = {
 			ids: [TSKindId.TypeQueryCallExpression, TSKindId.TypeQueryCallExpressionInTypeAnnotation],
 			exact: false
 		},
-		'type.index_query': { ids: [TSKindId.IndexTypeQuery], exact: true },
+		'type.indexed_access': { ids: [TSKindId.LookupType], exact: true },
 		'type.infer': { ids: [TSKindId.InferType], exact: true },
 		'type.intersection': { ids: [TSKindId.IntersectionType], exact: true },
 		'type.literal': { ids: [TSKindId.LiteralType], exact: true },
-		'type.lookup': { ids: [TSKindId.LookupType], exact: true },
 		'type.object': { ids: [TSKindId.ObjectType], exact: true },
+		'type.operator': { ids: [TSKindId.IndexTypeQuery, TSKindId.ReadonlyType, TSKindId.Unique], exact: true },
+		'type.operator.keyof': { ids: [TSKindId.IndexTypeQuery], exact: true },
+		'type.operator.readonly': { ids: [TSKindId.ReadonlyType], exact: true },
+		'type.operator.unique': { ids: [TSKindId.Unique], exact: true },
 		'type.optional': { ids: [TSKindId.OptionalType], exact: true },
 		'type.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
 		'type.predicate': { ids: [TSKindId.Asserts, TSKindId.TypePredicate], exact: true },
@@ -5964,7 +6034,7 @@ const table: PortableTable = {
 				TSKindId.UnknownKeyword,
 				TSKindId.VoidKeyword
 			],
-			exact: true
+			exact: false
 		},
 		'type.primitive.boolean': { ids: [TSKindId.BooleanKeyword], exact: true },
 		'type.primitive.floating': { ids: [TSKindId.NumberKeyword], exact: true },
@@ -5972,12 +6042,11 @@ const table: PortableTable = {
 		'type.primitive.never': { ids: [TSKindId.NeverKeyword], exact: true },
 		'type.primitive.object': { ids: [TSKindId.ObjectKeyword], exact: true },
 		'type.primitive.string': { ids: [TSKindId.StringKeyword], exact: true },
-		'type.primitive.symbol': { ids: [TSKindId.SymbolKeyword, TSKindId.Unique], exact: true },
+		'type.primitive.symbol': { ids: [TSKindId.SymbolKeyword], exact: true },
 		'type.primitive.unchecked': { ids: [TSKindId.AnyKeyword], exact: true },
 		'type.primitive.unknown': { ids: [TSKindId.UnknownKeyword], exact: true },
 		'type.primitive.void': { ids: [TSKindId.VoidKeyword], exact: true },
 		'type.query': { ids: [TSKindId.TypeQuery], exact: true },
-		'type.readonly': { ids: [TSKindId.ReadonlyType], exact: true },
 		'type.receiver': { ids: [TSKindId.ThisType], exact: true },
 		'type.rest': { ids: [TSKindId.RestType], exact: true },
 		'type.template': { ids: [TSKindId.TemplateLiteralType], exact: true },
@@ -6453,7 +6522,14 @@ const table: PortableTable = {
 		[TSKindId.ImplementsClause]: [{ path: 'clause.implements', within: [], test: [] }],
 		[TSKindId.Import]: [{ path: 'expression.call.import', within: [], test: [] }],
 		[TSKindId.ImportAlias]: [{ path: 'statement.import.alias', within: [], test: [] }],
-		[TSKindId.ImportAttribute]: [{ path: 'clause.import.attribute', within: [], test: [] }],
+		[TSKindId.ImportAttribute]: [
+			{
+				path: 'clause.import.attribute.legacy',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'assert', slots: { '203': 0 } } }]
+			},
+			{ path: 'clause.import.attribute', within: [], test: [] }
+		],
 		[TSKindId.ImportClause]: [{ path: 'clause.import.names', within: [], test: [] }],
 		[TSKindId.ImportRequireClause]: [{ path: 'clause.import.require', within: [], test: [] }],
 		[TSKindId.ImportSpecifierAs]: [{ path: 'clause.import.specifier', within: [], test: [] }],
@@ -6464,7 +6540,7 @@ const table: PortableTable = {
 			{ path: 'declaration.member.signature.index.mapped', within: [], test: [] },
 			{ path: 'declaration.member.signature.index', within: [], test: [] }
 		],
-		[TSKindId.IndexTypeQuery]: [{ path: 'type.index_query', within: [], test: [] }],
+		[TSKindId.IndexTypeQuery]: [{ path: 'type.operator.keyof', within: [], test: [] }],
 		[TSKindId.InferType]: [{ path: 'type.infer', within: [], test: [] }],
 		[TSKindId.InstantiationExpression]: [{ path: 'expression.instantiation', within: [], test: [] }],
 		[TSKindId.InterfaceDeclaration]: [
@@ -6507,7 +6583,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.LiteralType]: [{ path: 'type.literal', within: [], test: [] }],
 		[TSKindId.LiteralTypeNegativeNumber]: [{ path: 'literal.number.negative', within: [], test: [] }],
-		[TSKindId.LookupType]: [{ path: 'type.lookup', within: [], test: [] }],
+		[TSKindId.LookupType]: [{ path: 'type.indexed_access', within: [], test: [] }],
 		[TSKindId.MappedTypeClause]: [{ path: 'clause.mapped_type', within: [], test: [] }],
 		[TSKindId.MemberExpression]: [{ path: 'expression.member', within: [], test: [] }],
 		[TSKindId.MetaPropertyImportMeta]: [{ path: 'expression.meta', within: [], test: [] }],
@@ -6881,13 +6957,23 @@ const table: PortableTable = {
 					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '471': 2 } } }
 				]
 			},
+			{
+				path: 'declaration.member.field.optional',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '471': 8 } } }]
+			},
+			{
+				path: 'declaration.member.field.definite',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '471': 8 } } }]
+			},
 			{ path: 'declaration.member.field', within: [], test: [] }
 		],
 		[TSKindId.PublicKeyword]: [
 			{ path: 'modifier.visibility.public', within: [], test: [] },
 			{ path: 'modifier.visibility', within: [], test: [] }
 		],
-		[TSKindId.ReadonlyType]: [{ path: 'type.readonly', within: [], test: [] }],
+		[TSKindId.ReadonlyType]: [{ path: 'type.operator.readonly', within: [], test: [] }],
 		[TSKindId.ReceiverParameterDeclaration]: [
 			{ path: 'declaration.parameter.receiver', within: [], test: [] },
 			{
@@ -7102,7 +7188,7 @@ const table: PortableTable = {
 		[TSKindId.UnescapedSingleStringFragment]: [{ path: 'literal.string.text', within: [], test: [] }],
 		[TSKindId.UnionType]: [{ path: 'type.union', within: [], test: [] }],
 		[TSKindId.Unique]: [
-			{ path: 'type.primitive.symbol', within: [], test: [] },
+			{ path: 'type.operator.unique', within: [], test: [] },
 			{ path: 'type.primitive', within: [], test: [] }
 		],
 		[TSKindId.UnknownKeyword]: [
@@ -7457,13 +7543,11 @@ export const queryFlags: QueryFlags = Object.freeze({
 		computed: { op: 'is', types: [296], slots: { '472': 5 } }
 	},
 	[TSKindId.PublicFieldDefinitionPlain]: {
-		declare: { op: 'present', slots: { '471': 1 } },
 		static: { op: 'present', slots: { '471': 3 } },
 		abstract: { op: 'present', slots: { '471': 4 } },
 		override: { op: 'present', slots: { '471': 5 } },
 		readonly: { op: 'present', slots: { '471': 6 } },
-		optional: { op: 'eq', text: '?', slots: { '471': 8 } },
-		definite: { op: 'eq', text: '!', slots: { '471': 8 } },
+		ambient: { op: 'present', slots: { '471': 1 } },
 		privateName: { op: 'is', types: [108], slots: { '471': 7 } },
 		computed: { op: 'is', types: [296], slots: { '471': 7 } }
 	},
@@ -7481,7 +7565,6 @@ export const queryFlags: QueryFlags = Object.freeze({
 	},
 	[TSKindId.SubscriptExpression]: { optionalChain: { op: 'is', types: [254], slots: { '259': 1 } } },
 	[TSKindId.TypeParameter]: { const: { op: 'present', slots: { '370': 0 } } },
-	[TSKindId.Unique]: { unique: { op: 'and', of: [] } },
 	[TSKindId.UpdateExpressionPrefix]: { prefix: { op: 'and', of: [] } },
 	[TSKindId.UsingDeclaration]: { async: { op: 'present', slots: { '208': 0 } }, disposable: { op: 'and', of: [] } },
 	[TSKindId.VariableDeclaratorDefinite]: { definite: { op: 'and', of: [] } }
@@ -7673,7 +7756,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	238: { properties: { computed: { types: [], kinds: [294] } } },
 	239: {
-		right: {
+		default: {
 			async: { types: [], kinds: [247, 249, 251] },
 			generator: { types: [249], kinds: [] },
 			optionalChain: { types: [424], kinds: [258, 259] },
@@ -7883,7 +7966,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			prefix: { types: [428], kinds: [] },
 			privateName: { types: [], kinds: [258] }
 		},
-		type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
+		type: { abstract: { types: [], kinds: [344] } }
 	},
 	306: {
 		expression: {
@@ -7893,7 +7976,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			prefix: { types: [428], kinds: [] },
 			privateName: { types: [], kinds: [258] }
 		},
-		type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
+		type: { abstract: { types: [], kinds: [344] } }
 	},
 	307: {
 		function: {
@@ -7913,7 +7996,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			privateName: { types: [], kinds: [258] }
 		}
 	},
-	311: { types: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
+	311: { types: { abstract: { types: [], kinds: [344] } } },
 	312: {
 		content: {
 			abstract: { types: [313], kinds: [] },
@@ -7932,7 +8015,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			privateName: { types: [], kinds: [258] }
 		}
 	},
-	324: { value: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
+	324: { value: { abstract: { types: [], kinds: [344] } } },
 	327: {
 		value: {
 			async: { types: [], kinds: [247, 249, 251] },
@@ -7951,49 +8034,30 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			privateName: { types: [], kinds: [258] }
 		}
 	},
-	330: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	331: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	332: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	333: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	341: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	342: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	344: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	346: { type: { unique: { types: [124], kinds: [] } } },
-	348: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
+	330: { type: { abstract: { types: [], kinds: [344] } } },
+	331: { type: { abstract: { types: [], kinds: [344] } } },
+	332: { type: { abstract: { types: [], kinds: [344] } } },
+	333: { type: { abstract: { types: [], kinds: [344] } } },
+	341: { type: { abstract: { types: [], kinds: [344] } } },
+	342: { type: { abstract: { types: [], kinds: [344] } } },
+	344: { type: { abstract: { types: [], kinds: [344] } } },
+	348: { type: { abstract: { types: [], kinds: [344] } } },
 	349: {
-		left: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } },
-		right: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } },
-		consequence: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } },
-		alternative: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
+		checkType: { abstract: { types: [], kinds: [344] } },
+		extendsType: { abstract: { types: [], kinds: [344] } },
+		consequence: { abstract: { types: [], kinds: [344] } },
+		alternative: { abstract: { types: [], kinds: [344] } }
 	},
-	351: {
-		name: { unique: { types: [124], kinds: [] } },
-		type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
-	},
-	354: { index: { unique: { types: [124], kinds: [] } } },
-	358: { type: { unique: { types: [124], kinds: [] } } },
-	359: {
-		objectType: { unique: { types: [124], kinds: [] } },
-		indexType: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
-	},
-	360: {
-		type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } },
-		alias: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
-	},
-	363: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	371: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	372: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	375: { type: { unique: { types: [124], kinds: [] } } },
-	377: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	378: {
-		left: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } },
-		right: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
-	},
-	379: {
-		left: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } },
-		right: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } }
-	},
-	380: { returnType: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
+	351: { type: { abstract: { types: [], kinds: [344] } } },
+	359: { indexType: { abstract: { types: [], kinds: [344] } } },
+	360: { type: { abstract: { types: [], kinds: [344] } }, alias: { abstract: { types: [], kinds: [344] } } },
+	363: { type: { abstract: { types: [], kinds: [344] } } },
+	371: { type: { abstract: { types: [], kinds: [344] } } },
+	372: { type: { abstract: { types: [], kinds: [344] } } },
+	377: { type: { abstract: { types: [], kinds: [344] } } },
+	378: { left: { abstract: { types: [], kinds: [344] } }, right: { abstract: { types: [], kinds: [344] } } },
+	379: { left: { abstract: { types: [], kinds: [344] } }, right: { abstract: { types: [], kinds: [344] } } },
+	380: { returnType: { abstract: { types: [], kinds: [344] } } },
 	381: { items: { typeOnly: { types: [], kinds: [193] } } },
 	382: { items: { typeOnly: { types: [], kinds: [415, 416] } } },
 	384: {
@@ -8003,10 +8067,10 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			readonly: { types: [], kinds: [327, 328] }
 		}
 	},
-	388: { items: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
+	388: { items: { abstract: { types: [], kinds: [344] } } },
 	389: { items: { const: { types: [], kinds: [370] } } },
-	390: { items: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
-	397: { type: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
+	390: { items: { abstract: { types: [], kinds: [344] } } },
+	397: { type: { abstract: { types: [], kinds: [344] } } },
 	400: {
 		items: {
 			abstract: { types: [], kinds: [373] },
@@ -8080,19 +8144,18 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	409: {
 		member: {
 			abstract: { types: [], kinds: [471] },
+			ambient: { types: [], kinds: [471] },
 			async: { types: [], kinds: [465] },
 			computed: { types: [], kinds: [465, 466, 467, 468, 469, 470, 471, 472] },
-			declare: { types: [], kinds: [471] },
-			definite: { types: [], kinds: [471] },
 			generator: { types: [], kinds: [465, 468] },
-			optional: { types: [], kinds: [465, 468, 471] },
+			optional: { types: [], kinds: [465, 468] },
 			override: { types: [], kinds: [465, 466, 467, 468, 469, 470, 471, 472] },
 			privateName: { types: [], kinds: [465, 466, 467, 468, 469, 470, 471, 472] },
 			readonly: { types: [], kinds: [410, 411, 465, 471] },
 			static: { types: [], kinds: [465, 466, 467, 471, 472] }
 		}
 	},
-	410: { indexType: { abstract: { types: [], kinds: [344] }, unique: { types: [124], kinds: [] } } },
+	410: { indexType: { abstract: { types: [], kinds: [344] } } },
 	413: {
 		expression: {
 			async: { types: [], kinds: [247, 249, 251] },
@@ -8358,16 +8421,7 @@ declare module '../types.js' {
 		readonly __flags__?: 'static' | 'override' | 'privateName' | 'computed';
 	}
 	interface PublicFieldDefinitionPlain {
-		readonly __flags__?:
-			| 'declare'
-			| 'static'
-			| 'abstract'
-			| 'override'
-			| 'readonly'
-			| 'optional'
-			| 'definite'
-			| 'privateName'
-			| 'computed';
+		readonly __flags__?: 'static' | 'abstract' | 'override' | 'readonly' | 'ambient' | 'privateName' | 'computed';
 	}
 	interface ReceiverParameterDeclaration {
 		readonly __flags__?: 'override' | 'readonly';
@@ -8491,7 +8545,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly properties: 'computed' };
 	}
 	interface AssignmentPattern {
-		readonly __slotFlags__?: { readonly right: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotFlags__?: { readonly default: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface ObjectAssignmentPattern {
 		readonly __slotFlags__?: { readonly right: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
@@ -8583,13 +8637,13 @@ declare module '../types.js' {
 	interface AsExpression {
 		readonly __slotFlags__?: {
 			readonly expression: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
-			readonly type: 'abstract' | 'unique';
+			readonly type: 'abstract';
 		};
 	}
 	interface SatisfiesExpression {
 		readonly __slotFlags__?: {
 			readonly expression: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
-			readonly type: 'abstract' | 'unique';
+			readonly type: 'abstract';
 		};
 	}
 	interface InstantiationExpression {
@@ -8599,7 +8653,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface ImplementsClause {
-		readonly __slotFlags__?: { readonly types: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly types: 'abstract' };
 	}
 	interface AmbientDeclaration {
 		readonly __slotFlags__?: { readonly content: 'abstract' | 'async' | 'const' | 'disposable' | 'generator' };
@@ -8608,7 +8662,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface TypeAliasDeclaration {
-		readonly __slotFlags__?: { readonly value: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly value: 'abstract' };
 	}
 	interface RequiredParameter {
 		readonly __slotFlags__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
@@ -8617,78 +8671,66 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface OmittingTypeAnnotation {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface AddingTypeAnnotation {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface OptingTypeAnnotation {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface TypeAnnotation {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface OptionalType {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface RestType {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface ConstructorType {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
-	}
-	interface TemplateType {
-		readonly __slotFlags__?: { readonly type: 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface InferType {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface ConditionalType {
 		readonly __slotFlags__?: {
-			readonly left: 'abstract' | 'unique';
-			readonly right: 'abstract' | 'unique';
-			readonly consequence: 'abstract' | 'unique';
-			readonly alternative: 'abstract' | 'unique';
+			readonly checkType: 'abstract';
+			readonly extendsType: 'abstract';
+			readonly consequence: 'abstract';
+			readonly alternative: 'abstract';
 		};
 	}
 	interface TypePredicate {
-		readonly __slotFlags__?: { readonly name: 'unique'; readonly type: 'abstract' | 'unique' };
-	}
-	interface TypeQuerySubscriptExpression {
-		readonly __slotFlags__?: { readonly index: 'unique' };
-	}
-	interface IndexTypeQuery {
-		readonly __slotFlags__?: { readonly type: 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface LookupType {
-		readonly __slotFlags__?: { readonly objectType: 'unique'; readonly indexType: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly indexType: 'abstract' };
 	}
 	interface MappedTypeClause {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique'; readonly alias: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract'; readonly alias: 'abstract' };
 	}
 	interface ParenthesizedType {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface DefaultType {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface Constraint {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
-	}
-	interface ArrayType {
-		readonly __slotFlags__?: { readonly type: 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface ReadonlyType {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface UnionType {
-		readonly __slotFlags__?: { readonly left: 'abstract' | 'unique'; readonly right: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly left: 'abstract'; readonly right: 'abstract' };
 	}
 	interface IntersectionType {
-		readonly __slotFlags__?: { readonly left: 'abstract' | 'unique'; readonly right: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly left: 'abstract'; readonly right: 'abstract' };
 	}
 	interface FunctionType {
-		readonly __slotFlags__?: { readonly returnType: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly returnType: 'abstract' };
 	}
 	interface ExportSpecifiers {
 		readonly __slotFlags__?: { readonly items: 'typeOnly' };
@@ -8700,16 +8742,16 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly items: 'optional' | 'override' | 'readonly' };
 	}
 	interface Types {
-		readonly __slotFlags__?: { readonly items: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly items: 'abstract' };
 	}
 	interface TypeParametersElements {
 		readonly __slotFlags__?: { readonly items: 'const' };
 	}
 	interface TupleTypeMembers {
-		readonly __slotFlags__?: { readonly items: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly items: 'abstract' };
 	}
 	interface AmbientDeclarationModule {
-		readonly __slotFlags__?: { readonly type: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly type: 'abstract' };
 	}
 	interface ObjectTypeContent {
 		readonly __slotFlags__?: {
@@ -8768,10 +8810,9 @@ declare module '../types.js' {
 		readonly __slotFlags__?: {
 			readonly member:
 				| 'abstract'
+				| 'ambient'
 				| 'async'
 				| 'computed'
-				| 'declare'
-				| 'definite'
 				| 'generator'
 				| 'optional'
 				| 'override'
@@ -8781,7 +8822,7 @@ declare module '../types.js' {
 		};
 	}
 	interface IndexSignatureColon {
-		readonly __slotFlags__?: { readonly indexType: 'abstract' | 'unique' };
+		readonly __slotFlags__?: { readonly indexType: 'abstract' };
 	}
 	interface YieldExpressionDelegate {
 		readonly __slotFlags__?: {

@@ -14,11 +14,8 @@ export namespace Type {
 			| V.Identifier.Any<G>
 			| V.Type.Any<G>
 		>;
-		// r only
 		readonly length?: Slot<G, K, 'length', V.Expression.Any<G>>;
 		// r only
-		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-		// t only
 	}
 	export interface Function<G extends GrammarMap, K extends Under<'type.function'> = 'type.function'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by rt
@@ -56,24 +53,15 @@ export namespace Type {
 	export interface Tuple<G extends GrammarMap, K extends Under<'type.tuple'> = 'type.tuple'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by rt
 		readonly $path: K;
-		readonly tupleTypeMembers?: Slot<
+		readonly elements?: Slot<
 			G,
 			K,
-			'tupleTypeMembers',
-			| V.Identifier.Any<G>
-			| V.Element.Tuple.Member.Any<G>
-			| V.Type.Any<G>
-		>[];
-		// t only
-		readonly types?: Slot<
-			G,
-			K,
-			'types',
+			'elements',
 			| V.Clause.Bounds.Removed<G>
+			| V.Element.Tuple.Member.Any<G>
 			| V.Expression.Call.Macro<G>
 			| V.Identifier.Any<G>
 			| V.Type.Any<G>
 		>[];
-		// r only
 	}
 }

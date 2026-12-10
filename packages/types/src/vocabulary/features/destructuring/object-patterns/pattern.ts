@@ -5,8 +5,8 @@ export namespace Pattern {
 	export interface Assignment<G extends GrammarMap, K extends Under<'pattern.assignment'> = 'pattern.assignment'> extends SubKindOf<V.Pattern<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly left: Slot<G, K, 'left', V.Pattern.Any<G>>;
-		readonly right: Slot<G, K, 'right', V.Expression.Any<G>>;
+		readonly default: Slot<G, K, 'default', V.Expression.Any<G>>;
+		readonly name: Slot<G, K, 'name', V.Pattern.Any<G>>;
 	}
 	export interface Object<G extends GrammarMap, K extends Under<'pattern.object'> = 'pattern.object'> extends SubKindOf<V.Pattern<G, K>> {
 		// claimed by t

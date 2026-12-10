@@ -8023,20 +8023,20 @@ function withBracketedType(node: object, setter: string, args: readonly unknown[
 
 export function buildQualifiedType<
 	TypeSlot extends T.QualifiedType.Config['type'],
-	AliasSlot extends T.QualifiedType.Config['alias']
->(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; alias: AliasSlot }>): T.QualifiedType.Bound;
+	TraitSlot extends T.QualifiedType.Config['trait']
+>(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; trait: TraitSlot }>): T.QualifiedType.Bound;
 export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
 	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
+	const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
+	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, trait: _trait });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
+	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.QualifiedType as const);
 		storeCell(arena, record, 2, _type);
-		storeCell(arena, record, 3, _alias);
+		storeCell(arena, record, 3, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
@@ -8045,28 +8045,28 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 function buildQualifiedType$patch(source: object, config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
 	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
+	const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
+	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, trait: _trait });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
+	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _trait });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.QualifiedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
 }
 function buildQualifiedType$set(
 	source: object,
-	...[slot, input]: ['type', Partial<T.QualifiedType.Config>] | ['alias', Partial<T.QualifiedType.Config>]
+	...[slot, input]: ['type', Partial<T.QualifiedType.Config>] | ['trait', Partial<T.QualifiedType.Config>]
 ): T.QualifiedType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'type':
-			case 'alias':
+			case 'trait':
 				return buildQualifiedType$patch(source, { ...(inputs.config as T.QualifiedType.Config), ...input });
 		}
 	}
@@ -8083,16 +8083,16 @@ function buildQualifiedType$set(
 				_type
 			) as unknown as T.QualifiedType.Bound;
 		}
-		case 'alias': {
+		case 'trait': {
 			const config = input;
-			const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
+			const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
 			return setSlot(
 				source,
 				TSKindId.QualifiedType as const,
 				'qualified_type',
 				1,
-				'alias',
-				_alias
+				'trait',
+				_trait
 			) as unknown as T.QualifiedType.Bound;
 		}
 	}
@@ -8104,9 +8104,9 @@ function withQualifiedType(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['type']>) =>
 				rebuilt(node, handle, () => buildQualifiedType$set(node, 'type', { type: value }))
 			);
-		case 'alias':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildQualifiedType$set(node, 'alias', { alias: value }))
+		case 'trait':
+			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['trait']>) =>
+				rebuilt(node, handle, () => buildQualifiedType$set(node, 'trait', { trait: value }))
 			);
 	}
 	throw new Error(`qualified_type has no $with.${setter}`);
@@ -8594,14 +8594,14 @@ function withGenericFunction(node: object, setter: string, args: readonly unknow
 }
 
 export function buildGenericType<
-	TypeSlot extends T.GenericType.Config['type'],
+	NameSlot extends T.GenericType.Config['name'],
 	TypeArgumentsSlot extends T.GenericType.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _type = config.type;
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -8609,12 +8609,12 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericType as const);
-		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -8623,7 +8623,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _type = config.type;
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -8631,12 +8631,12 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -8644,27 +8644,27 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 }
 function buildGenericType$set(
 	source: object,
-	...[slot, input]: ['type', Partial<T.GenericType.Config>] | ['typeArguments', Partial<T.GenericType.Config>]
+	...[slot, input]: ['name', Partial<T.GenericType.Config>] | ['typeArguments', Partial<T.GenericType.Config>]
 ): T.GenericType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'type':
+			case 'name':
 			case 'typeArguments':
 				return buildGenericType$patch(source, { ...(inputs.config as T.GenericType.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'type': {
+		case 'name': {
 			const config = input;
-			const _type = config.type;
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.GenericType as const,
 				'generic_type',
 				0,
-				'type',
-				_type
+				'name',
+				_name
 			) as unknown as T.GenericType.Bound;
 		}
 		case 'typeArguments': {
@@ -8691,9 +8691,9 @@ function buildGenericType$set(
 function withGenericType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'type':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
+				rebuilt(node, handle, () => buildGenericType$set(node, 'name', { name: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -8739,16 +8739,16 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 }
 
 export function buildGenericTypeWithTurbofish<
-	TypeSlot extends T.GenericTypeWithTurbofish.Config['type'],
+	NameSlot extends T.GenericTypeWithTurbofish.Config['name'],
 	TypeArgumentsSlot extends T.GenericTypeWithTurbofish.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericTypeWithTurbofish.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericTypeWithTurbofish.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericTypeWithTurbofish.Bound;
 export function buildGenericTypeWithTurbofish(
 	config: T.GenericTypeWithTurbofish.Config
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
-	const _type = config.type;
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -8757,12 +8757,12 @@ export function buildGenericTypeWithTurbofish(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'generic_type_with_turbofish', { type: _type, typeArguments: _type_arguments });
+		admitChildren(handle, 'generic_type_with_turbofish', { name: _name, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericTypeWithTurbofish as const, { _type, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericTypeWithTurbofish as const, { _name, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericTypeWithTurbofish as const);
-		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericTypeWithTurbofish.Bound;
@@ -8774,7 +8774,7 @@ function buildGenericTypeWithTurbofish$patch(
 	config: T.GenericTypeWithTurbofish.Config
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
-	const _type = config.type;
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -8783,12 +8783,12 @@ function buildGenericTypeWithTurbofish$patch(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'generic_type_with_turbofish', { type: _type, typeArguments: _type_arguments });
+		admitChildren(handle, 'generic_type_with_turbofish', { name: _name, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericTypeWithTurbofish as const, { _type, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericTypeWithTurbofish as const, { _name, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericTypeWithTurbofish as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericTypeWithTurbofish.Bound;
@@ -8797,13 +8797,13 @@ function buildGenericTypeWithTurbofish$patch(
 function buildGenericTypeWithTurbofish$set(
 	source: object,
 	...[slot, input]:
-		| ['type', Partial<T.GenericTypeWithTurbofish.Config>]
+		| ['name', Partial<T.GenericTypeWithTurbofish.Config>]
 		| ['typeArguments', Partial<T.GenericTypeWithTurbofish.Config>]
 ): T.GenericTypeWithTurbofish.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'type':
+			case 'name':
 			case 'typeArguments':
 				return buildGenericTypeWithTurbofish$patch(source, {
 					...(inputs.config as T.GenericTypeWithTurbofish.Config),
@@ -8812,16 +8812,16 @@ function buildGenericTypeWithTurbofish$set(
 		}
 	}
 	switch (slot) {
-		case 'type': {
+		case 'name': {
 			const config = input;
-			const _type = config.type;
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.GenericTypeWithTurbofish as const,
 				'generic_type_with_turbofish',
 				0,
-				'type',
-				_type
+				'name',
+				_name
 			) as unknown as T.GenericTypeWithTurbofish.Bound;
 		}
 		case 'typeArguments': {
@@ -8848,9 +8848,9 @@ function buildGenericTypeWithTurbofish$set(
 function withGenericTypeWithTurbofish(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'type':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericTypeWithTurbofish$set(node, 'type', { type: value }))
+				rebuilt(node, handle, () => buildGenericTypeWithTurbofish$set(node, 'name', { name: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -21353,20 +21353,20 @@ function withVisibilityModifierPub(node: object, setter: string, args: readonly 
 }
 
 export function buildFunctionTypeTraitForm<
-	ForLifetimesSlot extends T.FunctionTypeTraitForm.Config['forLifetimes'],
+	TypeParametersSlot extends T.FunctionTypeTraitForm.Config['typeParameters'],
 	TraitSlot extends T.FunctionTypeTraitForm.Config['trait'],
 	ParametersSlot extends T.FunctionTypeTraitForm.Config['parameters'],
 	ReturnTypeSlot extends T.FunctionTypeTraitForm.Config['returnType']
 >(
 	config: RefusingConfig<
 		T.FunctionTypeTraitForm.Config,
-		{ forLifetimes: ForLifetimesSlot; trait: TraitSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
+		{ typeParameters: TypeParametersSlot; trait: TraitSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
 	>
 ): T.FunctionTypeTraitForm.Bound;
 export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Config): T.FunctionTypeTraitForm.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -21382,21 +21382,21 @@ export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Confi
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_trait_form', {
-			forLifetimes: _for_lifetimes,
+			typeParameters: _type_parameters,
 			trait: _trait,
 			parameters: _parameters,
 			returnType: _return_type
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FunctionTypeTraitForm as const, {
-		_for_lifetimes,
+		_type_parameters,
 		_trait,
 		_parameters,
 		_return_type
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeTraitForm as const);
-		storeCell(arena, record, 2, _for_lifetimes);
+		storeCell(arena, record, 2, _type_parameters);
 		storeCell(arena, record, 3, _trait);
 		storeCell(arena, record, 4, _parameters);
 		storeCell(arena, record, 5, _return_type);
@@ -21410,8 +21410,8 @@ function buildFunctionTypeTraitForm$patch(
 	config: T.FunctionTypeTraitForm.Config
 ): T.FunctionTypeTraitForm.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -21427,21 +21427,21 @@ function buildFunctionTypeTraitForm$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_trait_form', {
-			forLifetimes: _for_lifetimes,
+			typeParameters: _type_parameters,
 			trait: _trait,
 			parameters: _parameters,
 			returnType: _return_type
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FunctionTypeTraitForm as const, {
-		_for_lifetimes,
+		_type_parameters,
 		_trait,
 		_parameters,
 		_return_type
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeTraitForm as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
 		patchCell(arena, record, 5, 5, carriedSlot(source, 'returnType', _return_type));
@@ -21452,7 +21452,7 @@ function buildFunctionTypeTraitForm$patch(
 function buildFunctionTypeTraitForm$set(
 	source: object,
 	...[slot, input]:
-		| ['forLifetimes', Partial<T.FunctionTypeTraitForm.Config>]
+		| ['typeParameters', Partial<T.FunctionTypeTraitForm.Config>]
 		| ['trait', Partial<T.FunctionTypeTraitForm.Config>]
 		| ['parameters', Partial<T.FunctionTypeTraitForm.Config>]
 		| ['returnType', Partial<T.FunctionTypeTraitForm.Config>]
@@ -21460,7 +21460,7 @@ function buildFunctionTypeTraitForm$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'forLifetimes':
+			case 'typeParameters':
 			case 'trait':
 			case 'parameters':
 			case 'returnType':
@@ -21471,10 +21471,10 @@ function buildFunctionTypeTraitForm$set(
 		}
 	}
 	switch (slot) {
-		case 'forLifetimes': {
+		case 'typeParameters': {
 			const config = input;
-			const _for_lifetimes = wrapHoisted(
-				config.forLifetimes,
+			const _type_parameters = wrapHoisted(
+				config.typeParameters,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -21486,8 +21486,8 @@ function buildFunctionTypeTraitForm$set(
 				TSKindId.FunctionTypeTraitForm as const,
 				'function_type_trait_form',
 				0,
-				'forLifetimes',
-				_for_lifetimes
+				'typeParameters',
+				_type_parameters
 			) as unknown as T.FunctionTypeTraitForm.Bound;
 		}
 		case 'trait': {
@@ -21534,11 +21534,11 @@ function buildFunctionTypeTraitForm$set(
 function withFunctionTypeTraitForm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'forLifetimes':
+		case 'typeParameters':
 			return hoistedWith(
 				node,
-				'forLifetimes',
-				'_for_lifetimes',
+				'typeParameters',
+				'_type_parameters',
 				'lifetimes',
 				true,
 				undefined,
@@ -21550,8 +21550,8 @@ function withFunctionTypeTraitForm(node: object, setter: string, args: readonly 
 							listSlotWith(
 								args,
 								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
-								(value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['forLifetimes']>) =>
-									buildFunctionTypeTraitForm$set(node, 'forLifetimes', { forLifetimes: value })
+								(value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['typeParameters']>) =>
+									buildFunctionTypeTraitForm$set(node, 'typeParameters', { typeParameters: value })
 							)
 						)
 					),
@@ -21617,7 +21617,7 @@ function withFunctionTypeTraitForm(node: object, setter: string, args: readonly 
 }
 
 export function buildFunctionTypeFnForm<
-	ForLifetimesSlot extends T.FunctionTypeFnForm.Config['forLifetimes'],
+	TypeParametersSlot extends T.FunctionTypeFnForm.Config['typeParameters'],
 	FunctionModifiersSlot extends T.FunctionTypeFnForm.Config['functionModifiers'],
 	ParametersSlot extends T.FunctionTypeFnForm.Config['parameters'],
 	ReturnTypeSlot extends T.FunctionTypeFnForm.Config['returnType']
@@ -21625,7 +21625,7 @@ export function buildFunctionTypeFnForm<
 	config?: RefusingConfig<
 		Partial<T.FunctionTypeFnForm.Config>,
 		{
-			forLifetimes: ForLifetimesSlot;
+			typeParameters: TypeParametersSlot;
 			functionModifiers: FunctionModifiersSlot;
 			parameters: ParametersSlot;
 			returnType: ReturnTypeSlot;
@@ -21634,8 +21634,8 @@ export function buildFunctionTypeFnForm<
 ): T.FunctionTypeFnForm.Bound;
 export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Config> = {}): T.FunctionTypeFnForm.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -21651,21 +21651,21 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_fn_form', {
-			forLifetimes: _for_lifetimes,
+			typeParameters: _type_parameters,
 			functionModifiers: _function_modifiers,
 			parameters: _parameters,
 			returnType: _return_type
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FunctionTypeFnForm as const, {
-		_for_lifetimes,
+		_type_parameters,
 		_function_modifiers,
 		_parameters,
 		_return_type
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeFnForm as const);
-		storeCell(arena, record, 2, _for_lifetimes);
+		storeCell(arena, record, 2, _type_parameters);
 		storeCell(arena, record, 3, _function_modifiers);
 		storeCell(arena, record, 4, _parameters);
 		storeCell(arena, record, 5, _return_type);
@@ -21679,8 +21679,8 @@ function buildFunctionTypeFnForm$patch(
 	config: Partial<T.FunctionTypeFnForm.Config> = {}
 ): T.FunctionTypeFnForm.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -21696,21 +21696,21 @@ function buildFunctionTypeFnForm$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_fn_form', {
-			forLifetimes: _for_lifetimes,
+			typeParameters: _type_parameters,
 			functionModifiers: _function_modifiers,
 			parameters: _parameters,
 			returnType: _return_type
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FunctionTypeFnForm as const, {
-		_for_lifetimes,
+		_type_parameters,
 		_function_modifiers,
 		_parameters,
 		_return_type
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeFnForm as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
 		patchCell(arena, record, 5, 5, carriedSlot(source, 'returnType', _return_type));
@@ -21721,7 +21721,7 @@ function buildFunctionTypeFnForm$patch(
 function buildFunctionTypeFnForm$set(
 	source: object,
 	...[slot, input]:
-		| ['forLifetimes', Partial<T.FunctionTypeFnForm.Config>]
+		| ['typeParameters', Partial<T.FunctionTypeFnForm.Config>]
 		| ['functionModifiers', Partial<T.FunctionTypeFnForm.Config>]
 		| ['parameters', Partial<T.FunctionTypeFnForm.Config>]
 		| ['returnType', Partial<T.FunctionTypeFnForm.Config>]
@@ -21729,7 +21729,7 @@ function buildFunctionTypeFnForm$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'forLifetimes':
+			case 'typeParameters':
 			case 'functionModifiers':
 			case 'parameters':
 			case 'returnType':
@@ -21737,10 +21737,10 @@ function buildFunctionTypeFnForm$set(
 		}
 	}
 	switch (slot) {
-		case 'forLifetimes': {
+		case 'typeParameters': {
 			const config = input;
-			const _for_lifetimes = wrapHoisted(
-				config.forLifetimes,
+			const _type_parameters = wrapHoisted(
+				config.typeParameters,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -21752,8 +21752,8 @@ function buildFunctionTypeFnForm$set(
 				TSKindId.FunctionTypeFnForm as const,
 				'function_type_fn_form',
 				0,
-				'forLifetimes',
-				_for_lifetimes
+				'typeParameters',
+				_type_parameters
 			) as unknown as T.FunctionTypeFnForm.Bound;
 		}
 		case 'functionModifiers': {
@@ -21800,11 +21800,11 @@ function buildFunctionTypeFnForm$set(
 function withFunctionTypeFnForm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'forLifetimes':
+		case 'typeParameters':
 			return hoistedWith(
 				node,
-				'forLifetimes',
-				'_for_lifetimes',
+				'typeParameters',
+				'_type_parameters',
 				'lifetimes',
 				true,
 				undefined,
@@ -21816,8 +21816,8 @@ function withFunctionTypeFnForm(node: object, setter: string, args: readonly unk
 							listSlotWith(
 								args,
 								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
-								(value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['forLifetimes']>) =>
-									buildFunctionTypeFnForm$set(node, 'forLifetimes', { forLifetimes: value })
+								(value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['typeParameters']>) =>
+									buildFunctionTypeFnForm$set(node, 'typeParameters', { typeParameters: value })
 							)
 						)
 					),
@@ -31327,7 +31327,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		237: [[2, 2, 1, 3, 0, '_type']],
 		238: [
 			[2, 2, 1, 3, 0, '_type'],
-			[3, 3, 1, 3, 0, '_alias']
+			[3, 3, 1, 3, 0, '_trait']
 		],
 		239: [[2, 2, 1, 1, 0, '_name']],
 		240: [
@@ -31341,11 +31341,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		246: [
-			[2, 2, 1, 1, 0, '_type'],
+			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		247: [
-			[2, 2, 1, 1, 0, '_type'],
+			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		248: [
@@ -31661,13 +31661,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		381: [[2, 2, 1, 3, 0, '_content']],
 		382: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
 		383: [
-			[2, 2, 1, 1, 0, '_for_lifetimes'],
+			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_trait'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 3, 0, '_return_type']
 		],
 		384: [
-			[2, 2, 1, 1, 0, '_for_lifetimes'],
+			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_function_modifiers'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 3, 0, '_return_type']

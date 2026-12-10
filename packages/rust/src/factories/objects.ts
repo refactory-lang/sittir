@@ -6310,22 +6310,22 @@ export function objectBracketedType$with$type(this: WithMembers, ...args: unknow
 
 export function buildQualifiedType<
 	TypeSlot extends T.QualifiedType.Config['type'],
-	AliasSlot extends T.QualifiedType.Config['alias']
->(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; alias: AliasSlot }>): T.QualifiedType.Bound;
+	TraitSlot extends T.QualifiedType.Config['trait']
+>(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; trait: TraitSlot }>): T.QualifiedType.Bound;
 export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
 	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
+	const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
+	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, trait: _trait });
 	const node = {
 		$type: TSKindId.QualifiedType as const,
 		_type,
-		_alias,
+		_trait,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		type: objectQualifiedType$type,
-		alias: objectQualifiedType$alias,
+		trait: objectQualifiedType$trait,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -6338,7 +6338,7 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 		[WITH]: buildQualifiedType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: objectQualifiedType$with$type, alias: objectQualifiedType$with$alias, [RECEIVER]: node };
+	node.$with = { type: objectQualifiedType$with$type, trait: objectQualifiedType$with$trait, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedType.Bound;
 }
@@ -6351,9 +6351,9 @@ function buildQualifiedType$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['type']>) =>
 				rebuilt(node, handle, () => buildQualifiedType({ ...config, type: value }))
 			);
-		case 'alias':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildQualifiedType({ ...config, alias: value }))
+		case 'trait':
+			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['trait']>) =>
+				rebuilt(node, handle, () => buildQualifiedType({ ...config, trait: value }))
 			);
 	}
 	throw new Error(`qualified_type has no $with.${setter}`);
@@ -6361,14 +6361,14 @@ function buildQualifiedType$with(node: Held, setter: string, args: readonly unkn
 export function objectQualifiedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
 }
-export function objectQualifiedType$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_alias');
+export function objectQualifiedType$trait(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_trait');
 }
 export function objectQualifiedType$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
 }
-export function objectQualifiedType$with$alias(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alias', args);
+export function objectQualifiedType$with$trait(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'trait', args);
 }
 
 export function buildLifetime<V extends Admit<T.Identifier>>(value: V & RefuseUndeclared<V>): T.Lifetime.Bound;
@@ -6864,14 +6864,14 @@ export function objectGenericFunction$with$typeArguments(this: WithMembers, ...a
 }
 
 export function buildGenericType<
-	TypeSlot extends T.GenericType.Config['type'],
+	NameSlot extends T.GenericType.Config['name'],
 	TypeArgumentsSlot extends T.GenericType.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _type = config.type;
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -6879,14 +6879,14 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
 	const node = {
 		$type: TSKindId.GenericType as const,
-		_type,
+		_name,
 		_type_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		type: objectGenericType$type,
+		name: objectGenericType$name,
 		typeArguments: objectGenericType$typeArguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -6901,7 +6901,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		type: objectGenericType$with$type,
+		name: objectGenericType$with$name,
 		typeArguments: objectGenericType$with$typeArguments,
 		[RECEIVER]: node
 	};
@@ -6913,9 +6913,9 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.GenericType.Config;
 	switch (setter) {
-		case 'type':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericType({ ...config, type: value }))
+				rebuilt(node, handle, () => buildGenericType({ ...config, name: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -6959,31 +6959,31 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`generic_type has no $with.${setter}`);
 }
-export function objectGenericType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
+export function objectGenericType$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
 }
 const objectGenericType$typeArguments$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectGenericType$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_arguments'), objectGenericType$typeArguments$hops, true);
 }
-export function objectGenericType$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
+export function objectGenericType$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
 export function objectGenericType$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
 }
 
 export function buildGenericTypeWithTurbofish<
-	TypeSlot extends T.GenericTypeWithTurbofish.Config['type'],
+	NameSlot extends T.GenericTypeWithTurbofish.Config['name'],
 	TypeArgumentsSlot extends T.GenericTypeWithTurbofish.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericTypeWithTurbofish.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericTypeWithTurbofish.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericTypeWithTurbofish.Bound;
 export function buildGenericTypeWithTurbofish(
 	config: T.GenericTypeWithTurbofish.Config
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
-	const _type = config.type;
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -6992,14 +6992,14 @@ export function buildGenericTypeWithTurbofish(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'generic_type_with_turbofish', { type: _type, typeArguments: _type_arguments });
+		admitChildren(handle, 'generic_type_with_turbofish', { name: _name, typeArguments: _type_arguments });
 	const node = {
 		$type: TSKindId.GenericTypeWithTurbofish as const,
-		_type,
+		_name,
 		_type_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		type: objectGenericTypeWithTurbofish$type,
+		name: objectGenericTypeWithTurbofish$name,
 		typeArguments: objectGenericTypeWithTurbofish$typeArguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -7014,7 +7014,7 @@ export function buildGenericTypeWithTurbofish(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		type: objectGenericTypeWithTurbofish$with$type,
+		name: objectGenericTypeWithTurbofish$with$name,
 		typeArguments: objectGenericTypeWithTurbofish$with$typeArguments,
 		[RECEIVER]: node
 	};
@@ -7026,9 +7026,9 @@ function buildGenericTypeWithTurbofish$with(node: Held, setter: string, args: re
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.GenericTypeWithTurbofish.Config;
 	switch (setter) {
-		case 'type':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericTypeWithTurbofish({ ...config, type: value }))
+				rebuilt(node, handle, () => buildGenericTypeWithTurbofish({ ...config, name: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -7072,15 +7072,15 @@ function buildGenericTypeWithTurbofish$with(node: Held, setter: string, args: re
 	}
 	throw new Error(`generic_type_with_turbofish has no $with.${setter}`);
 }
-export function objectGenericTypeWithTurbofish$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
+export function objectGenericTypeWithTurbofish$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
 }
 const objectGenericTypeWithTurbofish$typeArguments$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectGenericTypeWithTurbofish$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_arguments'), objectGenericTypeWithTurbofish$typeArguments$hops, true);
 }
-export function objectGenericTypeWithTurbofish$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
+export function objectGenericTypeWithTurbofish$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
 export function objectGenericTypeWithTurbofish$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
@@ -17615,20 +17615,20 @@ export function objectVisibilityModifierPub$with$visibilityModifierPubScope(
 }
 
 export function buildFunctionTypeTraitForm<
-	ForLifetimesSlot extends T.FunctionTypeTraitForm.Config['forLifetimes'],
+	TypeParametersSlot extends T.FunctionTypeTraitForm.Config['typeParameters'],
 	TraitSlot extends T.FunctionTypeTraitForm.Config['trait'],
 	ParametersSlot extends T.FunctionTypeTraitForm.Config['parameters'],
 	ReturnTypeSlot extends T.FunctionTypeTraitForm.Config['returnType']
 >(
 	config: RefusingConfig<
 		T.FunctionTypeTraitForm.Config,
-		{ forLifetimes: ForLifetimesSlot; trait: TraitSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
+		{ typeParameters: TypeParametersSlot; trait: TraitSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
 	>
 ): T.FunctionTypeTraitForm.Bound;
 export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Config): T.FunctionTypeTraitForm.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -17644,20 +17644,20 @@ export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Confi
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_trait_form', {
-			forLifetimes: _for_lifetimes,
+			typeParameters: _type_parameters,
 			trait: _trait,
 			parameters: _parameters,
 			returnType: _return_type
 		});
 	const node = {
 		$type: TSKindId.FunctionTypeTraitForm as const,
-		_for_lifetimes,
+		_type_parameters,
 		_trait,
 		_parameters,
 		_return_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		forLifetimes: objectFunctionTypeTraitForm$forLifetimes,
+		typeParameters: objectFunctionTypeTraitForm$typeParameters,
 		trait: objectFunctionTypeTraitForm$trait,
 		parameters: objectFunctionTypeTraitForm$parameters,
 		returnType: objectFunctionTypeTraitForm$returnType,
@@ -17674,7 +17674,7 @@ export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Confi
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		forLifetimes: objectFunctionTypeTraitForm$with$forLifetimes,
+		typeParameters: objectFunctionTypeTraitForm$with$typeParameters,
 		trait: objectFunctionTypeTraitForm$with$trait,
 		parameters: objectFunctionTypeTraitForm$with$parameters,
 		returnType: objectFunctionTypeTraitForm$with$returnType,
@@ -17688,11 +17688,11 @@ function buildFunctionTypeTraitForm$with(node: Held, setter: string, args: reado
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.FunctionTypeTraitForm.Config;
 	switch (setter) {
-		case 'forLifetimes':
+		case 'typeParameters':
 			return hoistedWith(
 				node,
-				'forLifetimes',
-				'_for_lifetimes',
+				'typeParameters',
+				'_type_parameters',
 				'lifetimes',
 				true,
 				undefined,
@@ -17704,8 +17704,8 @@ function buildFunctionTypeTraitForm$with(node: Held, setter: string, args: reado
 							listSlotWith(
 								args,
 								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
-								(value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['forLifetimes']>) =>
-									buildFunctionTypeTraitForm({ ...config, forLifetimes: value })
+								(value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['typeParameters']>) =>
+									buildFunctionTypeTraitForm({ ...config, typeParameters: value })
 							)
 						)
 					),
@@ -17769,9 +17769,9 @@ function buildFunctionTypeTraitForm$with(node: Held, setter: string, args: reado
 	}
 	throw new Error(`function_type_trait_form has no $with.${setter}`);
 }
-const objectFunctionTypeTraitForm$forLifetimes$hops: readonly HoistHop[] = [listElementsHop('lifetimes', 'items')];
-export function objectFunctionTypeTraitForm$forLifetimes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_for_lifetimes'), objectFunctionTypeTraitForm$forLifetimes$hops, true);
+const objectFunctionTypeTraitForm$typeParameters$hops: readonly HoistHop[] = [listElementsHop('lifetimes', 'items')];
+export function objectFunctionTypeTraitForm$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type_parameters'), objectFunctionTypeTraitForm$typeParameters$hops, true);
 }
 export function objectFunctionTypeTraitForm$trait(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_trait');
@@ -17783,8 +17783,8 @@ export function objectFunctionTypeTraitForm$parameters(this: Held & Readonly<Rec
 export function objectFunctionTypeTraitForm$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
 }
-export function objectFunctionTypeTraitForm$with$forLifetimes(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'forLifetimes', args);
+export function objectFunctionTypeTraitForm$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
 }
 export function objectFunctionTypeTraitForm$with$trait(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'trait', args);
@@ -17797,7 +17797,7 @@ export function objectFunctionTypeTraitForm$with$returnType(this: WithMembers, .
 }
 
 export function buildFunctionTypeFnForm<
-	ForLifetimesSlot extends T.FunctionTypeFnForm.Config['forLifetimes'],
+	TypeParametersSlot extends T.FunctionTypeFnForm.Config['typeParameters'],
 	FunctionModifiersSlot extends T.FunctionTypeFnForm.Config['functionModifiers'],
 	ParametersSlot extends T.FunctionTypeFnForm.Config['parameters'],
 	ReturnTypeSlot extends T.FunctionTypeFnForm.Config['returnType']
@@ -17805,7 +17805,7 @@ export function buildFunctionTypeFnForm<
 	config?: RefusingConfig<
 		Partial<T.FunctionTypeFnForm.Config>,
 		{
-			forLifetimes: ForLifetimesSlot;
+			typeParameters: TypeParametersSlot;
 			functionModifiers: FunctionModifiersSlot;
 			parameters: ParametersSlot;
 			returnType: ReturnTypeSlot;
@@ -17814,8 +17814,8 @@ export function buildFunctionTypeFnForm<
 ): T.FunctionTypeFnForm.Bound;
 export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Config> = {}): T.FunctionTypeFnForm.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -17831,20 +17831,20 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_fn_form', {
-			forLifetimes: _for_lifetimes,
+			typeParameters: _type_parameters,
 			functionModifiers: _function_modifiers,
 			parameters: _parameters,
 			returnType: _return_type
 		});
 	const node = {
 		$type: TSKindId.FunctionTypeFnForm as const,
-		_for_lifetimes,
+		_type_parameters,
 		_function_modifiers,
 		_parameters,
 		_return_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		forLifetimes: objectFunctionTypeFnForm$forLifetimes,
+		typeParameters: objectFunctionTypeFnForm$typeParameters,
 		functionModifiers: objectFunctionTypeFnForm$functionModifiers,
 		parameters: objectFunctionTypeFnForm$parameters,
 		returnType: objectFunctionTypeFnForm$returnType,
@@ -17861,7 +17861,7 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		forLifetimes: objectFunctionTypeFnForm$with$forLifetimes,
+		typeParameters: objectFunctionTypeFnForm$with$typeParameters,
 		functionModifiers: objectFunctionTypeFnForm$with$functionModifiers,
 		parameters: objectFunctionTypeFnForm$with$parameters,
 		returnType: objectFunctionTypeFnForm$with$returnType,
@@ -17875,11 +17875,11 @@ function buildFunctionTypeFnForm$with(node: Held, setter: string, args: readonly
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.FunctionTypeFnForm.Config;
 	switch (setter) {
-		case 'forLifetimes':
+		case 'typeParameters':
 			return hoistedWith(
 				node,
-				'forLifetimes',
-				'_for_lifetimes',
+				'typeParameters',
+				'_type_parameters',
 				'lifetimes',
 				true,
 				undefined,
@@ -17891,8 +17891,8 @@ function buildFunctionTypeFnForm$with(node: Held, setter: string, args: readonly
 							listSlotWith(
 								args,
 								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
-								(value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['forLifetimes']>) =>
-									buildFunctionTypeFnForm({ ...config, forLifetimes: value })
+								(value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['typeParameters']>) =>
+									buildFunctionTypeFnForm({ ...config, typeParameters: value })
 							)
 						)
 					),
@@ -17956,9 +17956,9 @@ function buildFunctionTypeFnForm$with(node: Held, setter: string, args: readonly
 	}
 	throw new Error(`function_type_fn_form has no $with.${setter}`);
 }
-const objectFunctionTypeFnForm$forLifetimes$hops: readonly HoistHop[] = [listElementsHop('lifetimes', 'items')];
-export function objectFunctionTypeFnForm$forLifetimes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_for_lifetimes'), objectFunctionTypeFnForm$forLifetimes$hops, true);
+const objectFunctionTypeFnForm$typeParameters$hops: readonly HoistHop[] = [listElementsHop('lifetimes', 'items')];
+export function objectFunctionTypeFnForm$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type_parameters'), objectFunctionTypeFnForm$typeParameters$hops, true);
 }
 export function objectFunctionTypeFnForm$functionModifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_function_modifiers');
@@ -17970,8 +17970,8 @@ export function objectFunctionTypeFnForm$parameters(this: Held & Readonly<Record
 export function objectFunctionTypeFnForm$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
 }
-export function objectFunctionTypeFnForm$with$forLifetimes(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'forLifetimes', args);
+export function objectFunctionTypeFnForm$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
 }
 export function objectFunctionTypeFnForm$with$functionModifiers(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'functionModifiers', args);

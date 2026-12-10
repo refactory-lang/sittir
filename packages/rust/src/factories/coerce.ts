@@ -5314,9 +5314,9 @@ export function resolveQualifiedType_type(value: T.QualifiedType.LooseConfig['ty
 	);
 }
 
-export function resolveQualifiedType_alias(
-	value: T.QualifiedType.LooseConfig['alias']
-): Admit<T.QualifiedType['_alias']> {
+export function resolveQualifiedType_trait(
+	value: T.QualifiedType.LooseConfig['trait']
+): Admit<T.QualifiedType['_trait']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K14, _K15)),
 		[]
@@ -5332,7 +5332,7 @@ export function coerceToQualifiedType(input: T.QualifiedType.Loose): ReturnType<
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [input]);
 	return F.buildQualifiedType({
 		type: resolveQualifiedType_type(input.type),
-		alias: resolveQualifiedType_alias(input.alias)
+		trait: resolveQualifiedType_trait(input.trait)
 	});
 }
 
@@ -5475,7 +5475,7 @@ export function coerceToGenericFunction(input: T.GenericFunction.Loose): ReturnT
 	});
 }
 
-export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
+export function resolveGenericType_name(value: T.GenericType.LooseConfig['name']): Admit<T.GenericType['_name']> {
 	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier>(value, _K29, _K9);
 }
 
@@ -5497,14 +5497,14 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildGenericType>;
 	currentHandle()?.admit?.(TSKindId.GenericType, [input]);
 	return F.buildGenericType({
-		type: resolveGenericType_type(input.type),
+		name: resolveGenericType_name(input.name),
 		typeArguments: resolveGenericType_typeArguments(input.typeArguments)
 	});
 }
 
-export function resolveGenericTypeWithTurbofish_type(
-	value: T.GenericTypeWithTurbofish.LooseConfig['type']
-): Admit<T.GenericTypeWithTurbofish['_type']> {
+export function resolveGenericTypeWithTurbofish_name(
+	value: T.GenericTypeWithTurbofish.LooseConfig['name']
+): Admit<T.GenericTypeWithTurbofish['_name']> {
 	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K29, _K9);
 }
 
@@ -5531,7 +5531,7 @@ export function coerceToGenericTypeWithTurbofish(
 		return input as unknown as ReturnType<typeof F.buildGenericTypeWithTurbofish>;
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [input]);
 	return F.buildGenericTypeWithTurbofish({
-		type: resolveGenericTypeWithTurbofish_type(input.type),
+		name: resolveGenericTypeWithTurbofish_name(input.name),
 		typeArguments: resolveGenericTypeWithTurbofish_typeArguments(input.typeArguments)
 	});
 }
@@ -9986,9 +9986,9 @@ export function coerceToVisibilityModifierPub(
 	);
 }
 
-export function resolveFunctionTypeTraitForm_forLifetimes(
-	value: T.FunctionTypeTraitForm.LooseConfig['forLifetimes']
-): T.FunctionTypeTraitForm.Config['forLifetimes'] {
+export function resolveFunctionTypeTraitForm_typeParameters(
+	value: T.FunctionTypeTraitForm.LooseConfig['typeParameters']
+): T.FunctionTypeTraitForm.Config['typeParameters'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildForLifetimes(coerceToLifetimes(...(value as unknown as Parameters<typeof coerceToLifetimes>)))
 		: _resolveOneBranch<T.ForLifetimes>(
@@ -9996,7 +9996,7 @@ export function resolveFunctionTypeTraitForm_forLifetimes(
 				'for_lifetimes',
 				undefined,
 				true
-			)) as unknown as T.FunctionTypeTraitForm.Config['forLifetimes'];
+			)) as unknown as T.FunctionTypeTraitForm.Config['typeParameters'];
 }
 
 export function resolveFunctionTypeTraitForm_trait(
@@ -10034,16 +10034,16 @@ export function coerceToFunctionTypeTraitForm(
 		return input as unknown as ReturnType<typeof F.buildFunctionTypeTraitForm>;
 	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [input]);
 	return F.buildFunctionTypeTraitForm({
-		forLifetimes: resolveFunctionTypeTraitForm_forLifetimes(input.forLifetimes),
+		typeParameters: resolveFunctionTypeTraitForm_typeParameters(input.typeParameters),
 		trait: resolveFunctionTypeTraitForm_trait(input.trait),
 		parameters: resolveFunctionTypeTraitForm_parameters(input.parameters),
 		returnType: resolveFunctionTypeTraitForm_returnType(input.returnType)
 	});
 }
 
-export function resolveFunctionTypeFnForm_forLifetimes(
-	value: T.FunctionTypeFnForm.LooseConfig['forLifetimes']
-): T.FunctionTypeFnForm.Config['forLifetimes'] {
+export function resolveFunctionTypeFnForm_typeParameters(
+	value: T.FunctionTypeFnForm.LooseConfig['typeParameters']
+): T.FunctionTypeFnForm.Config['typeParameters'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildForLifetimes(coerceToLifetimes(...(value as unknown as Parameters<typeof coerceToLifetimes>)))
 		: _resolveOneBranch<T.ForLifetimes>(
@@ -10051,7 +10051,7 @@ export function resolveFunctionTypeFnForm_forLifetimes(
 				'for_lifetimes',
 				undefined,
 				true
-			)) as unknown as T.FunctionTypeFnForm.Config['forLifetimes'];
+			)) as unknown as T.FunctionTypeFnForm.Config['typeParameters'];
 }
 
 export function resolveFunctionTypeFnForm_functionModifiers(
@@ -10090,7 +10090,7 @@ export function coerceToFunctionTypeFnForm(
 		return input as unknown as ReturnType<typeof F.buildFunctionTypeFnForm>;
 	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [input]);
 	return F.buildFunctionTypeFnForm({
-		forLifetimes: resolveFunctionTypeFnForm_forLifetimes(input?.forLifetimes),
+		typeParameters: resolveFunctionTypeFnForm_typeParameters(input?.typeParameters),
 		functionModifiers: resolveFunctionTypeFnForm_functionModifiers(input?.functionModifiers),
 		parameters: resolveFunctionTypeFnForm_parameters(input?.parameters),
 		returnType: resolveFunctionTypeFnForm_returnType(input?.returnType)
@@ -13144,14 +13144,14 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		extern_modifier: ['abi'],
 		visibility_modifier: ['content'],
 		bracketed_type: ['type'],
-		qualified_type: ['type', 'alias'],
+		qualified_type: ['type', 'trait'],
 		lifetime: ['name'],
 		array_type: ['element', 'length'],
 		for_lifetimes: ['lifetimes'],
 		tuple_type: ['types'],
 		generic_function: ['function', 'typeArguments'],
-		generic_type: ['type', 'typeArguments'],
-		generic_type_with_turbofish: ['type', 'typeArguments'],
+		generic_type: ['name', 'typeArguments'],
+		generic_type_with_turbofish: ['name', 'typeArguments'],
 		bounded_type: ['left', 'right'],
 		use_bounds: ['bounds'],
 		type_arguments: ['elements'],
@@ -13265,8 +13265,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		visibility_modifier_pub_scope_in_path: ['path'],
 		visibility_modifier_pub_scope: ['content'],
 		visibility_modifier_pub: ['visibilityModifierPubScope'],
-		function_type_trait_form: ['forLifetimes', 'trait', 'parameters', 'returnType'],
-		function_type_fn_form: ['forLifetimes', 'functionModifiers', 'parameters', 'returnType'],
+		function_type_trait_form: ['typeParameters', 'trait', 'parameters', 'returnType'],
+		function_type_fn_form: ['typeParameters', 'functionModifiers', 'parameters', 'returnType'],
 		mod_item_external: ['visibilityModifier', 'name'],
 		mod_item_inline: ['visibilityModifier', 'name', 'body'],
 		or_pattern_binary: ['left', 'right'],

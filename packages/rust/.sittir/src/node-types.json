@@ -3516,16 +3516,6 @@
     "type": "function_type_fn_form",
     "named": true,
     "fields": {
-      "for_lifetimes": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "for_lifetimes",
-            "named": true
-          }
-        ]
-      },
       "parameters": {
         "multiple": false,
         "required": true,
@@ -3542,6 +3532,16 @@
         "types": [
           {
             "type": "_type",
+            "named": true
+          }
+        ]
+      },
+      "type_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "for_lifetimes",
             "named": true
           }
         ]
@@ -3562,16 +3562,6 @@
     "type": "function_type_trait_form",
     "named": true,
     "fields": {
-      "for_lifetimes": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "for_lifetimes",
-            "named": true
-          }
-        ]
-      },
       "parameters": {
         "multiple": false,
         "required": true,
@@ -3602,6 +3592,16 @@
           },
           {
             "type": "qualified_identifier",
+            "named": true
+          }
+        ]
+      },
+      "type_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "for_lifetimes",
             "named": true
           }
         ]
@@ -3702,7 +3702,7 @@
     "type": "generic_type",
     "named": true,
     "fields": {
-      "type": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3732,7 +3732,7 @@
     "type": "generic_type_with_turbofish",
     "named": true,
     "fields": {
-      "type": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -5427,7 +5427,7 @@
     "type": "qualified_type",
     "named": true,
     "fields": {
-      "alias": {
+      "trait": {
         "multiple": false,
         "required": true,
         "types": [
@@ -7226,17 +7226,16 @@
   {
     "type": "tuple_type",
     "named": true,
-    "fields": {
-      "types": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "types",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "types",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -7821,17 +7820,16 @@
   {
     "type": "use_list",
     "named": true,
-    "fields": {
-      "use_clauses": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "use_clauses",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "use_clauses",
+          "named": true
+        }
+      ]
     }
   },
   {

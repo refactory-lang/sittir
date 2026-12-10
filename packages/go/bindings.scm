@@ -149,6 +149,7 @@
 (implicit_length_array_type) @type.array
 (function_type) @type.function
 (generic_type) @type.generic
+(generic_type type: (_) @name)
 (struct_type) @type.object
 (parenthesized_type) @type.parenthesized
 

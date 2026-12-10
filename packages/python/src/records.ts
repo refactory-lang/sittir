@@ -214,7 +214,7 @@ export const records = {
 	ComplexPatternNode: {
 		words: 6,
 		builtWords: 6,
-		sign: { word: 2, bit: 0 },
+		negative: { word: 2, bit: 0 },
 		real: { word: 3, width: 1, forms: 1, built: 3 },
 		operator: { word: 4, width: 1, forms: 2, built: 4 },
 		imaginary: { word: 5, width: 1, forms: 1, built: 5 }
@@ -406,8 +406,8 @@ export const records = {
 		builtWords: 6,
 		expression: { word: 3, width: 1, forms: 3, built: 3 },
 		debug: { word: 2, bit: 0 },
-		type_conversion: { word: 4, width: 1, forms: 1, built: 4 },
-		format_specifier: { word: 5, width: 1, forms: 1, built: 5 }
+		conversion: { word: 4, width: 1, forms: 1, built: 4 },
+		format_spec: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	FormatSpecifierNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	FormatSpecifierTextNode: { words: 2, builtWords: 2 },

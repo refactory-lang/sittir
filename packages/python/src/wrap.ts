@@ -4266,7 +4266,7 @@ export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.ComplexPattern as const,
 		$with: undefined as unknown as object,
-		sign: O.objectComplexPattern$sign,
+		negative: O.objectComplexPattern$negative,
 		real: O.objectComplexPattern$real,
 		operator: O.objectComplexPattern$operator,
 		imaginary: O.objectComplexPattern$imaginary,
@@ -4287,7 +4287,7 @@ export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		sign: O.objectComplexPattern$with$sign,
+		negative: O.objectComplexPattern$with$negative,
 		real: O.objectComplexPattern$with$real,
 		operator: O.objectComplexPattern$with$operator,
 		imaginary: O.objectComplexPattern$with$imaginary,
@@ -4301,10 +4301,13 @@ function wrapComplexPattern$with(node: Held, setter: string, args: readonly unkn
 	const data = node[INPUT] as T.ComplexPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'sign':
-			return applySetter(args, (v: NonNullable<T.ComplexPattern['_sign']>) =>
+		case 'negative':
+			return applySetter(args, (v: NonNullable<T.ComplexPattern['_negative']>) =>
 				rebuilt(node, handle, () =>
-					wrapComplexPattern({ ...$edited(data), _sign: admitSlot(handle, TSKindId.ComplexPattern, 'sign', v) }, tree)
+					wrapComplexPattern(
+						{ ...$edited(data), _negative: admitSlot(handle, TSKindId.ComplexPattern, 'negative', v) },
+						tree
+					)
 				)
 			);
 		case 'real':
@@ -7515,8 +7518,8 @@ export function wrapInterpolation(data: T.Interpolation, tree: TreeHandle): T.In
 		$with: undefined as unknown as object,
 		expression: O.objectInterpolation$expression,
 		debug: O.objectInterpolation$debug,
-		typeConversion: O.objectInterpolation$typeConversion,
-		formatSpecifier: O.objectInterpolation$formatSpecifier,
+		conversion: O.objectInterpolation$conversion,
+		formatSpec: O.objectInterpolation$formatSpec,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -7536,8 +7539,8 @@ export function wrapInterpolation(data: T.Interpolation, tree: TreeHandle): T.In
 	node.$with = {
 		expression: O.objectInterpolation$with$expression,
 		debug: O.objectInterpolation$with$debug,
-		typeConversion: O.objectInterpolation$with$typeConversion,
-		formatSpecifier: O.objectInterpolation$with$formatSpecifier,
+		conversion: O.objectInterpolation$with$conversion,
+		formatSpec: O.objectInterpolation$with$formatSpec,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7563,20 +7566,20 @@ function wrapInterpolation$with(node: Held, setter: string, args: readonly unkno
 					wrapInterpolation({ ...$edited(data), _debug: admitSlot(handle, TSKindId.Interpolation, 'debug', v) }, tree)
 				)
 			);
-		case 'typeConversion':
-			return applySetter(args, (v: NonNullable<T.Interpolation['_type_conversion']>) =>
+		case 'conversion':
+			return applySetter(args, (v: NonNullable<T.Interpolation['_conversion']>) =>
 				rebuilt(node, handle, () =>
 					wrapInterpolation(
-						{ ...$edited(data), _type_conversion: admitSlot(handle, TSKindId.Interpolation, 'typeConversion', v) },
+						{ ...$edited(data), _conversion: admitSlot(handle, TSKindId.Interpolation, 'conversion', v) },
 						tree
 					)
 				)
 			);
-		case 'formatSpecifier':
-			return applySetter(args, (v: NonNullable<T.Interpolation['_format_specifier']>) =>
+		case 'formatSpec':
+			return applySetter(args, (v: NonNullable<T.Interpolation['_format_spec']>) =>
 				rebuilt(node, handle, () =>
 					wrapInterpolation(
-						{ ...$edited(data), _format_specifier: admitSlot(handle, TSKindId.Interpolation, 'formatSpecifier', v) },
+						{ ...$edited(data), _format_spec: admitSlot(handle, TSKindId.Interpolation, 'formatSpec', v) },
 						tree
 					)
 				)
@@ -13377,8 +13380,8 @@ export function wrapFormatExpression(data: T.FormatExpression, tree: TreeHandle)
 		$with: undefined as unknown as object,
 		expression: O.objectFormatExpression$expression,
 		debug: O.objectFormatExpression$debug,
-		typeConversion: O.objectFormatExpression$typeConversion,
-		formatSpecifier: O.objectFormatExpression$formatSpecifier,
+		conversion: O.objectFormatExpression$conversion,
+		formatSpec: O.objectFormatExpression$formatSpec,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13398,8 +13401,8 @@ export function wrapFormatExpression(data: T.FormatExpression, tree: TreeHandle)
 	node.$with = {
 		expression: O.objectFormatExpression$with$expression,
 		debug: O.objectFormatExpression$with$debug,
-		typeConversion: O.objectFormatExpression$with$typeConversion,
-		formatSpecifier: O.objectFormatExpression$with$formatSpecifier,
+		conversion: O.objectFormatExpression$with$conversion,
+		formatSpec: O.objectFormatExpression$with$formatSpec,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -13428,20 +13431,20 @@ function wrapFormatExpression$with(node: Held, setter: string, args: readonly un
 					)
 				)
 			);
-		case 'typeConversion':
-			return applySetter(args, (v: NonNullable<T.FormatExpression['_type_conversion']>) =>
+		case 'conversion':
+			return applySetter(args, (v: NonNullable<T.FormatExpression['_conversion']>) =>
 				rebuilt(node, handle, () =>
 					wrapFormatExpression(
-						{ ...$edited(data), _type_conversion: admitSlot(handle, TSKindId.FormatExpression, 'typeConversion', v) },
+						{ ...$edited(data), _conversion: admitSlot(handle, TSKindId.FormatExpression, 'conversion', v) },
 						tree
 					)
 				)
 			);
-		case 'formatSpecifier':
-			return applySetter(args, (v: NonNullable<T.FormatExpression['_format_specifier']>) =>
+		case 'formatSpec':
+			return applySetter(args, (v: NonNullable<T.FormatExpression['_format_spec']>) =>
 				rebuilt(node, handle, () =>
 					wrapFormatExpression(
-						{ ...$edited(data), _format_specifier: admitSlot(handle, TSKindId.FormatExpression, 'formatSpecifier', v) },
+						{ ...$edited(data), _format_spec: admitSlot(handle, TSKindId.FormatExpression, 'formatSpec', v) },
 						tree
 					)
 				)
@@ -16125,7 +16128,7 @@ function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPatter
 	return node as unknown as T.ClassPattern.Parsed;
 }
 
-function viewComplexPattern$sign(this: RecordHandle) {
+function viewComplexPattern$negative(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewComplexPattern$real(this: RecordHandle) {
@@ -16145,7 +16148,7 @@ function viewComplexPattern(data: RecordPosition, tree: TreeHandle): T.ComplexPa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		sign: viewComplexPattern$sign,
+		negative: viewComplexPattern$negative,
 		real: viewComplexPattern$real,
 		operator: viewComplexPattern$operator,
 		imaginary: viewComplexPattern$imaginary,
@@ -16161,7 +16164,7 @@ function viewComplexPattern(data: RecordPosition, tree: TreeHandle): T.ComplexPa
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		sign: $with$sign,
+		negative: $with$negative,
 		real: $with$real,
 		operator: $with$operator,
 		imaginary: $with$imaginary,
@@ -18140,10 +18143,10 @@ function viewInterpolation$expression(this: RecordHandle) {
 function viewInterpolation$debug(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewInterpolation$typeConversion(this: RecordHandle) {
+function viewInterpolation$conversion(this: RecordHandle) {
 	return viewSlot<T.TypeConversion | undefined>(this, 4, 1, 1, 4);
 }
-function viewInterpolation$formatSpecifier(this: RecordHandle) {
+function viewInterpolation$formatSpec(this: RecordHandle) {
 	return viewSlot<T.FormatSpecifier | undefined>(this, 5, 1, 1, 5);
 }
 function viewInterpolation(data: RecordPosition, tree: TreeHandle): T.Interpolation.Parsed {
@@ -18156,8 +18159,8 @@ function viewInterpolation(data: RecordPosition, tree: TreeHandle): T.Interpolat
 		$_layout: data.$_layout,
 		expression: viewInterpolation$expression,
 		debug: viewInterpolation$debug,
-		typeConversion: viewInterpolation$typeConversion,
-		formatSpecifier: viewInterpolation$formatSpecifier,
+		conversion: viewInterpolation$conversion,
+		formatSpec: viewInterpolation$formatSpec,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -18172,8 +18175,8 @@ function viewInterpolation(data: RecordPosition, tree: TreeHandle): T.Interpolat
 	node.$with = {
 		expression: $with$expression,
 		debug: $with$debug,
-		typeConversion: $with$typeConversion,
-		formatSpecifier: $with$formatSpecifier,
+		conversion: $with$conversion,
+		formatSpec: $with$formatSpec,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -21866,10 +21869,10 @@ function viewFormatExpression$expression(this: RecordHandle) {
 function viewFormatExpression$debug(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewFormatExpression$typeConversion(this: RecordHandle) {
+function viewFormatExpression$conversion(this: RecordHandle) {
 	return viewSlot<T.TypeConversion | undefined>(this, 4, 1, 1, 4);
 }
-function viewFormatExpression$formatSpecifier(this: RecordHandle) {
+function viewFormatExpression$formatSpec(this: RecordHandle) {
 	return viewSlot<T.FormatSpecifier | undefined>(this, 5, 1, 1, 5);
 }
 function viewFormatExpression(data: RecordPosition, tree: TreeHandle): T.FormatExpression.Parsed {
@@ -21882,8 +21885,8 @@ function viewFormatExpression(data: RecordPosition, tree: TreeHandle): T.FormatE
 		$_layout: data.$_layout,
 		expression: viewFormatExpression$expression,
 		debug: viewFormatExpression$debug,
-		typeConversion: viewFormatExpression$typeConversion,
-		formatSpecifier: viewFormatExpression$formatSpecifier,
+		conversion: viewFormatExpression$conversion,
+		formatSpec: viewFormatExpression$formatSpec,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -21898,8 +21901,8 @@ function viewFormatExpression(data: RecordPosition, tree: TreeHandle): T.FormatE
 	node.$with = {
 		expression: $with$expression,
 		debug: $with$debug,
-		typeConversion: $with$typeConversion,
-		formatSpecifier: $with$formatSpecifier,
+		conversion: $with$conversion,
+		formatSpec: $with$formatSpec,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -22063,6 +22066,9 @@ function $with$content(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$contents(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.contents'), _wrap, 'contents', args);
 }
+function $with$conversion(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.conversion'), _wrap, 'conversion', args);
+}
 function $with$debug(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.debug'), _wrap, 'debug', args);
 }
@@ -22108,8 +22114,8 @@ function $with$expressions(this: Received<RecordPosition>, ...args: unknown[]): 
 function $with$finallyClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.finallyClause'), _wrap, 'finallyClause', args);
 }
-function $with$formatSpecifier(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.formatSpecifier'), _wrap, 'formatSpecifier', args);
+function $with$formatSpec(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.formatSpec'), _wrap, 'formatSpec', args);
 }
 function $with$fraction(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.fraction'), _wrap, 'fraction', args);
@@ -22180,6 +22186,9 @@ function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$names(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.names'), _wrap, 'names', args);
 }
+function $with$negative(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.negative'), _wrap, 'negative', args);
+}
 function $with$newline(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.newline'), _wrap, 'newline', args);
 }
@@ -22234,9 +22243,6 @@ function $with$returnType(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$right(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.right'), _wrap, 'right', args);
 }
-function $with$sign(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.sign'), _wrap, 'sign', args);
-}
 function $with$start(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.start'), _wrap, 'start', args);
 }
@@ -22269,9 +22275,6 @@ function $with$trailingComma(this: Received<RecordPosition>, ...args: unknown[])
 }
 function $with$type(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.type'), _wrap, 'type', args);
-}
-function $with$typeConversion(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.typeConversion'), _wrap, 'typeConversion', args);
 }
 function $with$typeParameter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.typeParameter'), _wrap, 'typeParameter', args);

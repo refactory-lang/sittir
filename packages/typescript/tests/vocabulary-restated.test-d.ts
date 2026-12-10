@@ -38,7 +38,6 @@ export declare namespace Declaration.Member.Field.Signature {
 	type Parent = V.Declaration.Member.Field<TypeScriptMap, 'declaration.member.field.signature'>;
 	interface Restated {
 		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly optional: Fit<Child['optional'], Parent['optional']>;
 		readonly override: Fit<Child['override'], Parent['override']>;
 		readonly readonly: Fit<Child['readonly'], Parent['readonly']>;
 		readonly static: Fit<Child['static'], Parent['static']>;
@@ -546,5 +545,21 @@ export declare namespace Type.Function.Constructor {
 	interface Restated {
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
+	}
+}
+
+export declare namespace Type.Operator.Keyof {
+	type Child = V.Type.Operator.Keyof<TypeScriptMap>;
+	type Parent = V.Type.Operator<TypeScriptMap, 'type.operator.keyof'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
+	}
+}
+
+export declare namespace Type.Operator.Readonly {
+	type Child = V.Type.Operator.Readonly<TypeScriptMap>;
+	type Parent = V.Type.Operator<TypeScriptMap, 'type.operator.readonly'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
 	}
 }

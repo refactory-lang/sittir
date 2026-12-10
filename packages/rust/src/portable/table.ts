@@ -1355,21 +1355,21 @@ export const build: PortableBuildTable = {
 					builder: 'useList',
 					slots: [
 						{
-							name: 'useClauses',
+							name: 'items',
 							steps: [
 								{
 									key: 'useClauses',
 									stored: '_use_clauses',
+									builder: 'useClauses',
 									optional: true
+								},
+								{
+									key: 'items'
 								}
 							],
 							multiple: false,
 							list: true,
 							seats: [
-								{
-									at: [227, 'useClauses'],
-									kinds: []
-								},
 								{
 									at: [348, 'items'],
 									kinds: [1, 129, 130, 226, 227, 228, 229, 263, 484],
@@ -1384,12 +1384,6 @@ export const build: PortableBuildTable = {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									},
-									within: [
-										{
-											builder: 'useClauses',
-											key: 'items'
-										}
-									],
 									many: true
 								}
 							]
@@ -36131,7 +36125,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'fields',
 							steps: [
 								{
 									key: 'body',
@@ -36217,7 +36211,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['fields', 'name']
 						}
 					]
 				}
@@ -36350,7 +36344,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'fields',
 							steps: [
 								{
 									key: 'body',
@@ -36470,7 +36464,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['fields', 'name']
 						}
 					]
 				}
@@ -36603,7 +36597,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'fields',
 							steps: [
 								{
 									key: 'body',
@@ -36708,7 +36702,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['fields', 'name']
 						}
 					]
 				}
@@ -36841,7 +36835,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'fields',
 							steps: [
 								{
 									key: 'body',
@@ -36961,7 +36955,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['fields', 'name']
 						}
 					]
 				}
@@ -37094,7 +37088,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'fields',
 							steps: [
 								{
 									key: 'body',
@@ -37214,7 +37208,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['fields', 'name']
 						}
 					]
 				}
@@ -37347,7 +37341,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'fields',
 							steps: [
 								{
 									key: 'body',
@@ -37530,7 +37524,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name', 'scope']
+							required: ['fields', 'name', 'scope']
 						}
 					]
 				}
@@ -49836,7 +49830,7 @@ export const build: PortableBuildTable = {
 						[233, 'name'],
 						[240, 'length'],
 						[245, 'function'],
-						[247, 'type'],
+						[247, 'name'],
 						[259, 'function'],
 						[263, 'qualifier'],
 						[264, 'qualifier'],
@@ -49999,9 +49993,9 @@ export const build: PortableBuildTable = {
 						[233, 'type'],
 						[237, 'type'],
 						[238, 'type'],
-						[238, 'alias'],
+						[238, 'trait'],
 						[240, 'element'],
-						[246, 'type'],
+						[246, 'name'],
 						[248, 'left'],
 						[248, 'right'],
 						[251, 'type'],
@@ -56518,11 +56512,11 @@ export const build: PortableBuildTable = {
 					builder: 'functionTypeTraitForm',
 					slots: [
 						{
-							name: 'forLifetimes',
+							name: 'typeParameters',
 							steps: [
 								{
-									key: 'forLifetimes',
-									stored: '_for_lifetimes',
+									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -56530,7 +56524,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [383, 'forLifetimes'],
+									at: [383, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -56732,11 +56726,11 @@ export const build: PortableBuildTable = {
 					builder: 'functionTypeFnForm',
 					slots: [
 						{
-							name: 'forLifetimes',
+							name: 'typeParameters',
 							steps: [
 								{
-									key: 'forLifetimes',
-									stored: '_for_lifetimes',
+									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -56744,7 +56738,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [384, 'forLifetimes'],
+									at: [384, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -56977,17 +56971,17 @@ export const build: PortableBuildTable = {
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'type',
+							name: 'name',
 							steps: [
 								{
-									key: 'type'
+									key: 'name'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [246, 'type'],
+									at: [246, 'name'],
 									kinds: [1, 265],
 									leaf: 'identifier',
 									texts: [1],
@@ -57037,7 +57031,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['type', 'typeArguments']
+							required: ['name', 'typeArguments']
 						}
 					]
 				}
@@ -57051,17 +57045,17 @@ export const build: PortableBuildTable = {
 					builder: 'genericTypeWithTurbofish',
 					slots: [
 						{
-							name: 'type',
+							name: 'name',
 							steps: [
 								{
-									key: 'type'
+									key: 'name'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [247, 'type'],
+									at: [247, 'name'],
 									kinds: [1, 263],
 									leaf: 'identifier',
 									texts: [1],
@@ -57111,7 +57105,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['type', 'typeArguments']
+							required: ['name', 'typeArguments']
 						}
 					]
 				}
@@ -57737,17 +57731,17 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'alias',
+							name: 'trait',
 							steps: [
 								{
-									key: 'alias'
+									key: 'trait'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [238, 'alias'],
+									at: [238, 'trait'],
 									kinds: [
 										1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244,
 										246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
@@ -57788,7 +57782,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['alias', 'type']
+							required: ['trait', 'type']
 						}
 					]
 				}
@@ -57900,21 +57894,21 @@ export const build: PortableBuildTable = {
 					builder: 'tupleType',
 					slots: [
 						{
-							name: 'types',
+							name: 'elements',
 							steps: [
 								{
 									key: 'types',
-									stored: '_types'
+									stored: '_types',
+									builder: 'types'
+								},
+								{
+									key: 'items'
 								}
 							],
 							multiple: false,
 							nonEmpty: true,
 							list: true,
 							seats: [
-								{
-									at: [243, 'types'],
-									kinds: []
-								},
 								{
 									at: [351, 'items'],
 									kinds: [
@@ -57948,12 +57942,6 @@ export const build: PortableBuildTable = {
 										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									},
-									within: [
-										{
-											builder: 'types',
-											key: 'items'
-										}
-									],
 									many: true
 								}
 							]
@@ -57964,7 +57952,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['types']
+							required: ['elements']
 						}
 					]
 				}

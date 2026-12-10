@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "b26c7b17ebd195a907ee2ea3c3febdaf8e142adc9ac2477e0eebada08ed982dd";
+export const hash = "259fe99dd36eef420d350d28c830ae294b0f355977e35c4ad8e05f6bd7a45ffa";
 
 export const renames = {
 	module: "file",
@@ -103,7 +103,6 @@ export default grammar(
 			case_pattern_list: { "0/0": field("elements"), "1/0/0": field("elements"), "2/0": field("elements") },
 			class_definition: [{ "3": field("bases") }, { "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)), "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)) }],
 			class_pattern: { "0": field("type") },
-			complex_pattern: { "0": field("sign") },
 			conditional_expression: { "0": field("consequence") },
 			default_parameter: { "2": field("default") },
 			dictionary_splat_pattern: [{ "1": field("pattern") }, { ".": merge("map_rest_pattern", ["dictionary_splat_pattern", "splat_pattern_dictionary"]) }],
@@ -111,6 +110,7 @@ export default grammar(
 			expression_statement_tuple: { "0": field("elements"), "1/0/1": field("elements") },
 			for_in_clause: { "2": field("target"), "4": field("iterables") },
 			for_statement: { "2": field("target"), "4": field("iterable") },
+			interpolation: { "3/0": field("conversion"), "4/0": field("format_spec") },
 			keyword_pattern: { "2": field("pattern") },
 			list: { "1/0": field("elements") },
 			list_pattern: { "1/0": field("elements") },

@@ -2943,17 +2943,10 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
+              "type": "SYMBOL",
               "name": "use_clauses",
-              "content": {
-                "type": "SYMBOL",
-                "name": "use_clauses",
-                "annotations": {
-                  "symbolSource": "group-lift"
-                }
-              },
               "annotations": {
-                "fieldSource": "override"
+                "symbolSource": "group-lift"
               }
             },
             {
@@ -3504,10 +3497,13 @@
         },
         {
           "type": "FIELD",
-          "name": "alias",
+          "name": "trait",
           "content": {
             "type": "SYMBOL",
             "name": "_type"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -3625,17 +3621,10 @@
           "value": "("
         },
         {
-          "type": "FIELD",
+          "type": "SYMBOL",
           "name": "types",
-          "content": {
-            "type": "SYMBOL",
-            "name": "types",
-            "annotations": {
-              "symbolSource": "group-lift"
-            }
-          },
           "annotations": {
-            "fieldSource": "override"
+            "symbolSource": "group-lift"
           }
         },
         {
@@ -3712,7 +3701,7 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "type",
+            "name": "name",
             "content": {
               "type": "CHOICE",
               "members": [
@@ -3766,6 +3755,9 @@
                   "value": "qualified_identifier"
                 }
               ]
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           },
           {
@@ -3784,7 +3776,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "type",
+          "name": "name",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -3802,6 +3794,9 @@
                 "value": "qualified_identifier"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -12720,13 +12715,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "for_lifetimes",
+              "name": "type_parameters",
               "content": {
                 "type": "SYMBOL",
                 "name": "for_lifetimes"
               },
               "annotations": {
-                "fieldSource": "enriched"
+                "fieldSource": "override"
               }
             },
             {
@@ -12805,13 +12800,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "for_lifetimes",
+              "name": "type_parameters",
               "content": {
                 "type": "SYMBOL",
                 "name": "for_lifetimes"
               },
               "annotations": {
-                "fieldSource": "enriched"
+                "fieldSource": "override"
               }
             },
             {

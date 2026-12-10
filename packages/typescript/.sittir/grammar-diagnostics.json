@@ -2799,7 +2799,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.moduleSpecifier: routed, but its interface does not declare it"
+    "message": "pattern.object.assignment.default: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2807,7 +2807,15 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.lookup.objectType: routed, but its interface does not declare it"
+    "message": "pattern.object.assignment.name: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "statement.import.moduleSpecifier: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -4143,6 +4151,22 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.member.field.definite: a seat at name with flag-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.field.optional: a seat at name with flag-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.member.field.private: a seat at name with flag-built contents"
   },
   {
@@ -4615,6 +4639,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "pattern.object.assignment: name has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "pattern.object.pair: flag computed's preset is not one keyword"
   },
   {
@@ -4664,14 +4696,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.function.constructor: arm 344 builds parameters through more than one form"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.lookup: objectType has no exact set"
   },
   {
     "scope": "grammar",

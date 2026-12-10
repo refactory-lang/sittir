@@ -306,7 +306,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	237: [['type', 0, undefined, '_type']],
 	238: [
 		['type', 0, undefined, '_type'],
-		['alias', 1, undefined, '_alias']
+		['trait', 1, undefined, '_trait']
 	],
 	239: [['name', 0, undefined, '_name']],
 	240: [
@@ -320,11 +320,11 @@ export const querySlots: QuerySlots = Object.freeze({
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	246: [
-		['type', 0, undefined, '_type'],
+		['name', 0, undefined, '_name'],
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	247: [
-		['type', 0, undefined, '_type'],
+		['name', 0, undefined, '_name'],
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	248: [
@@ -591,13 +591,13 @@ export const querySlots: QuerySlots = Object.freeze({
 	381: [['content', 0, undefined, '_content']],
 	382: [['visibilityModifierPubScope', 0, undefined, '_visibility_modifier_pub_scope']],
 	383: [
-		['forLifetimes', 0, undefined, '_for_lifetimes'],
+		['typeParameters', 0, undefined, '_type_parameters'],
 		['trait', 1, undefined, '_trait'],
 		['parameters', 2, undefined, '_parameters'],
 		['returnType', 3, undefined, '_return_type']
 	],
 	384: [
-		['forLifetimes', 0, undefined, '_for_lifetimes'],
+		['typeParameters', 0, undefined, '_type_parameters'],
 		['functionModifiers', 1, undefined, '_function_modifiers'],
 		['parameters', 2, undefined, '_parameters'],
 		['returnType', 3, undefined, '_return_type']
@@ -1732,21 +1732,21 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'qualified_type',
 		required: [
 			['_type', 'type'],
-			['_alias', 'alias']
+			['_trait', 'trait']
 		],
 		single: [
 			['_type', 'QualifiedType.type'],
-			['_alias', 'QualifiedType.alias']
+			['_trait', 'QualifiedType.trait']
 		],
 		nodeOnly: [
 			['_type', 'QualifiedType.type', 'a built Type', [236]],
-			['_alias', 'QualifiedType.alias', 'a built Type', [236]]
+			['_trait', 'QualifiedType.trait', 'a built Type', [236]]
 		],
 		folds: [
 			['_type', 'qualified_type.type', 263, ['scoped_type_identifier']],
-			['_alias', 'qualified_type.alias', 263, ['scoped_type_identifier']]
+			['_trait', 'qualified_type.trait', 263, ['scoped_type_identifier']]
 		],
-		config: ['type', 'alias']
+		config: ['type', 'trait']
 	},
 	239: {
 		kind: 'lifetime',
@@ -1816,35 +1816,35 @@ export const structure: StructureTable = Object.freeze({
 	246: {
 		kind: 'generic_type',
 		required: [
-			['_type', 'type'],
+			['_name', 'name'],
 			['_type_arguments', 'typeArguments']
 		],
 		single: [
-			['_type', 'GenericType.type'],
+			['_name', 'GenericType.name'],
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_type', 'GenericType.type', 'buildIdentifier(\u2026)', [1, 263]],
+			['_name', 'GenericType.name', 'buildIdentifier(\u2026)', [1, 263]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [250]]
 		],
 		hoisted: [
 			['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [236, 239, 250, 251, 313, 328, 353, 431]]
 		],
-		folds: [['_type', 'generic_type.type', 263, ['scoped_type_identifier']]],
-		config: ['type', 'typeArguments']
+		folds: [['_name', 'generic_type.name', 263, ['scoped_type_identifier']]],
+		config: ['name', 'typeArguments']
 	},
 	247: {
 		kind: 'generic_type_with_turbofish',
 		required: [
-			['_type', 'type'],
+			['_name', 'name'],
 			['_type_arguments', 'typeArguments']
 		],
 		single: [
-			['_type', 'GenericTypeWithTurbofish.type'],
+			['_name', 'GenericTypeWithTurbofish.name'],
 			['_type_arguments', 'GenericTypeWithTurbofish.typeArguments']
 		],
 		nodeOnly: [
-			['_type', 'GenericTypeWithTurbofish.type', 'buildIdentifier(\u2026)', [1, 263]],
+			['_name', 'GenericTypeWithTurbofish.name', 'buildIdentifier(\u2026)', [1, 263]],
 			['_type_arguments', 'GenericTypeWithTurbofish.typeArguments', 'a built TypeArguments', [250]]
 		],
 		hoisted: [
@@ -1855,8 +1855,8 @@ export const structure: StructureTable = Object.freeze({
 				[236, 239, 250, 251, 313, 328, 353, 431]
 			]
 		],
-		folds: [['_type', 'generic_type_with_turbofish.type', 263, ['scoped_identifier']]],
-		config: ['type', 'typeArguments']
+		folds: [['_name', 'generic_type_with_turbofish.name', 263, ['scoped_identifier']]],
+		config: ['name', 'typeArguments']
 	},
 	248: {
 		kind: 'bounded_type',
@@ -3107,19 +3107,19 @@ export const structure: StructureTable = Object.freeze({
 			['_parameters', 'parameters']
 		],
 		single: [
-			['_for_lifetimes', 'FunctionTypeTraitForm.forLifetimes'],
+			['_type_parameters', 'FunctionTypeTraitForm.typeParameters'],
 			['_trait', 'FunctionTypeTraitForm.trait'],
 			['_parameters', 'FunctionTypeTraitForm.parameters'],
 			['_return_type', 'FunctionTypeTraitForm.returnType']
 		],
 		nodeOnly: [
-			['_for_lifetimes', 'FunctionTypeTraitForm.forLifetimes', 'a built ForLifetimes', [241]],
+			['_type_parameters', 'FunctionTypeTraitForm.typeParameters', 'a built ForLifetimes', [241]],
 			['_trait', 'FunctionTypeTraitForm.trait', 'buildIdentifier(\u2026)', [1, 263]],
 			['_parameters', 'FunctionTypeTraitForm.parameters', 'a built Parameters', [230]],
 			['_return_type', 'FunctionTypeTraitForm.returnType', 'a built Type', [236]]
 		],
 		hoisted: [
-			['forLifetimes', 'FunctionTypeTraitForm.forLifetimes', 'a built ForLifetimes', [239, 241, 350]],
+			['typeParameters', 'FunctionTypeTraitForm.typeParameters', 'a built ForLifetimes', [239, 241, 350]],
 			[
 				'parameters',
 				'FunctionTypeTraitForm.parameters',
@@ -3131,25 +3131,25 @@ export const structure: StructureTable = Object.freeze({
 			['_trait', 'function_type_trait_form.trait', 263, ['scoped_type_identifier']],
 			['_return_type', 'function_type_trait_form.returnType', 263, ['scoped_type_identifier']]
 		],
-		config: ['forLifetimes', 'trait', 'parameters', 'returnType']
+		config: ['typeParameters', 'trait', 'parameters', 'returnType']
 	},
 	384: {
 		kind: 'function_type_fn_form',
 		required: [['_parameters', 'parameters']],
 		single: [
-			['_for_lifetimes', 'FunctionTypeFnForm.forLifetimes'],
+			['_type_parameters', 'FunctionTypeFnForm.typeParameters'],
 			['_function_modifiers', 'FunctionTypeFnForm.functionModifiers'],
 			['_parameters', 'FunctionTypeFnForm.parameters'],
 			['_return_type', 'FunctionTypeFnForm.returnType']
 		],
 		nodeOnly: [
-			['_for_lifetimes', 'FunctionTypeFnForm.forLifetimes', 'a built ForLifetimes', [241]],
+			['_type_parameters', 'FunctionTypeFnForm.typeParameters', 'a built ForLifetimes', [241]],
 			['_function_modifiers', 'FunctionTypeFnForm.functionModifiers', 'a built FunctionModifiers', [210]],
 			['_parameters', 'FunctionTypeFnForm.parameters', 'a built Parameters', [230]],
 			['_return_type', 'FunctionTypeFnForm.returnType', 'a built Type', [236]]
 		],
 		hoisted: [
-			['forLifetimes', 'FunctionTypeFnForm.forLifetimes', 'a built ForLifetimes', [239, 241, 350]],
+			['typeParameters', 'FunctionTypeFnForm.typeParameters', 'a built ForLifetimes', [239, 241, 350]],
 			[
 				'parameters',
 				'FunctionTypeFnForm.parameters',
@@ -3158,7 +3158,7 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		folds: [['_return_type', 'function_type_fn_form.returnType', 263, ['scoped_type_identifier']]],
-		config: ['forLifetimes', 'functionModifiers', 'parameters', 'returnType']
+		config: ['typeParameters', 'functionModifiers', 'parameters', 'returnType']
 	},
 	385: {
 		kind: 'mod_item_external',

@@ -372,7 +372,7 @@ const clause_import_alias$228_rename = (value: clause_import_alias$228_rename$It
 			return unbuilt('clause.import.alias.rename', value);
 	}
 };
-type clause_import_list$227_useClauses$item$Item =
+type clause_import_list$227_items$item$Item =
 	| 'crate'
 	| 'self'
 	| 'super'
@@ -393,8 +393,8 @@ type clause_import_list$227_useClauses$item$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['clause.import.list']['useClauses']['identifier.qualified'];
-const clause_import_list$227_useClauses$item = (value: clause_import_list$227_useClauses$item$Item) => {
+	| RustMap['narrowings']['clause.import.list']['items']['identifier.qualified'];
+const clause_import_list$227_items$item = (value: clause_import_list$227_items$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
@@ -409,11 +409,11 @@ const clause_import_list$227_useClauses$item = (value: clause_import_list$227_us
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('clause.import.list.useClauses', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('clause.import.list.items', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 129, 130, 226, 227, 228, 229, 263, 484])) return value;
-		return unseated('clause.import.list.useClauses', value);
+		return unseated('clause.import.list.items', value);
 	}
 	switch (value.$path) {
 		case 'alias':
@@ -427,7 +427,7 @@ const clause_import_list$227_useClauses$item = (value: clause_import_list$227_us
 			return clause_import_list_scoped$226(value);
 		case 'wildcard':
 		case 'clause.import.wildcard':
-			return unbuilt('clause.import.list.useClauses', value);
+			return unbuilt('clause.import.list.items', value);
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
@@ -437,7 +437,7 @@ const clause_import_list$227_useClauses$item = (value: clause_import_list$227_us
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		default:
-			return unbuilt('clause.import.list.useClauses', value);
+			return unbuilt('clause.import.list.items', value);
 	}
 };
 type clause_import_list_scoped$226_list$Item =
@@ -106773,24 +106773,24 @@ const type_dynamic$256_trait = (value: type_dynamic$256_trait$Item) => {
 			return unbuilt('type.dynamic.trait', value);
 	}
 };
-type type_generic$246_type$Item =
+type type_generic$246_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.generic']['type']['identifier.qualified'];
-const type_generic$246_type = (value: type_generic$246_type$Item) => {
+	| RustMap['narrowings']['type.generic']['name']['identifier.qualified'];
+const type_generic$246_name = (value: type_generic$246_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 265])) return value;
-		return unseated('type.generic.type', value);
+		return unseated('type.generic.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -106800,7 +106800,7 @@ const type_generic$246_type = (value: type_generic$246_type$Item) => {
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		default:
-			return unbuilt('type.generic.type', value);
+			return unbuilt('type.generic.name', value);
 	}
 };
 type type_generic$246_typeArguments$item$Item =
@@ -106819,24 +106819,24 @@ const type_generic$246_typeArguments$item = (value: type_generic$246_typeArgumen
 	}
 	return unbuilt('type.generic.typeArguments', value);
 };
-type type_generic_turbofish$247_type$Item =
+type type_generic_turbofish$247_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.generic.turbofish']['type']['identifier.qualified'];
-const type_generic_turbofish$247_type = (value: type_generic_turbofish$247_type$Item) => {
+	| RustMap['narrowings']['type.generic.turbofish']['name']['identifier.qualified'];
+const type_generic_turbofish$247_name = (value: type_generic_turbofish$247_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.turbofish.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.generic.turbofish.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 263])) return value;
-		return unseated('type.generic.turbofish.type', value);
+		return unseated('type.generic.turbofish.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -106846,7 +106846,7 @@ const type_generic_turbofish$247_type = (value: type_generic_turbofish$247_type$
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		default:
-			return unbuilt('type.generic.turbofish.type', value);
+			return unbuilt('type.generic.turbofish.name', value);
 	}
 };
 type type_generic_turbofish$247_typeArguments$item$Item =
@@ -107211,7 +107211,7 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 			return unbuilt('type.pointer.type', value);
 	}
 };
-type type_qualified$238_alias$Item =
+type type_qualified$238_trait$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -107252,7 +107252,7 @@ type type_qualified$238_alias$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.qualified']['alias']['identifier.qualified']
+	| RustMap['narrowings']['type.qualified']['trait']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -107281,7 +107281,7 @@ type type_qualified$238_alias$Item =
 	| TailInput<RustMap, 'type.tuple', 'tuple'>
 	| RustMap['nodes']['type.tuple']
 	| Unmapped<'rust:macro_type'>;
-const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
+const type_qualified$238_trait = (value: type_qualified$238_trait$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -107328,7 +107328,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.qualified.alias', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.qualified.trait', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -107341,7 +107341,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 			)
 		)
 			return value;
-		return unseated('type.qualified.alias', value);
+		return unseated('type.qualified.trait', value);
 	}
 	switch (value.$path) {
 		case 'removed':
@@ -107354,7 +107354,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
-			return unbuilt('type.qualified.alias', value);
+			return unbuilt('type.qualified.trait', value);
 		case 'array':
 		case 'type.array':
 			return type_array$240(value);
@@ -107366,7 +107366,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 			return type_dynamic$256(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.qualified.alias', value);
+			return unbuilt('type.qualified.trait', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$246(value);
@@ -107381,7 +107381,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 		case 'type.tuple':
 			return type_tuple$243(value);
 		default:
-			return unbuilt('type.qualified.alias', value);
+			return unbuilt('type.qualified.trait', value);
 	}
 };
 type type_qualified$238_type$Item =
@@ -107746,7 +107746,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 			return unbuilt('type.reference.type', value);
 	}
 };
-type type_tuple$243_types$item$Item =
+type type_tuple$243_elements$item$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -107787,7 +107787,7 @@ type type_tuple$243_types$item$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.tuple']['types']['identifier.qualified']
+	| RustMap['narrowings']['type.tuple']['elements']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -107816,7 +107816,7 @@ type type_tuple$243_types$item$Item =
 	| TailInput<RustMap, 'type.tuple', 'tuple'>
 	| RustMap['nodes']['type.tuple']
 	| Unmapped<'rust:macro_type'>;
-const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
+const type_tuple$243_elements$item = (value: type_tuple$243_elements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -107863,7 +107863,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.tuple.types', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.tuple.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -107876,7 +107876,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 			)
 		)
 			return value;
-		return unseated('type.tuple.types', value);
+		return unseated('type.tuple.elements', value);
 	}
 	switch (value.$path) {
 		case 'removed':
@@ -107889,7 +107889,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
-			return unbuilt('type.tuple.types', value);
+			return unbuilt('type.tuple.elements', value);
 		case 'array':
 		case 'type.array':
 			return type_array$240(value);
@@ -107901,7 +107901,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 			return type_dynamic$256(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.tuple.types', value);
+			return unbuilt('type.tuple.elements', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$246(value);
@@ -107916,7 +107916,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 		case 'type.tuple':
 			return type_tuple$243(value);
 		default:
-			return unbuilt('type.tuple.types', value);
+			return unbuilt('type.tuple.elements', value);
 	}
 };
 const clause_bounds_removed$218 = (
@@ -107955,16 +107955,16 @@ const clause_import_alias$228 = (
 const clause_import_list$227 = (
 	input: PathInput<RustMap, 'clause.import.list', 'list'>
 ): ReturnType<typeof b.useList> => {
-	const unroutedSlot = unroutedIn(input, ['useClauses']);
+	const unroutedSlot = unroutedIn(input, ['items']);
 	if (unroutedSlot !== undefined) return unrouted('clause.import.list', unroutedSlot);
-	const useClauses$first = (input.useClauses ?? [])[0];
-	const useClauses$rest = (input.useClauses ?? []).slice(1);
+	const items$first = (input.items ?? [])[0];
+	const items$rest = (input.items ?? []).slice(1);
 	return b.useList(
-		useClauses$first === undefined
+		items$first === undefined
 			? undefined
 			: b.useClauses(
-					clause_import_list$227_useClauses$item(useClauses$first),
-					...useClauses$rest.map(clause_import_list$227_useClauses$item)
+					clause_import_list$227_items$item(items$first),
+					...items$rest.map(clause_import_list$227_items$item)
 				)
 	);
 };
@@ -110221,10 +110221,10 @@ const type_dynamic$256 = (input: PathInput<RustMap, 'type.dynamic', 'dynamic'>):
 	return b.dynamicType(type_dynamic$256_trait(input.trait));
 };
 const type_generic$246 = (input: PathInput<RustMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
 	return b.genericType({
-		type: input.type === undefined ? missing('type.generic.type') : type_generic$246_type(input.type),
+		name: input.name === undefined ? missing('type.generic.name') : type_generic$246_name(input.name),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
 				...nonEmpty('type.generic.typeArguments', (input.typeArguments ?? []).map(type_generic$246_typeArguments$item))
@@ -110235,10 +110235,11 @@ const type_generic$246 = (input: PathInput<RustMap, 'type.generic', 'generic'>):
 const type_generic_turbofish$247 = (
 	input: PathInput<RustMap, 'type.generic.turbofish', 'turbofish'>
 ): ReturnType<typeof b.genericTypeWithTurbofish> => {
-	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('type.generic.turbofish', unroutedSlot);
 	return b.genericTypeWithTurbofish({
-		type: type_generic_turbofish$247_type(input.type),
+		name:
+			input.name === undefined ? missing('type.generic.turbofish.name') : type_generic_turbofish$247_name(input.name),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
 				...nonEmpty(
@@ -110448,9 +110449,9 @@ const type_primitive_string$74 = (
 	return 74;
 };
 const type_qualified$238 = (input: PathInput<RustMap, 'type.qualified'>): ReturnType<typeof b.qualifiedType> => {
-	const unroutedSlot = unroutedIn(input, ['alias', 'type']);
+	const unroutedSlot = unroutedIn(input, ['trait', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('type.qualified', unroutedSlot);
-	return b.qualifiedType({ type: type_qualified$238_type(input.type), alias: type_qualified$238_alias(input.alias) });
+	return b.qualifiedType({ type: type_qualified$238_type(input.type), trait: type_qualified$238_trait(input.trait) });
 };
 const type_reference$252 = (
 	input: PathInput<RustMap, 'type.reference', 'reference'>
@@ -110464,9 +110465,11 @@ const type_reference$252 = (
 	});
 };
 const type_tuple$243 = (input: PathInput<RustMap, 'type.tuple', 'tuple'>): ReturnType<typeof b.tupleType> => {
-	const unroutedSlot = unroutedIn(input, ['types']);
+	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('type.tuple', unroutedSlot);
-	return b.tupleType(b.types(...nonEmpty('type.tuple.types', (input.types ?? []).map(type_tuple$243_types$item))));
+	return b.tupleType(
+		b.types(...nonEmpty('type.tuple.elements', (input.elements ?? []).map(type_tuple$243_elements$item)))
+	);
 };
 const type_unit$244 = (input: PathInput<RustMap, 'type.unit', 'unit'>) => {
 	const unroutedSlot = unroutedIn(input, []);
