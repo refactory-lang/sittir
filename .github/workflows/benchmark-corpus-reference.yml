@@ -37,6 +37,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
       - id: grammars
         shell: bash
         env:
