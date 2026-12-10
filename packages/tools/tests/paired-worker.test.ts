@@ -86,7 +86,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);
 		const held = run({ kind: 'held-unread', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
-		expect(Object.keys(held.rows).sort()).toEqual(['held-unread.externalBytes', 'held-unread.heapUsedBytes', 'held-unread.rssBytes']);
+		expect(Object.keys(held.rows).sort()).toEqual(['held-unread.arenaCountTableBytes', 'held-unread.externalBytes', 'held-unread.heapUsedBytes', 'held-unread.rssBytes']);
 		for (const bytes of Object.values(held.rows)) expect(bytes).toHaveLength(1);
 	});
 
