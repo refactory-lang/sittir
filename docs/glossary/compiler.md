@@ -1849,7 +1849,7 @@ The one test of whether two kinds may fold under a display: it names the first d
 
 ### `packages/codegen/src/compiler/merge-shape.ts::layoutOf`
 
-A render rule's structure, as the fold check compares templates: each fixed token by its text, each field as its slot name and multiplicity, and every other rule by its type and children. It stops at a field, so what a slot holds is not part of it: two kinds whose render rules differ only in a slot's content, a fixed token in place of a kind's node or other kinds held, have one structure.
+A render rule's structure, as the fold check compares templates: each fixed token by its text, each field as its slot name and multiplicity, and every other rule by its type, its members or content (else its own value or name) and its multiplicity. A separator is laid out under its own key, beside the rule that holds it, so a separated list's element keeps its kind name and multiplicity: go's `var_spec_list` and `const_declaration_arm`, the same `( … )` list over different specs, have different structures. It stops at a field, so what a slot holds is not part of it: two kinds whose render rules differ only in a slot's content, a fixed token in place of a kind's node or other kinds held, have one structure.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::withoutSlotNames`
 

@@ -76,6 +76,12 @@ const sameParts = (a: Side, left: readonly BodyNode[], b: Side, right: readonly 
 const writtenSlot = (text: Side, textPart: BodyNode, slot: BodyNode): string | undefined =>
 	textPart.kind === 'text' && slot.kind === 'slot' && text.fixed.get(slot.name) === textPart.text ? slot.name : undefined;
 
+const fixedFieldsWriting = (side: Side, part: BodyNode): readonly string[] =>
+	part.kind === 'text' ? [...side.fixed].flatMap(([field, text]) => (text === part.text ? [field] : [])) : [];
+
+const writtenBoth = (a: Side, left: BodyNode, b: Side, right: BodyNode): string | undefined =>
+	fixedFieldsWriting(a, left).find((field) => fixedFieldsWriting(b, right).includes(field));
+
 function compareGates(a: Side, left: IfNode, b: Side, right: IfNode, at: string, census: Census): void {
 	const sameTests =
 		left.padded === right.padded &&
@@ -115,7 +121,7 @@ function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, ce
 			return undefined;
 		}
 		if (normalized(a, part) === normalized(b, other)) return part.kind === 'slot' ? part.name : undefined;
-		const written = writtenSlot(a, part, other) ?? writtenSlot(b, other, part);
+		const written = writtenSlot(a, part, other) ?? writtenSlot(b, other, part) ?? writtenBoth(a, part, b, other);
 		if (written !== undefined) census.causes.add(FIXED_TOKEN);
 		else census.third.push(`${at}[${k}]: ${normalized(a, part)} against ${normalized(b, other)}`);
 		return written;

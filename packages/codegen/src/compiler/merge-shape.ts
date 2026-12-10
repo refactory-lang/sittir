@@ -41,7 +41,14 @@ export function withoutSlotNames(layout: unknown): unknown {
 }
 
 export function layoutOf(rule: RenderRule): unknown {
-	if (rule.fieldName !== undefined) return { slot: rule.fieldName, multiplicity: rule.multiplicity ?? 'one' };
-	const children = layoutWalker.childrenOf(rule);
-	return { [rule.type]: children.length > 0 ? children.map(layoutOf) : 'value' in rule ? rule.value : 'name' in rule ? rule.name : null };
+	const edges = layoutWalker.childEdgesOf(rule);
+	const separator = edges.find(({ segment }) => segment[0] === 'separator');
+	const separated = separator === undefined ? {} : { separator: layoutOf(separator.child) };
+	if (rule.fieldName !== undefined) return { slot: rule.fieldName, multiplicity: rule.multiplicity ?? 'one', ...separated };
+	const inner = edges.filter((edge) => edge !== separator).map(({ child }) => layoutOf(child));
+	return {
+		[rule.type]: inner.length > 0 ? inner : 'value' in rule ? rule.value : 'name' in rule ? rule.name : null,
+		...(rule.multiplicity === undefined ? {} : { multiplicity: rule.multiplicity }),
+		...separated
+	};
 }
