@@ -557,14 +557,16 @@ Gates:
 
 Nothing is committed but the result, which is appended to the census note as its §9 and sent to design. Tasks 15–17 are cut from it.
 
-- [ ] **Step 1: Imports.** For each computation in spec §4's table, and for each module in `emitters/surface/`, list:
+**Status:** measured at `70489f2d3`. Stopped for review on the census note's §9a: `configSlots` reads a stamp written after compile, and the factory map and `defaultDelimiter` read site preferences, against spec §4's last pass.
+
+- [x] **Step 1: Imports.** For each computation in spec §4's table, and for each module in `emitters/surface/`, list:
   - its imports from `emitters/` outside `emitters/surface/`, with Infigraph `get_file_deps`;
   - whether it reads an option registration (`registeredOption`, `optionDefaultArm`, `optionDefaultKind`, which `registerOptions` stamps at compile) or a stamp `collectSitePreferences` writes after compile (a spacing site's default, `delimiterFacets`);
   - whether it reads the renderer's tables (`resolveRenderRules`' output, join stamps).
-- [ ] **Step 2: Construction order.** For each getter in census §7c, say whether it reads another node: a value's node, `storageNodeOf` of another kind, the node map, or a cycle guard (`#computing`). Say also whether it reads an option registration or a stamp `collectSitePreferences` writes.
-- [ ] **Step 3: Separators.** Over the five grammars, check that for every list, `separatorRule !== undefined` equals `separatorCandidateKindNames.length > 0`.
+- [x] **Step 2: Construction order.** For each getter in census §7c, say whether it reads another node: a value's node, `storageNodeOf` of another kind, the node map, or a cycle guard (`#computing`). Say also whether it reads an option registration or a stamp `collectSitePreferences` writes.
+- [x] **Step 3: Separators.** Over the five grammars, check that for every list, `separatorRule !== undefined` equals `separatorCandidateKindNames.length > 0`.
   Expected: equal everywhere. A list where they differ is a stop for review.
-- [ ] **Step 4: Report.** One table per step. Stop rules:
+- [x] **Step 4: Report.** One table per step. Stop rules:
   - a computation that can't leave `emitters/` without pulling an emitter in is a stop for review;
   - a getter that reads an option registration joins the four the census names, and is stamped after `registerOptions`;
   - a getter that reads a stamp `collectSitePreferences` writes is stamped after it.
