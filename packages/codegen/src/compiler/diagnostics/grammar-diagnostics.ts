@@ -666,7 +666,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 	);
 	const nodeMap = guardPhase('assemble', rawGrammar.name, carried, () => assemble(AssembleCtx.from(normalized, compilerDiagnostics)));
 	registerOptions({ nodeMap, kindEntries, options: rawGrammar.options });
-	stampDelimiterFacets(nodeMap);
+	guardPhase('assemble', rawGrammar.name, carried, () => stampDelimiterFacets(nodeMap));
 	const slotGroupingDiagnostics = slotGroupingCollector.all;
 	const contentAliasDiagnostics = diagnoseContentAliasInjectivity({
 		grammar: rawGrammar.name,

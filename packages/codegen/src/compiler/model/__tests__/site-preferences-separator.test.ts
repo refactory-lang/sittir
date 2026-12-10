@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { AssembledList, AssembledPattern, separatorCandidateTexts, type AssembledNode, type SeparatedListElementRule, storageNodeOf } from '../node-map.ts';
 import type { RenderRule, SimplifiedRule } from '../../../types/rule.ts';
 import { makeNodeMapWith } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { collectSitePreferences, undeclaredSeparatorSites } from '../site-preferences.ts';
+import { collectSitePreferences, registerOptions, undeclaredSeparatorSites, type SitePreferencesConfig } from '../site-preferences.ts';
 import { preference } from '../../../dsl/primitives/preference.ts';
 
 const SIMPLIFIED: SimplifiedRule = { type: SYMBOL, name: 'member' };
@@ -36,9 +36,14 @@ function listNodeMap(separatorRule: RenderRule | undefined, newlinePattern = '\\
 	return makeNodeMapWith(nodes);
 }
 
+function registeredSites(config: SitePreferencesConfig) {
+	registerOptions(config);
+	return collectSitePreferences(config);
+}
+
 describe('collectSitePreferences — the options block', () => {
 	const withOptions = (options: object) =>
-		collectSitePreferences({
+		registeredSites({
 			nodeMap: listNodeMap(SEP),
 			kindEntries,
 			options: options as never
@@ -59,7 +64,7 @@ describe('collectSitePreferences — the options block', () => {
 
 describe('collectSitePreferences — separator sites', () => {
 	it('a list with a choice separator is a site whose arms are the literal kinds and whose default is the declared one', () => {
-		const sites = collectSitePreferences({
+		const sites = registeredSites({
 			nodeMap: listNodeMap(SEP),
 			kindEntries,
 			options: { member_list: { 'member:/separator/kind': preference('semi') } } as never
@@ -98,14 +103,14 @@ describe('collectSitePreferences — separator sites', () => {
 
 	it('a foreign arm and a declaration naming no site are build errors', () => {
 		expect(() =>
-			collectSitePreferences({
+			registeredSites({
 				nodeMap: listNodeMap(SEP),
 				kindEntries,
 				options: { member_list: { 'member:/separator/kind': preference('colon') } } as never
 			})
 		).toThrow(/which no site it names admits \(comma, semi\)/);
 		expect(() =>
-			collectSitePreferences({
+			registeredSites({
 				nodeMap: listNodeMap(undefined),
 				kindEntries,
 				options: { member_list: { 'member:/separator/kind': preference('comma') } } as never
@@ -115,7 +120,7 @@ describe('collectSitePreferences — separator sites', () => {
 
 	it('a terminal symbol arm resolves to its catalog kind; one the catalog lacks is a build error', () => {
 		const withSymbolArm: RenderRule = { type: CHOICE, members: [{ type: STRING, value: ',' }, { type: SYMBOL, name: 'newline', kindId: 5 }] };
-		const sites = collectSitePreferences({
+		const sites = registeredSites({
 			nodeMap: listNodeMap(withSymbolArm),
 			kindEntries: [...kindEntries, { kind: 'newline', member: 'Newline', id: 5 }],
 			options: { member_list: { 'member:/separator/kind': preference('newline') } } as never

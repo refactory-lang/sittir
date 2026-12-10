@@ -194,7 +194,7 @@ export function resolveLabels(
 	sites: readonly AddressedSite[],
 	membersOf: SupertypeMembers,
 	requireHit: boolean = true
-): Map<number, { readonly arm: string; readonly origin: PreferenceOrigin }> {
+): Map<number, { readonly arm: string; readonly origin: PreferenceOrigin; readonly address: string }> {
 	const indexOf = new Map(sites.map((site, i) => [site, i]));
 	const armOfLabel = new Map(declarations.map((declaration) => [declaration.path, declaration.arm]));
 	const labelled = new Set(labels.map((label) => label.label));
@@ -252,8 +252,11 @@ export function resolveLabels(
 		}
 	}
 
-	const out = new Map<number, { readonly arm: string; readonly origin: PreferenceOrigin }>();
-	const order = [...entries].sort((a, b) => b.hits.size - a.hits.size || Number(a.declared) - Number(b.declared));
+	const out = new Map<number, { readonly arm: string; readonly origin: PreferenceOrigin; readonly address: string }>();
+	const order = longerAfterPrefix(
+		[...entries].sort((a, b) => b.hits.size - a.hits.size || Number(a.declared) - Number(b.declared)),
+		membersOf
+	);
 	const armOfToken = new Map<number, Map<number, string>>();
 	for (const { arm, cascaded } of order) {
 		for (const [site, token] of cascaded) {
@@ -271,9 +274,35 @@ export function resolveLabels(
 	for (const { arm, hits, cascaded, address } of order) {
 		const origin = originOf(address);
 		for (const site of hits) {
-			if (!cascaded.has(site)) out.set(site, { arm, origin });
-			else if (unanimous.has(site) && !explicit.has(site)) out.set(site, { arm: unanimous.get(site)!, origin: 'cascade' });
+			if (!cascaded.has(site)) out.set(site, { arm, origin, address });
+			else if (unanimous.has(site) && !explicit.has(site)) out.set(site, { arm: unanimous.get(site)!, origin: 'cascade', address });
 		}
+	}
+	return out;
+}
+
+function longerAfterPrefix<T extends { readonly address: string; readonly declared: boolean; readonly hits: ReadonlySet<number> }>(
+	order: readonly T[],
+	membersOf: SupertypeMembers
+): T[] {
+	const out = [...order];
+	const declared = order
+		.filter((entry) => entry.declared)
+		.map((entry) => ({ entry, segments: addressSegments(entry.address) }))
+		.sort((a, b) => a.segments.length - b.segments.length);
+	for (const { entry, segments } of declared) {
+		const extendsOf = declared.filter(
+			(prefix) =>
+				prefix.segments.length < segments.length &&
+				prefix.entry.hits.size === entry.hits.size &&
+				[...entry.hits].every((site) => prefix.entry.hits.has(site)) &&
+				isPrefixOf(prefix.segments, segments, membersOf, '')
+		);
+		const from = out.indexOf(entry);
+		const to = Math.max(-1, ...extendsOf.map((prefix) => out.indexOf(prefix.entry)));
+		if (to <= from) continue;
+		out.splice(from, 1);
+		out.splice(to, 0, entry);
 	}
 	return out;
 }

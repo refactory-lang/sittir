@@ -90,25 +90,82 @@ interface OptionRegistration {
 interface ResolvedPreferences {
 	readonly sites: SitePreference[];
 	readonly registrations: readonly OptionRegistration[];
+	readonly candidates: readonly SiteCandidate[];
+	readonly addresses: ReadonlyMap<string, string>;
 }
 
 export function registerOptions(config: SitePreferencesConfig): void {
 	const { sites, registrations } = resolveSitePreferences(config, false);
 	for (const { site, arm, mode } of registrations) registerSlot(config.nodeMap, site, arm, mode);
 	for (const site of sites) {
-		const nodeStorage = storageNodeOf(config.nodeMap.nodes.get(site.kind));
-		if (!(nodeStorage instanceof AssembledList) || isUndeclaredSeparator(site)) continue;
-		if (site.source === 'delimiter') nodeStorage.resolvedDelimiterArm = site.defaultArm;
-		else if (site.source === 'separator') nodeStorage.resolvedSeparatorArm = site.defaultArm;
+		const list = listOf(config.nodeMap, site);
+		if (list === undefined || isUndeclaredSeparator(site)) continue;
+		if (site.source === 'delimiter') list.resolvedDelimiterArm = site.defaultArm;
+		else if (site.source === 'separator') list.resolvedSeparatorArm = site.defaultArm;
 	}
 }
 
 export function collectSitePreferences(config: SitePreferencesConfig): SitePreference[] {
-	return resolveSitePreferences(config, true).sites.filter((site) => !isUndeclaredSeparator(site));
+	const resolved = resolveSitePreferences(config, true);
+	refuseArmsCompileDidNotSee(config, resolved);
+	return resolved.sites.filter((site) => !isUndeclaredSeparator(site));
 }
 
 export function undeclaredSeparatorSites(config: SitePreferencesConfig): SitePreference[] {
 	return resolveSitePreferences(config, false).sites.filter(isUndeclaredSeparator);
+}
+
+interface Departure {
+	readonly site: Pick<SiteCandidate, 'kind' | 'address'>;
+	readonly arm: string | undefined;
+	readonly stamped: string | undefined;
+}
+
+function refuseArmsCompileDidNotSee(config: SitePreferencesConfig, resolved: ResolvedPreferences): void {
+	const registered = new Map(resolved.registrations.map(({ site, arm }) => [siteIdOf(site), arm]));
+	const departures: Departure[] = resolved.candidates.map((site) => ({
+		site,
+		arm: registered.get(siteIdOf(site)),
+		stamped: optionTargetOf(config.nodeMap, site)?.optionDefaultArm
+	}));
+	for (const site of resolved.sites) {
+		const list = listOf(config.nodeMap, site);
+		if (list === undefined || (site.source !== 'delimiter' && site.source !== 'separator')) continue;
+		departures.push({
+			site,
+			arm: isUndeclaredSeparator(site) ? undefined : site.defaultArm,
+			stamped: site.source === 'delimiter' ? list.resolvedDelimiterArm : list.resolvedSeparatorArm
+		});
+	}
+	const refused = departures.filter(({ arm, stamped }) => arm !== stamped);
+	if (refused.length === 0) return;
+	const compiled = resolveSitePreferences({ nodeMap: config.nodeMap, kindEntries: config.kindEntries, ...(config.options === undefined ? {} : { options: config.options }) }, false);
+	throw emitShapeFailures(refused.map(({ site, arm, stamped }) => {
+		const id = siteIdOf(site);
+		const here = `${displayNameOf(site.kind, config.nodeMap)} ${site.address}`;
+		return {
+			code: 'option-address-invalid',
+			ownerKind: site.kind,
+			message: `options: '${resolved.addresses.get(id)}' gives ${here} '${arm}' once every site is seen, and compile resolved '${stamped}' from '${compiled.addresses.get(id)}'; the pair ranks only through spacing sites, which compile does not see, so one address must extend the other`,
+			proposal: `Write one of the two addresses as an extension of the other.`,
+			details: { site: here, arm: String(arm), compiled: String(stamped) }
+		};
+	}));
+}
+
+function siteIdOf(site: Pick<SiteCandidate, 'kind' | 'address'>): string {
+	return `${site.kind}\u0000${site.address}`;
+}
+
+function listOf(nodeMap: NodeMap, site: Pick<SiteCandidate, 'kind'>): AssembledList | undefined {
+	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
+	return nodeStorage instanceof AssembledList ? nodeStorage : undefined;
+}
+
+function optionTargetOf(nodeMap: NodeMap, site: Pick<SiteCandidate, 'kind' | 'slot'>): AssembledSupertype | AssembledNonterminal | undefined {
+	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
+	if (nodeStorage instanceof AssembledSupertype) return nodeStorage;
+	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.name === site.slot) : undefined;
 }
 
 function ownsLayout(node: AssembledNode | undefined): boolean {
@@ -198,10 +255,11 @@ function withDeclaredArms(
 	config: SitePreferencesConfig,
 	requireHit: boolean
 ): ResolvedPreferences {
-	if (config.options === undefined) return { sites: [...sites], registrations: [] };
+	const undeclared = { sites: [...sites], registrations: [], candidates, addresses: new Map<string, string>() };
+	if (config.options === undefined) return undeclared;
 	const kinds = displayedKinds(config.nodeMap);
 	const { declarations, labels } = readOptionsBlock(config.options, kinds);
-	if (declarations.length === 0) return { sites: [...sites], registrations: [] };
+	if (declarations.length === 0) return undeclared;
 
 	const addressed = addressSites(
 		[...sites.map((site, siteIndex) => ({ ...site, siteIndex })), ...candidates],
@@ -230,8 +288,10 @@ function withDeclaredArms(
 
 	const out = [...sites];
 	const registrations: OptionRegistration[] = [];
-	for (const [index, { arm, origin }] of resolveLabels(declarations, labels, addressed, membersOf, requireHit)) {
+	const addresses = new Map<string, string>();
+	for (const [index, { arm, origin, address: declaredAt }] of resolveLabels(declarations, labels, addressed, membersOf, requireHit)) {
 		const site = addressed[index]!;
+		addresses.set(siteIdOf(site), declaredAt);
 		if (!admitsArm(site, arm)) continue;
 		if (site.siteIndex === undefined) {
 			const isSpelling = site.arms.every((candidate) => candidate.kind === undefined);
@@ -243,7 +303,7 @@ function withDeclaredArms(
 		}
 		out[site.siteIndex] = { ...sites[site.siteIndex]!, defaultArm: arm, origin };
 	}
-	return { sites: out, registrations };
+	return { sites: out, registrations, candidates, addresses };
 }
 
 function candidateAndSpacingSite(address: string, candidate: SiteCandidate, spacing: Pick<SitePreference, 'kind' | 'address'>, nodeMap: NodeMap): EmitShapeFailure {
@@ -258,17 +318,13 @@ function candidateAndSpacingSite(address: string, candidate: SiteCandidate, spac
 }
 
 function registerSlot(nodeMap: NodeMap, site: SiteCandidate, arm: string, mode: 'spelling' | 'choice'): void {
-	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
-	if (nodeStorage instanceof AssembledSupertype) {
-		nodeStorage.optionDefaultArm = arm;
-		return;
-	}
-	const slot = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.name === site.slot) : undefined;
-	if (slot === undefined) return;
-	slot.optionDefaultArm = arm;
-	slot.optionDefaultKind = site.arms.find((candidate) => candidate.value === arm)?.kind;
-	slot.registeredOption = mode;
-	if (mode === 'choice') slot.storageInfo = undefined;
+	const target = optionTargetOf(nodeMap, site);
+	if (target === undefined) return;
+	target.optionDefaultArm = arm;
+	if (target instanceof AssembledSupertype) return;
+	target.optionDefaultKind = site.arms.find((candidate) => candidate.value === arm)?.kind;
+	target.registeredOption = mode;
+	if (mode === 'choice') target.storageInfo = undefined;
 }
 
 function separatorArms(node: AssembledList, config: SitePreferencesConfig): PreferenceArm[] {
