@@ -257,6 +257,8 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
 - Tree-sitter accepts every keyword in every order, in both places. Rustc accepts only `default const async unsafe extern` on a function, and only `unsafe extern` on an `fn` pointer type.
 - The paths are `declaration.function`, `declaration.function.signature`, `declaration.member.method` and `declaration.member.method.signature`, each with its five visibility refinements (24), and `type.function` (`unsafe` and `extern`).
 
+**The `default` keyword's field is `defaultness`** (the user, 2026-12-10, "defaultness, as rustc names it"). A `default` slot on the function would clash with the type and const parameters' `default` (`accessor-class-clash`), so the holders write `field('defaultness', 'default')` and build as `functionItem({ defaultness: true })`. The portable flag stays `default` through its claim.
+
 **Files:** `packages/rust/grammar.sittir.ts` (the three holders); `packages/rust/bindings.scm` (the 12 claims); `packages/tools/src/__tests__/reauthor-witness.test.ts`; the build tests beside rust's portable ones; rust's generated outputs.
 
 - [ ] **Before Step 1: a field over a seq of two or more named members, inside an optional group of two or more members, is dropped with no diagnostic.** It is a generator defect, so it comes first (brainstorm's call, 2026-12-09).
