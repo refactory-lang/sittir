@@ -10,13 +10,13 @@ const SURFACE_NOTE: Readonly<Record<BuilderSurface, string>> = {
 
 export interface IrNamespace {
 	readonly ref: Ref;
-	readonly groups: ReadonlyMap<string, string>;
+	readonly groups: ReadonlyMap<string, Ref>;
 }
 
 export function irNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) => Ref): IrNamespace {
 	const plan = irPlanOf(nodeMap);
 	const entry = (member: IrMember): Member => ({ key: member.key, ref: refOf(member) });
-	const groups = new Map<string, string>();
+	const groups = new Map<string, Ref>();
 	const ref = withMembers(undefined, false, [
 		...plan.bundles.map(entry),
 		...plan.variantParents.map((parent) => entry({ key: parent.key, node: parent.node, factory: parent.key })),
@@ -25,7 +25,7 @@ export function irNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) => Ref
 		...plan.patterns.map(entry),
 		...plan.groups.map((group) => {
 			const members = withMembers(undefined, false, group.members.map(entry));
-			groups.set(group.key, members.type);
+			groups.set(group.key, members);
 			return { key: group.key, ref: { ...members, type: groupTypeOf(group.key) } };
 		})
 	]);

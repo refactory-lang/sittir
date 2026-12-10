@@ -2,6 +2,7 @@
 import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { isGroupConfig } from '@sittir/common/utils';
+import type * as Overlay from './groups.js';
 import type * as LooseTable from '../loose.js';
 import type * as StrictTable from '../strict.js';
 
@@ -17,8 +18,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildFutureImportStatement>
 	>;
 	readonly futureImportStatement: Table['buildFutureImportStatement'] & {
-		readonly importList: Routes<Table>['futureImportStatement$importList'];
-		readonly parenthesizedImportList: Routes<Table>['futureImportStatement$parenthesizedImportList'];
+		readonly importList: Overlay.Routes<Table>['futureImportStatement$importList'];
+		readonly parenthesizedImportList: Overlay.Routes<Table>['futureImportStatement$parenthesizedImportList'];
 	};
 	readonly importFromStatement$wildcardImport: <
 		const V extends OmitEach<ArgsOf<Table['buildImportFromStatement']>[0], 'content'>
@@ -55,9 +56,9 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildImportFromStatement']>
 	) => ReturnType<Table['buildImportFromStatement']>;
 	readonly importFromStatement: Table['buildImportFromStatement'] & {
-		readonly wildcardImport: Routes<Table>['importFromStatement$wildcardImport'];
-		readonly importList: Routes<Table>['importFromStatement$importList'];
-		readonly parenthesizedImportList: Routes<Table>['importFromStatement$parenthesizedImportList'];
+		readonly wildcardImport: Overlay.Routes<Table>['importFromStatement$wildcardImport'];
+		readonly importList: Overlay.Routes<Table>['importFromStatement$importList'];
+		readonly parenthesizedImportList: Overlay.Routes<Table>['importFromStatement$parenthesizedImportList'];
 	};
 	readonly printStatement$chevron: Seat<
 		ArgsOf<Table['buildPrintStatementChevron']>,
@@ -68,8 +69,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildPrintStatement>
 	>;
 	readonly printStatement: Table['buildPrintStatement'] & {
-		readonly chevron: Routes<Table>['printStatement$chevron'];
-		readonly plain: Routes<Table>['printStatement$plain'];
+		readonly chevron: Overlay.Routes<Table>['printStatement$chevron'];
+		readonly plain: Overlay.Routes<Table>['printStatement$plain'];
 	};
 	readonly string: Table['string$seated'];
 	readonly subscript: Table['subscript$seated'];
@@ -87,7 +88,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildNamedExpression']>
 	) => ReturnType<Table['buildNamedExpression']>;
 	readonly namedExpression: Table['buildNamedExpression'] & {
-		readonly identifier: Routes<Table>['namedExpression$identifier'];
+		readonly identifier: Overlay.Routes<Table>['namedExpression$identifier'];
 	};
 	readonly matchStatement: Table['matchStatement$seated'];
 	readonly exceptClauseException$as: Seat<
@@ -99,8 +100,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExceptClauseException>
 	>;
 	readonly exceptClauseException: {
-		readonly as: Routes<Table>['exceptClauseException$as'];
-		readonly list: Routes<Table>['exceptClauseException$list'];
+		readonly as: Overlay.Routes<Table>['exceptClauseException$as'];
+		readonly list: Overlay.Routes<Table>['exceptClauseException$list'];
 	};
 	readonly exceptClause$exception: <
 		const V extends OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
@@ -118,36 +119,36 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExceptClause']>;
 	readonly exceptClause$exception$as: <
 		const V extends OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-			exception: ArgsOf<Routes<Table>['exceptClauseException$as']>;
+			exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$as']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-					exception: ArgsOf<Routes<Table>['exceptClauseException$as']>;
+					exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$as']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildExceptClause']>
 	) => ReturnType<Table['buildExceptClause']>;
 	readonly exceptClause$exception$list: <
 		const V extends OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-			exception: ArgsOf<Routes<Table>['exceptClauseException$list']>;
+			exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$list']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-					exception: ArgsOf<Routes<Table>['exceptClauseException$list']>;
+					exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$list']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildExceptClause']>
 	) => ReturnType<Table['buildExceptClause']>;
 	readonly exceptClause: Table['buildExceptClause'] & {
-		readonly exception: Routes<Table>['exceptClause$exception'] & {
-			readonly as: Routes<Table>['exceptClause$exception$as'];
-			readonly list: Routes<Table>['exceptClause$exception$list'];
+		readonly exception: Overlay.Routes<Table>['exceptClause$exception'] & {
+			readonly as: Overlay.Routes<Table>['exceptClause$exception$as'];
+			readonly list: Overlay.Routes<Table>['exceptClause$exception$list'];
 		};
 	};
 	readonly classPattern: Table['classPattern$seated'];
@@ -163,7 +164,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly function: Table['buildFunctionDefinition'];
 		readonly class: Table['buildClassDefinition'];
 		readonly decorated: Table['buildDecoratedDefinition'];
-		readonly match: Routes<Table>['matchStatement'];
+		readonly match: Overlay.Routes<Table>['matchStatement'];
 	};
 	readonly withClause: Table['buildWithClauseBare'] & {
 		readonly bare: Table['buildWithClauseBare'];
@@ -191,7 +192,7 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly pattern: {
 		readonly identifier: typeof F.buildIdentifier;
-		readonly subscript: Routes<Table>['subscript'];
+		readonly subscript: Overlay.Routes<Table>['subscript'];
 		readonly attribute: Table['buildAttribute'];
 		readonly listSplat: Table['buildListSplatPattern'];
 		readonly tuple: Table['buildTuplePattern'];
@@ -211,9 +212,9 @@ export interface Routes<Table extends AnyTable> {
 		readonly simple: typeof F.buildEscapeSequenceSimple;
 		readonly named: typeof F.buildEscapeSequenceNamed;
 	};
-	readonly float: Routes<Table>['floatPoint'] & {
-		readonly point: Routes<Table>['floatPoint'];
-		readonly leadingPoint: Routes<Table>['floatLeadingPoint'];
+	readonly float: Overlay.Routes<Table>['floatPoint'] & {
+		readonly point: Overlay.Routes<Table>['floatPoint'];
+		readonly leadingPoint: Overlay.Routes<Table>['floatLeadingPoint'];
 		readonly scientific: Table['buildFloatScientific'];
 	};
 	readonly lineContinuation: typeof F.buildLineContinuationNewline & {
@@ -247,13 +248,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly keywordPattern$classPattern: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -339,12 +340,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$string: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -376,93 +378,95 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$hex: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['integerHex']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & { pattern: ArgsOf<Routes<Table>['integerHex']> }
-			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
-	readonly keywordPattern$octal: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['integerOctal']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['integerHex']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['integerOctal']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['integerHex']>;
+				}
+			>,
+		options?: OptionsArg<Table['buildKeywordPattern']>
+	) => ReturnType<Table['buildKeywordPattern']>;
+	readonly keywordPattern$octal: <
+		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$binary: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['integerBinary']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['integerBinary']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$legacyOctal: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['integerLegacyOctal']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['integerLegacyOctal']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$decimal: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['integerDecimal']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['integerDecimal']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$point: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$leadingPoint: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -675,49 +679,49 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern: Table['buildKeywordPattern'] & {
-		readonly classPattern: Routes<Table>['keywordPattern$classPattern'];
-		readonly list: Routes<Table>['keywordPattern$list'];
-		readonly dictionary: Routes<Table>['keywordPattern$dictionary'];
-		readonly unionPattern: Routes<Table>['keywordPattern$unionPattern'];
-		readonly caseListPattern: Routes<Table>['keywordPattern$caseListPattern'];
-		readonly caseTuplePattern: Routes<Table>['keywordPattern$caseTuplePattern'];
-		readonly dictPattern: Routes<Table>['keywordPattern$dictPattern'];
-		readonly string: Routes<Table>['keywordPattern$string'];
-		readonly concatenatedString: Routes<Table>['keywordPattern$concatenatedString'];
-		readonly true: Routes<Table>['keywordPattern$true'];
-		readonly false: Routes<Table>['keywordPattern$false'];
-		readonly none: Routes<Table>['keywordPattern$none'];
-		readonly hex: Routes<Table>['keywordPattern$hex'] & {
-			readonly long: Routes<Table>['keywordPattern$hex$long'];
-			readonly plain: Routes<Table>['keywordPattern$hex$plain'];
+		readonly classPattern: Overlay.Routes<Table>['keywordPattern$classPattern'];
+		readonly list: Overlay.Routes<Table>['keywordPattern$list'];
+		readonly dictionary: Overlay.Routes<Table>['keywordPattern$dictionary'];
+		readonly unionPattern: Overlay.Routes<Table>['keywordPattern$unionPattern'];
+		readonly caseListPattern: Overlay.Routes<Table>['keywordPattern$caseListPattern'];
+		readonly caseTuplePattern: Overlay.Routes<Table>['keywordPattern$caseTuplePattern'];
+		readonly dictPattern: Overlay.Routes<Table>['keywordPattern$dictPattern'];
+		readonly string: Overlay.Routes<Table>['keywordPattern$string'];
+		readonly concatenatedString: Overlay.Routes<Table>['keywordPattern$concatenatedString'];
+		readonly true: Overlay.Routes<Table>['keywordPattern$true'];
+		readonly false: Overlay.Routes<Table>['keywordPattern$false'];
+		readonly none: Overlay.Routes<Table>['keywordPattern$none'];
+		readonly hex: Overlay.Routes<Table>['keywordPattern$hex'] & {
+			readonly long: Overlay.Routes<Table>['keywordPattern$hex$long'];
+			readonly plain: Overlay.Routes<Table>['keywordPattern$hex$plain'];
 		};
-		readonly octal: Routes<Table>['keywordPattern$octal'] & {
-			readonly long: Routes<Table>['keywordPattern$octal$long'];
-			readonly plain: Routes<Table>['keywordPattern$octal$plain'];
+		readonly octal: Overlay.Routes<Table>['keywordPattern$octal'] & {
+			readonly long: Overlay.Routes<Table>['keywordPattern$octal$long'];
+			readonly plain: Overlay.Routes<Table>['keywordPattern$octal$plain'];
 		};
-		readonly binary: Routes<Table>['keywordPattern$binary'] & {
-			readonly long: Routes<Table>['keywordPattern$binary$long'];
-			readonly plain: Routes<Table>['keywordPattern$binary$plain'];
+		readonly binary: Overlay.Routes<Table>['keywordPattern$binary'] & {
+			readonly long: Overlay.Routes<Table>['keywordPattern$binary$long'];
+			readonly plain: Overlay.Routes<Table>['keywordPattern$binary$plain'];
 		};
-		readonly legacyOctal: Routes<Table>['keywordPattern$legacyOctal'] & {
-			readonly long: Routes<Table>['keywordPattern$legacyOctal$long'];
-			readonly plain: Routes<Table>['keywordPattern$legacyOctal$plain'];
+		readonly legacyOctal: Overlay.Routes<Table>['keywordPattern$legacyOctal'] & {
+			readonly long: Overlay.Routes<Table>['keywordPattern$legacyOctal$long'];
+			readonly plain: Overlay.Routes<Table>['keywordPattern$legacyOctal$plain'];
 		};
-		readonly decimal: Routes<Table>['keywordPattern$decimal'] & {
-			readonly long: Routes<Table>['keywordPattern$decimal$long'];
-			readonly imaginary: Routes<Table>['keywordPattern$decimal$imaginary'];
-			readonly plain: Routes<Table>['keywordPattern$decimal$plain'];
+		readonly decimal: Overlay.Routes<Table>['keywordPattern$decimal'] & {
+			readonly long: Overlay.Routes<Table>['keywordPattern$decimal$long'];
+			readonly imaginary: Overlay.Routes<Table>['keywordPattern$decimal$imaginary'];
+			readonly plain: Overlay.Routes<Table>['keywordPattern$decimal$plain'];
 		};
-		readonly point: Routes<Table>['keywordPattern$point'];
-		readonly leadingPoint: Routes<Table>['keywordPattern$leadingPoint'];
-		readonly scientific: Routes<Table>['keywordPattern$scientific'];
-		readonly negative: Routes<Table>['keywordPattern$negative'];
-		readonly complexPattern: Routes<Table>['keywordPattern$complexPattern'];
-		readonly dottedName: Routes<Table>['keywordPattern$dottedName'];
-		readonly wildcardPattern: Routes<Table>['keywordPattern$wildcardPattern'];
+		readonly point: Overlay.Routes<Table>['keywordPattern$point'];
+		readonly leadingPoint: Overlay.Routes<Table>['keywordPattern$leadingPoint'];
+		readonly scientific: Overlay.Routes<Table>['keywordPattern$scientific'];
+		readonly negative: Overlay.Routes<Table>['keywordPattern$negative'];
+		readonly complexPattern: Overlay.Routes<Table>['keywordPattern$complexPattern'];
+		readonly dottedName: Overlay.Routes<Table>['keywordPattern$dottedName'];
+		readonly wildcardPattern: Overlay.Routes<Table>['keywordPattern$wildcardPattern'];
 	};
 	readonly simplePattern$classPattern: Seat<
-		ArgsOf<Routes<Table>['classPattern']>,
+		ArgsOf<Overlay.Routes<Table>['classPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$list: Seat<ArgsOf<Table['buildSplatPatternList']>, ReturnType<typeof F.buildSimplePattern>>;
@@ -738,7 +742,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$dictPattern: Seat<ArgsOf<Table['buildDictPattern']>, ReturnType<typeof F.buildSimplePattern>>;
-	readonly simplePattern$string: Seat<ArgsOf<Routes<Table>['string']>, ReturnType<typeof F.buildSimplePattern>>;
+	readonly simplePattern$string: Seat<ArgsOf<Overlay.Routes<Table>['string']>, ReturnType<typeof F.buildSimplePattern>>;
 	readonly simplePattern$concatenatedString: Seat<
 		ArgsOf<Table['buildConcatenatedString']>,
 		ReturnType<typeof F.buildSimplePattern>
@@ -752,20 +756,32 @@ export interface Routes<Table extends AnyTable> {
 	readonly simplePattern$none: (
 		options?: OptionsArg<Table['buildSimplePattern']>
 	) => ReturnType<Table['buildSimplePattern']>;
-	readonly simplePattern$hex: Seat<ArgsOf<Routes<Table>['integerHex']>, ReturnType<typeof F.buildSimplePattern>>;
-	readonly simplePattern$octal: Seat<ArgsOf<Routes<Table>['integerOctal']>, ReturnType<typeof F.buildSimplePattern>>;
-	readonly simplePattern$binary: Seat<ArgsOf<Routes<Table>['integerBinary']>, ReturnType<typeof F.buildSimplePattern>>;
+	readonly simplePattern$hex: Seat<
+		ArgsOf<Overlay.Routes<Table>['integerHex']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
+	readonly simplePattern$octal: Seat<
+		ArgsOf<Overlay.Routes<Table>['integerOctal']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
+	readonly simplePattern$binary: Seat<
+		ArgsOf<Overlay.Routes<Table>['integerBinary']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
 	readonly simplePattern$legacyOctal: Seat<
-		ArgsOf<Routes<Table>['integerLegacyOctal']>,
+		ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$decimal: Seat<
-		ArgsOf<Routes<Table>['integerDecimal']>,
+		ArgsOf<Overlay.Routes<Table>['integerDecimal']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
-	readonly simplePattern$point: Seat<ArgsOf<Routes<Table>['floatPoint']>, ReturnType<typeof F.buildSimplePattern>>;
+	readonly simplePattern$point: Seat<
+		ArgsOf<Overlay.Routes<Table>['floatPoint']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
 	readonly simplePattern$leadingPoint: Seat<
-		ArgsOf<Routes<Table>['floatLeadingPoint']>,
+		ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$scientific: Seat<
@@ -826,46 +842,46 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern: Table['buildSimplePattern'] & {
-		readonly classPattern: Routes<Table>['simplePattern$classPattern'];
-		readonly list: Routes<Table>['simplePattern$list'];
-		readonly dictionary: Routes<Table>['simplePattern$dictionary'];
-		readonly unionPattern: Routes<Table>['simplePattern$unionPattern'];
-		readonly caseListPattern: Routes<Table>['simplePattern$caseListPattern'];
-		readonly caseTuplePattern: Routes<Table>['simplePattern$caseTuplePattern'];
-		readonly dictPattern: Routes<Table>['simplePattern$dictPattern'];
-		readonly string: Routes<Table>['simplePattern$string'];
-		readonly concatenatedString: Routes<Table>['simplePattern$concatenatedString'];
-		readonly true: Routes<Table>['simplePattern$true'];
-		readonly false: Routes<Table>['simplePattern$false'];
-		readonly none: Routes<Table>['simplePattern$none'];
-		readonly hex: Routes<Table>['simplePattern$hex'] & {
-			readonly long: Routes<Table>['simplePattern$hex$long'];
-			readonly plain: Routes<Table>['simplePattern$hex$plain'];
+		readonly classPattern: Overlay.Routes<Table>['simplePattern$classPattern'];
+		readonly list: Overlay.Routes<Table>['simplePattern$list'];
+		readonly dictionary: Overlay.Routes<Table>['simplePattern$dictionary'];
+		readonly unionPattern: Overlay.Routes<Table>['simplePattern$unionPattern'];
+		readonly caseListPattern: Overlay.Routes<Table>['simplePattern$caseListPattern'];
+		readonly caseTuplePattern: Overlay.Routes<Table>['simplePattern$caseTuplePattern'];
+		readonly dictPattern: Overlay.Routes<Table>['simplePattern$dictPattern'];
+		readonly string: Overlay.Routes<Table>['simplePattern$string'];
+		readonly concatenatedString: Overlay.Routes<Table>['simplePattern$concatenatedString'];
+		readonly true: Overlay.Routes<Table>['simplePattern$true'];
+		readonly false: Overlay.Routes<Table>['simplePattern$false'];
+		readonly none: Overlay.Routes<Table>['simplePattern$none'];
+		readonly hex: Overlay.Routes<Table>['simplePattern$hex'] & {
+			readonly long: Overlay.Routes<Table>['simplePattern$hex$long'];
+			readonly plain: Overlay.Routes<Table>['simplePattern$hex$plain'];
 		};
-		readonly octal: Routes<Table>['simplePattern$octal'] & {
-			readonly long: Routes<Table>['simplePattern$octal$long'];
-			readonly plain: Routes<Table>['simplePattern$octal$plain'];
+		readonly octal: Overlay.Routes<Table>['simplePattern$octal'] & {
+			readonly long: Overlay.Routes<Table>['simplePattern$octal$long'];
+			readonly plain: Overlay.Routes<Table>['simplePattern$octal$plain'];
 		};
-		readonly binary: Routes<Table>['simplePattern$binary'] & {
-			readonly long: Routes<Table>['simplePattern$binary$long'];
-			readonly plain: Routes<Table>['simplePattern$binary$plain'];
+		readonly binary: Overlay.Routes<Table>['simplePattern$binary'] & {
+			readonly long: Overlay.Routes<Table>['simplePattern$binary$long'];
+			readonly plain: Overlay.Routes<Table>['simplePattern$binary$plain'];
 		};
-		readonly legacyOctal: Routes<Table>['simplePattern$legacyOctal'] & {
-			readonly long: Routes<Table>['simplePattern$legacyOctal$long'];
-			readonly plain: Routes<Table>['simplePattern$legacyOctal$plain'];
+		readonly legacyOctal: Overlay.Routes<Table>['simplePattern$legacyOctal'] & {
+			readonly long: Overlay.Routes<Table>['simplePattern$legacyOctal$long'];
+			readonly plain: Overlay.Routes<Table>['simplePattern$legacyOctal$plain'];
 		};
-		readonly decimal: Routes<Table>['simplePattern$decimal'] & {
-			readonly long: Routes<Table>['simplePattern$decimal$long'];
-			readonly imaginary: Routes<Table>['simplePattern$decimal$imaginary'];
-			readonly plain: Routes<Table>['simplePattern$decimal$plain'];
+		readonly decimal: Overlay.Routes<Table>['simplePattern$decimal'] & {
+			readonly long: Overlay.Routes<Table>['simplePattern$decimal$long'];
+			readonly imaginary: Overlay.Routes<Table>['simplePattern$decimal$imaginary'];
+			readonly plain: Overlay.Routes<Table>['simplePattern$decimal$plain'];
 		};
-		readonly point: Routes<Table>['simplePattern$point'];
-		readonly leadingPoint: Routes<Table>['simplePattern$leadingPoint'];
-		readonly scientific: Routes<Table>['simplePattern$scientific'];
-		readonly negative: Routes<Table>['simplePattern$negative'];
-		readonly complexPattern: Routes<Table>['simplePattern$complexPattern'];
-		readonly dottedName: Routes<Table>['simplePattern$dottedName'];
-		readonly wildcardPattern: Routes<Table>['simplePattern$wildcardPattern'];
+		readonly point: Overlay.Routes<Table>['simplePattern$point'];
+		readonly leadingPoint: Overlay.Routes<Table>['simplePattern$leadingPoint'];
+		readonly scientific: Overlay.Routes<Table>['simplePattern$scientific'];
+		readonly negative: Overlay.Routes<Table>['simplePattern$negative'];
+		readonly complexPattern: Overlay.Routes<Table>['simplePattern$complexPattern'];
+		readonly dottedName: Overlay.Routes<Table>['simplePattern$dottedName'];
+		readonly wildcardPattern: Overlay.Routes<Table>['simplePattern$wildcardPattern'];
 	};
 	readonly casePattern$caseAsPattern: Seat<ArgsOf<Table['buildCaseAsPattern']>, ReturnType<typeof F.buildCasePattern>>;
 	readonly casePattern$keywordPattern: Seat<
@@ -874,433 +890,433 @@ export interface Routes<Table extends AnyTable> {
 	>;
 	readonly casePattern$simplePattern: Seat<ArgsOf<Table['buildSimplePattern']>, ReturnType<typeof F.buildCasePattern>>;
 	readonly casePattern$keywordPattern$classPattern: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$classPattern']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$classPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$list: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$list']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$list']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$dictionary: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$dictionary']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$dictionary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$unionPattern: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$unionPattern']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$unionPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$caseListPattern: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$caseListPattern']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$caseListPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$caseTuplePattern: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$caseTuplePattern']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$caseTuplePattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$dictPattern: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$dictPattern']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$dictPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$string: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$string']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$string']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$concatenatedString: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$concatenatedString']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$true: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$true']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$true']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$false: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$false']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$false']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$none: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$none']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$none']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$hex: Seat<
 		ArgsOf<
-			Routes<Table>['keywordPattern$hex'] & {
-				readonly long: Routes<Table>['keywordPattern$hex$long'];
-				readonly plain: Routes<Table>['keywordPattern$hex$plain'];
+			Overlay.Routes<Table>['keywordPattern$hex'] & {
+				readonly long: Overlay.Routes<Table>['keywordPattern$hex$long'];
+				readonly plain: Overlay.Routes<Table>['keywordPattern$hex$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$octal: Seat<
 		ArgsOf<
-			Routes<Table>['keywordPattern$octal'] & {
-				readonly long: Routes<Table>['keywordPattern$octal$long'];
-				readonly plain: Routes<Table>['keywordPattern$octal$plain'];
+			Overlay.Routes<Table>['keywordPattern$octal'] & {
+				readonly long: Overlay.Routes<Table>['keywordPattern$octal$long'];
+				readonly plain: Overlay.Routes<Table>['keywordPattern$octal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$binary: Seat<
 		ArgsOf<
-			Routes<Table>['keywordPattern$binary'] & {
-				readonly long: Routes<Table>['keywordPattern$binary$long'];
-				readonly plain: Routes<Table>['keywordPattern$binary$plain'];
+			Overlay.Routes<Table>['keywordPattern$binary'] & {
+				readonly long: Overlay.Routes<Table>['keywordPattern$binary$long'];
+				readonly plain: Overlay.Routes<Table>['keywordPattern$binary$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$legacyOctal: Seat<
 		ArgsOf<
-			Routes<Table>['keywordPattern$legacyOctal'] & {
-				readonly long: Routes<Table>['keywordPattern$legacyOctal$long'];
-				readonly plain: Routes<Table>['keywordPattern$legacyOctal$plain'];
+			Overlay.Routes<Table>['keywordPattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Table>['keywordPattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Table>['keywordPattern$legacyOctal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal: Seat<
 		ArgsOf<
-			Routes<Table>['keywordPattern$decimal'] & {
-				readonly long: Routes<Table>['keywordPattern$decimal$long'];
-				readonly imaginary: Routes<Table>['keywordPattern$decimal$imaginary'];
-				readonly plain: Routes<Table>['keywordPattern$decimal$plain'];
+			Overlay.Routes<Table>['keywordPattern$decimal'] & {
+				readonly long: Overlay.Routes<Table>['keywordPattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Table>['keywordPattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Table>['keywordPattern$decimal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$point: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$point']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$point']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$leadingPoint: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$leadingPoint']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$leadingPoint']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$scientific: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$scientific']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$scientific']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$negative: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$negative']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$negative']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$complexPattern: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$complexPattern']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$complexPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$dottedName: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$dottedName']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$dottedName']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$wildcardPattern: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$wildcardPattern']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$wildcardPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$hex$long: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$hex$long']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$hex$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$hex$plain: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$hex$plain']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$hex$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$octal$long: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$octal$long']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$octal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$octal$plain: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$octal$plain']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$octal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$binary$long: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$binary$long']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$binary$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$binary$plain: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$binary$plain']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$binary$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$legacyOctal$long: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$legacyOctal$long']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$legacyOctal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$legacyOctal$plain: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$legacyOctal$plain']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$legacyOctal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal$long: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$decimal$long']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$decimal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal$imaginary: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$decimal$imaginary']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$decimal$imaginary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal$plain: Seat<
-		ArgsOf<Routes<Table>['keywordPattern$decimal$plain']>,
+		ArgsOf<Overlay.Routes<Table>['keywordPattern$decimal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$classPattern: Seat<
-		ArgsOf<Routes<Table>['simplePattern$classPattern']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$classPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$list: Seat<
-		ArgsOf<Routes<Table>['simplePattern$list']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$list']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$dictionary: Seat<
-		ArgsOf<Routes<Table>['simplePattern$dictionary']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$dictionary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$unionPattern: Seat<
-		ArgsOf<Routes<Table>['simplePattern$unionPattern']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$unionPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$caseListPattern: Seat<
-		ArgsOf<Routes<Table>['simplePattern$caseListPattern']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$caseListPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$caseTuplePattern: Seat<
-		ArgsOf<Routes<Table>['simplePattern$caseTuplePattern']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$caseTuplePattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$dictPattern: Seat<
-		ArgsOf<Routes<Table>['simplePattern$dictPattern']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$dictPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$string: Seat<
-		ArgsOf<Routes<Table>['simplePattern$string']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$string']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$concatenatedString: Seat<
-		ArgsOf<Routes<Table>['simplePattern$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$concatenatedString']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$true: Seat<
-		ArgsOf<Routes<Table>['simplePattern$true']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$true']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$false: Seat<
-		ArgsOf<Routes<Table>['simplePattern$false']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$false']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$none: Seat<
-		ArgsOf<Routes<Table>['simplePattern$none']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$none']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$hex: Seat<
 		ArgsOf<
-			Routes<Table>['simplePattern$hex'] & {
-				readonly long: Routes<Table>['simplePattern$hex$long'];
-				readonly plain: Routes<Table>['simplePattern$hex$plain'];
+			Overlay.Routes<Table>['simplePattern$hex'] & {
+				readonly long: Overlay.Routes<Table>['simplePattern$hex$long'];
+				readonly plain: Overlay.Routes<Table>['simplePattern$hex$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$octal: Seat<
 		ArgsOf<
-			Routes<Table>['simplePattern$octal'] & {
-				readonly long: Routes<Table>['simplePattern$octal$long'];
-				readonly plain: Routes<Table>['simplePattern$octal$plain'];
+			Overlay.Routes<Table>['simplePattern$octal'] & {
+				readonly long: Overlay.Routes<Table>['simplePattern$octal$long'];
+				readonly plain: Overlay.Routes<Table>['simplePattern$octal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$binary: Seat<
 		ArgsOf<
-			Routes<Table>['simplePattern$binary'] & {
-				readonly long: Routes<Table>['simplePattern$binary$long'];
-				readonly plain: Routes<Table>['simplePattern$binary$plain'];
+			Overlay.Routes<Table>['simplePattern$binary'] & {
+				readonly long: Overlay.Routes<Table>['simplePattern$binary$long'];
+				readonly plain: Overlay.Routes<Table>['simplePattern$binary$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$legacyOctal: Seat<
 		ArgsOf<
-			Routes<Table>['simplePattern$legacyOctal'] & {
-				readonly long: Routes<Table>['simplePattern$legacyOctal$long'];
-				readonly plain: Routes<Table>['simplePattern$legacyOctal$plain'];
+			Overlay.Routes<Table>['simplePattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Table>['simplePattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Table>['simplePattern$legacyOctal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal: Seat<
 		ArgsOf<
-			Routes<Table>['simplePattern$decimal'] & {
-				readonly long: Routes<Table>['simplePattern$decimal$long'];
-				readonly imaginary: Routes<Table>['simplePattern$decimal$imaginary'];
-				readonly plain: Routes<Table>['simplePattern$decimal$plain'];
+			Overlay.Routes<Table>['simplePattern$decimal'] & {
+				readonly long: Overlay.Routes<Table>['simplePattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Table>['simplePattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Table>['simplePattern$decimal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$point: Seat<
-		ArgsOf<Routes<Table>['simplePattern$point']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$point']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$leadingPoint: Seat<
-		ArgsOf<Routes<Table>['simplePattern$leadingPoint']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$leadingPoint']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$scientific: Seat<
-		ArgsOf<Routes<Table>['simplePattern$scientific']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$scientific']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$negative: Seat<
-		ArgsOf<Routes<Table>['simplePattern$negative']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$negative']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$complexPattern: Seat<
-		ArgsOf<Routes<Table>['simplePattern$complexPattern']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$complexPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$dottedName: Seat<
-		ArgsOf<Routes<Table>['simplePattern$dottedName']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$dottedName']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$wildcardPattern: Seat<
-		ArgsOf<Routes<Table>['simplePattern$wildcardPattern']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$wildcardPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$hex$long: Seat<
-		ArgsOf<Routes<Table>['simplePattern$hex$long']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$hex$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$hex$plain: Seat<
-		ArgsOf<Routes<Table>['simplePattern$hex$plain']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$hex$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$octal$long: Seat<
-		ArgsOf<Routes<Table>['simplePattern$octal$long']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$octal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$octal$plain: Seat<
-		ArgsOf<Routes<Table>['simplePattern$octal$plain']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$octal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$binary$long: Seat<
-		ArgsOf<Routes<Table>['simplePattern$binary$long']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$binary$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$binary$plain: Seat<
-		ArgsOf<Routes<Table>['simplePattern$binary$plain']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$binary$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$legacyOctal$long: Seat<
-		ArgsOf<Routes<Table>['simplePattern$legacyOctal$long']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$legacyOctal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$legacyOctal$plain: Seat<
-		ArgsOf<Routes<Table>['simplePattern$legacyOctal$plain']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$legacyOctal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal$long: Seat<
-		ArgsOf<Routes<Table>['simplePattern$decimal$long']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$decimal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal$imaginary: Seat<
-		ArgsOf<Routes<Table>['simplePattern$decimal$imaginary']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$decimal$imaginary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal$plain: Seat<
-		ArgsOf<Routes<Table>['simplePattern$decimal$plain']>,
+		ArgsOf<Overlay.Routes<Table>['simplePattern$decimal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern: Table['buildCasePattern'] & {
-		readonly caseAsPattern: Routes<Table>['casePattern$caseAsPattern'];
-		readonly keywordPattern: Routes<Table>['casePattern$keywordPattern'] & {
-			readonly classPattern: Routes<Table>['casePattern$keywordPattern$classPattern'];
-			readonly list: Routes<Table>['casePattern$keywordPattern$list'];
-			readonly dictionary: Routes<Table>['casePattern$keywordPattern$dictionary'];
-			readonly unionPattern: Routes<Table>['casePattern$keywordPattern$unionPattern'];
-			readonly caseListPattern: Routes<Table>['casePattern$keywordPattern$caseListPattern'];
-			readonly caseTuplePattern: Routes<Table>['casePattern$keywordPattern$caseTuplePattern'];
-			readonly dictPattern: Routes<Table>['casePattern$keywordPattern$dictPattern'];
-			readonly string: Routes<Table>['casePattern$keywordPattern$string'];
-			readonly concatenatedString: Routes<Table>['casePattern$keywordPattern$concatenatedString'];
-			readonly true: Routes<Table>['casePattern$keywordPattern$true'];
-			readonly false: Routes<Table>['casePattern$keywordPattern$false'];
-			readonly none: Routes<Table>['casePattern$keywordPattern$none'];
-			readonly hex: Routes<Table>['casePattern$keywordPattern$hex'] & {
-				readonly long: Routes<Table>['casePattern$keywordPattern$hex$long'];
-				readonly plain: Routes<Table>['casePattern$keywordPattern$hex$plain'];
+		readonly caseAsPattern: Overlay.Routes<Table>['casePattern$caseAsPattern'];
+		readonly keywordPattern: Overlay.Routes<Table>['casePattern$keywordPattern'] & {
+			readonly classPattern: Overlay.Routes<Table>['casePattern$keywordPattern$classPattern'];
+			readonly list: Overlay.Routes<Table>['casePattern$keywordPattern$list'];
+			readonly dictionary: Overlay.Routes<Table>['casePattern$keywordPattern$dictionary'];
+			readonly unionPattern: Overlay.Routes<Table>['casePattern$keywordPattern$unionPattern'];
+			readonly caseListPattern: Overlay.Routes<Table>['casePattern$keywordPattern$caseListPattern'];
+			readonly caseTuplePattern: Overlay.Routes<Table>['casePattern$keywordPattern$caseTuplePattern'];
+			readonly dictPattern: Overlay.Routes<Table>['casePattern$keywordPattern$dictPattern'];
+			readonly string: Overlay.Routes<Table>['casePattern$keywordPattern$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['casePattern$keywordPattern$concatenatedString'];
+			readonly true: Overlay.Routes<Table>['casePattern$keywordPattern$true'];
+			readonly false: Overlay.Routes<Table>['casePattern$keywordPattern$false'];
+			readonly none: Overlay.Routes<Table>['casePattern$keywordPattern$none'];
+			readonly hex: Overlay.Routes<Table>['casePattern$keywordPattern$hex'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$hex$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$hex$plain'];
 			};
-			readonly octal: Routes<Table>['casePattern$keywordPattern$octal'] & {
-				readonly long: Routes<Table>['casePattern$keywordPattern$octal$long'];
-				readonly plain: Routes<Table>['casePattern$keywordPattern$octal$plain'];
+			readonly octal: Overlay.Routes<Table>['casePattern$keywordPattern$octal'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$octal$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$octal$plain'];
 			};
-			readonly binary: Routes<Table>['casePattern$keywordPattern$binary'] & {
-				readonly long: Routes<Table>['casePattern$keywordPattern$binary$long'];
-				readonly plain: Routes<Table>['casePattern$keywordPattern$binary$plain'];
+			readonly binary: Overlay.Routes<Table>['casePattern$keywordPattern$binary'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$binary$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$binary$plain'];
 			};
-			readonly legacyOctal: Routes<Table>['casePattern$keywordPattern$legacyOctal'] & {
-				readonly long: Routes<Table>['casePattern$keywordPattern$legacyOctal$long'];
-				readonly plain: Routes<Table>['casePattern$keywordPattern$legacyOctal$plain'];
+			readonly legacyOctal: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal$plain'];
 			};
-			readonly decimal: Routes<Table>['casePattern$keywordPattern$decimal'] & {
-				readonly long: Routes<Table>['casePattern$keywordPattern$decimal$long'];
-				readonly imaginary: Routes<Table>['casePattern$keywordPattern$decimal$imaginary'];
-				readonly plain: Routes<Table>['casePattern$keywordPattern$decimal$plain'];
+			readonly decimal: Overlay.Routes<Table>['casePattern$keywordPattern$decimal'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$plain'];
 			};
-			readonly point: Routes<Table>['casePattern$keywordPattern$point'];
-			readonly leadingPoint: Routes<Table>['casePattern$keywordPattern$leadingPoint'];
-			readonly scientific: Routes<Table>['casePattern$keywordPattern$scientific'];
-			readonly negative: Routes<Table>['casePattern$keywordPattern$negative'];
-			readonly complexPattern: Routes<Table>['casePattern$keywordPattern$complexPattern'];
-			readonly dottedName: Routes<Table>['casePattern$keywordPattern$dottedName'];
-			readonly wildcardPattern: Routes<Table>['casePattern$keywordPattern$wildcardPattern'];
+			readonly point: Overlay.Routes<Table>['casePattern$keywordPattern$point'];
+			readonly leadingPoint: Overlay.Routes<Table>['casePattern$keywordPattern$leadingPoint'];
+			readonly scientific: Overlay.Routes<Table>['casePattern$keywordPattern$scientific'];
+			readonly negative: Overlay.Routes<Table>['casePattern$keywordPattern$negative'];
+			readonly complexPattern: Overlay.Routes<Table>['casePattern$keywordPattern$complexPattern'];
+			readonly dottedName: Overlay.Routes<Table>['casePattern$keywordPattern$dottedName'];
+			readonly wildcardPattern: Overlay.Routes<Table>['casePattern$keywordPattern$wildcardPattern'];
 		};
-		readonly simplePattern: Routes<Table>['casePattern$simplePattern'] & {
-			readonly classPattern: Routes<Table>['casePattern$simplePattern$classPattern'];
-			readonly list: Routes<Table>['casePattern$simplePattern$list'];
-			readonly dictionary: Routes<Table>['casePattern$simplePattern$dictionary'];
-			readonly unionPattern: Routes<Table>['casePattern$simplePattern$unionPattern'];
-			readonly caseListPattern: Routes<Table>['casePattern$simplePattern$caseListPattern'];
-			readonly caseTuplePattern: Routes<Table>['casePattern$simplePattern$caseTuplePattern'];
-			readonly dictPattern: Routes<Table>['casePattern$simplePattern$dictPattern'];
-			readonly string: Routes<Table>['casePattern$simplePattern$string'];
-			readonly concatenatedString: Routes<Table>['casePattern$simplePattern$concatenatedString'];
-			readonly true: Routes<Table>['casePattern$simplePattern$true'];
-			readonly false: Routes<Table>['casePattern$simplePattern$false'];
-			readonly none: Routes<Table>['casePattern$simplePattern$none'];
-			readonly hex: Routes<Table>['casePattern$simplePattern$hex'] & {
-				readonly long: Routes<Table>['casePattern$simplePattern$hex$long'];
-				readonly plain: Routes<Table>['casePattern$simplePattern$hex$plain'];
+		readonly simplePattern: Overlay.Routes<Table>['casePattern$simplePattern'] & {
+			readonly classPattern: Overlay.Routes<Table>['casePattern$simplePattern$classPattern'];
+			readonly list: Overlay.Routes<Table>['casePattern$simplePattern$list'];
+			readonly dictionary: Overlay.Routes<Table>['casePattern$simplePattern$dictionary'];
+			readonly unionPattern: Overlay.Routes<Table>['casePattern$simplePattern$unionPattern'];
+			readonly caseListPattern: Overlay.Routes<Table>['casePattern$simplePattern$caseListPattern'];
+			readonly caseTuplePattern: Overlay.Routes<Table>['casePattern$simplePattern$caseTuplePattern'];
+			readonly dictPattern: Overlay.Routes<Table>['casePattern$simplePattern$dictPattern'];
+			readonly string: Overlay.Routes<Table>['casePattern$simplePattern$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['casePattern$simplePattern$concatenatedString'];
+			readonly true: Overlay.Routes<Table>['casePattern$simplePattern$true'];
+			readonly false: Overlay.Routes<Table>['casePattern$simplePattern$false'];
+			readonly none: Overlay.Routes<Table>['casePattern$simplePattern$none'];
+			readonly hex: Overlay.Routes<Table>['casePattern$simplePattern$hex'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$hex$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$hex$plain'];
 			};
-			readonly octal: Routes<Table>['casePattern$simplePattern$octal'] & {
-				readonly long: Routes<Table>['casePattern$simplePattern$octal$long'];
-				readonly plain: Routes<Table>['casePattern$simplePattern$octal$plain'];
+			readonly octal: Overlay.Routes<Table>['casePattern$simplePattern$octal'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$octal$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$octal$plain'];
 			};
-			readonly binary: Routes<Table>['casePattern$simplePattern$binary'] & {
-				readonly long: Routes<Table>['casePattern$simplePattern$binary$long'];
-				readonly plain: Routes<Table>['casePattern$simplePattern$binary$plain'];
+			readonly binary: Overlay.Routes<Table>['casePattern$simplePattern$binary'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$binary$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$binary$plain'];
 			};
-			readonly legacyOctal: Routes<Table>['casePattern$simplePattern$legacyOctal'] & {
-				readonly long: Routes<Table>['casePattern$simplePattern$legacyOctal$long'];
-				readonly plain: Routes<Table>['casePattern$simplePattern$legacyOctal$plain'];
+			readonly legacyOctal: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal$plain'];
 			};
-			readonly decimal: Routes<Table>['casePattern$simplePattern$decimal'] & {
-				readonly long: Routes<Table>['casePattern$simplePattern$decimal$long'];
-				readonly imaginary: Routes<Table>['casePattern$simplePattern$decimal$imaginary'];
-				readonly plain: Routes<Table>['casePattern$simplePattern$decimal$plain'];
+			readonly decimal: Overlay.Routes<Table>['casePattern$simplePattern$decimal'] & {
+				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Table>['casePattern$simplePattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$decimal$plain'];
 			};
-			readonly point: Routes<Table>['casePattern$simplePattern$point'];
-			readonly leadingPoint: Routes<Table>['casePattern$simplePattern$leadingPoint'];
-			readonly scientific: Routes<Table>['casePattern$simplePattern$scientific'];
-			readonly negative: Routes<Table>['casePattern$simplePattern$negative'];
-			readonly complexPattern: Routes<Table>['casePattern$simplePattern$complexPattern'];
-			readonly dottedName: Routes<Table>['casePattern$simplePattern$dottedName'];
-			readonly wildcardPattern: Routes<Table>['casePattern$simplePattern$wildcardPattern'];
+			readonly point: Overlay.Routes<Table>['casePattern$simplePattern$point'];
+			readonly leadingPoint: Overlay.Routes<Table>['casePattern$simplePattern$leadingPoint'];
+			readonly scientific: Overlay.Routes<Table>['casePattern$simplePattern$scientific'];
+			readonly negative: Overlay.Routes<Table>['casePattern$simplePattern$negative'];
+			readonly complexPattern: Overlay.Routes<Table>['casePattern$simplePattern$complexPattern'];
+			readonly dottedName: Overlay.Routes<Table>['casePattern$simplePattern$dottedName'];
+			readonly wildcardPattern: Overlay.Routes<Table>['casePattern$simplePattern$wildcardPattern'];
 		};
 	};
 	readonly keyValuePattern$classPattern: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1379,12 +1395,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$string: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1414,84 +1431,93 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$hex: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Routes<Table>['integerHex']>;
+			key: ArgsOf<Overlay.Routes<Table>['integerHex']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Routes<Table>['integerHex']> }
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Overlay.Routes<Table>['integerHex']> }
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$octal: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Routes<Table>['integerOctal']>;
+			key: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Routes<Table>['integerOctal']> }
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
+				}
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$binary: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Routes<Table>['integerBinary']>;
+			key: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Routes<Table>['integerBinary']> }
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
+				}
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$legacyOctal: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Routes<Table>['integerLegacyOctal']>;
+			key: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Routes<Table>['integerLegacyOctal']> }
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
+				}
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$decimal: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Routes<Table>['integerDecimal']>;
+			key: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Routes<Table>['integerDecimal']> }
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
+				}
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$point: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
-			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$leadingPoint: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
+			>,
+		options?: OptionsArg<Table['buildKeyValuePattern']>
+	) => ReturnType<Table['buildKeyValuePattern']>;
+	readonly keyValuePattern$leadingPoint: <
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1687,68 +1713,68 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern: Table['buildKeyValuePattern'] & {
-		readonly classPattern: Routes<Table>['keyValuePattern$classPattern'];
-		readonly list: Routes<Table>['keyValuePattern$list'];
-		readonly dictionary: Routes<Table>['keyValuePattern$dictionary'];
-		readonly unionPattern: Routes<Table>['keyValuePattern$unionPattern'];
-		readonly caseListPattern: Routes<Table>['keyValuePattern$caseListPattern'];
-		readonly caseTuplePattern: Routes<Table>['keyValuePattern$caseTuplePattern'];
-		readonly dictPattern: Routes<Table>['keyValuePattern$dictPattern'];
-		readonly string: Routes<Table>['keyValuePattern$string'];
-		readonly concatenatedString: Routes<Table>['keyValuePattern$concatenatedString'];
-		readonly true: Routes<Table>['keyValuePattern$true'];
-		readonly false: Routes<Table>['keyValuePattern$false'];
-		readonly none: Routes<Table>['keyValuePattern$none'];
-		readonly hex: Routes<Table>['keyValuePattern$hex'] & {
-			readonly long: Routes<Table>['keyValuePattern$hex$long'];
-			readonly plain: Routes<Table>['keyValuePattern$hex$plain'];
+		readonly classPattern: Overlay.Routes<Table>['keyValuePattern$classPattern'];
+		readonly list: Overlay.Routes<Table>['keyValuePattern$list'];
+		readonly dictionary: Overlay.Routes<Table>['keyValuePattern$dictionary'];
+		readonly unionPattern: Overlay.Routes<Table>['keyValuePattern$unionPattern'];
+		readonly caseListPattern: Overlay.Routes<Table>['keyValuePattern$caseListPattern'];
+		readonly caseTuplePattern: Overlay.Routes<Table>['keyValuePattern$caseTuplePattern'];
+		readonly dictPattern: Overlay.Routes<Table>['keyValuePattern$dictPattern'];
+		readonly string: Overlay.Routes<Table>['keyValuePattern$string'];
+		readonly concatenatedString: Overlay.Routes<Table>['keyValuePattern$concatenatedString'];
+		readonly true: Overlay.Routes<Table>['keyValuePattern$true'];
+		readonly false: Overlay.Routes<Table>['keyValuePattern$false'];
+		readonly none: Overlay.Routes<Table>['keyValuePattern$none'];
+		readonly hex: Overlay.Routes<Table>['keyValuePattern$hex'] & {
+			readonly long: Overlay.Routes<Table>['keyValuePattern$hex$long'];
+			readonly plain: Overlay.Routes<Table>['keyValuePattern$hex$plain'];
 		};
-		readonly octal: Routes<Table>['keyValuePattern$octal'] & {
-			readonly long: Routes<Table>['keyValuePattern$octal$long'];
-			readonly plain: Routes<Table>['keyValuePattern$octal$plain'];
+		readonly octal: Overlay.Routes<Table>['keyValuePattern$octal'] & {
+			readonly long: Overlay.Routes<Table>['keyValuePattern$octal$long'];
+			readonly plain: Overlay.Routes<Table>['keyValuePattern$octal$plain'];
 		};
-		readonly binary: Routes<Table>['keyValuePattern$binary'] & {
-			readonly long: Routes<Table>['keyValuePattern$binary$long'];
-			readonly plain: Routes<Table>['keyValuePattern$binary$plain'];
+		readonly binary: Overlay.Routes<Table>['keyValuePattern$binary'] & {
+			readonly long: Overlay.Routes<Table>['keyValuePattern$binary$long'];
+			readonly plain: Overlay.Routes<Table>['keyValuePattern$binary$plain'];
 		};
-		readonly legacyOctal: Routes<Table>['keyValuePattern$legacyOctal'] & {
-			readonly long: Routes<Table>['keyValuePattern$legacyOctal$long'];
-			readonly plain: Routes<Table>['keyValuePattern$legacyOctal$plain'];
+		readonly legacyOctal: Overlay.Routes<Table>['keyValuePattern$legacyOctal'] & {
+			readonly long: Overlay.Routes<Table>['keyValuePattern$legacyOctal$long'];
+			readonly plain: Overlay.Routes<Table>['keyValuePattern$legacyOctal$plain'];
 		};
-		readonly decimal: Routes<Table>['keyValuePattern$decimal'] & {
-			readonly long: Routes<Table>['keyValuePattern$decimal$long'];
-			readonly imaginary: Routes<Table>['keyValuePattern$decimal$imaginary'];
-			readonly plain: Routes<Table>['keyValuePattern$decimal$plain'];
+		readonly decimal: Overlay.Routes<Table>['keyValuePattern$decimal'] & {
+			readonly long: Overlay.Routes<Table>['keyValuePattern$decimal$long'];
+			readonly imaginary: Overlay.Routes<Table>['keyValuePattern$decimal$imaginary'];
+			readonly plain: Overlay.Routes<Table>['keyValuePattern$decimal$plain'];
 		};
-		readonly point: Routes<Table>['keyValuePattern$point'];
-		readonly leadingPoint: Routes<Table>['keyValuePattern$leadingPoint'];
-		readonly scientific: Routes<Table>['keyValuePattern$scientific'];
-		readonly negative: Routes<Table>['keyValuePattern$negative'];
-		readonly complexPattern: Routes<Table>['keyValuePattern$complexPattern'];
-		readonly dottedName: Routes<Table>['keyValuePattern$dottedName'];
-		readonly wildcardPattern: Routes<Table>['keyValuePattern$wildcardPattern'];
+		readonly point: Overlay.Routes<Table>['keyValuePattern$point'];
+		readonly leadingPoint: Overlay.Routes<Table>['keyValuePattern$leadingPoint'];
+		readonly scientific: Overlay.Routes<Table>['keyValuePattern$scientific'];
+		readonly negative: Overlay.Routes<Table>['keyValuePattern$negative'];
+		readonly complexPattern: Overlay.Routes<Table>['keyValuePattern$complexPattern'];
+		readonly dottedName: Overlay.Routes<Table>['keyValuePattern$dottedName'];
+		readonly wildcardPattern: Overlay.Routes<Table>['keyValuePattern$wildcardPattern'];
 	};
 	readonly integer: typeof F.buildIntegerDecimalPlain & {
-		readonly hex: Routes<Table>['integerHex'];
-		readonly octal: Routes<Table>['integerOctal'];
-		readonly binary: Routes<Table>['integerBinary'];
-		readonly legacyOctal: Routes<Table>['integerLegacyOctal'];
-		readonly decimal: Routes<Table>['integerDecimal'];
+		readonly hex: Overlay.Routes<Table>['integerHex'];
+		readonly octal: Overlay.Routes<Table>['integerOctal'];
+		readonly binary: Overlay.Routes<Table>['integerBinary'];
+		readonly legacyOctal: Overlay.Routes<Table>['integerLegacyOctal'];
+		readonly decimal: Overlay.Routes<Table>['integerDecimal'];
 	};
 	readonly primaryExpression: {
 		readonly await: Table['buildAwait'];
 		readonly binary: Table['buildBinaryOperator'];
 		readonly identifier: typeof F.buildIdentifier;
-		readonly string: Routes<Table>['string'];
+		readonly string: Overlay.Routes<Table>['string'];
 		readonly concatenatedString: Table['buildConcatenatedString'];
-		readonly integer: Routes<Table>['integer'];
-		readonly float: Routes<Table>['float'];
+		readonly integer: Overlay.Routes<Table>['integer'];
+		readonly float: Overlay.Routes<Table>['float'];
 		readonly true: typeof F.buildTrue;
 		readonly false: typeof F.buildFalse;
 		readonly none: typeof F.buildNone;
 		readonly unary: Table['buildUnaryOperator'];
 		readonly attribute: Table['buildAttribute'];
-		readonly subscript: Routes<Table>['subscript'];
+		readonly subscript: Overlay.Routes<Table>['subscript'];
 		readonly call: Table['buildCall'];
 		readonly list: Table['buildList'];
 		readonly listComprehension: Table['buildListComprehension'];
@@ -1763,7 +1789,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly listSplat: Table['buildListSplatPattern'];
 	};
 	readonly yieldFromClause$comparison: Seat<
-		ArgsOf<Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildYieldFromClause>>;
@@ -1791,7 +1817,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$string: Seat<
-		ArgsOf<Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Table>['string']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$concatenatedString: Seat<
@@ -1799,11 +1825,11 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$integer: Seat<
-		ArgsOf<Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Table>['integer']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$float: Seat<
-		ArgsOf<Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Table>['float']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$unary: Seat<
@@ -1815,7 +1841,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$subscript: Seat<
-		ArgsOf<Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Table>['subscript']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildYieldFromClause>>;
@@ -1851,45 +1877,48 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$named$identifier: Seat<
-		ArgsOf<Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause: {
-		readonly comparison: Routes<Table>['yieldFromClause$comparison'];
-		readonly not: Routes<Table>['yieldFromClause$not'];
-		readonly boolean: Routes<Table>['yieldFromClause$boolean'];
-		readonly lambda: Routes<Table>['yieldFromClause$lambda'];
+		readonly comparison: Overlay.Routes<Table>['yieldFromClause$comparison'];
+		readonly not: Overlay.Routes<Table>['yieldFromClause$not'];
+		readonly boolean: Overlay.Routes<Table>['yieldFromClause$boolean'];
+		readonly lambda: Overlay.Routes<Table>['yieldFromClause$lambda'];
 		readonly primary: {
-			readonly await: Routes<Table>['yieldFromClause$primary$await'];
-			readonly binary: Routes<Table>['yieldFromClause$primary$binary'];
-			readonly identifier: Routes<Table>['yieldFromClause$primary$identifier'];
-			readonly string: Routes<Table>['yieldFromClause$primary$string'];
-			readonly concatenatedString: Routes<Table>['yieldFromClause$primary$concatenatedString'];
-			readonly integer: Routes<Table>['yieldFromClause$primary$integer'];
-			readonly float: Routes<Table>['yieldFromClause$primary$float'];
-			readonly unary: Routes<Table>['yieldFromClause$primary$unary'];
-			readonly attribute: Routes<Table>['yieldFromClause$primary$attribute'];
-			readonly subscript: Routes<Table>['yieldFromClause$primary$subscript'];
-			readonly call: Routes<Table>['yieldFromClause$primary$call'];
-			readonly list: Routes<Table>['yieldFromClause$primary$list'];
-			readonly listComprehension: Routes<Table>['yieldFromClause$primary$listComprehension'];
-			readonly dictionary: Routes<Table>['yieldFromClause$primary$dictionary'];
-			readonly dictionaryComprehension: Routes<Table>['yieldFromClause$primary$dictionaryComprehension'];
-			readonly set: Routes<Table>['yieldFromClause$primary$set'];
-			readonly setComprehension: Routes<Table>['yieldFromClause$primary$setComprehension'];
-			readonly tuple: Routes<Table>['yieldFromClause$primary$tuple'];
-			readonly parenthesized: Routes<Table>['yieldFromClause$primary$parenthesized'];
-			readonly generator: Routes<Table>['yieldFromClause$primary$generator'];
-			readonly listSplat: Routes<Table>['yieldFromClause$primary$listSplat'];
+			readonly await: Overlay.Routes<Table>['yieldFromClause$primary$await'];
+			readonly binary: Overlay.Routes<Table>['yieldFromClause$primary$binary'];
+			readonly identifier: Overlay.Routes<Table>['yieldFromClause$primary$identifier'];
+			readonly string: Overlay.Routes<Table>['yieldFromClause$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['yieldFromClause$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Table>['yieldFromClause$primary$integer'];
+			readonly float: Overlay.Routes<Table>['yieldFromClause$primary$float'];
+			readonly unary: Overlay.Routes<Table>['yieldFromClause$primary$unary'];
+			readonly attribute: Overlay.Routes<Table>['yieldFromClause$primary$attribute'];
+			readonly subscript: Overlay.Routes<Table>['yieldFromClause$primary$subscript'];
+			readonly call: Overlay.Routes<Table>['yieldFromClause$primary$call'];
+			readonly list: Overlay.Routes<Table>['yieldFromClause$primary$list'];
+			readonly listComprehension: Overlay.Routes<Table>['yieldFromClause$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Table>['yieldFromClause$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Table>['yieldFromClause$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Table>['yieldFromClause$primary$set'];
+			readonly setComprehension: Overlay.Routes<Table>['yieldFromClause$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Table>['yieldFromClause$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['yieldFromClause$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Table>['yieldFromClause$primary$generator'];
+			readonly listSplat: Overlay.Routes<Table>['yieldFromClause$primary$listSplat'];
 		};
-		readonly conditional: Routes<Table>['yieldFromClause$conditional'];
-		readonly named: Routes<Table>['yieldFromClause$named'] & {
-			readonly identifier: Routes<Table>['yieldFromClause$named$identifier'];
+		readonly conditional: Overlay.Routes<Table>['yieldFromClause$conditional'];
+		readonly named: Overlay.Routes<Table>['yieldFromClause$named'] & {
+			readonly identifier: Overlay.Routes<Table>['yieldFromClause$named$identifier'];
 		};
-		readonly as: Routes<Table>['yieldFromClause$as'];
+		readonly as: Overlay.Routes<Table>['yieldFromClause$as'];
 	};
 	readonly yield_$fromClause: Seat<ArgsOf<Table['buildYieldFromClause']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$comparison: Seat<ArgsOf<Routes<Table>['comparisonOperator']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$comparison: Seat<
+		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
+		ReturnType<typeof F.buildYield>
+	>;
 	readonly yield_$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$boolean: Seat<ArgsOf<Table['buildBooleanOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildYield>>;
@@ -1898,132 +1927,138 @@ export interface Routes<Table extends AnyTable> {
 	readonly yield_$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$expressionList: Seat<ArgsOf<Table['buildExpressionList']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$fromClause$comparison: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$comparison']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$comparison']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$fromClause$not: Seat<ArgsOf<Routes<Table>['yieldFromClause$not']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$fromClause$not: Seat<
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$not']>,
+		ReturnType<typeof F.buildYield>
+	>;
 	readonly yield_$fromClause$boolean: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$boolean']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$boolean']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$lambda: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$lambda']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$lambda']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$conditional: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$conditional']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$conditional']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$named: Seat<
 		ArgsOf<
-			Routes<Table>['yieldFromClause$named'] & {
-				readonly identifier: Routes<Table>['yieldFromClause$named$identifier'];
+			Overlay.Routes<Table>['yieldFromClause$named'] & {
+				readonly identifier: Overlay.Routes<Table>['yieldFromClause$named$identifier'];
 			}
 		>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$fromClause$as: Seat<ArgsOf<Routes<Table>['yieldFromClause$as']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$fromClause$as: Seat<
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$as']>,
+		ReturnType<typeof F.buildYield>
+	>;
 	readonly yield_$fromClause$primary$await: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$await']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$await']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$binary: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$binary']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$binary']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$identifier: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$identifier']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$string: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$string']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$string']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$concatenatedString: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$concatenatedString']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$integer: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$integer']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$integer']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$float: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$float']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$float']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$unary: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$unary']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$unary']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$attribute: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$attribute']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$attribute']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$subscript: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$subscript']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$subscript']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$call: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$call']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$call']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$list: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$list']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$list']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$listComprehension: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$listComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$listComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$dictionary: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$dictionary']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$dictionary']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$dictionaryComprehension: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$dictionaryComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$dictionaryComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$set: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$set']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$set']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$setComprehension: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$setComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$setComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$tuple: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$tuple']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$tuple']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$parenthesized: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$parenthesized']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$parenthesized']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$generator: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$generator']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$generator']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$listSplat: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$primary$listSplat']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$listSplat']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$named$identifier: Seat<
-		ArgsOf<Routes<Table>['yieldFromClause$named$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['yieldFromClause$named$identifier']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$primary$await: Seat<ArgsOf<Table['buildAwait']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$binary: Seat<ArgsOf<Table['buildBinaryOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$identifier: Seat<ArgsOf<Table['buildIdentifier']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$string: Seat<ArgsOf<Routes<Table>['string']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$string: Seat<ArgsOf<Overlay.Routes<Table>['string']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$concatenatedString: Seat<
 		ArgsOf<Table['buildConcatenatedString']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$integer: Seat<ArgsOf<Routes<Table>['integer']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$float: Seat<ArgsOf<Routes<Table>['float']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$integer: Seat<ArgsOf<Overlay.Routes<Table>['integer']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$float: Seat<ArgsOf<Overlay.Routes<Table>['float']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$unary: Seat<ArgsOf<Table['buildUnaryOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$attribute: Seat<ArgsOf<Table['buildAttribute']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$subscript: Seat<ArgsOf<Routes<Table>['subscript']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$subscript: Seat<ArgsOf<Overlay.Routes<Table>['subscript']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$list: Seat<ArgsOf<Table['buildList']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$listComprehension: Seat<
@@ -2048,78 +2083,80 @@ export interface Routes<Table extends AnyTable> {
 	readonly yield_$primary$generator: Seat<ArgsOf<Table['buildGeneratorExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$listSplat: Seat<ArgsOf<Table['buildListSplatPattern']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named$identifier: Seat<
-		ArgsOf<Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_: Table['buildYield'] & {
-		readonly fromClause: Routes<Table>['yield_$fromClause'] & {
-			readonly comparison: Routes<Table>['yield_$fromClause$comparison'];
-			readonly not: Routes<Table>['yield_$fromClause$not'];
-			readonly boolean: Routes<Table>['yield_$fromClause$boolean'];
-			readonly lambda: Routes<Table>['yield_$fromClause$lambda'];
+		readonly fromClause: Overlay.Routes<Table>['yield_$fromClause'] & {
+			readonly comparison: Overlay.Routes<Table>['yield_$fromClause$comparison'];
+			readonly not: Overlay.Routes<Table>['yield_$fromClause$not'];
+			readonly boolean: Overlay.Routes<Table>['yield_$fromClause$boolean'];
+			readonly lambda: Overlay.Routes<Table>['yield_$fromClause$lambda'];
 			readonly primary: {
-				readonly await: Routes<Table>['yield_$fromClause$primary$await'];
-				readonly binary: Routes<Table>['yield_$fromClause$primary$binary'];
-				readonly identifier: Routes<Table>['yield_$fromClause$primary$identifier'];
-				readonly string: Routes<Table>['yield_$fromClause$primary$string'];
-				readonly concatenatedString: Routes<Table>['yield_$fromClause$primary$concatenatedString'];
-				readonly integer: Routes<Table>['yield_$fromClause$primary$integer'];
-				readonly float: Routes<Table>['yield_$fromClause$primary$float'];
-				readonly unary: Routes<Table>['yield_$fromClause$primary$unary'];
-				readonly attribute: Routes<Table>['yield_$fromClause$primary$attribute'];
-				readonly subscript: Routes<Table>['yield_$fromClause$primary$subscript'];
-				readonly call: Routes<Table>['yield_$fromClause$primary$call'];
-				readonly list: Routes<Table>['yield_$fromClause$primary$list'];
-				readonly listComprehension: Routes<Table>['yield_$fromClause$primary$listComprehension'];
-				readonly dictionary: Routes<Table>['yield_$fromClause$primary$dictionary'];
-				readonly dictionaryComprehension: Routes<Table>['yield_$fromClause$primary$dictionaryComprehension'];
-				readonly set: Routes<Table>['yield_$fromClause$primary$set'];
-				readonly setComprehension: Routes<Table>['yield_$fromClause$primary$setComprehension'];
-				readonly tuple: Routes<Table>['yield_$fromClause$primary$tuple'];
-				readonly parenthesized: Routes<Table>['yield_$fromClause$primary$parenthesized'];
-				readonly generator: Routes<Table>['yield_$fromClause$primary$generator'];
-				readonly listSplat: Routes<Table>['yield_$fromClause$primary$listSplat'];
+				readonly await: Overlay.Routes<Table>['yield_$fromClause$primary$await'];
+				readonly binary: Overlay.Routes<Table>['yield_$fromClause$primary$binary'];
+				readonly identifier: Overlay.Routes<Table>['yield_$fromClause$primary$identifier'];
+				readonly string: Overlay.Routes<Table>['yield_$fromClause$primary$string'];
+				readonly concatenatedString: Overlay.Routes<Table>['yield_$fromClause$primary$concatenatedString'];
+				readonly integer: Overlay.Routes<Table>['yield_$fromClause$primary$integer'];
+				readonly float: Overlay.Routes<Table>['yield_$fromClause$primary$float'];
+				readonly unary: Overlay.Routes<Table>['yield_$fromClause$primary$unary'];
+				readonly attribute: Overlay.Routes<Table>['yield_$fromClause$primary$attribute'];
+				readonly subscript: Overlay.Routes<Table>['yield_$fromClause$primary$subscript'];
+				readonly call: Overlay.Routes<Table>['yield_$fromClause$primary$call'];
+				readonly list: Overlay.Routes<Table>['yield_$fromClause$primary$list'];
+				readonly listComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$listComprehension'];
+				readonly dictionary: Overlay.Routes<Table>['yield_$fromClause$primary$dictionary'];
+				readonly dictionaryComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$dictionaryComprehension'];
+				readonly set: Overlay.Routes<Table>['yield_$fromClause$primary$set'];
+				readonly setComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$setComprehension'];
+				readonly tuple: Overlay.Routes<Table>['yield_$fromClause$primary$tuple'];
+				readonly parenthesized: Overlay.Routes<Table>['yield_$fromClause$primary$parenthesized'];
+				readonly generator: Overlay.Routes<Table>['yield_$fromClause$primary$generator'];
+				readonly listSplat: Overlay.Routes<Table>['yield_$fromClause$primary$listSplat'];
 			};
-			readonly conditional: Routes<Table>['yield_$fromClause$conditional'];
-			readonly named: Routes<Table>['yield_$fromClause$named'] & {
-				readonly identifier: Routes<Table>['yield_$fromClause$named$identifier'];
+			readonly conditional: Overlay.Routes<Table>['yield_$fromClause$conditional'];
+			readonly named: Overlay.Routes<Table>['yield_$fromClause$named'] & {
+				readonly identifier: Overlay.Routes<Table>['yield_$fromClause$named$identifier'];
 			};
-			readonly as: Routes<Table>['yield_$fromClause$as'];
+			readonly as: Overlay.Routes<Table>['yield_$fromClause$as'];
 		};
-		readonly comparison: Routes<Table>['yield_$comparison'];
-		readonly not: Routes<Table>['yield_$not'];
-		readonly boolean: Routes<Table>['yield_$boolean'];
-		readonly lambda: Routes<Table>['yield_$lambda'];
+		readonly comparison: Overlay.Routes<Table>['yield_$comparison'];
+		readonly not: Overlay.Routes<Table>['yield_$not'];
+		readonly boolean: Overlay.Routes<Table>['yield_$boolean'];
+		readonly lambda: Overlay.Routes<Table>['yield_$lambda'];
 		readonly primary: {
-			readonly await: Routes<Table>['yield_$primary$await'];
-			readonly binary: Routes<Table>['yield_$primary$binary'];
-			readonly identifier: Routes<Table>['yield_$primary$identifier'];
-			readonly string: Routes<Table>['yield_$primary$string'];
-			readonly concatenatedString: Routes<Table>['yield_$primary$concatenatedString'];
-			readonly integer: Routes<Table>['yield_$primary$integer'];
-			readonly float: Routes<Table>['yield_$primary$float'];
-			readonly unary: Routes<Table>['yield_$primary$unary'];
-			readonly attribute: Routes<Table>['yield_$primary$attribute'];
-			readonly subscript: Routes<Table>['yield_$primary$subscript'];
-			readonly call: Routes<Table>['yield_$primary$call'];
-			readonly list: Routes<Table>['yield_$primary$list'];
-			readonly listComprehension: Routes<Table>['yield_$primary$listComprehension'];
-			readonly dictionary: Routes<Table>['yield_$primary$dictionary'];
-			readonly dictionaryComprehension: Routes<Table>['yield_$primary$dictionaryComprehension'];
-			readonly set: Routes<Table>['yield_$primary$set'];
-			readonly setComprehension: Routes<Table>['yield_$primary$setComprehension'];
-			readonly tuple: Routes<Table>['yield_$primary$tuple'];
-			readonly parenthesized: Routes<Table>['yield_$primary$parenthesized'];
-			readonly generator: Routes<Table>['yield_$primary$generator'];
-			readonly listSplat: Routes<Table>['yield_$primary$listSplat'];
+			readonly await: Overlay.Routes<Table>['yield_$primary$await'];
+			readonly binary: Overlay.Routes<Table>['yield_$primary$binary'];
+			readonly identifier: Overlay.Routes<Table>['yield_$primary$identifier'];
+			readonly string: Overlay.Routes<Table>['yield_$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['yield_$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Table>['yield_$primary$integer'];
+			readonly float: Overlay.Routes<Table>['yield_$primary$float'];
+			readonly unary: Overlay.Routes<Table>['yield_$primary$unary'];
+			readonly attribute: Overlay.Routes<Table>['yield_$primary$attribute'];
+			readonly subscript: Overlay.Routes<Table>['yield_$primary$subscript'];
+			readonly call: Overlay.Routes<Table>['yield_$primary$call'];
+			readonly list: Overlay.Routes<Table>['yield_$primary$list'];
+			readonly listComprehension: Overlay.Routes<Table>['yield_$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Table>['yield_$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Table>['yield_$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Table>['yield_$primary$set'];
+			readonly setComprehension: Overlay.Routes<Table>['yield_$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Table>['yield_$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['yield_$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Table>['yield_$primary$generator'];
+			readonly listSplat: Overlay.Routes<Table>['yield_$primary$listSplat'];
 		};
-		readonly conditional: Routes<Table>['yield_$conditional'];
-		readonly named: Routes<Table>['yield_$named'] & { readonly identifier: Routes<Table>['yield_$named$identifier'] };
-		readonly as: Routes<Table>['yield_$as'];
-		readonly expressionList: Routes<Table>['yield_$expressionList'];
+		readonly conditional: Overlay.Routes<Table>['yield_$conditional'];
+		readonly named: Overlay.Routes<Table>['yield_$named'] & {
+			readonly identifier: Overlay.Routes<Table>['yield_$named$identifier'];
+		};
+		readonly as: Overlay.Routes<Table>['yield_$as'];
+		readonly expressionList: Overlay.Routes<Table>['yield_$expressionList'];
 	};
 	readonly expressionStatement$comparison: Seat<
-		ArgsOf<Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$not: Seat<
@@ -2177,7 +2214,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$string: Seat<
-		ArgsOf<Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Table>['string']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$concatenatedString: Seat<
@@ -2185,11 +2222,11 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$integer: Seat<
-		ArgsOf<Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Table>['integer']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$float: Seat<
-		ArgsOf<Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Table>['float']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$unary: Seat<
@@ -2201,7 +2238,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$subscript: Seat<
-		ArgsOf<Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Table>['subscript']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$call: Seat<
@@ -2249,398 +2286,400 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$named$identifier: Seat<
-		ArgsOf<Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause: Seat<
 		ArgsOf<
-			Routes<Table>['yield_$fromClause'] & {
-				readonly comparison: Routes<Table>['yield_$fromClause$comparison'];
-				readonly not: Routes<Table>['yield_$fromClause$not'];
-				readonly boolean: Routes<Table>['yield_$fromClause$boolean'];
-				readonly lambda: Routes<Table>['yield_$fromClause$lambda'];
+			Overlay.Routes<Table>['yield_$fromClause'] & {
+				readonly comparison: Overlay.Routes<Table>['yield_$fromClause$comparison'];
+				readonly not: Overlay.Routes<Table>['yield_$fromClause$not'];
+				readonly boolean: Overlay.Routes<Table>['yield_$fromClause$boolean'];
+				readonly lambda: Overlay.Routes<Table>['yield_$fromClause$lambda'];
 				readonly primary: {
-					readonly await: Routes<Table>['yield_$fromClause$primary$await'];
-					readonly binary: Routes<Table>['yield_$fromClause$primary$binary'];
-					readonly identifier: Routes<Table>['yield_$fromClause$primary$identifier'];
-					readonly string: Routes<Table>['yield_$fromClause$primary$string'];
-					readonly concatenatedString: Routes<Table>['yield_$fromClause$primary$concatenatedString'];
-					readonly integer: Routes<Table>['yield_$fromClause$primary$integer'];
-					readonly float: Routes<Table>['yield_$fromClause$primary$float'];
-					readonly unary: Routes<Table>['yield_$fromClause$primary$unary'];
-					readonly attribute: Routes<Table>['yield_$fromClause$primary$attribute'];
-					readonly subscript: Routes<Table>['yield_$fromClause$primary$subscript'];
-					readonly call: Routes<Table>['yield_$fromClause$primary$call'];
-					readonly list: Routes<Table>['yield_$fromClause$primary$list'];
-					readonly listComprehension: Routes<Table>['yield_$fromClause$primary$listComprehension'];
-					readonly dictionary: Routes<Table>['yield_$fromClause$primary$dictionary'];
-					readonly dictionaryComprehension: Routes<Table>['yield_$fromClause$primary$dictionaryComprehension'];
-					readonly set: Routes<Table>['yield_$fromClause$primary$set'];
-					readonly setComprehension: Routes<Table>['yield_$fromClause$primary$setComprehension'];
-					readonly tuple: Routes<Table>['yield_$fromClause$primary$tuple'];
-					readonly parenthesized: Routes<Table>['yield_$fromClause$primary$parenthesized'];
-					readonly generator: Routes<Table>['yield_$fromClause$primary$generator'];
-					readonly listSplat: Routes<Table>['yield_$fromClause$primary$listSplat'];
+					readonly await: Overlay.Routes<Table>['yield_$fromClause$primary$await'];
+					readonly binary: Overlay.Routes<Table>['yield_$fromClause$primary$binary'];
+					readonly identifier: Overlay.Routes<Table>['yield_$fromClause$primary$identifier'];
+					readonly string: Overlay.Routes<Table>['yield_$fromClause$primary$string'];
+					readonly concatenatedString: Overlay.Routes<Table>['yield_$fromClause$primary$concatenatedString'];
+					readonly integer: Overlay.Routes<Table>['yield_$fromClause$primary$integer'];
+					readonly float: Overlay.Routes<Table>['yield_$fromClause$primary$float'];
+					readonly unary: Overlay.Routes<Table>['yield_$fromClause$primary$unary'];
+					readonly attribute: Overlay.Routes<Table>['yield_$fromClause$primary$attribute'];
+					readonly subscript: Overlay.Routes<Table>['yield_$fromClause$primary$subscript'];
+					readonly call: Overlay.Routes<Table>['yield_$fromClause$primary$call'];
+					readonly list: Overlay.Routes<Table>['yield_$fromClause$primary$list'];
+					readonly listComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$listComprehension'];
+					readonly dictionary: Overlay.Routes<Table>['yield_$fromClause$primary$dictionary'];
+					readonly dictionaryComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$dictionaryComprehension'];
+					readonly set: Overlay.Routes<Table>['yield_$fromClause$primary$set'];
+					readonly setComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$setComprehension'];
+					readonly tuple: Overlay.Routes<Table>['yield_$fromClause$primary$tuple'];
+					readonly parenthesized: Overlay.Routes<Table>['yield_$fromClause$primary$parenthesized'];
+					readonly generator: Overlay.Routes<Table>['yield_$fromClause$primary$generator'];
+					readonly listSplat: Overlay.Routes<Table>['yield_$fromClause$primary$listSplat'];
 				};
-				readonly conditional: Routes<Table>['yield_$fromClause$conditional'];
-				readonly named: Routes<Table>['yield_$fromClause$named'] & {
-					readonly identifier: Routes<Table>['yield_$fromClause$named$identifier'];
+				readonly conditional: Overlay.Routes<Table>['yield_$fromClause$conditional'];
+				readonly named: Overlay.Routes<Table>['yield_$fromClause$named'] & {
+					readonly identifier: Overlay.Routes<Table>['yield_$fromClause$named$identifier'];
 				};
-				readonly as: Routes<Table>['yield_$fromClause$as'];
+				readonly as: Overlay.Routes<Table>['yield_$fromClause$as'];
 			}
 		>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$comparison: Seat<
-		ArgsOf<Routes<Table>['yield_$comparison']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$comparison']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$not: Seat<
-		ArgsOf<Routes<Table>['yield_$not']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$not']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$boolean: Seat<
-		ArgsOf<Routes<Table>['yield_$boolean']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$boolean']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$lambda: Seat<
-		ArgsOf<Routes<Table>['yield_$lambda']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$lambda']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$conditional: Seat<
-		ArgsOf<Routes<Table>['yield_$conditional']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$conditional']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$named: Seat<
-		ArgsOf<Routes<Table>['yield_$named'] & { readonly identifier: Routes<Table>['yield_$named$identifier'] }>,
+		ArgsOf<
+			Overlay.Routes<Table>['yield_$named'] & { readonly identifier: Overlay.Routes<Table>['yield_$named$identifier'] }
+		>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$as: Seat<
-		ArgsOf<Routes<Table>['yield_$as']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$as']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$expressionList: Seat<
-		ArgsOf<Routes<Table>['yield_$expressionList']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$expressionList']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$comparison: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$comparison']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$comparison']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$not: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$not']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$not']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$boolean: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$boolean']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$boolean']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$lambda: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$lambda']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$lambda']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$conditional: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$conditional']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$conditional']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$named: Seat<
 		ArgsOf<
-			Routes<Table>['yield_$fromClause$named'] & {
-				readonly identifier: Routes<Table>['yield_$fromClause$named$identifier'];
+			Overlay.Routes<Table>['yield_$fromClause$named'] & {
+				readonly identifier: Overlay.Routes<Table>['yield_$fromClause$named$identifier'];
 			}
 		>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$as: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$as']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$as']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$await: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$await']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$await']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$binary: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$binary']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$binary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$identifier: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$string: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$string']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$string']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$concatenatedString: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$concatenatedString']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$integer: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$integer']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$integer']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$float: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$float']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$float']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$unary: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$unary']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$unary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$attribute: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$attribute']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$attribute']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$subscript: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$subscript']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$subscript']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$call: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$call']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$call']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$list: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$list']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$list']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$listComprehension: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$listComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$listComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$dictionary: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$dictionary']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$dictionary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$dictionaryComprehension: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$dictionaryComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$dictionaryComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$set: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$set']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$set']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$setComprehension: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$setComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$setComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$tuple: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$tuple']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$tuple']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$parenthesized: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$parenthesized']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$parenthesized']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$generator: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$generator']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$generator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$listSplat: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$primary$listSplat']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$listSplat']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$named$identifier: Seat<
-		ArgsOf<Routes<Table>['yield_$fromClause$named$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$named$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$await: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$await']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$await']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$binary: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$binary']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$binary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$identifier: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$string: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$string']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$string']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$concatenatedString: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$concatenatedString']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$integer: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$integer']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$integer']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$float: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$float']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$float']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$unary: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$unary']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$unary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$attribute: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$attribute']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$attribute']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$subscript: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$subscript']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$subscript']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$call: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$call']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$call']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$list: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$list']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$list']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$listComprehension: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$listComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$listComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$dictionary: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$dictionary']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$dictionary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$dictionaryComprehension: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$dictionaryComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$dictionaryComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$set: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$set']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$set']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$setComprehension: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$setComprehension']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$setComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$tuple: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$tuple']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$tuple']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$parenthesized: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$parenthesized']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$parenthesized']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$generator: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$generator']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$generator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$listSplat: Seat<
-		ArgsOf<Routes<Table>['yield_$primary$listSplat']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$primary$listSplat']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$named$identifier: Seat<
-		ArgsOf<Routes<Table>['yield_$named$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['yield_$named$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement: Table['buildExpressionStatement'] & {
-		readonly comparison: Routes<Table>['expressionStatement$comparison'];
-		readonly not: Routes<Table>['expressionStatement$not'];
-		readonly boolean: Routes<Table>['expressionStatement$boolean'];
-		readonly lambda: Routes<Table>['expressionStatement$lambda'];
+		readonly comparison: Overlay.Routes<Table>['expressionStatement$comparison'];
+		readonly not: Overlay.Routes<Table>['expressionStatement$not'];
+		readonly boolean: Overlay.Routes<Table>['expressionStatement$boolean'];
+		readonly lambda: Overlay.Routes<Table>['expressionStatement$lambda'];
 		readonly primary: {
-			readonly await: Routes<Table>['expressionStatement$primary$await'];
-			readonly binary: Routes<Table>['expressionStatement$primary$binary'];
-			readonly identifier: Routes<Table>['expressionStatement$primary$identifier'];
-			readonly string: Routes<Table>['expressionStatement$primary$string'];
-			readonly concatenatedString: Routes<Table>['expressionStatement$primary$concatenatedString'];
-			readonly integer: Routes<Table>['expressionStatement$primary$integer'];
-			readonly float: Routes<Table>['expressionStatement$primary$float'];
-			readonly unary: Routes<Table>['expressionStatement$primary$unary'];
-			readonly attribute: Routes<Table>['expressionStatement$primary$attribute'];
-			readonly subscript: Routes<Table>['expressionStatement$primary$subscript'];
-			readonly call: Routes<Table>['expressionStatement$primary$call'];
-			readonly list: Routes<Table>['expressionStatement$primary$list'];
-			readonly listComprehension: Routes<Table>['expressionStatement$primary$listComprehension'];
-			readonly dictionary: Routes<Table>['expressionStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Routes<Table>['expressionStatement$primary$dictionaryComprehension'];
-			readonly set: Routes<Table>['expressionStatement$primary$set'];
-			readonly setComprehension: Routes<Table>['expressionStatement$primary$setComprehension'];
-			readonly tuple: Routes<Table>['expressionStatement$primary$tuple'];
-			readonly parenthesized: Routes<Table>['expressionStatement$primary$parenthesized'];
-			readonly generator: Routes<Table>['expressionStatement$primary$generator'];
-			readonly listSplat: Routes<Table>['expressionStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Table>['expressionStatement$primary$await'];
+			readonly binary: Overlay.Routes<Table>['expressionStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Table>['expressionStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Table>['expressionStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['expressionStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Table>['expressionStatement$primary$integer'];
+			readonly float: Overlay.Routes<Table>['expressionStatement$primary$float'];
+			readonly unary: Overlay.Routes<Table>['expressionStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Table>['expressionStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Table>['expressionStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Table>['expressionStatement$primary$call'];
+			readonly list: Overlay.Routes<Table>['expressionStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Table>['expressionStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Table>['expressionStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Table>['expressionStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Table>['expressionStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Table>['expressionStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['expressionStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Table>['expressionStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Table>['expressionStatement$primary$listSplat'];
 		};
-		readonly conditional: Routes<Table>['expressionStatement$conditional'];
-		readonly named: Routes<Table>['expressionStatement$named'] & {
-			readonly identifier: Routes<Table>['expressionStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Table>['expressionStatement$conditional'];
+		readonly named: Overlay.Routes<Table>['expressionStatement$named'] & {
+			readonly identifier: Overlay.Routes<Table>['expressionStatement$named$identifier'];
 		};
-		readonly as: Routes<Table>['expressionStatement$as'];
-		readonly tuple: Routes<Table>['expressionStatement$tuple'];
-		readonly eq: Routes<Table>['expressionStatement$eq'];
-		readonly type: Routes<Table>['expressionStatement$type'];
-		readonly typed: Routes<Table>['expressionStatement$typed'];
-		readonly augmentedAssignment: Routes<Table>['expressionStatement$augmentedAssignment'];
-		readonly yield: Routes<Table>['expressionStatement$yield'] & {
-			readonly fromClause: Routes<Table>['expressionStatement$yield$fromClause'] & {
-				readonly comparison: Routes<Table>['expressionStatement$yield$fromClause$comparison'];
-				readonly not: Routes<Table>['expressionStatement$yield$fromClause$not'];
-				readonly boolean: Routes<Table>['expressionStatement$yield$fromClause$boolean'];
-				readonly lambda: Routes<Table>['expressionStatement$yield$fromClause$lambda'];
+		readonly as: Overlay.Routes<Table>['expressionStatement$as'];
+		readonly tuple: Overlay.Routes<Table>['expressionStatement$tuple'];
+		readonly eq: Overlay.Routes<Table>['expressionStatement$eq'];
+		readonly type: Overlay.Routes<Table>['expressionStatement$type'];
+		readonly typed: Overlay.Routes<Table>['expressionStatement$typed'];
+		readonly augmentedAssignment: Overlay.Routes<Table>['expressionStatement$augmentedAssignment'];
+		readonly yield: Overlay.Routes<Table>['expressionStatement$yield'] & {
+			readonly fromClause: Overlay.Routes<Table>['expressionStatement$yield$fromClause'] & {
+				readonly comparison: Overlay.Routes<Table>['expressionStatement$yield$fromClause$comparison'];
+				readonly not: Overlay.Routes<Table>['expressionStatement$yield$fromClause$not'];
+				readonly boolean: Overlay.Routes<Table>['expressionStatement$yield$fromClause$boolean'];
+				readonly lambda: Overlay.Routes<Table>['expressionStatement$yield$fromClause$lambda'];
 				readonly primary: {
-					readonly await: Routes<Table>['expressionStatement$yield$fromClause$primary$await'];
-					readonly binary: Routes<Table>['expressionStatement$yield$fromClause$primary$binary'];
-					readonly identifier: Routes<Table>['expressionStatement$yield$fromClause$primary$identifier'];
-					readonly string: Routes<Table>['expressionStatement$yield$fromClause$primary$string'];
-					readonly concatenatedString: Routes<Table>['expressionStatement$yield$fromClause$primary$concatenatedString'];
-					readonly integer: Routes<Table>['expressionStatement$yield$fromClause$primary$integer'];
-					readonly float: Routes<Table>['expressionStatement$yield$fromClause$primary$float'];
-					readonly unary: Routes<Table>['expressionStatement$yield$fromClause$primary$unary'];
-					readonly attribute: Routes<Table>['expressionStatement$yield$fromClause$primary$attribute'];
-					readonly subscript: Routes<Table>['expressionStatement$yield$fromClause$primary$subscript'];
-					readonly call: Routes<Table>['expressionStatement$yield$fromClause$primary$call'];
-					readonly list: Routes<Table>['expressionStatement$yield$fromClause$primary$list'];
-					readonly listComprehension: Routes<Table>['expressionStatement$yield$fromClause$primary$listComprehension'];
-					readonly dictionary: Routes<Table>['expressionStatement$yield$fromClause$primary$dictionary'];
-					readonly dictionaryComprehension: Routes<Table>['expressionStatement$yield$fromClause$primary$dictionaryComprehension'];
-					readonly set: Routes<Table>['expressionStatement$yield$fromClause$primary$set'];
-					readonly setComprehension: Routes<Table>['expressionStatement$yield$fromClause$primary$setComprehension'];
-					readonly tuple: Routes<Table>['expressionStatement$yield$fromClause$primary$tuple'];
-					readonly parenthesized: Routes<Table>['expressionStatement$yield$fromClause$primary$parenthesized'];
-					readonly generator: Routes<Table>['expressionStatement$yield$fromClause$primary$generator'];
-					readonly listSplat: Routes<Table>['expressionStatement$yield$fromClause$primary$listSplat'];
+					readonly await: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$await'];
+					readonly binary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$binary'];
+					readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$identifier'];
+					readonly string: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$string'];
+					readonly concatenatedString: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$concatenatedString'];
+					readonly integer: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$integer'];
+					readonly float: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$float'];
+					readonly unary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$unary'];
+					readonly attribute: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$attribute'];
+					readonly subscript: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$subscript'];
+					readonly call: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$call'];
+					readonly list: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$list'];
+					readonly listComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$listComprehension'];
+					readonly dictionary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$dictionary'];
+					readonly dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$dictionaryComprehension'];
+					readonly set: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$set'];
+					readonly setComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$setComprehension'];
+					readonly tuple: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$tuple'];
+					readonly parenthesized: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$parenthesized'];
+					readonly generator: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$generator'];
+					readonly listSplat: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$listSplat'];
 				};
-				readonly conditional: Routes<Table>['expressionStatement$yield$fromClause$conditional'];
-				readonly named: Routes<Table>['expressionStatement$yield$fromClause$named'] & {
-					readonly identifier: Routes<Table>['expressionStatement$yield$fromClause$named$identifier'];
+				readonly conditional: Overlay.Routes<Table>['expressionStatement$yield$fromClause$conditional'];
+				readonly named: Overlay.Routes<Table>['expressionStatement$yield$fromClause$named'] & {
+					readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$fromClause$named$identifier'];
 				};
-				readonly as: Routes<Table>['expressionStatement$yield$fromClause$as'];
+				readonly as: Overlay.Routes<Table>['expressionStatement$yield$fromClause$as'];
 			};
-			readonly comparison: Routes<Table>['expressionStatement$yield$comparison'];
-			readonly not: Routes<Table>['expressionStatement$yield$not'];
-			readonly boolean: Routes<Table>['expressionStatement$yield$boolean'];
-			readonly lambda: Routes<Table>['expressionStatement$yield$lambda'];
+			readonly comparison: Overlay.Routes<Table>['expressionStatement$yield$comparison'];
+			readonly not: Overlay.Routes<Table>['expressionStatement$yield$not'];
+			readonly boolean: Overlay.Routes<Table>['expressionStatement$yield$boolean'];
+			readonly lambda: Overlay.Routes<Table>['expressionStatement$yield$lambda'];
 			readonly primary: {
-				readonly await: Routes<Table>['expressionStatement$yield$primary$await'];
-				readonly binary: Routes<Table>['expressionStatement$yield$primary$binary'];
-				readonly identifier: Routes<Table>['expressionStatement$yield$primary$identifier'];
-				readonly string: Routes<Table>['expressionStatement$yield$primary$string'];
-				readonly concatenatedString: Routes<Table>['expressionStatement$yield$primary$concatenatedString'];
-				readonly integer: Routes<Table>['expressionStatement$yield$primary$integer'];
-				readonly float: Routes<Table>['expressionStatement$yield$primary$float'];
-				readonly unary: Routes<Table>['expressionStatement$yield$primary$unary'];
-				readonly attribute: Routes<Table>['expressionStatement$yield$primary$attribute'];
-				readonly subscript: Routes<Table>['expressionStatement$yield$primary$subscript'];
-				readonly call: Routes<Table>['expressionStatement$yield$primary$call'];
-				readonly list: Routes<Table>['expressionStatement$yield$primary$list'];
-				readonly listComprehension: Routes<Table>['expressionStatement$yield$primary$listComprehension'];
-				readonly dictionary: Routes<Table>['expressionStatement$yield$primary$dictionary'];
-				readonly dictionaryComprehension: Routes<Table>['expressionStatement$yield$primary$dictionaryComprehension'];
-				readonly set: Routes<Table>['expressionStatement$yield$primary$set'];
-				readonly setComprehension: Routes<Table>['expressionStatement$yield$primary$setComprehension'];
-				readonly tuple: Routes<Table>['expressionStatement$yield$primary$tuple'];
-				readonly parenthesized: Routes<Table>['expressionStatement$yield$primary$parenthesized'];
-				readonly generator: Routes<Table>['expressionStatement$yield$primary$generator'];
-				readonly listSplat: Routes<Table>['expressionStatement$yield$primary$listSplat'];
+				readonly await: Overlay.Routes<Table>['expressionStatement$yield$primary$await'];
+				readonly binary: Overlay.Routes<Table>['expressionStatement$yield$primary$binary'];
+				readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$primary$identifier'];
+				readonly string: Overlay.Routes<Table>['expressionStatement$yield$primary$string'];
+				readonly concatenatedString: Overlay.Routes<Table>['expressionStatement$yield$primary$concatenatedString'];
+				readonly integer: Overlay.Routes<Table>['expressionStatement$yield$primary$integer'];
+				readonly float: Overlay.Routes<Table>['expressionStatement$yield$primary$float'];
+				readonly unary: Overlay.Routes<Table>['expressionStatement$yield$primary$unary'];
+				readonly attribute: Overlay.Routes<Table>['expressionStatement$yield$primary$attribute'];
+				readonly subscript: Overlay.Routes<Table>['expressionStatement$yield$primary$subscript'];
+				readonly call: Overlay.Routes<Table>['expressionStatement$yield$primary$call'];
+				readonly list: Overlay.Routes<Table>['expressionStatement$yield$primary$list'];
+				readonly listComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$listComprehension'];
+				readonly dictionary: Overlay.Routes<Table>['expressionStatement$yield$primary$dictionary'];
+				readonly dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$dictionaryComprehension'];
+				readonly set: Overlay.Routes<Table>['expressionStatement$yield$primary$set'];
+				readonly setComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$setComprehension'];
+				readonly tuple: Overlay.Routes<Table>['expressionStatement$yield$primary$tuple'];
+				readonly parenthesized: Overlay.Routes<Table>['expressionStatement$yield$primary$parenthesized'];
+				readonly generator: Overlay.Routes<Table>['expressionStatement$yield$primary$generator'];
+				readonly listSplat: Overlay.Routes<Table>['expressionStatement$yield$primary$listSplat'];
 			};
-			readonly conditional: Routes<Table>['expressionStatement$yield$conditional'];
-			readonly named: Routes<Table>['expressionStatement$yield$named'] & {
-				readonly identifier: Routes<Table>['expressionStatement$yield$named$identifier'];
+			readonly conditional: Overlay.Routes<Table>['expressionStatement$yield$conditional'];
+			readonly named: Overlay.Routes<Table>['expressionStatement$yield$named'] & {
+				readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$named$identifier'];
 			};
-			readonly as: Routes<Table>['expressionStatement$yield$as'];
-			readonly expressionList: Routes<Table>['expressionStatement$yield$expressionList'];
+			readonly as: Overlay.Routes<Table>['expressionStatement$yield$as'];
+			readonly expressionList: Overlay.Routes<Table>['expressionStatement$yield$expressionList'];
 		};
 	};
 	readonly returnStatement$comparison: Seat<
-		ArgsOf<Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildReturnStatement>>;
@@ -2672,7 +2711,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$string: Seat<
-		ArgsOf<Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Table>['string']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$concatenatedString: Seat<
@@ -2680,11 +2719,11 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$integer: Seat<
-		ArgsOf<Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Table>['integer']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$float: Seat<
-		ArgsOf<Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Table>['float']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$unary: Seat<
@@ -2696,7 +2735,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$subscript: Seat<
-		ArgsOf<Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Table>['subscript']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildReturnStatement>>;
@@ -2732,46 +2771,46 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$named$identifier: Seat<
-		ArgsOf<Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement: Table['buildReturnStatement'] & {
-		readonly comparison: Routes<Table>['returnStatement$comparison'];
-		readonly not: Routes<Table>['returnStatement$not'];
-		readonly boolean: Routes<Table>['returnStatement$boolean'];
-		readonly lambda: Routes<Table>['returnStatement$lambda'];
+		readonly comparison: Overlay.Routes<Table>['returnStatement$comparison'];
+		readonly not: Overlay.Routes<Table>['returnStatement$not'];
+		readonly boolean: Overlay.Routes<Table>['returnStatement$boolean'];
+		readonly lambda: Overlay.Routes<Table>['returnStatement$lambda'];
 		readonly primary: {
-			readonly await: Routes<Table>['returnStatement$primary$await'];
-			readonly binary: Routes<Table>['returnStatement$primary$binary'];
-			readonly identifier: Routes<Table>['returnStatement$primary$identifier'];
-			readonly string: Routes<Table>['returnStatement$primary$string'];
-			readonly concatenatedString: Routes<Table>['returnStatement$primary$concatenatedString'];
-			readonly integer: Routes<Table>['returnStatement$primary$integer'];
-			readonly float: Routes<Table>['returnStatement$primary$float'];
-			readonly unary: Routes<Table>['returnStatement$primary$unary'];
-			readonly attribute: Routes<Table>['returnStatement$primary$attribute'];
-			readonly subscript: Routes<Table>['returnStatement$primary$subscript'];
-			readonly call: Routes<Table>['returnStatement$primary$call'];
-			readonly list: Routes<Table>['returnStatement$primary$list'];
-			readonly listComprehension: Routes<Table>['returnStatement$primary$listComprehension'];
-			readonly dictionary: Routes<Table>['returnStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Routes<Table>['returnStatement$primary$dictionaryComprehension'];
-			readonly set: Routes<Table>['returnStatement$primary$set'];
-			readonly setComprehension: Routes<Table>['returnStatement$primary$setComprehension'];
-			readonly tuple: Routes<Table>['returnStatement$primary$tuple'];
-			readonly parenthesized: Routes<Table>['returnStatement$primary$parenthesized'];
-			readonly generator: Routes<Table>['returnStatement$primary$generator'];
-			readonly listSplat: Routes<Table>['returnStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Table>['returnStatement$primary$await'];
+			readonly binary: Overlay.Routes<Table>['returnStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Table>['returnStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Table>['returnStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['returnStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Table>['returnStatement$primary$integer'];
+			readonly float: Overlay.Routes<Table>['returnStatement$primary$float'];
+			readonly unary: Overlay.Routes<Table>['returnStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Table>['returnStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Table>['returnStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Table>['returnStatement$primary$call'];
+			readonly list: Overlay.Routes<Table>['returnStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Table>['returnStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Table>['returnStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Table>['returnStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Table>['returnStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Table>['returnStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Table>['returnStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['returnStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Table>['returnStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Table>['returnStatement$primary$listSplat'];
 		};
-		readonly conditional: Routes<Table>['returnStatement$conditional'];
-		readonly named: Routes<Table>['returnStatement$named'] & {
-			readonly identifier: Routes<Table>['returnStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Table>['returnStatement$conditional'];
+		readonly named: Overlay.Routes<Table>['returnStatement$named'] & {
+			readonly identifier: Overlay.Routes<Table>['returnStatement$named$identifier'];
 		};
-		readonly as: Routes<Table>['returnStatement$as'];
-		readonly expressionList: Routes<Table>['returnStatement$expressionList'];
+		readonly as: Overlay.Routes<Table>['returnStatement$as'];
+		readonly expressionList: Overlay.Routes<Table>['returnStatement$expressionList'];
 	};
 	readonly deleteStatement$comparison: Seat<
-		ArgsOf<Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildDeleteStatement>>;
@@ -2803,7 +2842,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$string: Seat<
-		ArgsOf<Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Table>['string']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$concatenatedString: Seat<
@@ -2811,11 +2850,11 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$integer: Seat<
-		ArgsOf<Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Table>['integer']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$float: Seat<
-		ArgsOf<Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Table>['float']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$unary: Seat<
@@ -2827,7 +2866,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$subscript: Seat<
-		ArgsOf<Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Table>['subscript']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildDeleteStatement>>;
@@ -2863,53 +2902,53 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$named$identifier: Seat<
-		ArgsOf<Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement: Table['buildDeleteStatement'] & {
-		readonly comparison: Routes<Table>['deleteStatement$comparison'];
-		readonly not: Routes<Table>['deleteStatement$not'];
-		readonly boolean: Routes<Table>['deleteStatement$boolean'];
-		readonly lambda: Routes<Table>['deleteStatement$lambda'];
+		readonly comparison: Overlay.Routes<Table>['deleteStatement$comparison'];
+		readonly not: Overlay.Routes<Table>['deleteStatement$not'];
+		readonly boolean: Overlay.Routes<Table>['deleteStatement$boolean'];
+		readonly lambda: Overlay.Routes<Table>['deleteStatement$lambda'];
 		readonly primary: {
-			readonly await: Routes<Table>['deleteStatement$primary$await'];
-			readonly binary: Routes<Table>['deleteStatement$primary$binary'];
-			readonly identifier: Routes<Table>['deleteStatement$primary$identifier'];
-			readonly string: Routes<Table>['deleteStatement$primary$string'];
-			readonly concatenatedString: Routes<Table>['deleteStatement$primary$concatenatedString'];
-			readonly integer: Routes<Table>['deleteStatement$primary$integer'];
-			readonly float: Routes<Table>['deleteStatement$primary$float'];
-			readonly unary: Routes<Table>['deleteStatement$primary$unary'];
-			readonly attribute: Routes<Table>['deleteStatement$primary$attribute'];
-			readonly subscript: Routes<Table>['deleteStatement$primary$subscript'];
-			readonly call: Routes<Table>['deleteStatement$primary$call'];
-			readonly list: Routes<Table>['deleteStatement$primary$list'];
-			readonly listComprehension: Routes<Table>['deleteStatement$primary$listComprehension'];
-			readonly dictionary: Routes<Table>['deleteStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Routes<Table>['deleteStatement$primary$dictionaryComprehension'];
-			readonly set: Routes<Table>['deleteStatement$primary$set'];
-			readonly setComprehension: Routes<Table>['deleteStatement$primary$setComprehension'];
-			readonly tuple: Routes<Table>['deleteStatement$primary$tuple'];
-			readonly parenthesized: Routes<Table>['deleteStatement$primary$parenthesized'];
-			readonly generator: Routes<Table>['deleteStatement$primary$generator'];
-			readonly listSplat: Routes<Table>['deleteStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Table>['deleteStatement$primary$await'];
+			readonly binary: Overlay.Routes<Table>['deleteStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Table>['deleteStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Table>['deleteStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['deleteStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Table>['deleteStatement$primary$integer'];
+			readonly float: Overlay.Routes<Table>['deleteStatement$primary$float'];
+			readonly unary: Overlay.Routes<Table>['deleteStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Table>['deleteStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Table>['deleteStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Table>['deleteStatement$primary$call'];
+			readonly list: Overlay.Routes<Table>['deleteStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Table>['deleteStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Table>['deleteStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Table>['deleteStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Table>['deleteStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Table>['deleteStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Table>['deleteStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['deleteStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Table>['deleteStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Table>['deleteStatement$primary$listSplat'];
 		};
-		readonly conditional: Routes<Table>['deleteStatement$conditional'];
-		readonly named: Routes<Table>['deleteStatement$named'] & {
-			readonly identifier: Routes<Table>['deleteStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Table>['deleteStatement$conditional'];
+		readonly named: Overlay.Routes<Table>['deleteStatement$named'] & {
+			readonly identifier: Overlay.Routes<Table>['deleteStatement$named$identifier'];
 		};
-		readonly as: Routes<Table>['deleteStatement$as'];
-		readonly expressionList: Routes<Table>['deleteStatement$expressionList'];
+		readonly as: Overlay.Routes<Table>['deleteStatement$as'];
+		readonly expressionList: Overlay.Routes<Table>['deleteStatement$expressionList'];
 	};
 	readonly raiseStatement$comparison: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Routes<Table>['comparisonOperator']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['comparisonOperator']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Routes<Table>['comparisonOperator']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['comparisonOperator']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
@@ -3042,14 +3081,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$primary$string: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Routes<Table>['string']>;
+			expressions: ArgsOf<Overlay.Routes<Table>['string']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Routes<Table>['string']>;
+					expressions: ArgsOf<Overlay.Routes<Table>['string']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
@@ -3070,28 +3109,28 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$primary$integer: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Routes<Table>['integer']>;
+			expressions: ArgsOf<Overlay.Routes<Table>['integer']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Routes<Table>['integer']>;
+					expressions: ArgsOf<Overlay.Routes<Table>['integer']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$primary$float: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Routes<Table>['float']>;
+			expressions: ArgsOf<Overlay.Routes<Table>['float']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Routes<Table>['float']>;
+					expressions: ArgsOf<Overlay.Routes<Table>['float']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
@@ -3126,14 +3165,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$primary$subscript: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Routes<Table>['subscript']>;
+			expressions: ArgsOf<Overlay.Routes<Table>['subscript']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Routes<Table>['subscript']>;
+					expressions: ArgsOf<Overlay.Routes<Table>['subscript']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
@@ -3286,54 +3325,54 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$named$identifier: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Routes<Table>['namedExpression$identifier']>;
+			expressions: ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Routes<Table>['namedExpression$identifier']>;
+					expressions: ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement: Table['buildRaiseStatement'] & {
-		readonly comparison: Routes<Table>['raiseStatement$comparison'];
-		readonly not: Routes<Table>['raiseStatement$not'];
-		readonly boolean: Routes<Table>['raiseStatement$boolean'];
-		readonly lambda: Routes<Table>['raiseStatement$lambda'];
+		readonly comparison: Overlay.Routes<Table>['raiseStatement$comparison'];
+		readonly not: Overlay.Routes<Table>['raiseStatement$not'];
+		readonly boolean: Overlay.Routes<Table>['raiseStatement$boolean'];
+		readonly lambda: Overlay.Routes<Table>['raiseStatement$lambda'];
 		readonly primary: {
-			readonly await: Routes<Table>['raiseStatement$primary$await'];
-			readonly binary: Routes<Table>['raiseStatement$primary$binary'];
-			readonly identifier: Routes<Table>['raiseStatement$primary$identifier'];
-			readonly string: Routes<Table>['raiseStatement$primary$string'];
-			readonly concatenatedString: Routes<Table>['raiseStatement$primary$concatenatedString'];
-			readonly integer: Routes<Table>['raiseStatement$primary$integer'];
-			readonly float: Routes<Table>['raiseStatement$primary$float'];
-			readonly unary: Routes<Table>['raiseStatement$primary$unary'];
-			readonly attribute: Routes<Table>['raiseStatement$primary$attribute'];
-			readonly subscript: Routes<Table>['raiseStatement$primary$subscript'];
-			readonly call: Routes<Table>['raiseStatement$primary$call'];
-			readonly list: Routes<Table>['raiseStatement$primary$list'];
-			readonly listComprehension: Routes<Table>['raiseStatement$primary$listComprehension'];
-			readonly dictionary: Routes<Table>['raiseStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Routes<Table>['raiseStatement$primary$dictionaryComprehension'];
-			readonly set: Routes<Table>['raiseStatement$primary$set'];
-			readonly setComprehension: Routes<Table>['raiseStatement$primary$setComprehension'];
-			readonly tuple: Routes<Table>['raiseStatement$primary$tuple'];
-			readonly parenthesized: Routes<Table>['raiseStatement$primary$parenthesized'];
-			readonly generator: Routes<Table>['raiseStatement$primary$generator'];
-			readonly listSplat: Routes<Table>['raiseStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Table>['raiseStatement$primary$await'];
+			readonly binary: Overlay.Routes<Table>['raiseStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Table>['raiseStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Table>['raiseStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['raiseStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Table>['raiseStatement$primary$integer'];
+			readonly float: Overlay.Routes<Table>['raiseStatement$primary$float'];
+			readonly unary: Overlay.Routes<Table>['raiseStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Table>['raiseStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Table>['raiseStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Table>['raiseStatement$primary$call'];
+			readonly list: Overlay.Routes<Table>['raiseStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Table>['raiseStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Table>['raiseStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Table>['raiseStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Table>['raiseStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Table>['raiseStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Table>['raiseStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['raiseStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Table>['raiseStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Table>['raiseStatement$primary$listSplat'];
 		};
-		readonly conditional: Routes<Table>['raiseStatement$conditional'];
-		readonly named: Routes<Table>['raiseStatement$named'] & {
-			readonly identifier: Routes<Table>['raiseStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Table>['raiseStatement$conditional'];
+		readonly named: Overlay.Routes<Table>['raiseStatement$named'] & {
+			readonly identifier: Overlay.Routes<Table>['raiseStatement$named$identifier'];
 		};
-		readonly as: Routes<Table>['raiseStatement$as'];
-		readonly expressionList: Routes<Table>['raiseStatement$expressionList'];
+		readonly as: Overlay.Routes<Table>['raiseStatement$as'];
+		readonly expressionList: Overlay.Routes<Table>['raiseStatement$expressionList'];
 	};
-	readonly type$comparison: Seat<ArgsOf<Routes<Table>['comparisonOperator']>, ReturnType<typeof F.buildType>>;
+	readonly type$comparison: Seat<ArgsOf<Overlay.Routes<Table>['comparisonOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$boolean: Seat<ArgsOf<Table['buildBooleanOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildType>>;
@@ -3348,16 +3387,16 @@ export interface Routes<Table extends AnyTable> {
 	readonly type$primary$await: Seat<ArgsOf<Table['buildAwait']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$binary: Seat<ArgsOf<Table['buildBinaryOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$identifier: Seat<ArgsOf<Table['buildIdentifier']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$string: Seat<ArgsOf<Routes<Table>['string']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$string: Seat<ArgsOf<Overlay.Routes<Table>['string']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$concatenatedString: Seat<
 		ArgsOf<Table['buildConcatenatedString']>,
 		ReturnType<typeof F.buildType>
 	>;
-	readonly type$primary$integer: Seat<ArgsOf<Routes<Table>['integer']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$float: Seat<ArgsOf<Routes<Table>['float']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$integer: Seat<ArgsOf<Overlay.Routes<Table>['integer']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$float: Seat<ArgsOf<Overlay.Routes<Table>['float']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$unary: Seat<ArgsOf<Table['buildUnaryOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$attribute: Seat<ArgsOf<Table['buildAttribute']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$subscript: Seat<ArgsOf<Routes<Table>['subscript']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$subscript: Seat<ArgsOf<Overlay.Routes<Table>['subscript']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$list: Seat<ArgsOf<Table['buildList']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$listComprehension: Seat<
@@ -3379,56 +3418,58 @@ export interface Routes<Table extends AnyTable> {
 	readonly type$primary$generator: Seat<ArgsOf<Table['buildGeneratorExpression']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$listSplat: Seat<ArgsOf<Table['buildListSplatPattern']>, ReturnType<typeof F.buildType>>;
 	readonly type$named$identifier: Seat<
-		ArgsOf<Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildType>
 	>;
 	readonly type: Table['buildType'] & {
-		readonly comparison: Routes<Table>['type$comparison'];
-		readonly not: Routes<Table>['type$not'];
-		readonly boolean: Routes<Table>['type$boolean'];
-		readonly lambda: Routes<Table>['type$lambda'];
+		readonly comparison: Overlay.Routes<Table>['type$comparison'];
+		readonly not: Overlay.Routes<Table>['type$not'];
+		readonly boolean: Overlay.Routes<Table>['type$boolean'];
+		readonly lambda: Overlay.Routes<Table>['type$lambda'];
 		readonly primary: {
-			readonly await: Routes<Table>['type$primary$await'];
-			readonly binary: Routes<Table>['type$primary$binary'];
-			readonly identifier: Routes<Table>['type$primary$identifier'];
-			readonly string: Routes<Table>['type$primary$string'];
-			readonly concatenatedString: Routes<Table>['type$primary$concatenatedString'];
-			readonly integer: Routes<Table>['type$primary$integer'];
-			readonly float: Routes<Table>['type$primary$float'];
-			readonly unary: Routes<Table>['type$primary$unary'];
-			readonly attribute: Routes<Table>['type$primary$attribute'];
-			readonly subscript: Routes<Table>['type$primary$subscript'];
-			readonly call: Routes<Table>['type$primary$call'];
-			readonly list: Routes<Table>['type$primary$list'];
-			readonly listComprehension: Routes<Table>['type$primary$listComprehension'];
-			readonly dictionary: Routes<Table>['type$primary$dictionary'];
-			readonly dictionaryComprehension: Routes<Table>['type$primary$dictionaryComprehension'];
-			readonly set: Routes<Table>['type$primary$set'];
-			readonly setComprehension: Routes<Table>['type$primary$setComprehension'];
-			readonly tuple: Routes<Table>['type$primary$tuple'];
-			readonly parenthesized: Routes<Table>['type$primary$parenthesized'];
-			readonly generator: Routes<Table>['type$primary$generator'];
-			readonly listSplat: Routes<Table>['type$primary$listSplat'];
+			readonly await: Overlay.Routes<Table>['type$primary$await'];
+			readonly binary: Overlay.Routes<Table>['type$primary$binary'];
+			readonly identifier: Overlay.Routes<Table>['type$primary$identifier'];
+			readonly string: Overlay.Routes<Table>['type$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Table>['type$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Table>['type$primary$integer'];
+			readonly float: Overlay.Routes<Table>['type$primary$float'];
+			readonly unary: Overlay.Routes<Table>['type$primary$unary'];
+			readonly attribute: Overlay.Routes<Table>['type$primary$attribute'];
+			readonly subscript: Overlay.Routes<Table>['type$primary$subscript'];
+			readonly call: Overlay.Routes<Table>['type$primary$call'];
+			readonly list: Overlay.Routes<Table>['type$primary$list'];
+			readonly listComprehension: Overlay.Routes<Table>['type$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Table>['type$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Table>['type$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Table>['type$primary$set'];
+			readonly setComprehension: Overlay.Routes<Table>['type$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Table>['type$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['type$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Table>['type$primary$generator'];
+			readonly listSplat: Overlay.Routes<Table>['type$primary$listSplat'];
 		};
-		readonly conditional: Routes<Table>['type$conditional'];
-		readonly named: Routes<Table>['type$named'] & { readonly identifier: Routes<Table>['type$named$identifier'] };
-		readonly as: Routes<Table>['type$as'];
-		readonly splatType: Routes<Table>['type$splatType'];
-		readonly genericType: Routes<Table>['type$genericType'];
-		readonly unionType: Routes<Table>['type$unionType'];
-		readonly constrainedType: Routes<Table>['type$constrainedType'];
-		readonly memberType: Routes<Table>['type$memberType'];
+		readonly conditional: Overlay.Routes<Table>['type$conditional'];
+		readonly named: Overlay.Routes<Table>['type$named'] & {
+			readonly identifier: Overlay.Routes<Table>['type$named$identifier'];
+		};
+		readonly as: Overlay.Routes<Table>['type$as'];
+		readonly splatType: Overlay.Routes<Table>['type$splatType'];
+		readonly genericType: Overlay.Routes<Table>['type$genericType'];
+		readonly unionType: Overlay.Routes<Table>['type$unionType'];
+		readonly constrainedType: Overlay.Routes<Table>['type$constrainedType'];
+		readonly memberType: Overlay.Routes<Table>['type$memberType'];
 	};
 	readonly simpleStatement: {
-		readonly futureImport: Routes<Table>['futureImportStatement'];
+		readonly futureImport: Overlay.Routes<Table>['futureImportStatement'];
 		readonly import: Table['buildImportStatement'];
-		readonly importFrom: Routes<Table>['importFromStatement'];
-		readonly print: Routes<Table>['printStatement'];
+		readonly importFrom: Overlay.Routes<Table>['importFromStatement'];
+		readonly print: Overlay.Routes<Table>['printStatement'];
 		readonly assert: Table['buildAssertStatement'];
-		readonly expression: Routes<Table>['expressionStatement'];
-		readonly return: Routes<Table>['returnStatement'];
-		readonly delete: Routes<Table>['deleteStatement'];
-		readonly raise: Routes<Table>['raiseStatement'];
+		readonly expression: Overlay.Routes<Table>['expressionStatement'];
+		readonly return: Overlay.Routes<Table>['returnStatement'];
+		readonly delete: Overlay.Routes<Table>['deleteStatement'];
+		readonly raise: Overlay.Routes<Table>['raiseStatement'];
 		readonly pass: typeof F.buildPassStatement;
 		readonly break: typeof F.buildBreakStatement;
 		readonly continue: typeof F.buildContinueStatement;
@@ -3438,13 +3479,13 @@ export interface Routes<Table extends AnyTable> {
 		readonly typeAlias: Table['buildTypeAliasStatement'];
 	};
 	readonly expression: {
-		readonly comparison: Routes<Table>['comparisonOperator'];
+		readonly comparison: Overlay.Routes<Table>['comparisonOperator'];
 		readonly not: Table['buildNotOperator'];
 		readonly boolean: Table['buildBooleanOperator'];
 		readonly lambda: Table['buildLambda'];
-		readonly primary: Routes<Table>['primaryExpression'];
+		readonly primary: Overlay.Routes<Table>['primaryExpression'];
 		readonly conditional: Table['buildConditionalExpression'];
-		readonly named: Routes<Table>['namedExpression'];
+		readonly named: Overlay.Routes<Table>['namedExpression'];
 		readonly as: Table['buildAsPattern'];
 	};
 }

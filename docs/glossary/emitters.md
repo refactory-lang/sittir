@@ -14527,7 +14527,7 @@ The reference to the whole namespace.
 
 ### `packages/codegen/src/emitters/ir.ts::IrNamespace::groups`
 
-The member types of each group namespace, by group key; the `Groups` interface is emitted from these.
+The members reference of each group namespace, by group key; the `Groups` interface is emitted from their types.
 
 ### `packages/codegen/src/emitters/ir.ts::emitIrModule`
 
@@ -14604,6 +14604,10 @@ The value expression of the reference.
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::type`
 
 The type expression of the reference.
+
+### `packages/codegen/src/emitters/overlays/module.ts::Ref::usesTable`
+
+Whether the type expression names the `Table` parameter. Set where the reference is made and carried up through members and spreads, so an emitted interface can tell whether its own parameter is used without reading the type back. A path reference, resolved only after every chunk is declared, is marked as naming it: it spells a `Routes<Table>` lookup unless a member answers it, and it reaches no group namespace.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::local`
 

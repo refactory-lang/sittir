@@ -2,6 +2,7 @@
 import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { isGroupConfig } from '@sittir/common/utils';
+import type * as Overlay from './groups.js';
 import type * as LooseTable from '../loose.js';
 import type * as StrictTable from '../strict.js';
 
@@ -14,12 +15,12 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildImportDeclaration>
 	>;
 	readonly importDeclaration$importSpecList: Seat<
-		ArgsOf<Routes<Table>['importSpecList']>,
+		ArgsOf<Overlay.Routes<Table>['importSpecList']>,
 		ReturnType<typeof F.buildImportDeclaration>
 	>;
 	readonly importDeclaration: Table['buildImportDeclaration'] & {
-		readonly importSpec: Routes<Table>['importDeclaration$importSpec'];
-		readonly importSpecList: Routes<Table>['importDeclaration$importSpecList'];
+		readonly importSpec: Overlay.Routes<Table>['importDeclaration$importSpec'];
+		readonly importSpecList: Overlay.Routes<Table>['importDeclaration$importSpecList'];
 	};
 	readonly sourceFile$packageClause: <
 		const V extends OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> & {
@@ -75,44 +76,44 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['sourceFile$seated']>;
 	readonly sourceFile$importDeclaration$importSpec: <
 		const V extends OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> & {
-			topLevelDeclaration: ArgsOf<Routes<Table>['importDeclaration$importSpec']>;
+			topLevelDeclaration: ArgsOf<Overlay.Routes<Table>['importDeclaration$importSpec']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> & {
-					topLevelDeclaration: ArgsOf<Routes<Table>['importDeclaration$importSpec']>;
+					topLevelDeclaration: ArgsOf<Overlay.Routes<Table>['importDeclaration$importSpec']>;
 				}
 			>,
 		options?: OptionsArg<Table['sourceFile$seated']>
 	) => ReturnType<Table['sourceFile$seated']>;
 	readonly sourceFile$importDeclaration$importSpecList: <
 		const V extends OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> & {
-			topLevelDeclaration: ArgsOf<Routes<Table>['importDeclaration$importSpecList']>;
+			topLevelDeclaration: ArgsOf<Overlay.Routes<Table>['importDeclaration$importSpecList']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> & {
-					topLevelDeclaration: ArgsOf<Routes<Table>['importDeclaration$importSpecList']>;
+					topLevelDeclaration: ArgsOf<Overlay.Routes<Table>['importDeclaration$importSpecList']>;
 				}
 			>,
 		options?: OptionsArg<Table['sourceFile$seated']>
 	) => ReturnType<Table['sourceFile$seated']>;
 	readonly sourceFile: Table['sourceFile$seated'] & {
-		readonly packageClause: Routes<Table>['sourceFile$packageClause'];
-		readonly functionDeclaration: Routes<Table>['sourceFile$functionDeclaration'];
-		readonly methodDeclaration: Routes<Table>['sourceFile$methodDeclaration'];
-		readonly importDeclaration: Routes<Table>['sourceFile$importDeclaration'] & {
-			readonly importSpec: Routes<Table>['sourceFile$importDeclaration$importSpec'];
-			readonly importSpecList: Routes<Table>['sourceFile$importDeclaration$importSpecList'];
+		readonly packageClause: Overlay.Routes<Table>['sourceFile$packageClause'];
+		readonly functionDeclaration: Overlay.Routes<Table>['sourceFile$functionDeclaration'];
+		readonly methodDeclaration: Overlay.Routes<Table>['sourceFile$methodDeclaration'];
+		readonly importDeclaration: Overlay.Routes<Table>['sourceFile$importDeclaration'] & {
+			readonly importSpec: Overlay.Routes<Table>['sourceFile$importDeclaration$importSpec'];
+			readonly importSpecList: Overlay.Routes<Table>['sourceFile$importDeclaration$importSpecList'];
 		};
 	};
 	readonly constSpec: Table['constSpec$seated'];
 	readonly constDeclaration$constSpec: Seat<
-		ArgsOf<Routes<Table>['constSpec']>,
+		ArgsOf<Overlay.Routes<Table>['constSpec']>,
 		ReturnType<typeof F.buildConstDeclaration>
 	>;
 	readonly constDeclaration$arm: Seat<
@@ -120,8 +121,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildConstDeclaration>
 	>;
 	readonly constDeclaration: Table['buildConstDeclaration'] & {
-		readonly constSpec: Routes<Table>['constDeclaration$constSpec'];
-		readonly arm: Routes<Table>['constDeclaration$arm'];
+		readonly constSpec: Overlay.Routes<Table>['constDeclaration$constSpec'];
+		readonly arm: Overlay.Routes<Table>['constDeclaration$arm'];
 	};
 	readonly varSpec$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildVarSpec']>[0], 'content'> &
@@ -134,33 +135,33 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['buildVarSpec']>
 	) => ReturnType<Table['buildVarSpec']>;
-	readonly varSpec: Table['buildVarSpec'] & { readonly arm: Routes<Table>['varSpec$arm'] };
+	readonly varSpec: Table['buildVarSpec'] & { readonly arm: Overlay.Routes<Table>['varSpec$arm'] };
 	readonly varDeclaration$varSpec: Seat<ArgsOf<Table['buildVarSpec']>, ReturnType<typeof F.buildVarDeclaration>>;
 	readonly varDeclaration$varSpecList: Seat<
 		ArgsOf<Table['buildVarSpecList']>,
 		ReturnType<typeof F.buildVarDeclaration>
 	>;
 	readonly varDeclaration$varSpec$arm: Seat<
-		ArgsOf<Routes<Table>['varSpec$arm']>,
+		ArgsOf<Overlay.Routes<Table>['varSpec$arm']>,
 		ReturnType<typeof F.buildVarDeclaration>
 	>;
 	readonly varDeclaration: Table['buildVarDeclaration'] & {
-		readonly varSpec: Routes<Table>['varDeclaration$varSpec'] & {
-			readonly arm: Routes<Table>['varDeclaration$varSpec$arm'];
+		readonly varSpec: Overlay.Routes<Table>['varDeclaration$varSpec'] & {
+			readonly arm: Overlay.Routes<Table>['varDeclaration$varSpec$arm'];
 		};
-		readonly varSpecList: Routes<Table>['varDeclaration$varSpecList'];
+		readonly varSpecList: Overlay.Routes<Table>['varDeclaration$varSpecList'];
 	};
 	readonly typeDeclarationArm: Table['typeDeclarationArm$seated'];
 	readonly typeDeclaration$typeSpec: Seat<ArgsOf<Table['buildTypeSpec']>, ReturnType<typeof F.buildTypeDeclaration>>;
 	readonly typeDeclaration$typeAlias: Seat<ArgsOf<Table['buildTypeAlias']>, ReturnType<typeof F.buildTypeDeclaration>>;
 	readonly typeDeclaration$arm: Seat<
-		ArgsOf<Routes<Table>['typeDeclarationArm']>,
+		ArgsOf<Overlay.Routes<Table>['typeDeclarationArm']>,
 		ReturnType<typeof F.buildTypeDeclaration>
 	>;
 	readonly typeDeclaration: Table['buildTypeDeclaration'] & {
-		readonly typeSpec: Routes<Table>['typeDeclaration$typeSpec'];
-		readonly typeAlias: Routes<Table>['typeDeclaration$typeAlias'];
-		readonly arm: Routes<Table>['typeDeclaration$arm'];
+		readonly typeSpec: Overlay.Routes<Table>['typeDeclaration$typeSpec'];
+		readonly typeAlias: Overlay.Routes<Table>['typeDeclaration$typeAlias'];
+		readonly arm: Overlay.Routes<Table>['typeDeclaration$arm'];
 	};
 	readonly fieldDeclarationList: Table['fieldDeclarationList$seated'];
 	readonly fieldDeclaration$arm: <
@@ -177,7 +178,9 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['fieldDeclaration$seated']>
 	) => ReturnType<Table['fieldDeclaration$seated']>;
-	readonly fieldDeclaration: Table['fieldDeclaration$seated'] & { readonly arm: Routes<Table>['fieldDeclaration$arm'] };
+	readonly fieldDeclaration: Table['fieldDeclaration$seated'] & {
+		readonly arm: Overlay.Routes<Table>['fieldDeclaration$arm'];
+	};
 	readonly interfaceType: Table['interfaceType$seated'];
 	readonly statementListGroup$semi: <
 		const V extends OmitEach<ArgsOf<Table['buildStatementListGroup']>[0], 'sourceFileText'>
@@ -192,8 +195,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildStatementListGroup']>
 	) => ReturnType<Table['buildStatementListGroup']>;
 	readonly statementListGroup: {
-		readonly semi: Routes<Table>['statementListGroup$semi'];
-		readonly null: Routes<Table>['statementListGroup$null'];
+		readonly semi: Overlay.Routes<Table>['statementListGroup$semi'];
+		readonly null: Overlay.Routes<Table>['statementListGroup$null'];
 	};
 	readonly statementListArm$statements: <
 		const V extends OmitEach<ArgsOf<Table['buildStatementListArm']>[0], 'statements'> & {
@@ -223,28 +226,28 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildStatementListArm']>;
 	readonly statementListArm$statementListGroup$semi: <
 		const V extends OmitEach<ArgsOf<Table['buildStatementListArm']>[0], 'statementListGroup'> & {
-			statementListGroup: ArgsOf<Routes<Table>['statementListGroup$semi']>;
+			statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$semi']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildStatementListArm']>[0], 'statementListGroup'> & {
-					statementListGroup: ArgsOf<Routes<Table>['statementListGroup$semi']>;
+					statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$semi']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildStatementListArm']>
 	) => ReturnType<Table['buildStatementListArm']>;
 	readonly statementListArm$statementListGroup$null: <
 		const V extends OmitEach<ArgsOf<Table['buildStatementListArm']>[0], 'statementListGroup'> & {
-			statementListGroup: ArgsOf<Routes<Table>['statementListGroup$null']>;
+			statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$null']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildStatementListArm']>[0], 'statementListGroup'> & {
-					statementListGroup: ArgsOf<Routes<Table>['statementListGroup$null']>;
+					statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$null']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildStatementListArm']>
@@ -264,54 +267,59 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildStatementListArm']>
 	) => ReturnType<Table['buildStatementListArm']>;
 	readonly statementListArm$statementsstatementListGroup: <
-		const V extends OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> &
+		const V extends OmitEach<
+			ArgsOf<Overlay.Routes<Table>['statementListArm$statements$applied']>[0],
+			'statementListGroup'
+		> &
 			ConfigObject<ArgsOf<Table['buildStatementListGroup']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> &
+				OmitEach<ArgsOf<Overlay.Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> &
 					ConfigObject<ArgsOf<Table['buildStatementListGroup']>[0]>
 			>,
-		options?: OptionsArg<Routes<Table>['statementListArm$statements$applied']>
-	) => ReturnType<Routes<Table>['statementListArm$statements$applied']>;
+		options?: OptionsArg<Overlay.Routes<Table>['statementListArm$statements$applied']>
+	) => ReturnType<Overlay.Routes<Table>['statementListArm$statements$applied']>;
 	readonly statementListArm$statementsstatementListGroup$semi: <
-		const V extends OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> & {
-			statementListGroup: ArgsOf<Routes<Table>['statementListGroup$semi']>;
-		}
+		const V extends OmitEach<
+			ArgsOf<Overlay.Routes<Table>['statementListArm$statements$applied']>[0],
+			'statementListGroup'
+		> & { statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$semi']> }
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> & {
-					statementListGroup: ArgsOf<Routes<Table>['statementListGroup$semi']>;
+				OmitEach<ArgsOf<Overlay.Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> & {
+					statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$semi']>;
 				}
 			>,
-		options?: OptionsArg<Routes<Table>['statementListArm$statements$applied']>
-	) => ReturnType<Routes<Table>['statementListArm$statements$applied']>;
+		options?: OptionsArg<Overlay.Routes<Table>['statementListArm$statements$applied']>
+	) => ReturnType<Overlay.Routes<Table>['statementListArm$statements$applied']>;
 	readonly statementListArm$statementsstatementListGroup$null: <
-		const V extends OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> & {
-			statementListGroup: ArgsOf<Routes<Table>['statementListGroup$null']>;
-		}
+		const V extends OmitEach<
+			ArgsOf<Overlay.Routes<Table>['statementListArm$statements$applied']>[0],
+			'statementListGroup'
+		> & { statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$null']> }
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> & {
-					statementListGroup: ArgsOf<Routes<Table>['statementListGroup$null']>;
+				OmitEach<ArgsOf<Overlay.Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> & {
+					statementListGroup: ArgsOf<Overlay.Routes<Table>['statementListGroup$null']>;
 				}
 			>,
-		options?: OptionsArg<Routes<Table>['statementListArm$statements$applied']>
-	) => ReturnType<Routes<Table>['statementListArm$statements$applied']>;
+		options?: OptionsArg<Overlay.Routes<Table>['statementListArm$statements$applied']>
+	) => ReturnType<Overlay.Routes<Table>['statementListArm$statements$applied']>;
 	readonly statementListArm: {
-		readonly statements: Routes<Table>['statementListArm$statements'] & {
-			readonly statementListGroup: Routes<Table>['statementListArm$statementsstatementListGroup'];
-			readonly statementListGroup$semi: Routes<Table>['statementListArm$statementsstatementListGroup$semi'];
-			readonly statementListGroup$null: Routes<Table>['statementListArm$statementsstatementListGroup$null'];
+		readonly statements: Overlay.Routes<Table>['statementListArm$statements'] & {
+			readonly statementListGroup: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup'];
+			readonly statementListGroup$semi: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$semi'];
+			readonly statementListGroup$null: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$null'];
 		};
-		readonly statementListGroup: Routes<Table>['statementListArm$statementListGroup'] & {
-			readonly semi: Routes<Table>['statementListArm$statementListGroup$semi'];
-			readonly null: Routes<Table>['statementListArm$statementListGroup$null'];
+		readonly statementListGroup: Overlay.Routes<Table>['statementListArm$statementListGroup'] & {
+			readonly semi: Overlay.Routes<Table>['statementListArm$statementListGroup$semi'];
+			readonly null: Overlay.Routes<Table>['statementListArm$statementListGroup$null'];
 		};
 	};
 	readonly statementList$arm: Seat<ArgsOf<Table['buildStatementListArm']>, ReturnType<typeof F.buildStatementList>>;
@@ -321,56 +329,56 @@ export interface Routes<Table extends AnyTable> {
 	>;
 	readonly statementList$arm$statements: Seat<
 		ArgsOf<
-			Routes<Table>['statementListArm$statements'] & {
-				readonly statementListGroup: Routes<Table>['statementListArm$statementsstatementListGroup'];
-				readonly statementListGroup$semi: Routes<Table>['statementListArm$statementsstatementListGroup$semi'];
-				readonly statementListGroup$null: Routes<Table>['statementListArm$statementsstatementListGroup$null'];
+			Overlay.Routes<Table>['statementListArm$statements'] & {
+				readonly statementListGroup: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup'];
+				readonly statementListGroup$semi: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$semi'];
+				readonly statementListGroup$null: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$null'];
 			}
 		>,
 		ReturnType<typeof F.buildStatementList>
 	>;
 	readonly statementList$arm$statementListGroup: Seat<
 		ArgsOf<
-			Routes<Table>['statementListArm$statementListGroup'] & {
-				readonly semi: Routes<Table>['statementListArm$statementListGroup$semi'];
-				readonly null: Routes<Table>['statementListArm$statementListGroup$null'];
+			Overlay.Routes<Table>['statementListArm$statementListGroup'] & {
+				readonly semi: Overlay.Routes<Table>['statementListArm$statementListGroup$semi'];
+				readonly null: Overlay.Routes<Table>['statementListArm$statementListGroup$null'];
 			}
 		>,
 		ReturnType<typeof F.buildStatementList>
 	>;
 	readonly statementList$arm$statementListGroup$semi: Seat<
-		ArgsOf<Routes<Table>['statementListArm$statementListGroup$semi']>,
+		ArgsOf<Overlay.Routes<Table>['statementListArm$statementListGroup$semi']>,
 		ReturnType<typeof F.buildStatementList>
 	>;
 	readonly statementList$arm$statementListGroup$null: Seat<
-		ArgsOf<Routes<Table>['statementListArm$statementListGroup$null']>,
+		ArgsOf<Overlay.Routes<Table>['statementListArm$statementListGroup$null']>,
 		ReturnType<typeof F.buildStatementList>
 	>;
 	readonly statementList$arm$statements$statementListGroup: Seat<
-		ArgsOf<Routes<Table>['statementListArm$statementsstatementListGroup']>,
+		ArgsOf<Overlay.Routes<Table>['statementListArm$statementsstatementListGroup']>,
 		ReturnType<typeof F.buildStatementList>
 	>;
 	readonly statementList$arm$statements$statementListGroup$semi: Seat<
-		ArgsOf<Routes<Table>['statementListArm$statementsstatementListGroup$semi']>,
+		ArgsOf<Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$semi']>,
 		ReturnType<typeof F.buildStatementList>
 	>;
 	readonly statementList$arm$statements$statementListGroup$null: Seat<
-		ArgsOf<Routes<Table>['statementListArm$statementsstatementListGroup$null']>,
+		ArgsOf<Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$null']>,
 		ReturnType<typeof F.buildStatementList>
 	>;
 	readonly statementList: Table['buildStatementList'] & {
-		readonly arm: Routes<Table>['statementList$arm'] & {
-			readonly statements: Routes<Table>['statementList$arm$statements'] & {
-				readonly statementListGroup: Routes<Table>['statementList$arm$statements$statementListGroup'];
-				readonly statementListGroup$semi: Routes<Table>['statementList$arm$statements$statementListGroup$semi'];
-				readonly statementListGroup$null: Routes<Table>['statementList$arm$statements$statementListGroup$null'];
+		readonly arm: Overlay.Routes<Table>['statementList$arm'] & {
+			readonly statements: Overlay.Routes<Table>['statementList$arm$statements'] & {
+				readonly statementListGroup: Overlay.Routes<Table>['statementList$arm$statements$statementListGroup'];
+				readonly statementListGroup$semi: Overlay.Routes<Table>['statementList$arm$statements$statementListGroup$semi'];
+				readonly statementListGroup$null: Overlay.Routes<Table>['statementList$arm$statements$statementListGroup$null'];
 			};
-			readonly statementListGroup: Routes<Table>['statementList$arm$statementListGroup'] & {
-				readonly semi: Routes<Table>['statementList$arm$statementListGroup$semi'];
-				readonly null: Routes<Table>['statementList$arm$statementListGroup$null'];
+			readonly statementListGroup: Overlay.Routes<Table>['statementList$arm$statementListGroup'] & {
+				readonly semi: Overlay.Routes<Table>['statementList$arm$statementListGroup$semi'];
+				readonly null: Overlay.Routes<Table>['statementList$arm$statementListGroup$null'];
 			};
 		};
-		readonly emptyLabeledStatement: Routes<Table>['statementList$emptyLabeledStatement'];
+		readonly emptyLabeledStatement: Overlay.Routes<Table>['statementList$emptyLabeledStatement'];
 	};
 	readonly receiveStatementGroup$eq: <
 		const V extends OmitEach<ArgsOf<Table['buildReceiveStatementGroup']>[0], 'operator'>
@@ -385,8 +393,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildReceiveStatementGroup']>
 	) => ReturnType<Table['buildReceiveStatementGroup']>;
 	readonly receiveStatementGroup: {
-		readonly eq: Routes<Table>['receiveStatementGroup$eq'];
-		readonly colonEq: Routes<Table>['receiveStatementGroup$colonEq'];
+		readonly eq: Overlay.Routes<Table>['receiveStatementGroup$eq'];
+		readonly colonEq: Overlay.Routes<Table>['receiveStatementGroup$colonEq'];
 	};
 	readonly receiveStatement$group: <
 		const V extends OmitEach<ArgsOf<Table['buildReceiveStatement']>[0], 'receiveStatementGroup'> &
@@ -402,36 +410,36 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildReceiveStatement']>;
 	readonly receiveStatement$group$eq: <
 		const V extends OmitEach<ArgsOf<Table['buildReceiveStatement']>[0], 'receiveStatementGroup'> & {
-			receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$eq']>;
+			receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$eq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildReceiveStatement']>[0], 'receiveStatementGroup'> & {
-					receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$eq']>;
+					receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$eq']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildReceiveStatement']>
 	) => ReturnType<Table['buildReceiveStatement']>;
 	readonly receiveStatement$group$colonEq: <
 		const V extends OmitEach<ArgsOf<Table['buildReceiveStatement']>[0], 'receiveStatementGroup'> & {
-			receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$colonEq']>;
+			receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$colonEq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildReceiveStatement']>[0], 'receiveStatementGroup'> & {
-					receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$colonEq']>;
+					receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$colonEq']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildReceiveStatement']>
 	) => ReturnType<Table['buildReceiveStatement']>;
 	readonly receiveStatement: Table['buildReceiveStatement'] & {
-		readonly group: Routes<Table>['receiveStatement$group'] & {
-			readonly eq: Routes<Table>['receiveStatement$group$eq'];
-			readonly colonEq: Routes<Table>['receiveStatement$group$colonEq'];
+		readonly group: Overlay.Routes<Table>['receiveStatement$group'] & {
+			readonly eq: Overlay.Routes<Table>['receiveStatement$group$eq'];
+			readonly colonEq: Overlay.Routes<Table>['receiveStatement$group$colonEq'];
 		};
 	};
 	readonly rangeClause$receiveStatementGroup: <
@@ -448,36 +456,36 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRangeClause']>;
 	readonly rangeClause$receiveStatementGroup$eq: <
 		const V extends OmitEach<ArgsOf<Table['buildRangeClause']>[0], 'receiveStatementGroup'> & {
-			receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$eq']>;
+			receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$eq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRangeClause']>[0], 'receiveStatementGroup'> & {
-					receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$eq']>;
+					receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$eq']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRangeClause']>
 	) => ReturnType<Table['buildRangeClause']>;
 	readonly rangeClause$receiveStatementGroup$colonEq: <
 		const V extends OmitEach<ArgsOf<Table['buildRangeClause']>[0], 'receiveStatementGroup'> & {
-			receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$colonEq']>;
+			receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$colonEq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRangeClause']>[0], 'receiveStatementGroup'> & {
-					receiveStatementGroup: ArgsOf<Routes<Table>['receiveStatementGroup$colonEq']>;
+					receiveStatementGroup: ArgsOf<Overlay.Routes<Table>['receiveStatementGroup$colonEq']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRangeClause']>
 	) => ReturnType<Table['buildRangeClause']>;
 	readonly rangeClause: Table['buildRangeClause'] & {
-		readonly receiveStatementGroup: Routes<Table>['rangeClause$receiveStatementGroup'] & {
-			readonly eq: Routes<Table>['rangeClause$receiveStatementGroup$eq'];
-			readonly colonEq: Routes<Table>['rangeClause$receiveStatementGroup$colonEq'];
+		readonly receiveStatementGroup: Overlay.Routes<Table>['rangeClause$receiveStatementGroup'] & {
+			readonly eq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$eq'];
+			readonly colonEq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$colonEq'];
 		};
 	};
 	readonly forStatement$forClause: <
@@ -505,9 +513,9 @@ export interface Routes<Table extends AnyTable> {
 	readonly forStatement$rangeClause$receiveStatementGroup: <
 		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & {
 			content: ArgsOf<
-				Routes<Table>['rangeClause$receiveStatementGroup'] & {
-					readonly eq: Routes<Table>['rangeClause$receiveStatementGroup$eq'];
-					readonly colonEq: Routes<Table>['rangeClause$receiveStatementGroup$colonEq'];
+				Overlay.Routes<Table>['rangeClause$receiveStatementGroup'] & {
+					readonly eq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$eq'];
+					readonly colonEq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$colonEq'];
 				}
 			>;
 		}
@@ -517,9 +525,9 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & {
 					content: ArgsOf<
-						Routes<Table>['rangeClause$receiveStatementGroup'] & {
-							readonly eq: Routes<Table>['rangeClause$receiveStatementGroup$eq'];
-							readonly colonEq: Routes<Table>['rangeClause$receiveStatementGroup$colonEq'];
+						Overlay.Routes<Table>['rangeClause$receiveStatementGroup'] & {
+							readonly eq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$eq'];
+							readonly colonEq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$colonEq'];
 						}
 					>;
 				}
@@ -528,38 +536,38 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildForStatement']>;
 	readonly forStatement$rangeClause$receiveStatementGroup$eq: <
 		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['rangeClause$receiveStatementGroup$eq']>;
+			content: ArgsOf<Overlay.Routes<Table>['rangeClause$receiveStatementGroup$eq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['rangeClause$receiveStatementGroup$eq']>;
+					content: ArgsOf<Overlay.Routes<Table>['rangeClause$receiveStatementGroup$eq']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildForStatement']>
 	) => ReturnType<Table['buildForStatement']>;
 	readonly forStatement$rangeClause$receiveStatementGroup$colonEq: <
 		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['rangeClause$receiveStatementGroup$colonEq']>;
+			content: ArgsOf<Overlay.Routes<Table>['rangeClause$receiveStatementGroup$colonEq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['rangeClause$receiveStatementGroup$colonEq']>;
+					content: ArgsOf<Overlay.Routes<Table>['rangeClause$receiveStatementGroup$colonEq']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildForStatement']>
 	) => ReturnType<Table['buildForStatement']>;
 	readonly forStatement: Table['buildForStatement'] & {
-		readonly forClause: Routes<Table>['forStatement$forClause'];
-		readonly rangeClause: Routes<Table>['forStatement$rangeClause'] & {
-			readonly receiveStatementGroup: Routes<Table>['forStatement$rangeClause$receiveStatementGroup'] & {
-				readonly eq: Routes<Table>['forStatement$rangeClause$receiveStatementGroup$eq'];
-				readonly colonEq: Routes<Table>['forStatement$rangeClause$receiveStatementGroup$colonEq'];
+		readonly forClause: Overlay.Routes<Table>['forStatement$forClause'];
+		readonly rangeClause: Overlay.Routes<Table>['forStatement$rangeClause'] & {
+			readonly receiveStatementGroup: Overlay.Routes<Table>['forStatement$rangeClause$receiveStatementGroup'] & {
+				readonly eq: Overlay.Routes<Table>['forStatement$rangeClause$receiveStatementGroup$eq'];
+				readonly colonEq: Overlay.Routes<Table>['forStatement$rangeClause$receiveStatementGroup$colonEq'];
 			};
 		};
 	};
@@ -572,8 +580,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildCallExpression>
 	>;
 	readonly callExpression: Table['buildCallExpression'] & {
-		readonly arm1: Routes<Table>['callExpression$arm1'];
-		readonly arm2: Routes<Table>['callExpression$arm2'];
+		readonly arm1: Overlay.Routes<Table>['callExpression$arm1'];
+		readonly arm2: Overlay.Routes<Table>['callExpression$arm2'];
 	};
 	readonly specialArgumentList: Table['specialArgumentList$seated'];
 	readonly sliceExpression: Table['sliceExpression$seated'];
@@ -583,7 +591,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildLiteralElement>
 	>;
 	readonly literalElement: Table['buildLiteralElement'] & {
-		readonly literalValue: Routes<Table>['literalElement$literalValue'];
+		readonly literalValue: Overlay.Routes<Table>['literalElement$literalValue'];
 	};
 	readonly channelType: {
 		readonly bidirectional: Table['buildChannelTypeBidirectional'];
@@ -639,11 +647,11 @@ export interface Routes<Table extends AnyTable> {
 		readonly qualified: Table['buildQualifiedType'];
 		readonly pointer: Table['buildPointerType'];
 		readonly struct: Table['buildStructType'];
-		readonly interface: Routes<Table>['interfaceType'];
+		readonly interface: Overlay.Routes<Table>['interfaceType'];
 		readonly array: Table['buildArrayType'];
 		readonly slice: Table['buildSliceType'];
 		readonly map: Table['buildMapType'];
-		readonly channel: Routes<Table>['channelType'];
+		readonly channel: Overlay.Routes<Table>['channelType'];
 		readonly function: Table['buildFunctionType'];
 		readonly negated: Table['buildNegatedType'];
 	};
@@ -651,7 +659,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm1: Table['buildFloatLiteralArm1'];
 		readonly arm2: typeof F.buildFloatLiteralArm2;
 		readonly arm3: typeof F.buildFloatLiteralArm3;
-		readonly arm4: Routes<Table>['floatLiteralArm4'];
+		readonly arm4: Overlay.Routes<Table>['floatLiteralArm4'];
 	};
 	readonly imaginaryLiteral: typeof F.buildImaginaryLiteralArm1 & {
 		readonly arm1: typeof F.buildImaginaryLiteralArm1;
@@ -662,14 +670,14 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm6: typeof F.buildImaginaryLiteralArm6;
 		readonly arm7: typeof F.buildImaginaryLiteralArm7;
 		readonly arm8: typeof F.buildImaginaryLiteralArm8;
-		readonly arm9: Routes<Table>['imaginaryLiteralArm9'];
+		readonly arm9: Overlay.Routes<Table>['imaginaryLiteralArm9'];
 	};
 	readonly runeLiteral: typeof F.buildRuneLiteralArm1 & {
 		readonly arm1: typeof F.buildRuneLiteralArm1;
-		readonly arm2: Routes<Table>['runeLiteralArm2'];
+		readonly arm2: Overlay.Routes<Table>['runeLiteralArm2'];
 	};
 	readonly type: {
-		readonly simple: Routes<Table>['simpleType'];
+		readonly simple: Overlay.Routes<Table>['simpleType'];
 		readonly parenthesized: Table['buildParenthesizedType'];
 	};
 }

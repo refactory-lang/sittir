@@ -197,6 +197,8 @@ describe('the builder table wiring', () => {
 
 		expect(wiring).toContain("import * as F from '../raw.js';");
 		expect(wiring).toContain("import * as K from './routes.js';");
+		expect(combinators).toContain("import type * as Overlay from './groups.js';");
+		expect(combinators).toContain("readonly doc: Overlay.Routes<Table>['comment$doc'];");
 		expect(wiring).toContain('export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {');
 
 		expect(combinators).toContain(

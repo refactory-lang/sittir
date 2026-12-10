@@ -2,6 +2,7 @@
 import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { isGroupConfig } from '@sittir/common/utils';
+import type * as Overlay from './groups.js';
 import type * as LooseTable from '../loose.js';
 import type * as StrictTable from '../strict.js';
 
@@ -23,8 +24,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildCheckedStatement']>
 	) => ReturnType<Table['buildCheckedStatement']>;
 	readonly checkedStatement: Table['buildCheckedStatement'] & {
-		readonly checked: Routes<Table>['checkedStatement$checked'];
-		readonly unchecked: Routes<Table>['checkedStatement$unchecked'];
+		readonly checked: Overlay.Routes<Table>['checkedStatement$checked'];
+		readonly unchecked: Overlay.Routes<Table>['checkedStatement$unchecked'];
 	};
 	readonly forStatement: Table['forStatement$seated'];
 	readonly yieldStatement: Table['yieldStatement$seated'];
@@ -41,7 +42,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildUsingStatement']>
 	) => ReturnType<Table['buildUsingStatement']>;
 	readonly usingStatement: Table['buildUsingStatement'] & {
-		readonly usingVariableDeclaration: Routes<Table>['usingStatement$usingVariableDeclaration'];
+		readonly usingVariableDeclaration: Overlay.Routes<Table>['usingStatement$usingVariableDeclaration'];
 	};
 	readonly foreachStatement$initializerArm: <
 		const V extends OmitEach<ArgsOf<Table['buildForeachStatement']>[0], 'content'> &
@@ -56,7 +57,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildForeachStatement']>
 	) => ReturnType<Table['buildForeachStatement']>;
 	readonly foreachStatement: Table['buildForeachStatement'] & {
-		readonly initializerArm: Routes<Table>['foreachStatement$initializerArm'];
+		readonly initializerArm: Overlay.Routes<Table>['foreachStatement$initializerArm'];
 	};
 	readonly gotoStatement$case: <const V extends OmitEach<ArgsOf<Table['buildGotoStatement']>[0], 'operator'>>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildGotoStatement']>[0], 'operator'>>,
@@ -67,8 +68,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildGotoStatement']>
 	) => ReturnType<Table['buildGotoStatement']>;
 	readonly gotoStatement: Table['buildGotoStatement'] & {
-		readonly case: Routes<Table>['gotoStatement$case'];
-		readonly default: Routes<Table>['gotoStatement$default'];
+		readonly case: Overlay.Routes<Table>['gotoStatement$case'];
+		readonly default: Overlay.Routes<Table>['gotoStatement$default'];
 	};
 	readonly localFunctionStatement: Table['localFunctionStatement$seated'];
 	readonly usingDirective$alias: <
@@ -83,7 +84,9 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['buildUsingDirective']>
 	) => ReturnType<Table['buildUsingDirective']>;
-	readonly usingDirective: Table['buildUsingDirective'] & { readonly alias: Routes<Table>['usingDirective$alias'] };
+	readonly usingDirective: Table['buildUsingDirective'] & {
+		readonly alias: Overlay.Routes<Table>['usingDirective$alias'];
+	};
 	readonly globalAttribute$assembly: <const V extends OmitEach<ArgsOf<Table['globalAttribute$seated']>[0], 'operator'>>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['globalAttribute$seated']>[0], 'operator'>>,
 		options?: OptionsArg<Table['globalAttribute$seated']>
@@ -93,8 +96,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['globalAttribute$seated']>
 	) => ReturnType<Table['globalAttribute$seated']>;
 	readonly globalAttribute: Table['globalAttribute$seated'] & {
-		readonly assembly: Routes<Table>['globalAttribute$assembly'];
-		readonly module: Routes<Table>['globalAttribute$module'];
+		readonly assembly: Overlay.Routes<Table>['globalAttribute$assembly'];
+		readonly module: Overlay.Routes<Table>['globalAttribute$module'];
 	};
 	readonly attributeArgumentArm$colon: <
 		const V extends OmitEach<ArgsOf<Table['buildAttributeArgumentArm']>[0], 'operator'>
@@ -109,8 +112,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildAttributeArgumentArm']>
 	) => ReturnType<Table['buildAttributeArgumentArm']>;
 	readonly attributeArgumentArm: {
-		readonly colon: Routes<Table>['attributeArgumentArm$colon'];
-		readonly eq: Routes<Table>['attributeArgumentArm$eq'];
+		readonly colon: Overlay.Routes<Table>['attributeArgumentArm$colon'];
+		readonly eq: Overlay.Routes<Table>['attributeArgumentArm$eq'];
 	};
 	readonly attributeArgument$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildAttributeArgument']>[0], 'attributeArgumentArm'> &
@@ -126,36 +129,36 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildAttributeArgument']>;
 	readonly attributeArgument$arm$colon: <
 		const V extends OmitEach<ArgsOf<Table['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-			attributeArgumentArm: ArgsOf<Routes<Table>['attributeArgumentArm$colon']>;
+			attributeArgumentArm: ArgsOf<Overlay.Routes<Table>['attributeArgumentArm$colon']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-					attributeArgumentArm: ArgsOf<Routes<Table>['attributeArgumentArm$colon']>;
+					attributeArgumentArm: ArgsOf<Overlay.Routes<Table>['attributeArgumentArm$colon']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildAttributeArgument']>
 	) => ReturnType<Table['buildAttributeArgument']>;
 	readonly attributeArgument$arm$eq: <
 		const V extends OmitEach<ArgsOf<Table['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-			attributeArgumentArm: ArgsOf<Routes<Table>['attributeArgumentArm$eq']>;
+			attributeArgumentArm: ArgsOf<Overlay.Routes<Table>['attributeArgumentArm$eq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-					attributeArgumentArm: ArgsOf<Routes<Table>['attributeArgumentArm$eq']>;
+					attributeArgumentArm: ArgsOf<Overlay.Routes<Table>['attributeArgumentArm$eq']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildAttributeArgument']>
 	) => ReturnType<Table['buildAttributeArgument']>;
 	readonly attributeArgument: Table['buildAttributeArgument'] & {
-		readonly arm: Routes<Table>['attributeArgument$arm'] & {
-			readonly colon: Routes<Table>['attributeArgument$arm$colon'];
-			readonly eq: Routes<Table>['attributeArgument$arm$eq'];
+		readonly arm: Overlay.Routes<Table>['attributeArgument$arm'] & {
+			readonly colon: Overlay.Routes<Table>['attributeArgument$arm$colon'];
+			readonly eq: Overlay.Routes<Table>['attributeArgument$arm$eq'];
 		};
 	};
 	readonly attributeList: Table['attributeList$seated'];
@@ -200,31 +203,31 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildRecordDeclaration']>
 	) => ReturnType<Table['buildRecordDeclaration']>;
 	readonly recordDeclaration$classnames: <
-		const V extends OmitEach<ArgsOf<Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> & {
+		const V extends OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> & {
 			recordBase: ArgsOf<Table['buildRecordBaseNames']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> & {
+				OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> & {
 					recordBase: ArgsOf<Table['buildRecordBaseNames']>;
 				}
 			>,
-		options?: OptionsArg<Routes<Table>['recordDeclaration$class$applied']>
-	) => ReturnType<Routes<Table>['recordDeclaration$class$applied']>;
+		options?: OptionsArg<Overlay.Routes<Table>['recordDeclaration$class$applied']>
+	) => ReturnType<Overlay.Routes<Table>['recordDeclaration$class$applied']>;
 	readonly recordDeclaration$classprimaryConstructor: <
-		const V extends OmitEach<ArgsOf<Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> &
+		const V extends OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> &
 			ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> &
+				OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> &
 					ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 			>,
-		options?: OptionsArg<Routes<Table>['recordDeclaration$class$applied']>
-	) => ReturnType<Routes<Table>['recordDeclaration$class$applied']>;
+		options?: OptionsArg<Overlay.Routes<Table>['recordDeclaration$class$applied']>
+	) => ReturnType<Overlay.Routes<Table>['recordDeclaration$class$applied']>;
 	readonly recordDeclaration$struct$applied: <
 		const V extends OmitEach<ArgsOf<Table['buildRecordDeclaration']>[0], 'operator'>
 	>(
@@ -232,42 +235,42 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildRecordDeclaration']>
 	) => ReturnType<Table['buildRecordDeclaration']>;
 	readonly recordDeclaration$structnames: <
-		const V extends OmitEach<ArgsOf<Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> & {
+		const V extends OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> & {
 			recordBase: ArgsOf<Table['buildRecordBaseNames']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> & {
+				OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> & {
 					recordBase: ArgsOf<Table['buildRecordBaseNames']>;
 				}
 			>,
-		options?: OptionsArg<Routes<Table>['recordDeclaration$struct$applied']>
-	) => ReturnType<Routes<Table>['recordDeclaration$struct$applied']>;
+		options?: OptionsArg<Overlay.Routes<Table>['recordDeclaration$struct$applied']>
+	) => ReturnType<Overlay.Routes<Table>['recordDeclaration$struct$applied']>;
 	readonly recordDeclaration$structprimaryConstructor: <
-		const V extends OmitEach<ArgsOf<Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
+		const V extends OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
 			ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
+				OmitEach<ArgsOf<Overlay.Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
 					ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 			>,
-		options?: OptionsArg<Routes<Table>['recordDeclaration$struct$applied']>
-	) => ReturnType<Routes<Table>['recordDeclaration$struct$applied']>;
+		options?: OptionsArg<Overlay.Routes<Table>['recordDeclaration$struct$applied']>
+	) => ReturnType<Overlay.Routes<Table>['recordDeclaration$struct$applied']>;
 	readonly recordDeclaration: Table['buildRecordDeclaration'] & {
-		readonly class: Routes<Table>['recordDeclaration$class'] & {
-			readonly names: Routes<Table>['recordDeclaration$classnames'];
-			readonly primaryConstructor: Routes<Table>['recordDeclaration$classprimaryConstructor'];
+		readonly class: Overlay.Routes<Table>['recordDeclaration$class'] & {
+			readonly names: Overlay.Routes<Table>['recordDeclaration$classnames'];
+			readonly primaryConstructor: Overlay.Routes<Table>['recordDeclaration$classprimaryConstructor'];
 		};
-		readonly struct: Routes<Table>['recordDeclaration$struct'] & {
-			readonly names: Routes<Table>['recordDeclaration$structnames'];
-			readonly primaryConstructor: Routes<Table>['recordDeclaration$structprimaryConstructor'];
+		readonly struct: Overlay.Routes<Table>['recordDeclaration$struct'] & {
+			readonly names: Overlay.Routes<Table>['recordDeclaration$structnames'];
+			readonly primaryConstructor: Overlay.Routes<Table>['recordDeclaration$structprimaryConstructor'];
 		};
-		readonly names: Routes<Table>['recordDeclaration$names'];
-		readonly primaryConstructor: Routes<Table>['recordDeclaration$primaryConstructor'];
+		readonly names: Overlay.Routes<Table>['recordDeclaration$names'];
+		readonly primaryConstructor: Overlay.Routes<Table>['recordDeclaration$primaryConstructor'];
 	};
 	readonly typeParameter$in: <const V extends OmitEach<ArgsOf<Table['buildTypeParameter']>[0], 'operator'>>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTypeParameter']>[0], 'operator'>>,
@@ -278,8 +281,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildTypeParameter']>
 	) => ReturnType<Table['buildTypeParameter']>;
 	readonly typeParameter: Table['buildTypeParameter'] & {
-		readonly in: Routes<Table>['typeParameter$in'];
-		readonly out: Routes<Table>['typeParameter$out'];
+		readonly in: Overlay.Routes<Table>['typeParameter$in'];
+		readonly out: Overlay.Routes<Table>['typeParameter$out'];
 	};
 	readonly operatorDeclaration: Table['operatorDeclaration$seated'];
 	readonly conversionOperatorDeclaration$implicit: <
@@ -295,8 +298,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['conversionOperatorDeclaration$seated']>
 	) => ReturnType<Table['conversionOperatorDeclaration$seated']>;
 	readonly conversionOperatorDeclaration: Table['conversionOperatorDeclaration$seated'] & {
-		readonly implicit: Routes<Table>['conversionOperatorDeclaration$implicit'];
-		readonly explicit: Routes<Table>['conversionOperatorDeclaration$explicit'];
+		readonly implicit: Overlay.Routes<Table>['conversionOperatorDeclaration$implicit'];
+		readonly explicit: Overlay.Routes<Table>['conversionOperatorDeclaration$explicit'];
 	};
 	readonly constructorDeclaration: Table['constructorDeclaration$seated'];
 	readonly destructorDeclaration: Table['destructorDeclaration$seated'];
@@ -317,7 +320,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildPropertyDeclaration']>
 	) => ReturnType<Table['buildPropertyDeclaration']>;
 	readonly propertyDeclaration: Table['buildPropertyDeclaration'] & {
-		readonly arm: Routes<Table>['propertyDeclaration$arm'];
+		readonly arm: Overlay.Routes<Table>['propertyDeclaration$arm'];
 	};
 	readonly constructorInitializer$base: <
 		const V extends OmitEach<ArgsOf<Table['buildConstructorInitializer']>[0], 'operator'>
@@ -332,8 +335,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildConstructorInitializer']>
 	) => ReturnType<Table['buildConstructorInitializer']>;
 	readonly constructorInitializer: Table['buildConstructorInitializer'] & {
-		readonly base: Routes<Table>['constructorInitializer$base'];
-		readonly this: Routes<Table>['constructorInitializer$this'];
+		readonly base: Overlay.Routes<Table>['constructorInitializer$base'];
+		readonly this: Overlay.Routes<Table>['constructorInitializer$this'];
 	};
 	readonly argument$declarationExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildArgument']>[0], 'content'> & {
@@ -350,7 +353,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildArgument']>
 	) => ReturnType<Table['buildArgument']>;
 	readonly argument: Table['buildArgument'] & {
-		readonly declarationExpression: Routes<Table>['argument$declarationExpression'];
+		readonly declarationExpression: Overlay.Routes<Table>['argument$declarationExpression'];
 	};
 	readonly variableDeclarator$tuplePattern: <
 		const V extends OmitEach<ArgsOf<Table['buildVariableDeclarator']>[0], 'content'> & {
@@ -367,7 +370,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildVariableDeclarator']>
 	) => ReturnType<Table['buildVariableDeclarator']>;
 	readonly variableDeclarator: Table['buildVariableDeclarator'] & {
-		readonly tuplePattern: Routes<Table>['variableDeclarator$tuplePattern'];
+		readonly tuplePattern: Overlay.Routes<Table>['variableDeclarator$tuplePattern'];
 	};
 	readonly callingConvention$managed: (
 		options?: OptionsArg<Table['buildCallingConvention']>
@@ -377,8 +380,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildCallingConvention>
 	>;
 	readonly callingConvention: Table['buildCallingConvention'] & {
-		readonly managed: Routes<Table>['callingConvention$managed'];
-		readonly arm: Routes<Table>['callingConvention$arm'];
+		readonly managed: Overlay.Routes<Table>['callingConvention$managed'];
+		readonly arm: Overlay.Routes<Table>['callingConvention$arm'];
 	};
 	readonly functionPointerParameter$ref: <
 		const V extends OmitEach<ArgsOf<Table['buildFunctionPointerParameter']>[0], 'operator'>
@@ -399,9 +402,9 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildFunctionPointerParameter']>
 	) => ReturnType<Table['buildFunctionPointerParameter']>;
 	readonly functionPointerParameter: Table['buildFunctionPointerParameter'] & {
-		readonly ref: Routes<Table>['functionPointerParameter$ref'];
-		readonly out: Routes<Table>['functionPointerParameter$out'];
-		readonly in: Routes<Table>['functionPointerParameter$in'];
+		readonly ref: Overlay.Routes<Table>['functionPointerParameter$ref'];
+		readonly out: Overlay.Routes<Table>['functionPointerParameter$out'];
+		readonly in: Overlay.Routes<Table>['functionPointerParameter$in'];
 	};
 	readonly interpolatedStringExpression: Table['interpolatedStringExpression$seated'];
 	readonly postfixUnaryExpression$plusPlus: <
@@ -423,9 +426,9 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildPostfixUnaryExpression']>
 	) => ReturnType<Table['buildPostfixUnaryExpression']>;
 	readonly postfixUnaryExpression: Table['buildPostfixUnaryExpression'] & {
-		readonly plusPlus: Routes<Table>['postfixUnaryExpression$plusPlus'];
-		readonly dashDash: Routes<Table>['postfixUnaryExpression$dashDash'];
-		readonly bang: Routes<Table>['postfixUnaryExpression$bang'];
+		readonly plusPlus: Overlay.Routes<Table>['postfixUnaryExpression$plusPlus'];
+		readonly dashDash: Overlay.Routes<Table>['postfixUnaryExpression$dashDash'];
+		readonly bang: Overlay.Routes<Table>['postfixUnaryExpression$bang'];
 	};
 	readonly prefixUnaryExpression$plusPlus: <
 		const V extends OmitEach<ArgsOf<Table['buildPrefixUnaryExpression']>[0], 'operator'>
@@ -476,14 +479,14 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildPrefixUnaryExpression']>
 	) => ReturnType<Table['buildPrefixUnaryExpression']>;
 	readonly prefixUnaryExpression: Table['buildPrefixUnaryExpression'] & {
-		readonly plusPlus: Routes<Table>['prefixUnaryExpression$plusPlus'];
-		readonly dashDash: Routes<Table>['prefixUnaryExpression$dashDash'];
-		readonly plus: Routes<Table>['prefixUnaryExpression$plus'];
-		readonly dash: Routes<Table>['prefixUnaryExpression$dash'];
-		readonly bang: Routes<Table>['prefixUnaryExpression$bang'];
-		readonly tilde: Routes<Table>['prefixUnaryExpression$tilde'];
-		readonly amp: Routes<Table>['prefixUnaryExpression$amp'];
-		readonly caret: Routes<Table>['prefixUnaryExpression$caret'];
+		readonly plusPlus: Overlay.Routes<Table>['prefixUnaryExpression$plusPlus'];
+		readonly dashDash: Overlay.Routes<Table>['prefixUnaryExpression$dashDash'];
+		readonly plus: Overlay.Routes<Table>['prefixUnaryExpression$plus'];
+		readonly dash: Overlay.Routes<Table>['prefixUnaryExpression$dash'];
+		readonly bang: Overlay.Routes<Table>['prefixUnaryExpression$bang'];
+		readonly tilde: Overlay.Routes<Table>['prefixUnaryExpression$tilde'];
+		readonly amp: Overlay.Routes<Table>['prefixUnaryExpression$amp'];
+		readonly caret: Overlay.Routes<Table>['prefixUnaryExpression$caret'];
 	};
 	readonly memberAccessExpression$dot: <
 		const V extends OmitEach<ArgsOf<Table['buildMemberAccessExpression']>[0], 'operator'>
@@ -498,8 +501,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildMemberAccessExpression']>
 	) => ReturnType<Table['buildMemberAccessExpression']>;
 	readonly memberAccessExpression: Table['buildMemberAccessExpression'] & {
-		readonly dot: Routes<Table>['memberAccessExpression$dot'];
-		readonly dashGt: Routes<Table>['memberAccessExpression$dashGt'];
+		readonly dot: Overlay.Routes<Table>['memberAccessExpression$dot'];
+		readonly dashGt: Overlay.Routes<Table>['memberAccessExpression$dashGt'];
 	};
 	readonly characterLiteral$content: Seat<
 		ArgsOf<Table['buildCharacterLiteralContent']>,
@@ -522,11 +525,11 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildCharacterLiteral>
 	>;
 	readonly characterLiteral: Table['buildCharacterLiteral'] & {
-		readonly content: Routes<Table>['characterLiteral$content'];
-		readonly arm1: Routes<Table>['characterLiteral$arm1'];
-		readonly arm2: Routes<Table>['characterLiteral$arm2'];
-		readonly arm3: Routes<Table>['characterLiteral$arm3'];
-		readonly arm4: Routes<Table>['characterLiteral$arm4'];
+		readonly content: Overlay.Routes<Table>['characterLiteral$content'];
+		readonly arm1: Overlay.Routes<Table>['characterLiteral$arm1'];
+		readonly arm2: Overlay.Routes<Table>['characterLiteral$arm2'];
+		readonly arm3: Overlay.Routes<Table>['characterLiteral$arm3'];
+		readonly arm4: Overlay.Routes<Table>['characterLiteral$arm4'];
 	};
 	readonly declarationPattern$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildDeclarationPattern']>[0], 'variableDesignation'>
@@ -549,8 +552,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildDeclarationPattern']>
 	) => ReturnType<Table['buildDeclarationPattern']>;
 	readonly declarationPattern: Table['buildDeclarationPattern'] & {
-		readonly discard: Routes<Table>['declarationPattern$discard'];
-		readonly parenthesizedVariableDesignation: Routes<Table>['declarationPattern$parenthesizedVariableDesignation'];
+		readonly discard: Overlay.Routes<Table>['declarationPattern$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['declarationPattern$parenthesizedVariableDesignation'];
 	};
 	readonly recursivePattern$discard: <
 		const V extends OmitEach<ArgsOf<Table['recursivePattern$seated']>[0], 'variableDesignation'>
@@ -573,8 +576,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['recursivePattern$seated']>
 	) => ReturnType<Table['recursivePattern$seated']>;
 	readonly recursivePattern: Table['recursivePattern$seated'] & {
-		readonly discard: Routes<Table>['recursivePattern$discard'];
-		readonly parenthesizedVariableDesignation: Routes<Table>['recursivePattern$parenthesizedVariableDesignation'];
+		readonly discard: Overlay.Routes<Table>['recursivePattern$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['recursivePattern$parenthesizedVariableDesignation'];
 	};
 	readonly varPattern$discard: (options?: OptionsArg<Table['buildVarPattern']>) => ReturnType<Table['buildVarPattern']>;
 	readonly varPattern$parenthesizedVariableDesignation: Seat<
@@ -582,8 +585,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildVarPattern>
 	>;
 	readonly varPattern: Table['buildVarPattern'] & {
-		readonly discard: Routes<Table>['varPattern$discard'];
-		readonly parenthesizedVariableDesignation: Routes<Table>['varPattern$parenthesizedVariableDesignation'];
+		readonly discard: Overlay.Routes<Table>['varPattern$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['varPattern$parenthesizedVariableDesignation'];
 	};
 	readonly parenthesizedPatternWithDesignation$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildParenthesizedPatternWithDesignation']>[0], 'variableDesignation'>
@@ -610,24 +613,24 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildParenthesizedPatternWithDesignation']>
 	) => ReturnType<Table['buildParenthesizedPatternWithDesignation']>;
 	readonly parenthesizedPatternWithDesignation: Table['buildParenthesizedPatternWithDesignation'] & {
-		readonly discard: Routes<Table>['parenthesizedPatternWithDesignation$discard'];
-		readonly parenthesizedVariableDesignation: Routes<Table>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation'];
+		readonly discard: Overlay.Routes<Table>['parenthesizedPatternWithDesignation$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation'];
 	};
 	readonly listPattern: Table['listPattern$seated'];
 	readonly subpatternArm: Table['subpatternArm$seated'];
 	readonly subpattern$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildSubpattern']>[0], 'subpatternArm'> &
-			ConfigObject<ArgsOf<Routes<Table>['subpatternArm']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['subpatternArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSubpattern']>[0], 'subpatternArm'> &
-					ConfigObject<ArgsOf<Routes<Table>['subpatternArm']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['subpatternArm']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSubpattern']>
 	) => ReturnType<Table['buildSubpattern']>;
-	readonly subpattern: Table['buildSubpattern'] & { readonly arm: Routes<Table>['subpattern$arm'] };
+	readonly subpattern: Table['buildSubpattern'] & { readonly arm: Overlay.Routes<Table>['subpattern$arm'] };
 	readonly variableDesignation$discard: (
 		options?: OptionsArg<Table['buildVariableDesignation']>
 	) => ReturnType<Table['buildVariableDesignation']>;
@@ -636,8 +639,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildVariableDesignation>
 	>;
 	readonly variableDesignation: Table['buildVariableDesignation'] & {
-		readonly discard: Routes<Table>['variableDesignation$discard'];
-		readonly parenthesizedVariableDesignation: Routes<Table>['variableDesignation$parenthesizedVariableDesignation'];
+		readonly discard: Overlay.Routes<Table>['variableDesignation$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['variableDesignation$parenthesizedVariableDesignation'];
 	};
 	readonly queryExpression: Table['queryExpression$seated'];
 	readonly conditionalAccessExpression$memberBindingExpression: <
@@ -669,8 +672,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildConditionalAccessExpression']>
 	) => ReturnType<Table['buildConditionalAccessExpression']>;
 	readonly conditionalAccessExpression: Table['buildConditionalAccessExpression'] & {
-		readonly memberBindingExpression: Routes<Table>['conditionalAccessExpression$memberBindingExpression'];
-		readonly elementBindingExpression: Routes<Table>['conditionalAccessExpression$elementBindingExpression'];
+		readonly memberBindingExpression: Overlay.Routes<Table>['conditionalAccessExpression$memberBindingExpression'];
+		readonly elementBindingExpression: Overlay.Routes<Table>['conditionalAccessExpression$elementBindingExpression'];
 	};
 	readonly checkedExpression$checked: <
 		const V extends OmitEach<ArgsOf<Table['buildCheckedExpression']>[0], 'operator'>
@@ -685,8 +688,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildCheckedExpression']>
 	) => ReturnType<Table['buildCheckedExpression']>;
 	readonly checkedExpression: Table['buildCheckedExpression'] & {
-		readonly checked: Routes<Table>['checkedExpression$checked'];
-		readonly unchecked: Routes<Table>['checkedExpression$unchecked'];
+		readonly checked: Overlay.Routes<Table>['checkedExpression$checked'];
+		readonly unchecked: Overlay.Routes<Table>['checkedExpression$unchecked'];
 	};
 	readonly switchExpression: Table['switchExpression$seated'];
 	readonly anonymousObjectMemberDeclarators: Table['anonymousObjectMemberDeclarators$seated'];
@@ -700,8 +703,8 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildCollectionElement>
 	>;
 	readonly collectionElement: Table['buildCollectionElement'] & {
-		readonly expressionElement: Routes<Table>['collectionElement$expressionElement'];
-		readonly spreadElement: Routes<Table>['collectionElement$spreadElement'];
+		readonly expressionElement: Overlay.Routes<Table>['collectionElement$expressionElement'];
+		readonly spreadElement: Overlay.Routes<Table>['collectionElement$spreadElement'];
 	};
 	readonly withExpression: Table['withExpression$seated'];
 	readonly preprocLineArm1$arm1: <
@@ -747,9 +750,9 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildPreprocLineArm1']>
 	) => ReturnType<Table['buildPreprocLineArm1']>;
 	readonly preprocLineArm1: {
-		readonly arm1: Routes<Table>['preprocLineArm1$arm1'];
-		readonly arm2: Routes<Table>['preprocLineArm1$arm2'];
-		readonly arm3: Routes<Table>['preprocLineArm1$arm3'];
+		readonly arm1: Overlay.Routes<Table>['preprocLineArm1$arm1'];
+		readonly arm2: Overlay.Routes<Table>['preprocLineArm1$arm2'];
+		readonly arm3: Overlay.Routes<Table>['preprocLineArm1$arm3'];
 	};
 	readonly preprocLine$default: <const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'>>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'>>,
@@ -785,55 +788,55 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildPreprocLine']>;
 	readonly preprocLine$arm1$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['preprocLineArm1$arm1']>;
+			content: ArgsOf<Overlay.Routes<Table>['preprocLineArm1$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['preprocLineArm1$arm1']>;
+					content: ArgsOf<Overlay.Routes<Table>['preprocLineArm1$arm1']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildPreprocLine']>
 	) => ReturnType<Table['buildPreprocLine']>;
 	readonly preprocLine$arm1$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['preprocLineArm1$arm2']>;
+			content: ArgsOf<Overlay.Routes<Table>['preprocLineArm1$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['preprocLineArm1$arm2']>;
+					content: ArgsOf<Overlay.Routes<Table>['preprocLineArm1$arm2']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildPreprocLine']>
 	) => ReturnType<Table['buildPreprocLine']>;
 	readonly preprocLine$arm1$arm3: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['preprocLineArm1$arm3']>;
+			content: ArgsOf<Overlay.Routes<Table>['preprocLineArm1$arm3']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['preprocLineArm1$arm3']>;
+					content: ArgsOf<Overlay.Routes<Table>['preprocLineArm1$arm3']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildPreprocLine']>
 	) => ReturnType<Table['buildPreprocLine']>;
 	readonly preprocLine: Table['buildPreprocLine'] & {
-		readonly default: Routes<Table>['preprocLine$default'];
-		readonly hidden: Routes<Table>['preprocLine$hidden'];
-		readonly arm1: Routes<Table>['preprocLine$arm1'] & {
-			readonly arm1: Routes<Table>['preprocLine$arm1$arm1'];
-			readonly arm2: Routes<Table>['preprocLine$arm1$arm2'];
-			readonly arm3: Routes<Table>['preprocLine$arm1$arm3'];
+		readonly default: Overlay.Routes<Table>['preprocLine$default'];
+		readonly hidden: Overlay.Routes<Table>['preprocLine$hidden'];
+		readonly arm1: Overlay.Routes<Table>['preprocLine$arm1'] & {
+			readonly arm1: Overlay.Routes<Table>['preprocLine$arm1$arm1'];
+			readonly arm2: Overlay.Routes<Table>['preprocLine$arm1$arm2'];
+			readonly arm3: Overlay.Routes<Table>['preprocLine$arm1$arm3'];
 		};
-		readonly arm2: Routes<Table>['preprocLine$arm2'];
+		readonly arm2: Overlay.Routes<Table>['preprocLine$arm2'];
 	};
 	readonly preprocPragmaArm1$disable: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocPragmaArm1']>[0], 'operator'>
@@ -848,8 +851,8 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildPreprocPragmaArm1']>
 	) => ReturnType<Table['buildPreprocPragmaArm1']>;
 	readonly preprocPragmaArm1: {
-		readonly disable: Routes<Table>['preprocPragmaArm1$disable'];
-		readonly restore: Routes<Table>['preprocPragmaArm1$restore'];
+		readonly disable: Overlay.Routes<Table>['preprocPragmaArm1$disable'];
+		readonly restore: Overlay.Routes<Table>['preprocPragmaArm1$restore'];
 	};
 	readonly preprocPragma$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> &
@@ -877,38 +880,38 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildPreprocPragma']>;
 	readonly preprocPragma$arm1$disable: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['preprocPragmaArm1$disable']>;
+			content: ArgsOf<Overlay.Routes<Table>['preprocPragmaArm1$disable']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['preprocPragmaArm1$disable']>;
+					content: ArgsOf<Overlay.Routes<Table>['preprocPragmaArm1$disable']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildPreprocPragma']>
 	) => ReturnType<Table['buildPreprocPragma']>;
 	readonly preprocPragma$arm1$restore: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['preprocPragmaArm1$restore']>;
+			content: ArgsOf<Overlay.Routes<Table>['preprocPragmaArm1$restore']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['preprocPragmaArm1$restore']>;
+					content: ArgsOf<Overlay.Routes<Table>['preprocPragmaArm1$restore']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildPreprocPragma']>
 	) => ReturnType<Table['buildPreprocPragma']>;
 	readonly preprocPragma: Table['buildPreprocPragma'] & {
-		readonly arm1: Routes<Table>['preprocPragma$arm1'] & {
-			readonly disable: Routes<Table>['preprocPragma$arm1$disable'];
-			readonly restore: Routes<Table>['preprocPragma$arm1$restore'];
+		readonly arm1: Overlay.Routes<Table>['preprocPragma$arm1'] & {
+			readonly disable: Overlay.Routes<Table>['preprocPragma$arm1$disable'];
+			readonly restore: Overlay.Routes<Table>['preprocPragma$arm1$restore'];
 		};
-		readonly arm2: Routes<Table>['preprocPragma$arm2'];
+		readonly arm2: Overlay.Routes<Table>['preprocPragma$arm2'];
 	};
 	readonly realLiteralArm1: Table['realLiteralArm1$seated'];
 	readonly realLiteralArm2: Table['realLiteralArm2$seated'];
@@ -916,7 +919,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildTypeParameterConstraintDefault']>
 	) => ReturnType<Table['buildTypeParameterConstraintDefault']>;
 	readonly typeParameterConstraintDefault: Table['buildTypeParameterConstraintDefault'] & {
-		readonly constructorConstraint: Routes<Table>['typeParameterConstraintDefault$constructorConstraint'];
+		readonly constructorConstraint: Overlay.Routes<Table>['typeParameterConstraintDefault$constructorConstraint'];
 	};
 	readonly enumDeclaration: {
 		readonly withBody: Table['buildEnumDeclarationWithBody'];
@@ -930,7 +933,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly withBody: Table['buildDeclarationListBodyWithBody'];
 		readonly withoutBody: typeof F.buildDeclarationListBodyWithoutBody;
 	};
-	readonly typeParameterConstraint: Routes<Table>['typeParameterConstraintDefault'] & {
+	readonly typeParameterConstraint: Overlay.Routes<Table>['typeParameterConstraintDefault'] & {
 		readonly class: typeof F.buildTypeParameterConstraintClass;
 		readonly struct: typeof F.buildTypeParameterConstraintStruct;
 		readonly notnull: typeof F.buildTypeParameterConstraintNotnull;
@@ -939,22 +942,22 @@ export interface Routes<Table extends AnyTable> {
 	readonly declaration: {
 		readonly class: Table['buildClassDeclaration'];
 		readonly struct: Table['buildStructDeclaration'];
-		readonly enum: Routes<Table>['enumDeclaration'];
+		readonly enum: Overlay.Routes<Table>['enumDeclaration'];
 		readonly delegate: Table['buildDelegateDeclaration'];
 		readonly field: Table['buildFieldDeclaration'];
-		readonly method: Routes<Table>['methodDeclaration'];
-		readonly event: Routes<Table>['eventDeclaration'];
+		readonly method: Overlay.Routes<Table>['methodDeclaration'];
+		readonly event: Overlay.Routes<Table>['eventDeclaration'];
 		readonly eventField: Table['buildEventFieldDeclaration'];
-		readonly record: Routes<Table>['recordDeclaration'];
-		readonly constructor: Routes<Table>['constructorDeclaration'];
-		readonly destructor: Routes<Table>['destructorDeclaration'];
-		readonly indexer: Routes<Table>['indexerDeclaration'];
+		readonly record: Overlay.Routes<Table>['recordDeclaration'];
+		readonly constructor: Overlay.Routes<Table>['constructorDeclaration'];
+		readonly destructor: Overlay.Routes<Table>['destructorDeclaration'];
+		readonly indexer: Overlay.Routes<Table>['indexerDeclaration'];
 		readonly interface: Table['buildInterfaceDeclaration'];
 		readonly namespace: Table['buildNamespaceDeclaration'];
-		readonly operator: Routes<Table>['operatorDeclaration'];
-		readonly conversionOperator: Routes<Table>['conversionOperatorDeclaration'];
-		readonly property: Routes<Table>['propertyDeclaration'];
-		readonly usingDirective: Routes<Table>['usingDirective'];
+		readonly operator: Overlay.Routes<Table>['operatorDeclaration'];
+		readonly conversionOperator: Overlay.Routes<Table>['conversionOperatorDeclaration'];
+		readonly property: Overlay.Routes<Table>['propertyDeclaration'];
+		readonly usingDirective: Overlay.Routes<Table>['usingDirective'];
 		readonly preprocIf: Table['buildPreprocIf'];
 	};
 	readonly typeArgumentList: {
@@ -985,14 +988,17 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$fixed: Seat<ArgsOf<Table['buildFixedStatement']>, ReturnType<typeof F.buildGlobalStatement>>;
-	readonly globalStatement$for: Seat<ArgsOf<Routes<Table>['forStatement']>, ReturnType<typeof F.buildGlobalStatement>>;
+	readonly globalStatement$for: Seat<
+		ArgsOf<Overlay.Routes<Table>['forStatement']>,
+		ReturnType<typeof F.buildGlobalStatement>
+	>;
 	readonly globalStatement$return: Seat<
 		ArgsOf<Table['buildReturnStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$lock: Seat<ArgsOf<Table['buildLockStatement']>, ReturnType<typeof F.buildGlobalStatement>>;
 	readonly globalStatement$yield: Seat<
-		ArgsOf<Routes<Table>['yieldStatement']>,
+		ArgsOf<Overlay.Routes<Table>['yieldStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$throw: Seat<ArgsOf<Table['buildThrowStatement']>, ReturnType<typeof F.buildGlobalStatement>>;
@@ -1018,7 +1024,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$localFunction: Seat<
-		ArgsOf<Routes<Table>['localFunctionStatement']>,
+		ArgsOf<Overlay.Routes<Table>['localFunctionStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$preprocIfInTopLevel: Seat<
@@ -1026,11 +1032,11 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$checked$checked: Seat<
-		ArgsOf<Routes<Table>['checkedStatement$checked']>,
+		ArgsOf<Overlay.Routes<Table>['checkedStatement$checked']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$checked$unchecked: Seat<
-		ArgsOf<Routes<Table>['checkedStatement$unchecked']>,
+		ArgsOf<Overlay.Routes<Table>['checkedStatement$unchecked']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$switch$parenthesized: Seat<
@@ -1042,60 +1048,60 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$using$usingVariableDeclaration: Seat<
-		ArgsOf<Routes<Table>['usingStatement$usingVariableDeclaration']>,
+		ArgsOf<Overlay.Routes<Table>['usingStatement$usingVariableDeclaration']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$foreach$initializerArm: Seat<
-		ArgsOf<Routes<Table>['foreachStatement$initializerArm']>,
+		ArgsOf<Overlay.Routes<Table>['foreachStatement$initializerArm']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$goto$case: Seat<
-		ArgsOf<Routes<Table>['gotoStatement$case']>,
+		ArgsOf<Overlay.Routes<Table>['gotoStatement$case']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$goto$default: Seat<
-		ArgsOf<Routes<Table>['gotoStatement$default']>,
+		ArgsOf<Overlay.Routes<Table>['gotoStatement$default']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement: Table['buildGlobalStatement'] & {
-		readonly block: Routes<Table>['globalStatement$block'];
-		readonly break: Routes<Table>['globalStatement$break'];
-		readonly checked: Routes<Table>['globalStatement$checked'] & {
-			readonly checked: Routes<Table>['globalStatement$checked$checked'];
-			readonly unchecked: Routes<Table>['globalStatement$checked$unchecked'];
+		readonly block: Overlay.Routes<Table>['globalStatement$block'];
+		readonly break: Overlay.Routes<Table>['globalStatement$break'];
+		readonly checked: Overlay.Routes<Table>['globalStatement$checked'] & {
+			readonly checked: Overlay.Routes<Table>['globalStatement$checked$checked'];
+			readonly unchecked: Overlay.Routes<Table>['globalStatement$checked$unchecked'];
 		};
-		readonly continue: Routes<Table>['globalStatement$continue'];
-		readonly do: Routes<Table>['globalStatement$do'];
-		readonly empty: Routes<Table>['globalStatement$empty'];
-		readonly expression: Routes<Table>['globalStatement$expression'];
-		readonly fixed: Routes<Table>['globalStatement$fixed'];
-		readonly for: Routes<Table>['globalStatement$for'];
-		readonly return: Routes<Table>['globalStatement$return'];
-		readonly lock: Routes<Table>['globalStatement$lock'];
-		readonly yield: Routes<Table>['globalStatement$yield'];
+		readonly continue: Overlay.Routes<Table>['globalStatement$continue'];
+		readonly do: Overlay.Routes<Table>['globalStatement$do'];
+		readonly empty: Overlay.Routes<Table>['globalStatement$empty'];
+		readonly expression: Overlay.Routes<Table>['globalStatement$expression'];
+		readonly fixed: Overlay.Routes<Table>['globalStatement$fixed'];
+		readonly for: Overlay.Routes<Table>['globalStatement$for'];
+		readonly return: Overlay.Routes<Table>['globalStatement$return'];
+		readonly lock: Overlay.Routes<Table>['globalStatement$lock'];
+		readonly yield: Overlay.Routes<Table>['globalStatement$yield'];
 		readonly switch: {
-			readonly parenthesized: Routes<Table>['globalStatement$switch$parenthesized'];
-			readonly tuple: Routes<Table>['globalStatement$switch$tuple'];
+			readonly parenthesized: Overlay.Routes<Table>['globalStatement$switch$parenthesized'];
+			readonly tuple: Overlay.Routes<Table>['globalStatement$switch$tuple'];
 		};
-		readonly throw: Routes<Table>['globalStatement$throw'];
-		readonly try: Routes<Table>['globalStatement$try'];
-		readonly unsafe: Routes<Table>['globalStatement$unsafe'];
-		readonly using: Routes<Table>['globalStatement$using'] & {
-			readonly usingVariableDeclaration: Routes<Table>['globalStatement$using$usingVariableDeclaration'];
+		readonly throw: Overlay.Routes<Table>['globalStatement$throw'];
+		readonly try: Overlay.Routes<Table>['globalStatement$try'];
+		readonly unsafe: Overlay.Routes<Table>['globalStatement$unsafe'];
+		readonly using: Overlay.Routes<Table>['globalStatement$using'] & {
+			readonly usingVariableDeclaration: Overlay.Routes<Table>['globalStatement$using$usingVariableDeclaration'];
 		};
-		readonly foreach: Routes<Table>['globalStatement$foreach'] & {
-			readonly initializerArm: Routes<Table>['globalStatement$foreach$initializerArm'];
+		readonly foreach: Overlay.Routes<Table>['globalStatement$foreach'] & {
+			readonly initializerArm: Overlay.Routes<Table>['globalStatement$foreach$initializerArm'];
 		};
-		readonly goto: Routes<Table>['globalStatement$goto'] & {
-			readonly case: Routes<Table>['globalStatement$goto$case'];
-			readonly default: Routes<Table>['globalStatement$goto$default'];
+		readonly goto: Overlay.Routes<Table>['globalStatement$goto'] & {
+			readonly case: Overlay.Routes<Table>['globalStatement$goto$case'];
+			readonly default: Overlay.Routes<Table>['globalStatement$goto$default'];
 		};
-		readonly labeled: Routes<Table>['globalStatement$labeled'];
-		readonly if: Routes<Table>['globalStatement$if'];
-		readonly while: Routes<Table>['globalStatement$while'];
-		readonly localDeclaration: Routes<Table>['globalStatement$localDeclaration'];
-		readonly localFunction: Routes<Table>['globalStatement$localFunction'];
-		readonly preprocIfInTopLevel: Routes<Table>['globalStatement$preprocIfInTopLevel'];
+		readonly labeled: Overlay.Routes<Table>['globalStatement$labeled'];
+		readonly if: Overlay.Routes<Table>['globalStatement$if'];
+		readonly while: Overlay.Routes<Table>['globalStatement$while'];
+		readonly localDeclaration: Overlay.Routes<Table>['globalStatement$localDeclaration'];
+		readonly localFunction: Overlay.Routes<Table>['globalStatement$localFunction'];
+		readonly preprocIfInTopLevel: Overlay.Routes<Table>['globalStatement$preprocIfInTopLevel'];
 	};
 	readonly integerLiteral: typeof F.buildIntegerLiteralArm1 & {
 		readonly arm1: typeof F.buildIntegerLiteralArm1;
@@ -1103,8 +1109,8 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm3: typeof F.buildIntegerLiteralArm3;
 	};
 	readonly realLiteral: Table['buildRealLiteralArm4'] & {
-		readonly arm1: Routes<Table>['realLiteralArm1'];
-		readonly arm2: Routes<Table>['realLiteralArm2'];
+		readonly arm1: Overlay.Routes<Table>['realLiteralArm1'];
+		readonly arm2: Overlay.Routes<Table>['realLiteralArm2'];
 		readonly arm3: Table['buildRealLiteralArm3'];
 		readonly arm4: Table['buildRealLiteralArm4'];
 	};
@@ -1117,7 +1123,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$interpolatedStringExpression: Seat<
-		ArgsOf<Routes<Table>['interpolatedStringExpression']>,
+		ArgsOf<Overlay.Routes<Table>['interpolatedStringExpression']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$parenthesizedExpression: Seat<
@@ -1168,10 +1174,13 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$integer: Seat<
-		ArgsOf<Routes<Table>['integerLiteral']>,
+		ArgsOf<Overlay.Routes<Table>['integerLiteral']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
-	readonly constantPattern$real: Seat<ArgsOf<Routes<Table>['realLiteral']>, ReturnType<typeof F.buildConstantPattern>>;
+	readonly constantPattern$real: Seat<
+		ArgsOf<Overlay.Routes<Table>['realLiteral']>,
+		ReturnType<typeof F.buildConstantPattern>
+	>;
 	readonly constantPattern$string: Seat<ArgsOf<Table['buildStringLiteral']>, ReturnType<typeof F.buildConstantPattern>>;
 	readonly constantPattern$verbatimString: Seat<
 		ArgsOf<Table['buildVerbatimStringLiteral']>,
@@ -1182,75 +1191,75 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$postfixUnaryExpression$plusPlus: Seat<
-		ArgsOf<Routes<Table>['postfixUnaryExpression$plusPlus']>,
+		ArgsOf<Overlay.Routes<Table>['postfixUnaryExpression$plusPlus']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$postfixUnaryExpression$dashDash: Seat<
-		ArgsOf<Routes<Table>['postfixUnaryExpression$dashDash']>,
+		ArgsOf<Overlay.Routes<Table>['postfixUnaryExpression$dashDash']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$postfixUnaryExpression$bang: Seat<
-		ArgsOf<Routes<Table>['postfixUnaryExpression$bang']>,
+		ArgsOf<Overlay.Routes<Table>['postfixUnaryExpression$bang']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$plusPlus: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$plusPlus']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$plusPlus']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$dashDash: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$dashDash']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$dashDash']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$plus: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$plus']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$plus']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$dash: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$dash']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$dash']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$bang: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$bang']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$bang']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$tilde: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$tilde']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$tilde']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$amp: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$amp']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$amp']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$prefixUnaryExpression$caret: Seat<
-		ArgsOf<Routes<Table>['prefixUnaryExpression$caret']>,
+		ArgsOf<Overlay.Routes<Table>['prefixUnaryExpression$caret']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$memberAccessExpression$dot: Seat<
-		ArgsOf<Routes<Table>['memberAccessExpression$dot']>,
+		ArgsOf<Overlay.Routes<Table>['memberAccessExpression$dot']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$memberAccessExpression$dashGt: Seat<
-		ArgsOf<Routes<Table>['memberAccessExpression$dashGt']>,
+		ArgsOf<Overlay.Routes<Table>['memberAccessExpression$dashGt']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$character$content: Seat<
-		ArgsOf<Routes<Table>['characterLiteral$content']>,
+		ArgsOf<Overlay.Routes<Table>['characterLiteral$content']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$character$arm1: Seat<
-		ArgsOf<Routes<Table>['characterLiteral$arm1']>,
+		ArgsOf<Overlay.Routes<Table>['characterLiteral$arm1']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$character$arm2: Seat<
-		ArgsOf<Routes<Table>['characterLiteral$arm2']>,
+		ArgsOf<Overlay.Routes<Table>['characterLiteral$arm2']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$character$arm3: Seat<
-		ArgsOf<Routes<Table>['characterLiteral$arm3']>,
+		ArgsOf<Overlay.Routes<Table>['characterLiteral$arm3']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$character$arm4: Seat<
-		ArgsOf<Routes<Table>['characterLiteral$arm4']>,
+		ArgsOf<Overlay.Routes<Table>['characterLiteral$arm4']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$integer$arm1: Seat<
@@ -1266,11 +1275,11 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$real$arm1: Seat<
-		ArgsOf<Routes<Table>['realLiteralArm1']>,
+		ArgsOf<Overlay.Routes<Table>['realLiteralArm1']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$real$arm2: Seat<
-		ArgsOf<Routes<Table>['realLiteralArm2']>,
+		ArgsOf<Overlay.Routes<Table>['realLiteralArm2']>,
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern$real$arm3: Seat<
@@ -1282,57 +1291,57 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildConstantPattern>
 	>;
 	readonly constantPattern: Table['buildConstantPattern'] & {
-		readonly binaryExpression: Routes<Table>['constantPattern$binaryExpression'];
-		readonly defaultExpression: Routes<Table>['constantPattern$defaultExpression'];
-		readonly interpolatedStringExpression: Routes<Table>['constantPattern$interpolatedStringExpression'];
-		readonly parenthesizedExpression: Routes<Table>['constantPattern$parenthesizedExpression'];
-		readonly postfixUnaryExpression: Routes<Table>['constantPattern$postfixUnaryExpression'] & {
-			readonly plusPlus: Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus'];
-			readonly dashDash: Routes<Table>['constantPattern$postfixUnaryExpression$dashDash'];
-			readonly bang: Routes<Table>['constantPattern$postfixUnaryExpression$bang'];
+		readonly binaryExpression: Overlay.Routes<Table>['constantPattern$binaryExpression'];
+		readonly defaultExpression: Overlay.Routes<Table>['constantPattern$defaultExpression'];
+		readonly interpolatedStringExpression: Overlay.Routes<Table>['constantPattern$interpolatedStringExpression'];
+		readonly parenthesizedExpression: Overlay.Routes<Table>['constantPattern$parenthesizedExpression'];
+		readonly postfixUnaryExpression: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression'] & {
+			readonly plusPlus: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus'];
+			readonly dashDash: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$dashDash'];
+			readonly bang: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$bang'];
 		};
-		readonly prefixUnaryExpression: Routes<Table>['constantPattern$prefixUnaryExpression'] & {
-			readonly plusPlus: Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus'];
-			readonly dashDash: Routes<Table>['constantPattern$prefixUnaryExpression$dashDash'];
-			readonly plus: Routes<Table>['constantPattern$prefixUnaryExpression$plus'];
-			readonly dash: Routes<Table>['constantPattern$prefixUnaryExpression$dash'];
-			readonly bang: Routes<Table>['constantPattern$prefixUnaryExpression$bang'];
-			readonly tilde: Routes<Table>['constantPattern$prefixUnaryExpression$tilde'];
-			readonly amp: Routes<Table>['constantPattern$prefixUnaryExpression$amp'];
-			readonly caret: Routes<Table>['constantPattern$prefixUnaryExpression$caret'];
+		readonly prefixUnaryExpression: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression'] & {
+			readonly plusPlus: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus'];
+			readonly dashDash: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dashDash'];
+			readonly plus: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plus'];
+			readonly dash: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dash'];
+			readonly bang: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$bang'];
+			readonly tilde: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$tilde'];
+			readonly amp: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$amp'];
+			readonly caret: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$caret'];
 		};
-		readonly sizeofExpression: Routes<Table>['constantPattern$sizeofExpression'];
-		readonly tupleExpression: Routes<Table>['constantPattern$tupleExpression'];
-		readonly typeofExpression: Routes<Table>['constantPattern$typeofExpression'];
-		readonly memberAccessExpression: Routes<Table>['constantPattern$memberAccessExpression'] & {
-			readonly dot: Routes<Table>['constantPattern$memberAccessExpression$dot'];
-			readonly dashGt: Routes<Table>['constantPattern$memberAccessExpression$dashGt'];
+		readonly sizeofExpression: Overlay.Routes<Table>['constantPattern$sizeofExpression'];
+		readonly tupleExpression: Overlay.Routes<Table>['constantPattern$tupleExpression'];
+		readonly typeofExpression: Overlay.Routes<Table>['constantPattern$typeofExpression'];
+		readonly memberAccessExpression: Overlay.Routes<Table>['constantPattern$memberAccessExpression'] & {
+			readonly dot: Overlay.Routes<Table>['constantPattern$memberAccessExpression$dot'];
+			readonly dashGt: Overlay.Routes<Table>['constantPattern$memberAccessExpression$dashGt'];
 		};
-		readonly nameInvocationPattern: Routes<Table>['constantPattern$nameInvocationPattern'];
-		readonly complexInvocationExpression: Routes<Table>['constantPattern$complexInvocationExpression'];
-		readonly castExpression: Routes<Table>['constantPattern$castExpression'];
-		readonly null: Routes<Table>['constantPattern$null'];
-		readonly character: Routes<Table>['constantPattern$character'] & {
-			readonly content: Routes<Table>['constantPattern$character$content'];
-			readonly arm1: Routes<Table>['constantPattern$character$arm1'];
-			readonly arm2: Routes<Table>['constantPattern$character$arm2'];
-			readonly arm3: Routes<Table>['constantPattern$character$arm3'];
-			readonly arm4: Routes<Table>['constantPattern$character$arm4'];
+		readonly nameInvocationPattern: Overlay.Routes<Table>['constantPattern$nameInvocationPattern'];
+		readonly complexInvocationExpression: Overlay.Routes<Table>['constantPattern$complexInvocationExpression'];
+		readonly castExpression: Overlay.Routes<Table>['constantPattern$castExpression'];
+		readonly null: Overlay.Routes<Table>['constantPattern$null'];
+		readonly character: Overlay.Routes<Table>['constantPattern$character'] & {
+			readonly content: Overlay.Routes<Table>['constantPattern$character$content'];
+			readonly arm1: Overlay.Routes<Table>['constantPattern$character$arm1'];
+			readonly arm2: Overlay.Routes<Table>['constantPattern$character$arm2'];
+			readonly arm3: Overlay.Routes<Table>['constantPattern$character$arm3'];
+			readonly arm4: Overlay.Routes<Table>['constantPattern$character$arm4'];
 		};
-		readonly integer: Routes<Table>['constantPattern$integer'] & {
-			readonly arm1: Routes<Table>['constantPattern$integer$arm1'];
-			readonly arm2: Routes<Table>['constantPattern$integer$arm2'];
-			readonly arm3: Routes<Table>['constantPattern$integer$arm3'];
+		readonly integer: Overlay.Routes<Table>['constantPattern$integer'] & {
+			readonly arm1: Overlay.Routes<Table>['constantPattern$integer$arm1'];
+			readonly arm2: Overlay.Routes<Table>['constantPattern$integer$arm2'];
+			readonly arm3: Overlay.Routes<Table>['constantPattern$integer$arm3'];
 		};
-		readonly real: Routes<Table>['constantPattern$real'] & {
-			readonly arm1: Routes<Table>['constantPattern$real$arm1'];
-			readonly arm2: Routes<Table>['constantPattern$real$arm2'];
-			readonly arm3: Routes<Table>['constantPattern$real$arm3'];
-			readonly arm4: Routes<Table>['constantPattern$real$arm4'];
+		readonly real: Overlay.Routes<Table>['constantPattern$real'] & {
+			readonly arm1: Overlay.Routes<Table>['constantPattern$real$arm1'];
+			readonly arm2: Overlay.Routes<Table>['constantPattern$real$arm2'];
+			readonly arm3: Overlay.Routes<Table>['constantPattern$real$arm3'];
+			readonly arm4: Overlay.Routes<Table>['constantPattern$real$arm4'];
 		};
-		readonly string: Routes<Table>['constantPattern$string'];
-		readonly verbatimString: Routes<Table>['constantPattern$verbatimString'];
-		readonly rawString: Routes<Table>['constantPattern$rawString'];
+		readonly string: Overlay.Routes<Table>['constantPattern$string'];
+		readonly verbatimString: Overlay.Routes<Table>['constantPattern$verbatimString'];
+		readonly rawString: Overlay.Routes<Table>['constantPattern$rawString'];
 	};
 	readonly switchSectionArm1$constant: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
@@ -1366,13 +1375,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$recursive: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Routes<Table>['recursivePattern']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['recursivePattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Routes<Table>['recursivePattern']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['recursivePattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
@@ -1468,13 +1477,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$list: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Routes<Table>['listPattern']>[0]>
+			ConfigObject<ArgsOf<Overlay.Routes<Table>['listPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Routes<Table>['listPattern']>[0]>
+					ConfigObject<ArgsOf<Overlay.Routes<Table>['listPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
@@ -1494,56 +1503,56 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$binaryExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$binaryExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$binaryExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$binaryExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$binaryExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$defaultExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$defaultExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$defaultExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$defaultExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$defaultExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$interpolatedStringExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$interpolatedStringExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$interpolatedStringExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$interpolatedStringExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$interpolatedStringExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$parenthesizedExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$parenthesizedExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$parenthesizedExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$parenthesizedExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$parenthesizedExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
@@ -1551,10 +1560,10 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSectionArm1$constant$postfixUnaryExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 			pattern: ArgsOf<
-				Routes<Table>['constantPattern$postfixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['constantPattern$postfixUnaryExpression$dashDash'];
-					readonly bang: Routes<Table>['constantPattern$postfixUnaryExpression$bang'];
+				Overlay.Routes<Table>['constantPattern$postfixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$dashDash'];
+					readonly bang: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$bang'];
 				}
 			>;
 		}
@@ -1564,10 +1573,10 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 					pattern: ArgsOf<
-						Routes<Table>['constantPattern$postfixUnaryExpression'] & {
-							readonly plusPlus: Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus'];
-							readonly dashDash: Routes<Table>['constantPattern$postfixUnaryExpression$dashDash'];
-							readonly bang: Routes<Table>['constantPattern$postfixUnaryExpression$bang'];
+						Overlay.Routes<Table>['constantPattern$postfixUnaryExpression'] & {
+							readonly plusPlus: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus'];
+							readonly dashDash: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$dashDash'];
+							readonly bang: Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$bang'];
 						}
 					>;
 				}
@@ -1577,15 +1586,15 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSectionArm1$constant$prefixUnaryExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 			pattern: ArgsOf<
-				Routes<Table>['constantPattern$prefixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['constantPattern$prefixUnaryExpression$dashDash'];
-					readonly plus: Routes<Table>['constantPattern$prefixUnaryExpression$plus'];
-					readonly dash: Routes<Table>['constantPattern$prefixUnaryExpression$dash'];
-					readonly bang: Routes<Table>['constantPattern$prefixUnaryExpression$bang'];
-					readonly tilde: Routes<Table>['constantPattern$prefixUnaryExpression$tilde'];
-					readonly amp: Routes<Table>['constantPattern$prefixUnaryExpression$amp'];
-					readonly caret: Routes<Table>['constantPattern$prefixUnaryExpression$caret'];
+				Overlay.Routes<Table>['constantPattern$prefixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dashDash'];
+					readonly plus: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plus'];
+					readonly dash: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dash'];
+					readonly bang: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$bang'];
+					readonly tilde: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$tilde'];
+					readonly amp: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$amp'];
+					readonly caret: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$caret'];
 				}
 			>;
 		}
@@ -1595,15 +1604,15 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 					pattern: ArgsOf<
-						Routes<Table>['constantPattern$prefixUnaryExpression'] & {
-							readonly plusPlus: Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus'];
-							readonly dashDash: Routes<Table>['constantPattern$prefixUnaryExpression$dashDash'];
-							readonly plus: Routes<Table>['constantPattern$prefixUnaryExpression$plus'];
-							readonly dash: Routes<Table>['constantPattern$prefixUnaryExpression$dash'];
-							readonly bang: Routes<Table>['constantPattern$prefixUnaryExpression$bang'];
-							readonly tilde: Routes<Table>['constantPattern$prefixUnaryExpression$tilde'];
-							readonly amp: Routes<Table>['constantPattern$prefixUnaryExpression$amp'];
-							readonly caret: Routes<Table>['constantPattern$prefixUnaryExpression$caret'];
+						Overlay.Routes<Table>['constantPattern$prefixUnaryExpression'] & {
+							readonly plusPlus: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus'];
+							readonly dashDash: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dashDash'];
+							readonly plus: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plus'];
+							readonly dash: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dash'];
+							readonly bang: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$bang'];
+							readonly tilde: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$tilde'];
+							readonly amp: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$amp'];
+							readonly caret: Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$caret'];
 						}
 					>;
 				}
@@ -1612,42 +1621,42 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$sizeofExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$sizeofExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$sizeofExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$sizeofExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$sizeofExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$tupleExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$tupleExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$tupleExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$tupleExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$tupleExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$typeofExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$typeofExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$typeofExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$typeofExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$typeofExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
@@ -1655,9 +1664,9 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSectionArm1$constant$memberAccessExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 			pattern: ArgsOf<
-				Routes<Table>['constantPattern$memberAccessExpression'] & {
-					readonly dot: Routes<Table>['constantPattern$memberAccessExpression$dot'];
-					readonly dashGt: Routes<Table>['constantPattern$memberAccessExpression$dashGt'];
+				Overlay.Routes<Table>['constantPattern$memberAccessExpression'] & {
+					readonly dot: Overlay.Routes<Table>['constantPattern$memberAccessExpression$dot'];
+					readonly dashGt: Overlay.Routes<Table>['constantPattern$memberAccessExpression$dashGt'];
 				}
 			>;
 		}
@@ -1667,9 +1676,9 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 					pattern: ArgsOf<
-						Routes<Table>['constantPattern$memberAccessExpression'] & {
-							readonly dot: Routes<Table>['constantPattern$memberAccessExpression$dot'];
-							readonly dashGt: Routes<Table>['constantPattern$memberAccessExpression$dashGt'];
+						Overlay.Routes<Table>['constantPattern$memberAccessExpression'] & {
+							readonly dot: Overlay.Routes<Table>['constantPattern$memberAccessExpression$dot'];
+							readonly dashGt: Overlay.Routes<Table>['constantPattern$memberAccessExpression$dashGt'];
 						}
 					>;
 				}
@@ -1678,56 +1687,56 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$nameInvocationPattern: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$nameInvocationPattern']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$nameInvocationPattern']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$nameInvocationPattern']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$nameInvocationPattern']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$complexInvocationExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$complexInvocationExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$complexInvocationExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$complexInvocationExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$complexInvocationExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$castExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$castExpression']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$castExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$castExpression']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$castExpression']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$null: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$null']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$null']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$null']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$null']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
@@ -1735,12 +1744,12 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSectionArm1$constant$character: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 			pattern: ArgsOf<
-				Routes<Table>['constantPattern$character'] & {
-					readonly content: Routes<Table>['constantPattern$character$content'];
-					readonly arm1: Routes<Table>['constantPattern$character$arm1'];
-					readonly arm2: Routes<Table>['constantPattern$character$arm2'];
-					readonly arm3: Routes<Table>['constantPattern$character$arm3'];
-					readonly arm4: Routes<Table>['constantPattern$character$arm4'];
+				Overlay.Routes<Table>['constantPattern$character'] & {
+					readonly content: Overlay.Routes<Table>['constantPattern$character$content'];
+					readonly arm1: Overlay.Routes<Table>['constantPattern$character$arm1'];
+					readonly arm2: Overlay.Routes<Table>['constantPattern$character$arm2'];
+					readonly arm3: Overlay.Routes<Table>['constantPattern$character$arm3'];
+					readonly arm4: Overlay.Routes<Table>['constantPattern$character$arm4'];
 				}
 			>;
 		}
@@ -1750,12 +1759,12 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 					pattern: ArgsOf<
-						Routes<Table>['constantPattern$character'] & {
-							readonly content: Routes<Table>['constantPattern$character$content'];
-							readonly arm1: Routes<Table>['constantPattern$character$arm1'];
-							readonly arm2: Routes<Table>['constantPattern$character$arm2'];
-							readonly arm3: Routes<Table>['constantPattern$character$arm3'];
-							readonly arm4: Routes<Table>['constantPattern$character$arm4'];
+						Overlay.Routes<Table>['constantPattern$character'] & {
+							readonly content: Overlay.Routes<Table>['constantPattern$character$content'];
+							readonly arm1: Overlay.Routes<Table>['constantPattern$character$arm1'];
+							readonly arm2: Overlay.Routes<Table>['constantPattern$character$arm2'];
+							readonly arm3: Overlay.Routes<Table>['constantPattern$character$arm3'];
+							readonly arm4: Overlay.Routes<Table>['constantPattern$character$arm4'];
 						}
 					>;
 				}
@@ -1765,10 +1774,10 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSectionArm1$constant$integer: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 			pattern: ArgsOf<
-				Routes<Table>['constantPattern$integer'] & {
-					readonly arm1: Routes<Table>['constantPattern$integer$arm1'];
-					readonly arm2: Routes<Table>['constantPattern$integer$arm2'];
-					readonly arm3: Routes<Table>['constantPattern$integer$arm3'];
+				Overlay.Routes<Table>['constantPattern$integer'] & {
+					readonly arm1: Overlay.Routes<Table>['constantPattern$integer$arm1'];
+					readonly arm2: Overlay.Routes<Table>['constantPattern$integer$arm2'];
+					readonly arm3: Overlay.Routes<Table>['constantPattern$integer$arm3'];
 				}
 			>;
 		}
@@ -1778,10 +1787,10 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 					pattern: ArgsOf<
-						Routes<Table>['constantPattern$integer'] & {
-							readonly arm1: Routes<Table>['constantPattern$integer$arm1'];
-							readonly arm2: Routes<Table>['constantPattern$integer$arm2'];
-							readonly arm3: Routes<Table>['constantPattern$integer$arm3'];
+						Overlay.Routes<Table>['constantPattern$integer'] & {
+							readonly arm1: Overlay.Routes<Table>['constantPattern$integer$arm1'];
+							readonly arm2: Overlay.Routes<Table>['constantPattern$integer$arm2'];
+							readonly arm3: Overlay.Routes<Table>['constantPattern$integer$arm3'];
 						}
 					>;
 				}
@@ -1791,11 +1800,11 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSectionArm1$constant$real: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 			pattern: ArgsOf<
-				Routes<Table>['constantPattern$real'] & {
-					readonly arm1: Routes<Table>['constantPattern$real$arm1'];
-					readonly arm2: Routes<Table>['constantPattern$real$arm2'];
-					readonly arm3: Routes<Table>['constantPattern$real$arm3'];
-					readonly arm4: Routes<Table>['constantPattern$real$arm4'];
+				Overlay.Routes<Table>['constantPattern$real'] & {
+					readonly arm1: Overlay.Routes<Table>['constantPattern$real$arm1'];
+					readonly arm2: Overlay.Routes<Table>['constantPattern$real$arm2'];
+					readonly arm3: Overlay.Routes<Table>['constantPattern$real$arm3'];
+					readonly arm4: Overlay.Routes<Table>['constantPattern$real$arm4'];
 				}
 			>;
 		}
@@ -1805,11 +1814,11 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
 					pattern: ArgsOf<
-						Routes<Table>['constantPattern$real'] & {
-							readonly arm1: Routes<Table>['constantPattern$real$arm1'];
-							readonly arm2: Routes<Table>['constantPattern$real$arm2'];
-							readonly arm3: Routes<Table>['constantPattern$real$arm3'];
-							readonly arm4: Routes<Table>['constantPattern$real$arm4'];
+						Overlay.Routes<Table>['constantPattern$real'] & {
+							readonly arm1: Overlay.Routes<Table>['constantPattern$real$arm1'];
+							readonly arm2: Overlay.Routes<Table>['constantPattern$real$arm2'];
+							readonly arm3: Overlay.Routes<Table>['constantPattern$real$arm3'];
+							readonly arm4: Overlay.Routes<Table>['constantPattern$real$arm4'];
 						}
 					>;
 				}
@@ -1818,586 +1827,588 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$string: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$string']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$string']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$string']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$string']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$verbatimString: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$verbatimString']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$verbatimString']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$verbatimString']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$verbatimString']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$rawString: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$rawString']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$rawString']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$rawString']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$rawString']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$postfixUnaryExpression$plusPlus: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$plusPlus']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$postfixUnaryExpression$dashDash: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$postfixUnaryExpression$dashDash']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$dashDash']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$postfixUnaryExpression$dashDash']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$dashDash']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$postfixUnaryExpression$bang: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$postfixUnaryExpression$bang']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$bang']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$postfixUnaryExpression$bang']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$postfixUnaryExpression$bang']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$plusPlus: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plusPlus']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$dashDash: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$dashDash']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dashDash']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$dashDash']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dashDash']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$plus: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$plus']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plus']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$plus']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$plus']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$dash: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$dash']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dash']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$dash']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$dash']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$bang: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$bang']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$bang']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$bang']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$bang']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$tilde: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$tilde']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$tilde']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$tilde']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$tilde']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$amp: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$amp']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$amp']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$amp']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$amp']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$prefixUnaryExpression$caret: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$caret']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$caret']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$prefixUnaryExpression$caret']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$prefixUnaryExpression$caret']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$memberAccessExpression$dot: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$memberAccessExpression$dot']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$memberAccessExpression$dot']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$memberAccessExpression$dot']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$memberAccessExpression$dot']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$memberAccessExpression$dashGt: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$memberAccessExpression$dashGt']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$memberAccessExpression$dashGt']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$memberAccessExpression$dashGt']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$memberAccessExpression$dashGt']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$character$content: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$character$content']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$content']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$character$content']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$content']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$character$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$character$arm1']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$character$arm1']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm1']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$character$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$character$arm2']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$character$arm2']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm2']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$character$arm3: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$character$arm3']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm3']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$character$arm3']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm3']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$character$arm4: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$character$arm4']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm4']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$character$arm4']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$character$arm4']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$integer$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$integer$arm1']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$integer$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$integer$arm1']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$integer$arm1']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$integer$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$integer$arm2']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$integer$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$integer$arm2']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$integer$arm2']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$integer$arm3: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$integer$arm3']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$integer$arm3']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$integer$arm3']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$integer$arm3']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$real$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$real$arm1']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$real$arm1']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm1']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$real$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$real$arm2']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$real$arm2']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm2']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$real$arm3: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$real$arm3']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm3']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$real$arm3']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm3']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$constant$real$arm4: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['constantPattern$real$arm4']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm4']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['constantPattern$real$arm4']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['constantPattern$real$arm4']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$declaration$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['declarationPattern$discard']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['declarationPattern$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['declarationPattern$discard']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['declarationPattern$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$declaration$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['declarationPattern$parenthesizedVariableDesignation']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['declarationPattern$parenthesizedVariableDesignation']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['declarationPattern$parenthesizedVariableDesignation']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['declarationPattern$parenthesizedVariableDesignation']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$recursive$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['recursivePattern$discard']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['recursivePattern$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['recursivePattern$discard']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['recursivePattern$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$recursive$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['recursivePattern$parenthesizedVariableDesignation']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['recursivePattern$parenthesizedVariableDesignation']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['recursivePattern$parenthesizedVariableDesignation']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['recursivePattern$parenthesizedVariableDesignation']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$var$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['varPattern$discard']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['varPattern$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['varPattern$discard']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['varPattern$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$var$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['varPattern$parenthesizedVariableDesignation']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['varPattern$parenthesizedVariableDesignation']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['varPattern$parenthesizedVariableDesignation']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['varPattern$parenthesizedVariableDesignation']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$parenthesizedWithDesignation$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['parenthesizedPatternWithDesignation$discard']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['parenthesizedPatternWithDesignation$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['parenthesizedPatternWithDesignation$discard']>;
+					pattern: ArgsOf<Overlay.Routes<Table>['parenthesizedPatternWithDesignation$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation']>;
+			pattern: ArgsOf<Overlay.Routes<Table>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation']>;
+					pattern: ArgsOf<
+						Overlay.Routes<Table>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1: {
-		readonly constant: Routes<Table>['switchSectionArm1$constant'] & {
-			readonly binaryExpression: Routes<Table>['switchSectionArm1$constant$binaryExpression'];
-			readonly defaultExpression: Routes<Table>['switchSectionArm1$constant$defaultExpression'];
-			readonly interpolatedStringExpression: Routes<Table>['switchSectionArm1$constant$interpolatedStringExpression'];
-			readonly parenthesizedExpression: Routes<Table>['switchSectionArm1$constant$parenthesizedExpression'];
-			readonly postfixUnaryExpression: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression'] & {
-				readonly plusPlus: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-				readonly dashDash: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-				readonly bang: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang'];
+		readonly constant: Overlay.Routes<Table>['switchSectionArm1$constant'] & {
+			readonly binaryExpression: Overlay.Routes<Table>['switchSectionArm1$constant$binaryExpression'];
+			readonly defaultExpression: Overlay.Routes<Table>['switchSectionArm1$constant$defaultExpression'];
+			readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSectionArm1$constant$interpolatedStringExpression'];
+			readonly parenthesizedExpression: Overlay.Routes<Table>['switchSectionArm1$constant$parenthesizedExpression'];
+			readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression'] & {
+				readonly plusPlus: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+				readonly dashDash: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+				readonly bang: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang'];
 			};
-			readonly prefixUnaryExpression: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression'] & {
-				readonly plusPlus: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-				readonly dashDash: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-				readonly plus: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus'];
-				readonly dash: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash'];
-				readonly bang: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang'];
-				readonly tilde: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-				readonly amp: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp'];
-				readonly caret: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret'];
+			readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression'] & {
+				readonly plusPlus: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+				readonly dashDash: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+				readonly plus: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus'];
+				readonly dash: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash'];
+				readonly bang: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang'];
+				readonly tilde: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+				readonly amp: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp'];
+				readonly caret: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret'];
 			};
-			readonly sizeofExpression: Routes<Table>['switchSectionArm1$constant$sizeofExpression'];
-			readonly tupleExpression: Routes<Table>['switchSectionArm1$constant$tupleExpression'];
-			readonly typeofExpression: Routes<Table>['switchSectionArm1$constant$typeofExpression'];
-			readonly memberAccessExpression: Routes<Table>['switchSectionArm1$constant$memberAccessExpression'] & {
-				readonly dot: Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot'];
-				readonly dashGt: Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt'];
+			readonly sizeofExpression: Overlay.Routes<Table>['switchSectionArm1$constant$sizeofExpression'];
+			readonly tupleExpression: Overlay.Routes<Table>['switchSectionArm1$constant$tupleExpression'];
+			readonly typeofExpression: Overlay.Routes<Table>['switchSectionArm1$constant$typeofExpression'];
+			readonly memberAccessExpression: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression'] & {
+				readonly dot: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot'];
+				readonly dashGt: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt'];
 			};
-			readonly nameInvocationPattern: Routes<Table>['switchSectionArm1$constant$nameInvocationPattern'];
-			readonly complexInvocationExpression: Routes<Table>['switchSectionArm1$constant$complexInvocationExpression'];
-			readonly castExpression: Routes<Table>['switchSectionArm1$constant$castExpression'];
-			readonly null: Routes<Table>['switchSectionArm1$constant$null'];
-			readonly character: Routes<Table>['switchSectionArm1$constant$character'] & {
-				readonly content: Routes<Table>['switchSectionArm1$constant$character$content'];
-				readonly arm1: Routes<Table>['switchSectionArm1$constant$character$arm1'];
-				readonly arm2: Routes<Table>['switchSectionArm1$constant$character$arm2'];
-				readonly arm3: Routes<Table>['switchSectionArm1$constant$character$arm3'];
-				readonly arm4: Routes<Table>['switchSectionArm1$constant$character$arm4'];
+			readonly nameInvocationPattern: Overlay.Routes<Table>['switchSectionArm1$constant$nameInvocationPattern'];
+			readonly complexInvocationExpression: Overlay.Routes<Table>['switchSectionArm1$constant$complexInvocationExpression'];
+			readonly castExpression: Overlay.Routes<Table>['switchSectionArm1$constant$castExpression'];
+			readonly null: Overlay.Routes<Table>['switchSectionArm1$constant$null'];
+			readonly character: Overlay.Routes<Table>['switchSectionArm1$constant$character'] & {
+				readonly content: Overlay.Routes<Table>['switchSectionArm1$constant$character$content'];
+				readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm1'];
+				readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm2'];
+				readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm3'];
+				readonly arm4: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm4'];
 			};
-			readonly integer: Routes<Table>['switchSectionArm1$constant$integer'] & {
-				readonly arm1: Routes<Table>['switchSectionArm1$constant$integer$arm1'];
-				readonly arm2: Routes<Table>['switchSectionArm1$constant$integer$arm2'];
-				readonly arm3: Routes<Table>['switchSectionArm1$constant$integer$arm3'];
+			readonly integer: Overlay.Routes<Table>['switchSectionArm1$constant$integer'] & {
+				readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm1'];
+				readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm2'];
+				readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm3'];
 			};
-			readonly real: Routes<Table>['switchSectionArm1$constant$real'] & {
-				readonly arm1: Routes<Table>['switchSectionArm1$constant$real$arm1'];
-				readonly arm2: Routes<Table>['switchSectionArm1$constant$real$arm2'];
-				readonly arm3: Routes<Table>['switchSectionArm1$constant$real$arm3'];
-				readonly arm4: Routes<Table>['switchSectionArm1$constant$real$arm4'];
+			readonly real: Overlay.Routes<Table>['switchSectionArm1$constant$real'] & {
+				readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm1'];
+				readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm2'];
+				readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm3'];
+				readonly arm4: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm4'];
 			};
-			readonly string: Routes<Table>['switchSectionArm1$constant$string'];
-			readonly verbatimString: Routes<Table>['switchSectionArm1$constant$verbatimString'];
-			readonly rawString: Routes<Table>['switchSectionArm1$constant$rawString'];
+			readonly string: Overlay.Routes<Table>['switchSectionArm1$constant$string'];
+			readonly verbatimString: Overlay.Routes<Table>['switchSectionArm1$constant$verbatimString'];
+			readonly rawString: Overlay.Routes<Table>['switchSectionArm1$constant$rawString'];
 		};
-		readonly declaration: Routes<Table>['switchSectionArm1$declaration'] & {
-			readonly discard: Routes<Table>['switchSectionArm1$declaration$discard'];
-			readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+		readonly declaration: Overlay.Routes<Table>['switchSectionArm1$declaration'] & {
+			readonly discard: Overlay.Routes<Table>['switchSectionArm1$declaration$discard'];
+			readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 		};
-		readonly discard: Routes<Table>['switchSectionArm1$discard'];
-		readonly recursive: Routes<Table>['switchSectionArm1$recursive'] & {
-			readonly discard: Routes<Table>['switchSectionArm1$recursive$discard'];
-			readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+		readonly discard: Overlay.Routes<Table>['switchSectionArm1$discard'];
+		readonly recursive: Overlay.Routes<Table>['switchSectionArm1$recursive'] & {
+			readonly discard: Overlay.Routes<Table>['switchSectionArm1$recursive$discard'];
+			readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 		};
-		readonly var: Routes<Table>['switchSectionArm1$var'] & {
-			readonly discard: Routes<Table>['switchSectionArm1$var$discard'];
-			readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$var$parenthesizedVariableDesignation'];
+		readonly var: Overlay.Routes<Table>['switchSectionArm1$var'] & {
+			readonly discard: Overlay.Routes<Table>['switchSectionArm1$var$discard'];
+			readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$var$parenthesizedVariableDesignation'];
 		};
-		readonly negated: Routes<Table>['switchSectionArm1$negated'];
-		readonly parenthesizedWithDesignation: Routes<Table>['switchSectionArm1$parenthesizedWithDesignation'] & {
-			readonly discard: Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$discard'];
-			readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+		readonly negated: Overlay.Routes<Table>['switchSectionArm1$negated'];
+		readonly parenthesizedWithDesignation: Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation'] & {
+			readonly discard: Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$discard'];
+			readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 		};
-		readonly parenthesized: Routes<Table>['switchSectionArm1$parenthesized'];
-		readonly relational: Routes<Table>['switchSectionArm1$relational'];
-		readonly or: Routes<Table>['switchSectionArm1$or'];
-		readonly and: Routes<Table>['switchSectionArm1$and'];
-		readonly list: Routes<Table>['switchSectionArm1$list'];
-		readonly type: Routes<Table>['switchSectionArm1$type'];
+		readonly parenthesized: Overlay.Routes<Table>['switchSectionArm1$parenthesized'];
+		readonly relational: Overlay.Routes<Table>['switchSectionArm1$relational'];
+		readonly or: Overlay.Routes<Table>['switchSectionArm1$or'];
+		readonly and: Overlay.Routes<Table>['switchSectionArm1$and'];
+		readonly list: Overlay.Routes<Table>['switchSectionArm1$list'];
+		readonly type: Overlay.Routes<Table>['switchSectionArm1$type'];
 	};
 	readonly switchSectionArm2$switchSectionArm1: Seat<
 		ArgsOf<Table['buildSwitchSectionArm1']>,
@@ -2405,464 +2416,464 @@ export interface Routes<Table extends AnyTable> {
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$constant'] & {
-				readonly binaryExpression: Routes<Table>['switchSectionArm1$constant$binaryExpression'];
-				readonly defaultExpression: Routes<Table>['switchSectionArm1$constant$defaultExpression'];
-				readonly interpolatedStringExpression: Routes<Table>['switchSectionArm1$constant$interpolatedStringExpression'];
-				readonly parenthesizedExpression: Routes<Table>['switchSectionArm1$constant$parenthesizedExpression'];
-				readonly postfixUnaryExpression: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-					readonly bang: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang'];
+			Overlay.Routes<Table>['switchSectionArm1$constant'] & {
+				readonly binaryExpression: Overlay.Routes<Table>['switchSectionArm1$constant$binaryExpression'];
+				readonly defaultExpression: Overlay.Routes<Table>['switchSectionArm1$constant$defaultExpression'];
+				readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSectionArm1$constant$interpolatedStringExpression'];
+				readonly parenthesizedExpression: Overlay.Routes<Table>['switchSectionArm1$constant$parenthesizedExpression'];
+				readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+					readonly bang: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang'];
 				};
-				readonly prefixUnaryExpression: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-					readonly plus: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus'];
-					readonly dash: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash'];
-					readonly bang: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang'];
-					readonly tilde: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-					readonly amp: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp'];
-					readonly caret: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret'];
+				readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+					readonly plus: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus'];
+					readonly dash: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash'];
+					readonly bang: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang'];
+					readonly tilde: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+					readonly amp: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp'];
+					readonly caret: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret'];
 				};
-				readonly sizeofExpression: Routes<Table>['switchSectionArm1$constant$sizeofExpression'];
-				readonly tupleExpression: Routes<Table>['switchSectionArm1$constant$tupleExpression'];
-				readonly typeofExpression: Routes<Table>['switchSectionArm1$constant$typeofExpression'];
-				readonly memberAccessExpression: Routes<Table>['switchSectionArm1$constant$memberAccessExpression'] & {
-					readonly dot: Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot'];
-					readonly dashGt: Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt'];
+				readonly sizeofExpression: Overlay.Routes<Table>['switchSectionArm1$constant$sizeofExpression'];
+				readonly tupleExpression: Overlay.Routes<Table>['switchSectionArm1$constant$tupleExpression'];
+				readonly typeofExpression: Overlay.Routes<Table>['switchSectionArm1$constant$typeofExpression'];
+				readonly memberAccessExpression: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression'] & {
+					readonly dot: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot'];
+					readonly dashGt: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt'];
 				};
-				readonly nameInvocationPattern: Routes<Table>['switchSectionArm1$constant$nameInvocationPattern'];
-				readonly complexInvocationExpression: Routes<Table>['switchSectionArm1$constant$complexInvocationExpression'];
-				readonly castExpression: Routes<Table>['switchSectionArm1$constant$castExpression'];
-				readonly null: Routes<Table>['switchSectionArm1$constant$null'];
-				readonly character: Routes<Table>['switchSectionArm1$constant$character'] & {
-					readonly content: Routes<Table>['switchSectionArm1$constant$character$content'];
-					readonly arm1: Routes<Table>['switchSectionArm1$constant$character$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm1$constant$character$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm1$constant$character$arm3'];
-					readonly arm4: Routes<Table>['switchSectionArm1$constant$character$arm4'];
+				readonly nameInvocationPattern: Overlay.Routes<Table>['switchSectionArm1$constant$nameInvocationPattern'];
+				readonly complexInvocationExpression: Overlay.Routes<Table>['switchSectionArm1$constant$complexInvocationExpression'];
+				readonly castExpression: Overlay.Routes<Table>['switchSectionArm1$constant$castExpression'];
+				readonly null: Overlay.Routes<Table>['switchSectionArm1$constant$null'];
+				readonly character: Overlay.Routes<Table>['switchSectionArm1$constant$character'] & {
+					readonly content: Overlay.Routes<Table>['switchSectionArm1$constant$character$content'];
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm3'];
+					readonly arm4: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm4'];
 				};
-				readonly integer: Routes<Table>['switchSectionArm1$constant$integer'] & {
-					readonly arm1: Routes<Table>['switchSectionArm1$constant$integer$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm1$constant$integer$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm1$constant$integer$arm3'];
+				readonly integer: Overlay.Routes<Table>['switchSectionArm1$constant$integer'] & {
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm3'];
 				};
-				readonly real: Routes<Table>['switchSectionArm1$constant$real'] & {
-					readonly arm1: Routes<Table>['switchSectionArm1$constant$real$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm1$constant$real$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm1$constant$real$arm3'];
-					readonly arm4: Routes<Table>['switchSectionArm1$constant$real$arm4'];
+				readonly real: Overlay.Routes<Table>['switchSectionArm1$constant$real'] & {
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm3'];
+					readonly arm4: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm4'];
 				};
-				readonly string: Routes<Table>['switchSectionArm1$constant$string'];
-				readonly verbatimString: Routes<Table>['switchSectionArm1$constant$verbatimString'];
-				readonly rawString: Routes<Table>['switchSectionArm1$constant$rawString'];
+				readonly string: Overlay.Routes<Table>['switchSectionArm1$constant$string'];
+				readonly verbatimString: Overlay.Routes<Table>['switchSectionArm1$constant$verbatimString'];
+				readonly rawString: Overlay.Routes<Table>['switchSectionArm1$constant$rawString'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$declaration: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$declaration'] & {
-				readonly discard: Routes<Table>['switchSectionArm1$declaration$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+			Overlay.Routes<Table>['switchSectionArm1$declaration'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm1$declaration$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$discard: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$discard']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$discard']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$recursive: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$recursive'] & {
-				readonly discard: Routes<Table>['switchSectionArm1$recursive$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+			Overlay.Routes<Table>['switchSectionArm1$recursive'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm1$recursive$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$var: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$var'] & {
-				readonly discard: Routes<Table>['switchSectionArm1$var$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$var$parenthesizedVariableDesignation'];
+			Overlay.Routes<Table>['switchSectionArm1$var'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm1$var$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$var$parenthesizedVariableDesignation'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$negated: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$negated']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$negated']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$parenthesizedWithDesignation'] & {
-				readonly discard: Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+			Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$parenthesized: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$parenthesized']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$parenthesized']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$relational: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$relational']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$relational']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$or: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$or']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$or']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$and: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$and']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$and']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$list: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$list']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$list']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$type: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$type']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$type']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$binaryExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$binaryExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$binaryExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$defaultExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$defaultExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$defaultExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$interpolatedStringExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$interpolatedStringExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$parenthesizedExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$parenthesizedExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression'] & {
-				readonly plusPlus: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-				readonly dashDash: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-				readonly bang: Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang'];
+			Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression'] & {
+				readonly plusPlus: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+				readonly dashDash: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+				readonly bang: Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression'] & {
-				readonly plusPlus: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-				readonly dashDash: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-				readonly plus: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus'];
-				readonly dash: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash'];
-				readonly bang: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang'];
-				readonly tilde: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-				readonly amp: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp'];
-				readonly caret: Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret'];
+			Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression'] & {
+				readonly plusPlus: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+				readonly dashDash: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+				readonly plus: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus'];
+				readonly dash: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash'];
+				readonly bang: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang'];
+				readonly tilde: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+				readonly amp: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp'];
+				readonly caret: Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$sizeofExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$sizeofExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$sizeofExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$tupleExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$tupleExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$tupleExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$typeofExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$typeofExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$typeofExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$memberAccessExpression: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$constant$memberAccessExpression'] & {
-				readonly dot: Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot'];
-				readonly dashGt: Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt'];
+			Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression'] & {
+				readonly dot: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot'];
+				readonly dashGt: Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$nameInvocationPattern']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$nameInvocationPattern']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$complexInvocationExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$complexInvocationExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$castExpression: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$castExpression']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$castExpression']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$null: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$null']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$null']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$character: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$constant$character'] & {
-				readonly content: Routes<Table>['switchSectionArm1$constant$character$content'];
-				readonly arm1: Routes<Table>['switchSectionArm1$constant$character$arm1'];
-				readonly arm2: Routes<Table>['switchSectionArm1$constant$character$arm2'];
-				readonly arm3: Routes<Table>['switchSectionArm1$constant$character$arm3'];
-				readonly arm4: Routes<Table>['switchSectionArm1$constant$character$arm4'];
+			Overlay.Routes<Table>['switchSectionArm1$constant$character'] & {
+				readonly content: Overlay.Routes<Table>['switchSectionArm1$constant$character$content'];
+				readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm1'];
+				readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm2'];
+				readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm3'];
+				readonly arm4: Overlay.Routes<Table>['switchSectionArm1$constant$character$arm4'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$integer: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$constant$integer'] & {
-				readonly arm1: Routes<Table>['switchSectionArm1$constant$integer$arm1'];
-				readonly arm2: Routes<Table>['switchSectionArm1$constant$integer$arm2'];
-				readonly arm3: Routes<Table>['switchSectionArm1$constant$integer$arm3'];
+			Overlay.Routes<Table>['switchSectionArm1$constant$integer'] & {
+				readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm1'];
+				readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm2'];
+				readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm3'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$real: Seat<
 		ArgsOf<
-			Routes<Table>['switchSectionArm1$constant$real'] & {
-				readonly arm1: Routes<Table>['switchSectionArm1$constant$real$arm1'];
-				readonly arm2: Routes<Table>['switchSectionArm1$constant$real$arm2'];
-				readonly arm3: Routes<Table>['switchSectionArm1$constant$real$arm3'];
-				readonly arm4: Routes<Table>['switchSectionArm1$constant$real$arm4'];
+			Overlay.Routes<Table>['switchSectionArm1$constant$real'] & {
+				readonly arm1: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm1'];
+				readonly arm2: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm2'];
+				readonly arm3: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm3'];
+				readonly arm4: Overlay.Routes<Table>['switchSectionArm1$constant$real$arm4'];
 			}
 		>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$string: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$string']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$string']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$verbatimString: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$verbatimString']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$verbatimString']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$rawString: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$rawString']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$rawString']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$plusPlus']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$dashDash']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$postfixUnaryExpression$bang']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plusPlus']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dashDash']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$plus']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$dash']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$bang']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$tilde']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$amp']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$prefixUnaryExpression$caret']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dot']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$memberAccessExpression$dashGt']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$character$content: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$character$content']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$character$content']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$character$arm1: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$character$arm1']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$character$arm1']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$character$arm2: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$character$arm2']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$character$arm2']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$character$arm3: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$character$arm3']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$character$arm3']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$character$arm4: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$character$arm4']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$character$arm4']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$integer$arm1: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$integer$arm1']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm1']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$integer$arm2: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$integer$arm2']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm2']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$integer$arm3: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$integer$arm3']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$integer$arm3']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$real$arm1: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$real$arm1']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$real$arm1']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$real$arm2: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$real$arm2']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$real$arm2']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$real$arm3: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$real$arm3']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$real$arm3']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$constant$real$arm4: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$constant$real$arm4']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$constant$real$arm4']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$declaration$discard: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$declaration$discard']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$declaration$discard']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$declaration$parenthesizedVariableDesignation']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$declaration$parenthesizedVariableDesignation']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$recursive$discard: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$recursive$discard']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$recursive$discard']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$recursive$parenthesizedVariableDesignation']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$recursive$parenthesizedVariableDesignation']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$var$discard: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$var$discard']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$var$discard']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$var$parenthesizedVariableDesignation']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$var$parenthesizedVariableDesignation']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$discard']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$discard']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation: Seat<
-		ArgsOf<Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation']>,
+		ArgsOf<Overlay.Routes<Table>['switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation']>,
 		ReturnType<typeof F.buildSwitchSectionArm2>
 	>;
 	readonly switchSectionArm2: {
-		readonly switchSectionArm1: Routes<Table>['switchSectionArm2$switchSectionArm1'] & {
-			readonly constant: Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
-				readonly binaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
-				readonly defaultExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
-				readonly interpolatedStringExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
-				readonly parenthesizedExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
-				readonly postfixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-					readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+		readonly switchSectionArm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1'] & {
+			readonly constant: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
+				readonly binaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
+				readonly defaultExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
+				readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
+				readonly parenthesizedExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
+				readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+					readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 				};
-				readonly prefixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-					readonly plus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-					readonly dash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-					readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-					readonly tilde: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-					readonly amp: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-					readonly caret: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+				readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+					readonly plus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+					readonly dash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+					readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+					readonly tilde: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+					readonly amp: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+					readonly caret: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 				};
-				readonly sizeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
-				readonly tupleExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
-				readonly typeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
-				readonly memberAccessExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
-					readonly dot: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-					readonly dashGt: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+				readonly sizeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
+				readonly tupleExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
+				readonly typeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
+				readonly memberAccessExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
+					readonly dot: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+					readonly dashGt: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 				};
-				readonly nameInvocationPattern: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
-				readonly complexInvocationExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
-				readonly castExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
-				readonly null: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
-				readonly character: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
-					readonly content: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
-					readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
-					readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
+				readonly nameInvocationPattern: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
+				readonly complexInvocationExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
+				readonly castExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
+				readonly null: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
+				readonly character: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
+					readonly content: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
+					readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
 				};
-				readonly integer: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
-					readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
+				readonly integer: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
 				};
-				readonly real: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
-					readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
-					readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
+				readonly real: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
+					readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
 				};
-				readonly string: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
-				readonly verbatimString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
-				readonly rawString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
+				readonly string: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
+				readonly verbatimString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
+				readonly rawString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
 			};
-			readonly declaration: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
-				readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+			readonly declaration: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 			};
-			readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$discard'];
-			readonly recursive: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
-				readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+			readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$discard'];
+			readonly recursive: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 			};
-			readonly var: Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
-				readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
+			readonly var: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
 			};
-			readonly negated: Routes<Table>['switchSectionArm2$switchSectionArm1$negated'];
-			readonly parenthesizedWithDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
-				readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
-				readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+			readonly negated: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$negated'];
+			readonly parenthesizedWithDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
+				readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
+				readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 			};
-			readonly parenthesized: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized'];
-			readonly relational: Routes<Table>['switchSectionArm2$switchSectionArm1$relational'];
-			readonly or: Routes<Table>['switchSectionArm2$switchSectionArm1$or'];
-			readonly and: Routes<Table>['switchSectionArm2$switchSectionArm1$and'];
-			readonly list: Routes<Table>['switchSectionArm2$switchSectionArm1$list'];
-			readonly type: Routes<Table>['switchSectionArm2$switchSectionArm1$type'];
+			readonly parenthesized: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized'];
+			readonly relational: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$relational'];
+			readonly or: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$or'];
+			readonly and: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$and'];
+			readonly list: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$list'];
+			readonly type: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$type'];
 		};
 	};
 	readonly switchSection$arm2: <
@@ -2888,84 +2899,84 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1'] & {
-					readonly constant: Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
-						readonly binaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
-						readonly defaultExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
-						readonly interpolatedStringExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
-						readonly parenthesizedExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
-						readonly postfixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-							readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-							readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-							readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1'] & {
+					readonly constant: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
+						readonly binaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
+						readonly defaultExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
+						readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
+						readonly parenthesizedExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
+						readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+							readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+							readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+							readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 						};
-						readonly prefixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-							readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-							readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-							readonly plus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-							readonly dash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-							readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-							readonly tilde: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-							readonly amp: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-							readonly caret: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+						readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+							readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+							readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+							readonly plus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+							readonly dash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+							readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+							readonly tilde: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+							readonly amp: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+							readonly caret: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 						};
-						readonly sizeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
-						readonly tupleExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
-						readonly typeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
-						readonly memberAccessExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
-							readonly dot: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-							readonly dashGt: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+						readonly sizeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
+						readonly tupleExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
+						readonly typeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
+						readonly memberAccessExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
+							readonly dot: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+							readonly dashGt: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 						};
-						readonly nameInvocationPattern: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
-						readonly complexInvocationExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
-						readonly castExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
-						readonly null: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
-						readonly character: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
-							readonly content: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
-							readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
-							readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
-							readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
-							readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
+						readonly nameInvocationPattern: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
+						readonly complexInvocationExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
+						readonly castExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
+						readonly null: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
+						readonly character: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
+							readonly content: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
+							readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
+							readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
+							readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
+							readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
 						};
-						readonly integer: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
-							readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
-							readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
-							readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
+						readonly integer: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
+							readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
+							readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
+							readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
 						};
-						readonly real: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
-							readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
-							readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
-							readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
-							readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
+						readonly real: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
+							readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
+							readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
+							readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
+							readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
 						};
-						readonly string: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
-						readonly verbatimString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
-						readonly rawString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
+						readonly string: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
+						readonly verbatimString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
+						readonly rawString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
 					};
-					readonly declaration: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
-						readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
-						readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+					readonly declaration: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
+						readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
+						readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 					};
-					readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$discard'];
-					readonly recursive: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
-						readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
-						readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+					readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$discard'];
+					readonly recursive: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
+						readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
+						readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 					};
-					readonly var: Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
-						readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
-						readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
+					readonly var: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
+						readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
+						readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
 					};
-					readonly negated: Routes<Table>['switchSectionArm2$switchSectionArm1$negated'];
-					readonly parenthesizedWithDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
-						readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
-						readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+					readonly negated: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$negated'];
+					readonly parenthesizedWithDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
+						readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
+						readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 					};
-					readonly parenthesized: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized'];
-					readonly relational: Routes<Table>['switchSectionArm2$switchSectionArm1$relational'];
-					readonly or: Routes<Table>['switchSectionArm2$switchSectionArm1$or'];
-					readonly and: Routes<Table>['switchSectionArm2$switchSectionArm1$and'];
-					readonly list: Routes<Table>['switchSectionArm2$switchSectionArm1$list'];
-					readonly type: Routes<Table>['switchSectionArm2$switchSectionArm1$type'];
+					readonly parenthesized: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized'];
+					readonly relational: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$relational'];
+					readonly or: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$or'];
+					readonly and: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$and'];
+					readonly list: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$list'];
+					readonly type: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$type'];
 				}
 			>;
 		}
@@ -2975,84 +2986,84 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1'] & {
-							readonly constant: Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
-								readonly binaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
-								readonly defaultExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
-								readonly interpolatedStringExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
-								readonly parenthesizedExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
-								readonly postfixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-									readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-									readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-									readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1'] & {
+							readonly constant: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
+								readonly binaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
+								readonly defaultExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
+								readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
+								readonly parenthesizedExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
+								readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+									readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+									readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+									readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 								};
-								readonly prefixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-									readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-									readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-									readonly plus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-									readonly dash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-									readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-									readonly tilde: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-									readonly amp: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-									readonly caret: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+								readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+									readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+									readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+									readonly plus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+									readonly dash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+									readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+									readonly tilde: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+									readonly amp: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+									readonly caret: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 								};
-								readonly sizeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
-								readonly tupleExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
-								readonly typeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
-								readonly memberAccessExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
-									readonly dot: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-									readonly dashGt: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+								readonly sizeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
+								readonly tupleExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
+								readonly typeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
+								readonly memberAccessExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
+									readonly dot: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+									readonly dashGt: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 								};
-								readonly nameInvocationPattern: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
-								readonly complexInvocationExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
-								readonly castExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
-								readonly null: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
-								readonly character: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
-									readonly content: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
-									readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
-									readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
-									readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
-									readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
+								readonly nameInvocationPattern: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
+								readonly complexInvocationExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
+								readonly castExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
+								readonly null: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
+								readonly character: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
+									readonly content: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
+									readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
+									readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
+									readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
+									readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
 								};
-								readonly integer: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
-									readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
-									readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
-									readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
+								readonly integer: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
+									readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
+									readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
+									readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
 								};
-								readonly real: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
-									readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
-									readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
-									readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
-									readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
+								readonly real: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
+									readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
+									readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
+									readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
+									readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
 								};
-								readonly string: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
-								readonly verbatimString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
-								readonly rawString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
+								readonly string: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
+								readonly verbatimString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
+								readonly rawString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
 							};
-							readonly declaration: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
-								readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
-								readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+							readonly declaration: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
+								readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
+								readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 							};
-							readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$discard'];
-							readonly recursive: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
-								readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
-								readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+							readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$discard'];
+							readonly recursive: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
+								readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
+								readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 							};
-							readonly var: Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
-								readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
-								readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
+							readonly var: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
+								readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
+								readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
 							};
-							readonly negated: Routes<Table>['switchSectionArm2$switchSectionArm1$negated'];
-							readonly parenthesizedWithDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
-								readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
-								readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+							readonly negated: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$negated'];
+							readonly parenthesizedWithDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
+								readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
+								readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 							};
-							readonly parenthesized: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized'];
-							readonly relational: Routes<Table>['switchSectionArm2$switchSectionArm1$relational'];
-							readonly or: Routes<Table>['switchSectionArm2$switchSectionArm1$or'];
-							readonly and: Routes<Table>['switchSectionArm2$switchSectionArm1$and'];
-							readonly list: Routes<Table>['switchSectionArm2$switchSectionArm1$list'];
-							readonly type: Routes<Table>['switchSectionArm2$switchSectionArm1$type'];
+							readonly parenthesized: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized'];
+							readonly relational: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$relational'];
+							readonly or: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$or'];
+							readonly and: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$and'];
+							readonly list: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$list'];
+							readonly type: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$type'];
 						}
 					>;
 				}
@@ -3062,58 +3073,58 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
-					readonly binaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
-					readonly defaultExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
-					readonly interpolatedStringExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
-					readonly parenthesizedExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
-					readonly postfixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-						readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-						readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-						readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
+					readonly binaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
+					readonly defaultExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
+					readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
+					readonly parenthesizedExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
+					readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+						readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+						readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+						readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 					};
-					readonly prefixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-						readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-						readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-						readonly plus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-						readonly dash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-						readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-						readonly tilde: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-						readonly amp: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-						readonly caret: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+					readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+						readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+						readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+						readonly plus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+						readonly dash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+						readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+						readonly tilde: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+						readonly amp: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+						readonly caret: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 					};
-					readonly sizeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
-					readonly tupleExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
-					readonly typeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
-					readonly memberAccessExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
-						readonly dot: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-						readonly dashGt: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+					readonly sizeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
+					readonly tupleExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
+					readonly typeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
+					readonly memberAccessExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
+						readonly dot: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+						readonly dashGt: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 					};
-					readonly nameInvocationPattern: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
-					readonly complexInvocationExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
-					readonly castExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
-					readonly null: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
-					readonly character: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
-						readonly content: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
-						readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
-						readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
-						readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
-						readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
+					readonly nameInvocationPattern: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
+					readonly complexInvocationExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
+					readonly castExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
+					readonly null: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
+					readonly character: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
+						readonly content: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
+						readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
+						readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
+						readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
+						readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
 					};
-					readonly integer: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
-						readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
-						readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
-						readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
+					readonly integer: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
+						readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
+						readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
+						readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
 					};
-					readonly real: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
-						readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
-						readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
-						readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
-						readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
+					readonly real: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
+						readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
+						readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
+						readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
+						readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
 					};
-					readonly string: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
-					readonly verbatimString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
-					readonly rawString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
+					readonly string: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
+					readonly verbatimString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
+					readonly rawString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
 				}
 			>;
 		}
@@ -3123,58 +3134,58 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
-							readonly binaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
-							readonly defaultExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
-							readonly interpolatedStringExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
-							readonly parenthesizedExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
-							readonly postfixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-								readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-								readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-								readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant'] & {
+							readonly binaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression'];
+							readonly defaultExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression'];
+							readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression'];
+							readonly parenthesizedExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression'];
+							readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+								readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+								readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+								readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 							};
-							readonly prefixUnaryExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-								readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-								readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-								readonly plus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-								readonly dash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-								readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-								readonly tilde: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-								readonly amp: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-								readonly caret: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+							readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+								readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+								readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+								readonly plus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+								readonly dash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+								readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+								readonly tilde: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+								readonly amp: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+								readonly caret: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 							};
-							readonly sizeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
-							readonly tupleExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
-							readonly typeofExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
-							readonly memberAccessExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
-								readonly dot: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-								readonly dashGt: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+							readonly sizeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression'];
+							readonly tupleExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression'];
+							readonly typeofExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression'];
+							readonly memberAccessExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
+								readonly dot: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+								readonly dashGt: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 							};
-							readonly nameInvocationPattern: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
-							readonly complexInvocationExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
-							readonly castExpression: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
-							readonly null: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
-							readonly character: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
-								readonly content: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
-								readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
-								readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
-								readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
-								readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
+							readonly nameInvocationPattern: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern'];
+							readonly complexInvocationExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression'];
+							readonly castExpression: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression'];
+							readonly null: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null'];
+							readonly character: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
+								readonly content: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
+								readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
+								readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
+								readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
+								readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
 							};
-							readonly integer: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
-								readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
-								readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
-								readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
+							readonly integer: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
+								readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
+								readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
+								readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
 							};
-							readonly real: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
-								readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
-								readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
-								readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
-								readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
+							readonly real: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
+								readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
+								readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
+								readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
+								readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
 							};
-							readonly string: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
-							readonly verbatimString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
-							readonly rawString: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
+							readonly string: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string'];
+							readonly verbatimString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString'];
+							readonly rawString: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString'];
 						}
 					>;
 				}
@@ -3184,9 +3195,9 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$declaration: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
-					readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
+					readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 				}
 			>;
 		}
@@ -3196,9 +3207,9 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
-							readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
-							readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration'] & {
+							readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard'];
+							readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 						}
 					>;
 				}
@@ -3207,14 +3218,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$discard']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$discard']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -3222,9 +3233,9 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$recursive: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
-					readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
+					readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 				}
 			>;
 		}
@@ -3234,9 +3245,9 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
-							readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
-							readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive'] & {
+							readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard'];
+							readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 						}
 					>;
 				}
@@ -3246,9 +3257,9 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$var: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
-					readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
+					readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
 				}
 			>;
 		}
@@ -3258,9 +3269,9 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
-							readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
-							readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var'] & {
+							readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard'];
+							readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
 						}
 					>;
 				}
@@ -3269,14 +3280,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$negated: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$negated']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$negated']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$negated']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$negated']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -3284,9 +3295,9 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
-					readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
+					readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 				}
 			>;
 		}
@@ -3296,9 +3307,9 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
-							readonly discard: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
-							readonly parenthesizedVariableDesignation: Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] & {
+							readonly discard: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
+							readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 						}
 					>;
 				}
@@ -3307,120 +3318,108 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$parenthesized: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesized']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$relational: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$relational']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$relational']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$relational']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$relational']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$or: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$or']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$or']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$or']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$or']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$and: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$and']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$and']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$and']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$and']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$list: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$list']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$list']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$list']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$list']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$type: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$type']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$type']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$type']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$type']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$binaryExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$binaryExpression']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$defaultExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildSwitchSection']>
-	) => ReturnType<Table['buildSwitchSection']>;
-	readonly switchSection$arm2$switchSectionArm1$constant$interpolatedStringExpression: <
-		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression']
 			>;
 		}
 	>(
@@ -3429,15 +3428,17 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$defaultExpression']
 					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
-	readonly switchSection$arm2$switchSectionArm1$constant$parenthesizedExpression: <
+	readonly switchSection$arm2$switchSectionArm1$constant$interpolatedStringExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression']>;
+			switchSectionArm2: ArgsOf<
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression']
+			>;
 		}
 	>(
 		config: V &
@@ -3445,7 +3446,25 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression']
+					>;
+				}
+			>,
+		options?: OptionsArg<Table['buildSwitchSection']>
+	) => ReturnType<Table['buildSwitchSection']>;
+	readonly switchSection$arm2$switchSectionArm1$constant$parenthesizedExpression: <
+		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
+			switchSectionArm2: ArgsOf<
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression']
+			>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression']
 					>;
 				}
 			>,
@@ -3454,10 +3473,10 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-					readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+					readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 				}
 			>;
 		}
@@ -3467,10 +3486,10 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-							readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-							readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-							readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+							readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+							readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+							readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 						}
 					>;
 				}
@@ -3480,15 +3499,15 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-					readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-					readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-					readonly plus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-					readonly dash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-					readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-					readonly tilde: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-					readonly amp: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-					readonly caret: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+					readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+					readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+					readonly plus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+					readonly dash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+					readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+					readonly tilde: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+					readonly amp: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+					readonly caret: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 				}
 			>;
 		}
@@ -3498,15 +3517,15 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-							readonly plusPlus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-							readonly dashDash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-							readonly plus: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-							readonly dash: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-							readonly bang: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-							readonly tilde: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-							readonly amp: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-							readonly caret: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+							readonly plusPlus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+							readonly dashDash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+							readonly plus: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+							readonly dash: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+							readonly bang: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+							readonly tilde: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+							readonly amp: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+							readonly caret: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 						}
 					>;
 				}
@@ -3515,42 +3534,48 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$sizeofExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$sizeofExpression']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$tupleExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$tupleExpression']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$typeofExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$typeofExpression']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -3558,9 +3583,9 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$memberAccessExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
-					readonly dot: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-					readonly dashGt: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
+					readonly dot: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+					readonly dashGt: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 				}
 			>;
 		}
@@ -3570,9 +3595,9 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
-							readonly dot: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-							readonly dashGt: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression'] & {
+							readonly dot: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+							readonly dashGt: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 						}
 					>;
 				}
@@ -3581,7 +3606,9 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$nameInvocationPattern: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern']>;
+			switchSectionArm2: ArgsOf<
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern']
+			>;
 		}
 	>(
 		config: V &
@@ -3589,7 +3616,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern']
 					>;
 				}
 			>,
@@ -3598,7 +3625,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$complexInvocationExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression']
 			>;
 		}
 	>(
@@ -3607,7 +3634,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression']
 					>;
 				}
 			>,
@@ -3615,28 +3642,30 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$castExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$castExpression']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$null: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$null']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -3644,12 +3673,12 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$character: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
-					readonly content: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
-					readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
-					readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
+					readonly content: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
+					readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
 				}
 			>;
 		}
@@ -3659,12 +3688,12 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
-							readonly content: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
-							readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
-							readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
-							readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
-							readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character'] & {
+							readonly content: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content'];
+							readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1'];
+							readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2'];
+							readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3'];
+							readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4'];
 						}
 					>;
 				}
@@ -3674,10 +3703,10 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$integer: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
-					readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
 				}
 			>;
 		}
@@ -3687,10 +3716,10 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
-							readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
-							readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
-							readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer'] & {
+							readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1'];
+							readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2'];
+							readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3'];
 						}
 					>;
 				}
@@ -3700,11 +3729,11 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$real: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
-					readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
-					readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
-					readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
-					readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
+					readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
+					readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
+					readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
+					readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
 				}
 			>;
 		}
@@ -3714,11 +3743,11 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
-							readonly arm1: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
-							readonly arm2: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
-							readonly arm3: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
-							readonly arm4: Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real'] & {
+							readonly arm1: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1'];
+							readonly arm2: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2'];
+							readonly arm3: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3'];
+							readonly arm4: Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4'];
 						}
 					>;
 				}
@@ -3727,42 +3756,44 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$string: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$string']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$verbatimString: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$verbatimString']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$rawString: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$rawString']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -3770,7 +3801,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus']
 			>;
 		}
 	>(
@@ -3779,7 +3810,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus']
 					>;
 				}
 			>,
@@ -3788,7 +3819,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash']
 			>;
 		}
 	>(
@@ -3797,7 +3828,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash']
 					>;
 				}
 			>,
@@ -3806,7 +3837,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$bang: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang']
 			>;
 		}
 	>(
@@ -3815,7 +3846,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang']
 					>;
 				}
 			>,
@@ -3824,7 +3855,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus']
 			>;
 		}
 	>(
@@ -3833,7 +3864,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus']
 					>;
 				}
 			>,
@@ -3842,7 +3873,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash']
 			>;
 		}
 	>(
@@ -3851,7 +3882,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash']
 					>;
 				}
 			>,
@@ -3860,7 +3891,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plus: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus']
 			>;
 		}
 	>(
@@ -3869,7 +3900,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus']
 					>;
 				}
 			>,
@@ -3878,7 +3909,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dash: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash']
 			>;
 		}
 	>(
@@ -3887,7 +3918,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash']
 					>;
 				}
 			>,
@@ -3896,7 +3927,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$bang: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang']
 			>;
 		}
 	>(
@@ -3905,7 +3936,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang']
 					>;
 				}
 			>,
@@ -3914,7 +3945,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$tilde: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde']
 			>;
 		}
 	>(
@@ -3923,7 +3954,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde']
 					>;
 				}
 			>,
@@ -3932,7 +3963,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$amp: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp']
 			>;
 		}
 	>(
@@ -3941,7 +3972,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp']
 					>;
 				}
 			>,
@@ -3950,7 +3981,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$caret: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret']
 			>;
 		}
 	>(
@@ -3959,7 +3990,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret']
 					>;
 				}
 			>,
@@ -3968,7 +3999,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dot: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot']
 			>;
 		}
 	>(
@@ -3977,7 +4008,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot']
 					>;
 				}
 			>,
@@ -3986,7 +4017,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dashGt: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt']
 			>;
 		}
 	>(
@@ -3995,7 +4026,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt']
 					>;
 				}
 			>,
@@ -4003,182 +4034,194 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$character$content: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content']>;
+			switchSectionArm2: ArgsOf<
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content']
+			>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$content']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$character$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm1']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$character$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm2']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$character$arm3: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm3']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$character$arm4: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4']>;
+					switchSectionArm2: ArgsOf<
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$character$arm4']
+					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$integer$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm1']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$integer$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm2']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$integer$arm3: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$integer$arm3']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$real$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm1']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$real$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm2']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$real$arm3: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm3']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$constant$real$arm4: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$constant$real$arm4']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$declaration$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -4186,7 +4229,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation']
 			>;
 		}
 	>(
@@ -4195,7 +4238,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation']
 					>;
 				}
 			>,
@@ -4203,14 +4246,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$recursive$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -4218,7 +4261,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation']
 			>;
 		}
 	>(
@@ -4227,7 +4270,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation']
 					>;
 				}
 			>,
@@ -4235,14 +4278,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection$arm2$switchSectionArm1$var$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-			switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard']>;
+			switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
-					switchSectionArm2: ArgsOf<Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard']>;
+					switchSectionArm2: ArgsOf<Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$discard']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
@@ -4250,7 +4293,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation']
 			>;
 		}
 	>(
@@ -4259,7 +4302,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation']
 					>;
 				}
 			>,
@@ -4268,7 +4311,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard']
 			>;
 		}
 	>(
@@ -4277,7 +4320,7 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard']
 					>;
 				}
 			>,
@@ -4286,7 +4329,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 			switchSectionArm2: ArgsOf<
-				Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation']
+				Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation']
 			>;
 		}
 	>(
@@ -4295,109 +4338,109 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSection']>[0], 'switchSectionArm2'> & {
 					switchSectionArm2: ArgsOf<
-						Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation']
+						Overlay.Routes<Table>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation']
 					>;
 				}
 			>,
 		options?: OptionsArg<Table['buildSwitchSection']>
 	) => ReturnType<Table['buildSwitchSection']>;
 	readonly switchSection: Table['buildSwitchSection'] & {
-		readonly arm2: Routes<Table>['switchSection$arm2'] & {
-			readonly switchSectionArm1: Routes<Table>['switchSection$arm2$switchSectionArm1'] & {
-				readonly constant: Routes<Table>['switchSection$arm2$switchSectionArm1$constant'] & {
-					readonly binaryExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$binaryExpression'];
-					readonly defaultExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$defaultExpression'];
-					readonly interpolatedStringExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$interpolatedStringExpression'];
-					readonly parenthesizedExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$parenthesizedExpression'];
-					readonly postfixUnaryExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
-						readonly plusPlus: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
-						readonly dashDash: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
-						readonly bang: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
+		readonly arm2: Overlay.Routes<Table>['switchSection$arm2'] & {
+			readonly switchSectionArm1: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1'] & {
+				readonly constant: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant'] & {
+					readonly binaryExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$binaryExpression'];
+					readonly defaultExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$defaultExpression'];
+					readonly interpolatedStringExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$interpolatedStringExpression'];
+					readonly parenthesizedExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$parenthesizedExpression'];
+					readonly postfixUnaryExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression'] & {
+						readonly plusPlus: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus'];
+						readonly dashDash: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash'];
+						readonly bang: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$bang'];
 					};
-					readonly prefixUnaryExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
-						readonly plusPlus: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
-						readonly dashDash: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
-						readonly plus: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
-						readonly dash: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
-						readonly bang: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
-						readonly tilde: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
-						readonly amp: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
-						readonly caret: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
+					readonly prefixUnaryExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression'] & {
+						readonly plusPlus: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus'];
+						readonly dashDash: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash'];
+						readonly plus: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plus'];
+						readonly dash: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dash'];
+						readonly bang: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$bang'];
+						readonly tilde: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$tilde'];
+						readonly amp: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$amp'];
+						readonly caret: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$caret'];
 					};
-					readonly sizeofExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$sizeofExpression'];
-					readonly tupleExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$tupleExpression'];
-					readonly typeofExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$typeofExpression'];
-					readonly memberAccessExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$memberAccessExpression'] & {
-						readonly dot: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dot'];
-						readonly dashGt: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
+					readonly sizeofExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$sizeofExpression'];
+					readonly tupleExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$tupleExpression'];
+					readonly typeofExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$typeofExpression'];
+					readonly memberAccessExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$memberAccessExpression'] & {
+						readonly dot: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dot'];
+						readonly dashGt: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dashGt'];
 					};
-					readonly nameInvocationPattern: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$nameInvocationPattern'];
-					readonly complexInvocationExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$complexInvocationExpression'];
-					readonly castExpression: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$castExpression'];
-					readonly null: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$null'];
-					readonly character: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character'] & {
-						readonly content: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$content'];
-						readonly arm1: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm1'];
-						readonly arm2: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm2'];
-						readonly arm3: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm3'];
-						readonly arm4: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm4'];
+					readonly nameInvocationPattern: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$nameInvocationPattern'];
+					readonly complexInvocationExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$complexInvocationExpression'];
+					readonly castExpression: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$castExpression'];
+					readonly null: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$null'];
+					readonly character: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character'] & {
+						readonly content: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$content'];
+						readonly arm1: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm1'];
+						readonly arm2: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm2'];
+						readonly arm3: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm3'];
+						readonly arm4: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$character$arm4'];
 					};
-					readonly integer: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer'] & {
-						readonly arm1: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer$arm1'];
-						readonly arm2: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer$arm2'];
-						readonly arm3: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer$arm3'];
+					readonly integer: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer'] & {
+						readonly arm1: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer$arm1'];
+						readonly arm2: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer$arm2'];
+						readonly arm3: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$integer$arm3'];
 					};
-					readonly real: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real'] & {
-						readonly arm1: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm1'];
-						readonly arm2: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm2'];
-						readonly arm3: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm3'];
-						readonly arm4: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm4'];
+					readonly real: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real'] & {
+						readonly arm1: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm1'];
+						readonly arm2: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm2'];
+						readonly arm3: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm3'];
+						readonly arm4: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$real$arm4'];
 					};
-					readonly string: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$string'];
-					readonly verbatimString: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$verbatimString'];
-					readonly rawString: Routes<Table>['switchSection$arm2$switchSectionArm1$constant$rawString'];
+					readonly string: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$string'];
+					readonly verbatimString: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$verbatimString'];
+					readonly rawString: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$constant$rawString'];
 				};
-				readonly declaration: Routes<Table>['switchSection$arm2$switchSectionArm1$declaration'] & {
-					readonly discard: Routes<Table>['switchSection$arm2$switchSectionArm1$declaration$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
+				readonly declaration: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$declaration'] & {
+					readonly discard: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$declaration$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'];
 				};
-				readonly discard: Routes<Table>['switchSection$arm2$switchSectionArm1$discard'];
-				readonly recursive: Routes<Table>['switchSection$arm2$switchSectionArm1$recursive'] & {
-					readonly discard: Routes<Table>['switchSection$arm2$switchSectionArm1$recursive$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
+				readonly discard: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$discard'];
+				readonly recursive: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$recursive'] & {
+					readonly discard: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$recursive$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'];
 				};
-				readonly var: Routes<Table>['switchSection$arm2$switchSectionArm1$var'] & {
-					readonly discard: Routes<Table>['switchSection$arm2$switchSectionArm1$var$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
+				readonly var: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$var'] & {
+					readonly discard: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$var$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation'];
 				};
-				readonly negated: Routes<Table>['switchSection$arm2$switchSectionArm1$negated'];
-				readonly parenthesizedWithDesignation: Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation'] & {
-					readonly discard: Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
-					readonly parenthesizedVariableDesignation: Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+				readonly negated: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$negated'];
+				readonly parenthesizedWithDesignation: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation'] & {
+					readonly discard: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard'];
+					readonly parenthesizedVariableDesignation: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
 				};
-				readonly parenthesized: Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesized'];
-				readonly relational: Routes<Table>['switchSection$arm2$switchSectionArm1$relational'];
-				readonly or: Routes<Table>['switchSection$arm2$switchSectionArm1$or'];
-				readonly and: Routes<Table>['switchSection$arm2$switchSectionArm1$and'];
-				readonly list: Routes<Table>['switchSection$arm2$switchSectionArm1$list'];
-				readonly type: Routes<Table>['switchSection$arm2$switchSectionArm1$type'];
+				readonly parenthesized: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$parenthesized'];
+				readonly relational: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$relational'];
+				readonly or: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$or'];
+				readonly and: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$and'];
+				readonly list: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$list'];
+				readonly type: Overlay.Routes<Table>['switchSection$arm2$switchSectionArm1$type'];
 			};
 		};
-		readonly default: Routes<Table>['switchSection$default'];
+		readonly default: Overlay.Routes<Table>['switchSection$default'];
 	};
 	readonly pattern: {
-		readonly constant: Routes<Table>['constantPattern'];
-		readonly declaration: Routes<Table>['declarationPattern'];
+		readonly constant: Overlay.Routes<Table>['constantPattern'];
+		readonly declaration: Overlay.Routes<Table>['declarationPattern'];
 		readonly discard: typeof F.buildDiscard;
-		readonly recursive: Routes<Table>['recursivePattern'];
-		readonly var: Routes<Table>['varPattern'];
+		readonly recursive: Overlay.Routes<Table>['recursivePattern'];
+		readonly var: Overlay.Routes<Table>['varPattern'];
 		readonly negated: Table['buildNegatedPattern'];
-		readonly parenthesizedWithDesignation: Routes<Table>['parenthesizedPatternWithDesignation'];
+		readonly parenthesizedWithDesignation: Overlay.Routes<Table>['parenthesizedPatternWithDesignation'];
 		readonly parenthesized: Table['buildParenthesizedPattern'];
 		readonly relational: Table['buildRelationalPattern'];
 		readonly or: Table['buildOrPattern'];
 		readonly and: Table['buildAndPattern'];
-		readonly list: Routes<Table>['listPattern'];
+		readonly list: Overlay.Routes<Table>['listPattern'];
 		readonly type: Table['buildTypePattern'];
 	};
 	readonly escapeSequence: typeof F.buildEscapeSequenceArm1 & {
@@ -4418,36 +4461,36 @@ export interface Routes<Table extends AnyTable> {
 	readonly typeDeclaration: {
 		readonly class: Table['buildClassDeclaration'];
 		readonly struct: Table['buildStructDeclaration'];
-		readonly enum: Routes<Table>['enumDeclaration'];
+		readonly enum: Overlay.Routes<Table>['enumDeclaration'];
 		readonly interface: Table['buildInterfaceDeclaration'];
 		readonly delegate: Table['buildDelegateDeclaration'];
-		readonly record: Routes<Table>['recordDeclaration'];
+		readonly record: Overlay.Routes<Table>['recordDeclaration'];
 	};
 	readonly statement: {
 		readonly block: Table['buildBlock'];
 		readonly break: typeof F.buildBreakStatement;
-		readonly checked: Routes<Table>['checkedStatement'];
+		readonly checked: Overlay.Routes<Table>['checkedStatement'];
 		readonly continue: typeof F.buildContinueStatement;
 		readonly do: Table['buildDoStatement'];
 		readonly empty: typeof F.buildEmptyStatement;
 		readonly expression: Table['buildExpressionStatement'];
 		readonly fixed: Table['buildFixedStatement'];
-		readonly for: Routes<Table>['forStatement'];
+		readonly for: Overlay.Routes<Table>['forStatement'];
 		readonly return: Table['buildReturnStatement'];
 		readonly lock: Table['buildLockStatement'];
-		readonly yield: Routes<Table>['yieldStatement'];
-		readonly switch: Routes<Table>['switchStatement'];
+		readonly yield: Overlay.Routes<Table>['yieldStatement'];
+		readonly switch: Overlay.Routes<Table>['switchStatement'];
 		readonly throw: Table['buildThrowStatement'];
 		readonly try: Table['buildTryStatement'];
 		readonly unsafe: Table['buildUnsafeStatement'];
-		readonly using: Routes<Table>['usingStatement'];
-		readonly foreach: Routes<Table>['foreachStatement'];
-		readonly goto: Routes<Table>['gotoStatement'];
+		readonly using: Overlay.Routes<Table>['usingStatement'];
+		readonly foreach: Overlay.Routes<Table>['foreachStatement'];
+		readonly goto: Overlay.Routes<Table>['gotoStatement'];
 		readonly labeled: Table['buildLabeledStatement'];
 		readonly if: Table['buildIfStatement'];
 		readonly while: Table['buildWhileStatement'];
 		readonly localDeclaration: Table['buildLocalDeclarationStatement'];
-		readonly localFunction: Routes<Table>['localFunctionStatement'];
+		readonly localFunction: Overlay.Routes<Table>['localFunctionStatement'];
 		readonly preprocIfInTopLevel: Table['buildPreprocIfInTopLevel'];
 	};
 }

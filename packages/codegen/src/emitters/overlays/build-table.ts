@@ -97,11 +97,9 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 	const routesBody = [
 		`export type ${ANY_TABLE_TYPE} = ${BUILDER_SURFACES.map((surface) => `typeof ${tableTypeOf(surface)}`).join(' | ')};`,
 		'',
-		...unqualified([
-			`export interface ${ROUTES_TYPE}${generic} {`,
-			...decls.map((decl) => `\treadonly ${decl.name}: ${decl.type};`),
-			'}'
-		]),
+		`export interface ${ROUTES_TYPE}${generic} {`,
+		...decls.map((decl) => `\treadonly ${decl.name}: ${decl.type};`),
+		'}',
 		'',
 		...combinatorBody
 	];
@@ -111,21 +109,20 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 			...sittirTypesImport(routesBody),
 			"import { isGroupConfig } from '@sittir/common/utils';",
 			"import { TSKindId } from '../../types.js';",
-			"import type * as T from '../../types.js';"
+			"import type * as T from '../../types.js';",
+			`import type * as ${OVERLAY_NAMESPACE} from './groups.js';`
 		],
 		routesBody,
 		BUILDER_SURFACES.map((surface) => `import type * as ${tableTypeOf(surface)} from '../${surface}.js';`)
 	);
 
-	const tableNamed = [...groups.values()].some((type) => new RegExp(`\\b${TABLE_TYPE}\\b`).test(type));
+	const groupsUseTable = [...groups.values()].some((members) => members.usesTable);
 	const groupsBody = [
 		`export type { ${ROUTES_TYPE} };`,
 		'',
-		...unqualified([
-			`export interface ${GROUPS_TYPE}<${tableNamed ? '' : '_'}${TABLE_TYPE} extends ${ANY_TABLE_TYPE}> {`,
-			...[...groups].map(([key, type]) => `\treadonly ${propertyKey(key)}: ${type};`),
-			'}'
-		]),
+		`export interface ${GROUPS_TYPE}<${groupsUseTable ? '' : '_'}${TABLE_TYPE} extends ${ANY_TABLE_TYPE}> {`,
+		...[...groups].map(([key, members]) => `\treadonly ${propertyKey(key)}: ${members.type};`),
+		'}',
 		'',
 		`export type ${GROUP_TYPE}<${TABLE_TYPE} extends ${ANY_TABLE_TYPE}, K extends keyof ${GROUPS_TYPE}<${TABLE_TYPE}>> = ${GROUPS_TYPE}<${TABLE_TYPE}>[K];`
 	];
@@ -134,7 +131,8 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 			"import type * as F from '../raw.js';",
 			...sittirTypesImport(groupsBody),
 			"import type * as T from '../../types.js';",
-			`import type { ${ANY_TABLE_TYPE}, ${ROUTES_TYPE} } from './routes.js';`
+			`import type { ${ANY_TABLE_TYPE}, ${ROUTES_TYPE} } from './routes.js';`,
+			`import type * as ${OVERLAY_NAMESPACE} from './routes.js';`
 		],
 		groupsBody
 	);
@@ -202,10 +200,6 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 
 function overlayFile(imports: readonly string[], body: readonly string[], kept: readonly string[] = []): string {
 	return [GENERATED_HEADER, ...usedImports(imports, body), ...kept, '', ...body, ''].join('\n');
-}
-
-function unqualified(lines: readonly string[]): string[] {
-	return lines.map((line) => line.replaceAll(`${OVERLAY_NAMESPACE}.${ROUTES_TYPE}<`, `${ROUTES_TYPE}<`));
 }
 
 function tableTypeOf(surface: BuilderSurface): string {

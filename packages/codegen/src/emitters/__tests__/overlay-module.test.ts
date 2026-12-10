@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { localRef, memberAt, moduleRef, tableRef, usedImports, withMembers, type Ref } from '../overlays/module.ts';
+import { localRef, memberAt, moduleRef, objectOf, tableRef, usedImports, withMembers, type Ref } from '../overlays/module.ts';
 
 describe('builder table wiring helpers', () => {
 	it('keeps only the imports the body names', () => {
@@ -9,9 +9,18 @@ describe('builder table wiring helpers', () => {
 	});
 
 	it('spells a table entry, a module builder and a wiring local with their types', () => {
-		expect(tableRef('buildX')).toEqual({ value: "$at('buildX')", type: "Table['buildX']" });
-		expect(moduleRef('F', 'buildX')).toEqual({ value: 'F.buildX', type: 'typeof F.buildX' });
-		expect(localRef('x')).toEqual({ value: 'x', type: "Overlay.Routes<Table>['x']", local: 'x' });
+		expect(tableRef('buildX')).toEqual({ value: "$at('buildX')", type: "Table['buildX']", usesTable: true });
+		expect(moduleRef('F', 'buildX')).toEqual({ value: 'F.buildX', type: 'typeof F.buildX', usesTable: false });
+		expect(localRef('x')).toEqual({ value: 'x', type: "Overlay.Routes<Table>['x']", usesTable: true, local: 'x' });
+	});
+
+	it('records whether a type names the table, through members and spreads', () => {
+		const plain = { key: 'a', ref: moduleRef('F', 'buildA') };
+		expect(objectOf([plain]).usesTable).toBe(false);
+		expect(withMembers(undefined, false, [plain]).usesTable).toBe(false);
+		expect(withMembers(undefined, false, [plain, { key: 'b', ref: tableRef('buildB') }]).usesTable).toBe(true);
+		expect(withMembers(undefined, false, [{ spread: localRef('sub') }]).usesTable).toBe(true);
+		expect(withMembers(tableRef('buildX'), false, [plain]).usesTable).toBe(true);
 	});
 
 	it('returns a callable with no members as itself', () => {
