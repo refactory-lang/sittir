@@ -47,8 +47,9 @@ export function arenaReadings(measurements: readonly ArenaMeasurement[], classes
 	const largest = new Map<string, ArenaReading>();
 	for (const { kind, grammar, version, rows, sourceBytes } of measurements)
 		for (const { row, expected, ceiling } of classes) {
-			if (rows[row] === undefined) continue;
-			const bytes = Math.max(...rows[row]);
+			const values = rows[`${kind}.${row}`];
+			if (values === undefined) continue;
+			const bytes = Math.max(...values);
 			const key = `${kind} ${grammar} ${version} ${row}`;
 			if ((largest.get(key)?.bytes ?? -1) >= bytes) continue;
 			largest.set(key, {

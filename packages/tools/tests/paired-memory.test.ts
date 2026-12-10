@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { ARENA_CLASSES, CHUNK_ALLOWANCE_BYTES, arenaClassValues, arenaReadings, arenaSection, type ArenaClass } from '../src/profile/paired-memory.ts';
 
-const measured = (rows: Record<string, number[]>, version = 'feature') => ({ kind: 'held-read' as const, grammar: 'rust', version, rows, sourceBytes: 1_000_000 });
+const measured = (rows: Record<string, number[]>, version = 'feature') => ({
+	kind: 'held-read' as const,
+	grammar: 'rust',
+	version,
+	rows: Object.fromEntries(Object.entries(rows).map(([row, values]) => [`held-read.${row}`, values])),
+	sourceBytes: 1_000_000
+});
 const countTables = (ceiling: number | null): ArenaClass[] => [{ row: 'arenaCountTableBytes', field: 'counts', expected: 1.5, ceiling }];
 
 describe('arena memory by class', () => {
