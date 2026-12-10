@@ -45,7 +45,7 @@ import {
 	type FlattenedSeat,
 	type SubFactory
 } from '../surface/sub-factories.ts';
-import { localRef, memberAt, moduleRef, routesType, tableRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
+import { localRef, memberAt, moduleRef, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
 import type { RefinedEntry } from './refines.ts';
 import { armRoutesOf, bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, type AliasWire, type FlattenedVariantParent } from '../surface/ir-surface.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
@@ -59,12 +59,12 @@ interface FlavorRefs<R = Ref> {
 
 type CoerceEmitted = (node: AssembledNode) => boolean;
 
-export function tableKeyOf(node: AssembledNode): string {
+export function builderKeyOf(node: AssembledNode): string {
 	return node.rawFactoryName!;
 }
 
-export function tableRefOf(node: AssembledNode): Ref {
-	return tableRef(tableKeyOf(node));
+export function keyedRefOf(node: AssembledNode): Ref {
+	return keyedRef(builderKeyOf(node));
 }
 
 function rawRef(node: AssembledNode): Ref {
@@ -76,7 +76,7 @@ function seatedKeyOf(parentKey: string): string {
 }
 
 function parentRefs(node: AssembledNode, coerceEmitted: CoerceEmitted): FlavorRefs {
-	return { strict: rawRef(node), coerce: coerceEmitted(node) ? tableRefOf(node) : undefined };
+	return { strict: rawRef(node), coerce: coerceEmitted(node) ? keyedRefOf(node) : undefined };
 }
 
 function seatParentRefs(node: AssembledNode, coerceEmitted: CoerceEmitted): FlavorRefs {
@@ -109,7 +109,7 @@ function childRefs(sub: SubFactory, wires: PolymorphWires, seated: (kind: string
 
 function builderRefs(node: AssembledNode, coerceEmitted: CoerceEmitted): { strict: Ref; coerce: Ref } {
 	const strict = rawRef(node);
-	return { strict, coerce: coerceEmitted(node) && ownTextLeaf(node) === undefined ? tableRefOf(node) : strict };
+	return { strict, coerce: coerceEmitted(node) && ownTextLeaf(node) === undefined ? keyedRefOf(node) : strict };
 }
 
 function armTargetAt(start: AssembledNode, path: readonly string[], wires: PolymorphWires): AssembledNode | undefined {
@@ -424,7 +424,7 @@ function composeSeats(
 	const seated = seatedDeclarationOf(wireSet.node, name, ctx);
 	out.seated.strict.push(seated('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, strictExpr));
 	out.seated.loose.push(seated('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, coerceExpr));
-	const ref = tableRef(name);
+	const ref = keyedRef(name);
 	return { refs: { strict: ref, coerce: ref }, callable: ref };
 }
 
@@ -467,7 +467,7 @@ function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: In
 	const branched = seatedDeclarationOf(wireSet.node, name, ctx);
 	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, `K.${m}(${p.strict.value})`));
 	out.seated.loose.push(branched('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, `K.${m}(${p.coerce.value})`));
-	const ref = tableRef(name);
+	const ref = keyedRef(name);
 	return { refs: { strict: ref, coerce: ref }, callable: ref };
 }
 
@@ -1137,7 +1137,7 @@ export function emitPolymorphsOverlay(
 		refAt: (name, path) => {
 			const key = String(pending.size);
 			pending.set(key, [name, ...path]);
-			return { value: [name, ...path].join('.'), type: `${PATH_MARK}${key}${PATH_MARK}`, usesTable: true };
+			return { value: [name, ...path].join('.'), type: `${PATH_MARK}${key}${PATH_MARK}`, usesBuilders: true };
 		}
 	};
 	const chainedByKind = new Map<string, Map<string, string[]>>();
@@ -1213,7 +1213,7 @@ export function emitPolymorphsOverlay(
 			...flat.map(({ name, ref }) => ({ key: name, ref })),
 			...aliasRoutes.map(({ name, route }) => ({ key: name, ref: route.value }))
 		];
-		const callable = seated?.callable ?? (isPrivate ? undefined : tableRefOf(wireSet.node));
+		const callable = seated?.callable ?? (isPrivate ? undefined : keyedRefOf(wireSet.node));
 		const entryRef = withMembers(callable, false, members);
 		locals.set(key, entryRef);
 		const entry = declOf(key, entryRef);
@@ -1229,7 +1229,7 @@ export function emitPolymorphsOverlay(
 			return { kind, value: builder, callable: builder };
 		}
 		if (entryKey !== undefined && wires.bundledKinds.has(child.kind) && !emittedEntries.has(child.kind)) {
-			const entry = refined.has(entryKey) ? localRef(entryKey) : tableRefOf(child);
+			const entry = refined.has(entryKey) ? localRef(entryKey) : keyedRefOf(child);
 			return { kind, value: entry, callable: entry };
 		}
 		const subFactories = entryKey !== undefined && emittedEntries.has(child.kind) ? entryKey : undefined;
@@ -1238,7 +1238,7 @@ export function emitPolymorphsOverlay(
 			const entry = localRef(subFactories);
 			return { kind, set: child.kind, value: entry, callable: entry };
 		}
-		const builder = wires.coerceEmitted(child) ? tableRefOf(child) : rawRef(child);
+		const builder = wires.coerceEmitted(child) ? keyedRefOf(child) : rawRef(child);
 		if (subFactories === undefined) return { kind, value: builder, callable: builder };
 		sharedSetByPath.set(path, subFactories);
 		return { kind, set: child.kind, value: withMembers(builder, false, [{ spread: localRef(subFactories) }]), callable: builder };
@@ -1254,7 +1254,7 @@ export function emitPolymorphsOverlay(
 			if (route.leaf === true) {
 				if (route.unbuildable === true) continue;
 				const id = kindDiscriminantExpr(child.kind, nodeMap, wires.kindEntries);
-				members.push({ key: name, ref: { value: id, type: `typeof ${id}`, usesTable: false } });
+				members.push({ key: name, ref: { value: id, type: `typeof ${id}`, usesBuilders: false } });
 				continue;
 			}
 			const target = nestedParentKey === undefined ? variantRouteOf(child, isBlankVariantName(route.name) ? parent.key : `${parent.key}.${name}`) : defaultRoutes.get(nestedParentKey);

@@ -351,7 +351,7 @@ type RowRefusals<V, Declared, Bare extends boolean | undefined, W extends Readon
  * array is the item list of a list builder, as the coercer reads it, so a row that takes items but never none refuses
  * it; an empty array inside that list (`[[]]`) or beside another argument stays one item.
  *
- * @typeParam Args - the kind's row: `BuildArgs` in the strict table, `LooseArgs` in the default engine's.
+ * @typeParam Args - the kind's row: `BuildArgs` in the strict builder namespace, `LooseArgs` in the default engine's.
  * @typeParam R - the node the builder returns.
  * @typeParam Signed - whether a negative number can build one of the grammar's numeric literals.
  * @typeParam Bare - whether a bare number the row's first argument holds is an integer, or `undefined` when it takes none.

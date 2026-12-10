@@ -3,205 +3,205 @@ import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { isGroupConfig } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
-import type * as LooseTable from '../loose.js';
-import type * as StrictTable from '../strict.js';
+import type * as LooseBuilders from '../loose.js';
+import type * as StrictBuilders from '../strict.js';
 
-export type AnyTable = typeof LooseTable | typeof StrictTable;
+export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
-export interface Routes<Table extends AnyTable> {
+export interface Routes<Builders extends AnyBuilders> {
 	readonly futureImportStatement$importList: Seat<
-		ArgsOf<Table['buildImportList']>,
+		ArgsOf<Builders['buildImportList']>,
 		ReturnType<typeof F.buildFutureImportStatement>
 	>;
 	readonly futureImportStatement$parenthesizedImportList: Seat<
-		ArgsOf<Table['buildParenthesizedImportList']>,
+		ArgsOf<Builders['buildParenthesizedImportList']>,
 		ReturnType<typeof F.buildFutureImportStatement>
 	>;
-	readonly futureImportStatement: Table['buildFutureImportStatement'] & {
-		readonly importList: Overlay.Routes<Table>['futureImportStatement$importList'];
-		readonly parenthesizedImportList: Overlay.Routes<Table>['futureImportStatement$parenthesizedImportList'];
+	readonly futureImportStatement: Builders['buildFutureImportStatement'] & {
+		readonly importList: Overlay.Routes<Builders>['futureImportStatement$importList'];
+		readonly parenthesizedImportList: Overlay.Routes<Builders>['futureImportStatement$parenthesizedImportList'];
 	};
 	readonly importFromStatement$wildcardImport: <
-		const V extends OmitEach<ArgsOf<Table['buildImportFromStatement']>[0], 'content'>
+		const V extends OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildImportFromStatement']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildImportFromStatement']>
-	) => ReturnType<Table['buildImportFromStatement']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildImportFromStatement']>
+	) => ReturnType<Builders['buildImportFromStatement']>;
 	readonly importFromStatement$importList: <
-		const V extends OmitEach<ArgsOf<Table['buildImportFromStatement']>[0], 'content'> & {
-			content: ArgsOf<Table['buildImportList']>;
+		const V extends OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildImportList']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImportFromStatement']>[0], 'content'> & {
-					content: ArgsOf<Table['buildImportList']>;
+				OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildImportList']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildImportFromStatement']>
-	) => ReturnType<Table['buildImportFromStatement']>;
+		options?: OptionsArg<Builders['buildImportFromStatement']>
+	) => ReturnType<Builders['buildImportFromStatement']>;
 	readonly importFromStatement$parenthesizedImportList: <
-		const V extends OmitEach<ArgsOf<Table['buildImportFromStatement']>[0], 'content'> & {
-			content: ArgsOf<Table['buildParenthesizedImportList']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildParenthesizedImportList']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImportFromStatement']>[0], 'content'> & {
-					content: ArgsOf<Table['buildParenthesizedImportList']>[0];
+				OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildParenthesizedImportList']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildImportFromStatement']>
-	) => ReturnType<Table['buildImportFromStatement']>;
-	readonly importFromStatement: Table['buildImportFromStatement'] & {
-		readonly wildcardImport: Overlay.Routes<Table>['importFromStatement$wildcardImport'];
-		readonly importList: Overlay.Routes<Table>['importFromStatement$importList'];
-		readonly parenthesizedImportList: Overlay.Routes<Table>['importFromStatement$parenthesizedImportList'];
+		options?: OptionsArg<Builders['buildImportFromStatement']>
+	) => ReturnType<Builders['buildImportFromStatement']>;
+	readonly importFromStatement: Builders['buildImportFromStatement'] & {
+		readonly wildcardImport: Overlay.Routes<Builders>['importFromStatement$wildcardImport'];
+		readonly importList: Overlay.Routes<Builders>['importFromStatement$importList'];
+		readonly parenthesizedImportList: Overlay.Routes<Builders>['importFromStatement$parenthesizedImportList'];
 	};
 	readonly printStatement$chevron: Seat<
-		ArgsOf<Table['buildPrintStatementChevron']>,
+		ArgsOf<Builders['buildPrintStatementChevron']>,
 		ReturnType<typeof F.buildPrintStatement>
 	>;
 	readonly printStatement$plain: Seat<
-		ArgsOf<Table['buildPrintStatementPlain']>,
+		ArgsOf<Builders['buildPrintStatementPlain']>,
 		ReturnType<typeof F.buildPrintStatement>
 	>;
-	readonly printStatement: Table['buildPrintStatement'] & {
-		readonly chevron: Overlay.Routes<Table>['printStatement$chevron'];
-		readonly plain: Overlay.Routes<Table>['printStatement$plain'];
+	readonly printStatement: Builders['buildPrintStatement'] & {
+		readonly chevron: Overlay.Routes<Builders>['printStatement$chevron'];
+		readonly plain: Overlay.Routes<Builders>['printStatement$plain'];
 	};
-	readonly string: Table['string$seated'];
-	readonly subscript: Table['subscript$seated'];
-	readonly comparisonOperator: Table['comparisonOperator$seated'];
+	readonly string: Builders['string$seated'];
+	readonly subscript: Builders['subscript$seated'];
+	readonly comparisonOperator: Builders['comparisonOperator$seated'];
 	readonly namedExpression$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedExpression']>[0], 'left'> & {
-			left: ArgsOf<Table['buildIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildNamedExpression']>[0], 'left'> & {
+			left: ArgsOf<Builders['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildNamedExpression']>[0], 'left'> & { left: ArgsOf<Table['buildIdentifier']> }
+				OmitEach<ArgsOf<Builders['buildNamedExpression']>[0], 'left'> & { left: ArgsOf<Builders['buildIdentifier']> }
 			>,
-		options?: OptionsArg<Table['buildNamedExpression']>
-	) => ReturnType<Table['buildNamedExpression']>;
-	readonly namedExpression: Table['buildNamedExpression'] & {
-		readonly identifier: Overlay.Routes<Table>['namedExpression$identifier'];
+		options?: OptionsArg<Builders['buildNamedExpression']>
+	) => ReturnType<Builders['buildNamedExpression']>;
+	readonly namedExpression: Builders['buildNamedExpression'] & {
+		readonly identifier: Overlay.Routes<Builders>['namedExpression$identifier'];
 	};
-	readonly matchStatement: Table['matchStatement$seated'];
+	readonly matchStatement: Builders['matchStatement$seated'];
 	readonly exceptClauseException$as: Seat<
-		ArgsOf<Table['buildExceptClauseExceptionAs']>,
+		ArgsOf<Builders['buildExceptClauseExceptionAs']>,
 		ReturnType<typeof F.buildExceptClauseException>
 	>;
 	readonly exceptClauseException$list: Seat<
-		ArgsOf<Table['buildExceptClauseExceptionList']>,
+		ArgsOf<Builders['buildExceptClauseExceptionList']>,
 		ReturnType<typeof F.buildExceptClauseException>
 	>;
 	readonly exceptClauseException: {
-		readonly as: Overlay.Routes<Table>['exceptClauseException$as'];
-		readonly list: Overlay.Routes<Table>['exceptClauseException$list'];
+		readonly as: Overlay.Routes<Builders>['exceptClauseException$as'];
+		readonly list: Overlay.Routes<Builders>['exceptClauseException$list'];
 	};
 	readonly exceptClause$exception: <
-		const V extends OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-			exception: ArgsOf<Table['buildExceptClauseException']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
+			exception: ArgsOf<Builders['buildExceptClauseException']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-					exception: ArgsOf<Table['buildExceptClauseException']>[0];
+				OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
+					exception: ArgsOf<Builders['buildExceptClauseException']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildExceptClause']>
-	) => ReturnType<Table['buildExceptClause']>;
+		options?: OptionsArg<Builders['buildExceptClause']>
+	) => ReturnType<Builders['buildExceptClause']>;
 	readonly exceptClause$exception$as: <
-		const V extends OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-			exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$as']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
+			exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$as']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-					exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$as']>;
+				OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
+					exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$as']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExceptClause']>
-	) => ReturnType<Table['buildExceptClause']>;
+		options?: OptionsArg<Builders['buildExceptClause']>
+	) => ReturnType<Builders['buildExceptClause']>;
 	readonly exceptClause$exception$list: <
-		const V extends OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-			exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$list']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
+			exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$list']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExceptClause']>[0], 'exception'> & {
-					exception: ArgsOf<Overlay.Routes<Table>['exceptClauseException$list']>;
+				OmitEach<ArgsOf<Builders['buildExceptClause']>[0], 'exception'> & {
+					exception: ArgsOf<Overlay.Routes<Builders>['exceptClauseException$list']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExceptClause']>
-	) => ReturnType<Table['buildExceptClause']>;
-	readonly exceptClause: Table['buildExceptClause'] & {
-		readonly exception: Overlay.Routes<Table>['exceptClause$exception'] & {
-			readonly as: Overlay.Routes<Table>['exceptClause$exception$as'];
-			readonly list: Overlay.Routes<Table>['exceptClause$exception$list'];
+		options?: OptionsArg<Builders['buildExceptClause']>
+	) => ReturnType<Builders['buildExceptClause']>;
+	readonly exceptClause: Builders['buildExceptClause'] & {
+		readonly exception: Overlay.Routes<Builders>['exceptClause$exception'] & {
+			readonly as: Overlay.Routes<Builders>['exceptClause$exception$as'];
+			readonly list: Overlay.Routes<Builders>['exceptClause$exception$list'];
 		};
 	};
-	readonly classPattern: Table['classPattern$seated'];
-	readonly floatPoint: Table['floatPoint$seated'];
-	readonly floatLeadingPoint: Table['floatLeadingPoint$seated'];
-	readonly slice: Table['slice$seated'];
+	readonly classPattern: Builders['classPattern$seated'];
+	readonly floatPoint: Builders['floatPoint$seated'];
+	readonly floatLeadingPoint: Builders['floatLeadingPoint$seated'];
+	readonly slice: Builders['slice$seated'];
 	readonly compoundStatement: {
-		readonly if: Table['buildIfStatement'];
-		readonly for: Table['buildForStatement'];
-		readonly while: Table['buildWhileStatement'];
-		readonly try: Table['buildTryStatement'];
-		readonly with: Table['buildWithStatement'];
-		readonly function: Table['buildFunctionDefinition'];
-		readonly class: Table['buildClassDefinition'];
-		readonly decorated: Table['buildDecoratedDefinition'];
-		readonly match: Overlay.Routes<Table>['matchStatement'];
+		readonly if: Builders['buildIfStatement'];
+		readonly for: Builders['buildForStatement'];
+		readonly while: Builders['buildWhileStatement'];
+		readonly try: Builders['buildTryStatement'];
+		readonly with: Builders['buildWithStatement'];
+		readonly function: Builders['buildFunctionDefinition'];
+		readonly class: Builders['buildClassDefinition'];
+		readonly decorated: Builders['buildDecoratedDefinition'];
+		readonly match: Overlay.Routes<Builders>['matchStatement'];
 	};
-	readonly withClause: Table['buildWithClauseBare'] & {
-		readonly bare: Table['buildWithClauseBare'];
-		readonly paren: Table['buildWithClauseParen'];
+	readonly withClause: Builders['buildWithClauseBare'] & {
+		readonly bare: Builders['buildWithClauseBare'];
+		readonly paren: Builders['buildWithClauseParen'];
 	};
-	readonly suite: Table['buildSuiteBlock'] & {
-		readonly inline: Table['buildSuiteInline'];
-		readonly block: Table['buildSuiteBlock'];
-		readonly empty: Table['buildSuiteEmpty'];
+	readonly suite: Builders['buildSuiteBlock'] & {
+		readonly inline: Builders['buildSuiteInline'];
+		readonly block: Builders['buildSuiteBlock'];
+		readonly empty: Builders['buildSuiteEmpty'];
 	};
 	readonly splatPattern: {
-		readonly list: Table['buildSplatPatternList'];
-		readonly dictionary: Table['buildSplatPatternDictionary'];
+		readonly list: Builders['buildSplatPatternList'];
+		readonly dictionary: Builders['buildSplatPatternDictionary'];
 	};
 	readonly parameter: {
 		readonly identifier: typeof F.buildIdentifier;
-		readonly typed: Table['buildTypedParameter'];
-		readonly default: Table['buildDefaultParameter'];
-		readonly typedDefault: Table['buildTypedDefaultParameter'];
-		readonly listSplat: Table['buildListSplatPattern'];
-		readonly tuple: Table['buildTuplePattern'];
+		readonly typed: Builders['buildTypedParameter'];
+		readonly default: Builders['buildDefaultParameter'];
+		readonly typedDefault: Builders['buildTypedDefaultParameter'];
+		readonly listSplat: Builders['buildListSplatPattern'];
+		readonly tuple: Builders['buildTuplePattern'];
 		readonly keywordSeparator: typeof F.buildKeywordSeparator;
 		readonly positionalSeparator: typeof F.buildPositionalSeparator;
-		readonly dictionarySplat: Table['buildDictionarySplatPattern'];
+		readonly dictionarySplat: Builders['buildDictionarySplatPattern'];
 	};
 	readonly pattern: {
 		readonly identifier: typeof F.buildIdentifier;
-		readonly subscript: Overlay.Routes<Table>['subscript'];
-		readonly attribute: Table['buildAttribute'];
-		readonly listSplat: Table['buildListSplatPattern'];
-		readonly tuple: Table['buildTuplePattern'];
-		readonly list: Table['buildListPattern'];
+		readonly subscript: Overlay.Routes<Builders>['subscript'];
+		readonly attribute: Builders['buildAttribute'];
+		readonly listSplat: Builders['buildListSplatPattern'];
+		readonly tuple: Builders['buildTuplePattern'];
+		readonly list: Builders['buildListPattern'];
 	};
 	readonly assignment: {
-		readonly eq: Table['buildAssignmentEq'];
-		readonly type: Table['buildAssignmentType'];
-		readonly typed: Table['buildAssignmentTyped'];
+		readonly eq: Builders['buildAssignmentEq'];
+		readonly type: Builders['buildAssignmentType'];
+		readonly typed: Builders['buildAssignmentTyped'];
 	};
 	readonly escapeSequence: typeof F.buildEscapeSequenceSimple & {
 		readonly unicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
@@ -212,617 +212,632 @@ export interface Routes<Table extends AnyTable> {
 		readonly simple: typeof F.buildEscapeSequenceSimple;
 		readonly named: typeof F.buildEscapeSequenceNamed;
 	};
-	readonly float: Overlay.Routes<Table>['floatPoint'] & {
-		readonly point: Overlay.Routes<Table>['floatPoint'];
-		readonly leadingPoint: Overlay.Routes<Table>['floatLeadingPoint'];
-		readonly scientific: Table['buildFloatScientific'];
+	readonly float: Overlay.Routes<Builders>['floatPoint'] & {
+		readonly point: Overlay.Routes<Builders>['floatPoint'];
+		readonly leadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'];
+		readonly scientific: Builders['buildFloatScientific'];
 	};
 	readonly lineContinuation: typeof F.buildLineContinuationNewline & {
 		readonly newline: typeof F.buildLineContinuationNewline;
 	};
 	readonly typeParam: {
-		readonly typeVar: Table['buildTypeParamTypeVar'];
-		readonly typeVarTuple: Table['buildTypeParamTypeVarTuple'];
-		readonly paramSpec: Table['buildTypeParamParamSpec'];
+		readonly typeVar: Builders['buildTypeParamTypeVar'];
+		readonly typeVarTuple: Builders['buildTypeParamTypeVarTuple'];
+		readonly paramSpec: Builders['buildTypeParamParamSpec'];
 	};
-	readonly integerHex: Table['buildIntegerHexPlain'] & {
-		readonly long: Table['buildIntegerHexLong'];
-		readonly plain: Table['buildIntegerHexPlain'];
+	readonly integerHex: Builders['buildIntegerHexPlain'] & {
+		readonly long: Builders['buildIntegerHexLong'];
+		readonly plain: Builders['buildIntegerHexPlain'];
 	};
-	readonly integerOctal: Table['buildIntegerOctalPlain'] & {
-		readonly long: Table['buildIntegerOctalLong'];
-		readonly plain: Table['buildIntegerOctalPlain'];
+	readonly integerOctal: Builders['buildIntegerOctalPlain'] & {
+		readonly long: Builders['buildIntegerOctalLong'];
+		readonly plain: Builders['buildIntegerOctalPlain'];
 	};
-	readonly integerBinary: Table['buildIntegerBinaryPlain'] & {
-		readonly long: Table['buildIntegerBinaryLong'];
-		readonly plain: Table['buildIntegerBinaryPlain'];
+	readonly integerBinary: Builders['buildIntegerBinaryPlain'] & {
+		readonly long: Builders['buildIntegerBinaryLong'];
+		readonly plain: Builders['buildIntegerBinaryPlain'];
 	};
 	readonly integerLegacyOctal: typeof F.buildIntegerLegacyOctalPlain & {
-		readonly long: Table['buildIntegerLegacyOctalLong'];
+		readonly long: Builders['buildIntegerLegacyOctalLong'];
 		readonly plain: typeof F.buildIntegerLegacyOctalPlain;
 	};
 	readonly integerDecimal: typeof F.buildIntegerDecimalPlain & {
-		readonly long: Table['buildIntegerDecimalLong'];
+		readonly long: Builders['buildIntegerDecimalLong'];
 		readonly imaginary: typeof F.buildIntegerDecimalImaginary;
 		readonly plain: typeof F.buildIntegerDecimalPlain;
 	};
 	readonly keywordPattern$classPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$list: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildSplatPatternList']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildSplatPatternList']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildSplatPatternList']>[0];
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildSplatPatternList']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$dictionary: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildSplatPatternDictionary']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildSplatPatternDictionary']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildSplatPatternDictionary']>[0];
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildSplatPatternDictionary']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$unionPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$caseListPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildCaseListPattern']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildCaseListPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildCaseListPattern']>[0];
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildCaseListPattern']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$caseTuplePattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildCaseTuplePattern']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildCaseTuplePattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildCaseTuplePattern']>[0];
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildCaseTuplePattern']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$dictPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildDictPattern']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildDictPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & { pattern: ArgsOf<Table['buildDictPattern']>[0] }
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildDictPattern']>[0];
+				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$string: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['string']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['string']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$concatenatedString: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildConcatenatedString']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildConcatenatedString']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildConcatenatedString']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildConcatenatedString']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
-	readonly keywordPattern$true: <const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
-	readonly keywordPattern$false: <const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
-	readonly keywordPattern$none: <const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
+	readonly keywordPattern$true: <const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
+	readonly keywordPattern$false: <const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
+	readonly keywordPattern$none: <const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$hex: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Overlay.Routes<Table>['integerHex']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['integerHex']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Overlay.Routes<Table>['integerHex']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['integerHex']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$octal: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['integerOctal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['integerOctal']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$binary: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['integerBinary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['integerBinary']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$legacyOctal: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['integerLegacyOctal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['integerLegacyOctal']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$decimal: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['integerDecimal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['integerDecimal']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$point: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatPoint']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$leadingPoint: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatLeadingPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatLeadingPoint']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$scientific: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Builders['buildFloatScientific']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Builders['buildFloatScientific']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$negative: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildSimplePatternNegative']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildSimplePatternNegative']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildSimplePatternNegative']>[0];
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildSimplePatternNegative']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$complexPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Builders['buildComplexPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Builders['buildComplexPattern']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$dottedName: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildDottedName']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildDottedName']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & { pattern: ArgsOf<Table['buildDottedName']>[0] }
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildDottedName']>[0];
+				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$wildcardPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'>>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$hex$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerHexLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerHexLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & { pattern: ArgsOf<Table['buildIntegerHexLong']> }
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerHexLong']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$hex$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerHexPlain']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerHexPlain']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerHexPlain']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerHexPlain']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$octal$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerOctalLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerOctalLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerOctalLong']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerOctalLong']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$octal$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerOctalPlain']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerOctalPlain']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerOctalPlain']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerOctalPlain']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$binary$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerBinaryLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerBinaryLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerBinaryLong']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerBinaryLong']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$binary$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerBinaryPlain']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerBinaryPlain']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerBinaryPlain']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerBinaryPlain']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$legacyOctal$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerLegacyOctalLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerLegacyOctalLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerLegacyOctalLong']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerLegacyOctalLong']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$legacyOctal$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
 			pattern: ArgsOf<typeof F.buildIntegerLegacyOctalPlain>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
 					pattern: ArgsOf<typeof F.buildIntegerLegacyOctalPlain>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$decimal$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerDecimalLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerDecimalLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerDecimalLong']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerDecimalLong']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$decimal$imaginary: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerDecimalImaginary']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerDecimalImaginary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerDecimalImaginary']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerDecimalImaginary']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$decimal$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildIntegerDecimalPlain']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildIntegerDecimalPlain']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildIntegerDecimalPlain']>;
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildIntegerDecimalPlain']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeywordPattern']>
-	) => ReturnType<Table['buildKeywordPattern']>;
-	readonly keywordPattern: Table['buildKeywordPattern'] & {
-		readonly classPattern: Overlay.Routes<Table>['keywordPattern$classPattern'];
-		readonly list: Overlay.Routes<Table>['keywordPattern$list'];
-		readonly dictionary: Overlay.Routes<Table>['keywordPattern$dictionary'];
-		readonly unionPattern: Overlay.Routes<Table>['keywordPattern$unionPattern'];
-		readonly caseListPattern: Overlay.Routes<Table>['keywordPattern$caseListPattern'];
-		readonly caseTuplePattern: Overlay.Routes<Table>['keywordPattern$caseTuplePattern'];
-		readonly dictPattern: Overlay.Routes<Table>['keywordPattern$dictPattern'];
-		readonly string: Overlay.Routes<Table>['keywordPattern$string'];
-		readonly concatenatedString: Overlay.Routes<Table>['keywordPattern$concatenatedString'];
-		readonly true: Overlay.Routes<Table>['keywordPattern$true'];
-		readonly false: Overlay.Routes<Table>['keywordPattern$false'];
-		readonly none: Overlay.Routes<Table>['keywordPattern$none'];
-		readonly hex: Overlay.Routes<Table>['keywordPattern$hex'] & {
-			readonly long: Overlay.Routes<Table>['keywordPattern$hex$long'];
-			readonly plain: Overlay.Routes<Table>['keywordPattern$hex$plain'];
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
+	readonly keywordPattern: Builders['buildKeywordPattern'] & {
+		readonly classPattern: Overlay.Routes<Builders>['keywordPattern$classPattern'];
+		readonly list: Overlay.Routes<Builders>['keywordPattern$list'];
+		readonly dictionary: Overlay.Routes<Builders>['keywordPattern$dictionary'];
+		readonly unionPattern: Overlay.Routes<Builders>['keywordPattern$unionPattern'];
+		readonly caseListPattern: Overlay.Routes<Builders>['keywordPattern$caseListPattern'];
+		readonly caseTuplePattern: Overlay.Routes<Builders>['keywordPattern$caseTuplePattern'];
+		readonly dictPattern: Overlay.Routes<Builders>['keywordPattern$dictPattern'];
+		readonly string: Overlay.Routes<Builders>['keywordPattern$string'];
+		readonly concatenatedString: Overlay.Routes<Builders>['keywordPattern$concatenatedString'];
+		readonly true: Overlay.Routes<Builders>['keywordPattern$true'];
+		readonly false: Overlay.Routes<Builders>['keywordPattern$false'];
+		readonly none: Overlay.Routes<Builders>['keywordPattern$none'];
+		readonly hex: Overlay.Routes<Builders>['keywordPattern$hex'] & {
+			readonly long: Overlay.Routes<Builders>['keywordPattern$hex$long'];
+			readonly plain: Overlay.Routes<Builders>['keywordPattern$hex$plain'];
 		};
-		readonly octal: Overlay.Routes<Table>['keywordPattern$octal'] & {
-			readonly long: Overlay.Routes<Table>['keywordPattern$octal$long'];
-			readonly plain: Overlay.Routes<Table>['keywordPattern$octal$plain'];
+		readonly octal: Overlay.Routes<Builders>['keywordPattern$octal'] & {
+			readonly long: Overlay.Routes<Builders>['keywordPattern$octal$long'];
+			readonly plain: Overlay.Routes<Builders>['keywordPattern$octal$plain'];
 		};
-		readonly binary: Overlay.Routes<Table>['keywordPattern$binary'] & {
-			readonly long: Overlay.Routes<Table>['keywordPattern$binary$long'];
-			readonly plain: Overlay.Routes<Table>['keywordPattern$binary$plain'];
+		readonly binary: Overlay.Routes<Builders>['keywordPattern$binary'] & {
+			readonly long: Overlay.Routes<Builders>['keywordPattern$binary$long'];
+			readonly plain: Overlay.Routes<Builders>['keywordPattern$binary$plain'];
 		};
-		readonly legacyOctal: Overlay.Routes<Table>['keywordPattern$legacyOctal'] & {
-			readonly long: Overlay.Routes<Table>['keywordPattern$legacyOctal$long'];
-			readonly plain: Overlay.Routes<Table>['keywordPattern$legacyOctal$plain'];
+		readonly legacyOctal: Overlay.Routes<Builders>['keywordPattern$legacyOctal'] & {
+			readonly long: Overlay.Routes<Builders>['keywordPattern$legacyOctal$long'];
+			readonly plain: Overlay.Routes<Builders>['keywordPattern$legacyOctal$plain'];
 		};
-		readonly decimal: Overlay.Routes<Table>['keywordPattern$decimal'] & {
-			readonly long: Overlay.Routes<Table>['keywordPattern$decimal$long'];
-			readonly imaginary: Overlay.Routes<Table>['keywordPattern$decimal$imaginary'];
-			readonly plain: Overlay.Routes<Table>['keywordPattern$decimal$plain'];
+		readonly decimal: Overlay.Routes<Builders>['keywordPattern$decimal'] & {
+			readonly long: Overlay.Routes<Builders>['keywordPattern$decimal$long'];
+			readonly imaginary: Overlay.Routes<Builders>['keywordPattern$decimal$imaginary'];
+			readonly plain: Overlay.Routes<Builders>['keywordPattern$decimal$plain'];
 		};
-		readonly point: Overlay.Routes<Table>['keywordPattern$point'];
-		readonly leadingPoint: Overlay.Routes<Table>['keywordPattern$leadingPoint'];
-		readonly scientific: Overlay.Routes<Table>['keywordPattern$scientific'];
-		readonly negative: Overlay.Routes<Table>['keywordPattern$negative'];
-		readonly complexPattern: Overlay.Routes<Table>['keywordPattern$complexPattern'];
-		readonly dottedName: Overlay.Routes<Table>['keywordPattern$dottedName'];
-		readonly wildcardPattern: Overlay.Routes<Table>['keywordPattern$wildcardPattern'];
+		readonly point: Overlay.Routes<Builders>['keywordPattern$point'];
+		readonly leadingPoint: Overlay.Routes<Builders>['keywordPattern$leadingPoint'];
+		readonly scientific: Overlay.Routes<Builders>['keywordPattern$scientific'];
+		readonly negative: Overlay.Routes<Builders>['keywordPattern$negative'];
+		readonly complexPattern: Overlay.Routes<Builders>['keywordPattern$complexPattern'];
+		readonly dottedName: Overlay.Routes<Builders>['keywordPattern$dottedName'];
+		readonly wildcardPattern: Overlay.Routes<Builders>['keywordPattern$wildcardPattern'];
 	};
 	readonly simplePattern$classPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['classPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['classPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
-	readonly simplePattern$list: Seat<ArgsOf<Table['buildSplatPatternList']>, ReturnType<typeof F.buildSimplePattern>>;
+	readonly simplePattern$list: Seat<ArgsOf<Builders['buildSplatPatternList']>, ReturnType<typeof F.buildSimplePattern>>;
 	readonly simplePattern$dictionary: Seat<
-		ArgsOf<Table['buildSplatPatternDictionary']>,
+		ArgsOf<Builders['buildSplatPatternDictionary']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$unionPattern: Seat<
-		ArgsOf<Table['buildUnionPattern']>,
+		ArgsOf<Builders['buildUnionPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$caseListPattern: Seat<
-		ArgsOf<Table['buildCaseListPattern']>,
+		ArgsOf<Builders['buildCaseListPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$caseTuplePattern: Seat<
-		ArgsOf<Table['buildCaseTuplePattern']>,
+		ArgsOf<Builders['buildCaseTuplePattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
-	readonly simplePattern$dictPattern: Seat<ArgsOf<Table['buildDictPattern']>, ReturnType<typeof F.buildSimplePattern>>;
-	readonly simplePattern$string: Seat<ArgsOf<Overlay.Routes<Table>['string']>, ReturnType<typeof F.buildSimplePattern>>;
+	readonly simplePattern$dictPattern: Seat<
+		ArgsOf<Builders['buildDictPattern']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
+	readonly simplePattern$string: Seat<
+		ArgsOf<Overlay.Routes<Builders>['string']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
 	readonly simplePattern$concatenatedString: Seat<
-		ArgsOf<Table['buildConcatenatedString']>,
+		ArgsOf<Builders['buildConcatenatedString']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$true: (
-		options?: OptionsArg<Table['buildSimplePattern']>
-	) => ReturnType<Table['buildSimplePattern']>;
+		options?: OptionsArg<Builders['buildSimplePattern']>
+	) => ReturnType<Builders['buildSimplePattern']>;
 	readonly simplePattern$false: (
-		options?: OptionsArg<Table['buildSimplePattern']>
-	) => ReturnType<Table['buildSimplePattern']>;
+		options?: OptionsArg<Builders['buildSimplePattern']>
+	) => ReturnType<Builders['buildSimplePattern']>;
 	readonly simplePattern$none: (
-		options?: OptionsArg<Table['buildSimplePattern']>
-	) => ReturnType<Table['buildSimplePattern']>;
+		options?: OptionsArg<Builders['buildSimplePattern']>
+	) => ReturnType<Builders['buildSimplePattern']>;
 	readonly simplePattern$hex: Seat<
-		ArgsOf<Overlay.Routes<Table>['integerHex']>,
+		ArgsOf<Overlay.Routes<Builders>['integerHex']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$octal: Seat<
-		ArgsOf<Overlay.Routes<Table>['integerOctal']>,
+		ArgsOf<Overlay.Routes<Builders>['integerOctal']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$binary: Seat<
-		ArgsOf<Overlay.Routes<Table>['integerBinary']>,
+		ArgsOf<Overlay.Routes<Builders>['integerBinary']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$legacyOctal: Seat<
-		ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>,
+		ArgsOf<Overlay.Routes<Builders>['integerLegacyOctal']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$decimal: Seat<
-		ArgsOf<Overlay.Routes<Table>['integerDecimal']>,
+		ArgsOf<Overlay.Routes<Builders>['integerDecimal']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$point: Seat<
-		ArgsOf<Overlay.Routes<Table>['floatPoint']>,
+		ArgsOf<Overlay.Routes<Builders>['floatPoint']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$leadingPoint: Seat<
-		ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>,
+		ArgsOf<Overlay.Routes<Builders>['floatLeadingPoint']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$scientific: Seat<
-		ArgsOf<Table['buildFloatScientific']>,
+		ArgsOf<Builders['buildFloatScientific']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$negative: Seat<
-		ArgsOf<Table['buildSimplePatternNegative']>,
+		ArgsOf<Builders['buildSimplePatternNegative']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$complexPattern: Seat<
-		ArgsOf<Table['buildComplexPattern']>,
+		ArgsOf<Builders['buildComplexPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
-	readonly simplePattern$dottedName: Seat<ArgsOf<Table['buildDottedName']>, ReturnType<typeof F.buildSimplePattern>>;
+	readonly simplePattern$dottedName: Seat<ArgsOf<Builders['buildDottedName']>, ReturnType<typeof F.buildSimplePattern>>;
 	readonly simplePattern$wildcardPattern: (
-		options?: OptionsArg<Table['buildSimplePattern']>
-	) => ReturnType<Table['buildSimplePattern']>;
-	readonly simplePattern$hex$long: Seat<ArgsOf<Table['buildIntegerHexLong']>, ReturnType<typeof F.buildSimplePattern>>;
+		options?: OptionsArg<Builders['buildSimplePattern']>
+	) => ReturnType<Builders['buildSimplePattern']>;
+	readonly simplePattern$hex$long: Seat<
+		ArgsOf<Builders['buildIntegerHexLong']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
 	readonly simplePattern$hex$plain: Seat<
-		ArgsOf<Table['buildIntegerHexPlain']>,
+		ArgsOf<Builders['buildIntegerHexPlain']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$octal$long: Seat<
-		ArgsOf<Table['buildIntegerOctalLong']>,
+		ArgsOf<Builders['buildIntegerOctalLong']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$octal$plain: Seat<
-		ArgsOf<Table['buildIntegerOctalPlain']>,
+		ArgsOf<Builders['buildIntegerOctalPlain']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$binary$long: Seat<
-		ArgsOf<Table['buildIntegerBinaryLong']>,
+		ArgsOf<Builders['buildIntegerBinaryLong']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$binary$plain: Seat<
-		ArgsOf<Table['buildIntegerBinaryPlain']>,
+		ArgsOf<Builders['buildIntegerBinaryPlain']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$legacyOctal$long: Seat<
-		ArgsOf<Table['buildIntegerLegacyOctalLong']>,
+		ArgsOf<Builders['buildIntegerLegacyOctalLong']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$legacyOctal$plain: Seat<
@@ -830,2663 +845,2744 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$decimal$long: Seat<
-		ArgsOf<Table['buildIntegerDecimalLong']>,
+		ArgsOf<Builders['buildIntegerDecimalLong']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$decimal$imaginary: Seat<
-		ArgsOf<Table['buildIntegerDecimalImaginary']>,
+		ArgsOf<Builders['buildIntegerDecimalImaginary']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$decimal$plain: Seat<
-		ArgsOf<Table['buildIntegerDecimalPlain']>,
+		ArgsOf<Builders['buildIntegerDecimalPlain']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
-	readonly simplePattern: Table['buildSimplePattern'] & {
-		readonly classPattern: Overlay.Routes<Table>['simplePattern$classPattern'];
-		readonly list: Overlay.Routes<Table>['simplePattern$list'];
-		readonly dictionary: Overlay.Routes<Table>['simplePattern$dictionary'];
-		readonly unionPattern: Overlay.Routes<Table>['simplePattern$unionPattern'];
-		readonly caseListPattern: Overlay.Routes<Table>['simplePattern$caseListPattern'];
-		readonly caseTuplePattern: Overlay.Routes<Table>['simplePattern$caseTuplePattern'];
-		readonly dictPattern: Overlay.Routes<Table>['simplePattern$dictPattern'];
-		readonly string: Overlay.Routes<Table>['simplePattern$string'];
-		readonly concatenatedString: Overlay.Routes<Table>['simplePattern$concatenatedString'];
-		readonly true: Overlay.Routes<Table>['simplePattern$true'];
-		readonly false: Overlay.Routes<Table>['simplePattern$false'];
-		readonly none: Overlay.Routes<Table>['simplePattern$none'];
-		readonly hex: Overlay.Routes<Table>['simplePattern$hex'] & {
-			readonly long: Overlay.Routes<Table>['simplePattern$hex$long'];
-			readonly plain: Overlay.Routes<Table>['simplePattern$hex$plain'];
+	readonly simplePattern: Builders['buildSimplePattern'] & {
+		readonly classPattern: Overlay.Routes<Builders>['simplePattern$classPattern'];
+		readonly list: Overlay.Routes<Builders>['simplePattern$list'];
+		readonly dictionary: Overlay.Routes<Builders>['simplePattern$dictionary'];
+		readonly unionPattern: Overlay.Routes<Builders>['simplePattern$unionPattern'];
+		readonly caseListPattern: Overlay.Routes<Builders>['simplePattern$caseListPattern'];
+		readonly caseTuplePattern: Overlay.Routes<Builders>['simplePattern$caseTuplePattern'];
+		readonly dictPattern: Overlay.Routes<Builders>['simplePattern$dictPattern'];
+		readonly string: Overlay.Routes<Builders>['simplePattern$string'];
+		readonly concatenatedString: Overlay.Routes<Builders>['simplePattern$concatenatedString'];
+		readonly true: Overlay.Routes<Builders>['simplePattern$true'];
+		readonly false: Overlay.Routes<Builders>['simplePattern$false'];
+		readonly none: Overlay.Routes<Builders>['simplePattern$none'];
+		readonly hex: Overlay.Routes<Builders>['simplePattern$hex'] & {
+			readonly long: Overlay.Routes<Builders>['simplePattern$hex$long'];
+			readonly plain: Overlay.Routes<Builders>['simplePattern$hex$plain'];
 		};
-		readonly octal: Overlay.Routes<Table>['simplePattern$octal'] & {
-			readonly long: Overlay.Routes<Table>['simplePattern$octal$long'];
-			readonly plain: Overlay.Routes<Table>['simplePattern$octal$plain'];
+		readonly octal: Overlay.Routes<Builders>['simplePattern$octal'] & {
+			readonly long: Overlay.Routes<Builders>['simplePattern$octal$long'];
+			readonly plain: Overlay.Routes<Builders>['simplePattern$octal$plain'];
 		};
-		readonly binary: Overlay.Routes<Table>['simplePattern$binary'] & {
-			readonly long: Overlay.Routes<Table>['simplePattern$binary$long'];
-			readonly plain: Overlay.Routes<Table>['simplePattern$binary$plain'];
+		readonly binary: Overlay.Routes<Builders>['simplePattern$binary'] & {
+			readonly long: Overlay.Routes<Builders>['simplePattern$binary$long'];
+			readonly plain: Overlay.Routes<Builders>['simplePattern$binary$plain'];
 		};
-		readonly legacyOctal: Overlay.Routes<Table>['simplePattern$legacyOctal'] & {
-			readonly long: Overlay.Routes<Table>['simplePattern$legacyOctal$long'];
-			readonly plain: Overlay.Routes<Table>['simplePattern$legacyOctal$plain'];
+		readonly legacyOctal: Overlay.Routes<Builders>['simplePattern$legacyOctal'] & {
+			readonly long: Overlay.Routes<Builders>['simplePattern$legacyOctal$long'];
+			readonly plain: Overlay.Routes<Builders>['simplePattern$legacyOctal$plain'];
 		};
-		readonly decimal: Overlay.Routes<Table>['simplePattern$decimal'] & {
-			readonly long: Overlay.Routes<Table>['simplePattern$decimal$long'];
-			readonly imaginary: Overlay.Routes<Table>['simplePattern$decimal$imaginary'];
-			readonly plain: Overlay.Routes<Table>['simplePattern$decimal$plain'];
+		readonly decimal: Overlay.Routes<Builders>['simplePattern$decimal'] & {
+			readonly long: Overlay.Routes<Builders>['simplePattern$decimal$long'];
+			readonly imaginary: Overlay.Routes<Builders>['simplePattern$decimal$imaginary'];
+			readonly plain: Overlay.Routes<Builders>['simplePattern$decimal$plain'];
 		};
-		readonly point: Overlay.Routes<Table>['simplePattern$point'];
-		readonly leadingPoint: Overlay.Routes<Table>['simplePattern$leadingPoint'];
-		readonly scientific: Overlay.Routes<Table>['simplePattern$scientific'];
-		readonly negative: Overlay.Routes<Table>['simplePattern$negative'];
-		readonly complexPattern: Overlay.Routes<Table>['simplePattern$complexPattern'];
-		readonly dottedName: Overlay.Routes<Table>['simplePattern$dottedName'];
-		readonly wildcardPattern: Overlay.Routes<Table>['simplePattern$wildcardPattern'];
+		readonly point: Overlay.Routes<Builders>['simplePattern$point'];
+		readonly leadingPoint: Overlay.Routes<Builders>['simplePattern$leadingPoint'];
+		readonly scientific: Overlay.Routes<Builders>['simplePattern$scientific'];
+		readonly negative: Overlay.Routes<Builders>['simplePattern$negative'];
+		readonly complexPattern: Overlay.Routes<Builders>['simplePattern$complexPattern'];
+		readonly dottedName: Overlay.Routes<Builders>['simplePattern$dottedName'];
+		readonly wildcardPattern: Overlay.Routes<Builders>['simplePattern$wildcardPattern'];
 	};
-	readonly casePattern$caseAsPattern: Seat<ArgsOf<Table['buildCaseAsPattern']>, ReturnType<typeof F.buildCasePattern>>;
-	readonly casePattern$keywordPattern: Seat<
-		ArgsOf<Table['buildKeywordPattern']>,
+	readonly casePattern$caseAsPattern: Seat<
+		ArgsOf<Builders['buildCaseAsPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
-	readonly casePattern$simplePattern: Seat<ArgsOf<Table['buildSimplePattern']>, ReturnType<typeof F.buildCasePattern>>;
+	readonly casePattern$keywordPattern: Seat<
+		ArgsOf<Builders['buildKeywordPattern']>,
+		ReturnType<typeof F.buildCasePattern>
+	>;
+	readonly casePattern$simplePattern: Seat<
+		ArgsOf<Builders['buildSimplePattern']>,
+		ReturnType<typeof F.buildCasePattern>
+	>;
 	readonly casePattern$keywordPattern$classPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$classPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$classPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$list: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$list']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$list']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$dictionary: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$dictionary']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$dictionary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$unionPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$unionPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$unionPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$caseListPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$caseListPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$caseListPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$caseTuplePattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$caseTuplePattern']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$caseTuplePattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$dictPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$dictPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$dictPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$string']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$string']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$concatenatedString: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$concatenatedString']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$true: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$true']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$true']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$false: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$false']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$false']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$none: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$none']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$none']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$hex: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['keywordPattern$hex'] & {
-				readonly long: Overlay.Routes<Table>['keywordPattern$hex$long'];
-				readonly plain: Overlay.Routes<Table>['keywordPattern$hex$plain'];
+			Overlay.Routes<Builders>['keywordPattern$hex'] & {
+				readonly long: Overlay.Routes<Builders>['keywordPattern$hex$long'];
+				readonly plain: Overlay.Routes<Builders>['keywordPattern$hex$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$octal: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['keywordPattern$octal'] & {
-				readonly long: Overlay.Routes<Table>['keywordPattern$octal$long'];
-				readonly plain: Overlay.Routes<Table>['keywordPattern$octal$plain'];
+			Overlay.Routes<Builders>['keywordPattern$octal'] & {
+				readonly long: Overlay.Routes<Builders>['keywordPattern$octal$long'];
+				readonly plain: Overlay.Routes<Builders>['keywordPattern$octal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$binary: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['keywordPattern$binary'] & {
-				readonly long: Overlay.Routes<Table>['keywordPattern$binary$long'];
-				readonly plain: Overlay.Routes<Table>['keywordPattern$binary$plain'];
+			Overlay.Routes<Builders>['keywordPattern$binary'] & {
+				readonly long: Overlay.Routes<Builders>['keywordPattern$binary$long'];
+				readonly plain: Overlay.Routes<Builders>['keywordPattern$binary$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$legacyOctal: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['keywordPattern$legacyOctal'] & {
-				readonly long: Overlay.Routes<Table>['keywordPattern$legacyOctal$long'];
-				readonly plain: Overlay.Routes<Table>['keywordPattern$legacyOctal$plain'];
+			Overlay.Routes<Builders>['keywordPattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Builders>['keywordPattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Builders>['keywordPattern$legacyOctal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['keywordPattern$decimal'] & {
-				readonly long: Overlay.Routes<Table>['keywordPattern$decimal$long'];
-				readonly imaginary: Overlay.Routes<Table>['keywordPattern$decimal$imaginary'];
-				readonly plain: Overlay.Routes<Table>['keywordPattern$decimal$plain'];
+			Overlay.Routes<Builders>['keywordPattern$decimal'] & {
+				readonly long: Overlay.Routes<Builders>['keywordPattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Builders>['keywordPattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Builders>['keywordPattern$decimal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$point: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$point']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$point']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$leadingPoint: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$leadingPoint']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$leadingPoint']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$scientific: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$scientific']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$scientific']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$negative: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$negative']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$negative']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$complexPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$complexPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$complexPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$dottedName: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$dottedName']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$dottedName']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$wildcardPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$wildcardPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$wildcardPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$hex$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$hex$long']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$hex$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$hex$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$hex$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$hex$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$octal$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$octal$long']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$octal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$octal$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$octal$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$octal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$binary$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$binary$long']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$binary$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$binary$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$binary$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$binary$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$legacyOctal$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$legacyOctal$long']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$legacyOctal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$legacyOctal$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$legacyOctal$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$legacyOctal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$decimal$long']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$decimal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal$imaginary: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$decimal$imaginary']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$decimal$imaginary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$decimal$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['keywordPattern$decimal$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$decimal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$classPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$classPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$classPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$list: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$list']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$list']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$dictionary: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$dictionary']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$dictionary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$unionPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$unionPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$unionPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$caseListPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$caseListPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$caseListPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$caseTuplePattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$caseTuplePattern']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$caseTuplePattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$dictPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$dictPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$dictPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$string']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$string']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$concatenatedString: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$concatenatedString']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$true: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$true']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$true']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$false: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$false']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$false']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$none: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$none']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$none']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$hex: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['simplePattern$hex'] & {
-				readonly long: Overlay.Routes<Table>['simplePattern$hex$long'];
-				readonly plain: Overlay.Routes<Table>['simplePattern$hex$plain'];
+			Overlay.Routes<Builders>['simplePattern$hex'] & {
+				readonly long: Overlay.Routes<Builders>['simplePattern$hex$long'];
+				readonly plain: Overlay.Routes<Builders>['simplePattern$hex$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$octal: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['simplePattern$octal'] & {
-				readonly long: Overlay.Routes<Table>['simplePattern$octal$long'];
-				readonly plain: Overlay.Routes<Table>['simplePattern$octal$plain'];
+			Overlay.Routes<Builders>['simplePattern$octal'] & {
+				readonly long: Overlay.Routes<Builders>['simplePattern$octal$long'];
+				readonly plain: Overlay.Routes<Builders>['simplePattern$octal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$binary: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['simplePattern$binary'] & {
-				readonly long: Overlay.Routes<Table>['simplePattern$binary$long'];
-				readonly plain: Overlay.Routes<Table>['simplePattern$binary$plain'];
+			Overlay.Routes<Builders>['simplePattern$binary'] & {
+				readonly long: Overlay.Routes<Builders>['simplePattern$binary$long'];
+				readonly plain: Overlay.Routes<Builders>['simplePattern$binary$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$legacyOctal: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['simplePattern$legacyOctal'] & {
-				readonly long: Overlay.Routes<Table>['simplePattern$legacyOctal$long'];
-				readonly plain: Overlay.Routes<Table>['simplePattern$legacyOctal$plain'];
+			Overlay.Routes<Builders>['simplePattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Builders>['simplePattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Builders>['simplePattern$legacyOctal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['simplePattern$decimal'] & {
-				readonly long: Overlay.Routes<Table>['simplePattern$decimal$long'];
-				readonly imaginary: Overlay.Routes<Table>['simplePattern$decimal$imaginary'];
-				readonly plain: Overlay.Routes<Table>['simplePattern$decimal$plain'];
+			Overlay.Routes<Builders>['simplePattern$decimal'] & {
+				readonly long: Overlay.Routes<Builders>['simplePattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Builders>['simplePattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Builders>['simplePattern$decimal$plain'];
 			}
 		>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$point: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$point']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$point']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$leadingPoint: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$leadingPoint']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$leadingPoint']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$scientific: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$scientific']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$scientific']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$negative: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$negative']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$negative']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$complexPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$complexPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$complexPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$dottedName: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$dottedName']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$dottedName']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$wildcardPattern: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$wildcardPattern']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$wildcardPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$hex$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$hex$long']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$hex$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$hex$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$hex$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$hex$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$octal$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$octal$long']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$octal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$octal$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$octal$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$octal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$binary$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$binary$long']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$binary$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$binary$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$binary$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$binary$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$legacyOctal$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$legacyOctal$long']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$legacyOctal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$legacyOctal$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$legacyOctal$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$legacyOctal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal$long: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$decimal$long']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$decimal$long']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal$imaginary: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$decimal$imaginary']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$decimal$imaginary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$simplePattern$decimal$plain: Seat<
-		ArgsOf<Overlay.Routes<Table>['simplePattern$decimal$plain']>,
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$decimal$plain']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
-	readonly casePattern: Table['buildCasePattern'] & {
-		readonly caseAsPattern: Overlay.Routes<Table>['casePattern$caseAsPattern'];
-		readonly keywordPattern: Overlay.Routes<Table>['casePattern$keywordPattern'] & {
-			readonly classPattern: Overlay.Routes<Table>['casePattern$keywordPattern$classPattern'];
-			readonly list: Overlay.Routes<Table>['casePattern$keywordPattern$list'];
-			readonly dictionary: Overlay.Routes<Table>['casePattern$keywordPattern$dictionary'];
-			readonly unionPattern: Overlay.Routes<Table>['casePattern$keywordPattern$unionPattern'];
-			readonly caseListPattern: Overlay.Routes<Table>['casePattern$keywordPattern$caseListPattern'];
-			readonly caseTuplePattern: Overlay.Routes<Table>['casePattern$keywordPattern$caseTuplePattern'];
-			readonly dictPattern: Overlay.Routes<Table>['casePattern$keywordPattern$dictPattern'];
-			readonly string: Overlay.Routes<Table>['casePattern$keywordPattern$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['casePattern$keywordPattern$concatenatedString'];
-			readonly true: Overlay.Routes<Table>['casePattern$keywordPattern$true'];
-			readonly false: Overlay.Routes<Table>['casePattern$keywordPattern$false'];
-			readonly none: Overlay.Routes<Table>['casePattern$keywordPattern$none'];
-			readonly hex: Overlay.Routes<Table>['casePattern$keywordPattern$hex'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$hex$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$hex$plain'];
+	readonly casePattern: Builders['buildCasePattern'] & {
+		readonly caseAsPattern: Overlay.Routes<Builders>['casePattern$caseAsPattern'];
+		readonly keywordPattern: Overlay.Routes<Builders>['casePattern$keywordPattern'] & {
+			readonly classPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$classPattern'];
+			readonly list: Overlay.Routes<Builders>['casePattern$keywordPattern$list'];
+			readonly dictionary: Overlay.Routes<Builders>['casePattern$keywordPattern$dictionary'];
+			readonly unionPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$unionPattern'];
+			readonly caseListPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseListPattern'];
+			readonly caseTuplePattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseTuplePattern'];
+			readonly dictPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$dictPattern'];
+			readonly string: Overlay.Routes<Builders>['casePattern$keywordPattern$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['casePattern$keywordPattern$concatenatedString'];
+			readonly true: Overlay.Routes<Builders>['casePattern$keywordPattern$true'];
+			readonly false: Overlay.Routes<Builders>['casePattern$keywordPattern$false'];
+			readonly none: Overlay.Routes<Builders>['casePattern$keywordPattern$none'];
+			readonly hex: Overlay.Routes<Builders>['casePattern$keywordPattern$hex'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$plain'];
 			};
-			readonly octal: Overlay.Routes<Table>['casePattern$keywordPattern$octal'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$octal$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$octal$plain'];
+			readonly octal: Overlay.Routes<Builders>['casePattern$keywordPattern$octal'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$keywordPattern$octal$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$keywordPattern$octal$plain'];
 			};
-			readonly binary: Overlay.Routes<Table>['casePattern$keywordPattern$binary'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$binary$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$binary$plain'];
+			readonly binary: Overlay.Routes<Builders>['casePattern$keywordPattern$binary'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$keywordPattern$binary$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$keywordPattern$binary$plain'];
 			};
-			readonly legacyOctal: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal$plain'];
+			readonly legacyOctal: Overlay.Routes<Builders>['casePattern$keywordPattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$keywordPattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$keywordPattern$legacyOctal$plain'];
 			};
-			readonly decimal: Overlay.Routes<Table>['casePattern$keywordPattern$decimal'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$long'];
-				readonly imaginary: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$imaginary'];
-				readonly plain: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$plain'];
+			readonly decimal: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal$plain'];
 			};
-			readonly point: Overlay.Routes<Table>['casePattern$keywordPattern$point'];
-			readonly leadingPoint: Overlay.Routes<Table>['casePattern$keywordPattern$leadingPoint'];
-			readonly scientific: Overlay.Routes<Table>['casePattern$keywordPattern$scientific'];
-			readonly negative: Overlay.Routes<Table>['casePattern$keywordPattern$negative'];
-			readonly complexPattern: Overlay.Routes<Table>['casePattern$keywordPattern$complexPattern'];
-			readonly dottedName: Overlay.Routes<Table>['casePattern$keywordPattern$dottedName'];
-			readonly wildcardPattern: Overlay.Routes<Table>['casePattern$keywordPattern$wildcardPattern'];
+			readonly point: Overlay.Routes<Builders>['casePattern$keywordPattern$point'];
+			readonly leadingPoint: Overlay.Routes<Builders>['casePattern$keywordPattern$leadingPoint'];
+			readonly scientific: Overlay.Routes<Builders>['casePattern$keywordPattern$scientific'];
+			readonly negative: Overlay.Routes<Builders>['casePattern$keywordPattern$negative'];
+			readonly complexPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$complexPattern'];
+			readonly dottedName: Overlay.Routes<Builders>['casePattern$keywordPattern$dottedName'];
+			readonly wildcardPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$wildcardPattern'];
 		};
-		readonly simplePattern: Overlay.Routes<Table>['casePattern$simplePattern'] & {
-			readonly classPattern: Overlay.Routes<Table>['casePattern$simplePattern$classPattern'];
-			readonly list: Overlay.Routes<Table>['casePattern$simplePattern$list'];
-			readonly dictionary: Overlay.Routes<Table>['casePattern$simplePattern$dictionary'];
-			readonly unionPattern: Overlay.Routes<Table>['casePattern$simplePattern$unionPattern'];
-			readonly caseListPattern: Overlay.Routes<Table>['casePattern$simplePattern$caseListPattern'];
-			readonly caseTuplePattern: Overlay.Routes<Table>['casePattern$simplePattern$caseTuplePattern'];
-			readonly dictPattern: Overlay.Routes<Table>['casePattern$simplePattern$dictPattern'];
-			readonly string: Overlay.Routes<Table>['casePattern$simplePattern$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['casePattern$simplePattern$concatenatedString'];
-			readonly true: Overlay.Routes<Table>['casePattern$simplePattern$true'];
-			readonly false: Overlay.Routes<Table>['casePattern$simplePattern$false'];
-			readonly none: Overlay.Routes<Table>['casePattern$simplePattern$none'];
-			readonly hex: Overlay.Routes<Table>['casePattern$simplePattern$hex'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$hex$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$hex$plain'];
+		readonly simplePattern: Overlay.Routes<Builders>['casePattern$simplePattern'] & {
+			readonly classPattern: Overlay.Routes<Builders>['casePattern$simplePattern$classPattern'];
+			readonly list: Overlay.Routes<Builders>['casePattern$simplePattern$list'];
+			readonly dictionary: Overlay.Routes<Builders>['casePattern$simplePattern$dictionary'];
+			readonly unionPattern: Overlay.Routes<Builders>['casePattern$simplePattern$unionPattern'];
+			readonly caseListPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseListPattern'];
+			readonly caseTuplePattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseTuplePattern'];
+			readonly dictPattern: Overlay.Routes<Builders>['casePattern$simplePattern$dictPattern'];
+			readonly string: Overlay.Routes<Builders>['casePattern$simplePattern$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['casePattern$simplePattern$concatenatedString'];
+			readonly true: Overlay.Routes<Builders>['casePattern$simplePattern$true'];
+			readonly false: Overlay.Routes<Builders>['casePattern$simplePattern$false'];
+			readonly none: Overlay.Routes<Builders>['casePattern$simplePattern$none'];
+			readonly hex: Overlay.Routes<Builders>['casePattern$simplePattern$hex'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$simplePattern$hex$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$simplePattern$hex$plain'];
 			};
-			readonly octal: Overlay.Routes<Table>['casePattern$simplePattern$octal'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$octal$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$octal$plain'];
+			readonly octal: Overlay.Routes<Builders>['casePattern$simplePattern$octal'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$simplePattern$octal$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$simplePattern$octal$plain'];
 			};
-			readonly binary: Overlay.Routes<Table>['casePattern$simplePattern$binary'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$binary$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$binary$plain'];
+			readonly binary: Overlay.Routes<Builders>['casePattern$simplePattern$binary'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$simplePattern$binary$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$simplePattern$binary$plain'];
 			};
-			readonly legacyOctal: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal$long'];
-				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal$plain'];
+			readonly legacyOctal: Overlay.Routes<Builders>['casePattern$simplePattern$legacyOctal'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$simplePattern$legacyOctal$long'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$simplePattern$legacyOctal$plain'];
 			};
-			readonly decimal: Overlay.Routes<Table>['casePattern$simplePattern$decimal'] & {
-				readonly long: Overlay.Routes<Table>['casePattern$simplePattern$decimal$long'];
-				readonly imaginary: Overlay.Routes<Table>['casePattern$simplePattern$decimal$imaginary'];
-				readonly plain: Overlay.Routes<Table>['casePattern$simplePattern$decimal$plain'];
+			readonly decimal: Overlay.Routes<Builders>['casePattern$simplePattern$decimal'] & {
+				readonly long: Overlay.Routes<Builders>['casePattern$simplePattern$decimal$long'];
+				readonly imaginary: Overlay.Routes<Builders>['casePattern$simplePattern$decimal$imaginary'];
+				readonly plain: Overlay.Routes<Builders>['casePattern$simplePattern$decimal$plain'];
 			};
-			readonly point: Overlay.Routes<Table>['casePattern$simplePattern$point'];
-			readonly leadingPoint: Overlay.Routes<Table>['casePattern$simplePattern$leadingPoint'];
-			readonly scientific: Overlay.Routes<Table>['casePattern$simplePattern$scientific'];
-			readonly negative: Overlay.Routes<Table>['casePattern$simplePattern$negative'];
-			readonly complexPattern: Overlay.Routes<Table>['casePattern$simplePattern$complexPattern'];
-			readonly dottedName: Overlay.Routes<Table>['casePattern$simplePattern$dottedName'];
-			readonly wildcardPattern: Overlay.Routes<Table>['casePattern$simplePattern$wildcardPattern'];
+			readonly point: Overlay.Routes<Builders>['casePattern$simplePattern$point'];
+			readonly leadingPoint: Overlay.Routes<Builders>['casePattern$simplePattern$leadingPoint'];
+			readonly scientific: Overlay.Routes<Builders>['casePattern$simplePattern$scientific'];
+			readonly negative: Overlay.Routes<Builders>['casePattern$simplePattern$negative'];
+			readonly complexPattern: Overlay.Routes<Builders>['casePattern$simplePattern$complexPattern'];
+			readonly dottedName: Overlay.Routes<Builders>['casePattern$simplePattern$dottedName'];
+			readonly wildcardPattern: Overlay.Routes<Builders>['casePattern$simplePattern$wildcardPattern'];
 		};
 	};
 	readonly keyValuePattern$classPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['classPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$list: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildSplatPatternList']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildSplatPatternList']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildSplatPatternList']>[0] }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildSplatPatternList']>[0];
+				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$dictionary: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildSplatPatternDictionary']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildSplatPatternDictionary']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Table['buildSplatPatternDictionary']>[0];
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildSplatPatternDictionary']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$unionPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$caseListPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildCaseListPattern']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildCaseListPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildCaseListPattern']>[0] }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildCaseListPattern']>[0];
+				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$caseTuplePattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildCaseTuplePattern']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildCaseTuplePattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildCaseTuplePattern']>[0] }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildCaseTuplePattern']>[0];
+				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$dictPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildDictPattern']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildDictPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildDictPattern']>[0] }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Builders['buildDictPattern']>[0] }
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$string: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['string']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['string']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['string']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$concatenatedString: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildConcatenatedString']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildConcatenatedString']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildConcatenatedString']> }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildConcatenatedString']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$true: <const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$false: <const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$none: <const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$true: <const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$false: <const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$none: <const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$hex: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Overlay.Routes<Table>['integerHex']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Overlay.Routes<Builders>['integerHex']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Overlay.Routes<Table>['integerHex']> }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Builders>['integerHex']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$octal: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Overlay.Routes<Builders>['integerOctal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Overlay.Routes<Table>['integerOctal']>;
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Builders>['integerOctal']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$binary: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Overlay.Routes<Builders>['integerBinary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Overlay.Routes<Table>['integerBinary']>;
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Builders>['integerBinary']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$legacyOctal: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Overlay.Routes<Builders>['integerLegacyOctal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Overlay.Routes<Table>['integerLegacyOctal']>;
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Builders>['integerLegacyOctal']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$decimal: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Overlay.Routes<Builders>['integerDecimal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Overlay.Routes<Table>['integerDecimal']>;
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Overlay.Routes<Builders>['integerDecimal']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$point: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatPoint']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatPoint']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$leadingPoint: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatLeadingPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['floatLeadingPoint']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['floatLeadingPoint']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$scientific: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Builders['buildFloatScientific']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Builders['buildFloatScientific']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$negative: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildSimplePatternNegative']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildSimplePatternNegative']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Table['buildSimplePatternNegative']>[0];
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildSimplePatternNegative']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$complexPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Builders['buildComplexPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Builders['buildComplexPattern']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$dottedName: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Table['buildDottedName']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Builders['buildDottedName']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Table['buildDottedName']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Builders['buildDottedName']>[0]>
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$wildcardPattern: <const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'>>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$wildcardPattern: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$hex$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerHexLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerHexLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerHexLong']> }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Builders['buildIntegerHexLong']> }
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$hex$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerHexPlain']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerHexPlain']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerHexPlain']> }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Builders['buildIntegerHexPlain']> }
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$octal$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerOctalLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerOctalLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerOctalLong']> }
-			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$octal$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerOctalPlain']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerOctalPlain']> }
-			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$binary$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerBinaryLong']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerBinaryLong']> }
-			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$binary$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerBinaryPlain']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerBinaryPlain']> }
-			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$legacyOctal$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerLegacyOctalLong']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Table['buildIntegerLegacyOctalLong']>;
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerOctalLong']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$octal$plain: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerOctalPlain']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerOctalPlain']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$binary$long: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerBinaryLong']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerBinaryLong']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$binary$plain: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerBinaryPlain']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerBinaryPlain']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$legacyOctal$long: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerLegacyOctalLong']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerLegacyOctalLong']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$legacyOctal$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
 			key: ArgsOf<typeof F.buildIntegerLegacyOctalPlain>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
 					key: ArgsOf<typeof F.buildIntegerLegacyOctalPlain>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$decimal$long: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerDecimalLong']>;
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerDecimalLong']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerDecimalLong']> }
-			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$decimal$imaginary: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerDecimalImaginary']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Table['buildIntegerDecimalImaginary']>;
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerDecimalLong']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern$decimal$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildIntegerDecimalPlain']>;
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$decimal$imaginary: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerDecimalImaginary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildIntegerDecimalPlain']> }
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerDecimalImaginary']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildKeyValuePattern']>
-	) => ReturnType<Table['buildKeyValuePattern']>;
-	readonly keyValuePattern: Table['buildKeyValuePattern'] & {
-		readonly classPattern: Overlay.Routes<Table>['keyValuePattern$classPattern'];
-		readonly list: Overlay.Routes<Table>['keyValuePattern$list'];
-		readonly dictionary: Overlay.Routes<Table>['keyValuePattern$dictionary'];
-		readonly unionPattern: Overlay.Routes<Table>['keyValuePattern$unionPattern'];
-		readonly caseListPattern: Overlay.Routes<Table>['keyValuePattern$caseListPattern'];
-		readonly caseTuplePattern: Overlay.Routes<Table>['keyValuePattern$caseTuplePattern'];
-		readonly dictPattern: Overlay.Routes<Table>['keyValuePattern$dictPattern'];
-		readonly string: Overlay.Routes<Table>['keyValuePattern$string'];
-		readonly concatenatedString: Overlay.Routes<Table>['keyValuePattern$concatenatedString'];
-		readonly true: Overlay.Routes<Table>['keyValuePattern$true'];
-		readonly false: Overlay.Routes<Table>['keyValuePattern$false'];
-		readonly none: Overlay.Routes<Table>['keyValuePattern$none'];
-		readonly hex: Overlay.Routes<Table>['keyValuePattern$hex'] & {
-			readonly long: Overlay.Routes<Table>['keyValuePattern$hex$long'];
-			readonly plain: Overlay.Routes<Table>['keyValuePattern$hex$plain'];
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$decimal$plain: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildIntegerDecimalPlain']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildIntegerDecimalPlain']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern: Builders['buildKeyValuePattern'] & {
+		readonly classPattern: Overlay.Routes<Builders>['keyValuePattern$classPattern'];
+		readonly list: Overlay.Routes<Builders>['keyValuePattern$list'];
+		readonly dictionary: Overlay.Routes<Builders>['keyValuePattern$dictionary'];
+		readonly unionPattern: Overlay.Routes<Builders>['keyValuePattern$unionPattern'];
+		readonly caseListPattern: Overlay.Routes<Builders>['keyValuePattern$caseListPattern'];
+		readonly caseTuplePattern: Overlay.Routes<Builders>['keyValuePattern$caseTuplePattern'];
+		readonly dictPattern: Overlay.Routes<Builders>['keyValuePattern$dictPattern'];
+		readonly string: Overlay.Routes<Builders>['keyValuePattern$string'];
+		readonly concatenatedString: Overlay.Routes<Builders>['keyValuePattern$concatenatedString'];
+		readonly true: Overlay.Routes<Builders>['keyValuePattern$true'];
+		readonly false: Overlay.Routes<Builders>['keyValuePattern$false'];
+		readonly none: Overlay.Routes<Builders>['keyValuePattern$none'];
+		readonly hex: Overlay.Routes<Builders>['keyValuePattern$hex'] & {
+			readonly long: Overlay.Routes<Builders>['keyValuePattern$hex$long'];
+			readonly plain: Overlay.Routes<Builders>['keyValuePattern$hex$plain'];
 		};
-		readonly octal: Overlay.Routes<Table>['keyValuePattern$octal'] & {
-			readonly long: Overlay.Routes<Table>['keyValuePattern$octal$long'];
-			readonly plain: Overlay.Routes<Table>['keyValuePattern$octal$plain'];
+		readonly octal: Overlay.Routes<Builders>['keyValuePattern$octal'] & {
+			readonly long: Overlay.Routes<Builders>['keyValuePattern$octal$long'];
+			readonly plain: Overlay.Routes<Builders>['keyValuePattern$octal$plain'];
 		};
-		readonly binary: Overlay.Routes<Table>['keyValuePattern$binary'] & {
-			readonly long: Overlay.Routes<Table>['keyValuePattern$binary$long'];
-			readonly plain: Overlay.Routes<Table>['keyValuePattern$binary$plain'];
+		readonly binary: Overlay.Routes<Builders>['keyValuePattern$binary'] & {
+			readonly long: Overlay.Routes<Builders>['keyValuePattern$binary$long'];
+			readonly plain: Overlay.Routes<Builders>['keyValuePattern$binary$plain'];
 		};
-		readonly legacyOctal: Overlay.Routes<Table>['keyValuePattern$legacyOctal'] & {
-			readonly long: Overlay.Routes<Table>['keyValuePattern$legacyOctal$long'];
-			readonly plain: Overlay.Routes<Table>['keyValuePattern$legacyOctal$plain'];
+		readonly legacyOctal: Overlay.Routes<Builders>['keyValuePattern$legacyOctal'] & {
+			readonly long: Overlay.Routes<Builders>['keyValuePattern$legacyOctal$long'];
+			readonly plain: Overlay.Routes<Builders>['keyValuePattern$legacyOctal$plain'];
 		};
-		readonly decimal: Overlay.Routes<Table>['keyValuePattern$decimal'] & {
-			readonly long: Overlay.Routes<Table>['keyValuePattern$decimal$long'];
-			readonly imaginary: Overlay.Routes<Table>['keyValuePattern$decimal$imaginary'];
-			readonly plain: Overlay.Routes<Table>['keyValuePattern$decimal$plain'];
+		readonly decimal: Overlay.Routes<Builders>['keyValuePattern$decimal'] & {
+			readonly long: Overlay.Routes<Builders>['keyValuePattern$decimal$long'];
+			readonly imaginary: Overlay.Routes<Builders>['keyValuePattern$decimal$imaginary'];
+			readonly plain: Overlay.Routes<Builders>['keyValuePattern$decimal$plain'];
 		};
-		readonly point: Overlay.Routes<Table>['keyValuePattern$point'];
-		readonly leadingPoint: Overlay.Routes<Table>['keyValuePattern$leadingPoint'];
-		readonly scientific: Overlay.Routes<Table>['keyValuePattern$scientific'];
-		readonly negative: Overlay.Routes<Table>['keyValuePattern$negative'];
-		readonly complexPattern: Overlay.Routes<Table>['keyValuePattern$complexPattern'];
-		readonly dottedName: Overlay.Routes<Table>['keyValuePattern$dottedName'];
-		readonly wildcardPattern: Overlay.Routes<Table>['keyValuePattern$wildcardPattern'];
+		readonly point: Overlay.Routes<Builders>['keyValuePattern$point'];
+		readonly leadingPoint: Overlay.Routes<Builders>['keyValuePattern$leadingPoint'];
+		readonly scientific: Overlay.Routes<Builders>['keyValuePattern$scientific'];
+		readonly negative: Overlay.Routes<Builders>['keyValuePattern$negative'];
+		readonly complexPattern: Overlay.Routes<Builders>['keyValuePattern$complexPattern'];
+		readonly dottedName: Overlay.Routes<Builders>['keyValuePattern$dottedName'];
+		readonly wildcardPattern: Overlay.Routes<Builders>['keyValuePattern$wildcardPattern'];
 	};
 	readonly integer: typeof F.buildIntegerDecimalPlain & {
-		readonly hex: Overlay.Routes<Table>['integerHex'];
-		readonly octal: Overlay.Routes<Table>['integerOctal'];
-		readonly binary: Overlay.Routes<Table>['integerBinary'];
-		readonly legacyOctal: Overlay.Routes<Table>['integerLegacyOctal'];
-		readonly decimal: Overlay.Routes<Table>['integerDecimal'];
+		readonly hex: Overlay.Routes<Builders>['integerHex'];
+		readonly octal: Overlay.Routes<Builders>['integerOctal'];
+		readonly binary: Overlay.Routes<Builders>['integerBinary'];
+		readonly legacyOctal: Overlay.Routes<Builders>['integerLegacyOctal'];
+		readonly decimal: Overlay.Routes<Builders>['integerDecimal'];
 	};
 	readonly primaryExpression: {
-		readonly await: Table['buildAwait'];
-		readonly binary: Table['buildBinaryOperator'];
+		readonly await: Builders['buildAwait'];
+		readonly binary: Builders['buildBinaryOperator'];
 		readonly identifier: typeof F.buildIdentifier;
-		readonly string: Overlay.Routes<Table>['string'];
-		readonly concatenatedString: Table['buildConcatenatedString'];
-		readonly integer: Overlay.Routes<Table>['integer'];
-		readonly float: Overlay.Routes<Table>['float'];
+		readonly string: Overlay.Routes<Builders>['string'];
+		readonly concatenatedString: Builders['buildConcatenatedString'];
+		readonly integer: Overlay.Routes<Builders>['integer'];
+		readonly float: Overlay.Routes<Builders>['float'];
 		readonly true: typeof F.buildTrue;
 		readonly false: typeof F.buildFalse;
 		readonly none: typeof F.buildNone;
-		readonly unary: Table['buildUnaryOperator'];
-		readonly attribute: Table['buildAttribute'];
-		readonly subscript: Overlay.Routes<Table>['subscript'];
-		readonly call: Table['buildCall'];
-		readonly list: Table['buildList'];
-		readonly listComprehension: Table['buildListComprehension'];
-		readonly dictionary: Table['buildDictionary'];
-		readonly dictionaryComprehension: Table['buildDictionaryComprehension'];
-		readonly set: Table['buildSet'];
-		readonly setComprehension: Table['buildSetComprehension'];
-		readonly tuple: Table['buildTuple'];
-		readonly parenthesized: Table['buildParenthesizedExpression'];
-		readonly generator: Table['buildGeneratorExpression'];
+		readonly unary: Builders['buildUnaryOperator'];
+		readonly attribute: Builders['buildAttribute'];
+		readonly subscript: Overlay.Routes<Builders>['subscript'];
+		readonly call: Builders['buildCall'];
+		readonly list: Builders['buildList'];
+		readonly listComprehension: Builders['buildListComprehension'];
+		readonly dictionary: Builders['buildDictionary'];
+		readonly dictionaryComprehension: Builders['buildDictionaryComprehension'];
+		readonly set: Builders['buildSet'];
+		readonly setComprehension: Builders['buildSetComprehension'];
+		readonly tuple: Builders['buildTuple'];
+		readonly parenthesized: Builders['buildParenthesizedExpression'];
+		readonly generator: Builders['buildGeneratorExpression'];
 		readonly ellipsis: typeof F.buildEllipsis;
-		readonly listSplat: Table['buildListSplatPattern'];
+		readonly listSplat: Builders['buildListSplatPattern'];
 	};
 	readonly yieldFromClause$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildYieldFromClause>>;
 	readonly yieldFromClause$boolean: Seat<
-		ArgsOf<Table['buildBooleanOperator']>,
+		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildYieldFromClause>>;
 	readonly yieldFromClause$conditional: Seat<
-		ArgsOf<Table['buildConditionalExpression']>,
+		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$named: Seat<
-		ArgsOf<Table['buildNamedExpression']>,
+		ArgsOf<Builders['buildNamedExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildYieldFromClause>>;
-	readonly yieldFromClause$primary$await: Seat<ArgsOf<Table['buildAwait']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$as: Seat<ArgsOf<Builders['buildAsPattern']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$primary$await: Seat<
+		ArgsOf<Builders['buildAwait']>,
+		ReturnType<typeof F.buildYieldFromClause>
+	>;
 	readonly yieldFromClause$primary$binary: Seat<
-		ArgsOf<Table['buildBinaryOperator']>,
+		ArgsOf<Builders['buildBinaryOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$identifier: Seat<
-		ArgsOf<Table['buildIdentifier']>,
+		ArgsOf<Builders['buildIdentifier']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Builders>['string']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$concatenatedString: Seat<
-		ArgsOf<Table['buildConcatenatedString']>,
+		ArgsOf<Builders['buildConcatenatedString']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Builders>['integer']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$float: Seat<
-		ArgsOf<Overlay.Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Builders>['float']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$unary: Seat<
-		ArgsOf<Table['buildUnaryOperator']>,
+		ArgsOf<Builders['buildUnaryOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$attribute: Seat<
-		ArgsOf<Table['buildAttribute']>,
+		ArgsOf<Builders['buildAttribute']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$subscript: Seat<
-		ArgsOf<Overlay.Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Builders>['subscript']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildYieldFromClause>>;
-	readonly yieldFromClause$primary$list: Seat<ArgsOf<Table['buildList']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$primary$call: Seat<ArgsOf<Builders['buildCall']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$primary$list: Seat<ArgsOf<Builders['buildList']>, ReturnType<typeof F.buildYieldFromClause>>;
 	readonly yieldFromClause$primary$listComprehension: Seat<
-		ArgsOf<Table['buildListComprehension']>,
+		ArgsOf<Builders['buildListComprehension']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$dictionary: Seat<
-		ArgsOf<Table['buildDictionary']>,
+		ArgsOf<Builders['buildDictionary']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$dictionaryComprehension: Seat<
-		ArgsOf<Table['buildDictionaryComprehension']>,
+		ArgsOf<Builders['buildDictionaryComprehension']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$primary$set: Seat<ArgsOf<Table['buildSet']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$primary$set: Seat<ArgsOf<Builders['buildSet']>, ReturnType<typeof F.buildYieldFromClause>>;
 	readonly yieldFromClause$primary$setComprehension: Seat<
-		ArgsOf<Table['buildSetComprehension']>,
+		ArgsOf<Builders['buildSetComprehension']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$primary$tuple: Seat<ArgsOf<Table['buildTuple']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$primary$tuple: Seat<
+		ArgsOf<Builders['buildTuple']>,
+		ReturnType<typeof F.buildYieldFromClause>
+	>;
 	readonly yieldFromClause$primary$parenthesized: Seat<
-		ArgsOf<Table['buildParenthesizedExpression']>,
+		ArgsOf<Builders['buildParenthesizedExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$generator: Seat<
-		ArgsOf<Table['buildGeneratorExpression']>,
+		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Builders['buildListSplatPattern']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause: {
-		readonly comparison: Overlay.Routes<Table>['yieldFromClause$comparison'];
-		readonly not: Overlay.Routes<Table>['yieldFromClause$not'];
-		readonly boolean: Overlay.Routes<Table>['yieldFromClause$boolean'];
-		readonly lambda: Overlay.Routes<Table>['yieldFromClause$lambda'];
+		readonly comparison: Overlay.Routes<Builders>['yieldFromClause$comparison'];
+		readonly not: Overlay.Routes<Builders>['yieldFromClause$not'];
+		readonly boolean: Overlay.Routes<Builders>['yieldFromClause$boolean'];
+		readonly lambda: Overlay.Routes<Builders>['yieldFromClause$lambda'];
 		readonly primary: {
-			readonly await: Overlay.Routes<Table>['yieldFromClause$primary$await'];
-			readonly binary: Overlay.Routes<Table>['yieldFromClause$primary$binary'];
-			readonly identifier: Overlay.Routes<Table>['yieldFromClause$primary$identifier'];
-			readonly string: Overlay.Routes<Table>['yieldFromClause$primary$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['yieldFromClause$primary$concatenatedString'];
-			readonly integer: Overlay.Routes<Table>['yieldFromClause$primary$integer'];
-			readonly float: Overlay.Routes<Table>['yieldFromClause$primary$float'];
-			readonly unary: Overlay.Routes<Table>['yieldFromClause$primary$unary'];
-			readonly attribute: Overlay.Routes<Table>['yieldFromClause$primary$attribute'];
-			readonly subscript: Overlay.Routes<Table>['yieldFromClause$primary$subscript'];
-			readonly call: Overlay.Routes<Table>['yieldFromClause$primary$call'];
-			readonly list: Overlay.Routes<Table>['yieldFromClause$primary$list'];
-			readonly listComprehension: Overlay.Routes<Table>['yieldFromClause$primary$listComprehension'];
-			readonly dictionary: Overlay.Routes<Table>['yieldFromClause$primary$dictionary'];
-			readonly dictionaryComprehension: Overlay.Routes<Table>['yieldFromClause$primary$dictionaryComprehension'];
-			readonly set: Overlay.Routes<Table>['yieldFromClause$primary$set'];
-			readonly setComprehension: Overlay.Routes<Table>['yieldFromClause$primary$setComprehension'];
-			readonly tuple: Overlay.Routes<Table>['yieldFromClause$primary$tuple'];
-			readonly parenthesized: Overlay.Routes<Table>['yieldFromClause$primary$parenthesized'];
-			readonly generator: Overlay.Routes<Table>['yieldFromClause$primary$generator'];
-			readonly listSplat: Overlay.Routes<Table>['yieldFromClause$primary$listSplat'];
+			readonly await: Overlay.Routes<Builders>['yieldFromClause$primary$await'];
+			readonly binary: Overlay.Routes<Builders>['yieldFromClause$primary$binary'];
+			readonly identifier: Overlay.Routes<Builders>['yieldFromClause$primary$identifier'];
+			readonly string: Overlay.Routes<Builders>['yieldFromClause$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['yieldFromClause$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Builders>['yieldFromClause$primary$integer'];
+			readonly float: Overlay.Routes<Builders>['yieldFromClause$primary$float'];
+			readonly unary: Overlay.Routes<Builders>['yieldFromClause$primary$unary'];
+			readonly attribute: Overlay.Routes<Builders>['yieldFromClause$primary$attribute'];
+			readonly subscript: Overlay.Routes<Builders>['yieldFromClause$primary$subscript'];
+			readonly call: Overlay.Routes<Builders>['yieldFromClause$primary$call'];
+			readonly list: Overlay.Routes<Builders>['yieldFromClause$primary$list'];
+			readonly listComprehension: Overlay.Routes<Builders>['yieldFromClause$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Builders>['yieldFromClause$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Builders>['yieldFromClause$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Builders>['yieldFromClause$primary$set'];
+			readonly setComprehension: Overlay.Routes<Builders>['yieldFromClause$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Builders>['yieldFromClause$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Builders>['yieldFromClause$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Builders>['yieldFromClause$primary$generator'];
+			readonly listSplat: Overlay.Routes<Builders>['yieldFromClause$primary$listSplat'];
 		};
-		readonly conditional: Overlay.Routes<Table>['yieldFromClause$conditional'];
-		readonly named: Overlay.Routes<Table>['yieldFromClause$named'] & {
-			readonly identifier: Overlay.Routes<Table>['yieldFromClause$named$identifier'];
+		readonly conditional: Overlay.Routes<Builders>['yieldFromClause$conditional'];
+		readonly named: Overlay.Routes<Builders>['yieldFromClause$named'] & {
+			readonly identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'];
 		};
-		readonly as: Overlay.Routes<Table>['yieldFromClause$as'];
+		readonly as: Overlay.Routes<Builders>['yieldFromClause$as'];
 	};
-	readonly yield_$fromClause: Seat<ArgsOf<Table['buildYieldFromClause']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$fromClause: Seat<ArgsOf<Builders['buildYieldFromClause']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$boolean: Seat<ArgsOf<Table['buildBooleanOperator']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$conditional: Seat<ArgsOf<Table['buildConditionalExpression']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$named: Seat<ArgsOf<Table['buildNamedExpression']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$expressionList: Seat<ArgsOf<Table['buildExpressionList']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$boolean: Seat<ArgsOf<Builders['buildBooleanOperator']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$conditional: Seat<ArgsOf<Builders['buildConditionalExpression']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$named: Seat<ArgsOf<Builders['buildNamedExpression']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$as: Seat<ArgsOf<Builders['buildAsPattern']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$expressionList: Seat<ArgsOf<Builders['buildExpressionList']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$fromClause$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$comparison']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$comparison']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$not: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$not']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$not']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$boolean: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$boolean']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$boolean']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$lambda: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$lambda']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$lambda']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$conditional: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$conditional']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$conditional']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$named: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['yieldFromClause$named'] & {
-				readonly identifier: Overlay.Routes<Table>['yieldFromClause$named$identifier'];
+			Overlay.Routes<Builders>['yieldFromClause$named'] & {
+				readonly identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'];
 			}
 		>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$as: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$as']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$as']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$await: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$await']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$await']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$binary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$binary']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$binary']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$identifier']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$string']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$string']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$concatenatedString: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$concatenatedString']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$integer']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$integer']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$float: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$float']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$float']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$unary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$unary']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$unary']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$attribute: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$attribute']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$attribute']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$subscript: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$subscript']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$subscript']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$call: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$call']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$call']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$list: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$list']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$list']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$listComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$listComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$listComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$dictionary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$dictionary']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$dictionary']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$dictionaryComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$dictionaryComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$dictionaryComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$set: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$set']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$set']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$setComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$setComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$setComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$tuple: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$tuple']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$tuple']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$parenthesized: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$parenthesized']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$parenthesized']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$generator: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$generator']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$generator']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$primary$listSplat: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$primary$listSplat']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$listSplat']>,
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$fromClause$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldFromClause$named$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$named$identifier']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$await: Seat<ArgsOf<Table['buildAwait']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$binary: Seat<ArgsOf<Table['buildBinaryOperator']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$identifier: Seat<ArgsOf<Table['buildIdentifier']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$string: Seat<ArgsOf<Overlay.Routes<Table>['string']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$await: Seat<ArgsOf<Builders['buildAwait']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$binary: Seat<ArgsOf<Builders['buildBinaryOperator']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$string: Seat<ArgsOf<Overlay.Routes<Builders>['string']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$concatenatedString: Seat<
-		ArgsOf<Table['buildConcatenatedString']>,
+		ArgsOf<Builders['buildConcatenatedString']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$integer: Seat<ArgsOf<Overlay.Routes<Table>['integer']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$float: Seat<ArgsOf<Overlay.Routes<Table>['float']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$unary: Seat<ArgsOf<Table['buildUnaryOperator']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$attribute: Seat<ArgsOf<Table['buildAttribute']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$subscript: Seat<ArgsOf<Overlay.Routes<Table>['subscript']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$list: Seat<ArgsOf<Table['buildList']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$integer: Seat<ArgsOf<Overlay.Routes<Builders>['integer']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$float: Seat<ArgsOf<Overlay.Routes<Builders>['float']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$unary: Seat<ArgsOf<Builders['buildUnaryOperator']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$attribute: Seat<ArgsOf<Builders['buildAttribute']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$subscript: Seat<
+		ArgsOf<Overlay.Routes<Builders>['subscript']>,
+		ReturnType<typeof F.buildYield>
+	>;
+	readonly yield_$primary$call: Seat<ArgsOf<Builders['buildCall']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$list: Seat<ArgsOf<Builders['buildList']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$listComprehension: Seat<
-		ArgsOf<Table['buildListComprehension']>,
+		ArgsOf<Builders['buildListComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$dictionary: Seat<ArgsOf<Table['buildDictionary']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$dictionary: Seat<ArgsOf<Builders['buildDictionary']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$dictionaryComprehension: Seat<
-		ArgsOf<Table['buildDictionaryComprehension']>,
+		ArgsOf<Builders['buildDictionaryComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$set: Seat<ArgsOf<Table['buildSet']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$set: Seat<ArgsOf<Builders['buildSet']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$setComprehension: Seat<
-		ArgsOf<Table['buildSetComprehension']>,
+		ArgsOf<Builders['buildSetComprehension']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$tuple: Seat<ArgsOf<Table['buildTuple']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$tuple: Seat<ArgsOf<Builders['buildTuple']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$parenthesized: Seat<
-		ArgsOf<Table['buildParenthesizedExpression']>,
+		ArgsOf<Builders['buildParenthesizedExpression']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$primary$generator: Seat<ArgsOf<Table['buildGeneratorExpression']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$listSplat: Seat<ArgsOf<Table['buildListSplatPattern']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$generator: Seat<
+		ArgsOf<Builders['buildGeneratorExpression']>,
+		ReturnType<typeof F.buildYield>
+	>;
+	readonly yield_$primary$listSplat: Seat<ArgsOf<Builders['buildListSplatPattern']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_: Table['buildYield'] & {
-		readonly fromClause: Overlay.Routes<Table>['yield_$fromClause'] & {
-			readonly comparison: Overlay.Routes<Table>['yield_$fromClause$comparison'];
-			readonly not: Overlay.Routes<Table>['yield_$fromClause$not'];
-			readonly boolean: Overlay.Routes<Table>['yield_$fromClause$boolean'];
-			readonly lambda: Overlay.Routes<Table>['yield_$fromClause$lambda'];
+	readonly yield_: Builders['buildYield'] & {
+		readonly fromClause: Overlay.Routes<Builders>['yield_$fromClause'] & {
+			readonly comparison: Overlay.Routes<Builders>['yield_$fromClause$comparison'];
+			readonly not: Overlay.Routes<Builders>['yield_$fromClause$not'];
+			readonly boolean: Overlay.Routes<Builders>['yield_$fromClause$boolean'];
+			readonly lambda: Overlay.Routes<Builders>['yield_$fromClause$lambda'];
 			readonly primary: {
-				readonly await: Overlay.Routes<Table>['yield_$fromClause$primary$await'];
-				readonly binary: Overlay.Routes<Table>['yield_$fromClause$primary$binary'];
-				readonly identifier: Overlay.Routes<Table>['yield_$fromClause$primary$identifier'];
-				readonly string: Overlay.Routes<Table>['yield_$fromClause$primary$string'];
-				readonly concatenatedString: Overlay.Routes<Table>['yield_$fromClause$primary$concatenatedString'];
-				readonly integer: Overlay.Routes<Table>['yield_$fromClause$primary$integer'];
-				readonly float: Overlay.Routes<Table>['yield_$fromClause$primary$float'];
-				readonly unary: Overlay.Routes<Table>['yield_$fromClause$primary$unary'];
-				readonly attribute: Overlay.Routes<Table>['yield_$fromClause$primary$attribute'];
-				readonly subscript: Overlay.Routes<Table>['yield_$fromClause$primary$subscript'];
-				readonly call: Overlay.Routes<Table>['yield_$fromClause$primary$call'];
-				readonly list: Overlay.Routes<Table>['yield_$fromClause$primary$list'];
-				readonly listComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$listComprehension'];
-				readonly dictionary: Overlay.Routes<Table>['yield_$fromClause$primary$dictionary'];
-				readonly dictionaryComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$dictionaryComprehension'];
-				readonly set: Overlay.Routes<Table>['yield_$fromClause$primary$set'];
-				readonly setComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$setComprehension'];
-				readonly tuple: Overlay.Routes<Table>['yield_$fromClause$primary$tuple'];
-				readonly parenthesized: Overlay.Routes<Table>['yield_$fromClause$primary$parenthesized'];
-				readonly generator: Overlay.Routes<Table>['yield_$fromClause$primary$generator'];
-				readonly listSplat: Overlay.Routes<Table>['yield_$fromClause$primary$listSplat'];
+				readonly await: Overlay.Routes<Builders>['yield_$fromClause$primary$await'];
+				readonly binary: Overlay.Routes<Builders>['yield_$fromClause$primary$binary'];
+				readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$primary$identifier'];
+				readonly string: Overlay.Routes<Builders>['yield_$fromClause$primary$string'];
+				readonly concatenatedString: Overlay.Routes<Builders>['yield_$fromClause$primary$concatenatedString'];
+				readonly integer: Overlay.Routes<Builders>['yield_$fromClause$primary$integer'];
+				readonly float: Overlay.Routes<Builders>['yield_$fromClause$primary$float'];
+				readonly unary: Overlay.Routes<Builders>['yield_$fromClause$primary$unary'];
+				readonly attribute: Overlay.Routes<Builders>['yield_$fromClause$primary$attribute'];
+				readonly subscript: Overlay.Routes<Builders>['yield_$fromClause$primary$subscript'];
+				readonly call: Overlay.Routes<Builders>['yield_$fromClause$primary$call'];
+				readonly list: Overlay.Routes<Builders>['yield_$fromClause$primary$list'];
+				readonly listComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$listComprehension'];
+				readonly dictionary: Overlay.Routes<Builders>['yield_$fromClause$primary$dictionary'];
+				readonly dictionaryComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$dictionaryComprehension'];
+				readonly set: Overlay.Routes<Builders>['yield_$fromClause$primary$set'];
+				readonly setComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$setComprehension'];
+				readonly tuple: Overlay.Routes<Builders>['yield_$fromClause$primary$tuple'];
+				readonly parenthesized: Overlay.Routes<Builders>['yield_$fromClause$primary$parenthesized'];
+				readonly generator: Overlay.Routes<Builders>['yield_$fromClause$primary$generator'];
+				readonly listSplat: Overlay.Routes<Builders>['yield_$fromClause$primary$listSplat'];
 			};
-			readonly conditional: Overlay.Routes<Table>['yield_$fromClause$conditional'];
-			readonly named: Overlay.Routes<Table>['yield_$fromClause$named'] & {
-				readonly identifier: Overlay.Routes<Table>['yield_$fromClause$named$identifier'];
+			readonly conditional: Overlay.Routes<Builders>['yield_$fromClause$conditional'];
+			readonly named: Overlay.Routes<Builders>['yield_$fromClause$named'] & {
+				readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'];
 			};
-			readonly as: Overlay.Routes<Table>['yield_$fromClause$as'];
+			readonly as: Overlay.Routes<Builders>['yield_$fromClause$as'];
 		};
-		readonly comparison: Overlay.Routes<Table>['yield_$comparison'];
-		readonly not: Overlay.Routes<Table>['yield_$not'];
-		readonly boolean: Overlay.Routes<Table>['yield_$boolean'];
-		readonly lambda: Overlay.Routes<Table>['yield_$lambda'];
+		readonly comparison: Overlay.Routes<Builders>['yield_$comparison'];
+		readonly not: Overlay.Routes<Builders>['yield_$not'];
+		readonly boolean: Overlay.Routes<Builders>['yield_$boolean'];
+		readonly lambda: Overlay.Routes<Builders>['yield_$lambda'];
 		readonly primary: {
-			readonly await: Overlay.Routes<Table>['yield_$primary$await'];
-			readonly binary: Overlay.Routes<Table>['yield_$primary$binary'];
-			readonly identifier: Overlay.Routes<Table>['yield_$primary$identifier'];
-			readonly string: Overlay.Routes<Table>['yield_$primary$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['yield_$primary$concatenatedString'];
-			readonly integer: Overlay.Routes<Table>['yield_$primary$integer'];
-			readonly float: Overlay.Routes<Table>['yield_$primary$float'];
-			readonly unary: Overlay.Routes<Table>['yield_$primary$unary'];
-			readonly attribute: Overlay.Routes<Table>['yield_$primary$attribute'];
-			readonly subscript: Overlay.Routes<Table>['yield_$primary$subscript'];
-			readonly call: Overlay.Routes<Table>['yield_$primary$call'];
-			readonly list: Overlay.Routes<Table>['yield_$primary$list'];
-			readonly listComprehension: Overlay.Routes<Table>['yield_$primary$listComprehension'];
-			readonly dictionary: Overlay.Routes<Table>['yield_$primary$dictionary'];
-			readonly dictionaryComprehension: Overlay.Routes<Table>['yield_$primary$dictionaryComprehension'];
-			readonly set: Overlay.Routes<Table>['yield_$primary$set'];
-			readonly setComprehension: Overlay.Routes<Table>['yield_$primary$setComprehension'];
-			readonly tuple: Overlay.Routes<Table>['yield_$primary$tuple'];
-			readonly parenthesized: Overlay.Routes<Table>['yield_$primary$parenthesized'];
-			readonly generator: Overlay.Routes<Table>['yield_$primary$generator'];
-			readonly listSplat: Overlay.Routes<Table>['yield_$primary$listSplat'];
+			readonly await: Overlay.Routes<Builders>['yield_$primary$await'];
+			readonly binary: Overlay.Routes<Builders>['yield_$primary$binary'];
+			readonly identifier: Overlay.Routes<Builders>['yield_$primary$identifier'];
+			readonly string: Overlay.Routes<Builders>['yield_$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['yield_$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Builders>['yield_$primary$integer'];
+			readonly float: Overlay.Routes<Builders>['yield_$primary$float'];
+			readonly unary: Overlay.Routes<Builders>['yield_$primary$unary'];
+			readonly attribute: Overlay.Routes<Builders>['yield_$primary$attribute'];
+			readonly subscript: Overlay.Routes<Builders>['yield_$primary$subscript'];
+			readonly call: Overlay.Routes<Builders>['yield_$primary$call'];
+			readonly list: Overlay.Routes<Builders>['yield_$primary$list'];
+			readonly listComprehension: Overlay.Routes<Builders>['yield_$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Builders>['yield_$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Builders>['yield_$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Builders>['yield_$primary$set'];
+			readonly setComprehension: Overlay.Routes<Builders>['yield_$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Builders>['yield_$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Builders>['yield_$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Builders>['yield_$primary$generator'];
+			readonly listSplat: Overlay.Routes<Builders>['yield_$primary$listSplat'];
 		};
-		readonly conditional: Overlay.Routes<Table>['yield_$conditional'];
-		readonly named: Overlay.Routes<Table>['yield_$named'] & {
-			readonly identifier: Overlay.Routes<Table>['yield_$named$identifier'];
+		readonly conditional: Overlay.Routes<Builders>['yield_$conditional'];
+		readonly named: Overlay.Routes<Builders>['yield_$named'] & {
+			readonly identifier: Overlay.Routes<Builders>['yield_$named$identifier'];
 		};
-		readonly as: Overlay.Routes<Table>['yield_$as'];
-		readonly expressionList: Overlay.Routes<Table>['yield_$expressionList'];
+		readonly as: Overlay.Routes<Builders>['yield_$as'];
+		readonly expressionList: Overlay.Routes<Builders>['yield_$expressionList'];
 	};
 	readonly expressionStatement$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$not: Seat<
-		ArgsOf<Table['buildNotOperator']>,
+		ArgsOf<Builders['buildNotOperator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$boolean: Seat<
-		ArgsOf<Table['buildBooleanOperator']>,
+		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$lambda: Seat<
-		ArgsOf<Table['buildLambda']>,
+		ArgsOf<Builders['buildLambda']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$conditional: Seat<
-		ArgsOf<Table['buildConditionalExpression']>,
+		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$named: Seat<
-		ArgsOf<Table['buildNamedExpression']>,
+		ArgsOf<Builders['buildNamedExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildExpressionStatement>>;
+	readonly expressionStatement$as: Seat<
+		ArgsOf<Builders['buildAsPattern']>,
+		ReturnType<typeof F.buildExpressionStatement>
+	>;
 	readonly expressionStatement$tuple: Seat<
-		ArgsOf<Table['buildExpressionStatementTuple']>,
+		ArgsOf<Builders['buildExpressionStatementTuple']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$eq: Seat<
-		ArgsOf<Table['buildAssignmentEq']>,
+		ArgsOf<Builders['buildAssignmentEq']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$type: Seat<
-		ArgsOf<Table['buildAssignmentType']>,
+		ArgsOf<Builders['buildAssignmentType']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$typed: Seat<
-		ArgsOf<Table['buildAssignmentTyped']>,
+		ArgsOf<Builders['buildAssignmentTyped']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$augmentedAssignment: Seat<
-		ArgsOf<Table['buildAugmentedAssignment']>,
+		ArgsOf<Builders['buildAugmentedAssignment']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$yield: Seat<ArgsOf<Table['buildYield']>, ReturnType<typeof F.buildExpressionStatement>>;
+	readonly expressionStatement$yield: Seat<
+		ArgsOf<Builders['buildYield']>,
+		ReturnType<typeof F.buildExpressionStatement>
+	>;
 	readonly expressionStatement$primary$await: Seat<
-		ArgsOf<Table['buildAwait']>,
+		ArgsOf<Builders['buildAwait']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$binary: Seat<
-		ArgsOf<Table['buildBinaryOperator']>,
+		ArgsOf<Builders['buildBinaryOperator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$identifier: Seat<
-		ArgsOf<Table['buildIdentifier']>,
+		ArgsOf<Builders['buildIdentifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Builders>['string']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$concatenatedString: Seat<
-		ArgsOf<Table['buildConcatenatedString']>,
+		ArgsOf<Builders['buildConcatenatedString']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Builders>['integer']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$float: Seat<
-		ArgsOf<Overlay.Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Builders>['float']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$unary: Seat<
-		ArgsOf<Table['buildUnaryOperator']>,
+		ArgsOf<Builders['buildUnaryOperator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$attribute: Seat<
-		ArgsOf<Table['buildAttribute']>,
+		ArgsOf<Builders['buildAttribute']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$subscript: Seat<
-		ArgsOf<Overlay.Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Builders>['subscript']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$call: Seat<
-		ArgsOf<Table['buildCall']>,
+		ArgsOf<Builders['buildCall']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$list: Seat<
-		ArgsOf<Table['buildList']>,
+		ArgsOf<Builders['buildList']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$listComprehension: Seat<
-		ArgsOf<Table['buildListComprehension']>,
+		ArgsOf<Builders['buildListComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$dictionary: Seat<
-		ArgsOf<Table['buildDictionary']>,
+		ArgsOf<Builders['buildDictionary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$dictionaryComprehension: Seat<
-		ArgsOf<Table['buildDictionaryComprehension']>,
+		ArgsOf<Builders['buildDictionaryComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$set: Seat<
-		ArgsOf<Table['buildSet']>,
+		ArgsOf<Builders['buildSet']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$setComprehension: Seat<
-		ArgsOf<Table['buildSetComprehension']>,
+		ArgsOf<Builders['buildSetComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$tuple: Seat<
-		ArgsOf<Table['buildTuple']>,
+		ArgsOf<Builders['buildTuple']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$parenthesized: Seat<
-		ArgsOf<Table['buildParenthesizedExpression']>,
+		ArgsOf<Builders['buildParenthesizedExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$generator: Seat<
-		ArgsOf<Table['buildGeneratorExpression']>,
+		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Builders['buildListSplatPattern']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['yield_$fromClause'] & {
-				readonly comparison: Overlay.Routes<Table>['yield_$fromClause$comparison'];
-				readonly not: Overlay.Routes<Table>['yield_$fromClause$not'];
-				readonly boolean: Overlay.Routes<Table>['yield_$fromClause$boolean'];
-				readonly lambda: Overlay.Routes<Table>['yield_$fromClause$lambda'];
+			Overlay.Routes<Builders>['yield_$fromClause'] & {
+				readonly comparison: Overlay.Routes<Builders>['yield_$fromClause$comparison'];
+				readonly not: Overlay.Routes<Builders>['yield_$fromClause$not'];
+				readonly boolean: Overlay.Routes<Builders>['yield_$fromClause$boolean'];
+				readonly lambda: Overlay.Routes<Builders>['yield_$fromClause$lambda'];
 				readonly primary: {
-					readonly await: Overlay.Routes<Table>['yield_$fromClause$primary$await'];
-					readonly binary: Overlay.Routes<Table>['yield_$fromClause$primary$binary'];
-					readonly identifier: Overlay.Routes<Table>['yield_$fromClause$primary$identifier'];
-					readonly string: Overlay.Routes<Table>['yield_$fromClause$primary$string'];
-					readonly concatenatedString: Overlay.Routes<Table>['yield_$fromClause$primary$concatenatedString'];
-					readonly integer: Overlay.Routes<Table>['yield_$fromClause$primary$integer'];
-					readonly float: Overlay.Routes<Table>['yield_$fromClause$primary$float'];
-					readonly unary: Overlay.Routes<Table>['yield_$fromClause$primary$unary'];
-					readonly attribute: Overlay.Routes<Table>['yield_$fromClause$primary$attribute'];
-					readonly subscript: Overlay.Routes<Table>['yield_$fromClause$primary$subscript'];
-					readonly call: Overlay.Routes<Table>['yield_$fromClause$primary$call'];
-					readonly list: Overlay.Routes<Table>['yield_$fromClause$primary$list'];
-					readonly listComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$listComprehension'];
-					readonly dictionary: Overlay.Routes<Table>['yield_$fromClause$primary$dictionary'];
-					readonly dictionaryComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$dictionaryComprehension'];
-					readonly set: Overlay.Routes<Table>['yield_$fromClause$primary$set'];
-					readonly setComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$setComprehension'];
-					readonly tuple: Overlay.Routes<Table>['yield_$fromClause$primary$tuple'];
-					readonly parenthesized: Overlay.Routes<Table>['yield_$fromClause$primary$parenthesized'];
-					readonly generator: Overlay.Routes<Table>['yield_$fromClause$primary$generator'];
-					readonly listSplat: Overlay.Routes<Table>['yield_$fromClause$primary$listSplat'];
+					readonly await: Overlay.Routes<Builders>['yield_$fromClause$primary$await'];
+					readonly binary: Overlay.Routes<Builders>['yield_$fromClause$primary$binary'];
+					readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$primary$identifier'];
+					readonly string: Overlay.Routes<Builders>['yield_$fromClause$primary$string'];
+					readonly concatenatedString: Overlay.Routes<Builders>['yield_$fromClause$primary$concatenatedString'];
+					readonly integer: Overlay.Routes<Builders>['yield_$fromClause$primary$integer'];
+					readonly float: Overlay.Routes<Builders>['yield_$fromClause$primary$float'];
+					readonly unary: Overlay.Routes<Builders>['yield_$fromClause$primary$unary'];
+					readonly attribute: Overlay.Routes<Builders>['yield_$fromClause$primary$attribute'];
+					readonly subscript: Overlay.Routes<Builders>['yield_$fromClause$primary$subscript'];
+					readonly call: Overlay.Routes<Builders>['yield_$fromClause$primary$call'];
+					readonly list: Overlay.Routes<Builders>['yield_$fromClause$primary$list'];
+					readonly listComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$listComprehension'];
+					readonly dictionary: Overlay.Routes<Builders>['yield_$fromClause$primary$dictionary'];
+					readonly dictionaryComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$dictionaryComprehension'];
+					readonly set: Overlay.Routes<Builders>['yield_$fromClause$primary$set'];
+					readonly setComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$setComprehension'];
+					readonly tuple: Overlay.Routes<Builders>['yield_$fromClause$primary$tuple'];
+					readonly parenthesized: Overlay.Routes<Builders>['yield_$fromClause$primary$parenthesized'];
+					readonly generator: Overlay.Routes<Builders>['yield_$fromClause$primary$generator'];
+					readonly listSplat: Overlay.Routes<Builders>['yield_$fromClause$primary$listSplat'];
 				};
-				readonly conditional: Overlay.Routes<Table>['yield_$fromClause$conditional'];
-				readonly named: Overlay.Routes<Table>['yield_$fromClause$named'] & {
-					readonly identifier: Overlay.Routes<Table>['yield_$fromClause$named$identifier'];
+				readonly conditional: Overlay.Routes<Builders>['yield_$fromClause$conditional'];
+				readonly named: Overlay.Routes<Builders>['yield_$fromClause$named'] & {
+					readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'];
 				};
-				readonly as: Overlay.Routes<Table>['yield_$fromClause$as'];
+				readonly as: Overlay.Routes<Builders>['yield_$fromClause$as'];
 			}
 		>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$comparison']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$comparison']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$not: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$not']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$not']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$boolean: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$boolean']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$boolean']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$lambda: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$lambda']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$lambda']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$conditional: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$conditional']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$conditional']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$named: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['yield_$named'] & { readonly identifier: Overlay.Routes<Table>['yield_$named$identifier'] }
+			Overlay.Routes<Builders>['yield_$named'] & {
+				readonly identifier: Overlay.Routes<Builders>['yield_$named$identifier'];
+			}
 		>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$as: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$as']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$as']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$expressionList: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$expressionList']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$expressionList']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$comparison']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$comparison']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$not: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$not']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$not']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$boolean: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$boolean']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$boolean']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$lambda: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$lambda']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$lambda']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$conditional: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$conditional']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$conditional']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$named: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['yield_$fromClause$named'] & {
-				readonly identifier: Overlay.Routes<Table>['yield_$fromClause$named$identifier'];
+			Overlay.Routes<Builders>['yield_$fromClause$named'] & {
+				readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'];
 			}
 		>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$as: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$as']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$as']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$await: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$await']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$await']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$binary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$binary']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$binary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$string']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$string']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$concatenatedString: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$concatenatedString']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$integer']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$integer']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$float: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$float']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$float']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$unary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$unary']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$unary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$attribute: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$attribute']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$attribute']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$subscript: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$subscript']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$subscript']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$call: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$call']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$call']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$list: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$list']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$list']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$listComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$listComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$listComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$dictionary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$dictionary']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$dictionary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$dictionaryComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$dictionaryComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$dictionaryComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$set: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$set']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$set']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$setComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$setComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$setComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$tuple: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$tuple']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$tuple']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$parenthesized: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$parenthesized']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$parenthesized']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$generator: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$generator']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$generator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$listSplat: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$primary$listSplat']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$listSplat']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$fromClause$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$fromClause$named$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$named$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$await: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$await']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$await']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$binary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$binary']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$binary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$string']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$string']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$concatenatedString: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$concatenatedString']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$concatenatedString']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$integer']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$integer']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$float: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$float']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$float']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$unary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$unary']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$unary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$attribute: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$attribute']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$attribute']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$subscript: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$subscript']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$subscript']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$call: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$call']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$call']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$list: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$list']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$list']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$listComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$listComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$listComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$dictionary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$dictionary']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$dictionary']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$dictionaryComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$dictionaryComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$dictionaryComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$set: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$set']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$set']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$setComprehension: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$setComprehension']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$setComprehension']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$tuple: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$tuple']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$tuple']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$parenthesized: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$parenthesized']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$parenthesized']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$generator: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$generator']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$generator']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$primary$listSplat: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$primary$listSplat']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$primary$listSplat']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$yield$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['yield_$named$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$named$identifier']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement: Table['buildExpressionStatement'] & {
-		readonly comparison: Overlay.Routes<Table>['expressionStatement$comparison'];
-		readonly not: Overlay.Routes<Table>['expressionStatement$not'];
-		readonly boolean: Overlay.Routes<Table>['expressionStatement$boolean'];
-		readonly lambda: Overlay.Routes<Table>['expressionStatement$lambda'];
+	readonly expressionStatement: Builders['buildExpressionStatement'] & {
+		readonly comparison: Overlay.Routes<Builders>['expressionStatement$comparison'];
+		readonly not: Overlay.Routes<Builders>['expressionStatement$not'];
+		readonly boolean: Overlay.Routes<Builders>['expressionStatement$boolean'];
+		readonly lambda: Overlay.Routes<Builders>['expressionStatement$lambda'];
 		readonly primary: {
-			readonly await: Overlay.Routes<Table>['expressionStatement$primary$await'];
-			readonly binary: Overlay.Routes<Table>['expressionStatement$primary$binary'];
-			readonly identifier: Overlay.Routes<Table>['expressionStatement$primary$identifier'];
-			readonly string: Overlay.Routes<Table>['expressionStatement$primary$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['expressionStatement$primary$concatenatedString'];
-			readonly integer: Overlay.Routes<Table>['expressionStatement$primary$integer'];
-			readonly float: Overlay.Routes<Table>['expressionStatement$primary$float'];
-			readonly unary: Overlay.Routes<Table>['expressionStatement$primary$unary'];
-			readonly attribute: Overlay.Routes<Table>['expressionStatement$primary$attribute'];
-			readonly subscript: Overlay.Routes<Table>['expressionStatement$primary$subscript'];
-			readonly call: Overlay.Routes<Table>['expressionStatement$primary$call'];
-			readonly list: Overlay.Routes<Table>['expressionStatement$primary$list'];
-			readonly listComprehension: Overlay.Routes<Table>['expressionStatement$primary$listComprehension'];
-			readonly dictionary: Overlay.Routes<Table>['expressionStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$primary$dictionaryComprehension'];
-			readonly set: Overlay.Routes<Table>['expressionStatement$primary$set'];
-			readonly setComprehension: Overlay.Routes<Table>['expressionStatement$primary$setComprehension'];
-			readonly tuple: Overlay.Routes<Table>['expressionStatement$primary$tuple'];
-			readonly parenthesized: Overlay.Routes<Table>['expressionStatement$primary$parenthesized'];
-			readonly generator: Overlay.Routes<Table>['expressionStatement$primary$generator'];
-			readonly listSplat: Overlay.Routes<Table>['expressionStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Builders>['expressionStatement$primary$await'];
+			readonly binary: Overlay.Routes<Builders>['expressionStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Builders>['expressionStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Builders>['expressionStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['expressionStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Builders>['expressionStatement$primary$integer'];
+			readonly float: Overlay.Routes<Builders>['expressionStatement$primary$float'];
+			readonly unary: Overlay.Routes<Builders>['expressionStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Builders>['expressionStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Builders>['expressionStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Builders>['expressionStatement$primary$call'];
+			readonly list: Overlay.Routes<Builders>['expressionStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Builders>['expressionStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Builders>['expressionStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Builders>['expressionStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Builders>['expressionStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Builders>['expressionStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Builders>['expressionStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Builders>['expressionStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Builders>['expressionStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Builders>['expressionStatement$primary$listSplat'];
 		};
-		readonly conditional: Overlay.Routes<Table>['expressionStatement$conditional'];
-		readonly named: Overlay.Routes<Table>['expressionStatement$named'] & {
-			readonly identifier: Overlay.Routes<Table>['expressionStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Builders>['expressionStatement$conditional'];
+		readonly named: Overlay.Routes<Builders>['expressionStatement$named'] & {
+			readonly identifier: Overlay.Routes<Builders>['expressionStatement$named$identifier'];
 		};
-		readonly as: Overlay.Routes<Table>['expressionStatement$as'];
-		readonly tuple: Overlay.Routes<Table>['expressionStatement$tuple'];
-		readonly eq: Overlay.Routes<Table>['expressionStatement$eq'];
-		readonly type: Overlay.Routes<Table>['expressionStatement$type'];
-		readonly typed: Overlay.Routes<Table>['expressionStatement$typed'];
-		readonly augmentedAssignment: Overlay.Routes<Table>['expressionStatement$augmentedAssignment'];
-		readonly yield: Overlay.Routes<Table>['expressionStatement$yield'] & {
-			readonly fromClause: Overlay.Routes<Table>['expressionStatement$yield$fromClause'] & {
-				readonly comparison: Overlay.Routes<Table>['expressionStatement$yield$fromClause$comparison'];
-				readonly not: Overlay.Routes<Table>['expressionStatement$yield$fromClause$not'];
-				readonly boolean: Overlay.Routes<Table>['expressionStatement$yield$fromClause$boolean'];
-				readonly lambda: Overlay.Routes<Table>['expressionStatement$yield$fromClause$lambda'];
+		readonly as: Overlay.Routes<Builders>['expressionStatement$as'];
+		readonly tuple: Overlay.Routes<Builders>['expressionStatement$tuple'];
+		readonly eq: Overlay.Routes<Builders>['expressionStatement$eq'];
+		readonly type: Overlay.Routes<Builders>['expressionStatement$type'];
+		readonly typed: Overlay.Routes<Builders>['expressionStatement$typed'];
+		readonly augmentedAssignment: Overlay.Routes<Builders>['expressionStatement$augmentedAssignment'];
+		readonly yield: Overlay.Routes<Builders>['expressionStatement$yield'] & {
+			readonly fromClause: Overlay.Routes<Builders>['expressionStatement$yield$fromClause'] & {
+				readonly comparison: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$comparison'];
+				readonly not: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$not'];
+				readonly boolean: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$boolean'];
+				readonly lambda: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$lambda'];
 				readonly primary: {
-					readonly await: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$await'];
-					readonly binary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$binary'];
-					readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$identifier'];
-					readonly string: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$string'];
-					readonly concatenatedString: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$concatenatedString'];
-					readonly integer: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$integer'];
-					readonly float: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$float'];
-					readonly unary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$unary'];
-					readonly attribute: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$attribute'];
-					readonly subscript: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$subscript'];
-					readonly call: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$call'];
-					readonly list: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$list'];
-					readonly listComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$listComprehension'];
-					readonly dictionary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$dictionary'];
-					readonly dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$dictionaryComprehension'];
-					readonly set: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$set'];
-					readonly setComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$setComprehension'];
-					readonly tuple: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$tuple'];
-					readonly parenthesized: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$parenthesized'];
-					readonly generator: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$generator'];
-					readonly listSplat: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$listSplat'];
+					readonly await: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$await'];
+					readonly binary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$binary'];
+					readonly identifier: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$identifier'];
+					readonly string: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$string'];
+					readonly concatenatedString: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$concatenatedString'];
+					readonly integer: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$integer'];
+					readonly float: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$float'];
+					readonly unary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$unary'];
+					readonly attribute: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$attribute'];
+					readonly subscript: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$subscript'];
+					readonly call: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$call'];
+					readonly list: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$list'];
+					readonly listComprehension: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$listComprehension'];
+					readonly dictionary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$dictionary'];
+					readonly dictionaryComprehension: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$dictionaryComprehension'];
+					readonly set: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$set'];
+					readonly setComprehension: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$setComprehension'];
+					readonly tuple: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$tuple'];
+					readonly parenthesized: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$parenthesized'];
+					readonly generator: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$generator'];
+					readonly listSplat: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$listSplat'];
 				};
-				readonly conditional: Overlay.Routes<Table>['expressionStatement$yield$fromClause$conditional'];
-				readonly named: Overlay.Routes<Table>['expressionStatement$yield$fromClause$named'] & {
-					readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$fromClause$named$identifier'];
+				readonly conditional: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$conditional'];
+				readonly named: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named'] & {
+					readonly identifier: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named$identifier'];
 				};
-				readonly as: Overlay.Routes<Table>['expressionStatement$yield$fromClause$as'];
+				readonly as: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$as'];
 			};
-			readonly comparison: Overlay.Routes<Table>['expressionStatement$yield$comparison'];
-			readonly not: Overlay.Routes<Table>['expressionStatement$yield$not'];
-			readonly boolean: Overlay.Routes<Table>['expressionStatement$yield$boolean'];
-			readonly lambda: Overlay.Routes<Table>['expressionStatement$yield$lambda'];
+			readonly comparison: Overlay.Routes<Builders>['expressionStatement$yield$comparison'];
+			readonly not: Overlay.Routes<Builders>['expressionStatement$yield$not'];
+			readonly boolean: Overlay.Routes<Builders>['expressionStatement$yield$boolean'];
+			readonly lambda: Overlay.Routes<Builders>['expressionStatement$yield$lambda'];
 			readonly primary: {
-				readonly await: Overlay.Routes<Table>['expressionStatement$yield$primary$await'];
-				readonly binary: Overlay.Routes<Table>['expressionStatement$yield$primary$binary'];
-				readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$primary$identifier'];
-				readonly string: Overlay.Routes<Table>['expressionStatement$yield$primary$string'];
-				readonly concatenatedString: Overlay.Routes<Table>['expressionStatement$yield$primary$concatenatedString'];
-				readonly integer: Overlay.Routes<Table>['expressionStatement$yield$primary$integer'];
-				readonly float: Overlay.Routes<Table>['expressionStatement$yield$primary$float'];
-				readonly unary: Overlay.Routes<Table>['expressionStatement$yield$primary$unary'];
-				readonly attribute: Overlay.Routes<Table>['expressionStatement$yield$primary$attribute'];
-				readonly subscript: Overlay.Routes<Table>['expressionStatement$yield$primary$subscript'];
-				readonly call: Overlay.Routes<Table>['expressionStatement$yield$primary$call'];
-				readonly list: Overlay.Routes<Table>['expressionStatement$yield$primary$list'];
-				readonly listComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$listComprehension'];
-				readonly dictionary: Overlay.Routes<Table>['expressionStatement$yield$primary$dictionary'];
-				readonly dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$dictionaryComprehension'];
-				readonly set: Overlay.Routes<Table>['expressionStatement$yield$primary$set'];
-				readonly setComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$setComprehension'];
-				readonly tuple: Overlay.Routes<Table>['expressionStatement$yield$primary$tuple'];
-				readonly parenthesized: Overlay.Routes<Table>['expressionStatement$yield$primary$parenthesized'];
-				readonly generator: Overlay.Routes<Table>['expressionStatement$yield$primary$generator'];
-				readonly listSplat: Overlay.Routes<Table>['expressionStatement$yield$primary$listSplat'];
+				readonly await: Overlay.Routes<Builders>['expressionStatement$yield$primary$await'];
+				readonly binary: Overlay.Routes<Builders>['expressionStatement$yield$primary$binary'];
+				readonly identifier: Overlay.Routes<Builders>['expressionStatement$yield$primary$identifier'];
+				readonly string: Overlay.Routes<Builders>['expressionStatement$yield$primary$string'];
+				readonly concatenatedString: Overlay.Routes<Builders>['expressionStatement$yield$primary$concatenatedString'];
+				readonly integer: Overlay.Routes<Builders>['expressionStatement$yield$primary$integer'];
+				readonly float: Overlay.Routes<Builders>['expressionStatement$yield$primary$float'];
+				readonly unary: Overlay.Routes<Builders>['expressionStatement$yield$primary$unary'];
+				readonly attribute: Overlay.Routes<Builders>['expressionStatement$yield$primary$attribute'];
+				readonly subscript: Overlay.Routes<Builders>['expressionStatement$yield$primary$subscript'];
+				readonly call: Overlay.Routes<Builders>['expressionStatement$yield$primary$call'];
+				readonly list: Overlay.Routes<Builders>['expressionStatement$yield$primary$list'];
+				readonly listComprehension: Overlay.Routes<Builders>['expressionStatement$yield$primary$listComprehension'];
+				readonly dictionary: Overlay.Routes<Builders>['expressionStatement$yield$primary$dictionary'];
+				readonly dictionaryComprehension: Overlay.Routes<Builders>['expressionStatement$yield$primary$dictionaryComprehension'];
+				readonly set: Overlay.Routes<Builders>['expressionStatement$yield$primary$set'];
+				readonly setComprehension: Overlay.Routes<Builders>['expressionStatement$yield$primary$setComprehension'];
+				readonly tuple: Overlay.Routes<Builders>['expressionStatement$yield$primary$tuple'];
+				readonly parenthesized: Overlay.Routes<Builders>['expressionStatement$yield$primary$parenthesized'];
+				readonly generator: Overlay.Routes<Builders>['expressionStatement$yield$primary$generator'];
+				readonly listSplat: Overlay.Routes<Builders>['expressionStatement$yield$primary$listSplat'];
 			};
-			readonly conditional: Overlay.Routes<Table>['expressionStatement$yield$conditional'];
-			readonly named: Overlay.Routes<Table>['expressionStatement$yield$named'] & {
-				readonly identifier: Overlay.Routes<Table>['expressionStatement$yield$named$identifier'];
+			readonly conditional: Overlay.Routes<Builders>['expressionStatement$yield$conditional'];
+			readonly named: Overlay.Routes<Builders>['expressionStatement$yield$named'] & {
+				readonly identifier: Overlay.Routes<Builders>['expressionStatement$yield$named$identifier'];
 			};
-			readonly as: Overlay.Routes<Table>['expressionStatement$yield$as'];
-			readonly expressionList: Overlay.Routes<Table>['expressionStatement$yield$expressionList'];
+			readonly as: Overlay.Routes<Builders>['expressionStatement$yield$as'];
+			readonly expressionList: Overlay.Routes<Builders>['expressionStatement$yield$expressionList'];
 		};
 	};
 	readonly returnStatement$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildReturnStatement>>;
 	readonly returnStatement$boolean: Seat<
-		ArgsOf<Table['buildBooleanOperator']>,
+		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildReturnStatement>>;
 	readonly returnStatement$conditional: Seat<
-		ArgsOf<Table['buildConditionalExpression']>,
+		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$named: Seat<
-		ArgsOf<Table['buildNamedExpression']>,
+		ArgsOf<Builders['buildNamedExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$as: Seat<ArgsOf<Builders['buildAsPattern']>, ReturnType<typeof F.buildReturnStatement>>;
 	readonly returnStatement$expressionList: Seat<
-		ArgsOf<Table['buildExpressionList']>,
+		ArgsOf<Builders['buildExpressionList']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$primary$await: Seat<ArgsOf<Table['buildAwait']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$primary$await: Seat<
+		ArgsOf<Builders['buildAwait']>,
+		ReturnType<typeof F.buildReturnStatement>
+	>;
 	readonly returnStatement$primary$binary: Seat<
-		ArgsOf<Table['buildBinaryOperator']>,
+		ArgsOf<Builders['buildBinaryOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$identifier: Seat<
-		ArgsOf<Table['buildIdentifier']>,
+		ArgsOf<Builders['buildIdentifier']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Builders>['string']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$concatenatedString: Seat<
-		ArgsOf<Table['buildConcatenatedString']>,
+		ArgsOf<Builders['buildConcatenatedString']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Builders>['integer']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$float: Seat<
-		ArgsOf<Overlay.Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Builders>['float']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$unary: Seat<
-		ArgsOf<Table['buildUnaryOperator']>,
+		ArgsOf<Builders['buildUnaryOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$attribute: Seat<
-		ArgsOf<Table['buildAttribute']>,
+		ArgsOf<Builders['buildAttribute']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$subscript: Seat<
-		ArgsOf<Overlay.Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Builders>['subscript']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildReturnStatement>>;
-	readonly returnStatement$primary$list: Seat<ArgsOf<Table['buildList']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$primary$call: Seat<ArgsOf<Builders['buildCall']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$primary$list: Seat<ArgsOf<Builders['buildList']>, ReturnType<typeof F.buildReturnStatement>>;
 	readonly returnStatement$primary$listComprehension: Seat<
-		ArgsOf<Table['buildListComprehension']>,
+		ArgsOf<Builders['buildListComprehension']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$dictionary: Seat<
-		ArgsOf<Table['buildDictionary']>,
+		ArgsOf<Builders['buildDictionary']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$dictionaryComprehension: Seat<
-		ArgsOf<Table['buildDictionaryComprehension']>,
+		ArgsOf<Builders['buildDictionaryComprehension']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$primary$set: Seat<ArgsOf<Table['buildSet']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$primary$set: Seat<ArgsOf<Builders['buildSet']>, ReturnType<typeof F.buildReturnStatement>>;
 	readonly returnStatement$primary$setComprehension: Seat<
-		ArgsOf<Table['buildSetComprehension']>,
+		ArgsOf<Builders['buildSetComprehension']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$primary$tuple: Seat<ArgsOf<Table['buildTuple']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$primary$tuple: Seat<
+		ArgsOf<Builders['buildTuple']>,
+		ReturnType<typeof F.buildReturnStatement>
+	>;
 	readonly returnStatement$primary$parenthesized: Seat<
-		ArgsOf<Table['buildParenthesizedExpression']>,
+		ArgsOf<Builders['buildParenthesizedExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$generator: Seat<
-		ArgsOf<Table['buildGeneratorExpression']>,
+		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Builders['buildListSplatPattern']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement: Table['buildReturnStatement'] & {
-		readonly comparison: Overlay.Routes<Table>['returnStatement$comparison'];
-		readonly not: Overlay.Routes<Table>['returnStatement$not'];
-		readonly boolean: Overlay.Routes<Table>['returnStatement$boolean'];
-		readonly lambda: Overlay.Routes<Table>['returnStatement$lambda'];
+	readonly returnStatement: Builders['buildReturnStatement'] & {
+		readonly comparison: Overlay.Routes<Builders>['returnStatement$comparison'];
+		readonly not: Overlay.Routes<Builders>['returnStatement$not'];
+		readonly boolean: Overlay.Routes<Builders>['returnStatement$boolean'];
+		readonly lambda: Overlay.Routes<Builders>['returnStatement$lambda'];
 		readonly primary: {
-			readonly await: Overlay.Routes<Table>['returnStatement$primary$await'];
-			readonly binary: Overlay.Routes<Table>['returnStatement$primary$binary'];
-			readonly identifier: Overlay.Routes<Table>['returnStatement$primary$identifier'];
-			readonly string: Overlay.Routes<Table>['returnStatement$primary$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['returnStatement$primary$concatenatedString'];
-			readonly integer: Overlay.Routes<Table>['returnStatement$primary$integer'];
-			readonly float: Overlay.Routes<Table>['returnStatement$primary$float'];
-			readonly unary: Overlay.Routes<Table>['returnStatement$primary$unary'];
-			readonly attribute: Overlay.Routes<Table>['returnStatement$primary$attribute'];
-			readonly subscript: Overlay.Routes<Table>['returnStatement$primary$subscript'];
-			readonly call: Overlay.Routes<Table>['returnStatement$primary$call'];
-			readonly list: Overlay.Routes<Table>['returnStatement$primary$list'];
-			readonly listComprehension: Overlay.Routes<Table>['returnStatement$primary$listComprehension'];
-			readonly dictionary: Overlay.Routes<Table>['returnStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Overlay.Routes<Table>['returnStatement$primary$dictionaryComprehension'];
-			readonly set: Overlay.Routes<Table>['returnStatement$primary$set'];
-			readonly setComprehension: Overlay.Routes<Table>['returnStatement$primary$setComprehension'];
-			readonly tuple: Overlay.Routes<Table>['returnStatement$primary$tuple'];
-			readonly parenthesized: Overlay.Routes<Table>['returnStatement$primary$parenthesized'];
-			readonly generator: Overlay.Routes<Table>['returnStatement$primary$generator'];
-			readonly listSplat: Overlay.Routes<Table>['returnStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Builders>['returnStatement$primary$await'];
+			readonly binary: Overlay.Routes<Builders>['returnStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Builders>['returnStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Builders>['returnStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['returnStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Builders>['returnStatement$primary$integer'];
+			readonly float: Overlay.Routes<Builders>['returnStatement$primary$float'];
+			readonly unary: Overlay.Routes<Builders>['returnStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Builders>['returnStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Builders>['returnStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Builders>['returnStatement$primary$call'];
+			readonly list: Overlay.Routes<Builders>['returnStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Builders>['returnStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Builders>['returnStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Builders>['returnStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Builders>['returnStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Builders>['returnStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Builders>['returnStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Builders>['returnStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Builders>['returnStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Builders>['returnStatement$primary$listSplat'];
 		};
-		readonly conditional: Overlay.Routes<Table>['returnStatement$conditional'];
-		readonly named: Overlay.Routes<Table>['returnStatement$named'] & {
-			readonly identifier: Overlay.Routes<Table>['returnStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Builders>['returnStatement$conditional'];
+		readonly named: Overlay.Routes<Builders>['returnStatement$named'] & {
+			readonly identifier: Overlay.Routes<Builders>['returnStatement$named$identifier'];
 		};
-		readonly as: Overlay.Routes<Table>['returnStatement$as'];
-		readonly expressionList: Overlay.Routes<Table>['returnStatement$expressionList'];
+		readonly as: Overlay.Routes<Builders>['returnStatement$as'];
+		readonly expressionList: Overlay.Routes<Builders>['returnStatement$expressionList'];
 	};
 	readonly deleteStatement$comparison: Seat<
-		ArgsOf<Overlay.Routes<Table>['comparisonOperator']>,
+		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildDeleteStatement>>;
 	readonly deleteStatement$boolean: Seat<
-		ArgsOf<Table['buildBooleanOperator']>,
+		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildDeleteStatement>>;
 	readonly deleteStatement$conditional: Seat<
-		ArgsOf<Table['buildConditionalExpression']>,
+		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$named: Seat<
-		ArgsOf<Table['buildNamedExpression']>,
+		ArgsOf<Builders['buildNamedExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$as: Seat<ArgsOf<Builders['buildAsPattern']>, ReturnType<typeof F.buildDeleteStatement>>;
 	readonly deleteStatement$expressionList: Seat<
-		ArgsOf<Table['buildExpressionList']>,
+		ArgsOf<Builders['buildExpressionList']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$primary$await: Seat<ArgsOf<Table['buildAwait']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$primary$await: Seat<
+		ArgsOf<Builders['buildAwait']>,
+		ReturnType<typeof F.buildDeleteStatement>
+	>;
 	readonly deleteStatement$primary$binary: Seat<
-		ArgsOf<Table['buildBinaryOperator']>,
+		ArgsOf<Builders['buildBinaryOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$identifier: Seat<
-		ArgsOf<Table['buildIdentifier']>,
+		ArgsOf<Builders['buildIdentifier']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$string: Seat<
-		ArgsOf<Overlay.Routes<Table>['string']>,
+		ArgsOf<Overlay.Routes<Builders>['string']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$concatenatedString: Seat<
-		ArgsOf<Table['buildConcatenatedString']>,
+		ArgsOf<Builders['buildConcatenatedString']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['integer']>,
+		ArgsOf<Overlay.Routes<Builders>['integer']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$float: Seat<
-		ArgsOf<Overlay.Routes<Table>['float']>,
+		ArgsOf<Overlay.Routes<Builders>['float']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$unary: Seat<
-		ArgsOf<Table['buildUnaryOperator']>,
+		ArgsOf<Builders['buildUnaryOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$attribute: Seat<
-		ArgsOf<Table['buildAttribute']>,
+		ArgsOf<Builders['buildAttribute']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$subscript: Seat<
-		ArgsOf<Overlay.Routes<Table>['subscript']>,
+		ArgsOf<Overlay.Routes<Builders>['subscript']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildDeleteStatement>>;
-	readonly deleteStatement$primary$list: Seat<ArgsOf<Table['buildList']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$primary$call: Seat<ArgsOf<Builders['buildCall']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$primary$list: Seat<ArgsOf<Builders['buildList']>, ReturnType<typeof F.buildDeleteStatement>>;
 	readonly deleteStatement$primary$listComprehension: Seat<
-		ArgsOf<Table['buildListComprehension']>,
+		ArgsOf<Builders['buildListComprehension']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$dictionary: Seat<
-		ArgsOf<Table['buildDictionary']>,
+		ArgsOf<Builders['buildDictionary']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$dictionaryComprehension: Seat<
-		ArgsOf<Table['buildDictionaryComprehension']>,
+		ArgsOf<Builders['buildDictionaryComprehension']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$primary$set: Seat<ArgsOf<Table['buildSet']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$primary$set: Seat<ArgsOf<Builders['buildSet']>, ReturnType<typeof F.buildDeleteStatement>>;
 	readonly deleteStatement$primary$setComprehension: Seat<
-		ArgsOf<Table['buildSetComprehension']>,
+		ArgsOf<Builders['buildSetComprehension']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$primary$tuple: Seat<ArgsOf<Table['buildTuple']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$primary$tuple: Seat<
+		ArgsOf<Builders['buildTuple']>,
+		ReturnType<typeof F.buildDeleteStatement>
+	>;
 	readonly deleteStatement$primary$parenthesized: Seat<
-		ArgsOf<Table['buildParenthesizedExpression']>,
+		ArgsOf<Builders['buildParenthesizedExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$generator: Seat<
-		ArgsOf<Table['buildGeneratorExpression']>,
+		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Builders['buildListSplatPattern']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement: Table['buildDeleteStatement'] & {
-		readonly comparison: Overlay.Routes<Table>['deleteStatement$comparison'];
-		readonly not: Overlay.Routes<Table>['deleteStatement$not'];
-		readonly boolean: Overlay.Routes<Table>['deleteStatement$boolean'];
-		readonly lambda: Overlay.Routes<Table>['deleteStatement$lambda'];
+	readonly deleteStatement: Builders['buildDeleteStatement'] & {
+		readonly comparison: Overlay.Routes<Builders>['deleteStatement$comparison'];
+		readonly not: Overlay.Routes<Builders>['deleteStatement$not'];
+		readonly boolean: Overlay.Routes<Builders>['deleteStatement$boolean'];
+		readonly lambda: Overlay.Routes<Builders>['deleteStatement$lambda'];
 		readonly primary: {
-			readonly await: Overlay.Routes<Table>['deleteStatement$primary$await'];
-			readonly binary: Overlay.Routes<Table>['deleteStatement$primary$binary'];
-			readonly identifier: Overlay.Routes<Table>['deleteStatement$primary$identifier'];
-			readonly string: Overlay.Routes<Table>['deleteStatement$primary$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['deleteStatement$primary$concatenatedString'];
-			readonly integer: Overlay.Routes<Table>['deleteStatement$primary$integer'];
-			readonly float: Overlay.Routes<Table>['deleteStatement$primary$float'];
-			readonly unary: Overlay.Routes<Table>['deleteStatement$primary$unary'];
-			readonly attribute: Overlay.Routes<Table>['deleteStatement$primary$attribute'];
-			readonly subscript: Overlay.Routes<Table>['deleteStatement$primary$subscript'];
-			readonly call: Overlay.Routes<Table>['deleteStatement$primary$call'];
-			readonly list: Overlay.Routes<Table>['deleteStatement$primary$list'];
-			readonly listComprehension: Overlay.Routes<Table>['deleteStatement$primary$listComprehension'];
-			readonly dictionary: Overlay.Routes<Table>['deleteStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Overlay.Routes<Table>['deleteStatement$primary$dictionaryComprehension'];
-			readonly set: Overlay.Routes<Table>['deleteStatement$primary$set'];
-			readonly setComprehension: Overlay.Routes<Table>['deleteStatement$primary$setComprehension'];
-			readonly tuple: Overlay.Routes<Table>['deleteStatement$primary$tuple'];
-			readonly parenthesized: Overlay.Routes<Table>['deleteStatement$primary$parenthesized'];
-			readonly generator: Overlay.Routes<Table>['deleteStatement$primary$generator'];
-			readonly listSplat: Overlay.Routes<Table>['deleteStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Builders>['deleteStatement$primary$await'];
+			readonly binary: Overlay.Routes<Builders>['deleteStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Builders>['deleteStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Builders>['deleteStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['deleteStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Builders>['deleteStatement$primary$integer'];
+			readonly float: Overlay.Routes<Builders>['deleteStatement$primary$float'];
+			readonly unary: Overlay.Routes<Builders>['deleteStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Builders>['deleteStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Builders>['deleteStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Builders>['deleteStatement$primary$call'];
+			readonly list: Overlay.Routes<Builders>['deleteStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Builders>['deleteStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Builders>['deleteStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Builders>['deleteStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Builders>['deleteStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Builders>['deleteStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Builders>['deleteStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Builders>['deleteStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Builders>['deleteStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Builders>['deleteStatement$primary$listSplat'];
 		};
-		readonly conditional: Overlay.Routes<Table>['deleteStatement$conditional'];
-		readonly named: Overlay.Routes<Table>['deleteStatement$named'] & {
-			readonly identifier: Overlay.Routes<Table>['deleteStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Builders>['deleteStatement$conditional'];
+		readonly named: Overlay.Routes<Builders>['deleteStatement$named'] & {
+			readonly identifier: Overlay.Routes<Builders>['deleteStatement$named$identifier'];
 		};
-		readonly as: Overlay.Routes<Table>['deleteStatement$as'];
-		readonly expressionList: Overlay.Routes<Table>['deleteStatement$expressionList'];
+		readonly as: Overlay.Routes<Builders>['deleteStatement$as'];
+		readonly expressionList: Overlay.Routes<Builders>['deleteStatement$expressionList'];
 	};
 	readonly raiseStatement$comparison: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['comparisonOperator']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['comparisonOperator']>[0]>
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>[0]>
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$not: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildNotOperator']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildNotOperator']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildNotOperator']>[0];
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildNotOperator']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$boolean: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Table['buildBooleanOperator']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Builders['buildBooleanOperator']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Table['buildBooleanOperator']>[0]>
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Builders['buildBooleanOperator']>[0]>
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$lambda: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Table['buildLambda']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Builders['buildLambda']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ConfigObject<ArgsOf<Table['buildLambda']>[0]>
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Builders['buildLambda']>[0]>
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$conditional: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Table['buildConditionalExpression']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Builders['buildConditionalExpression']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Table['buildConditionalExpression']>[0]>
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Builders['buildConditionalExpression']>[0]>
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$named: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Table['buildNamedExpression']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Builders['buildNamedExpression']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Table['buildNamedExpression']>[0]>
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Builders['buildNamedExpression']>[0]>
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$as: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Table['buildAsPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Builders['buildAsPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Table['buildAsPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Builders['buildAsPattern']>[0]>
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$expressionList: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildExpressionList']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildExpressionList']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildExpressionList']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildExpressionList']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$await: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildAwait']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildAwait']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & { expressions: ArgsOf<Table['buildAwait']> }
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildAwait']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$binary: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildBinaryOperator']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildBinaryOperator']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildBinaryOperator']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildBinaryOperator']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildIdentifier']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildIdentifier']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$string: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Overlay.Routes<Table>['string']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Overlay.Routes<Builders>['string']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Overlay.Routes<Table>['string']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Overlay.Routes<Builders>['string']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$concatenatedString: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildConcatenatedString']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildConcatenatedString']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildConcatenatedString']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildConcatenatedString']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$integer: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Overlay.Routes<Table>['integer']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Overlay.Routes<Builders>['integer']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Overlay.Routes<Table>['integer']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Overlay.Routes<Builders>['integer']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$float: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Overlay.Routes<Table>['float']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Overlay.Routes<Builders>['float']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Overlay.Routes<Table>['float']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Overlay.Routes<Builders>['float']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$unary: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildUnaryOperator']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildUnaryOperator']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildUnaryOperator']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildUnaryOperator']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$attribute: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildAttribute']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildAttribute']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildAttribute']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildAttribute']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$subscript: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Overlay.Routes<Table>['subscript']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Overlay.Routes<Builders>['subscript']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Overlay.Routes<Table>['subscript']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Overlay.Routes<Builders>['subscript']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$call: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildCall']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildCall']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & { expressions: ArgsOf<Table['buildCall']> }
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildCall']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$list: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildList']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildList']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & { expressions: ArgsOf<Table['buildList']> }
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildList']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$listComprehension: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildListComprehension']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildListComprehension']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildListComprehension']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildListComprehension']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$dictionary: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildDictionary']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildDictionary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildDictionary']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildDictionary']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$dictionaryComprehension: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildDictionaryComprehension']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildDictionaryComprehension']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildDictionaryComprehension']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildDictionaryComprehension']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$set: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildSet']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildSet']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & { expressions: ArgsOf<Table['buildSet']> }
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildSet']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$setComprehension: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildSetComprehension']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildSetComprehension']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildSetComprehension']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildSetComprehension']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$tuple: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildTuple']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildTuple']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & { expressions: ArgsOf<Table['buildTuple']> }
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildTuple']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$parenthesized: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildParenthesizedExpression']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildParenthesizedExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildParenthesizedExpression']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildParenthesizedExpression']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$generator: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildGeneratorExpression']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildGeneratorExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildGeneratorExpression']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildGeneratorExpression']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$primary$listSplat: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildListSplatPattern']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Builders['buildListSplatPattern']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildListSplatPattern']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Builders['buildListSplatPattern']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$named$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+			expressions: ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>;
+				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
+					expressions: ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
-	readonly raiseStatement: Table['buildRaiseStatement'] & {
-		readonly comparison: Overlay.Routes<Table>['raiseStatement$comparison'];
-		readonly not: Overlay.Routes<Table>['raiseStatement$not'];
-		readonly boolean: Overlay.Routes<Table>['raiseStatement$boolean'];
-		readonly lambda: Overlay.Routes<Table>['raiseStatement$lambda'];
+		options?: OptionsArg<Builders['buildRaiseStatement']>
+	) => ReturnType<Builders['buildRaiseStatement']>;
+	readonly raiseStatement: Builders['buildRaiseStatement'] & {
+		readonly comparison: Overlay.Routes<Builders>['raiseStatement$comparison'];
+		readonly not: Overlay.Routes<Builders>['raiseStatement$not'];
+		readonly boolean: Overlay.Routes<Builders>['raiseStatement$boolean'];
+		readonly lambda: Overlay.Routes<Builders>['raiseStatement$lambda'];
 		readonly primary: {
-			readonly await: Overlay.Routes<Table>['raiseStatement$primary$await'];
-			readonly binary: Overlay.Routes<Table>['raiseStatement$primary$binary'];
-			readonly identifier: Overlay.Routes<Table>['raiseStatement$primary$identifier'];
-			readonly string: Overlay.Routes<Table>['raiseStatement$primary$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['raiseStatement$primary$concatenatedString'];
-			readonly integer: Overlay.Routes<Table>['raiseStatement$primary$integer'];
-			readonly float: Overlay.Routes<Table>['raiseStatement$primary$float'];
-			readonly unary: Overlay.Routes<Table>['raiseStatement$primary$unary'];
-			readonly attribute: Overlay.Routes<Table>['raiseStatement$primary$attribute'];
-			readonly subscript: Overlay.Routes<Table>['raiseStatement$primary$subscript'];
-			readonly call: Overlay.Routes<Table>['raiseStatement$primary$call'];
-			readonly list: Overlay.Routes<Table>['raiseStatement$primary$list'];
-			readonly listComprehension: Overlay.Routes<Table>['raiseStatement$primary$listComprehension'];
-			readonly dictionary: Overlay.Routes<Table>['raiseStatement$primary$dictionary'];
-			readonly dictionaryComprehension: Overlay.Routes<Table>['raiseStatement$primary$dictionaryComprehension'];
-			readonly set: Overlay.Routes<Table>['raiseStatement$primary$set'];
-			readonly setComprehension: Overlay.Routes<Table>['raiseStatement$primary$setComprehension'];
-			readonly tuple: Overlay.Routes<Table>['raiseStatement$primary$tuple'];
-			readonly parenthesized: Overlay.Routes<Table>['raiseStatement$primary$parenthesized'];
-			readonly generator: Overlay.Routes<Table>['raiseStatement$primary$generator'];
-			readonly listSplat: Overlay.Routes<Table>['raiseStatement$primary$listSplat'];
+			readonly await: Overlay.Routes<Builders>['raiseStatement$primary$await'];
+			readonly binary: Overlay.Routes<Builders>['raiseStatement$primary$binary'];
+			readonly identifier: Overlay.Routes<Builders>['raiseStatement$primary$identifier'];
+			readonly string: Overlay.Routes<Builders>['raiseStatement$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['raiseStatement$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Builders>['raiseStatement$primary$integer'];
+			readonly float: Overlay.Routes<Builders>['raiseStatement$primary$float'];
+			readonly unary: Overlay.Routes<Builders>['raiseStatement$primary$unary'];
+			readonly attribute: Overlay.Routes<Builders>['raiseStatement$primary$attribute'];
+			readonly subscript: Overlay.Routes<Builders>['raiseStatement$primary$subscript'];
+			readonly call: Overlay.Routes<Builders>['raiseStatement$primary$call'];
+			readonly list: Overlay.Routes<Builders>['raiseStatement$primary$list'];
+			readonly listComprehension: Overlay.Routes<Builders>['raiseStatement$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Builders>['raiseStatement$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Builders>['raiseStatement$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Builders>['raiseStatement$primary$set'];
+			readonly setComprehension: Overlay.Routes<Builders>['raiseStatement$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Builders>['raiseStatement$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Builders>['raiseStatement$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Builders>['raiseStatement$primary$generator'];
+			readonly listSplat: Overlay.Routes<Builders>['raiseStatement$primary$listSplat'];
 		};
-		readonly conditional: Overlay.Routes<Table>['raiseStatement$conditional'];
-		readonly named: Overlay.Routes<Table>['raiseStatement$named'] & {
-			readonly identifier: Overlay.Routes<Table>['raiseStatement$named$identifier'];
+		readonly conditional: Overlay.Routes<Builders>['raiseStatement$conditional'];
+		readonly named: Overlay.Routes<Builders>['raiseStatement$named'] & {
+			readonly identifier: Overlay.Routes<Builders>['raiseStatement$named$identifier'];
 		};
-		readonly as: Overlay.Routes<Table>['raiseStatement$as'];
-		readonly expressionList: Overlay.Routes<Table>['raiseStatement$expressionList'];
+		readonly as: Overlay.Routes<Builders>['raiseStatement$as'];
+		readonly expressionList: Overlay.Routes<Builders>['raiseStatement$expressionList'];
 	};
-	readonly type$comparison: Seat<ArgsOf<Overlay.Routes<Table>['comparisonOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$boolean: Seat<ArgsOf<Table['buildBooleanOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildType>>;
-	readonly type$conditional: Seat<ArgsOf<Table['buildConditionalExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$named: Seat<ArgsOf<Table['buildNamedExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildType>>;
-	readonly type$splatType: Seat<ArgsOf<Table['buildSplatType']>, ReturnType<typeof F.buildType>>;
-	readonly type$genericType: Seat<ArgsOf<Table['buildGenericType']>, ReturnType<typeof F.buildType>>;
-	readonly type$unionType: Seat<ArgsOf<Table['buildUnionType']>, ReturnType<typeof F.buildType>>;
-	readonly type$constrainedType: Seat<ArgsOf<Table['buildConstrainedType']>, ReturnType<typeof F.buildType>>;
-	readonly type$memberType: Seat<ArgsOf<Table['buildMemberType']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$await: Seat<ArgsOf<Table['buildAwait']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$binary: Seat<ArgsOf<Table['buildBinaryOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$identifier: Seat<ArgsOf<Table['buildIdentifier']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$string: Seat<ArgsOf<Overlay.Routes<Table>['string']>, ReturnType<typeof F.buildType>>;
+	readonly type$comparison: Seat<
+		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
+		ReturnType<typeof F.buildType>
+	>;
+	readonly type$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildType>>;
+	readonly type$boolean: Seat<ArgsOf<Builders['buildBooleanOperator']>, ReturnType<typeof F.buildType>>;
+	readonly type$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildType>>;
+	readonly type$conditional: Seat<ArgsOf<Builders['buildConditionalExpression']>, ReturnType<typeof F.buildType>>;
+	readonly type$named: Seat<ArgsOf<Builders['buildNamedExpression']>, ReturnType<typeof F.buildType>>;
+	readonly type$as: Seat<ArgsOf<Builders['buildAsPattern']>, ReturnType<typeof F.buildType>>;
+	readonly type$splatType: Seat<ArgsOf<Builders['buildSplatType']>, ReturnType<typeof F.buildType>>;
+	readonly type$genericType: Seat<ArgsOf<Builders['buildGenericType']>, ReturnType<typeof F.buildType>>;
+	readonly type$unionType: Seat<ArgsOf<Builders['buildUnionType']>, ReturnType<typeof F.buildType>>;
+	readonly type$constrainedType: Seat<ArgsOf<Builders['buildConstrainedType']>, ReturnType<typeof F.buildType>>;
+	readonly type$memberType: Seat<ArgsOf<Builders['buildMemberType']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$await: Seat<ArgsOf<Builders['buildAwait']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$binary: Seat<ArgsOf<Builders['buildBinaryOperator']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$string: Seat<ArgsOf<Overlay.Routes<Builders>['string']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$concatenatedString: Seat<
-		ArgsOf<Table['buildConcatenatedString']>,
+		ArgsOf<Builders['buildConcatenatedString']>,
 		ReturnType<typeof F.buildType>
 	>;
-	readonly type$primary$integer: Seat<ArgsOf<Overlay.Routes<Table>['integer']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$float: Seat<ArgsOf<Overlay.Routes<Table>['float']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$unary: Seat<ArgsOf<Table['buildUnaryOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$attribute: Seat<ArgsOf<Table['buildAttribute']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$subscript: Seat<ArgsOf<Overlay.Routes<Table>['subscript']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$call: Seat<ArgsOf<Table['buildCall']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$list: Seat<ArgsOf<Table['buildList']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$integer: Seat<ArgsOf<Overlay.Routes<Builders>['integer']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$float: Seat<ArgsOf<Overlay.Routes<Builders>['float']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$unary: Seat<ArgsOf<Builders['buildUnaryOperator']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$attribute: Seat<ArgsOf<Builders['buildAttribute']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$subscript: Seat<ArgsOf<Overlay.Routes<Builders>['subscript']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$call: Seat<ArgsOf<Builders['buildCall']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$list: Seat<ArgsOf<Builders['buildList']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$listComprehension: Seat<
-		ArgsOf<Table['buildListComprehension']>,
+		ArgsOf<Builders['buildListComprehension']>,
 		ReturnType<typeof F.buildType>
 	>;
-	readonly type$primary$dictionary: Seat<ArgsOf<Table['buildDictionary']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$dictionary: Seat<ArgsOf<Builders['buildDictionary']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$dictionaryComprehension: Seat<
-		ArgsOf<Table['buildDictionaryComprehension']>,
+		ArgsOf<Builders['buildDictionaryComprehension']>,
 		ReturnType<typeof F.buildType>
 	>;
-	readonly type$primary$set: Seat<ArgsOf<Table['buildSet']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$setComprehension: Seat<ArgsOf<Table['buildSetComprehension']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$tuple: Seat<ArgsOf<Table['buildTuple']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$set: Seat<ArgsOf<Builders['buildSet']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$setComprehension: Seat<
+		ArgsOf<Builders['buildSetComprehension']>,
+		ReturnType<typeof F.buildType>
+	>;
+	readonly type$primary$tuple: Seat<ArgsOf<Builders['buildTuple']>, ReturnType<typeof F.buildType>>;
 	readonly type$primary$parenthesized: Seat<
-		ArgsOf<Table['buildParenthesizedExpression']>,
+		ArgsOf<Builders['buildParenthesizedExpression']>,
 		ReturnType<typeof F.buildType>
 	>;
-	readonly type$primary$generator: Seat<ArgsOf<Table['buildGeneratorExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$listSplat: Seat<ArgsOf<Table['buildListSplatPattern']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$generator: Seat<ArgsOf<Builders['buildGeneratorExpression']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$listSplat: Seat<ArgsOf<Builders['buildListSplatPattern']>, ReturnType<typeof F.buildType>>;
 	readonly type$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['namedExpression$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildType>
 	>;
-	readonly type: Table['buildType'] & {
-		readonly comparison: Overlay.Routes<Table>['type$comparison'];
-		readonly not: Overlay.Routes<Table>['type$not'];
-		readonly boolean: Overlay.Routes<Table>['type$boolean'];
-		readonly lambda: Overlay.Routes<Table>['type$lambda'];
+	readonly type: Builders['buildType'] & {
+		readonly comparison: Overlay.Routes<Builders>['type$comparison'];
+		readonly not: Overlay.Routes<Builders>['type$not'];
+		readonly boolean: Overlay.Routes<Builders>['type$boolean'];
+		readonly lambda: Overlay.Routes<Builders>['type$lambda'];
 		readonly primary: {
-			readonly await: Overlay.Routes<Table>['type$primary$await'];
-			readonly binary: Overlay.Routes<Table>['type$primary$binary'];
-			readonly identifier: Overlay.Routes<Table>['type$primary$identifier'];
-			readonly string: Overlay.Routes<Table>['type$primary$string'];
-			readonly concatenatedString: Overlay.Routes<Table>['type$primary$concatenatedString'];
-			readonly integer: Overlay.Routes<Table>['type$primary$integer'];
-			readonly float: Overlay.Routes<Table>['type$primary$float'];
-			readonly unary: Overlay.Routes<Table>['type$primary$unary'];
-			readonly attribute: Overlay.Routes<Table>['type$primary$attribute'];
-			readonly subscript: Overlay.Routes<Table>['type$primary$subscript'];
-			readonly call: Overlay.Routes<Table>['type$primary$call'];
-			readonly list: Overlay.Routes<Table>['type$primary$list'];
-			readonly listComprehension: Overlay.Routes<Table>['type$primary$listComprehension'];
-			readonly dictionary: Overlay.Routes<Table>['type$primary$dictionary'];
-			readonly dictionaryComprehension: Overlay.Routes<Table>['type$primary$dictionaryComprehension'];
-			readonly set: Overlay.Routes<Table>['type$primary$set'];
-			readonly setComprehension: Overlay.Routes<Table>['type$primary$setComprehension'];
-			readonly tuple: Overlay.Routes<Table>['type$primary$tuple'];
-			readonly parenthesized: Overlay.Routes<Table>['type$primary$parenthesized'];
-			readonly generator: Overlay.Routes<Table>['type$primary$generator'];
-			readonly listSplat: Overlay.Routes<Table>['type$primary$listSplat'];
+			readonly await: Overlay.Routes<Builders>['type$primary$await'];
+			readonly binary: Overlay.Routes<Builders>['type$primary$binary'];
+			readonly identifier: Overlay.Routes<Builders>['type$primary$identifier'];
+			readonly string: Overlay.Routes<Builders>['type$primary$string'];
+			readonly concatenatedString: Overlay.Routes<Builders>['type$primary$concatenatedString'];
+			readonly integer: Overlay.Routes<Builders>['type$primary$integer'];
+			readonly float: Overlay.Routes<Builders>['type$primary$float'];
+			readonly unary: Overlay.Routes<Builders>['type$primary$unary'];
+			readonly attribute: Overlay.Routes<Builders>['type$primary$attribute'];
+			readonly subscript: Overlay.Routes<Builders>['type$primary$subscript'];
+			readonly call: Overlay.Routes<Builders>['type$primary$call'];
+			readonly list: Overlay.Routes<Builders>['type$primary$list'];
+			readonly listComprehension: Overlay.Routes<Builders>['type$primary$listComprehension'];
+			readonly dictionary: Overlay.Routes<Builders>['type$primary$dictionary'];
+			readonly dictionaryComprehension: Overlay.Routes<Builders>['type$primary$dictionaryComprehension'];
+			readonly set: Overlay.Routes<Builders>['type$primary$set'];
+			readonly setComprehension: Overlay.Routes<Builders>['type$primary$setComprehension'];
+			readonly tuple: Overlay.Routes<Builders>['type$primary$tuple'];
+			readonly parenthesized: Overlay.Routes<Builders>['type$primary$parenthesized'];
+			readonly generator: Overlay.Routes<Builders>['type$primary$generator'];
+			readonly listSplat: Overlay.Routes<Builders>['type$primary$listSplat'];
 		};
-		readonly conditional: Overlay.Routes<Table>['type$conditional'];
-		readonly named: Overlay.Routes<Table>['type$named'] & {
-			readonly identifier: Overlay.Routes<Table>['type$named$identifier'];
+		readonly conditional: Overlay.Routes<Builders>['type$conditional'];
+		readonly named: Overlay.Routes<Builders>['type$named'] & {
+			readonly identifier: Overlay.Routes<Builders>['type$named$identifier'];
 		};
-		readonly as: Overlay.Routes<Table>['type$as'];
-		readonly splatType: Overlay.Routes<Table>['type$splatType'];
-		readonly genericType: Overlay.Routes<Table>['type$genericType'];
-		readonly unionType: Overlay.Routes<Table>['type$unionType'];
-		readonly constrainedType: Overlay.Routes<Table>['type$constrainedType'];
-		readonly memberType: Overlay.Routes<Table>['type$memberType'];
+		readonly as: Overlay.Routes<Builders>['type$as'];
+		readonly splatType: Overlay.Routes<Builders>['type$splatType'];
+		readonly genericType: Overlay.Routes<Builders>['type$genericType'];
+		readonly unionType: Overlay.Routes<Builders>['type$unionType'];
+		readonly constrainedType: Overlay.Routes<Builders>['type$constrainedType'];
+		readonly memberType: Overlay.Routes<Builders>['type$memberType'];
 	};
 	readonly simpleStatement: {
-		readonly futureImport: Overlay.Routes<Table>['futureImportStatement'];
-		readonly import: Table['buildImportStatement'];
-		readonly importFrom: Overlay.Routes<Table>['importFromStatement'];
-		readonly print: Overlay.Routes<Table>['printStatement'];
-		readonly assert: Table['buildAssertStatement'];
-		readonly expression: Overlay.Routes<Table>['expressionStatement'];
-		readonly return: Overlay.Routes<Table>['returnStatement'];
-		readonly delete: Overlay.Routes<Table>['deleteStatement'];
-		readonly raise: Overlay.Routes<Table>['raiseStatement'];
+		readonly futureImport: Overlay.Routes<Builders>['futureImportStatement'];
+		readonly import: Builders['buildImportStatement'];
+		readonly importFrom: Overlay.Routes<Builders>['importFromStatement'];
+		readonly print: Overlay.Routes<Builders>['printStatement'];
+		readonly assert: Builders['buildAssertStatement'];
+		readonly expression: Overlay.Routes<Builders>['expressionStatement'];
+		readonly return: Overlay.Routes<Builders>['returnStatement'];
+		readonly delete: Overlay.Routes<Builders>['deleteStatement'];
+		readonly raise: Overlay.Routes<Builders>['raiseStatement'];
 		readonly pass: typeof F.buildPassStatement;
 		readonly break: typeof F.buildBreakStatement;
 		readonly continue: typeof F.buildContinueStatement;
-		readonly global: Table['buildGlobalStatement'];
-		readonly nonlocal: Table['buildNonlocalStatement'];
-		readonly exec: Table['buildExecStatement'];
-		readonly typeAlias: Table['buildTypeAliasStatement'];
+		readonly global: Builders['buildGlobalStatement'];
+		readonly nonlocal: Builders['buildNonlocalStatement'];
+		readonly exec: Builders['buildExecStatement'];
+		readonly typeAlias: Builders['buildTypeAliasStatement'];
 	};
 	readonly expression: {
-		readonly comparison: Overlay.Routes<Table>['comparisonOperator'];
-		readonly not: Table['buildNotOperator'];
-		readonly boolean: Table['buildBooleanOperator'];
-		readonly lambda: Table['buildLambda'];
-		readonly primary: Overlay.Routes<Table>['primaryExpression'];
-		readonly conditional: Table['buildConditionalExpression'];
-		readonly named: Overlay.Routes<Table>['namedExpression'];
-		readonly as: Table['buildAsPattern'];
+		readonly comparison: Overlay.Routes<Builders>['comparisonOperator'];
+		readonly not: Builders['buildNotOperator'];
+		readonly boolean: Builders['buildBooleanOperator'];
+		readonly lambda: Builders['buildLambda'];
+		readonly primary: Overlay.Routes<Builders>['primaryExpression'];
+		readonly conditional: Builders['buildConditionalExpression'];
+		readonly named: Overlay.Routes<Builders>['namedExpression'];
+		readonly as: Builders['buildAsPattern'];
 	};
 }
 

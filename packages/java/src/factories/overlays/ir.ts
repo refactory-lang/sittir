@@ -4,159 +4,159 @@ import * as K from './routes.js';
 import { delegate } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
-import type { AnyTable } from './routes.js';
+import type { AnyBuilders } from './routes.js';
 
-export interface Ir<Table extends AnyTable> {
-	readonly program: Table['buildProgram'];
-	readonly octalIntegerLiteral: Table['buildOctalIntegerLiteral'];
-	readonly binaryIntegerLiteral: Table['buildBinaryIntegerLiteral'];
-	readonly decimalFloatingPointLiteral: Overlay.Routes<Table>['decimalFloatingPointLiteral'];
-	readonly hexFloatingPointLiteral: Overlay.Routes<Table>['hexFloatingPointLiteral'];
-	readonly stringInterpolation: Table['buildStringInterpolation'];
-	readonly multilineStringLiteralArm1: Overlay.Routes<Table>['multilineStringLiteralArm1'];
-	readonly castExpression: Overlay.Routes<Table>['castExpression'];
-	readonly assignmentExpression: Table['buildAssignmentExpression'];
-	readonly binaryExpression: Table['buildBinaryExpression'];
-	readonly instanceofExpression: Table['buildInstanceofExpression'];
-	readonly lambdaExpression: Table['buildLambdaExpression'];
-	readonly inferredParameters: Table['buildInferredParameters'];
-	readonly ternaryExpression: Table['buildTernaryExpression'];
-	readonly unaryExpression: Table['buildUnaryExpression'];
-	readonly arrayCreationExpression: Overlay.Routes<Table>['arrayCreationExpression'];
-	readonly dimensionsExpr: Table['buildDimensionsExpr'];
-	readonly parenthesizedExpression: Table['buildParenthesizedExpression'];
-	readonly classLiteral: Overlay.Routes<Table>['classLiteral'];
-	readonly objectCreationExpression: Overlay.Routes<Table>['objectCreationExpression'];
-	readonly unqualifiedObjectCreationExpression: Overlay.Routes<Table>['unqualifiedObjectCreationExpression'];
-	readonly fieldAccess: Table['buildFieldAccess'];
-	readonly templateExpression: Table['buildTemplateExpression'];
-	readonly arrayAccess: Table['buildArrayAccess'];
-	readonly methodInvocation: Overlay.Routes<Table>['methodInvocation'];
-	readonly argumentList: Table['buildArgumentList'];
-	readonly methodReference: Overlay.Routes<Table>['methodReference'];
-	readonly typeArguments: Table['buildTypeArguments'];
-	readonly wildcard: Table['buildWildcard'];
-	readonly wildcardBounds: Overlay.Routes<Table>['wildcardBounds'];
-	readonly dimensions: Table['buildDimensions'];
-	readonly switchExpression: Table['buildSwitchExpression'];
-	readonly switchBlock: Table['buildSwitchBlock'];
-	readonly switchBlockStatementGroup: Table['buildSwitchBlockStatementGroup'];
-	readonly switchRule: Overlay.Routes<Table>['switchRule'];
-	readonly switchLabel: Overlay.Routes<Table>['switchLabel'];
-	readonly pattern: Overlay.Routes<Table>['pattern'];
-	readonly typePattern: Overlay.Routes<Table>['typePattern'];
-	readonly recordPattern: Overlay.Routes<Table>['recordPattern'];
-	readonly recordPatternBody: Table['buildRecordPatternBody'];
-	readonly recordPatternComponent: Overlay.Routes<Table>['recordPatternComponent'];
-	readonly guard: Table['buildGuard'];
-	readonly block: Table['buildBlock'];
-	readonly expressionStatement: Table['buildExpressionStatement'];
-	readonly labeledStatement: Table['buildLabeledStatement'];
-	readonly assertStatement: Overlay.Routes<Table>['assertStatement'];
-	readonly doStatement: Table['buildDoStatement'];
-	readonly breakStatement: Table['buildBreakStatement'];
-	readonly continueStatement: Table['buildContinueStatement'];
-	readonly returnStatement: Table['buildReturnStatement'];
-	readonly yieldStatement: Table['buildYieldStatement'];
-	readonly synchronizedStatement: Table['buildSynchronizedStatement'];
-	readonly throwStatement: Table['buildThrowStatement'];
-	readonly catchClause: Table['buildCatchClause'];
-	readonly catchFormalParameter: Table['buildCatchFormalParameter'];
-	readonly catchType: Table['buildCatchType'];
-	readonly finallyClause: Table['buildFinallyClause'];
-	readonly tryWithResourcesStatement: Table['buildTryWithResourcesStatement'];
-	readonly resourceSpecification: Table['buildResourceSpecification'];
-	readonly resource: Overlay.Routes<Table>['resource'];
-	readonly ifStatement: Table['buildIfStatement'];
-	readonly whileStatement: Table['buildWhileStatement'];
-	readonly forStatement: Overlay.Routes<Table>['forStatement'];
-	readonly enhancedForStatement: Table['buildEnhancedForStatement'];
-	readonly markerAnnotation: Table['buildMarkerAnnotation'];
-	readonly annotation: Table['buildAnnotation'];
-	readonly annotationArgumentList: Table['buildAnnotationArgumentList'];
-	readonly elementValuePair: Table['buildElementValuePair'];
-	readonly elementValueArrayInitializer: Table['buildElementValueArrayInitializer'];
-	readonly moduleDeclaration: Table['buildModuleDeclaration'];
-	readonly moduleBody: Table['buildModuleBody'];
-	readonly requiresModuleDirective: Table['buildRequiresModuleDirective'];
-	readonly exportsModuleDirective: Table['buildExportsModuleDirective'];
-	readonly opensModuleDirective: Table['buildOpensModuleDirective'];
-	readonly usesModuleDirective: Table['buildUsesModuleDirective'];
-	readonly providesModuleDirective: Table['buildProvidesModuleDirective'];
-	readonly packageDeclaration: Overlay.Routes<Table>['packageDeclaration'];
-	readonly importDeclaration: Table['buildImportDeclaration'];
-	readonly asterisk: Table['buildAsterisk'];
-	readonly enumDeclaration: Table['buildEnumDeclaration'];
-	readonly enumBody: Overlay.Routes<Table>['enumBody'];
-	readonly enumBodyDeclarations: Table['buildEnumBodyDeclarations'];
-	readonly enumConstant: Table['buildEnumConstant'];
-	readonly classDeclaration: Table['buildClassDeclaration'];
-	readonly modifiers: Table['buildModifiers'];
-	readonly typeParameters: Table['buildTypeParameters'];
-	readonly typeParameter: Table['buildTypeParameter'];
-	readonly typeBound: Table['buildTypeBound'];
-	readonly superclass: Table['buildSuperclass'];
-	readonly superInterfaces: Table['buildSuperInterfaces'];
-	readonly typeList: Table['buildTypeList'];
-	readonly permits: Table['buildPermits'];
-	readonly classBody: Table['buildClassBody'];
-	readonly staticInitializer: Table['buildStaticInitializer'];
-	readonly constructorDeclaration: Table['buildConstructorDeclaration'];
-	readonly constructorBody: Table['buildConstructorBody'];
-	readonly explicitConstructorInvocation: Overlay.Routes<Table>['explicitConstructorInvocation'];
-	readonly scopedIdentifier: Table['buildScopedIdentifier'];
-	readonly fieldDeclaration: Table['buildFieldDeclaration'];
-	readonly recordDeclaration: Table['buildRecordDeclaration'];
-	readonly annotationTypeDeclaration: Table['buildAnnotationTypeDeclaration'];
-	readonly annotationTypeBody: Table['buildAnnotationTypeBody'];
-	readonly annotationTypeElementDeclaration: Table['buildAnnotationTypeElementDeclaration'];
-	readonly interfaceDeclaration: Table['buildInterfaceDeclaration'];
-	readonly extendsInterfaces: Table['buildExtendsInterfaces'];
-	readonly interfaceBody: Table['buildInterfaceBody'];
-	readonly constantDeclaration: Table['buildConstantDeclaration'];
-	readonly variableDeclarator: Table['buildVariableDeclarator'];
-	readonly arrayInitializer: Table['buildArrayInitializer'];
-	readonly annotatedType: Table['buildAnnotatedType'];
-	readonly scopedTypeIdentifier: Table['buildScopedTypeIdentifier'];
-	readonly genericType: Overlay.Routes<Table>['genericType'];
-	readonly arrayType: Table['buildArrayType'];
-	readonly formalParameter: Table['buildFormalParameter'];
-	readonly receiverParameter: Table['buildReceiverParameter'];
-	readonly spreadParameter: Table['buildSpreadParameter'];
-	readonly throws: Table['buildThrows'];
-	readonly localVariableDeclaration: Table['buildLocalVariableDeclaration'];
-	readonly methodDeclaration: Overlay.Routes<Table>['methodDeclaration'];
-	readonly compactConstructorDeclaration: Table['buildCompactConstructorDeclaration'];
-	readonly decimalFloatingPointLiteralArm3Arm1: Table['buildDecimalFloatingPointLiteralArm3Arm1'];
-	readonly decimalFloatingPointLiteralArm3Arm2: Table['buildDecimalFloatingPointLiteralArm3Arm2'];
-	readonly resources: Table['buildResources'];
-	readonly elementValues: Table['buildElementValues'];
-	readonly enumConstants: Table['buildEnumConstants'];
-	readonly variableInitializers: Table['buildVariableInitializers'];
-	readonly qualifiedSuper: Table['buildQualifiedSuper'];
-	readonly qualifiedThis: Table['buildQualifiedThis'];
-	readonly formalParametersReceiver: Overlay.Routes<Table>['formalParametersReceiver'];
-	readonly formalParametersList: Table['buildFormalParametersList'];
-	readonly stringLiteralLine: Table['buildStringLiteralLine'];
-	readonly stringLiteralTextBlock: Table['buildStringLiteralTextBlock'];
-	readonly tryStatementCatches: Table['buildTryStatementCatches'];
-	readonly tryStatementFinally: Table['buildTryStatementFinally'];
-	readonly updateExpressionPostfix: Table['buildUpdateExpressionPostfix'];
-	readonly updateExpressionPrefix: Table['buildUpdateExpressionPrefix'];
-	readonly decimalIntegerLiteral: Overlay.Routes<Table>['decimalIntegerLiteral'];
-	readonly stringLiteral: Overlay.Routes<Table>['stringLiteral'];
-	readonly escapeSequence: Overlay.Routes<Table>['escapeSequence'];
-	readonly updateExpression: Overlay.Routes<Table>['updateExpression'];
-	readonly tryStatement: Overlay.Routes<Table>['tryStatement'];
-	readonly declaration: Overlay.Routes<Table>['declaration'];
-	readonly moduleDirective: Overlay.Routes<Table>['moduleDirective'];
-	readonly formalParameters: Overlay.Routes<Table>['formalParameters'];
-	readonly decimalFloatingPointLiteralArm3: Overlay.Routes<Table>['decimalFloatingPointLiteralArm3'];
-	readonly decimalFloatingPointLiteralArm4: Overlay.Routes<Table>['decimalFloatingPointLiteralArm4'];
-	readonly literal: Overlay.Routes<Table>['literal'];
-	readonly primaryExpression: Overlay.Routes<Table>['primaryExpression'];
-	readonly statement: Overlay.Routes<Table>['statement'];
-	readonly expression: Overlay.Routes<Table>['expression'];
+export interface Ir<Builders extends AnyBuilders> {
+	readonly program: Builders['buildProgram'];
+	readonly octalIntegerLiteral: Builders['buildOctalIntegerLiteral'];
+	readonly binaryIntegerLiteral: Builders['buildBinaryIntegerLiteral'];
+	readonly decimalFloatingPointLiteral: Overlay.Routes<Builders>['decimalFloatingPointLiteral'];
+	readonly hexFloatingPointLiteral: Overlay.Routes<Builders>['hexFloatingPointLiteral'];
+	readonly stringInterpolation: Builders['buildStringInterpolation'];
+	readonly multilineStringLiteralArm1: Overlay.Routes<Builders>['multilineStringLiteralArm1'];
+	readonly castExpression: Overlay.Routes<Builders>['castExpression'];
+	readonly assignmentExpression: Builders['buildAssignmentExpression'];
+	readonly binaryExpression: Builders['buildBinaryExpression'];
+	readonly instanceofExpression: Builders['buildInstanceofExpression'];
+	readonly lambdaExpression: Builders['buildLambdaExpression'];
+	readonly inferredParameters: Builders['buildInferredParameters'];
+	readonly ternaryExpression: Builders['buildTernaryExpression'];
+	readonly unaryExpression: Builders['buildUnaryExpression'];
+	readonly arrayCreationExpression: Overlay.Routes<Builders>['arrayCreationExpression'];
+	readonly dimensionsExpr: Builders['buildDimensionsExpr'];
+	readonly parenthesizedExpression: Builders['buildParenthesizedExpression'];
+	readonly classLiteral: Overlay.Routes<Builders>['classLiteral'];
+	readonly objectCreationExpression: Overlay.Routes<Builders>['objectCreationExpression'];
+	readonly unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['unqualifiedObjectCreationExpression'];
+	readonly fieldAccess: Builders['buildFieldAccess'];
+	readonly templateExpression: Builders['buildTemplateExpression'];
+	readonly arrayAccess: Builders['buildArrayAccess'];
+	readonly methodInvocation: Overlay.Routes<Builders>['methodInvocation'];
+	readonly argumentList: Builders['buildArgumentList'];
+	readonly methodReference: Overlay.Routes<Builders>['methodReference'];
+	readonly typeArguments: Builders['buildTypeArguments'];
+	readonly wildcard: Builders['buildWildcard'];
+	readonly wildcardBounds: Overlay.Routes<Builders>['wildcardBounds'];
+	readonly dimensions: Builders['buildDimensions'];
+	readonly switchExpression: Builders['buildSwitchExpression'];
+	readonly switchBlock: Builders['buildSwitchBlock'];
+	readonly switchBlockStatementGroup: Builders['buildSwitchBlockStatementGroup'];
+	readonly switchRule: Overlay.Routes<Builders>['switchRule'];
+	readonly switchLabel: Overlay.Routes<Builders>['switchLabel'];
+	readonly pattern: Overlay.Routes<Builders>['pattern'];
+	readonly typePattern: Overlay.Routes<Builders>['typePattern'];
+	readonly recordPattern: Overlay.Routes<Builders>['recordPattern'];
+	readonly recordPatternBody: Builders['buildRecordPatternBody'];
+	readonly recordPatternComponent: Overlay.Routes<Builders>['recordPatternComponent'];
+	readonly guard: Builders['buildGuard'];
+	readonly block: Builders['buildBlock'];
+	readonly expressionStatement: Builders['buildExpressionStatement'];
+	readonly labeledStatement: Builders['buildLabeledStatement'];
+	readonly assertStatement: Overlay.Routes<Builders>['assertStatement'];
+	readonly doStatement: Builders['buildDoStatement'];
+	readonly breakStatement: Builders['buildBreakStatement'];
+	readonly continueStatement: Builders['buildContinueStatement'];
+	readonly returnStatement: Builders['buildReturnStatement'];
+	readonly yieldStatement: Builders['buildYieldStatement'];
+	readonly synchronizedStatement: Builders['buildSynchronizedStatement'];
+	readonly throwStatement: Builders['buildThrowStatement'];
+	readonly catchClause: Builders['buildCatchClause'];
+	readonly catchFormalParameter: Builders['buildCatchFormalParameter'];
+	readonly catchType: Builders['buildCatchType'];
+	readonly finallyClause: Builders['buildFinallyClause'];
+	readonly tryWithResourcesStatement: Builders['buildTryWithResourcesStatement'];
+	readonly resourceSpecification: Builders['buildResourceSpecification'];
+	readonly resource: Overlay.Routes<Builders>['resource'];
+	readonly ifStatement: Builders['buildIfStatement'];
+	readonly whileStatement: Builders['buildWhileStatement'];
+	readonly forStatement: Overlay.Routes<Builders>['forStatement'];
+	readonly enhancedForStatement: Builders['buildEnhancedForStatement'];
+	readonly markerAnnotation: Builders['buildMarkerAnnotation'];
+	readonly annotation: Builders['buildAnnotation'];
+	readonly annotationArgumentList: Builders['buildAnnotationArgumentList'];
+	readonly elementValuePair: Builders['buildElementValuePair'];
+	readonly elementValueArrayInitializer: Builders['buildElementValueArrayInitializer'];
+	readonly moduleDeclaration: Builders['buildModuleDeclaration'];
+	readonly moduleBody: Builders['buildModuleBody'];
+	readonly requiresModuleDirective: Builders['buildRequiresModuleDirective'];
+	readonly exportsModuleDirective: Builders['buildExportsModuleDirective'];
+	readonly opensModuleDirective: Builders['buildOpensModuleDirective'];
+	readonly usesModuleDirective: Builders['buildUsesModuleDirective'];
+	readonly providesModuleDirective: Builders['buildProvidesModuleDirective'];
+	readonly packageDeclaration: Overlay.Routes<Builders>['packageDeclaration'];
+	readonly importDeclaration: Builders['buildImportDeclaration'];
+	readonly asterisk: Builders['buildAsterisk'];
+	readonly enumDeclaration: Builders['buildEnumDeclaration'];
+	readonly enumBody: Overlay.Routes<Builders>['enumBody'];
+	readonly enumBodyDeclarations: Builders['buildEnumBodyDeclarations'];
+	readonly enumConstant: Builders['buildEnumConstant'];
+	readonly classDeclaration: Builders['buildClassDeclaration'];
+	readonly modifiers: Builders['buildModifiers'];
+	readonly typeParameters: Builders['buildTypeParameters'];
+	readonly typeParameter: Builders['buildTypeParameter'];
+	readonly typeBound: Builders['buildTypeBound'];
+	readonly superclass: Builders['buildSuperclass'];
+	readonly superInterfaces: Builders['buildSuperInterfaces'];
+	readonly typeList: Builders['buildTypeList'];
+	readonly permits: Builders['buildPermits'];
+	readonly classBody: Builders['buildClassBody'];
+	readonly staticInitializer: Builders['buildStaticInitializer'];
+	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
+	readonly constructorBody: Builders['buildConstructorBody'];
+	readonly explicitConstructorInvocation: Overlay.Routes<Builders>['explicitConstructorInvocation'];
+	readonly scopedIdentifier: Builders['buildScopedIdentifier'];
+	readonly fieldDeclaration: Builders['buildFieldDeclaration'];
+	readonly recordDeclaration: Builders['buildRecordDeclaration'];
+	readonly annotationTypeDeclaration: Builders['buildAnnotationTypeDeclaration'];
+	readonly annotationTypeBody: Builders['buildAnnotationTypeBody'];
+	readonly annotationTypeElementDeclaration: Builders['buildAnnotationTypeElementDeclaration'];
+	readonly interfaceDeclaration: Builders['buildInterfaceDeclaration'];
+	readonly extendsInterfaces: Builders['buildExtendsInterfaces'];
+	readonly interfaceBody: Builders['buildInterfaceBody'];
+	readonly constantDeclaration: Builders['buildConstantDeclaration'];
+	readonly variableDeclarator: Builders['buildVariableDeclarator'];
+	readonly arrayInitializer: Builders['buildArrayInitializer'];
+	readonly annotatedType: Builders['buildAnnotatedType'];
+	readonly scopedTypeIdentifier: Builders['buildScopedTypeIdentifier'];
+	readonly genericType: Overlay.Routes<Builders>['genericType'];
+	readonly arrayType: Builders['buildArrayType'];
+	readonly formalParameter: Builders['buildFormalParameter'];
+	readonly receiverParameter: Builders['buildReceiverParameter'];
+	readonly spreadParameter: Builders['buildSpreadParameter'];
+	readonly throws: Builders['buildThrows'];
+	readonly localVariableDeclaration: Builders['buildLocalVariableDeclaration'];
+	readonly methodDeclaration: Overlay.Routes<Builders>['methodDeclaration'];
+	readonly compactConstructorDeclaration: Builders['buildCompactConstructorDeclaration'];
+	readonly decimalFloatingPointLiteralArm3Arm1: Builders['buildDecimalFloatingPointLiteralArm3Arm1'];
+	readonly decimalFloatingPointLiteralArm3Arm2: Builders['buildDecimalFloatingPointLiteralArm3Arm2'];
+	readonly resources: Builders['buildResources'];
+	readonly elementValues: Builders['buildElementValues'];
+	readonly enumConstants: Builders['buildEnumConstants'];
+	readonly variableInitializers: Builders['buildVariableInitializers'];
+	readonly qualifiedSuper: Builders['buildQualifiedSuper'];
+	readonly qualifiedThis: Builders['buildQualifiedThis'];
+	readonly formalParametersReceiver: Overlay.Routes<Builders>['formalParametersReceiver'];
+	readonly formalParametersList: Builders['buildFormalParametersList'];
+	readonly stringLiteralLine: Builders['buildStringLiteralLine'];
+	readonly stringLiteralTextBlock: Builders['buildStringLiteralTextBlock'];
+	readonly tryStatementCatches: Builders['buildTryStatementCatches'];
+	readonly tryStatementFinally: Builders['buildTryStatementFinally'];
+	readonly updateExpressionPostfix: Builders['buildUpdateExpressionPostfix'];
+	readonly updateExpressionPrefix: Builders['buildUpdateExpressionPrefix'];
+	readonly decimalIntegerLiteral: Overlay.Routes<Builders>['decimalIntegerLiteral'];
+	readonly stringLiteral: Overlay.Routes<Builders>['stringLiteral'];
+	readonly escapeSequence: Overlay.Routes<Builders>['escapeSequence'];
+	readonly updateExpression: Overlay.Routes<Builders>['updateExpression'];
+	readonly tryStatement: Overlay.Routes<Builders>['tryStatement'];
+	readonly declaration: Overlay.Routes<Builders>['declaration'];
+	readonly moduleDirective: Overlay.Routes<Builders>['moduleDirective'];
+	readonly formalParameters: Overlay.Routes<Builders>['formalParameters'];
+	readonly decimalFloatingPointLiteralArm3: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm3'];
+	readonly decimalFloatingPointLiteralArm4: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm4'];
+	readonly literal: Overlay.Routes<Builders>['literal'];
+	readonly primaryExpression: Overlay.Routes<Builders>['primaryExpression'];
+	readonly statement: Overlay.Routes<Builders>['statement'];
+	readonly expression: Overlay.Routes<Builders>['expression'];
 	readonly true: typeof F.buildTrue;
 	readonly false: typeof F.buildFalse;
 	readonly nullLiteral: typeof F.buildNullLiteral;
@@ -179,41 +179,41 @@ export interface Ir<Table extends AnyTable> {
 	readonly multilineStringFragment: typeof F.buildMultilineStringFragment;
 	readonly identifier: typeof F.buildIdentifier;
 	readonly textBlockWhiteSpace: typeof F.buildTextBlockWhiteSpace;
-	readonly type: Overlay.Group<Table, 'type'>;
-	readonly unannotatedType: Overlay.Group<Table, 'unannotatedType'>;
-	readonly simpleType: Overlay.Group<Table, 'simpleType'>;
-	readonly layout: Overlay.Group<Table, 'layout'>;
+	readonly type: Overlay.Group<Builders, 'type'>;
+	readonly unannotatedType: Overlay.Group<Builders, 'unannotatedType'>;
+	readonly simpleType: Overlay.Group<Builders, 'simpleType'>;
+	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
-	const $at = <K extends keyof Table>(key: K): Table[K] => $table[key];
-	const decimalFloatingPointLiteral: Overlay.Routes<Table>['decimalFloatingPointLiteral'] = Object.freeze(
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
+	const decimalFloatingPointLiteral: Overlay.Routes<Builders>['decimalFloatingPointLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildDecimalFloatingPointLiteral')), {
 			arm1: $at('buildDecimalFloatingPointLiteralArm1'),
 			arm2: F.buildDecimalFloatingPointLiteralArm2
 		} as const)
 	);
-	const hexFloatingPointLiteral$arm1: Overlay.Routes<Table>['hexFloatingPointLiteral$arm1'] =
+	const hexFloatingPointLiteral$arm1: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm1'] =
 		K.hexFloatingPointLiteral$arm1(F.buildHexFloatingPointLiteral, $at('buildHexFloatingPointLiteralArm1'));
-	const hexFloatingPointLiteral$arm2: Overlay.Routes<Table>['hexFloatingPointLiteral$arm2'] =
+	const hexFloatingPointLiteral$arm2: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm2'] =
 		K.hexFloatingPointLiteral$arm2(F.buildHexFloatingPointLiteral, $at('buildHexFloatingPointLiteralArm2'));
-	const hexFloatingPointLiteral: Overlay.Routes<Table>['hexFloatingPointLiteral'] = Object.freeze(
+	const hexFloatingPointLiteral: Overlay.Routes<Builders>['hexFloatingPointLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildHexFloatingPointLiteral')), {
 			arm1: hexFloatingPointLiteral$arm1,
 			arm2: hexFloatingPointLiteral$arm2
 		} as const)
 	);
-	const multilineStringLiteralArm1$arm1: Overlay.Routes<Table>['multilineStringLiteralArm1$arm1'] =
+	const multilineStringLiteralArm1$arm1: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm1'] =
 		K.multilineStringLiteralArm1$arm1(F.buildMultilineStringLiteralArm1, F.buildEscapeSequenceArm1);
-	const multilineStringLiteralArm1$arm2: Overlay.Routes<Table>['multilineStringLiteralArm1$arm2'] =
+	const multilineStringLiteralArm1$arm2: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm2'] =
 		K.multilineStringLiteralArm1$arm2(F.buildMultilineStringLiteralArm1, F.buildEscapeSequenceArm2);
-	const multilineStringLiteralArm1$arm3: Overlay.Routes<Table>['multilineStringLiteralArm1$arm3'] =
+	const multilineStringLiteralArm1$arm3: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm3'] =
 		K.multilineStringLiteralArm1$arm3(F.buildMultilineStringLiteralArm1, F.buildEscapeSequenceArm3);
-	const multilineStringLiteralArm1$arm4: Overlay.Routes<Table>['multilineStringLiteralArm1$arm4'] =
+	const multilineStringLiteralArm1$arm4: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm4'] =
 		K.multilineStringLiteralArm1$arm4(F.buildMultilineStringLiteralArm1, F.buildEscapeSequenceArm4);
-	const multilineStringLiteralArm1$arm5: Overlay.Routes<Table>['multilineStringLiteralArm1$arm5'] =
+	const multilineStringLiteralArm1$arm5: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm5'] =
 		K.multilineStringLiteralArm1$arm5(F.buildMultilineStringLiteralArm1, F.buildEscapeSequenceArm5);
-	const multilineStringLiteralArm1: Overlay.Routes<Table>['multilineStringLiteralArm1'] = Object.freeze(
+	const multilineStringLiteralArm1: Overlay.Routes<Builders>['multilineStringLiteralArm1'] = Object.freeze(
 		Object.assign(delegate($at('buildMultilineStringLiteralArm1')), {
 			arm1: multilineStringLiteralArm1$arm1,
 			arm2: multilineStringLiteralArm1$arm2,
@@ -222,126 +222,126 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm5: multilineStringLiteralArm1$arm5
 		} as const)
 	);
-	const castExpression$arm: Overlay.Routes<Table>['castExpression$arm'] = K.castExpression$arm(
+	const castExpression$arm: Overlay.Routes<Builders>['castExpression$arm'] = K.castExpression$arm(
 		$at('castExpression$seated'),
 		$at('buildCastExpressionArm')
 	);
-	const castExpression: Overlay.Routes<Table>['castExpression'] = Object.freeze(
+	const castExpression: Overlay.Routes<Builders>['castExpression'] = Object.freeze(
 		Object.assign(delegate($at('castExpression$seated')), { arm: castExpression$arm } as const)
 	);
-	const arrayCreationExpression$arm1: Overlay.Routes<Table>['arrayCreationExpression$arm1'] =
+	const arrayCreationExpression$arm1: Overlay.Routes<Builders>['arrayCreationExpression$arm1'] =
 		K.arrayCreationExpression$arm1($at('buildArrayCreationExpression'), $at('buildArrayCreationExpressionArm1'));
-	const arrayCreationExpression$arm2: Overlay.Routes<Table>['arrayCreationExpression$arm2'] =
+	const arrayCreationExpression$arm2: Overlay.Routes<Builders>['arrayCreationExpression$arm2'] =
 		K.arrayCreationExpression$arm2($at('buildArrayCreationExpression'), $at('buildArrayCreationExpressionArm2'));
-	const arrayCreationExpression: Overlay.Routes<Table>['arrayCreationExpression'] = Object.freeze(
+	const arrayCreationExpression: Overlay.Routes<Builders>['arrayCreationExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildArrayCreationExpression')), {
 			arm1: arrayCreationExpression$arm1,
 			arm2: arrayCreationExpression$arm2
 		} as const)
 	);
-	const classLiteral$voidType: Overlay.Routes<Table>['classLiteral$voidType'] = K.classLiteral$voidType(
+	const classLiteral$voidType: Overlay.Routes<Builders>['classLiteral$voidType'] = K.classLiteral$voidType(
 		$at('buildClassLiteral'),
 		TSKindId.VoidType
 	);
-	const classLiteral: Overlay.Routes<Table>['classLiteral'] = Object.freeze(
+	const classLiteral: Overlay.Routes<Builders>['classLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildClassLiteral')), { voidType: classLiteral$voidType } as const)
 	);
-	const unqualifiedObjectCreationExpression: Overlay.Routes<Table>['unqualifiedObjectCreationExpression'] = $at(
+	const unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['unqualifiedObjectCreationExpression'] = $at(
 		'unqualifiedObjectCreationExpression$seated'
 	);
-	const objectCreationExpressionArm: Overlay.Routes<Table>['objectCreationExpressionArm'] = $at(
+	const objectCreationExpressionArm: Overlay.Routes<Builders>['objectCreationExpressionArm'] = $at(
 		'objectCreationExpressionArm$seated'
 	);
-	const objectCreationExpression$unqualifiedObjectCreationExpression: Overlay.Routes<Table>['objectCreationExpression$unqualifiedObjectCreationExpression'] =
+	const objectCreationExpression$unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['objectCreationExpression$unqualifiedObjectCreationExpression'] =
 		K.objectCreationExpression$unqualifiedObjectCreationExpression(
 			F.buildObjectCreationExpression,
 			unqualifiedObjectCreationExpression
 		);
-	const objectCreationExpression$arm: Overlay.Routes<Table>['objectCreationExpression$arm'] =
+	const objectCreationExpression$arm: Overlay.Routes<Builders>['objectCreationExpression$arm'] =
 		K.objectCreationExpression$arm(F.buildObjectCreationExpression, objectCreationExpressionArm);
-	const objectCreationExpression: Overlay.Routes<Table>['objectCreationExpression'] = Object.freeze(
+	const objectCreationExpression: Overlay.Routes<Builders>['objectCreationExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildObjectCreationExpression')), {
 			unqualifiedObjectCreationExpression: objectCreationExpression$unqualifiedObjectCreationExpression,
 			arm: objectCreationExpression$arm
 		} as const)
 	);
-	const methodInvocation$arm: Overlay.Routes<Table>['methodInvocation$arm'] = K.methodInvocation$arm(
+	const methodInvocation$arm: Overlay.Routes<Builders>['methodInvocation$arm'] = K.methodInvocation$arm(
 		$at('buildMethodInvocation'),
 		$at('buildMethodInvocationArm')
 	);
-	const methodInvocation: Overlay.Routes<Table>['methodInvocation'] = Object.freeze(
+	const methodInvocation: Overlay.Routes<Builders>['methodInvocation'] = Object.freeze(
 		Object.assign(delegate($at('buildMethodInvocation')), { arm: methodInvocation$arm } as const)
 	);
-	const wildcardBoundsArm$annotated: Overlay.Routes<Table>['wildcardBoundsArm$annotated'] =
+	const wildcardBoundsArm$annotated: Overlay.Routes<Builders>['wildcardBoundsArm$annotated'] =
 		K.wildcardBoundsArm$annotated(F.buildWildcardBoundsArm, $at('buildAnnotatedType'));
-	const wildcardBoundsArm: Overlay.Routes<Table>['wildcardBoundsArm'] = Object.freeze({
+	const wildcardBoundsArm: Overlay.Routes<Builders>['wildcardBoundsArm'] = Object.freeze({
 		annotated: wildcardBoundsArm$annotated
 	} as const);
-	const wildcardBounds$annotated: Overlay.Routes<Table>['wildcardBounds$annotated'] = K.wildcardBounds$annotated(
+	const wildcardBounds$annotated: Overlay.Routes<Builders>['wildcardBounds$annotated'] = K.wildcardBounds$annotated(
 		F.buildWildcardBounds,
 		$at('buildAnnotatedType')
 	);
-	const wildcardBounds$arm: Overlay.Routes<Table>['wildcardBounds$arm'] = K.wildcardBounds$arm(
+	const wildcardBounds$arm: Overlay.Routes<Builders>['wildcardBounds$arm'] = K.wildcardBounds$arm(
 		F.buildWildcardBounds,
 		$at('buildWildcardBoundsArm')
 	);
-	const wildcardBounds$arm$annotated: Overlay.Routes<Table>['wildcardBounds$arm$annotated'] =
+	const wildcardBounds$arm$annotated: Overlay.Routes<Builders>['wildcardBounds$arm$annotated'] =
 		K.wildcardBounds$arm$annotated(F.buildWildcardBounds, wildcardBoundsArm.annotated);
-	const wildcardBounds: Overlay.Routes<Table>['wildcardBounds'] = Object.freeze(
+	const wildcardBounds: Overlay.Routes<Builders>['wildcardBounds'] = Object.freeze(
 		Object.assign(delegate($at('buildWildcardBounds')), {
 			annotated: wildcardBounds$annotated,
 			arm: Object.freeze(Object.assign(wildcardBounds$arm, { annotated: wildcardBounds$arm$annotated } as const))
 		} as const)
 	);
-	const switchRule$expressionStatement: Overlay.Routes<Table>['switchRule$expressionStatement'] =
+	const switchRule$expressionStatement: Overlay.Routes<Builders>['switchRule$expressionStatement'] =
 		K.switchRule$expressionStatement($at('buildSwitchRule'), $at('buildExpressionStatement'));
-	const switchRule$throwStatement: Overlay.Routes<Table>['switchRule$throwStatement'] = K.switchRule$throwStatement(
+	const switchRule$throwStatement: Overlay.Routes<Builders>['switchRule$throwStatement'] = K.switchRule$throwStatement(
 		$at('buildSwitchRule'),
 		$at('buildThrowStatement')
 	);
-	const switchRule$block: Overlay.Routes<Table>['switchRule$block'] = K.switchRule$block(
+	const switchRule$block: Overlay.Routes<Builders>['switchRule$block'] = K.switchRule$block(
 		$at('buildSwitchRule'),
 		$at('buildBlock')
 	);
-	const switchRule: Overlay.Routes<Table>['switchRule'] = Object.freeze(
+	const switchRule: Overlay.Routes<Builders>['switchRule'] = Object.freeze(
 		Object.assign(delegate($at('buildSwitchRule')), {
 			expressionStatement: switchRule$expressionStatement,
 			throwStatement: switchRule$throwStatement,
 			block: switchRule$block
 		} as const)
 	);
-	const typePattern$identifier: Overlay.Routes<Table>['typePattern$identifier'] = K.typePattern$identifier(
+	const typePattern$identifier: Overlay.Routes<Builders>['typePattern$identifier'] = K.typePattern$identifier(
 		$at('buildTypePattern'),
 		$at('buildIdentifier')
 	);
-	const typePattern: Overlay.Routes<Table>['typePattern'] = Object.freeze(
+	const typePattern: Overlay.Routes<Builders>['typePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildTypePattern')), { identifier: typePattern$identifier } as const)
 	);
-	const genericType$identifier: Overlay.Routes<Table>['genericType$identifier'] = K.genericType$identifier(
+	const genericType$identifier: Overlay.Routes<Builders>['genericType$identifier'] = K.genericType$identifier(
 		$at('buildGenericType'),
 		$at('buildIdentifier')
 	);
-	const genericType$scopedTypeIdentifier: Overlay.Routes<Table>['genericType$scopedTypeIdentifier'] =
+	const genericType$scopedTypeIdentifier: Overlay.Routes<Builders>['genericType$scopedTypeIdentifier'] =
 		K.genericType$scopedTypeIdentifier($at('buildGenericType'), $at('buildScopedTypeIdentifier'));
-	const genericType: Overlay.Routes<Table>['genericType'] = Object.freeze(
+	const genericType: Overlay.Routes<Builders>['genericType'] = Object.freeze(
 		Object.assign(delegate($at('buildGenericType')), {
 			identifier: genericType$identifier,
 			scopedTypeIdentifier: genericType$scopedTypeIdentifier
 		} as const)
 	);
-	const recordPattern$identifier: Overlay.Routes<Table>['recordPattern$identifier'] = K.recordPattern$identifier(
+	const recordPattern$identifier: Overlay.Routes<Builders>['recordPattern$identifier'] = K.recordPattern$identifier(
 		$at('buildRecordPattern'),
 		$at('buildIdentifier')
 	);
-	const recordPattern$genericType: Overlay.Routes<Table>['recordPattern$genericType'] = K.recordPattern$genericType(
+	const recordPattern$genericType: Overlay.Routes<Builders>['recordPattern$genericType'] = K.recordPattern$genericType(
 		$at('buildRecordPattern'),
 		$at('buildGenericType')
 	);
-	const recordPattern$genericType$identifier: Overlay.Routes<Table>['recordPattern$genericType$identifier'] =
+	const recordPattern$genericType$identifier: Overlay.Routes<Builders>['recordPattern$genericType$identifier'] =
 		K.recordPattern$genericType$identifier($at('buildRecordPattern'), genericType.identifier);
-	const recordPattern$genericType$scopedTypeIdentifier: Overlay.Routes<Table>['recordPattern$genericType$scopedTypeIdentifier'] =
+	const recordPattern$genericType$scopedTypeIdentifier: Overlay.Routes<Builders>['recordPattern$genericType$scopedTypeIdentifier'] =
 		K.recordPattern$genericType$scopedTypeIdentifier($at('buildRecordPattern'), genericType.scopedTypeIdentifier);
-	const recordPattern: Overlay.Routes<Table>['recordPattern'] = Object.freeze(
+	const recordPattern: Overlay.Routes<Builders>['recordPattern'] = Object.freeze(
 		Object.assign(delegate($at('buildRecordPattern')), {
 			identifier: recordPattern$identifier,
 			genericType: Object.freeze(
@@ -352,28 +352,28 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const pattern$typePattern: Overlay.Routes<Table>['pattern$typePattern'] = K.pattern$typePattern(
+	const pattern$typePattern: Overlay.Routes<Builders>['pattern$typePattern'] = K.pattern$typePattern(
 		F.buildPattern,
 		$at('buildTypePattern')
 	);
-	const pattern$recordPattern: Overlay.Routes<Table>['pattern$recordPattern'] = K.pattern$recordPattern(
+	const pattern$recordPattern: Overlay.Routes<Builders>['pattern$recordPattern'] = K.pattern$recordPattern(
 		F.buildPattern,
 		$at('buildRecordPattern')
 	);
-	const pattern$typePattern$identifier: Overlay.Routes<Table>['pattern$typePattern$identifier'] =
+	const pattern$typePattern$identifier: Overlay.Routes<Builders>['pattern$typePattern$identifier'] =
 		K.pattern$typePattern$identifier(F.buildPattern, typePattern.identifier);
-	const pattern$recordPattern$identifier: Overlay.Routes<Table>['pattern$recordPattern$identifier'] =
+	const pattern$recordPattern$identifier: Overlay.Routes<Builders>['pattern$recordPattern$identifier'] =
 		K.pattern$recordPattern$identifier(F.buildPattern, recordPattern.identifier);
-	const pattern$recordPattern$genericType: Overlay.Routes<Table>['pattern$recordPattern$genericType'] =
+	const pattern$recordPattern$genericType: Overlay.Routes<Builders>['pattern$recordPattern$genericType'] =
 		K.pattern$recordPattern$genericType(F.buildPattern, recordPattern.genericType);
-	const pattern$recordPattern$genericType$identifier: Overlay.Routes<Table>['pattern$recordPattern$genericType$identifier'] =
+	const pattern$recordPattern$genericType$identifier: Overlay.Routes<Builders>['pattern$recordPattern$genericType$identifier'] =
 		K.pattern$recordPattern$genericType$identifier(F.buildPattern, recordPattern.genericType.identifier);
-	const pattern$recordPattern$genericType$scopedTypeIdentifier: Overlay.Routes<Table>['pattern$recordPattern$genericType$scopedTypeIdentifier'] =
+	const pattern$recordPattern$genericType$scopedTypeIdentifier: Overlay.Routes<Builders>['pattern$recordPattern$genericType$scopedTypeIdentifier'] =
 		K.pattern$recordPattern$genericType$scopedTypeIdentifier(
 			F.buildPattern,
 			recordPattern.genericType.scopedTypeIdentifier
 		);
-	const pattern: Overlay.Routes<Table>['pattern'] = Object.freeze(
+	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze(
 		Object.assign(delegate($at('buildPattern')), {
 			typePattern: Object.freeze(
 				Object.assign(pattern$typePattern, { identifier: pattern$typePattern$identifier } as const)
@@ -391,31 +391,29 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const switchLabel$arm: Overlay.Routes<Table>['switchLabel$arm'] = K.switchLabel$arm(
+	const switchLabel$arm: Overlay.Routes<Builders>['switchLabel$arm'] = K.switchLabel$arm(
 		F.buildSwitchLabel,
 		$at('buildSwitchLabelArm')
 	);
-	const switchLabel$default: Overlay.Routes<Table>['switchLabel$default'] = K.switchLabel$default(
+	const switchLabel$default: Overlay.Routes<Builders>['switchLabel$default'] = K.switchLabel$default(
 		$at('buildSwitchLabel'),
 		TSKindId.DefaultKeyword
 	);
-	const switchLabel: Overlay.Routes<Table>['switchLabel'] = Object.freeze(
+	const switchLabel: Overlay.Routes<Builders>['switchLabel'] = Object.freeze(
 		Object.assign(delegate($at('buildSwitchLabel')), { arm: switchLabel$arm, default: switchLabel$default } as const)
 	);
-	const recordPatternComponentArm$identifier: Overlay.Routes<Table>['recordPatternComponentArm$identifier'] =
+	const recordPatternComponentArm$identifier: Overlay.Routes<Builders>['recordPatternComponentArm$identifier'] =
 		K.recordPatternComponentArm$identifier($at('buildRecordPatternComponentArm'), $at('buildIdentifier'));
-	const recordPatternComponentArm: Overlay.Routes<Table>['recordPatternComponentArm'] = Object.freeze({
+	const recordPatternComponentArm: Overlay.Routes<Builders>['recordPatternComponentArm'] = Object.freeze({
 		identifier: recordPatternComponentArm$identifier
 	} as const);
-	const recordPatternComponent$underscorePattern: Overlay.Routes<Table>['recordPatternComponent$underscorePattern'] =
+	const recordPatternComponent$underscorePattern: Overlay.Routes<Builders>['recordPatternComponent$underscorePattern'] =
 		K.recordPatternComponent$underscorePattern($at('buildRecordPatternComponent'), TSKindId.UnderscorePattern);
-	const recordPatternComponent$arm: Overlay.Routes<Table>['recordPatternComponent$arm'] = K.recordPatternComponent$arm(
-		F.buildRecordPatternComponent,
-		$at('buildRecordPatternComponentArm')
-	);
-	const recordPatternComponent$arm$identifier: Overlay.Routes<Table>['recordPatternComponent$arm$identifier'] =
+	const recordPatternComponent$arm: Overlay.Routes<Builders>['recordPatternComponent$arm'] =
+		K.recordPatternComponent$arm(F.buildRecordPatternComponent, $at('buildRecordPatternComponentArm'));
+	const recordPatternComponent$arm$identifier: Overlay.Routes<Builders>['recordPatternComponent$arm$identifier'] =
 		K.recordPatternComponent$arm$identifier(F.buildRecordPatternComponent, recordPatternComponentArm.identifier);
-	const recordPatternComponent: Overlay.Routes<Table>['recordPatternComponent'] = Object.freeze(
+	const recordPatternComponent: Overlay.Routes<Builders>['recordPatternComponent'] = Object.freeze(
 		Object.assign(delegate($at('buildRecordPatternComponent')), {
 			underscorePattern: recordPatternComponent$underscorePattern,
 			arm: Object.freeze(
@@ -423,77 +421,80 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const resource$arm: Overlay.Routes<Table>['resource$arm'] = K.resource$arm(F.buildResource, $at('buildResourceArm'));
-	const resource$identifier: Overlay.Routes<Table>['resource$identifier'] = K.resource$identifier(
+	const resource$arm: Overlay.Routes<Builders>['resource$arm'] = K.resource$arm(
+		F.buildResource,
+		$at('buildResourceArm')
+	);
+	const resource$identifier: Overlay.Routes<Builders>['resource$identifier'] = K.resource$identifier(
 		F.buildResource,
 		$at('buildIdentifier')
 	);
-	const resource$fieldAccess: Overlay.Routes<Table>['resource$fieldAccess'] = K.resource$fieldAccess(
+	const resource$fieldAccess: Overlay.Routes<Builders>['resource$fieldAccess'] = K.resource$fieldAccess(
 		F.buildResource,
 		$at('buildFieldAccess')
 	);
-	const resource: Overlay.Routes<Table>['resource'] = Object.freeze(
+	const resource: Overlay.Routes<Builders>['resource'] = Object.freeze(
 		Object.assign(delegate($at('buildResource')), {
 			arm: resource$arm,
 			identifier: resource$identifier,
 			fieldAccess: resource$fieldAccess
 		} as const)
 	);
-	const forStatement$arm: Overlay.Routes<Table>['forStatement$arm'] = K.forStatement$arm(
+	const forStatement$arm: Overlay.Routes<Builders>['forStatement$arm'] = K.forStatement$arm(
 		$at('buildForStatement'),
 		$at('buildForStatementArm')
 	);
-	const forStatement: Overlay.Routes<Table>['forStatement'] = Object.freeze(
+	const forStatement: Overlay.Routes<Builders>['forStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildForStatement')), { arm: forStatement$arm } as const)
 	);
-	const packageDeclaration$identifier: Overlay.Routes<Table>['packageDeclaration$identifier'] =
+	const packageDeclaration$identifier: Overlay.Routes<Builders>['packageDeclaration$identifier'] =
 		K.packageDeclaration$identifier($at('buildPackageDeclaration'), $at('buildIdentifier'));
-	const packageDeclaration$scopedIdentifier: Overlay.Routes<Table>['packageDeclaration$scopedIdentifier'] =
+	const packageDeclaration$scopedIdentifier: Overlay.Routes<Builders>['packageDeclaration$scopedIdentifier'] =
 		K.packageDeclaration$scopedIdentifier($at('buildPackageDeclaration'), $at('buildScopedIdentifier'));
-	const packageDeclaration: Overlay.Routes<Table>['packageDeclaration'] = Object.freeze(
+	const packageDeclaration: Overlay.Routes<Builders>['packageDeclaration'] = Object.freeze(
 		Object.assign(delegate($at('buildPackageDeclaration')), {
 			identifier: packageDeclaration$identifier,
 			scopedIdentifier: packageDeclaration$scopedIdentifier
 		} as const)
 	);
-	const enumBody: Overlay.Routes<Table>['enumBody'] = $at('enumBody$seated');
-	const explicitConstructorInvocation$arm1: Overlay.Routes<Table>['explicitConstructorInvocation$arm1'] =
+	const enumBody: Overlay.Routes<Builders>['enumBody'] = $at('enumBody$seated');
+	const explicitConstructorInvocation$arm1: Overlay.Routes<Builders>['explicitConstructorInvocation$arm1'] =
 		K.explicitConstructorInvocation$arm1(
 			$at('buildExplicitConstructorInvocation'),
 			$at('buildExplicitConstructorInvocationArm1')
 		);
-	const explicitConstructorInvocation$arm2: Overlay.Routes<Table>['explicitConstructorInvocation$arm2'] =
+	const explicitConstructorInvocation$arm2: Overlay.Routes<Builders>['explicitConstructorInvocation$arm2'] =
 		K.explicitConstructorInvocation$arm2(
 			$at('buildExplicitConstructorInvocation'),
 			$at('buildExplicitConstructorInvocationArm2')
 		);
-	const explicitConstructorInvocation: Overlay.Routes<Table>['explicitConstructorInvocation'] = Object.freeze(
+	const explicitConstructorInvocation: Overlay.Routes<Builders>['explicitConstructorInvocation'] = Object.freeze(
 		Object.assign(delegate($at('buildExplicitConstructorInvocation')), {
 			arm1: explicitConstructorInvocation$arm1,
 			arm2: explicitConstructorInvocation$arm2
 		} as const)
 	);
-	const methodDeclaration: Overlay.Routes<Table>['methodDeclaration'] = $at('methodDeclaration$seated');
-	const formalParametersReceiver$receiverParameter: Overlay.Routes<Table>['formalParametersReceiver$receiverParameter'] =
+	const methodDeclaration: Overlay.Routes<Builders>['methodDeclaration'] = $at('methodDeclaration$seated');
+	const formalParametersReceiver$receiverParameter: Overlay.Routes<Builders>['formalParametersReceiver$receiverParameter'] =
 		K.formalParametersReceiver$receiverParameter(F.buildFormalParametersReceiver, $at('buildReceiverParameter'));
-	const formalParametersReceiver: Overlay.Routes<Table>['formalParametersReceiver'] = Object.freeze(
+	const formalParametersReceiver: Overlay.Routes<Builders>['formalParametersReceiver'] = Object.freeze(
 		Object.assign(delegate($at('buildFormalParametersReceiver')), {
 			receiverParameter: formalParametersReceiver$receiverParameter
 		} as const)
 	);
-	const decimalIntegerLiteral: Overlay.Routes<Table>['decimalIntegerLiteral'] = Object.freeze(
+	const decimalIntegerLiteral: Overlay.Routes<Builders>['decimalIntegerLiteral'] = Object.freeze(
 		Object.assign(delegate(F.buildDecimalIntegerLiteralArm2), {
 			arm1: F.buildDecimalIntegerLiteralArm1,
 			arm2: F.buildDecimalIntegerLiteralArm2
 		} as const)
 	);
-	const stringLiteral: Overlay.Routes<Table>['stringLiteral'] = Object.freeze(
+	const stringLiteral: Overlay.Routes<Builders>['stringLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildStringLiteralLine')), {
 			line: $at('buildStringLiteralLine'),
 			textBlock: $at('buildStringLiteralTextBlock')
 		} as const)
 	);
-	const escapeSequence: Overlay.Routes<Table>['escapeSequence'] = Object.freeze(
+	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
 		Object.assign(delegate(F.buildEscapeSequenceArm1), {
 			arm1: F.buildEscapeSequenceArm1,
 			arm2: F.buildEscapeSequenceArm2,
@@ -502,17 +503,17 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm5: F.buildEscapeSequenceArm5
 		} as const)
 	);
-	const updateExpression: Overlay.Routes<Table>['updateExpression'] = Object.freeze(
+	const updateExpression: Overlay.Routes<Builders>['updateExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildUpdateExpressionPostfix')), {
 			postfix: $at('buildUpdateExpressionPostfix'),
 			prefix: $at('buildUpdateExpressionPrefix')
 		} as const)
 	);
-	const tryStatement: Overlay.Routes<Table>['tryStatement'] = Object.freeze({
+	const tryStatement: Overlay.Routes<Builders>['tryStatement'] = Object.freeze({
 		catches: $at('buildTryStatementCatches'),
 		finally: $at('buildTryStatementFinally')
 	} as const);
-	const declaration: Overlay.Routes<Table>['declaration'] = Object.freeze({
+	const declaration: Overlay.Routes<Builders>['declaration'] = Object.freeze({
 		module: $at('buildModuleDeclaration'),
 		package: packageDeclaration,
 		import: $at('buildImportDeclaration'),
@@ -522,30 +523,30 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		annotationType: $at('buildAnnotationTypeDeclaration'),
 		enum: $at('buildEnumDeclaration')
 	} as const);
-	const moduleDirective: Overlay.Routes<Table>['moduleDirective'] = Object.freeze({
+	const moduleDirective: Overlay.Routes<Builders>['moduleDirective'] = Object.freeze({
 		requires: $at('buildRequiresModuleDirective'),
 		exports: $at('buildExportsModuleDirective'),
 		opens: $at('buildOpensModuleDirective'),
 		uses: $at('buildUsesModuleDirective'),
 		provides: $at('buildProvidesModuleDirective')
 	} as const);
-	const formalParameters: Overlay.Routes<Table>['formalParameters'] = Object.freeze({
+	const formalParameters: Overlay.Routes<Builders>['formalParameters'] = Object.freeze({
 		receiver: formalParametersReceiver,
 		list: $at('buildFormalParametersList')
 	} as const);
-	const decimalFloatingPointLiteralArm3: Overlay.Routes<Table>['decimalFloatingPointLiteralArm3'] = Object.freeze(
+	const decimalFloatingPointLiteralArm3: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm3'] = Object.freeze(
 		Object.assign(delegate($at('buildDecimalFloatingPointLiteralArm3Arm1')), {
 			arm1: $at('buildDecimalFloatingPointLiteralArm3Arm1'),
 			arm2: $at('buildDecimalFloatingPointLiteralArm3Arm2')
 		} as const)
 	);
-	const decimalFloatingPointLiteralArm4: Overlay.Routes<Table>['decimalFloatingPointLiteralArm4'] = Object.freeze(
+	const decimalFloatingPointLiteralArm4: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm4'] = Object.freeze(
 		Object.assign(delegate(F.buildDecimalFloatingPointLiteralArm4Arm1), {
 			arm1: F.buildDecimalFloatingPointLiteralArm4Arm1,
 			arm2: F.buildDecimalFloatingPointLiteralArm4Arm2
 		} as const)
 	);
-	const literal: Overlay.Routes<Table>['literal'] = Object.freeze({
+	const literal: Overlay.Routes<Builders>['literal'] = Object.freeze({
 		decimalInteger: decimalIntegerLiteral,
 		hexInteger: F.buildHexIntegerLiteral,
 		octalInteger: $at('buildOctalIntegerLiteral'),
@@ -558,80 +559,78 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		string: stringLiteral,
 		null: F.buildNullLiteral
 	} as const);
-	const methodReference$annotated: Overlay.Routes<Table>['methodReference$annotated'] = K.methodReference$annotated(
+	const methodReference$annotated: Overlay.Routes<Builders>['methodReference$annotated'] = K.methodReference$annotated(
 		$at('buildMethodReference'),
 		$at('buildAnnotatedType')
 	);
-	const methodReference$class: Overlay.Routes<Table>['methodReference$class'] = K.methodReference$class(
+	const methodReference$class: Overlay.Routes<Builders>['methodReference$class'] = K.methodReference$class(
 		$at('buildMethodReference'),
 		$at('buildClassLiteral')
 	);
-	const methodReference$this: Overlay.Routes<Table>['methodReference$this'] = K.methodReference$this(
+	const methodReference$this: Overlay.Routes<Builders>['methodReference$this'] = K.methodReference$this(
 		$at('buildMethodReference'),
 		TSKindId.This
 	);
-	const methodReference$qualifiedThis: Overlay.Routes<Table>['methodReference$qualifiedThis'] =
+	const methodReference$qualifiedThis: Overlay.Routes<Builders>['methodReference$qualifiedThis'] =
 		K.methodReference$qualifiedThis($at('buildMethodReference'), $at('buildQualifiedThis'));
-	const methodReference$identifier: Overlay.Routes<Table>['methodReference$identifier'] = K.methodReference$identifier(
-		$at('buildMethodReference'),
-		$at('buildIdentifier')
-	);
-	const methodReference$parenthesized: Overlay.Routes<Table>['methodReference$parenthesized'] =
+	const methodReference$identifier: Overlay.Routes<Builders>['methodReference$identifier'] =
+		K.methodReference$identifier($at('buildMethodReference'), $at('buildIdentifier'));
+	const methodReference$parenthesized: Overlay.Routes<Builders>['methodReference$parenthesized'] =
 		K.methodReference$parenthesized($at('buildMethodReference'), $at('buildParenthesizedExpression'));
-	const methodReference$objectCreation: Overlay.Routes<Table>['methodReference$objectCreation'] =
+	const methodReference$objectCreation: Overlay.Routes<Builders>['methodReference$objectCreation'] =
 		K.methodReference$objectCreation($at('buildMethodReference'), $at('buildObjectCreationExpression'));
-	const methodReference$fieldAccess: Overlay.Routes<Table>['methodReference$fieldAccess'] =
+	const methodReference$fieldAccess: Overlay.Routes<Builders>['methodReference$fieldAccess'] =
 		K.methodReference$fieldAccess($at('buildMethodReference'), $at('buildFieldAccess'));
-	const methodReference$arrayAccess: Overlay.Routes<Table>['methodReference$arrayAccess'] =
+	const methodReference$arrayAccess: Overlay.Routes<Builders>['methodReference$arrayAccess'] =
 		K.methodReference$arrayAccess($at('buildMethodReference'), $at('buildArrayAccess'));
-	const methodReference$methodInvocation: Overlay.Routes<Table>['methodReference$methodInvocation'] =
+	const methodReference$methodInvocation: Overlay.Routes<Builders>['methodReference$methodInvocation'] =
 		K.methodReference$methodInvocation($at('buildMethodReference'), $at('buildMethodInvocation'));
-	const methodReference$methodReference: Overlay.Routes<Table>['methodReference$methodReference'] =
+	const methodReference$methodReference: Overlay.Routes<Builders>['methodReference$methodReference'] =
 		K.methodReference$methodReference($at('buildMethodReference'), $at('buildMethodReference'));
-	const methodReference$arrayCreation: Overlay.Routes<Table>['methodReference$arrayCreation'] =
+	const methodReference$arrayCreation: Overlay.Routes<Builders>['methodReference$arrayCreation'] =
 		K.methodReference$arrayCreation($at('buildMethodReference'), $at('buildArrayCreationExpression'));
-	const methodReference$template: Overlay.Routes<Table>['methodReference$template'] = K.methodReference$template(
+	const methodReference$template: Overlay.Routes<Builders>['methodReference$template'] = K.methodReference$template(
 		$at('buildMethodReference'),
 		$at('buildTemplateExpression')
 	);
-	const methodReference$super: Overlay.Routes<Table>['methodReference$super'] = K.methodReference$super(
+	const methodReference$super: Overlay.Routes<Builders>['methodReference$super'] = K.methodReference$super(
 		$at('buildMethodReference'),
 		TSKindId.Super
 	);
-	const methodReference$qualifiedSuper: Overlay.Routes<Table>['methodReference$qualifiedSuper'] =
+	const methodReference$qualifiedSuper: Overlay.Routes<Builders>['methodReference$qualifiedSuper'] =
 		K.methodReference$qualifiedSuper($at('buildMethodReference'), $at('buildQualifiedSuper'));
-	const methodReference$literal$decimalInteger: Overlay.Routes<Table>['methodReference$literal$decimalInteger'] =
+	const methodReference$literal$decimalInteger: Overlay.Routes<Builders>['methodReference$literal$decimalInteger'] =
 		K.methodReference$literal$decimalInteger($at('buildMethodReference'), literal.decimalInteger);
-	const methodReference$literal$hexInteger: Overlay.Routes<Table>['methodReference$literal$hexInteger'] =
+	const methodReference$literal$hexInteger: Overlay.Routes<Builders>['methodReference$literal$hexInteger'] =
 		K.methodReference$literal$hexInteger($at('buildMethodReference'), $at('buildHexIntegerLiteral'));
-	const methodReference$literal$octalInteger: Overlay.Routes<Table>['methodReference$literal$octalInteger'] =
+	const methodReference$literal$octalInteger: Overlay.Routes<Builders>['methodReference$literal$octalInteger'] =
 		K.methodReference$literal$octalInteger($at('buildMethodReference'), literal.octalInteger);
-	const methodReference$literal$binaryInteger: Overlay.Routes<Table>['methodReference$literal$binaryInteger'] =
+	const methodReference$literal$binaryInteger: Overlay.Routes<Builders>['methodReference$literal$binaryInteger'] =
 		K.methodReference$literal$binaryInteger($at('buildMethodReference'), literal.binaryInteger);
-	const methodReference$literal$decimalFloatingPoint: Overlay.Routes<Table>['methodReference$literal$decimalFloatingPoint'] =
+	const methodReference$literal$decimalFloatingPoint: Overlay.Routes<Builders>['methodReference$literal$decimalFloatingPoint'] =
 		K.methodReference$literal$decimalFloatingPoint($at('buildMethodReference'), literal.decimalFloatingPoint);
-	const methodReference$literal$hexFloatingPoint: Overlay.Routes<Table>['methodReference$literal$hexFloatingPoint'] =
+	const methodReference$literal$hexFloatingPoint: Overlay.Routes<Builders>['methodReference$literal$hexFloatingPoint'] =
 		K.methodReference$literal$hexFloatingPoint($at('buildMethodReference'), literal.hexFloatingPoint);
-	const methodReference$literal$character: Overlay.Routes<Table>['methodReference$literal$character'] =
+	const methodReference$literal$character: Overlay.Routes<Builders>['methodReference$literal$character'] =
 		K.methodReference$literal$character($at('buildMethodReference'), F.buildCharacterLiteral);
-	const methodReference$literal$string: Overlay.Routes<Table>['methodReference$literal$string'] =
+	const methodReference$literal$string: Overlay.Routes<Builders>['methodReference$literal$string'] =
 		K.methodReference$literal$string($at('buildMethodReference'), literal.string);
-	const methodReference$class$voidType: Overlay.Routes<Table>['methodReference$class$voidType'] =
+	const methodReference$class$voidType: Overlay.Routes<Builders>['methodReference$class$voidType'] =
 		K.methodReference$class$voidType($at('buildMethodReference'), classLiteral.voidType);
-	const methodReference$objectCreation$unqualifiedObjectCreationExpression: Overlay.Routes<Table>['methodReference$objectCreation$unqualifiedObjectCreationExpression'] =
+	const methodReference$objectCreation$unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['methodReference$objectCreation$unqualifiedObjectCreationExpression'] =
 		K.methodReference$objectCreation$unqualifiedObjectCreationExpression(
 			$at('buildMethodReference'),
 			objectCreationExpression.unqualifiedObjectCreationExpression
 		);
-	const methodReference$objectCreation$arm: Overlay.Routes<Table>['methodReference$objectCreation$arm'] =
+	const methodReference$objectCreation$arm: Overlay.Routes<Builders>['methodReference$objectCreation$arm'] =
 		K.methodReference$objectCreation$arm($at('buildMethodReference'), objectCreationExpression.arm);
-	const methodReference$methodInvocation$arm: Overlay.Routes<Table>['methodReference$methodInvocation$arm'] =
+	const methodReference$methodInvocation$arm: Overlay.Routes<Builders>['methodReference$methodInvocation$arm'] =
 		K.methodReference$methodInvocation$arm($at('buildMethodReference'), methodInvocation.arm);
-	const methodReference$arrayCreation$arm1: Overlay.Routes<Table>['methodReference$arrayCreation$arm1'] =
+	const methodReference$arrayCreation$arm1: Overlay.Routes<Builders>['methodReference$arrayCreation$arm1'] =
 		K.methodReference$arrayCreation$arm1($at('buildMethodReference'), arrayCreationExpression.arm1);
-	const methodReference$arrayCreation$arm2: Overlay.Routes<Table>['methodReference$arrayCreation$arm2'] =
+	const methodReference$arrayCreation$arm2: Overlay.Routes<Builders>['methodReference$arrayCreation$arm2'] =
 		K.methodReference$arrayCreation$arm2($at('buildMethodReference'), arrayCreationExpression.arm2);
-	const methodReference: Overlay.Routes<Table>['methodReference'] = Object.freeze(
+	const methodReference: Overlay.Routes<Builders>['methodReference'] = Object.freeze(
 		Object.assign(delegate($at('buildMethodReference')), {
 			annotated: methodReference$annotated,
 			literal: Object.freeze({
@@ -672,7 +671,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			qualifiedSuper: methodReference$qualifiedSuper
 		} as const)
 	);
-	const primaryExpression: Overlay.Routes<Table>['primaryExpression'] = Object.freeze({
+	const primaryExpression: Overlay.Routes<Builders>['primaryExpression'] = Object.freeze({
 		literal: literal,
 		class: classLiteral,
 		this: F.buildThis,
@@ -687,77 +686,73 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		arrayCreation: arrayCreationExpression,
 		template: $at('buildTemplateExpression')
 	} as const);
-	const assertStatement$arm: Overlay.Routes<Table>['assertStatement$arm'] = K.assertStatement$arm(
+	const assertStatement$arm: Overlay.Routes<Builders>['assertStatement$arm'] = K.assertStatement$arm(
 		F.buildAssertStatement,
 		$at('buildAssertStatementArm')
 	);
-	const assertStatement$assignment: Overlay.Routes<Table>['assertStatement$assignment'] = K.assertStatement$assignment(
-		F.buildAssertStatement,
-		$at('buildAssignmentExpression')
-	);
-	const assertStatement$binary: Overlay.Routes<Table>['assertStatement$binary'] = K.assertStatement$binary(
+	const assertStatement$assignment: Overlay.Routes<Builders>['assertStatement$assignment'] =
+		K.assertStatement$assignment(F.buildAssertStatement, $at('buildAssignmentExpression'));
+	const assertStatement$binary: Overlay.Routes<Builders>['assertStatement$binary'] = K.assertStatement$binary(
 		F.buildAssertStatement,
 		$at('buildBinaryExpression')
 	);
-	const assertStatement$instanceof: Overlay.Routes<Table>['assertStatement$instanceof'] = K.assertStatement$instanceof(
-		F.buildAssertStatement,
-		$at('buildInstanceofExpression')
-	);
-	const assertStatement$lambda: Overlay.Routes<Table>['assertStatement$lambda'] = K.assertStatement$lambda(
+	const assertStatement$instanceof: Overlay.Routes<Builders>['assertStatement$instanceof'] =
+		K.assertStatement$instanceof(F.buildAssertStatement, $at('buildInstanceofExpression'));
+	const assertStatement$lambda: Overlay.Routes<Builders>['assertStatement$lambda'] = K.assertStatement$lambda(
 		F.buildAssertStatement,
 		$at('buildLambdaExpression')
 	);
-	const assertStatement$ternary: Overlay.Routes<Table>['assertStatement$ternary'] = K.assertStatement$ternary(
+	const assertStatement$ternary: Overlay.Routes<Builders>['assertStatement$ternary'] = K.assertStatement$ternary(
 		F.buildAssertStatement,
 		$at('buildTernaryExpression')
 	);
-	const assertStatement$update: Overlay.Routes<Table>['assertStatement$update'] = K.assertStatement$update(
+	const assertStatement$update: Overlay.Routes<Builders>['assertStatement$update'] = K.assertStatement$update(
 		F.buildAssertStatement,
 		updateExpression
 	);
-	const assertStatement$unary: Overlay.Routes<Table>['assertStatement$unary'] = K.assertStatement$unary(
+	const assertStatement$unary: Overlay.Routes<Builders>['assertStatement$unary'] = K.assertStatement$unary(
 		F.buildAssertStatement,
 		$at('buildUnaryExpression')
 	);
-	const assertStatement$cast: Overlay.Routes<Table>['assertStatement$cast'] = K.assertStatement$cast(
+	const assertStatement$cast: Overlay.Routes<Builders>['assertStatement$cast'] = K.assertStatement$cast(
 		F.buildAssertStatement,
 		castExpression
 	);
-	const assertStatement$switch: Overlay.Routes<Table>['assertStatement$switch'] = K.assertStatement$switch(
+	const assertStatement$switch: Overlay.Routes<Builders>['assertStatement$switch'] = K.assertStatement$switch(
 		F.buildAssertStatement,
 		$at('buildSwitchExpression')
 	);
-	const assertStatement$update$postfix: Overlay.Routes<Table>['assertStatement$update$postfix'] =
+	const assertStatement$update$postfix: Overlay.Routes<Builders>['assertStatement$update$postfix'] =
 		K.assertStatement$update$postfix(F.buildAssertStatement, updateExpression.postfix);
-	const assertStatement$update$prefix: Overlay.Routes<Table>['assertStatement$update$prefix'] =
+	const assertStatement$update$prefix: Overlay.Routes<Builders>['assertStatement$update$prefix'] =
 		K.assertStatement$update$prefix(F.buildAssertStatement, updateExpression.prefix);
-	const assertStatement$primary$class: Overlay.Routes<Table>['assertStatement$primary$class'] =
+	const assertStatement$primary$class: Overlay.Routes<Builders>['assertStatement$primary$class'] =
 		K.assertStatement$primary$class(F.buildAssertStatement, primaryExpression.class);
-	const assertStatement$primary$qualifiedThis: Overlay.Routes<Table>['assertStatement$primary$qualifiedThis'] =
+	const assertStatement$primary$qualifiedThis: Overlay.Routes<Builders>['assertStatement$primary$qualifiedThis'] =
 		K.assertStatement$primary$qualifiedThis(F.buildAssertStatement, primaryExpression.qualifiedThis);
-	const assertStatement$primary$identifier: Overlay.Routes<Table>['assertStatement$primary$identifier'] =
+	const assertStatement$primary$identifier: Overlay.Routes<Builders>['assertStatement$primary$identifier'] =
 		K.assertStatement$primary$identifier(F.buildAssertStatement, $at('buildIdentifier'));
-	const assertStatement$primary$parenthesized: Overlay.Routes<Table>['assertStatement$primary$parenthesized'] =
+	const assertStatement$primary$parenthesized: Overlay.Routes<Builders>['assertStatement$primary$parenthesized'] =
 		K.assertStatement$primary$parenthesized(F.buildAssertStatement, primaryExpression.parenthesized);
-	const assertStatement$primary$objectCreation: Overlay.Routes<Table>['assertStatement$primary$objectCreation'] =
+	const assertStatement$primary$objectCreation: Overlay.Routes<Builders>['assertStatement$primary$objectCreation'] =
 		K.assertStatement$primary$objectCreation(F.buildAssertStatement, primaryExpression.objectCreation);
-	const assertStatement$primary$fieldAccess: Overlay.Routes<Table>['assertStatement$primary$fieldAccess'] =
+	const assertStatement$primary$fieldAccess: Overlay.Routes<Builders>['assertStatement$primary$fieldAccess'] =
 		K.assertStatement$primary$fieldAccess(F.buildAssertStatement, primaryExpression.fieldAccess);
-	const assertStatement$primary$arrayAccess: Overlay.Routes<Table>['assertStatement$primary$arrayAccess'] =
+	const assertStatement$primary$arrayAccess: Overlay.Routes<Builders>['assertStatement$primary$arrayAccess'] =
 		K.assertStatement$primary$arrayAccess(F.buildAssertStatement, primaryExpression.arrayAccess);
-	const assertStatement$primary$methodInvocation: Overlay.Routes<Table>['assertStatement$primary$methodInvocation'] =
+	const assertStatement$primary$methodInvocation: Overlay.Routes<Builders>['assertStatement$primary$methodInvocation'] =
 		K.assertStatement$primary$methodInvocation(F.buildAssertStatement, primaryExpression.methodInvocation);
-	const assertStatement$primary$methodReference: Overlay.Routes<Table>['assertStatement$primary$methodReference'] =
+	const assertStatement$primary$methodReference: Overlay.Routes<Builders>['assertStatement$primary$methodReference'] =
 		K.assertStatement$primary$methodReference(F.buildAssertStatement, primaryExpression.methodReference);
-	const assertStatement$primary$arrayCreation: Overlay.Routes<Table>['assertStatement$primary$arrayCreation'] =
+	const assertStatement$primary$arrayCreation: Overlay.Routes<Builders>['assertStatement$primary$arrayCreation'] =
 		K.assertStatement$primary$arrayCreation(F.buildAssertStatement, primaryExpression.arrayCreation);
-	const assertStatement$primary$template: Overlay.Routes<Table>['assertStatement$primary$template'] =
+	const assertStatement$primary$template: Overlay.Routes<Builders>['assertStatement$primary$template'] =
 		K.assertStatement$primary$template(F.buildAssertStatement, primaryExpression.template);
-	const assertStatement$cast$arm: Overlay.Routes<Table>['assertStatement$cast$arm'] = K.assertStatement$cast$arm(
+	const assertStatement$cast$arm: Overlay.Routes<Builders>['assertStatement$cast$arm'] = K.assertStatement$cast$arm(
 		F.buildAssertStatement,
 		castExpression.arm
 	);
-	const assertStatement: Overlay.Routes<Table>['assertStatement'] = Object.freeze(
+	const assertStatement: Overlay.Routes<Builders>['assertStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildAssertStatement')), {
 			arm: assertStatement$arm,
 			assignment: assertStatement$assignment,
@@ -790,7 +785,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			switch: assertStatement$switch
 		} as const)
 	);
-	const statement: Overlay.Routes<Table>['statement'] = Object.freeze({
+	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze({
 		declaration: declaration,
 		expression: $at('buildExpressionStatement'),
 		labeled: $at('buildLabeledStatement'),
@@ -813,7 +808,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		try: tryStatement,
 		tryWithResources: $at('buildTryWithResourcesStatement')
 	} as const);
-	const expression: Overlay.Routes<Table>['expression'] = Object.freeze({
+	const expression: Overlay.Routes<Builders>['expression'] = Object.freeze({
 		assignment: $at('buildAssignmentExpression'),
 		binary: $at('buildBinaryExpression'),
 		instanceof: $at('buildInstanceofExpression'),

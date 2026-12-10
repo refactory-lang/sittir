@@ -1,7 +1,7 @@
 /**
  * Type-level pin: a leaf that is its own text takes its content, or its text
  * spelled in full with the affix toggle off. The spelled form is typed by
- * the kind's affixes, a built node is not text, and the strict table holds
+ * the kind's affixes, a built node is not text, and the strict builder namespace holds
  * the same builder.
  *
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.

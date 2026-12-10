@@ -3,343 +3,356 @@ import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { isGroupConfig } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
-import type * as LooseTable from '../loose.js';
-import type * as StrictTable from '../strict.js';
+import type * as LooseBuilders from '../loose.js';
+import type * as StrictBuilders from '../strict.js';
 
-export type AnyTable = typeof LooseTable | typeof StrictTable;
+export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
-export interface Routes<Table extends AnyTable> {
-	readonly lookaheadAssertion$eq: <const V extends OmitEach<ArgsOf<Table['buildLookaheadAssertion']>[0], 'operator'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildLookaheadAssertion']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildLookaheadAssertion']>
-	) => ReturnType<Table['buildLookaheadAssertion']>;
-	readonly lookaheadAssertion$bang: <const V extends OmitEach<ArgsOf<Table['buildLookaheadAssertion']>[0], 'operator'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildLookaheadAssertion']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildLookaheadAssertion']>
-	) => ReturnType<Table['buildLookaheadAssertion']>;
-	readonly lookaheadAssertion: Table['buildLookaheadAssertion'] & {
-		readonly eq: Overlay.Routes<Table>['lookaheadAssertion$eq'];
-		readonly bang: Overlay.Routes<Table>['lookaheadAssertion$bang'];
-	};
-	readonly lookbehindAssertion$eq: <const V extends OmitEach<ArgsOf<Table['buildLookbehindAssertion']>[0], 'operator'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildLookbehindAssertion']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildLookbehindAssertion']>
-	) => ReturnType<Table['buildLookbehindAssertion']>;
-	readonly lookbehindAssertion$bang: <
-		const V extends OmitEach<ArgsOf<Table['buildLookbehindAssertion']>[0], 'operator'>
+export interface Routes<Builders extends AnyBuilders> {
+	readonly lookaheadAssertion$eq: <
+		const V extends OmitEach<ArgsOf<Builders['buildLookaheadAssertion']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildLookbehindAssertion']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildLookbehindAssertion']>
-	) => ReturnType<Table['buildLookbehindAssertion']>;
-	readonly lookbehindAssertion: Table['buildLookbehindAssertion'] & {
-		readonly eq: Overlay.Routes<Table>['lookbehindAssertion$eq'];
-		readonly bang: Overlay.Routes<Table>['lookbehindAssertion$bang'];
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildLookaheadAssertion']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildLookaheadAssertion']>
+	) => ReturnType<Builders['buildLookaheadAssertion']>;
+	readonly lookaheadAssertion$bang: <
+		const V extends OmitEach<ArgsOf<Builders['buildLookaheadAssertion']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildLookaheadAssertion']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildLookaheadAssertion']>
+	) => ReturnType<Builders['buildLookaheadAssertion']>;
+	readonly lookaheadAssertion: Builders['buildLookaheadAssertion'] & {
+		readonly eq: Overlay.Routes<Builders>['lookaheadAssertion$eq'];
+		readonly bang: Overlay.Routes<Builders>['lookaheadAssertion$bang'];
+	};
+	readonly lookbehindAssertion$eq: <
+		const V extends OmitEach<ArgsOf<Builders['buildLookbehindAssertion']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildLookbehindAssertion']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildLookbehindAssertion']>
+	) => ReturnType<Builders['buildLookbehindAssertion']>;
+	readonly lookbehindAssertion$bang: <
+		const V extends OmitEach<ArgsOf<Builders['buildLookbehindAssertion']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildLookbehindAssertion']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildLookbehindAssertion']>
+	) => ReturnType<Builders['buildLookbehindAssertion']>;
+	readonly lookbehindAssertion: Builders['buildLookbehindAssertion'] & {
+		readonly eq: Overlay.Routes<Builders>['lookbehindAssertion$eq'];
+		readonly bang: Overlay.Routes<Builders>['lookbehindAssertion$bang'];
 	};
 	readonly lookaroundAssertion$lookaheadAssertion: Seat<
-		ArgsOf<Table['buildLookaheadAssertion']>,
+		ArgsOf<Builders['buildLookaheadAssertion']>,
 		ReturnType<typeof F.buildLookaroundAssertion>
 	>;
 	readonly lookaroundAssertion$lookbehindAssertion: Seat<
-		ArgsOf<Table['buildLookbehindAssertion']>,
+		ArgsOf<Builders['buildLookbehindAssertion']>,
 		ReturnType<typeof F.buildLookaroundAssertion>
 	>;
 	readonly lookaroundAssertion$lookaheadAssertion$eq: Seat<
-		ArgsOf<Overlay.Routes<Table>['lookaheadAssertion$eq']>,
+		ArgsOf<Overlay.Routes<Builders>['lookaheadAssertion$eq']>,
 		ReturnType<typeof F.buildLookaroundAssertion>
 	>;
 	readonly lookaroundAssertion$lookaheadAssertion$bang: Seat<
-		ArgsOf<Overlay.Routes<Table>['lookaheadAssertion$bang']>,
+		ArgsOf<Overlay.Routes<Builders>['lookaheadAssertion$bang']>,
 		ReturnType<typeof F.buildLookaroundAssertion>
 	>;
 	readonly lookaroundAssertion$lookbehindAssertion$eq: Seat<
-		ArgsOf<Overlay.Routes<Table>['lookbehindAssertion$eq']>,
+		ArgsOf<Overlay.Routes<Builders>['lookbehindAssertion$eq']>,
 		ReturnType<typeof F.buildLookaroundAssertion>
 	>;
 	readonly lookaroundAssertion$lookbehindAssertion$bang: Seat<
-		ArgsOf<Overlay.Routes<Table>['lookbehindAssertion$bang']>,
+		ArgsOf<Overlay.Routes<Builders>['lookbehindAssertion$bang']>,
 		ReturnType<typeof F.buildLookaroundAssertion>
 	>;
-	readonly lookaroundAssertion: Table['buildLookaroundAssertion'] & {
-		readonly lookaheadAssertion: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion'] & {
-			readonly eq: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$eq'];
-			readonly bang: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$bang'];
+	readonly lookaroundAssertion: Builders['buildLookaroundAssertion'] & {
+		readonly lookaheadAssertion: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion'] & {
+			readonly eq: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$eq'];
+			readonly bang: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$bang'];
 		};
-		readonly lookbehindAssertion: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion'] & {
-			readonly eq: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$eq'];
-			readonly bang: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$bang'];
+		readonly lookbehindAssertion: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion'] & {
+			readonly eq: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$eq'];
+			readonly bang: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$bang'];
 		};
 	};
 	readonly characterClassEscape$arm: Seat<
-		ArgsOf<Table['buildCharacterClassEscapeArm']>,
+		ArgsOf<Builders['buildCharacterClassEscapeArm']>,
 		ReturnType<typeof F.buildCharacterClassEscape>
 	>;
 	readonly characterClassEscape$unicodeCharacterEscape: Seat<
-		ArgsOf<Table['buildUnicodeCharacterEscape']>,
+		ArgsOf<Builders['buildUnicodeCharacterEscape']>,
 		ReturnType<typeof F.buildCharacterClassEscape>
 	>;
-	readonly characterClassEscape: Table['buildCharacterClassEscape'] & {
-		readonly arm: Overlay.Routes<Table>['characterClassEscape$arm'];
-		readonly unicodeCharacterEscape: Overlay.Routes<Table>['characterClassEscape$unicodeCharacterEscape'];
+	readonly characterClassEscape: Builders['buildCharacterClassEscape'] & {
+		readonly arm: Overlay.Routes<Builders>['characterClassEscape$arm'];
+		readonly unicodeCharacterEscape: Overlay.Routes<Builders>['characterClassEscape$unicodeCharacterEscape'];
 	};
 	readonly namedCapturingGroup$lparenQmarkLt: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedCapturingGroup']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildNamedCapturingGroup']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildNamedCapturingGroup']>
-	) => ReturnType<Table['buildNamedCapturingGroup']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildNamedCapturingGroup']>
+	) => ReturnType<Builders['buildNamedCapturingGroup']>;
 	readonly namedCapturingGroup$lparenQmarkPLt: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedCapturingGroup']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildNamedCapturingGroup']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildNamedCapturingGroup']>
-	) => ReturnType<Table['buildNamedCapturingGroup']>;
-	readonly namedCapturingGroup: Table['buildNamedCapturingGroup'] & {
-		readonly lparenQmarkLt: Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkLt'];
-		readonly lparenQmarkPLt: Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkPLt'];
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedCapturingGroup']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildNamedCapturingGroup']>
+	) => ReturnType<Builders['buildNamedCapturingGroup']>;
+	readonly namedCapturingGroup: Builders['buildNamedCapturingGroup'] & {
+		readonly lparenQmarkLt: Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkLt'];
+		readonly lparenQmarkPLt: Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkPLt'];
 	};
-	readonly termGroup$startAssertion: <const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
-	readonly termGroup$endAssertion: <const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
-	readonly termGroup$boundaryAssertion: <const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
-	readonly termGroup$nonBoundaryAssertion: <const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+	readonly termGroup$startAssertion: <const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
+	readonly termGroup$endAssertion: <const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
+	readonly termGroup$boundaryAssertion: <const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
+	readonly termGroup$nonBoundaryAssertion: <const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$lookaroundAssertion: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildLookaroundAssertion']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildLookaroundAssertion']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Table['buildLookaroundAssertion']>[0];
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildLookaroundAssertion']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$patternCharacter: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildPatternCharacter']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildPatternCharacter']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & { content: ArgsOf<Table['buildPatternCharacter']> }
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildPatternCharacter']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$characterClass: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildCharacterClass']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildCharacterClass']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ConfigObject<ArgsOf<Table['buildCharacterClass']>[0]>
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildCharacterClass']>[0]>
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$posixCharacterClass: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildPosixCharacterClass']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildPosixCharacterClass']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Table['buildPosixCharacterClass']>[0];
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildPosixCharacterClass']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
-	readonly termGroup$anyCharacter: <const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
+	readonly termGroup$anyCharacter: <const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$decimalEscape: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildDecimalEscape']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildDecimalEscape']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & { content: ArgsOf<Table['buildDecimalEscape']> }
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & { content: ArgsOf<Builders['buildDecimalEscape']> }
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$characterClassEscape: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildCharacterClassEscape']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildCharacterClassEscape']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Table['buildCharacterClassEscape']>[0];
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildCharacterClassEscape']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$controlEscape: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildControlEscape']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildControlEscape']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & { content: ArgsOf<Table['buildControlEscape']> }
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & { content: ArgsOf<Builders['buildControlEscape']> }
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$controlLetterEscape: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildControlLetterEscape']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildControlLetterEscape']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & { content: ArgsOf<Table['buildControlLetterEscape']> }
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildControlLetterEscape']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$identityEscape: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
 			content: ArgsOf<typeof F.buildIdentityEscape>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & { content: ArgsOf<typeof F.buildIdentityEscape>[0] }
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<typeof F.buildIdentityEscape>[0];
+				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$backreferenceEscape: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildBackreferenceEscape']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildBackreferenceEscape']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Table['buildBackreferenceEscape']>[0];
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildBackreferenceEscape']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$namedGroupBackreference: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildNamedGroupBackreference']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildNamedGroupBackreference']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Table['buildNamedGroupBackreference']>[0];
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildNamedGroupBackreference']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$anonymousCapturingGroup: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildAnonymousCapturingGroup']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildAnonymousCapturingGroup']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Table['buildAnonymousCapturingGroup']>[0];
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildAnonymousCapturingGroup']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$namedCapturingGroup: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildNamedCapturingGroup']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildNamedCapturingGroup']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildNamedCapturingGroup']>[0]>
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildNamedCapturingGroup']>[0]>
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$nonCapturingGroup: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Table['buildNonCapturingGroup']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildNonCapturingGroup']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Table['buildNonCapturingGroup']>[0];
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildNonCapturingGroup']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$enable: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildInlineFlagsGroupEnable']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildInlineFlagsGroupEnable']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildInlineFlagsGroupEnable']>[0]>
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildInlineFlagsGroupEnable']>[0]>
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$toggle: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildInlineFlagsGroupToggle']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildInlineFlagsGroupToggle']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildInlineFlagsGroupToggle']>[0]>
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildInlineFlagsGroupToggle']>[0]>
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$disable: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildInlineFlagsGroupDisable']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildInlineFlagsGroupDisable']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildInlineFlagsGroupDisable']>[0]>
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildInlineFlagsGroupDisable']>[0]>
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$lookaroundAssertion$lookaheadAssertion: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
 			content: ArgsOf<
-				Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion'] & {
-					readonly eq: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$eq'];
-					readonly bang: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$bang'];
+				Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion'] & {
+					readonly eq: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$eq'];
+					readonly bang: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$bang'];
 				}
 			>;
 		}
@@ -347,23 +360,23 @@ export interface Routes<Table extends AnyTable> {
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
 					content: ArgsOf<
-						Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion'] & {
-							readonly eq: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$eq'];
-							readonly bang: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$bang'];
+						Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion'] & {
+							readonly eq: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$eq'];
+							readonly bang: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$bang'];
 						}
 					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$lookaroundAssertion$lookbehindAssertion: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
 			content: ArgsOf<
-				Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion'] & {
-					readonly eq: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$eq'];
-					readonly bang: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$bang'];
+				Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion'] & {
+					readonly eq: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$eq'];
+					readonly bang: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$bang'];
 				}
 			>;
 		}
@@ -371,247 +384,247 @@ export interface Routes<Table extends AnyTable> {
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
 					content: ArgsOf<
-						Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion'] & {
-							readonly eq: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$eq'];
-							readonly bang: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$bang'];
+						Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion'] & {
+							readonly eq: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$eq'];
+							readonly bang: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$bang'];
 						}
 					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$lookaroundAssertion$lookaheadAssertion$eq: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$eq']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$eq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$eq']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$eq']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$lookaroundAssertion$lookaheadAssertion$bang: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$bang']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$bang']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$bang']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$bang']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$lookaroundAssertion$lookbehindAssertion$eq: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$eq']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$eq']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$eq']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$eq']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$lookaroundAssertion$lookbehindAssertion$bang: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$bang']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$bang']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$bang']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$bang']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$characterClassEscape$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['characterClassEscape$arm']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['characterClassEscape$arm']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['characterClassEscape$arm']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['characterClassEscape$arm']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$characterClassEscape$unicodeCharacterEscape: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['characterClassEscape$unicodeCharacterEscape']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['characterClassEscape$unicodeCharacterEscape']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['characterClassEscape$unicodeCharacterEscape']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['characterClassEscape$unicodeCharacterEscape']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$namedCapturingGroup$lparenQmarkLt: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkLt']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkLt']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkLt']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkLt']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup$namedCapturingGroup$lparenQmarkPLt: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkPLt']>;
+		const V extends OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkPLt']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkPLt']>;
+				OmitEach<ArgsOf<Builders['buildTermGroup']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkPLt']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildTermGroup']>
-	) => ReturnType<Table['buildTermGroup']>;
+		options?: OptionsArg<Builders['buildTermGroup']>
+	) => ReturnType<Builders['buildTermGroup']>;
 	readonly termGroup: {
-		readonly startAssertion: Overlay.Routes<Table>['termGroup$startAssertion'];
-		readonly endAssertion: Overlay.Routes<Table>['termGroup$endAssertion'];
-		readonly boundaryAssertion: Overlay.Routes<Table>['termGroup$boundaryAssertion'];
-		readonly nonBoundaryAssertion: Overlay.Routes<Table>['termGroup$nonBoundaryAssertion'];
-		readonly lookaroundAssertion: Overlay.Routes<Table>['termGroup$lookaroundAssertion'] & {
-			readonly lookaheadAssertion: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookaheadAssertion'] & {
-				readonly eq: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookaheadAssertion$eq'];
-				readonly bang: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookaheadAssertion$bang'];
+		readonly startAssertion: Overlay.Routes<Builders>['termGroup$startAssertion'];
+		readonly endAssertion: Overlay.Routes<Builders>['termGroup$endAssertion'];
+		readonly boundaryAssertion: Overlay.Routes<Builders>['termGroup$boundaryAssertion'];
+		readonly nonBoundaryAssertion: Overlay.Routes<Builders>['termGroup$nonBoundaryAssertion'];
+		readonly lookaroundAssertion: Overlay.Routes<Builders>['termGroup$lookaroundAssertion'] & {
+			readonly lookaheadAssertion: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookaheadAssertion'] & {
+				readonly eq: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookaheadAssertion$eq'];
+				readonly bang: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookaheadAssertion$bang'];
 			};
-			readonly lookbehindAssertion: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookbehindAssertion'] & {
-				readonly eq: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookbehindAssertion$eq'];
-				readonly bang: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookbehindAssertion$bang'];
+			readonly lookbehindAssertion: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookbehindAssertion'] & {
+				readonly eq: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookbehindAssertion$eq'];
+				readonly bang: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookbehindAssertion$bang'];
 			};
 		};
-		readonly patternCharacter: Overlay.Routes<Table>['termGroup$patternCharacter'];
-		readonly characterClass: Overlay.Routes<Table>['termGroup$characterClass'];
-		readonly posixCharacterClass: Overlay.Routes<Table>['termGroup$posixCharacterClass'];
-		readonly anyCharacter: Overlay.Routes<Table>['termGroup$anyCharacter'];
-		readonly decimalEscape: Overlay.Routes<Table>['termGroup$decimalEscape'];
-		readonly characterClassEscape: Overlay.Routes<Table>['termGroup$characterClassEscape'] & {
-			readonly arm: Overlay.Routes<Table>['termGroup$characterClassEscape$arm'];
-			readonly unicodeCharacterEscape: Overlay.Routes<Table>['termGroup$characterClassEscape$unicodeCharacterEscape'];
+		readonly patternCharacter: Overlay.Routes<Builders>['termGroup$patternCharacter'];
+		readonly characterClass: Overlay.Routes<Builders>['termGroup$characterClass'];
+		readonly posixCharacterClass: Overlay.Routes<Builders>['termGroup$posixCharacterClass'];
+		readonly anyCharacter: Overlay.Routes<Builders>['termGroup$anyCharacter'];
+		readonly decimalEscape: Overlay.Routes<Builders>['termGroup$decimalEscape'];
+		readonly characterClassEscape: Overlay.Routes<Builders>['termGroup$characterClassEscape'] & {
+			readonly arm: Overlay.Routes<Builders>['termGroup$characterClassEscape$arm'];
+			readonly unicodeCharacterEscape: Overlay.Routes<Builders>['termGroup$characterClassEscape$unicodeCharacterEscape'];
 		};
-		readonly controlEscape: Overlay.Routes<Table>['termGroup$controlEscape'];
-		readonly controlLetterEscape: Overlay.Routes<Table>['termGroup$controlLetterEscape'];
-		readonly identityEscape: Overlay.Routes<Table>['termGroup$identityEscape'];
-		readonly backreferenceEscape: Overlay.Routes<Table>['termGroup$backreferenceEscape'];
-		readonly namedGroupBackreference: Overlay.Routes<Table>['termGroup$namedGroupBackreference'];
-		readonly anonymousCapturingGroup: Overlay.Routes<Table>['termGroup$anonymousCapturingGroup'];
-		readonly namedCapturingGroup: Overlay.Routes<Table>['termGroup$namedCapturingGroup'] & {
-			readonly lparenQmarkLt: Overlay.Routes<Table>['termGroup$namedCapturingGroup$lparenQmarkLt'];
-			readonly lparenQmarkPLt: Overlay.Routes<Table>['termGroup$namedCapturingGroup$lparenQmarkPLt'];
+		readonly controlEscape: Overlay.Routes<Builders>['termGroup$controlEscape'];
+		readonly controlLetterEscape: Overlay.Routes<Builders>['termGroup$controlLetterEscape'];
+		readonly identityEscape: Overlay.Routes<Builders>['termGroup$identityEscape'];
+		readonly backreferenceEscape: Overlay.Routes<Builders>['termGroup$backreferenceEscape'];
+		readonly namedGroupBackreference: Overlay.Routes<Builders>['termGroup$namedGroupBackreference'];
+		readonly anonymousCapturingGroup: Overlay.Routes<Builders>['termGroup$anonymousCapturingGroup'];
+		readonly namedCapturingGroup: Overlay.Routes<Builders>['termGroup$namedCapturingGroup'] & {
+			readonly lparenQmarkLt: Overlay.Routes<Builders>['termGroup$namedCapturingGroup$lparenQmarkLt'];
+			readonly lparenQmarkPLt: Overlay.Routes<Builders>['termGroup$namedCapturingGroup$lparenQmarkPLt'];
 		};
-		readonly nonCapturingGroup: Overlay.Routes<Table>['termGroup$nonCapturingGroup'];
-		readonly enable: Overlay.Routes<Table>['termGroup$enable'];
-		readonly toggle: Overlay.Routes<Table>['termGroup$toggle'];
-		readonly disable: Overlay.Routes<Table>['termGroup$disable'];
+		readonly nonCapturingGroup: Overlay.Routes<Builders>['termGroup$nonCapturingGroup'];
+		readonly enable: Overlay.Routes<Builders>['termGroup$enable'];
+		readonly toggle: Overlay.Routes<Builders>['termGroup$toggle'];
+		readonly disable: Overlay.Routes<Builders>['termGroup$disable'];
 	};
-	readonly term: Table['term$seated'] & {
-		readonly group: Table['buildTermGroup'] & Overlay.Routes<Table>['termGroup'];
+	readonly term: Builders['term$seated'] & {
+		readonly group: Builders['buildTermGroup'] & Overlay.Routes<Builders>['termGroup'];
 	};
-	readonly pattern$alternation: Seat<ArgsOf<Table['buildAlternation']>, ReturnType<typeof F.buildPattern>>;
-	readonly pattern$term: Seat<ArgsOf<Overlay.Routes<Table>['term']>, ReturnType<typeof F.buildPattern>>;
-	readonly pattern: Table['buildPattern'] & {
-		readonly alternation: Overlay.Routes<Table>['pattern$alternation'];
-		readonly term: Overlay.Routes<Table>['pattern$term'];
+	readonly pattern$alternation: Seat<ArgsOf<Builders['buildAlternation']>, ReturnType<typeof F.buildPattern>>;
+	readonly pattern$term: Seat<ArgsOf<Overlay.Routes<Builders>['term']>, ReturnType<typeof F.buildPattern>>;
+	readonly pattern: Builders['buildPattern'] & {
+		readonly alternation: Overlay.Routes<Builders>['pattern$alternation'];
+		readonly term: Overlay.Routes<Builders>['pattern$term'];
 	};
 	readonly countQuantifierArm$countQuantifierGroup: <
-		const V extends OmitEach<ArgsOf<Table['buildCountQuantifierArm']>[0], 'countQuantifierGroup'> & {
-			countQuantifierGroup: ArgsOf<Table['buildCountQuantifierGroup']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildCountQuantifierArm']>[0], 'countQuantifierGroup'> & {
+			countQuantifierGroup: ArgsOf<Builders['buildCountQuantifierGroup']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildCountQuantifierArm']>[0], 'countQuantifierGroup'> & {
-					countQuantifierGroup: ArgsOf<Table['buildCountQuantifierGroup']>[0];
+				OmitEach<ArgsOf<Builders['buildCountQuantifierArm']>[0], 'countQuantifierGroup'> & {
+					countQuantifierGroup: ArgsOf<Builders['buildCountQuantifierGroup']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildCountQuantifierArm']>
-	) => ReturnType<Table['buildCountQuantifierArm']>;
+		options?: OptionsArg<Builders['buildCountQuantifierArm']>
+	) => ReturnType<Builders['buildCountQuantifierArm']>;
 	readonly countQuantifierArm: {
-		readonly countQuantifierGroup: Overlay.Routes<Table>['countQuantifierArm$countQuantifierGroup'];
+		readonly countQuantifierGroup: Overlay.Routes<Builders>['countQuantifierArm$countQuantifierGroup'];
 	};
 	readonly countQuantifier$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildCountQuantifier']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildCountQuantifierArm']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildCountQuantifier']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildCountQuantifierArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildCountQuantifier']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildCountQuantifierArm']>[0]>
+				OmitEach<ArgsOf<Builders['buildCountQuantifier']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildCountQuantifierArm']>[0]>
 			>,
-		options?: OptionsArg<Table['buildCountQuantifier']>
-	) => ReturnType<Table['buildCountQuantifier']>;
+		options?: OptionsArg<Builders['buildCountQuantifier']>
+	) => ReturnType<Builders['buildCountQuantifier']>;
 	readonly countQuantifier$arm$countQuantifierGroup: <
-		const V extends OmitEach<ArgsOf<Table['buildCountQuantifier']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['countQuantifierArm$countQuantifierGroup']>;
+		const V extends OmitEach<ArgsOf<Builders['buildCountQuantifier']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['countQuantifierArm$countQuantifierGroup']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildCountQuantifier']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['countQuantifierArm$countQuantifierGroup']>;
+				OmitEach<ArgsOf<Builders['buildCountQuantifier']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['countQuantifierArm$countQuantifierGroup']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildCountQuantifier']>
-	) => ReturnType<Table['buildCountQuantifier']>;
-	readonly countQuantifier: Table['buildCountQuantifier'] & {
-		readonly arm: Overlay.Routes<Table>['countQuantifier$arm'] & {
-			readonly countQuantifierGroup: Overlay.Routes<Table>['countQuantifier$arm$countQuantifierGroup'];
+		options?: OptionsArg<Builders['buildCountQuantifier']>
+	) => ReturnType<Builders['buildCountQuantifier']>;
+	readonly countQuantifier: Builders['buildCountQuantifier'] & {
+		readonly arm: Overlay.Routes<Builders>['countQuantifier$arm'] & {
+			readonly countQuantifierGroup: Overlay.Routes<Builders>['countQuantifier$arm$countQuantifierGroup'];
 		};
 	};
 	readonly unicodePropertyValueExpression$unicodePropertyValueExpressionGroup: <
 		const V extends OmitEach<
-			ArgsOf<Table['buildUnicodePropertyValueExpression']>[0],
+			ArgsOf<Builders['buildUnicodePropertyValueExpression']>[0],
 			'unicodePropertyValueExpressionGroup'
-		> & { unicodePropertyValueExpressionGroup: ArgsOf<Table['buildUnicodePropertyValueExpressionGroup']>[0] }
+		> & { unicodePropertyValueExpressionGroup: ArgsOf<Builders['buildUnicodePropertyValueExpressionGroup']>[0] }
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildUnicodePropertyValueExpression']>[0], 'unicodePropertyValueExpressionGroup'> & {
-					unicodePropertyValueExpressionGroup: ArgsOf<Table['buildUnicodePropertyValueExpressionGroup']>[0];
+				OmitEach<ArgsOf<Builders['buildUnicodePropertyValueExpression']>[0], 'unicodePropertyValueExpressionGroup'> & {
+					unicodePropertyValueExpressionGroup: ArgsOf<Builders['buildUnicodePropertyValueExpressionGroup']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildUnicodePropertyValueExpression']>
-	) => ReturnType<Table['buildUnicodePropertyValueExpression']>;
-	readonly unicodePropertyValueExpression: Table['buildUnicodePropertyValueExpression'] & {
-		readonly unicodePropertyValueExpressionGroup: Overlay.Routes<Table>['unicodePropertyValueExpression$unicodePropertyValueExpressionGroup'];
+		options?: OptionsArg<Builders['buildUnicodePropertyValueExpression']>
+	) => ReturnType<Builders['buildUnicodePropertyValueExpression']>;
+	readonly unicodePropertyValueExpression: Builders['buildUnicodePropertyValueExpression'] & {
+		readonly unicodePropertyValueExpressionGroup: Overlay.Routes<Builders>['unicodePropertyValueExpression$unicodePropertyValueExpressionGroup'];
 	};
 	readonly inlineFlagsGroup: {
-		readonly enable: Table['buildInlineFlagsGroupEnable'];
-		readonly toggle: Table['buildInlineFlagsGroupToggle'];
-		readonly disable: Table['buildInlineFlagsGroupDisable'];
+		readonly enable: Builders['buildInlineFlagsGroupEnable'];
+		readonly toggle: Builders['buildInlineFlagsGroupToggle'];
+		readonly disable: Builders['buildInlineFlagsGroupDisable'];
 	};
 }
 

@@ -1,7 +1,7 @@
 /**
  * Shared declaration for each grammar's `loose-args-row-is-the-call` and
  * `strict-args-row-is-the-call` type tests: the kinds whose row is not the
- * argument list of their entry in one of the grammar's builder tables. The
+ * argument list of their entry in one of the grammar's builder namespaces. The
  * `LooseArgs` row is compared with the default engine's `ir` entry, the
  * `BuildArgs` row with the strict engine's.
  *

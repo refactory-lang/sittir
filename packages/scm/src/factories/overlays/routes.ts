@@ -3,130 +3,136 @@ import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared } from '@sittir/types';
 import { isGroupConfig } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
-import type * as LooseTable from '../loose.js';
-import type * as StrictTable from '../strict.js';
+import type * as LooseBuilders from '../loose.js';
+import type * as StrictBuilders from '../strict.js';
 
-export type AnyTable = typeof LooseTable | typeof StrictTable;
+export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
-export interface Routes<Table extends AnyTable> {
-	readonly stringContent: Table['buildStringContent'] & { readonly escapeSequence: typeof F.buildEscapeSequence };
-	readonly grouping: Table['grouping$seated'];
-	readonly namedNodeGroupChildren: Table['namedNodeGroupChildren$seated'];
-	readonly namedNodeGroupAnchoredLast: Table['namedNodeGroupAnchoredLast$seated'];
-	readonly namedNodePlain$underscore: <const V extends OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'name'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'name'>>,
-		options?: OptionsArg<Table['buildNamedNodePlain']>
-	) => ReturnType<Table['buildNamedNodePlain']>;
+export interface Routes<Builders extends AnyBuilders> {
+	readonly stringContent: Builders['buildStringContent'] & { readonly escapeSequence: typeof F.buildEscapeSequence };
+	readonly grouping: Builders['grouping$seated'];
+	readonly namedNodeGroupChildren: Builders['namedNodeGroupChildren$seated'];
+	readonly namedNodeGroupAnchoredLast: Builders['namedNodeGroupAnchoredLast$seated'];
+	readonly namedNodePlain$underscore: <const V extends OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>>,
+		options?: OptionsArg<Builders['buildNamedNodePlain']>
+	) => ReturnType<Builders['buildNamedNodePlain']>;
 	readonly namedNodePlain$children: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupChildren']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupChildren']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupChildren']>[0]>
+				OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupChildren']>[0]>
 			>,
-		options?: OptionsArg<Table['buildNamedNodePlain']>
-	) => ReturnType<Table['buildNamedNodePlain']>;
+		options?: OptionsArg<Builders['buildNamedNodePlain']>
+	) => ReturnType<Builders['buildNamedNodePlain']>;
 	readonly namedNodePlain$anchoredLast: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupAnchoredLast']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupAnchoredLast']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupAnchoredLast']>[0]>
+				OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'namedNodeGroup'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupAnchoredLast']>[0]>
 			>,
-		options?: OptionsArg<Table['buildNamedNodePlain']>
-	) => ReturnType<Table['buildNamedNodePlain']>;
+		options?: OptionsArg<Builders['buildNamedNodePlain']>
+	) => ReturnType<Builders['buildNamedNodePlain']>;
 	readonly namedNodePlain$underscore$applied: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'name'>
+		const V extends OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildNamedNodePlain']>[0], 'name'>>,
-		options?: OptionsArg<Table['buildNamedNodePlain']>
-	) => ReturnType<Table['buildNamedNodePlain']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildNamedNodePlain']>[0], 'name'>>,
+		options?: OptionsArg<Builders['buildNamedNodePlain']>
+	) => ReturnType<Builders['buildNamedNodePlain']>;
 	readonly namedNodePlain$underscorechildren: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>[0], 'namedNodeGroup'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupChildren']>[0]>
+		const V extends OmitEach<
+			ArgsOf<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>[0],
+			'namedNodeGroup'
+		> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupChildren']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>[0], 'namedNodeGroup'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupChildren']>[0]>
+				OmitEach<ArgsOf<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>[0], 'namedNodeGroup'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupChildren']>[0]>
 			>,
-		options?: OptionsArg<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>
-	) => ReturnType<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>;
+		options?: OptionsArg<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>
+	) => ReturnType<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>;
 	readonly namedNodePlain$underscoreanchoredLast: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>[0], 'namedNodeGroup'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupAnchoredLast']>[0]>
+		const V extends OmitEach<
+			ArgsOf<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>[0],
+			'namedNodeGroup'
+		> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupAnchoredLast']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>[0], 'namedNodeGroup'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupAnchoredLast']>[0]>
+				OmitEach<ArgsOf<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>[0], 'namedNodeGroup'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupAnchoredLast']>[0]>
 			>,
-		options?: OptionsArg<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>
-	) => ReturnType<Overlay.Routes<Table>['namedNodePlain$underscore$applied']>;
-	readonly namedNodePlain: Table['buildNamedNodePlain'] & {
-		readonly underscore: Overlay.Routes<Table>['namedNodePlain$underscore'] & {
-			readonly children: Overlay.Routes<Table>['namedNodePlain$underscorechildren'];
-			readonly anchoredLast: Overlay.Routes<Table>['namedNodePlain$underscoreanchoredLast'];
+		options?: OptionsArg<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>
+	) => ReturnType<Overlay.Routes<Builders>['namedNodePlain$underscore$applied']>;
+	readonly namedNodePlain: Builders['buildNamedNodePlain'] & {
+		readonly underscore: Overlay.Routes<Builders>['namedNodePlain$underscore'] & {
+			readonly children: Overlay.Routes<Builders>['namedNodePlain$underscorechildren'];
+			readonly anchoredLast: Overlay.Routes<Builders>['namedNodePlain$underscoreanchoredLast'];
 		};
-		readonly children: Overlay.Routes<Table>['namedNodePlain$children'];
-		readonly anchoredLast: Overlay.Routes<Table>['namedNodePlain$anchoredLast'];
+		readonly children: Overlay.Routes<Builders>['namedNodePlain$children'];
+		readonly anchoredLast: Overlay.Routes<Builders>['namedNodePlain$anchoredLast'];
 	};
 	readonly namedNodeSupertyped$children: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupChildren']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupChildren']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupChildren']>[0]>
+				OmitEach<ArgsOf<Builders['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupChildren']>[0]>
 			>,
-		options?: OptionsArg<Table['buildNamedNodeSupertyped']>
-	) => ReturnType<Table['buildNamedNodeSupertyped']>;
+		options?: OptionsArg<Builders['buildNamedNodeSupertyped']>
+	) => ReturnType<Builders['buildNamedNodeSupertyped']>;
 	readonly namedNodeSupertyped$anchoredLast: <
-		const V extends OmitEach<ArgsOf<Table['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupAnchoredLast']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupAnchoredLast']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['namedNodeGroupAnchoredLast']>[0]>
+				OmitEach<ArgsOf<Builders['buildNamedNodeSupertyped']>[0], 'namedNodeGroup'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['namedNodeGroupAnchoredLast']>[0]>
 			>,
-		options?: OptionsArg<Table['buildNamedNodeSupertyped']>
-	) => ReturnType<Table['buildNamedNodeSupertyped']>;
-	readonly namedNodeSupertyped: Table['buildNamedNodeSupertyped'] & {
-		readonly children: Overlay.Routes<Table>['namedNodeSupertyped$children'];
-		readonly anchoredLast: Overlay.Routes<Table>['namedNodeSupertyped$anchoredLast'];
+		options?: OptionsArg<Builders['buildNamedNodeSupertyped']>
+	) => ReturnType<Builders['buildNamedNodeSupertyped']>;
+	readonly namedNodeSupertyped: Builders['buildNamedNodeSupertyped'] & {
+		readonly children: Overlay.Routes<Builders>['namedNodeSupertyped$children'];
+		readonly anchoredLast: Overlay.Routes<Builders>['namedNodeSupertyped$anchoredLast'];
 	};
 	readonly namedNode: {
-		readonly plain: Overlay.Routes<Table>['namedNodePlain'];
-		readonly supertyped: Overlay.Routes<Table>['namedNodeSupertyped'];
+		readonly plain: Overlay.Routes<Builders>['namedNodePlain'];
+		readonly supertyped: Overlay.Routes<Builders>['namedNodeSupertyped'];
 	};
 	readonly listElement: {
-		readonly capture: Table['buildCapture'];
-		readonly quantifier: Table['buildListElementQuantifier'];
+		readonly capture: Builders['buildCapture'];
+		readonly quantifier: Builders['buildListElementQuantifier'];
 	};
 	readonly namedNodeGroup: {
-		readonly children: Overlay.Routes<Table>['namedNodeGroupChildren'];
-		readonly anchoredLast: Overlay.Routes<Table>['namedNodeGroupAnchoredLast'];
+		readonly children: Overlay.Routes<Builders>['namedNodeGroupChildren'];
+		readonly anchoredLast: Overlay.Routes<Builders>['namedNodeGroupAnchoredLast'];
 	};
 	readonly definition: {
-		readonly namedNode: Overlay.Routes<Table>['namedNode'];
-		readonly anonymousNode: Table['buildAnonymousNode'];
-		readonly missingNode: Table['buildMissingNode'];
-		readonly grouping: Overlay.Routes<Table>['grouping'];
-		readonly predicate: Table['buildPredicate'];
-		readonly list: Table['buildList'];
-		readonly field: Table['buildFieldDefinition'];
+		readonly namedNode: Overlay.Routes<Builders>['namedNode'];
+		readonly anonymousNode: Builders['buildAnonymousNode'];
+		readonly missingNode: Builders['buildMissingNode'];
+		readonly grouping: Overlay.Routes<Builders>['grouping'];
+		readonly predicate: Builders['buildPredicate'];
+		readonly list: Builders['buildList'];
+		readonly field: Builders['buildFieldDefinition'];
 	};
 }
 

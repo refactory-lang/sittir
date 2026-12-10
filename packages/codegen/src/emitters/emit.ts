@@ -34,7 +34,7 @@ import {
 	classifyWrapEmission,
 	reportSkippedParserSymbol
 } from './shared.ts';
-import { builderTables } from './overlays/build-table.ts';
+import { builderNamespaceFiles } from './overlays/builder-namespace.ts';
 import { collectPolymorphWires } from './overlays/polymorphs.ts';
 import { joinsOutsideLists, unreachedJoinSeams, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 
@@ -61,7 +61,7 @@ export interface EmitAllResult {
 	factories: string;
 	factoriesRecords: string;
 	factoriesDispatch: string;
-	tableFiles: Readonly<Record<string, string>>;
+	builderNamespaceFiles: Readonly<Record<string, string>>;
 	from: string;
 	wrap: string;
 	types: string;
@@ -196,9 +196,9 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));
 
 	const wires = collector.guard(() => collectPolymorphWires(nodeMap));
-	const tables = wires === undefined ? undefined : collector.guard(() => builderTables({ nodeMap, tight, wires }));
+	const namespaceFiles = wires === undefined ? undefined : collector.guard(() => builderNamespaceFiles({ nodeMap, tight, wires }));
 	const typeModules =
-		wires === undefined || tables === undefined
+		wires === undefined || namespaceFiles === undefined
 			? undefined
 			: collector.guard(() =>
 					emitTypesModules({
@@ -210,7 +210,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 						addresses: addressTables,
 						triviaKinds,
 						wires,
-						entryRows: tables.entryRows
+						entryRows: namespaceFiles.entryRows
 					})
 				);
 	const consts = collector.guard(() => emitConsts({ grammar, nodeMap, tight }));
@@ -227,7 +227,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		from === undefined ||
 		wrap === undefined ||
 		templates === undefined ||
-		tables === undefined ||
+		namespaceFiles === undefined ||
 		typeModules === undefined ||
 		consts === undefined ||
 		options === undefined ||
@@ -243,7 +243,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factories,
 		factoriesRecords,
 		factoriesDispatch,
-		tableFiles: tables.files,
+		builderNamespaceFiles: namespaceFiles.files,
 		from,
 		wrap,
 		types,
