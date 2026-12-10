@@ -3,7 +3,7 @@
 // <tree>'s sittir typescript engine parses each of its files, and the pattern
 // of every regex literal is written as a file of its own, in file order and
 // then tree order, under <corpora-dir>/<name> with a manifest beside it like
-// the ones fetch-corpora.py writes.
+// the ones fetch-corpora.mts writes.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

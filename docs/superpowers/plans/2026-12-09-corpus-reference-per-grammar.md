@@ -6,7 +6,7 @@
 
 **Architecture:** the existing reference scripts (`scripts/ci/paired-refs/reference/`) take a grammar where they assume typescript. Pins name their grammar and file filter, the fetch caps a corpus at 25 MB by stride, and regex derives its corpus from typescript's. The walk probe builds any grammar's parser, the summary groups by grammar, and the workflow becomes a grammar × copy matrix.
 
-**Tech stack:** Python 3 (fetch, run), Node ESM scripts with `node:test`, TypeScript in `packages/tools` with vitest, a Rust binary (the walk probe) with `cc`, and GitHub Actions.
+**Tech stack:** Node ESM scripts with `node:test` (the fetch and the run in TypeScript, which Node runs by stripping the types; the user's choice over Python, 2026-12-09), TypeScript in `packages/tools` with vitest, a Rust binary (the walk probe) with `cc`, and GitHub Actions.
 
 **Spec:** `docs/superpowers/specs/2026-12-09-corpus-reference-per-grammar-design.md` (approved by the user, 2026-12-09).
 
@@ -20,7 +20,7 @@
 - A corpus is never checked in, and nothing a fetched project contains is checked out, installed, built or run. The fetch reads blobs from a bare repository, as today.
 - The cap is 25,000,000 bytes. Path order is the byte order of git's paths, as `entries.sort()` gives today.
 - Typescript admits a file only when sittir's parse has no `ERROR` or `MISSING` region and oxfmt formats it without error. Every other grammar admits on sittir's parse alone.
-- Tests for `scripts/ci/**` are `node:test` files, added to `ci.yml`'s "Benchmark reporting tests" step; they run before any build, so they need no built tree. The fetch's Python tests use `unittest`, run by `python3 -I -m unittest discover -s scripts/ci/paired-refs/reference -p 'test_*.py'` in the same step (`-I` drops the working directory from `sys.path`, so a test cannot be named by path). `packages/tools` tests run in vitest.
+- Tests for `scripts/ci/**` are `node:test` files, added to `ci.yml`'s "Benchmark reporting tests" step; they run before any build, so they need no built tree. `packages/tools` tests run in vitest.
 - No explanatory comments in `packages/tools/src` (a script's usage header in `scripts/ci` stays, as the existing ones have). A new export in `packages/tools/src` gets its glossary entry in the same commit (`mcp__infigraph__doc_entry`).
 - No new jargon: corpus, pin, admit, walk probe, phase, object and arena storage, deep read.
 - This is tooling, so the proof is running the scripts, not validation rows (coding standards, rule 5's second paragraph).
@@ -48,13 +48,13 @@
 ### Task 2: Pins, filters and the size cap
 
 **Files:**
-- Modify: `scripts/ci/paired-refs/reference/corpora.json`, `scripts/ci/paired-refs/reference/fetch-corpora.py`
-- Create: `scripts/ci/paired-refs/reference/test_fetch_corpora.py`
-- Modify: `.github/workflows/ci.yml` (the unittest command)
+- Modify: `scripts/ci/paired-refs/reference/corpora.json`, `scripts/ci/paired-refs/reference/fetch-corpora.mts`
+- Create: `scripts/ci/paired-refs/reference/fetch-corpora.test.mts`
+- Modify: `.github/workflows/ci.yml` (the `node --test` list)
 
 **Interfaces:**
 - A pin is `{ name, url, commit, tag, license, grammar, extensions, exclude }`. `exclude` holds path suffixes; typescript's is `[".d.ts", ".d.mts", ".d.cts"]`, which keeps today's rule. The derived regex corpus is `{ name: "next.js-regex", grammar: "regex", derivedFrom: "next.js" }`, and the fetch skips it.
-- `fetch-corpora.py` gains, behind an `if __name__ == '__main__':` guard:
+- `fetch-corpora.mts` gains, run only when it is the entry script:
   - `kept(path: str, extensions: list[str], exclude: list[str]) -> bool` (today's `admitted`, generalized);
   - `stride(sizes: list[int], cap: int) -> int`: the least k ≥ 1 such that the bytes of the entries at indices 0, k, 2k, … are at most `cap`.
 - The manifest gains `stride` (1 when uncapped), `skipped: [{ path, reason }]` and `licenseFile`: the first of `LICENSE`, `LICENSE.md`, `LICENSE.txt` and `COPYING` at the pin's root, matched ignoring case (next.js's is `license.md`), or `null`.
@@ -64,10 +64,10 @@
   - `stride([10, 10, 10, 10], 25) == 2`, `stride([10, 10], 25) == 1`, `stride([30], 25) == 1`. A single file over the cap is kept: the cap never empties a corpus.
   - Writing two entries `A/x.cs` and `a/x.cs` keeps `A/x.cs` and skips `a/x.cs`, with reason `case collision with A/x.cs`.
   - A blob `b'\xff\xfe'` under a kept path is skipped with reason `not UTF-8`.
-- [x] **Step 2:** Run `python3 -I -m unittest discover -s scripts/ci/paired-refs/reference -p 'test_*.py'`. Expected: the tests fail.
+- [x] **Step 2:** Run `node --test scripts/ci/paired-refs/reference/fetch-corpora.test.mts`. Expected: the tests fail.
 - [x] **Step 3: Implement.** Sizes come from `git ls-tree -r -l -z`, so only the sampled blobs are read with `cat-file --batch`. Write the six new pins from the spec's table and remove matter.js.
-- [x] **Step 4:** Run the unittest command. Expected: it passes.
-- [x] **Step 5: Fetch every pin** into the session scratchpad: `python3 -I scripts/ci/paired-refs/reference/fetch-corpora.py <scratchpad>/corpora`.
+- [x] **Step 4:** Run the tests again. Expected: they pass.
+- [x] **Step 5: Fetch every pin** into the session scratchpad: `node scripts/ci/paired-refs/reference/fetch-corpora.mts <scratchpad>/corpora`.
   - **Expected:** one line per corpus giving files, MiB and stride. Next.js's stride is 1; aspnetcore's is above 1.
   - Report the table to brainstorm, then delete the corpora.
 - [x] **Step 6:** Commit.
@@ -126,14 +126,14 @@
   - Run `walk memory` once on each. **Expected:** it reports tree bytes.
 - [x] **Step 2:** Commit.
 
-### Task 6: `run.py` and the summary per grammar
+### Task 6: `run.mts` and the summary per grammar
 
 **Files:**
-- Modify: `scripts/ci/paired-refs/reference/run.py`, `packages/tools/src/profile/reference-summary.ts`, `packages/tools/tests/reference-summary.test.ts`
+- Modify: `scripts/ci/paired-refs/reference/run.mts`, `packages/tools/src/profile/reference-summary.ts`, `packages/tools/tests/reference-summary.test.ts`
 - Glossary: the changed and new exports of `reference-summary.ts`, in `docs/glossary/`
 
 **Interfaces:**
-- `run.py <out> <tree> <corpora> <grammar> [<batches>] [<rounds>]`:
+- `run.mts <out> <tree> <corpora> <grammar> [<batches>] [<rounds>]`:
   - Its tools are `object`, `arena`, `deep-read` and `walk`, plus `oxfmt` and `oxlint` when the grammar is typescript.
   - It runs only the admitted corpora of that grammar.
   - `WALK` names the built probe, replacing `TS_WALK`.
@@ -150,7 +150,7 @@
   - a grammar with 0 admitted files gets a fidelity line and no phase table, with no `NaN` or `Infinity` anywhere in the output.
 - [x] **Step 2:** Run `pnpm exec vitest run packages/tools/tests/reference-summary.test.ts`. Expected: the new tests fail.
 - [x] **Step 3:** Implement, and write the glossary entries.
-- [x] **Step 4:** The tests pass. Then run `run.py` locally for rust with 2 batches and 1 round, and summarize.
+- [x] **Step 4:** The tests pass. Then run `run.mts` locally for rust with 2 batches and 1 round, and summarize.
   - **Expected:** a rust section with every measure filled in.
 - [x] **Step 5:** Commit.
 
@@ -169,13 +169,13 @@
   - fetches its pin; regex fetches next.js and then derives its corpus;
   - admits its corpus;
   - builds `walk` with `SITTIR_GRAMMAR` and that grammar's `.sittir/src`;
-  - runs `run.py` for its grammar;
+  - runs `run.mts` for its grammar;
   - checks that the tree did not change;
   - summarizes its copy.
 
   The `summarize` job writes every grammar's section from every finished copy. The store job keeps typescript's bundle upload. Whether other grammars upload theirs is the executor's call; report it.
 - `benchmarks.yml`'s `oxc-reference` option becomes `corpus-reference`, which passes `grammars`. That input is shared with the probes, so its default is empty and each reads empty its own way: the probes as `python regex typescript`, the corpus reference as every grammar `corpora.json` pins (a `plan` job reads them there).
-- `fetch-corpora.py` and `admit.mjs` take an optional grammar, so a job fetches and admits its own corpus alone.
+- `fetch-corpora.mts` and `admit.mjs` take an optional grammar, so a job fetches and admits its own corpus alone.
 - Typescript's job alone packs and stores its bundles.
 
 - [x] **Step 1:** If `actionlint` is installed, run it on the changed workflows. Expected: no errors. (Not installed; the workflows were parsed as YAML only.)

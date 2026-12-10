@@ -1,4 +1,4 @@
-// A corpus written by fetch-corpora.py, read back with every file's sha256
+// A corpus written by fetch-corpora.mts, read back with every file's sha256
 // checked, and the tools measured on it: a grammar's sittir engine and oxfmt,
 // both loaded from the measured tree (oxfmt at the version its lockfile pins).
 import assert from 'node:assert/strict';
