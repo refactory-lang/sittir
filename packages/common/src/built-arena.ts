@@ -4,7 +4,7 @@ import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, hold
 import { decodeTree, isCoordinate } from './read.ts';
 import { carryTree, mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
-import type { TreeQuery } from './query.ts';
+import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, packedSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
@@ -1094,12 +1094,12 @@ export class Arena {
 		return this.#textRefChunks[chunk]?.refs;
 	}
 
-	/** The byte span of its read's source the TextRef at `textRef`, a slice, names. */
-	textRefSpan(textRef: number): ByteSpan {
+	/** The kind, the source entry and the byte span of it that the TextRef at `textRef`, a read's slice, names. */
+	textRefSlice(textRef: number): { readonly kind: number; readonly entry: number; readonly span: ByteSpan } {
 		const { refs } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
-		const { offset, length } = decodeTextRef(refs, wordOf(textRef, this.format), this.format);
+		const { kind, entry, offset, length } = decodeTextRef(refs, wordOf(textRef, this.format), this.format);
 		if (length === undefined) throw new Error(`the TextRef at ${textRef} names a whole entry, which is no span of a read's source`);
-		return { start: offset, end: offset + length };
+		return { kind, entry, span: { start: offset, end: offset + length } };
 	}
 
 	/** Whether the cell at `word` and `item` of the read's record at `holder` names the record's own node, as its side record says. */
@@ -1201,7 +1201,7 @@ export class Arena {
 		const [word, item] = unpackedSite(site, this.format.nodeId);
 		const cell = this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item);
 		if (cell?.form === 'unit') return this.#unitSpan(key);
-		if (cell?.form === 'leaf') return this.textRefSpan(cell.text);
+		if (cell?.form === 'leaf') return this.textRefSlice(cell.text).span;
 		throw new Error(`the site at word ${word}, item ${item} of the record at ${node} names no leaf or unit`);
 	}
 
@@ -1786,8 +1786,12 @@ export class Arena {
 		return read;
 	}
 
-	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data. */
-	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number }): unknown {
+	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data, its kind, span and source taken from its TextRef when `name` carries one. */
+	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number } | NamedLeaf): unknown {
+		if ('$textRef' in name) {
+			const { kind, entry, span } = this.textRefSlice(name.$textRef);
+			return parsedLeaf(this, name.$node, kind, span, name.$site, this.liveWords(name.$node), undefined, entry);
+		}
 		return name.$site === undefined ? this.node(name.$node) : parsedLeaf(this, name.$node, name.$type, name.$span, name.$site, this.liveWords(name.$node), undefined);
 	}
 

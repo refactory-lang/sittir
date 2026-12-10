@@ -103,7 +103,19 @@ pub struct NamedBatch {
 #[serde(untagged)]
 pub enum NamedItem {
     Node(NamedCoordinate),
+    Leaf(NamedLeaf),
     Unit(crate::types::KindId),
+}
+
+/// A leaf a walk found whose holder's cell names a read's `TextRef`, as it
+/// crosses where its records outlive its tree: `{ $node, $site, $textRef }`.
+/// The `TextRef` gives its kind, its span and the source entry it slices.
+#[derive(serde::Serialize, Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NamedLeaf {
+    #[serde(flatten)]
+    pub name: crate::types::NodeId,
+    #[serde(rename = "$textRef")]
+    pub text_ref: u32,
 }
 
 /// A node a walk found, as it crosses where its records outlive its tree:
@@ -580,5 +592,11 @@ mod tests {
         assert_eq!(eval(&content, source, "match_pattern"), [true, true], "the content is read as its own kind");
         let beyond = plan(&format!(r#"{{"op":"present",{}}}"#, slots(&[("match_pattern", 1)])));
         assert_eq!(eval(&beyond, source, "match_pattern"), [false, false]);
+    }
+
+    #[test]
+    fn a_leaf_crosses_by_its_name_and_its_text_ref() {
+        let leaf = NamedItem::Leaf(NamedLeaf { name: crate::types::NodeId::leaf(5, 2, 3), text_ref: 77 });
+        assert_eq!(serde_json::to_string(&leaf).unwrap(), r#"{"$node":5,"$site":[2,3],"$textRef":77}"#);
     }
 }

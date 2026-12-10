@@ -761,6 +761,14 @@ A query result the native matcher returned as a coordinate, as a query entry: it
 
 The vocabulary path an `ofType` argument names: a portable kind's `$path`, or a portable namespace's `$namespace`, as the portable trees stamp them; `undefined` for any other value, which `ofTypeSteps` refuses. The path itself is not checked here; one the language's rows do not hold yields nothing (`ofTypeSteps`).
 
+### `packages/common/src/query.ts::NamedLeaf`
+
+How the native query names a leaf it found whose holder's cell names a read's `TextRef`: its holder and site, as any name past a call (`$node`, `$site`), and the address of that `TextRef` (`$textRef`) in place of a span and a kind. The `TextRef` gives the leaf's kind, span and source entry (`Arena.textRefSlice`), so neither its query entry (`entryOfLeaf`) nor its text looks up its holder. A sited unit, which names no `TextRef`, still crosses as a coordinate.
+
+### `packages/common/src/query.ts::entryOfLeaf`
+
+A query result the native matcher named as a leaf by its `TextRef` (`NamedLeaf`), as a query entry: its kind, the `TextRef`'s (`Arena.textRefSlice`); its address, its holder and site; and a `hydrate` that turns the name into the leaf through `Arena.named` and `hydrateWith` under the tree's engine (`inTreeEngine`), so the leaf is made only when the caller asks for it. Refuses a tree with no arena, since only an arena's query names a leaf this way.
+
 ### `packages/common/src/language.ts::kindOf`
 
 A value's kind, as the kind test and a query's slot entries read it: a node's numeric `$type`, or a bare kind id itself, since a keyword leaf reads as its kind id and the guards read it that way; anything else has none. A walk yields a node its read stores as a unit as that bare id, as a slot read stores it (`batches`), so its entry's kind is the id on every route; a coordinate's `$type` stays the shared stamp.
@@ -1122,7 +1130,7 @@ Reads the emitted presence word and bit directly after checking the word slice. 
 
 ### `packages/common/src/record-view.ts::parsedLeaf`
 
-A node a read left with no record of its own, as read data. It carries the words view of its holder's chunk (`$words`), which its caller passes: a record view's own `$words` (`positionWords`), or `Arena.liveWords` for an address. Its text comes from the arena, and it keeps its first answer for every later ask, as no write changes a read record's source or a parsed leaf's span. That answer holds none of its source (`spanText`), so a leaf held past its root's release or its chunk's free keeps only its own text. Every ask, the first and each later one, first refuses through `Arena.refuseReleasedRead` (a freed chunk's detached view, or the released bit in the holder's header) when the arena's release count (`Arena::releaseCount`) differs from the one the leaf last passed at, and a pass keeps the current count. The leaf keeps that count on its coordinate (`RELEASE_COUNT`), where the coordinate's resolvers (`refuseReleasedCoordinate`) read and stamp it too, so a text ask and a resolver share one memo. It starts at the count its caller passes: a record view's cell read passes the count it found its holder live at (`liveWords`), and a read with no such check passes `undefined`, which the coordinate keeps as −1, a count the arena never reaches, so its first ask checks. The first ask then finds the holder's source entry (`sourceOf`), its source's `SourceText` and the span's text (`spanText`); every later ask that passes the check answers the kept text, with no lookup and no new string. Its coordinate names it by holder and site, so a write to it finds it again, and `nodeEquals` compares its `$words` beside the coordinate, so a leaf kept past its holder chunk's free never equals the leaf a reused chunk number holds at that site. The content that shares its record's span has no site, and its coordinate takes the record's kind, its header's.
+A node a read left with no record of its own, as read data. It carries the words view of its holder's chunk (`$words`), which its caller passes: a record view's own `$words` (`positionWords`), or `Arena.liveWords` for an address. Its text comes from the arena, and it keeps its first answer for every later ask, as no write changes a read record's source or a parsed leaf's span. That answer holds none of its source (`spanText`), so a leaf held past its root's release or its chunk's free keeps only its own text. Every ask, the first and each later one, first refuses through `Arena.refuseReleasedRead` (a freed chunk's detached view, or the released bit in the holder's header) when the arena's release count (`Arena::releaseCount`) differs from the one the leaf last passed at, and a pass keeps the current count. The leaf keeps that count on its coordinate (`RELEASE_COUNT`), where the coordinate's resolvers (`refuseReleasedCoordinate`) read and stamp it too, so a text ask and a resolver share one memo. It starts at the count its caller passes: a record view's cell read passes the count it found its holder live at (`liveWords`), and a read with no such check passes `undefined`, which the coordinate keeps as −1, a count the arena never reaches, so its first ask checks. The first ask then takes its source entry from `source`, which a record view's leaf cell and a query's leaf name (`Arena.named`) pass from the leaf's own `TextRef` (`textRefSlice`), or else finds its holder's (`sourceOf`), as a leaf read from a coordinate or a link does; then the entry's `SourceText` and the span's text (`spanText`); every later ask that passes the check answers the kept text, with no lookup and no new string. Its coordinate names it by holder and site, so a write to it finds it again, and `nodeEquals` compares its `$words` beside the coordinate, so a leaf kept past its holder chunk's free never equals the leaf a reused chunk number holds at that site. The content that shares its record's span has no site, and its coordinate takes the record's kind, its header's.
 
 ### `packages/common/src/record-view.ts::parsedPosition`
 
@@ -1275,7 +1283,7 @@ Writes the link record that lets a built record hold, untouched, a node a read l
 
 ### `packages/common/src/built-arena.ts::Arena::named`
 
-Turns a node's name back into the node: with no site, a record's view (`node`); with a site, the node a cell of the record names, made as read data (`parsedLeaf`). Names come back this way from a coordinate (`readNode`) and from a side entry that names a read node (`sideEntryNodes`).
+Turns a node's name back into the node: with no site, a record's view (`node`); with a site, the node a cell of the record names, made as read data (`parsedLeaf`). A name that carries the leaf's `TextRef` (`NamedLeaf`, as a query names a leaf) gives its kind, span and source entry through `textRefSlice`, so the leaf never looks up its holder's source; a name with a span and a kind gives those, and the leaf finds its source through its holder (`sourceOf`). Names come back this way from a coordinate (`readNode`), from a query (`entryOfLeaf`) and from a side entry that names a read node (`sideEntryNodes`).
 
 ### `packages/common/src/built-arena.ts::Arena::parse`
 
@@ -1337,9 +1345,9 @@ The text a TextRef names, its pool entry's whole text or its slice of it, read f
 
 The words of the `TextRef` chunk an address lies in, a read's, native's or a builder's, and `undefined` for a chunk of any other kind; a freed `TextRef` chunk is refused as released. It is the arena's `RecordWords.textRefs`, so `decodeCell` tells a leaf's cell from a child's by it.
 
-### `packages/common/src/built-arena.ts::Arena::textRefSpan`
+### `packages/common/src/built-arena.ts::Arena::textRefSlice`
 
-The byte span of its read's source that a read's `TextRef` names, its offset and its length. A whole `TextRef`, which a built leaf's is, names no span of a source and is refused.
+The kind, the source entry and the byte span of it that a read's `TextRef` names: its kind, its entry, its offset and its length. A record view's leaf cell and a query's leaf name (`Arena.named`) hand the entry to their leaf (`parsedLeaf`), so the leaf's first text needs no lookup of its holder's source; a query takes the leaf's kind from here too (`entryOfLeaf`). A whole `TextRef`, which a built leaf's is, names no span of a source and is refused.
 
 ### `packages/common/src/built-arena.ts::Arena::entry`
 

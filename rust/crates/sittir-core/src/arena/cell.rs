@@ -338,12 +338,24 @@ pub(super) fn held_node(arena: &dyn ArenaRead, name: crate::types::NodeId) -> Re
     let holder = record(name.address())?;
     let mut rows = HolderRows::new(arena, holder);
     let Some([word, item]) = name.site() else { return rows.row(crate::types::NodeIndex(1)) };
-    let cell = site_cell(arena, holder, word, item)?;
-    if cell.address().chunk() != 0 && arena.chunk_kind(cell.address().chunk()) == Some(ChunkKind::TextRefs) {
-        let text = arena.text_ref_at(cell.address())?;
+    if let Some(text) = site_text_ref(arena, name)? {
+        let text = arena.text_ref_at(text)?;
         return Ok((text.kind(), text_span(text).ok_or(malformed("a link site naming a whole string", word))?));
     }
     rows.site(CellSite { word, item })?.map(|(_, kind, span)| (kind, span)).ok_or(malformed("a link site naming no row", word))
+}
+
+/// The address of the `TextRef` the cell at the site of `name` names in
+/// its holder's record: a leaf's; none for a name with no site, or a site
+/// whose cell names no `TextRef`.
+///
+/// # Errors
+///
+/// What reading the holder's cell refuses.
+pub(crate) fn site_text_ref(arena: &dyn ArenaRead, name: crate::types::NodeId) -> Result<Option<Address>, ArenaError> {
+    let Some([word, item]) = name.site() else { return Ok(None) };
+    let at = site_cell(arena, record(name.address())?, word, item)?.address();
+    Ok((at.chunk() != 0 && arena.chunk_kind(at.chunk()) == Some(ChunkKind::TextRefs)).then_some(at))
 }
 
 /// The byte span a read's `TextRef` names in its source: a slice's.
@@ -365,7 +377,7 @@ fn site_cell(arena: &dyn ArenaRead, holder: Address, word: u32, item: u32) -> Re
     }
     let held = CellWord(arena.word(holder.offset(word).ok_or(malformed("link site word", word))?)?);
     if held.0 != 0 && arena.chunk_kind(held.address().chunk()) == Some(ChunkKind::Words) {
-        return ListCell::of_word(held, arena)?.cells(arena)?.nth(item as usize).ok_or(malformed("link site item", item));
+        return ListCell::of_word(held, arena)?.run_words(arena, 1)?.get(item as usize).map(|&word| CellWord(word)).ok_or(malformed("link site item", item));
     }
     if item != 0 {
         return Err(malformed("link site item", item));
