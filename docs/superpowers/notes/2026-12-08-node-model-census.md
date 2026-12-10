@@ -171,3 +171,61 @@ The bag opens at `AssembledNode`, so link may not read a rule's bag. Two of link
   - The kept arm can't simply keep its own label. When every duplicate is a relaxed helper, the kept arm is the first by position, and its label would win by position alone. A synthetic probe showed it: reversing a `for` helper and an `identifier` helper changed the survivor, while master kept `identifier` both ways.
   - `mergeAnnotations` can't choose either, because it carries every key, a dropped arm's sources included.
   - `relaxedWord` carries the alias's bag, a label on its content included, onto the reference it builds. Master erased it.
+
+## 9. The moves, measured
+
+Taken 2026-12-10 at master `70489f2d3`. A script walked each root function or getter with the TypeScript 6 API over `packages/codegen/src`, following every value reference transitively (subclass overrides included) and skipping type positions. A call through a stored callback or an interface-typed table is not followed. A property read on a union of classes follows every member's getter, so reach can be over-reported.
+
+### 9a. Findings for review
+
+1. **`configSlots` and `soleSlot` read a stamp written after compile.** `configSlots` filters on `slot.delimiterRole` when `delimiterOf` is set. Both are written only by `stampDelimiterFacets`, which `collectSitePreferences` calls from `emit()`. Measured over the eight grammars, two kinds answer differently before and after: python `string_start` and rust `raw_string_literal_start` have no config slot before and `prefix` after. Spec §4 stamps these after `registerOptions` only. `deriveSurface` reaches `configSlots`, and §4 runs it as compile's last step. Today `surfaceCompilation` derives the surface before `emit()`, so the surface reads the earlier answer and the emitters the later one. Not checked: whether any output depends on the difference.
+   - `stampDelimiterFacets` takes only the node map, so it could run in `compileGrammar`. Not tried; its `delimiter-*` failures would move with it.
+2. **The factory map and `defaultDelimiter` read site preferences.** `buildFactoryMap` reads `resolvedSeparatorArm`, and `declaredDelimiterDefault` reads `resolvedDelimiterArm`. Both arms come from `collectSitePreferences`, which needs the renderer's rules and the options block. Neither computation can run in compile's last pass, and `shownAs`, which takes the factory map's `fieldAliasMap`, follows them.
+3. **The stamps `collectSitePreferences` writes** are more than the two §4 names: `resolvedDelimiterArm`, `resolvedSeparatorArm`, `delimiterFacets`, `delimiterPreference`, `freeText`, `delimiterOf`, a slot's `delimiterRole` and `contentLeaf`.
+4. **`innerGaps` and `innerSite` don't read `registeredOption`** on this master, and are methods taking a context, not getters. `templateLayout` and `ruleMetadata` are no longer members of the node classes.
+
+### 9b. Imports
+
+Counts are the functions each computation reaches in an emitter module outside `emitters/surface/`. The walk is transitive, so moving those functions pulls in no further emitter value. None is a member of a class, so none needs an emitter instance.
+
+| computation | reached in emitter modules | option registration | `collectSitePreferences` stamp | renderer's tables |
+|---|---|---|---|---|
+| `layout` | none | no | no | no |
+| factory map | `factory-map` 7, `shared` 12, `interior` 36, `render-options-rs` 2 | `registeredOption`, `optionDefaultArm`, `optionDefaultKind` | `resolvedSeparatorArm`, `delimiterRole`, `delimiterOf` | no |
+| `bareAccepts`, `textLeavesThrough` | `from` 5, `shared` 17, `kind-discriminant` 2 | `registeredOption` | `delimiterOf`, `delimiterRole` | no |
+| `shownAs` (its own reads) | `node-model` 1 | no | no | no |
+| `interiorPart` | `interior` 15, `shared` 1 | no | no | no |
+| `defaultDelimiter` | `factories` 1 | no | `resolvedDelimiterArm` | no |
+| a slot's `chain` | none | `registeredOption` | no | no |
+| `seat`, `elementSeats` | `shared` 46, `factories` 37, `interior` 13, `overlays/polymorphs` 5, `kind-discriminant` 3, `refine-emit` 3, `node-model` 1 | `registeredOption` | `delimiterOf`, `delimiterRole`, `delimiterPreference` | no |
+| `spelledTrivia` | none | no | no | no |
+| `reservedWordsets` | none | no | no | no |
+| `deriveSurface`, `exportedIrKeyOf` | `shared` 14, `kind-discriminant` 6 | `registeredOption` | `delimiterOf`, `delimiterRole` | no |
+
+Modules of `emitters/surface/`:
+
+| module | emitter modules its functions reach | registration | stamp |
+|---|---|---|---|
+| `surface`, `ir-surface` | `shared`, `kind-discriminant` | `registeredOption` | `delimiterOf`, `delimiterRole` |
+| `sub-factories` | `shared`, `kind-discriminant` | `registeredOption` | `delimiterOf`, `delimiterRole` |
+| `diagnostics` | `built-from-text`, `kind-discriminant`, `interior`, `shared`, `factories` | `registeredOption` | `delimiterOf`, `delimiterRole` |
+| `wrapper-chain` | none | `registeredOption` | no |
+| `spliced-envelopes`, `trivia` | none | no | no |
+
+### 9c. Construction order
+
+Getters of census §7c, by what they read outside their own node. `separatorRequired` and `writtenWordOf` are functions.
+
+| member | other nodes | cycle guard | option registration | stamp |
+|---|---|---|---|---|
+| `configSlots`, `soleSlot` | a value's node, `storageNodeOf` | no | `registeredOption` | `delimiterOf`, `delimiterRole` |
+| `parameterless` (compound) | a value's node, `storageNodeOf` | `#computing` | no | no |
+| `innerGaps`, `innerSite` | a value's node | no | no | no |
+| `writtenWordOf` | `storageNodeOf` | no | no | no |
+| `separatorRequired` | no | no | no | `resolvedSeparatorArm` |
+
+Every other one reads only its own node, so its constructor can stamp it: `endTerminals`, `leadingTerminals`, `annotations`, `diagnosticRule`, `stampExpression`, `parameterless` (base, keyword, punctuation, list), `keywordConstructibleText`, a lexed pattern's `immediate`, a polymorph's `arms`, a leaf's `immediate` and `tokenized`, a pattern's `pattern` and `fixedLiteralText`, `text`, an enum's `literalMembers`, `immediate` and `values`, a supertype's `declared`, `subtypeParseNames` and `subtypeRestampPairs`, and a list's `separatorCandidateKindNames`, `nonEmpty`, `terminatedSeparator` and `separator`.
+
+### 9d. Separators
+
+`separatorRule !== undefined` equals `separatorCandidateKindNames.length > 0` for every list in csharp (10), go (13), java (4), python (23), rust (19) and typescript (8). regex and scm have no list.

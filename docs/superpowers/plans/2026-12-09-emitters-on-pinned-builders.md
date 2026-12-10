@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Tasks 1–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. Each PR ticks its task and this line.
+**Status:** Task 1 reported, awaiting review; Tasks 2–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -110,16 +110,104 @@ Report only, before any code. The report goes to sittir-brainstorm and into this
 **Files:**
 - Modify: this plan (Task 1's notes)
 
-- [ ] **Step 1: List the files.** For each grammar in `allGrammars()`, list every `.ts` and `.rs` file under `generatedRootsFor(grammar)` (`packages/codegen/src/scripts/generated-manifest.ts`). Leave out napi's `index.d.ts` and loader. Add the three tools generators' outputs:
+- [x] **Step 1: List the files.** For each grammar in `allGrammars()`, list every `.ts` and `.rs` file under `generatedRootsFor(grammar)` (`packages/codegen/src/scripts/generated-manifest.ts`). Leave out napi's `index.d.ts` and loader. Add the three tools generators' outputs:
   - `packages/types/src/vocabulary/*` from `packages/tools/src/vocabulary`;
   - `packages/codegen/src/grammar-shapes/grammar-shape.*.ts`;
   - `examples/*.generated.ts`.
-- [ ] **Step 2: Name each file's writer.** For each file, name the emitter code that writes it today (`generate.ts` and `run-codegen.ts` show which result field each comes from). Give its line count per grammar and the task below it belongs to.
-- [ ] **Step 3: List the emit order.** List the modules whose emit input needs another module's facts:
+- [x] **Step 2: Name each file's writer.** For each file, name the emitter code that writes it today (`generate.ts` and `run-codegen.ts` show which result field each comes from). Give its line count per grammar and the task below it belongs to.
+- [x] **Step 3: List the emit order.** List the modules whose emit input needs another module's facts:
   - `src/factories/raw.ts` needs `src/factories/objects.ts`'s builder names;
   - `src/render/hash.rs` and `src/hash.ts` need `src/render/node.rs` and `src/render/options.rs`;
   - any other the census finds.
-- [ ] **Step 4: Report.** Send the table to sittir-brainstorm, and paste it here under "Task 1 notes".
+- [x] **Step 4: Report.** Send the table to sittir-brainstorm, and paste it here under "Task 1 notes".
+
+### Task 1 notes
+
+Taken at master `70489f2d3`. `<g>` is `packages/<grammar>`, `<crate>` is `rust/crates/sittir-<grammar>`. Cells are line counts; `-` means the grammar has no such file. 40 module paths, 304 files, 1995398 lines.
+
+| file | writer (`emitters/`) | task | csharp | go | java | python | regex | rust | scm | typescript |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `<g>/src/portable/build.ts` | `pinned child, mode portableBuild` | 5 | - | 2386 | 27991 | 92161 | - | 114644 | - | 130471 |
+| `<g>/src/descriptor.ts` | `index-file.ts::emitDescriptor` | 6 | 29 | 36 | 36 | 36 | 29 | 36 | 29 | 36 |
+| `<g>/src/index.ts` | `index-file.ts::emitIndex` | 6 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| `<g>/src/reparse-hosts.ts` | `reparse-hosts.ts::emitReparseHosts` | 6 | - | - | 23 | 39 | - | 39 | - | 42 |
+| `<g>/vitest.config.ts` | `config.ts::emitConfig` | 6 | 13 | 13 | 13 | 12 | 12 | 12 | 12 | 12 |
+| `<g>/src/api.ts` | `engine.ts::emitApi` | 7 | 57 | 63 | 54 | 55 | 48 | 62 | 49 | 63 |
+| `<g>/src/backend.ts` | `engine.ts::emitBackend` | 7 | 214 | 214 | 214 | 214 | 214 | 214 | 214 | 214 |
+| `<g>/src/render-engine.ts` | `engine.ts::emitRenderEngine` | 7 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 |
+| `<g>/src/consts.ts` | `consts.ts::emitConsts` | 8 | 89 | 157 | 114 | 166 | 14 | 130 | 12 | 116 |
+| `<g>/src/options.ts` | `options.ts::emitOptions` | 8 | 16 | 16 | 16 | 18 | 16 | 19 | 16 | 29 |
+| `<g>/src/is.ts` | `is.ts::emitIs` | 9 | 2577 | 1544 | 1887 | 2114 | 480 | 2595 | 319 | 2684 |
+| `<g>/src/kinds.ts` | `types.ts::emitTypesModules` | 10 | 621 | 302 | 382 | 368 | 100 | 488 | 80 | 511 |
+| `<g>/src/types-internal.ts` | `types.ts::emitTypesModules` | 10 | 312 | 109 | 187 | 222 | 11 | 261 | 48 | 204 |
+| `<g>/src/types.ts` | `types.ts::emitTypesModules` | 10 | 31878 | 14298 | 18115 | 18802 | 3164 | 28189 | 2680 | 27364 |
+| `<g>/src/utils.ts` | `client-utils.ts::emitClientUtils` | 11 | 5071 | 2159 | 2710 | 2707 | 437 | 3941 | 384 | 4343 |
+| `<g>/src/factories/loose.ts` | `overlays/builder-namespace.ts::builderNamespaceFiles` | 12 | 438 | 257 | 221 | 264 | 67 | 423 | 61 | 310 |
+| `<g>/src/factories/overlays/groups.ts` | `overlays/builder-namespace.ts::builderNamespaceFiles` | 12 | 95 | 67 | 35 | 30 | 16 | 121 | 20 | 89 |
+| `<g>/src/factories/overlays/ir.ts` | `overlays/builder-namespace.ts::builderNamespaceFiles` | 12 | 2834 | 790 | 1021 | 2645 | 387 | 1249 | 156 | 1935 |
+| `<g>/src/factories/overlays/routes.ts` | `overlays/builder-namespace.ts::builderNamespaceFiles` | 12 | 7071 | 1254 | 1827 | 6212 | 1020 | 1469 | 306 | 3292 |
+| `<g>/src/factories/strict.ts` | `overlays/builder-namespace.ts::builderNamespaceFiles` | 12 | 438 | 252 | 221 | 263 | 67 | 419 | 58 | 310 |
+| `<g>/src/ir-strict.ts` | `overlays/builder-namespace.ts::builderNamespaceFiles` | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+| `<g>/src/ir.ts` | `overlays/builder-namespace.ts::builderNamespaceFiles` | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+| `<g>/src/factories/coerce.ts` | `from.ts::FromEmitter` | 13 | 14957 | 6620 | 7962 | 9957 | 1810 | 13411 | 1352 | 13562 |
+| `<g>/src/factories/objects.ts` | `factories.ts::finalize` | 14 | 25104 | 13184 | 14872 | 17642 | 2628 | 24787 | 1870 | 25439 |
+| `<g>/src/factories/raw.ts` | `factories.ts::finalizeDispatch` | 14 | 619 | 361 | 401 | 435 | 123 | 561 | 83 | 583 |
+| `<g>/src/factories/records.ts` | `factories.ts::finalizeRecords` | 14 | 34364 | 16361 | 20028 | 21402 | 3359 | 31910 | 2453 | 35475 |
+| `<g>/src/wrap.ts` | `wrap.ts::WrapEmitter` | 15 | 30452 | 17256 | 18819 | 23377 | 3157 | 31237 | 2468 | 30903 |
+| `<g>/tests/nodes.test.ts` | `test.ts::emitTests` | 16 | 6157 | 2836 | 3339 | 4968 | 986 | 4122 | 517 | 5663 |
+| `<g>/src/portable/index.ts` | `overlays/portable/surface.ts` | 17 | - | 3501 | 4177 | 5744 | - | 11136 | - | 8957 |
+| `<g>/src/portable/map.ts` | `overlays/portable/typed.ts` | 17 | - | 9827 | 12317 | 39881 | - | 67726 | - | 66517 |
+| `<g>/src/portable/table.ts` | `overlays/portable/index.ts` | 17 | - | 114310 | 14307 | 22455 | - | 58189 | - | 43185 |
+| `<crate>/src/lib.rs` | `native-crate.ts::nativeCrateFiles` | 18 | 166 | 166 | 166 | 166 | 166 | 166 | 166 | 166 |
+| `<crate>/src/render/field_ids.rs` | `field-id-rust.ts::emitFieldIdRust` | 18 | 110 | 51 | 84 | 78 | 17 | 96 | 19 | 88 |
+| `<crate>/src/render/kind_ids.rs` | `kind-id-rust.ts::emitKindIdRust` | 18 | 1276 | 638 | 795 | 775 | 230 | 1017 | 191 | 1084 |
+| `<crate>/src/render/mod.rs` | `render-module.ts::libRsContents` | 18 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+| `<crate>/src/render/options.rs` | `render-options-rs.ts` | 19 | 13941 | 4610 | 8525 | 7208 | 441 | 11271 | 1137 | 10356 |
+| `<crate>/src/render/hash.rs` | `render-module.ts::emitHashFiles` | 20 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+| `<crate>/src/render/node.rs` | `render-module.ts::emitRenderModule` | 20 | 61682 | 29236 | 38441 | 40159 | 7372 | 55328 | 6128 | 58806 |
+| `<g>/src/hash.ts` | `render-module.ts::emitHashFiles` | 20 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| `<g>/src/records.ts` | `render-module.ts::emitRenderModule` | 20 | 1291 | 648 | 777 | 701 | 129 | 1040 | 116 | 1226 |
+
+**Tool generators.**
+
+| files | writer | count, lines | task |
+|---|---|---|---|
+| `codegen/src/grammar-shapes/grammar-shape.<g>.ts` | `grammar-shapes/emit-grammar-shape.ts` | 8, 55491 | 21 |
+| `codegen/src/grammar-shapes/upstream/**/grammar.d.ts` | the same, `emitUpstreamDeclarationSource` | 8, 32 | none names it; goes to 21 |
+| `types/src/vocabulary/**` and `<g>/tests/vocabulary-restated.test-d.ts` (python, rust, typescript) | `tools/src/vocabulary/index.ts::generate` | 209, 15660 | 22 |
+| `examples/*.generated.ts` | `tools/src/emit/factory-source.ts` | 6, 1986 | 23 |
+| `tools/tests/emit/__generated__/*.generated.ts` | the same | 12, 1209 | none names it; goes to 23 |
+
+**Generated `.ts` and `.rs` outside the roots Step 1 lists.**
+
+| files | writer | task |
+|---|---|---|
+| `<crate>/build.rs` | `native-crate.ts::nativeCrateFiles` | 18 |
+| `<g>/tests/map-fits.portable.test-d.ts` (go, java, python, rust, typescript) | `overlays/portable/typed.ts` | 17 |
+| `<g>/.sittir/portable.typed.ts` (git-ignored) | the same | 17 |
+| `<g>/grammar.bindings.ts` (go, java, python, rust, typescript; 657 lines) | `sittir tool bindings-inventory --write` | **none** |
+
+`native/index.d.ts` is left out, as Step 1 says.
+
+**Emit order.** A module on the left needs a fact another module's emit produces today.
+
+| module | needs | task |
+|---|---|---|
+| `factories/raw.ts` | `objects.ts`'s builder names and forms, read from its text | 14 |
+| `render/hash.rs`, `src/hash.ts` | the texts of `render/node.rs` and `render/options.rs` | 20 |
+| `render/node.rs` | its own declarations, read back from an unboxed text pass for sizes, boxing and bridges | 20 |
+| `factories/overlays/*` | reachability scanned from emitted lines | 12 |
+| `api.ts`, `render-engine.ts` | `WrapEmitter.rootTreeTypeName` | 7, before 15 |
+| `types.ts` | the builder namespace's `entryRows` and `wires` | 10, before 12 |
+| `utils.ts` | `FactoryEmitter.structure`, filled as the factory modules are walked | 11, before 14 |
+| `tests/nodes.test.ts`, `portable/*` | the template emitter's render bodies | 16, 17 |
+
+For the rows whose task comes before the task of the module they need, the fact has to be computed by the generator side before either module moves.
+
+**For review.**
+1. `grammar.bindings.ts` is a generated `.ts` file that no task names and that the goal covers. It needs a task, or the goal says it is out.
+2. 204 of the vocabulary generator's 209 files are hand-written files in which it rewrites heritage clauses in place (`restatedSources`). An emitter that builds the whole module would have to carry the hand-written content in its emit input, which the emit-input rules forbid (no source text of a construct). Task 22 needs a ruling: it builds only the clauses, or these files stay as they are.
+3. Tasks 6 and 12 both name `ir.ts`, `ir-strict.ts`, `factories/loose.ts` and `factories/strict.ts`. Their one writer is `builderNamespaceFiles`, so the table puts them in 12.
 
 ### Task 2: The pin moves to master and holds `@sittir/rust`
 
