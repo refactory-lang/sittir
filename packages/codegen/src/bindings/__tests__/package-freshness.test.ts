@@ -2,7 +2,7 @@ import { mkdtempSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileForGeneration } from '../../generate.ts';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage, type GrammarPackage } from '../../grammars.ts';
@@ -42,18 +42,18 @@ beforeEach(() => {
 });
 
 describe('a package whose grammar bindings are stale', () => {
-	it('is refused by the compile before it is evaluated', async () => {
-		await expect(compileGrammar({ package: rust })).rejects.toThrow(StaleBindingsError);
+	it('is refused by the compile generation runs before it is evaluated', async () => {
+		await expect(compileForGeneration({ package: rust })).rejects.toThrow(StaleBindingsError);
 		expect(evaluate).not.toHaveBeenCalled();
 	});
 
 	it.each([{ unbound: true }, { base: true }])('is evaluated by a compile that reads no grammar bindings (%o)', async (evaluation) => {
-		await expect(compileGrammar({ package: rust, evaluation })).rejects.toBe(reached);
+		await expect(compileForGeneration({ package: rust, evaluation })).rejects.toBe(reached);
 		expect(assertBindingsFresh).not.toHaveBeenCalled();
 	});
 
 	it('is evaluated by the compile of a package with no grammar.sittir.ts, which evaluates the upstream grammar alone', async () => {
-		await expect(compileGrammar({ package: packageWithoutGrammarEntry() })).rejects.toBe(reached);
+		await expect(compileForGeneration({ package: packageWithoutGrammarEntry() })).rejects.toBe(reached);
 		expect(assertBindingsFresh).not.toHaveBeenCalled();
 	});
 

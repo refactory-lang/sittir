@@ -11,8 +11,8 @@
 		"**/__tests__", "**/*.test.ts", "**/*.test-d.ts",
 		"src/emitters",
 		"src/index.ts", "src/run-codegen.ts", "src/generate.ts", "src/trace.ts",
-		"src/validate", "src/scripts/emit-diff.ts",
-		"src/bindings/index.ts", "src/bindings/input.ts",
-		"src/bootstrap/pinned.ts", "src/bindings/pinned-reader.child.ts", "src/bindings/pinned-reader.ts", "src/bindings/pinned-vocabulary.ts", "src/bindings/pinned-typescript.ts"
+		"src/validate", "src/scripts/emit-diff.ts", "src/scripts/generated-manifest.ts", "src/scripts/verify-manifests-cli.ts",
+		"src/bindings",
+		"src/bootstrap/pinned.ts"
 	]
 }

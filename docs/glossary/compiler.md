@@ -1645,12 +1645,11 @@ Evaluates the grammar package through `evaluatePackage`
 and gates it through `diagnoseGrammar`, throwing `GrammarDiagnosticError` with the blocked
 records and every record the gate saw when it does not pass. The config names the package, not the grammar, so the
 caller resolves it once. The node map is then finished (`completeNodeMap`); the `ir` surface is derived from it at emit (`emitters/surface/surface.ts::deriveSurface`).
-Before it evaluates a package with its grammar bindings (`dsl/evaluate-package.ts::readsGrammarBindings`), it refuses stale ones (`bindings/module.ts::assertPackageBindingsFresh`), so
-nothing the compile evaluates or generates uses grammar bindings derived from other sources than the ones on disk.
+It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
 With `unbound` it evaluates the package without its grammar bindings: the
-base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`. None of these reads the grammar bindings, so none is checked.
+base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
 
 ### `packages/codegen/src/compiler/compile.ts::diagnoseGrammar`
 

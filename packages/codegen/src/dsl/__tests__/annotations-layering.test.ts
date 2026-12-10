@@ -23,7 +23,7 @@ const RESTRICTED_NAMES = READER_MODULES.flatMap((module) =>
  *  import the restricted real-shape accessors: enrich, wire (incl. transform
  *  machinery — the DSL's override-patch resolver). `.test.ts` files are
  *  exempted separately above, so they don't need an entry here. */
-const SANCTIONED_CODEGEN_DIRS = ['dsl/', 'compiler/diagnostics/', 'compiler/assemble.ts', 'compiler/model/'];
+const SANCTIONED_CODEGEN_DIRS = ['dsl/', 'compiler/diagnostics/', 'compiler/assemble.ts', 'compiler/model/', 'bindings/'];
 
 /** Diagnostics-emission surface under packages/tools/src — validator +
  *  probe + discover modules read facts to REPORT, never to drive codegen. */
@@ -42,10 +42,7 @@ const SANCTIONED_TOOLS_DIRS = ['validate/', 'probe/', 'discover/'];
  * gate is exception-free; any future entry here needs the same bar this one
  * met (individually justified, with a tracked follow-up) before landing.
  */
-const ALLOWLIST: ReadonlyMap<string, string> = new Map([
-	['bindings/grammar-bindings.ts', 'the bindings compiler reads the group-lift helpers until it leaves the compiler project'],
-	['bindings/input.ts', 'the bindings compiler reads the group-lift helpers until it leaves the compiler project']
-]);
+const ALLOWLIST: ReadonlyMap<string, string> = new Map();
 
 function walk(dir: string, out: string[]): void {
 	for (const name of readdirSync(dir)) {

@@ -426,7 +426,7 @@ Generation refused over a grammar's committed grammar bindings: missing, or deri
 
 ### `packages/codegen/src/bindings/hash.ts::assertBindingsFresh`
 
-Codegen's check of a grammar's generated layer: it throws `StaleBindingsError` with the message `bindingsStaleness` gives, and passes when that gives none. `compileGrammar` runs it before it evaluates a package's top layer (`module.ts::assertPackageBindingsFresh`, with the hash `module.ts::loadBindingsHash` reads), so a stale layer is reported as stale and never evaluated. Compiling layer 1 alone (`unbound`) skips it, since that is the compile the inventory regenerates the layer from. The base grammar's own staleness is the generated-output freshness check's.
+Codegen's check of a grammar's generated layer: it throws `StaleBindingsError` with the message `bindingsStaleness` gives, and passes when that gives none. `generate.ts::compileForGeneration` runs it before it evaluates a package's top layer (`module.ts::assertPackageBindingsFresh`, with the hash `module.ts::loadBindingsHash` reads), so a stale layer is reported as stale and never evaluated. Compiling layer 1 alone (`unbound`) skips it, since that is the compile the inventory regenerates the layer from. The base grammar's own staleness is the generated-output freshness check's.
 
 ### `packages/codegen/src/bindings/hash.ts::bindingsStaleness`
 
@@ -1671,7 +1671,7 @@ The entry stored at `file`, or nothing when there is none or its bytes are not a
 The store under `dir` for code whose digest is `reader`. A read's entry is `<dir>/<mode>/<sha256 of input>.json`. It answers when its `reader` is this digest and it holds a value; otherwise `run` answers and its value replaces the entry (`writeFileAtomic`), so each mode and input has one entry, the latest code's answer. A rejected `run` stores nothing, so a failure is never memoized. Two checkouts whose reader code differs replace each other's entry for the same input, each paying one child start.
 ### `packages/codegen/src/bindings/module.ts::assertPackageBindingsFresh`
 
-`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `compileGrammar` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `evaluatePackage` does not, so the tools that read a package while its grammar bindings are stale still evaluate it.
+`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `generate.ts::compileForGeneration` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `compileGrammar` and `evaluatePackage` do not, so the tools that read a package while its grammar bindings are stale still evaluate it.
 
 ### `packages/codegen/src/bindings/lead-facts.ts::headSite`
 

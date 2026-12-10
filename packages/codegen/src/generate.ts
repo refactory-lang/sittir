@@ -1,7 +1,9 @@
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
-import { compileGrammar, assertCompilation, type Compilation } from './compiler/compile.ts';
+import { compileGrammar, assertCompilation, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
+import { readsGrammarBindings } from './dsl/evaluate-package.ts';
+import { assertPackageBindingsFresh } from './bindings/module.ts';
 
 import { emitKindIdRust } from './emitters/kind-id-rust.ts';
 import { emitFieldIdRust } from './emitters/field-id-rust.ts';
@@ -290,8 +292,13 @@ function collectEvaluateSynthesizedKinds(raw: RawGrammar): ReadonlySet<string> {
 	return new Set([...raw.evaluateSynthesized].filter((kind) => raw.ruleCatalog.rootsByKind.has(kind)));
 }
 
+export async function compileForGeneration(cfg: CompileGrammarConfig): Promise<Compilation> {
+	if (readsGrammarBindings(cfg.package, cfg.evaluation)) await assertPackageBindingsFresh(cfg.package);
+	return compileGrammar(cfg);
+}
+
 async function compileFromPackage(pkg: GrammarPackage, cfg: GenerateConfig): Promise<Compilation> {
-	return compileGrammar({
+	return compileForGeneration({
 		package: pkg,
 		generatedIdTables: await loadPackageIdTables(pkg),
 		allowDiagnostics: cfg.allowDiagnostics
