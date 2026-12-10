@@ -591,6 +591,8 @@ Anything else is stop 5.
 ### Task 5: Java
 
 - [ ] **Step 1:** The grammar edits in `packages/java/grammar.sittir.ts`: J23's and J42's reauthors, R6's alias and O16's `array_type` reauthor (O16 is ruled (a)). J39's label alias is the follow-up's.
+  - **Java's digits follow JLS Digits in every numeric token** (brainstorm, 2026-12-10, from design's finding on the folds PR). The rule covers underscore runs (`1__0`, `0x1__2`, `0x1__2p0`, `1e1__0`, `1__0.5`, `0b1__0`, `01__7`) and the decimal float's leading zero (`01e5`, `09f`). javac accepts each, and upstream's parser and ours refuse each, so each is a witness with a local corpus entry.
+  - The leading-zero fix merges the decimal float's sub-arms. `_arm3_arm1`/`_arm3_arm2` and `_arm4_arm1`/`_arm4_arm2` become one arm each (names not checked), so row J33 follows the merged arms. R7's `decimal_floating_point_literal_arm*` still matches. No row names the integer literals, whose underscore runs the same edit fixes.
 - [ ] **Step 2:** The bindings rows: § E's Java rows, § J (J39's `label` and `body` captures, not its alias), R5–R7, the O15 modifiers recipe and § K's Java kinds.
 - [ ] **Step 3:** As Task 4 Step 3, for Java.
 - [ ] **Step 4:** `pnpm exec vitest run packages/java/tests`, with one read per row group added to `packages/java/tests/portable-read.test.ts`. Expected: green.
