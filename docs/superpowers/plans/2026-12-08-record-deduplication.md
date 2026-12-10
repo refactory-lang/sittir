@@ -226,9 +226,9 @@ The position takes a row's `inner` word when the row holds no entries inside it,
 
 ### Task 12: Superseded paths go
 
-**Status:** not started.
+**Status:** in progress on `perf/dedup-phase3-cells`, not pushed; its gates run on the PR's final head. Rulings: (a) a record header's kind takes 16 bits in every grammar, the TextRef head's width (the user, 2026-12-09; the spec's Rulings): `KIND_BITS` stays exported by every native package as that one width, and `CellFormat.kindBits` keeps reading it; the per-grammar width goes.
 
-**Files:** `CellFormat`'s `kindBits` and the parsed-form fields, `RecordSpace::kind_bits`, the grammar's emitted kind bits in codegen (`packages/codegen/src/emitters`, the native crate templates), the node macros' parsed-layout attributes, the parsed-only readers left after Phase 4, and their glossary entries
+**Files:** `CellFormat`'s parsed-form fields; the per-grammar kind width: `EngineGrammar::KIND_BITS` and the `KIND_BITS` codegen emits for each grammar (`packages/codegen/src/emitters`, the native crate templates), `RecordSpace::kind_bits`, `TriviaStore::with_kind_bits` and every kind-width argument (`header_of`, `HeaderLayout::of` and `onto`), with `PARSED_KIND_BITS` folded into the one width; the node macros' parsed-layout attributes, the parsed-only readers left after Phase 4, and their glossary entries
 
 - [ ] **Step 1:** A test that parsed and built record layouts agree word for word for every kind of every grammar (generated record-layout consistency).
 - [ ] **Step 2:** Remove the superseded code. Regenerate.
