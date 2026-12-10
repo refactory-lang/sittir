@@ -32,9 +32,15 @@ runs:
         toolchain: ${{ steps.pin.outputs.channel }}
         targets: ${{ inputs.targets }}
         components: ${{ steps.pin.outputs.components }}
-    - name: Install lld where the image has none
+    - name: Put the toolchain's lld on PATH where the image has none
       if: runner.os == 'Linux'
       shell: bash
       run: |
         # The engine's build.rs links every Linux target with -fuse-ld=lld, and the arm64 image ships no ld.lld.
-        command -v ld.lld >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq lld; }
+        # The pinned toolchain carries one, so no package index is needed.
+        if ! command -v ld.lld >/dev/null; then
+          host=$(rustc -vV | sed -n 's/^host: //p')
+          bin="$(rustc --print sysroot)/lib/rustlib/$host/bin/gcc-ld"
+          "$bin/ld.lld" --version
+          echo "$bin" >> "$GITHUB_PATH"
+        fi
