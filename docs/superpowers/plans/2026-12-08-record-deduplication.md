@@ -281,3 +281,12 @@ The list-rebuild probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/
 - [ ] **Step 3: Implement** per Interfaces, with native's chunk policy following the same rule. Run Step 2's command. Expected: pass.
 - [ ] **Step 4: The threshold.** Rerun both probe shapes with `ARENA_LONG_RUN_WORDS` at 256, 1024 and 4096 words. Keep the smallest at which the paired runner's build and built-root edit rows on ARM64 move by no more than the A/A floor. Record the table in the probe's README.
 - [ ] **Step 5: Gate and commit.** `sittir validate history` +0 −0 on every grammar, since allocation changes no output. CI's cargo test, the vitest suite, and the paired build and edit rows: arena storage is never slower than object storage. New exported declarations get glossary entries in the same commit.
+
+### Task 16: A side written on a parsed unit reparses nothing
+
+**Status:** not started. Step 1 comes after the deduplication PR merges.
+
+An arena audit (2026-12-10) found that writing a side on a unit of a parsed node reparses its whole source. `Arena.#siteSpan` asks `readUnitSpan` for a unit's cell, and `Engine::unit_span` (`arena/built.rs`) builds a new `Parser`, parses the source and walks down from the root to find the unit's bytes. So 1,000 comment writes on operators cost 1,000 parses. That re-derives a fact the read had, against working standard 3. A flag's sides never take this path: they are found by the flag's site (the arena-trees spec, "A comment beside a flag is the flag's side").
+
+- [ ] **Step 1: A costed proposal, before any code.** Weigh the audit's two options with numbers: one parse cached per source across a batch of writes, or the unit's span stamped at read, which every parse pays. Measure the stamp's cost on the paired parse rows, and the cache's on a write-heavy edit row. The user picks.
+- [ ] **Step 2 onward** follow the pick, red first: 1,000 side writes on the units of one parsed source run no parse after the first, or none.
