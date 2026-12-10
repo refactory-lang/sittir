@@ -2,7 +2,7 @@
  * SC-012: grouped sub-namespace access produces identical output to flat access.
  *
  * `ir.expression.binary(config)` and `ir.binaryExpression(config)` resolve to the
- * same entry, in the default engine's builder table and in the strict one.
+ * same entry, in the default engine's builder namespace and in the strict one.
  * (The flat `ir.*` already uses supertype-stripped short keys; the grouped
  * surface mirrors those under `ir.<supertype>.<member>`.)
  */

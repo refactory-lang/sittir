@@ -4,130 +4,130 @@ import * as K from './routes.js';
 import { delegate } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
-import type { AnyTable } from './routes.js';
+import type { AnyBuilders } from './routes.js';
 
-export interface Ir<Table extends AnyTable> {
-	readonly sourceFile: Overlay.Routes<Table>['sourceFile'];
-	readonly packageClause: Table['buildPackageClause'];
-	readonly importDeclaration: Overlay.Routes<Table>['importDeclaration'];
-	readonly importSpec: Table['buildImportSpec'];
-	readonly importSpecList: Overlay.Routes<Table>['importSpecList'];
-	readonly constDeclaration: Overlay.Routes<Table>['constDeclaration'];
-	readonly constSpec: Overlay.Routes<Table>['constSpec'];
-	readonly varDeclaration: Overlay.Routes<Table>['varDeclaration'];
-	readonly varSpec: Overlay.Routes<Table>['varSpec'];
-	readonly varSpecList: Table['buildVarSpecList'];
-	readonly functionDeclaration: Table['buildFunctionDeclaration'];
-	readonly methodDeclaration: Table['buildMethodDeclaration'];
-	readonly typeParameterList: Table['buildTypeParameterList'];
-	readonly typeParameterDeclaration: Table['buildTypeParameterDeclaration'];
-	readonly parameterList: Table['buildParameterList'];
-	readonly parameterDeclaration: Table['buildParameterDeclaration'];
-	readonly variadicParameterDeclaration: Table['buildVariadicParameterDeclaration'];
-	readonly typeAlias: Table['buildTypeAlias'];
-	readonly typeDeclaration: Overlay.Routes<Table>['typeDeclaration'];
-	readonly typeSpec: Table['buildTypeSpec'];
-	readonly expressionList: Table['buildExpressionList'];
-	readonly parenthesizedType: Table['buildParenthesizedType'];
-	readonly genericType: Table['buildGenericType'];
-	readonly typeArguments: Table['buildTypeArguments'];
-	readonly pointerType: Table['buildPointerType'];
-	readonly arrayType: Table['buildArrayType'];
-	readonly implicitLengthArrayType: Table['buildImplicitLengthArrayType'];
-	readonly sliceType: Table['buildSliceType'];
-	readonly structType: Table['buildStructType'];
-	readonly negatedType: Table['buildNegatedType'];
-	readonly fieldDeclarationList: Overlay.Routes<Table>['fieldDeclarationList'];
-	readonly fieldDeclaration: Overlay.Routes<Table>['fieldDeclaration'];
-	readonly interfaceType: Overlay.Routes<Table>['interfaceType'];
-	readonly methodElem: Table['buildMethodElem'];
-	readonly typeElem: Table['buildTypeElem'];
-	readonly mapType: Table['buildMapType'];
-	readonly functionType: Table['buildFunctionType'];
-	readonly block: Table['buildBlock'];
-	readonly statementList: Overlay.Routes<Table>['statementList'];
-	readonly expressionStatement: Table['buildExpressionStatement'];
-	readonly sendStatement: Table['buildSendStatement'];
-	readonly receiveStatement: Overlay.Routes<Table>['receiveStatement'];
-	readonly incStatement: Table['buildIncStatement'];
-	readonly decStatement: Table['buildDecStatement'];
-	readonly assignmentStatement: Table['buildAssignmentStatement'];
-	readonly shortVarDeclaration: Table['buildShortVarDeclaration'];
-	readonly labeledStatement: Table['buildLabeledStatement'];
-	readonly emptyLabeledStatement: Table['buildEmptyLabeledStatement'];
-	readonly breakStatement: Table['buildBreakStatement'];
-	readonly continueStatement: Table['buildContinueStatement'];
-	readonly gotoStatement: Table['buildGotoStatement'];
-	readonly returnStatement: Table['buildReturnStatement'];
-	readonly goStatement: Table['buildGoStatement'];
-	readonly deferStatement: Table['buildDeferStatement'];
-	readonly ifStatement: Table['buildIfStatement'];
-	readonly forStatement: Overlay.Routes<Table>['forStatement'];
-	readonly forClause: Table['buildForClause'];
-	readonly rangeClause: Overlay.Routes<Table>['rangeClause'];
-	readonly expressionSwitchStatement: Table['buildExpressionSwitchStatement'];
-	readonly expressionCase: Table['buildExpressionCase'];
-	readonly defaultCase: Table['buildDefaultCase'];
-	readonly typeSwitchStatement: Table['buildTypeSwitchStatement'];
-	readonly typeCase: Table['buildTypeCase'];
-	readonly selectStatement: Table['buildSelectStatement'];
-	readonly communicationCase: Table['buildCommunicationCase'];
-	readonly parenthesizedExpression: Table['buildParenthesizedExpression'];
-	readonly callExpression: Overlay.Routes<Table>['callExpression'];
-	readonly variadicArgument: Table['buildVariadicArgument'];
-	readonly specialArgumentList: Overlay.Routes<Table>['specialArgumentList'];
-	readonly argumentList: Table['buildArgumentList'];
-	readonly selectorExpression: Table['buildSelectorExpression'];
-	readonly indexExpression: Table['buildIndexExpression'];
-	readonly sliceExpression: Overlay.Routes<Table>['sliceExpression'];
-	readonly typeAssertionExpression: Table['buildTypeAssertionExpression'];
-	readonly typeConversionExpression: Table['buildTypeConversionExpression'];
-	readonly typeInstantiationExpression: Overlay.Routes<Table>['typeInstantiationExpression'];
-	readonly compositeLiteral: Table['buildCompositeLiteral'];
-	readonly literalValue: Table['buildLiteralValue'];
-	readonly literalElement: Overlay.Routes<Table>['literalElement'];
-	readonly keyedElement: Table['buildKeyedElement'];
-	readonly funcLiteral: Table['buildFuncLiteral'];
-	readonly unaryExpression: Table['buildUnaryExpression'];
-	readonly binaryExpression: Table['buildBinaryExpression'];
-	readonly qualifiedType: Table['buildQualifiedType'];
-	readonly rawStringLiteral: Table['buildRawStringLiteral'];
-	readonly interpretedStringLiteral: Table['buildInterpretedStringLiteral'];
-	readonly floatLiteralArm1: Table['buildFloatLiteralArm1'];
-	readonly floatLiteralArm4Arm1: Table['buildFloatLiteralArm4Arm1'];
-	readonly floatLiteralArm4Arm2: Table['buildFloatLiteralArm4Arm2'];
-	readonly floatLiteralArm4Arm3: Table['buildFloatLiteralArm4Arm3'];
-	readonly runeLiteralArm2Arm5: Table['buildRuneLiteralArm2Arm5'];
-	readonly importSpecs: Table['buildImportSpecs'];
-	readonly typeParameterDeclarations: Table['buildTypeParameterDeclarations'];
-	readonly parameterListElements: Table['buildParameterListElements'];
-	readonly typeDeclarationElements: Table['buildTypeDeclarationElements'];
-	readonly typeElems: Table['buildTypeElems'];
-	readonly fieldDeclarations: Table['buildFieldDeclarations'];
-	readonly interfaceElems: Table['buildInterfaceElems'];
-	readonly statements: Table['buildStatements'];
-	readonly argumentListElements: Table['buildArgumentListElements'];
-	readonly types: Table['buildTypes'];
-	readonly literalValueElements: Table['buildLiteralValueElements'];
-	readonly constDeclarationArm: Table['buildConstDeclarationArm'];
-	readonly fieldDeclarationArm: Table['buildFieldDeclarationArm'];
-	readonly channelTypeBidirectional: Table['buildChannelTypeBidirectional'];
-	readonly channelTypeSendOnly: Table['buildChannelTypeSendOnly'];
-	readonly channelTypeReceiveOnly: Table['buildChannelTypeReceiveOnly'];
-	readonly typeConstraint: Table['buildTypeConstraint'];
-	readonly channelType: Overlay.Routes<Table>['channelType'];
-	readonly simpleStatement: Overlay.Routes<Table>['simpleStatement'];
-	readonly escapeSequence: Overlay.Routes<Table>['escapeSequence'];
-	readonly intLiteral: Overlay.Routes<Table>['intLiteral'];
-	readonly comment: Overlay.Routes<Table>['comment'];
-	readonly floatLiteralArm4: Overlay.Routes<Table>['floatLiteralArm4'];
-	readonly imaginaryLiteralArm9: Overlay.Routes<Table>['imaginaryLiteralArm9'];
-	readonly runeLiteralArm2: Overlay.Routes<Table>['runeLiteralArm2'];
-	readonly simpleType: Overlay.Routes<Table>['simpleType'];
-	readonly floatLiteral: Overlay.Routes<Table>['floatLiteral'];
-	readonly imaginaryLiteral: Overlay.Routes<Table>['imaginaryLiteral'];
-	readonly runeLiteral: Overlay.Routes<Table>['runeLiteral'];
-	readonly type: Overlay.Routes<Table>['type'];
+export interface Ir<Builders extends AnyBuilders> {
+	readonly sourceFile: Overlay.Routes<Builders>['sourceFile'];
+	readonly packageClause: Builders['buildPackageClause'];
+	readonly importDeclaration: Overlay.Routes<Builders>['importDeclaration'];
+	readonly importSpec: Builders['buildImportSpec'];
+	readonly importSpecList: Overlay.Routes<Builders>['importSpecList'];
+	readonly constDeclaration: Overlay.Routes<Builders>['constDeclaration'];
+	readonly constSpec: Overlay.Routes<Builders>['constSpec'];
+	readonly varDeclaration: Overlay.Routes<Builders>['varDeclaration'];
+	readonly varSpec: Overlay.Routes<Builders>['varSpec'];
+	readonly varSpecList: Builders['buildVarSpecList'];
+	readonly functionDeclaration: Builders['buildFunctionDeclaration'];
+	readonly methodDeclaration: Builders['buildMethodDeclaration'];
+	readonly typeParameterList: Builders['buildTypeParameterList'];
+	readonly typeParameterDeclaration: Builders['buildTypeParameterDeclaration'];
+	readonly parameterList: Builders['buildParameterList'];
+	readonly parameterDeclaration: Builders['buildParameterDeclaration'];
+	readonly variadicParameterDeclaration: Builders['buildVariadicParameterDeclaration'];
+	readonly typeAlias: Builders['buildTypeAlias'];
+	readonly typeDeclaration: Overlay.Routes<Builders>['typeDeclaration'];
+	readonly typeSpec: Builders['buildTypeSpec'];
+	readonly expressionList: Builders['buildExpressionList'];
+	readonly parenthesizedType: Builders['buildParenthesizedType'];
+	readonly genericType: Builders['buildGenericType'];
+	readonly typeArguments: Builders['buildTypeArguments'];
+	readonly pointerType: Builders['buildPointerType'];
+	readonly arrayType: Builders['buildArrayType'];
+	readonly implicitLengthArrayType: Builders['buildImplicitLengthArrayType'];
+	readonly sliceType: Builders['buildSliceType'];
+	readonly structType: Builders['buildStructType'];
+	readonly negatedType: Builders['buildNegatedType'];
+	readonly fieldDeclarationList: Overlay.Routes<Builders>['fieldDeclarationList'];
+	readonly fieldDeclaration: Overlay.Routes<Builders>['fieldDeclaration'];
+	readonly interfaceType: Overlay.Routes<Builders>['interfaceType'];
+	readonly methodElem: Builders['buildMethodElem'];
+	readonly typeElem: Builders['buildTypeElem'];
+	readonly mapType: Builders['buildMapType'];
+	readonly functionType: Builders['buildFunctionType'];
+	readonly block: Builders['buildBlock'];
+	readonly statementList: Overlay.Routes<Builders>['statementList'];
+	readonly expressionStatement: Builders['buildExpressionStatement'];
+	readonly sendStatement: Builders['buildSendStatement'];
+	readonly receiveStatement: Overlay.Routes<Builders>['receiveStatement'];
+	readonly incStatement: Builders['buildIncStatement'];
+	readonly decStatement: Builders['buildDecStatement'];
+	readonly assignmentStatement: Builders['buildAssignmentStatement'];
+	readonly shortVarDeclaration: Builders['buildShortVarDeclaration'];
+	readonly labeledStatement: Builders['buildLabeledStatement'];
+	readonly emptyLabeledStatement: Builders['buildEmptyLabeledStatement'];
+	readonly breakStatement: Builders['buildBreakStatement'];
+	readonly continueStatement: Builders['buildContinueStatement'];
+	readonly gotoStatement: Builders['buildGotoStatement'];
+	readonly returnStatement: Builders['buildReturnStatement'];
+	readonly goStatement: Builders['buildGoStatement'];
+	readonly deferStatement: Builders['buildDeferStatement'];
+	readonly ifStatement: Builders['buildIfStatement'];
+	readonly forStatement: Overlay.Routes<Builders>['forStatement'];
+	readonly forClause: Builders['buildForClause'];
+	readonly rangeClause: Overlay.Routes<Builders>['rangeClause'];
+	readonly expressionSwitchStatement: Builders['buildExpressionSwitchStatement'];
+	readonly expressionCase: Builders['buildExpressionCase'];
+	readonly defaultCase: Builders['buildDefaultCase'];
+	readonly typeSwitchStatement: Builders['buildTypeSwitchStatement'];
+	readonly typeCase: Builders['buildTypeCase'];
+	readonly selectStatement: Builders['buildSelectStatement'];
+	readonly communicationCase: Builders['buildCommunicationCase'];
+	readonly parenthesizedExpression: Builders['buildParenthesizedExpression'];
+	readonly callExpression: Overlay.Routes<Builders>['callExpression'];
+	readonly variadicArgument: Builders['buildVariadicArgument'];
+	readonly specialArgumentList: Overlay.Routes<Builders>['specialArgumentList'];
+	readonly argumentList: Builders['buildArgumentList'];
+	readonly selectorExpression: Builders['buildSelectorExpression'];
+	readonly indexExpression: Builders['buildIndexExpression'];
+	readonly sliceExpression: Overlay.Routes<Builders>['sliceExpression'];
+	readonly typeAssertionExpression: Builders['buildTypeAssertionExpression'];
+	readonly typeConversionExpression: Builders['buildTypeConversionExpression'];
+	readonly typeInstantiationExpression: Overlay.Routes<Builders>['typeInstantiationExpression'];
+	readonly compositeLiteral: Builders['buildCompositeLiteral'];
+	readonly literalValue: Builders['buildLiteralValue'];
+	readonly literalElement: Overlay.Routes<Builders>['literalElement'];
+	readonly keyedElement: Builders['buildKeyedElement'];
+	readonly funcLiteral: Builders['buildFuncLiteral'];
+	readonly unaryExpression: Builders['buildUnaryExpression'];
+	readonly binaryExpression: Builders['buildBinaryExpression'];
+	readonly qualifiedType: Builders['buildQualifiedType'];
+	readonly rawStringLiteral: Builders['buildRawStringLiteral'];
+	readonly interpretedStringLiteral: Builders['buildInterpretedStringLiteral'];
+	readonly floatLiteralArm1: Builders['buildFloatLiteralArm1'];
+	readonly floatLiteralArm4Arm1: Builders['buildFloatLiteralArm4Arm1'];
+	readonly floatLiteralArm4Arm2: Builders['buildFloatLiteralArm4Arm2'];
+	readonly floatLiteralArm4Arm3: Builders['buildFloatLiteralArm4Arm3'];
+	readonly runeLiteralArm2Arm5: Builders['buildRuneLiteralArm2Arm5'];
+	readonly importSpecs: Builders['buildImportSpecs'];
+	readonly typeParameterDeclarations: Builders['buildTypeParameterDeclarations'];
+	readonly parameterListElements: Builders['buildParameterListElements'];
+	readonly typeDeclarationElements: Builders['buildTypeDeclarationElements'];
+	readonly typeElems: Builders['buildTypeElems'];
+	readonly fieldDeclarations: Builders['buildFieldDeclarations'];
+	readonly interfaceElems: Builders['buildInterfaceElems'];
+	readonly statements: Builders['buildStatements'];
+	readonly argumentListElements: Builders['buildArgumentListElements'];
+	readonly types: Builders['buildTypes'];
+	readonly literalValueElements: Builders['buildLiteralValueElements'];
+	readonly constDeclarationArm: Builders['buildConstDeclarationArm'];
+	readonly fieldDeclarationArm: Builders['buildFieldDeclarationArm'];
+	readonly channelTypeBidirectional: Builders['buildChannelTypeBidirectional'];
+	readonly channelTypeSendOnly: Builders['buildChannelTypeSendOnly'];
+	readonly channelTypeReceiveOnly: Builders['buildChannelTypeReceiveOnly'];
+	readonly typeConstraint: Builders['buildTypeConstraint'];
+	readonly channelType: Overlay.Routes<Builders>['channelType'];
+	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
+	readonly escapeSequence: Overlay.Routes<Builders>['escapeSequence'];
+	readonly intLiteral: Overlay.Routes<Builders>['intLiteral'];
+	readonly comment: Overlay.Routes<Builders>['comment'];
+	readonly floatLiteralArm4: Overlay.Routes<Builders>['floatLiteralArm4'];
+	readonly imaginaryLiteralArm9: Overlay.Routes<Builders>['imaginaryLiteralArm9'];
+	readonly runeLiteralArm2: Overlay.Routes<Builders>['runeLiteralArm2'];
+	readonly simpleType: Overlay.Routes<Builders>['simpleType'];
+	readonly floatLiteral: Overlay.Routes<Builders>['floatLiteral'];
+	readonly imaginaryLiteral: Overlay.Routes<Builders>['imaginaryLiteral'];
+	readonly runeLiteral: Overlay.Routes<Builders>['runeLiteral'];
+	readonly type: Overlay.Routes<Builders>['type'];
 	readonly dot: typeof F.buildDot;
 	readonly blankIdentifier: typeof F.buildBlankIdentifier;
 	readonly emptyStatement: typeof F.buildEmptyStatement;
@@ -165,39 +165,39 @@ export interface Ir<Table extends AnyTable> {
 	readonly rawStringLiteralContent: typeof F.buildRawStringLiteralContent;
 	readonly interpretedStringLiteralContent: typeof F.buildInterpretedStringLiteralContent;
 	readonly importSpecListArm: typeof F.buildImportSpecListArm;
-	readonly statement: Overlay.Group<Table, 'statement'>;
-	readonly expression: Overlay.Group<Table, 'expression'>;
-	readonly layout: Overlay.Group<Table, 'layout'>;
+	readonly statement: Overlay.Group<Builders, 'statement'>;
+	readonly expression: Overlay.Group<Builders, 'expression'>;
+	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
-	const $at = <K extends keyof Table>(key: K): Table[K] => $table[key];
-	const importSpecList: Overlay.Routes<Table>['importSpecList'] = $at('importSpecList$seated');
-	const importDeclaration$importSpec: Overlay.Routes<Table>['importDeclaration$importSpec'] =
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
+	const importSpecList: Overlay.Routes<Builders>['importSpecList'] = $at('importSpecList$seated');
+	const importDeclaration$importSpec: Overlay.Routes<Builders>['importDeclaration$importSpec'] =
 		K.importDeclaration$importSpec(F.buildImportDeclaration, $at('buildImportSpec'));
-	const importDeclaration$importSpecList: Overlay.Routes<Table>['importDeclaration$importSpecList'] =
+	const importDeclaration$importSpecList: Overlay.Routes<Builders>['importDeclaration$importSpecList'] =
 		K.importDeclaration$importSpecList(F.buildImportDeclaration, importSpecList);
-	const importDeclaration: Overlay.Routes<Table>['importDeclaration'] = Object.freeze(
+	const importDeclaration: Overlay.Routes<Builders>['importDeclaration'] = Object.freeze(
 		Object.assign(delegate($at('buildImportDeclaration')), {
 			importSpec: importDeclaration$importSpec,
 			importSpecList: importDeclaration$importSpecList
 		} as const)
 	);
-	const sourceFile$packageClause: Overlay.Routes<Table>['sourceFile$packageClause'] = K.sourceFile$packageClause(
+	const sourceFile$packageClause: Overlay.Routes<Builders>['sourceFile$packageClause'] = K.sourceFile$packageClause(
 		$at('sourceFile$seated'),
 		$at('buildPackageClause')
 	);
-	const sourceFile$functionDeclaration: Overlay.Routes<Table>['sourceFile$functionDeclaration'] =
+	const sourceFile$functionDeclaration: Overlay.Routes<Builders>['sourceFile$functionDeclaration'] =
 		K.sourceFile$functionDeclaration($at('sourceFile$seated'), $at('buildFunctionDeclaration'));
-	const sourceFile$methodDeclaration: Overlay.Routes<Table>['sourceFile$methodDeclaration'] =
+	const sourceFile$methodDeclaration: Overlay.Routes<Builders>['sourceFile$methodDeclaration'] =
 		K.sourceFile$methodDeclaration($at('sourceFile$seated'), $at('buildMethodDeclaration'));
-	const sourceFile$importDeclaration: Overlay.Routes<Table>['sourceFile$importDeclaration'] =
+	const sourceFile$importDeclaration: Overlay.Routes<Builders>['sourceFile$importDeclaration'] =
 		K.sourceFile$importDeclaration($at('sourceFile$seated'), $at('buildImportDeclaration'));
-	const sourceFile$importDeclaration$importSpec: Overlay.Routes<Table>['sourceFile$importDeclaration$importSpec'] =
+	const sourceFile$importDeclaration$importSpec: Overlay.Routes<Builders>['sourceFile$importDeclaration$importSpec'] =
 		K.sourceFile$importDeclaration$importSpec($at('sourceFile$seated'), importDeclaration.importSpec);
-	const sourceFile$importDeclaration$importSpecList: Overlay.Routes<Table>['sourceFile$importDeclaration$importSpecList'] =
+	const sourceFile$importDeclaration$importSpecList: Overlay.Routes<Builders>['sourceFile$importDeclaration$importSpecList'] =
 		K.sourceFile$importDeclaration$importSpecList($at('sourceFile$seated'), importDeclaration.importSpecList);
-	const sourceFile: Overlay.Routes<Table>['sourceFile'] = Object.freeze(
+	const sourceFile: Overlay.Routes<Builders>['sourceFile'] = Object.freeze(
 		Object.assign(delegate($at('sourceFile$seated')), {
 			packageClause: sourceFile$packageClause,
 			functionDeclaration: sourceFile$functionDeclaration,
@@ -210,104 +210,101 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const constSpec: Overlay.Routes<Table>['constSpec'] = $at('constSpec$seated');
-	const constDeclaration$constSpec: Overlay.Routes<Table>['constDeclaration$constSpec'] = K.constDeclaration$constSpec(
-		F.buildConstDeclaration,
-		constSpec
-	);
-	const constDeclaration$arm: Overlay.Routes<Table>['constDeclaration$arm'] = K.constDeclaration$arm(
+	const constSpec: Overlay.Routes<Builders>['constSpec'] = $at('constSpec$seated');
+	const constDeclaration$constSpec: Overlay.Routes<Builders>['constDeclaration$constSpec'] =
+		K.constDeclaration$constSpec(F.buildConstDeclaration, constSpec);
+	const constDeclaration$arm: Overlay.Routes<Builders>['constDeclaration$arm'] = K.constDeclaration$arm(
 		F.buildConstDeclaration,
 		$at('buildConstDeclarationArm')
 	);
-	const constDeclaration: Overlay.Routes<Table>['constDeclaration'] = Object.freeze(
+	const constDeclaration: Overlay.Routes<Builders>['constDeclaration'] = Object.freeze(
 		Object.assign(delegate($at('buildConstDeclaration')), {
 			constSpec: constDeclaration$constSpec,
 			arm: constDeclaration$arm
 		} as const)
 	);
-	const varSpec$arm: Overlay.Routes<Table>['varSpec$arm'] = K.varSpec$arm($at('buildVarSpec'), $at('buildVarSpecArm'));
-	const varSpec: Overlay.Routes<Table>['varSpec'] = Object.freeze(
+	const varSpec$arm: Overlay.Routes<Builders>['varSpec$arm'] = K.varSpec$arm(
+		$at('buildVarSpec'),
+		$at('buildVarSpecArm')
+	);
+	const varSpec: Overlay.Routes<Builders>['varSpec'] = Object.freeze(
 		Object.assign(delegate($at('buildVarSpec')), { arm: varSpec$arm } as const)
 	);
-	const varDeclaration$varSpec: Overlay.Routes<Table>['varDeclaration$varSpec'] = K.varDeclaration$varSpec(
+	const varDeclaration$varSpec: Overlay.Routes<Builders>['varDeclaration$varSpec'] = K.varDeclaration$varSpec(
 		F.buildVarDeclaration,
 		$at('buildVarSpec')
 	);
-	const varDeclaration$varSpecList: Overlay.Routes<Table>['varDeclaration$varSpecList'] = K.varDeclaration$varSpecList(
-		F.buildVarDeclaration,
-		$at('buildVarSpecList')
-	);
-	const varDeclaration$varSpec$arm: Overlay.Routes<Table>['varDeclaration$varSpec$arm'] = K.varDeclaration$varSpec$arm(
-		F.buildVarDeclaration,
-		varSpec.arm
-	);
-	const varDeclaration: Overlay.Routes<Table>['varDeclaration'] = Object.freeze(
+	const varDeclaration$varSpecList: Overlay.Routes<Builders>['varDeclaration$varSpecList'] =
+		K.varDeclaration$varSpecList(F.buildVarDeclaration, $at('buildVarSpecList'));
+	const varDeclaration$varSpec$arm: Overlay.Routes<Builders>['varDeclaration$varSpec$arm'] =
+		K.varDeclaration$varSpec$arm(F.buildVarDeclaration, varSpec.arm);
+	const varDeclaration: Overlay.Routes<Builders>['varDeclaration'] = Object.freeze(
 		Object.assign(delegate($at('buildVarDeclaration')), {
 			varSpec: Object.freeze(Object.assign(varDeclaration$varSpec, { arm: varDeclaration$varSpec$arm } as const)),
 			varSpecList: varDeclaration$varSpecList
 		} as const)
 	);
-	const typeDeclarationArm: Overlay.Routes<Table>['typeDeclarationArm'] = $at('typeDeclarationArm$seated');
-	const typeDeclaration$typeSpec: Overlay.Routes<Table>['typeDeclaration$typeSpec'] = K.typeDeclaration$typeSpec(
+	const typeDeclarationArm: Overlay.Routes<Builders>['typeDeclarationArm'] = $at('typeDeclarationArm$seated');
+	const typeDeclaration$typeSpec: Overlay.Routes<Builders>['typeDeclaration$typeSpec'] = K.typeDeclaration$typeSpec(
 		F.buildTypeDeclaration,
 		$at('buildTypeSpec')
 	);
-	const typeDeclaration$typeAlias: Overlay.Routes<Table>['typeDeclaration$typeAlias'] = K.typeDeclaration$typeAlias(
+	const typeDeclaration$typeAlias: Overlay.Routes<Builders>['typeDeclaration$typeAlias'] = K.typeDeclaration$typeAlias(
 		F.buildTypeDeclaration,
 		$at('buildTypeAlias')
 	);
-	const typeDeclaration$arm: Overlay.Routes<Table>['typeDeclaration$arm'] = K.typeDeclaration$arm(
+	const typeDeclaration$arm: Overlay.Routes<Builders>['typeDeclaration$arm'] = K.typeDeclaration$arm(
 		F.buildTypeDeclaration,
 		typeDeclarationArm
 	);
-	const typeDeclaration: Overlay.Routes<Table>['typeDeclaration'] = Object.freeze(
+	const typeDeclaration: Overlay.Routes<Builders>['typeDeclaration'] = Object.freeze(
 		Object.assign(delegate($at('buildTypeDeclaration')), {
 			typeSpec: typeDeclaration$typeSpec,
 			typeAlias: typeDeclaration$typeAlias,
 			arm: typeDeclaration$arm
 		} as const)
 	);
-	const fieldDeclarationList: Overlay.Routes<Table>['fieldDeclarationList'] = $at('fieldDeclarationList$seated');
-	const fieldDeclaration$arm: Overlay.Routes<Table>['fieldDeclaration$arm'] = K.fieldDeclaration$arm(
+	const fieldDeclarationList: Overlay.Routes<Builders>['fieldDeclarationList'] = $at('fieldDeclarationList$seated');
+	const fieldDeclaration$arm: Overlay.Routes<Builders>['fieldDeclaration$arm'] = K.fieldDeclaration$arm(
 		$at('fieldDeclaration$seated'),
 		$at('buildFieldDeclarationArm')
 	);
-	const fieldDeclaration: Overlay.Routes<Table>['fieldDeclaration'] = Object.freeze(
+	const fieldDeclaration: Overlay.Routes<Builders>['fieldDeclaration'] = Object.freeze(
 		Object.assign(delegate($at('fieldDeclaration$seated')), { arm: fieldDeclaration$arm } as const)
 	);
-	const interfaceType: Overlay.Routes<Table>['interfaceType'] = $at('interfaceType$seated');
-	const statementListGroup$semi: Overlay.Routes<Table>['statementListGroup$semi'] = K.statementListGroup$semi(
+	const interfaceType: Overlay.Routes<Builders>['interfaceType'] = $at('interfaceType$seated');
+	const statementListGroup$semi: Overlay.Routes<Builders>['statementListGroup$semi'] = K.statementListGroup$semi(
 		$at('buildStatementListGroup'),
 		TSKindId.Semi
 	);
-	const statementListGroup$null: Overlay.Routes<Table>['statementListGroup$null'] = K.statementListGroup$null(
+	const statementListGroup$null: Overlay.Routes<Builders>['statementListGroup$null'] = K.statementListGroup$null(
 		$at('buildStatementListGroup'),
 		TSKindId.Null
 	);
-	const statementListGroup: Overlay.Routes<Table>['statementListGroup'] = Object.freeze({
+	const statementListGroup: Overlay.Routes<Builders>['statementListGroup'] = Object.freeze({
 		semi: statementListGroup$semi,
 		null: statementListGroup$null
 	} as const);
-	const statementListArm$statements: Overlay.Routes<Table>['statementListArm$statements'] =
+	const statementListArm$statements: Overlay.Routes<Builders>['statementListArm$statements'] =
 		K.statementListArm$statements($at('buildStatementListArm'), $at('buildStatements'));
-	const statementListArm$statementListGroup: Overlay.Routes<Table>['statementListArm$statementListGroup'] =
+	const statementListArm$statementListGroup: Overlay.Routes<Builders>['statementListArm$statementListGroup'] =
 		K.statementListArm$statementListGroup($at('buildStatementListArm'), $at('buildStatementListGroup'));
-	const statementListArm$statementListGroup$semi: Overlay.Routes<Table>['statementListArm$statementListGroup$semi'] =
+	const statementListArm$statementListGroup$semi: Overlay.Routes<Builders>['statementListArm$statementListGroup$semi'] =
 		K.statementListArm$statementListGroup$semi($at('buildStatementListArm'), statementListGroup.semi);
-	const statementListArm$statementListGroup$null: Overlay.Routes<Table>['statementListArm$statementListGroup$null'] =
+	const statementListArm$statementListGroup$null: Overlay.Routes<Builders>['statementListArm$statementListGroup$null'] =
 		K.statementListArm$statementListGroup$null($at('buildStatementListArm'), statementListGroup.null);
-	const statementListArm$statements$applied: Overlay.Routes<Table>['statementListArm$statements$applied'] =
+	const statementListArm$statements$applied: Overlay.Routes<Builders>['statementListArm$statements$applied'] =
 		K.statementListArm$statements($at('buildStatementListArm'), $at('buildStatements'));
-	const statementListArm$statementsstatementListGroup: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup'] =
+	const statementListArm$statementsstatementListGroup: Overlay.Routes<Builders>['statementListArm$statementsstatementListGroup'] =
 		K.statementListArm$statementsstatementListGroup(
 			statementListArm$statements$applied,
 			$at('buildStatementListGroup')
 		);
-	const statementListArm$statementsstatementListGroup$semi: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$semi'] =
+	const statementListArm$statementsstatementListGroup$semi: Overlay.Routes<Builders>['statementListArm$statementsstatementListGroup$semi'] =
 		K.statementListArm$statementsstatementListGroup$semi(statementListArm$statements$applied, statementListGroup.semi);
-	const statementListArm$statementsstatementListGroup$null: Overlay.Routes<Table>['statementListArm$statementsstatementListGroup$null'] =
+	const statementListArm$statementsstatementListGroup$null: Overlay.Routes<Builders>['statementListArm$statementsstatementListGroup$null'] =
 		K.statementListArm$statementsstatementListGroup$null(statementListArm$statements$applied, statementListGroup.null);
-	const statementListArm: Overlay.Routes<Table>['statementListArm'] = Object.freeze({
+	const statementListArm: Overlay.Routes<Builders>['statementListArm'] = Object.freeze({
 		statements: Object.freeze(
 			Object.assign(statementListArm$statements, {
 				statementListGroup: statementListArm$statementsstatementListGroup,
@@ -322,36 +319,36 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			} as const)
 		)
 	} as const);
-	const statementList$arm: Overlay.Routes<Table>['statementList$arm'] = K.statementList$arm(
+	const statementList$arm: Overlay.Routes<Builders>['statementList$arm'] = K.statementList$arm(
 		F.buildStatementList,
 		$at('buildStatementListArm')
 	);
-	const statementList$emptyLabeledStatement: Overlay.Routes<Table>['statementList$emptyLabeledStatement'] =
+	const statementList$emptyLabeledStatement: Overlay.Routes<Builders>['statementList$emptyLabeledStatement'] =
 		K.statementList$emptyLabeledStatement(F.buildStatementList, $at('buildEmptyLabeledStatement'));
-	const statementList$arm$statements: Overlay.Routes<Table>['statementList$arm$statements'] =
+	const statementList$arm$statements: Overlay.Routes<Builders>['statementList$arm$statements'] =
 		K.statementList$arm$statements(F.buildStatementList, statementListArm.statements);
-	const statementList$arm$statementListGroup: Overlay.Routes<Table>['statementList$arm$statementListGroup'] =
+	const statementList$arm$statementListGroup: Overlay.Routes<Builders>['statementList$arm$statementListGroup'] =
 		K.statementList$arm$statementListGroup(F.buildStatementList, statementListArm.statementListGroup);
-	const statementList$arm$statementListGroup$semi: Overlay.Routes<Table>['statementList$arm$statementListGroup$semi'] =
+	const statementList$arm$statementListGroup$semi: Overlay.Routes<Builders>['statementList$arm$statementListGroup$semi'] =
 		K.statementList$arm$statementListGroup$semi(F.buildStatementList, statementListArm.statementListGroup.semi);
-	const statementList$arm$statementListGroup$null: Overlay.Routes<Table>['statementList$arm$statementListGroup$null'] =
+	const statementList$arm$statementListGroup$null: Overlay.Routes<Builders>['statementList$arm$statementListGroup$null'] =
 		K.statementList$arm$statementListGroup$null(F.buildStatementList, statementListArm.statementListGroup.null);
-	const statementList$arm$statements$statementListGroup: Overlay.Routes<Table>['statementList$arm$statements$statementListGroup'] =
+	const statementList$arm$statements$statementListGroup: Overlay.Routes<Builders>['statementList$arm$statements$statementListGroup'] =
 		K.statementList$arm$statements$statementListGroup(
 			F.buildStatementList,
 			statementListArm.statements.statementListGroup
 		);
-	const statementList$arm$statements$statementListGroup$semi: Overlay.Routes<Table>['statementList$arm$statements$statementListGroup$semi'] =
+	const statementList$arm$statements$statementListGroup$semi: Overlay.Routes<Builders>['statementList$arm$statements$statementListGroup$semi'] =
 		K.statementList$arm$statements$statementListGroup$semi(
 			F.buildStatementList,
 			statementListArm.statements.statementListGroup$semi
 		);
-	const statementList$arm$statements$statementListGroup$null: Overlay.Routes<Table>['statementList$arm$statements$statementListGroup$null'] =
+	const statementList$arm$statements$statementListGroup$null: Overlay.Routes<Builders>['statementList$arm$statements$statementListGroup$null'] =
 		K.statementList$arm$statements$statementListGroup$null(
 			F.buildStatementList,
 			statementListArm.statements.statementListGroup$null
 		);
-	const statementList: Overlay.Routes<Table>['statementList'] = Object.freeze(
+	const statementList: Overlay.Routes<Builders>['statementList'] = Object.freeze(
 		Object.assign(delegate($at('buildStatementList')), {
 			arm: Object.freeze(
 				Object.assign(statementList$arm, {
@@ -373,27 +370,27 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			emptyLabeledStatement: statementList$emptyLabeledStatement
 		} as const)
 	);
-	const receiveStatementGroup$eq: Overlay.Routes<Table>['receiveStatementGroup$eq'] = K.receiveStatementGroup$eq(
+	const receiveStatementGroup$eq: Overlay.Routes<Builders>['receiveStatementGroup$eq'] = K.receiveStatementGroup$eq(
 		$at('buildReceiveStatementGroup'),
 		TSKindId.Eq
 	);
-	const receiveStatementGroup$colonEq: Overlay.Routes<Table>['receiveStatementGroup$colonEq'] =
+	const receiveStatementGroup$colonEq: Overlay.Routes<Builders>['receiveStatementGroup$colonEq'] =
 		K.receiveStatementGroup$colonEq($at('buildReceiveStatementGroup'), TSKindId.ColonEq);
-	const receiveStatementGroup: Overlay.Routes<Table>['receiveStatementGroup'] = Object.freeze({
+	const receiveStatementGroup: Overlay.Routes<Builders>['receiveStatementGroup'] = Object.freeze({
 		eq: receiveStatementGroup$eq,
 		colonEq: receiveStatementGroup$colonEq
 	} as const);
-	const receiveStatement$group: Overlay.Routes<Table>['receiveStatement$group'] = K.receiveStatement$group(
+	const receiveStatement$group: Overlay.Routes<Builders>['receiveStatement$group'] = K.receiveStatement$group(
 		$at('buildReceiveStatement'),
 		$at('buildReceiveStatementGroup')
 	);
-	const receiveStatement$group$eq: Overlay.Routes<Table>['receiveStatement$group$eq'] = K.receiveStatement$group$eq(
+	const receiveStatement$group$eq: Overlay.Routes<Builders>['receiveStatement$group$eq'] = K.receiveStatement$group$eq(
 		$at('buildReceiveStatement'),
 		receiveStatementGroup.eq
 	);
-	const receiveStatement$group$colonEq: Overlay.Routes<Table>['receiveStatement$group$colonEq'] =
+	const receiveStatement$group$colonEq: Overlay.Routes<Builders>['receiveStatement$group$colonEq'] =
 		K.receiveStatement$group$colonEq($at('buildReceiveStatement'), receiveStatementGroup.colonEq);
-	const receiveStatement: Overlay.Routes<Table>['receiveStatement'] = Object.freeze(
+	const receiveStatement: Overlay.Routes<Builders>['receiveStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildReceiveStatement')), {
 			group: Object.freeze(
 				Object.assign(receiveStatement$group, {
@@ -403,13 +400,13 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const rangeClause$receiveStatementGroup: Overlay.Routes<Table>['rangeClause$receiveStatementGroup'] =
+	const rangeClause$receiveStatementGroup: Overlay.Routes<Builders>['rangeClause$receiveStatementGroup'] =
 		K.rangeClause$receiveStatementGroup($at('buildRangeClause'), $at('buildReceiveStatementGroup'));
-	const rangeClause$receiveStatementGroup$eq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$eq'] =
+	const rangeClause$receiveStatementGroup$eq: Overlay.Routes<Builders>['rangeClause$receiveStatementGroup$eq'] =
 		K.rangeClause$receiveStatementGroup$eq($at('buildRangeClause'), receiveStatementGroup.eq);
-	const rangeClause$receiveStatementGroup$colonEq: Overlay.Routes<Table>['rangeClause$receiveStatementGroup$colonEq'] =
+	const rangeClause$receiveStatementGroup$colonEq: Overlay.Routes<Builders>['rangeClause$receiveStatementGroup$colonEq'] =
 		K.rangeClause$receiveStatementGroup$colonEq($at('buildRangeClause'), receiveStatementGroup.colonEq);
-	const rangeClause: Overlay.Routes<Table>['rangeClause'] = Object.freeze(
+	const rangeClause: Overlay.Routes<Builders>['rangeClause'] = Object.freeze(
 		Object.assign(delegate($at('buildRangeClause')), {
 			receiveStatementGroup: Object.freeze(
 				Object.assign(rangeClause$receiveStatementGroup, {
@@ -419,24 +416,24 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const forStatement$forClause: Overlay.Routes<Table>['forStatement$forClause'] = K.forStatement$forClause(
+	const forStatement$forClause: Overlay.Routes<Builders>['forStatement$forClause'] = K.forStatement$forClause(
 		$at('buildForStatement'),
 		$at('buildForClause')
 	);
-	const forStatement$rangeClause: Overlay.Routes<Table>['forStatement$rangeClause'] = K.forStatement$rangeClause(
+	const forStatement$rangeClause: Overlay.Routes<Builders>['forStatement$rangeClause'] = K.forStatement$rangeClause(
 		$at('buildForStatement'),
 		$at('buildRangeClause')
 	);
-	const forStatement$rangeClause$receiveStatementGroup: Overlay.Routes<Table>['forStatement$rangeClause$receiveStatementGroup'] =
+	const forStatement$rangeClause$receiveStatementGroup: Overlay.Routes<Builders>['forStatement$rangeClause$receiveStatementGroup'] =
 		K.forStatement$rangeClause$receiveStatementGroup($at('buildForStatement'), rangeClause.receiveStatementGroup);
-	const forStatement$rangeClause$receiveStatementGroup$eq: Overlay.Routes<Table>['forStatement$rangeClause$receiveStatementGroup$eq'] =
+	const forStatement$rangeClause$receiveStatementGroup$eq: Overlay.Routes<Builders>['forStatement$rangeClause$receiveStatementGroup$eq'] =
 		K.forStatement$rangeClause$receiveStatementGroup$eq($at('buildForStatement'), rangeClause.receiveStatementGroup.eq);
-	const forStatement$rangeClause$receiveStatementGroup$colonEq: Overlay.Routes<Table>['forStatement$rangeClause$receiveStatementGroup$colonEq'] =
+	const forStatement$rangeClause$receiveStatementGroup$colonEq: Overlay.Routes<Builders>['forStatement$rangeClause$receiveStatementGroup$colonEq'] =
 		K.forStatement$rangeClause$receiveStatementGroup$colonEq(
 			$at('buildForStatement'),
 			rangeClause.receiveStatementGroup.colonEq
 		);
-	const forStatement: Overlay.Routes<Table>['forStatement'] = Object.freeze(
+	const forStatement: Overlay.Routes<Builders>['forStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildForStatement')), {
 			forClause: forStatement$forClause,
 			rangeClause: Object.freeze(
@@ -451,36 +448,36 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const callExpression$arm1: Overlay.Routes<Table>['callExpression$arm1'] = K.callExpression$arm1(
+	const callExpression$arm1: Overlay.Routes<Builders>['callExpression$arm1'] = K.callExpression$arm1(
 		F.buildCallExpression,
 		$at('buildCallExpressionArm1')
 	);
-	const callExpression$arm2: Overlay.Routes<Table>['callExpression$arm2'] = K.callExpression$arm2(
+	const callExpression$arm2: Overlay.Routes<Builders>['callExpression$arm2'] = K.callExpression$arm2(
 		F.buildCallExpression,
 		$at('buildCallExpressionArm2')
 	);
-	const callExpression: Overlay.Routes<Table>['callExpression'] = Object.freeze(
+	const callExpression: Overlay.Routes<Builders>['callExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildCallExpression')), {
 			arm1: callExpression$arm1,
 			arm2: callExpression$arm2
 		} as const)
 	);
-	const specialArgumentList: Overlay.Routes<Table>['specialArgumentList'] = $at('specialArgumentList$seated');
-	const sliceExpression: Overlay.Routes<Table>['sliceExpression'] = $at('sliceExpression$seated');
-	const typeInstantiationExpression: Overlay.Routes<Table>['typeInstantiationExpression'] = $at(
+	const specialArgumentList: Overlay.Routes<Builders>['specialArgumentList'] = $at('specialArgumentList$seated');
+	const sliceExpression: Overlay.Routes<Builders>['sliceExpression'] = $at('sliceExpression$seated');
+	const typeInstantiationExpression: Overlay.Routes<Builders>['typeInstantiationExpression'] = $at(
 		'typeInstantiationExpression$seated'
 	);
-	const literalElement$literalValue: Overlay.Routes<Table>['literalElement$literalValue'] =
+	const literalElement$literalValue: Overlay.Routes<Builders>['literalElement$literalValue'] =
 		K.literalElement$literalValue(F.buildLiteralElement, $at('buildLiteralValue'));
-	const literalElement: Overlay.Routes<Table>['literalElement'] = Object.freeze(
+	const literalElement: Overlay.Routes<Builders>['literalElement'] = Object.freeze(
 		Object.assign(delegate($at('buildLiteralElement')), { literalValue: literalElement$literalValue } as const)
 	);
-	const channelType: Overlay.Routes<Table>['channelType'] = Object.freeze({
+	const channelType: Overlay.Routes<Builders>['channelType'] = Object.freeze({
 		bidirectional: $at('buildChannelTypeBidirectional'),
 		sendOnly: $at('buildChannelTypeSendOnly'),
 		receiveOnly: $at('buildChannelTypeReceiveOnly')
 	} as const);
-	const simpleStatement: Overlay.Routes<Table>['simpleStatement'] = Object.freeze({
+	const simpleStatement: Overlay.Routes<Builders>['simpleStatement'] = Object.freeze({
 		expression: $at('buildExpressionStatement'),
 		send: $at('buildSendStatement'),
 		inc: $at('buildIncStatement'),
@@ -488,7 +485,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		assignment: $at('buildAssignmentStatement'),
 		shortVar: $at('buildShortVarDeclaration')
 	} as const);
-	const escapeSequence: Overlay.Routes<Table>['escapeSequence'] = Object.freeze(
+	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
 		Object.assign(delegate(F.buildEscapeSequenceArm1), {
 			arm1: F.buildEscapeSequenceArm1,
 			arm2: F.buildEscapeSequenceArm2,
@@ -497,7 +494,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm5: F.buildEscapeSequenceArm5
 		} as const)
 	);
-	const intLiteral: Overlay.Routes<Table>['intLiteral'] = Object.freeze(
+	const intLiteral: Overlay.Routes<Builders>['intLiteral'] = Object.freeze(
 		Object.assign(delegate(F.buildIntLiteralArm3), {
 			arm1: F.buildIntLiteralArm1,
 			arm2: F.buildIntLiteralArm2,
@@ -506,24 +503,24 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm5: F.buildIntLiteralArm5
 		} as const)
 	);
-	const comment: Overlay.Routes<Table>['comment'] = Object.freeze(
+	const comment: Overlay.Routes<Builders>['comment'] = Object.freeze(
 		Object.assign(delegate(F.buildCommentArm1), { arm1: F.buildCommentArm1, arm2: F.buildCommentArm2 } as const)
 	);
-	const floatLiteralArm4: Overlay.Routes<Table>['floatLiteralArm4'] = Object.freeze(
+	const floatLiteralArm4: Overlay.Routes<Builders>['floatLiteralArm4'] = Object.freeze(
 		Object.assign(delegate($at('buildFloatLiteralArm4Arm2')), {
 			arm1: $at('buildFloatLiteralArm4Arm1'),
 			arm2: $at('buildFloatLiteralArm4Arm2'),
 			arm3: $at('buildFloatLiteralArm4Arm3')
 		} as const)
 	);
-	const imaginaryLiteralArm9: Overlay.Routes<Table>['imaginaryLiteralArm9'] = Object.freeze(
+	const imaginaryLiteralArm9: Overlay.Routes<Builders>['imaginaryLiteralArm9'] = Object.freeze(
 		Object.assign(delegate(F.buildImaginaryLiteralArm9Arm2), {
 			arm1: F.buildImaginaryLiteralArm9Arm1,
 			arm2: F.buildImaginaryLiteralArm9Arm2,
 			arm3: F.buildImaginaryLiteralArm9Arm3
 		} as const)
 	);
-	const runeLiteralArm2: Overlay.Routes<Table>['runeLiteralArm2'] = Object.freeze(
+	const runeLiteralArm2: Overlay.Routes<Builders>['runeLiteralArm2'] = Object.freeze(
 		Object.assign(delegate(F.buildRuneLiteralArm2Arm1), {
 			arm1: F.buildRuneLiteralArm2Arm1,
 			runeLiteralArm2Arm2: F.buildRuneLiteralArm2Arm2,
@@ -532,7 +529,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm5: $at('buildRuneLiteralArm2Arm5')
 		} as const)
 	);
-	const simpleType: Overlay.Routes<Table>['simpleType'] = Object.freeze({
+	const simpleType: Overlay.Routes<Builders>['simpleType'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		generic: $at('buildGenericType'),
 		qualified: $at('buildQualifiedType'),
@@ -546,7 +543,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		function: $at('buildFunctionType'),
 		negated: $at('buildNegatedType')
 	} as const);
-	const floatLiteral: Overlay.Routes<Table>['floatLiteral'] = Object.freeze(
+	const floatLiteral: Overlay.Routes<Builders>['floatLiteral'] = Object.freeze(
 		Object.assign(delegate(F.buildFloatLiteralArm2), {
 			arm1: $at('buildFloatLiteralArm1'),
 			arm2: F.buildFloatLiteralArm2,
@@ -554,7 +551,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm4: floatLiteralArm4
 		} as const)
 	);
-	const imaginaryLiteral: Overlay.Routes<Table>['imaginaryLiteral'] = Object.freeze(
+	const imaginaryLiteral: Overlay.Routes<Builders>['imaginaryLiteral'] = Object.freeze(
 		Object.assign(delegate(F.buildImaginaryLiteralArm1), {
 			arm1: F.buildImaginaryLiteralArm1,
 			arm2: F.buildImaginaryLiteralArm2,
@@ -567,10 +564,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm9: imaginaryLiteralArm9
 		} as const)
 	);
-	const runeLiteral: Overlay.Routes<Table>['runeLiteral'] = Object.freeze(
+	const runeLiteral: Overlay.Routes<Builders>['runeLiteral'] = Object.freeze(
 		Object.assign(delegate(F.buildRuneLiteralArm1), { arm1: F.buildRuneLiteralArm1, arm2: runeLiteralArm2 } as const)
 	);
-	const type: Overlay.Routes<Table>['type'] = Object.freeze({
+	const type: Overlay.Routes<Builders>['type'] = Object.freeze({
 		simple: simpleType,
 		parenthesized: $at('buildParenthesizedType')
 	} as const);

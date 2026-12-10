@@ -1335,9 +1335,9 @@ The build table's pick diagnostics pass the same gate. `portable-presence-unflag
 The gated compile `generate` runs when the caller passes no compilation:
 the package's own id tables, then `compileGrammar` on that package.
 
-### `packages/codegen/src/generate.ts::GeneratedFiles::tableFiles`
+### `packages/codegen/src/generate.ts::GeneratedFiles::builderNamespaceFiles`
 
-The generated builder table files, by path, for the grammar.
+The generated builder namespace and builder module files, by path, for the grammar.
 
 ### `packages/codegen/src/generate.ts::GeneratedFiles::portableBuild`
 

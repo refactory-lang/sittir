@@ -24,7 +24,7 @@ import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../../compiler/assemble.ts';
 import { emitTypes } from '../types.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
-import { emitTables } from '../../__tests__/helpers/emit-tables.ts';
+import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { emitAll } from '../emit.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 
@@ -347,7 +347,7 @@ function runPipelineRaw(raw: RawGrammar) {
 		generatedIdTables,
 		typesSrc: emitTypes({ grammar: 'synth', nodeMap, generatedIdTables }),
 		factoriesSrc: emitFactories({ grammar: 'synth', nodeMap, generatedIdTables }),
-		wiring: emitTables(nodeMap).wiring
+		wiring: emitBuilderNamespace(nodeMap).wiring
 	};
 }
 
@@ -456,18 +456,18 @@ describe('factories emitter — per-form factory emission', () => {
 	}, 60_000);
 });
 
-describe('builder tables — a refined kind carries its form factories', () => {
-	it("attaches each form factory to the parent's table builder, typed by the form factory itself", () => {
+describe('builder namespace — a refined kind carries its form factories', () => {
+	it("attaches each form factory to the parent's builder module entry, typed by the form factory itself", () => {
 		const { wiring } = runPipeline([
 			{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } },
 			{ name: 'flow', selections: { 'opening:': '{|', 'closing:': '|}' } }
 		]);
 		expect(wiring).toContain("import * as F from '../raw.js';");
 		expect(wiring).toContain(
-			"const ifaceBody: Overlay.Routes<Table>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: F.buildIfaceBodyCurly, flow: F.buildIfaceBodyFlow } as const));"
+			"const ifaceBody: Overlay.Routes<Builders>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: F.buildIfaceBodyCurly, flow: F.buildIfaceBodyFlow } as const));"
 		);
 		expect(wiring).toContain(
-			"readonly ifaceBody: Table['buildIfaceBody'] & { readonly curly: typeof F.buildIfaceBodyCurly; readonly flow: typeof F.buildIfaceBodyFlow };"
+			"readonly ifaceBody: Builders['buildIfaceBody'] & { readonly curly: typeof F.buildIfaceBodyCurly; readonly flow: typeof F.buildIfaceBodyFlow };"
 		);
 		expect(wiring).toContain('ifaceBody: ifaceBody');
 	});

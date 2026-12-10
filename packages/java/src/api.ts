@@ -2,8 +2,8 @@
 import type { IndentOption, KindTypes, LanguageAPI, LanguageHooks } from '@sittir/types';
 import type { TreeHandle } from '@sittir/common/utils';
 import { nativeLanguageEngine, type ParsedRoot } from '@sittir/common/engine';
-import type { ir as looseTable } from './ir.js';
-import type { ir as strictTable } from './ir-strict.js';
+import type { ir as looseIr } from './ir.js';
+import type { ir as strictIr } from './ir-strict.js';
 import { isMember, membersOf, type is } from './is.js';
 import { rows, queryFlags, querySlotFlags, type PortableIs, type PortableKinds } from './portable/index.js';
 import type { TSKindId } from './kinds.js';
@@ -16,7 +16,7 @@ import { wrapNode, hydrate, nativeSlots, type ProgramTree } from './wrap.js';
 
 export interface JavaAPI extends LanguageAPI {
 	readonly name: 'java';
-	readonly build: { readonly default: typeof looseTable; readonly strict: typeof strictTable };
+	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
 	readonly is: typeof is & { readonly portable: PortableIs };
 	readonly kinds: typeof TSKindId & { readonly portable: PortableKinds };
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;
@@ -33,7 +33,7 @@ export interface JavaAPI extends LanguageAPI {
 export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI>>({
 	name: 'java',
 	renderModuleHash: RENDER_MODULE_HASH,
-	tables: Object.freeze({
+	namespaces: Object.freeze({
 		default: () => import('./ir.js').then((m) => m.ir),
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),

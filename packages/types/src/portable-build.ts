@@ -308,7 +308,7 @@ export interface PortableDelimiterToken {
 }
 
 /**
- * A bound grammar's portable build table: each strict builder's call shape by its key in the strict table, each vocabulary path's arms, at
+ * A bound grammar's portable build table: each strict builder's call shape by its path in the strict builder namespace, each vocabulary path's arms, at
  * a path with no arms of its own, the paths a `$value` builds through (`values`), and, by kind id, the accessors of the slots that can hold a
  * token read by its interior (`tokens`), and, by delimiter token kind id, its facets that carry meaning (`delimiters`): a delimiter's other
  * facets are spelled from its content, so reading none of them loses nothing. `features` names the vocabulary features the grammar composes,

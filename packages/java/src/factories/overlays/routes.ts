@@ -3,27 +3,27 @@ import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
-import type * as LooseTable from '../loose.js';
-import type * as StrictTable from '../strict.js';
+import type * as LooseBuilders from '../loose.js';
+import type * as StrictBuilders from '../strict.js';
 
-export type AnyTable = typeof LooseTable | typeof StrictTable;
+export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
-export interface Routes<Table extends AnyTable> {
-	readonly decimalFloatingPointLiteral: Table['buildDecimalFloatingPointLiteral'] & {
-		readonly arm1: Table['buildDecimalFloatingPointLiteralArm1'];
+export interface Routes<Builders extends AnyBuilders> {
+	readonly decimalFloatingPointLiteral: Builders['buildDecimalFloatingPointLiteral'] & {
+		readonly arm1: Builders['buildDecimalFloatingPointLiteralArm1'];
 		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm2;
 	};
 	readonly hexFloatingPointLiteral$arm1: Seat<
-		ArgsOf<Table['buildHexFloatingPointLiteralArm1']>,
+		ArgsOf<Builders['buildHexFloatingPointLiteralArm1']>,
 		ReturnType<typeof F.buildHexFloatingPointLiteral>
 	>;
 	readonly hexFloatingPointLiteral$arm2: Seat<
-		ArgsOf<Table['buildHexFloatingPointLiteralArm2']>,
+		ArgsOf<Builders['buildHexFloatingPointLiteralArm2']>,
 		ReturnType<typeof F.buildHexFloatingPointLiteral>
 	>;
-	readonly hexFloatingPointLiteral: Table['buildHexFloatingPointLiteral'] & {
-		readonly arm1: Overlay.Routes<Table>['hexFloatingPointLiteral$arm1'];
-		readonly arm2: Overlay.Routes<Table>['hexFloatingPointLiteral$arm2'];
+	readonly hexFloatingPointLiteral: Builders['buildHexFloatingPointLiteral'] & {
+		readonly arm1: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm1'];
+		readonly arm2: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm2'];
 	};
 	readonly multilineStringLiteralArm1$arm1: Seat<
 		ArgsOf<typeof F.buildEscapeSequenceArm1>,
@@ -45,419 +45,433 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<typeof F.buildEscapeSequenceArm5>,
 		ReturnType<typeof F.buildMultilineStringLiteralArm1>
 	>;
-	readonly multilineStringLiteralArm1: Table['buildMultilineStringLiteralArm1'] & {
-		readonly arm1: Overlay.Routes<Table>['multilineStringLiteralArm1$arm1'];
-		readonly arm2: Overlay.Routes<Table>['multilineStringLiteralArm1$arm2'];
-		readonly arm3: Overlay.Routes<Table>['multilineStringLiteralArm1$arm3'];
-		readonly arm4: Overlay.Routes<Table>['multilineStringLiteralArm1$arm4'];
-		readonly arm5: Overlay.Routes<Table>['multilineStringLiteralArm1$arm5'];
+	readonly multilineStringLiteralArm1: Builders['buildMultilineStringLiteralArm1'] & {
+		readonly arm1: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm1'];
+		readonly arm2: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm2'];
+		readonly arm3: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm3'];
+		readonly arm4: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm4'];
+		readonly arm5: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm5'];
 	};
 	readonly castExpression$arm: Seat<
-		ArgsOf<Table['buildCastExpressionArm']>,
-		ReturnType<Table['castExpression$seated']>
+		ArgsOf<Builders['buildCastExpressionArm']>,
+		ReturnType<Builders['castExpression$seated']>
 	>;
-	readonly castExpression: Table['castExpression$seated'] & {
-		readonly arm: Overlay.Routes<Table>['castExpression$arm'];
+	readonly castExpression: Builders['castExpression$seated'] & {
+		readonly arm: Overlay.Routes<Builders>['castExpression$arm'];
 	};
 	readonly arrayCreationExpression$arm1: <
-		const V extends OmitEach<ArgsOf<Table['buildArrayCreationExpression']>[0], 'content'> & {
-			content: ArgsOf<Table['buildArrayCreationExpressionArm1']>;
+		const V extends OmitEach<ArgsOf<Builders['buildArrayCreationExpression']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildArrayCreationExpressionArm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildArrayCreationExpression']>[0], 'content'> & {
-					content: ArgsOf<Table['buildArrayCreationExpressionArm1']>;
+				OmitEach<ArgsOf<Builders['buildArrayCreationExpression']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildArrayCreationExpressionArm1']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildArrayCreationExpression']>
-	) => ReturnType<Table['buildArrayCreationExpression']>;
+		options?: OptionsArg<Builders['buildArrayCreationExpression']>
+	) => ReturnType<Builders['buildArrayCreationExpression']>;
 	readonly arrayCreationExpression$arm2: <
-		const V extends OmitEach<ArgsOf<Table['buildArrayCreationExpression']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildArrayCreationExpressionArm2']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildArrayCreationExpression']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildArrayCreationExpressionArm2']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildArrayCreationExpression']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildArrayCreationExpressionArm2']>[0]>
+				OmitEach<ArgsOf<Builders['buildArrayCreationExpression']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildArrayCreationExpressionArm2']>[0]>
 			>,
-		options?: OptionsArg<Table['buildArrayCreationExpression']>
-	) => ReturnType<Table['buildArrayCreationExpression']>;
-	readonly arrayCreationExpression: Table['buildArrayCreationExpression'] & {
-		readonly arm1: Overlay.Routes<Table>['arrayCreationExpression$arm1'];
-		readonly arm2: Overlay.Routes<Table>['arrayCreationExpression$arm2'];
+		options?: OptionsArg<Builders['buildArrayCreationExpression']>
+	) => ReturnType<Builders['buildArrayCreationExpression']>;
+	readonly arrayCreationExpression: Builders['buildArrayCreationExpression'] & {
+		readonly arm1: Overlay.Routes<Builders>['arrayCreationExpression$arm1'];
+		readonly arm2: Overlay.Routes<Builders>['arrayCreationExpression$arm2'];
 	};
 	readonly classLiteral$voidType: (
-		options?: OptionsArg<Table['buildClassLiteral']>
-	) => ReturnType<Table['buildClassLiteral']>;
-	readonly classLiteral: Table['buildClassLiteral'] & {
-		readonly voidType: Overlay.Routes<Table>['classLiteral$voidType'];
+		options?: OptionsArg<Builders['buildClassLiteral']>
+	) => ReturnType<Builders['buildClassLiteral']>;
+	readonly classLiteral: Builders['buildClassLiteral'] & {
+		readonly voidType: Overlay.Routes<Builders>['classLiteral$voidType'];
 	};
-	readonly unqualifiedObjectCreationExpression: Table['unqualifiedObjectCreationExpression$seated'];
-	readonly objectCreationExpressionArm: Table['objectCreationExpressionArm$seated'];
+	readonly unqualifiedObjectCreationExpression: Builders['unqualifiedObjectCreationExpression$seated'];
+	readonly objectCreationExpressionArm: Builders['objectCreationExpressionArm$seated'];
 	readonly objectCreationExpression$unqualifiedObjectCreationExpression: Seat<
-		ArgsOf<Overlay.Routes<Table>['unqualifiedObjectCreationExpression']>,
+		ArgsOf<Overlay.Routes<Builders>['unqualifiedObjectCreationExpression']>,
 		ReturnType<typeof F.buildObjectCreationExpression>
 	>;
 	readonly objectCreationExpression$arm: Seat<
-		ArgsOf<Overlay.Routes<Table>['objectCreationExpressionArm']>,
+		ArgsOf<Overlay.Routes<Builders>['objectCreationExpressionArm']>,
 		ReturnType<typeof F.buildObjectCreationExpression>
 	>;
-	readonly objectCreationExpression: Table['buildObjectCreationExpression'] & {
-		readonly unqualifiedObjectCreationExpression: Overlay.Routes<Table>['objectCreationExpression$unqualifiedObjectCreationExpression'];
-		readonly arm: Overlay.Routes<Table>['objectCreationExpression$arm'];
+	readonly objectCreationExpression: Builders['buildObjectCreationExpression'] & {
+		readonly unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['objectCreationExpression$unqualifiedObjectCreationExpression'];
+		readonly arm: Overlay.Routes<Builders>['objectCreationExpression$arm'];
 	};
 	readonly methodInvocation$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodInvocation']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildMethodInvocationArm']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildMethodInvocation']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildMethodInvocationArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodInvocation']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildMethodInvocationArm']>[0]>
+				OmitEach<ArgsOf<Builders['buildMethodInvocation']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildMethodInvocationArm']>[0]>
 			>,
-		options?: OptionsArg<Table['buildMethodInvocation']>
-	) => ReturnType<Table['buildMethodInvocation']>;
-	readonly methodInvocation: Table['buildMethodInvocation'] & {
-		readonly arm: Overlay.Routes<Table>['methodInvocation$arm'];
+		options?: OptionsArg<Builders['buildMethodInvocation']>
+	) => ReturnType<Builders['buildMethodInvocation']>;
+	readonly methodInvocation: Builders['buildMethodInvocation'] & {
+		readonly arm: Overlay.Routes<Builders>['methodInvocation$arm'];
 	};
 	readonly wildcardBoundsArm$annotated: Seat<
-		ArgsOf<Table['buildAnnotatedType']>,
+		ArgsOf<Builders['buildAnnotatedType']>,
 		ReturnType<typeof F.buildWildcardBoundsArm>
 	>;
-	readonly wildcardBoundsArm: { readonly annotated: Overlay.Routes<Table>['wildcardBoundsArm$annotated'] };
+	readonly wildcardBoundsArm: { readonly annotated: Overlay.Routes<Builders>['wildcardBoundsArm$annotated'] };
 	readonly wildcardBounds$annotated: Seat<
-		ArgsOf<Table['buildAnnotatedType']>,
+		ArgsOf<Builders['buildAnnotatedType']>,
 		ReturnType<typeof F.buildWildcardBounds>
 	>;
-	readonly wildcardBounds$arm: Seat<ArgsOf<Table['buildWildcardBoundsArm']>, ReturnType<typeof F.buildWildcardBounds>>;
+	readonly wildcardBounds$arm: Seat<
+		ArgsOf<Builders['buildWildcardBoundsArm']>,
+		ReturnType<typeof F.buildWildcardBounds>
+	>;
 	readonly wildcardBounds$arm$annotated: Seat<
-		ArgsOf<Overlay.Routes<Table>['wildcardBoundsArm$annotated']>,
+		ArgsOf<Overlay.Routes<Builders>['wildcardBoundsArm$annotated']>,
 		ReturnType<typeof F.buildWildcardBounds>
 	>;
-	readonly wildcardBounds: Table['buildWildcardBounds'] & {
-		readonly annotated: Overlay.Routes<Table>['wildcardBounds$annotated'];
-		readonly arm: Overlay.Routes<Table>['wildcardBounds$arm'] & {
-			readonly annotated: Overlay.Routes<Table>['wildcardBounds$arm$annotated'];
+	readonly wildcardBounds: Builders['buildWildcardBounds'] & {
+		readonly annotated: Overlay.Routes<Builders>['wildcardBounds$annotated'];
+		readonly arm: Overlay.Routes<Builders>['wildcardBounds$arm'] & {
+			readonly annotated: Overlay.Routes<Builders>['wildcardBounds$arm$annotated'];
 		};
 	};
 	readonly switchRule$expressionStatement: <
-		const V extends OmitEach<ArgsOf<Table['buildSwitchRule']>[0], 'content'> & {
-			content: ArgsOf<Table['buildExpressionStatement']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchRule']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildExpressionStatement']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchRule']>[0], 'content'> & {
-					content: ArgsOf<Table['buildExpressionStatement']>[0];
+				OmitEach<ArgsOf<Builders['buildSwitchRule']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildExpressionStatement']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildSwitchRule']>
-	) => ReturnType<Table['buildSwitchRule']>;
+		options?: OptionsArg<Builders['buildSwitchRule']>
+	) => ReturnType<Builders['buildSwitchRule']>;
 	readonly switchRule$throwStatement: <
-		const V extends OmitEach<ArgsOf<Table['buildSwitchRule']>[0], 'content'> & {
-			content: ArgsOf<Table['buildThrowStatement']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchRule']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildThrowStatement']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchRule']>[0], 'content'> & { content: ArgsOf<Table['buildThrowStatement']>[0] }
+				OmitEach<ArgsOf<Builders['buildSwitchRule']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildThrowStatement']>[0];
+				}
 			>,
-		options?: OptionsArg<Table['buildSwitchRule']>
-	) => ReturnType<Table['buildSwitchRule']>;
+		options?: OptionsArg<Builders['buildSwitchRule']>
+	) => ReturnType<Builders['buildSwitchRule']>;
 	readonly switchRule$block: <
-		const V extends OmitEach<ArgsOf<Table['buildSwitchRule']>[0], 'content'> & { content: ArgsOf<Table['buildBlock']> }
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchRule']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildBlock']>;
+		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchRule']>[0], 'content'> & { content: ArgsOf<Table['buildBlock']> }
+				OmitEach<ArgsOf<Builders['buildSwitchRule']>[0], 'content'> & { content: ArgsOf<Builders['buildBlock']> }
 			>,
-		options?: OptionsArg<Table['buildSwitchRule']>
-	) => ReturnType<Table['buildSwitchRule']>;
-	readonly switchRule: Table['buildSwitchRule'] & {
-		readonly expressionStatement: Overlay.Routes<Table>['switchRule$expressionStatement'];
-		readonly throwStatement: Overlay.Routes<Table>['switchRule$throwStatement'];
-		readonly block: Overlay.Routes<Table>['switchRule$block'];
+		options?: OptionsArg<Builders['buildSwitchRule']>
+	) => ReturnType<Builders['buildSwitchRule']>;
+	readonly switchRule: Builders['buildSwitchRule'] & {
+		readonly expressionStatement: Overlay.Routes<Builders>['switchRule$expressionStatement'];
+		readonly throwStatement: Overlay.Routes<Builders>['switchRule$throwStatement'];
+		readonly block: Overlay.Routes<Builders>['switchRule$block'];
 	};
 	readonly typePattern$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildTypePattern']>[0], 'name'> & { name: ArgsOf<Table['buildIdentifier']> }
+		const V extends OmitEach<ArgsOf<Builders['buildTypePattern']>[0], 'name'> & {
+			name: ArgsOf<Builders['buildIdentifier']>;
+		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTypePattern']>[0], 'name'> & { name: ArgsOf<Table['buildIdentifier']> }
+				OmitEach<ArgsOf<Builders['buildTypePattern']>[0], 'name'> & { name: ArgsOf<Builders['buildIdentifier']> }
 			>,
-		options?: OptionsArg<Table['buildTypePattern']>
-	) => ReturnType<Table['buildTypePattern']>;
-	readonly typePattern: Table['buildTypePattern'] & {
-		readonly identifier: Overlay.Routes<Table>['typePattern$identifier'];
+		options?: OptionsArg<Builders['buildTypePattern']>
+	) => ReturnType<Builders['buildTypePattern']>;
+	readonly typePattern: Builders['buildTypePattern'] & {
+		readonly identifier: Overlay.Routes<Builders>['typePattern$identifier'];
 	};
 	readonly genericType$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> & {
-			content: ArgsOf<Table['buildIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildGenericType']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> & { content: ArgsOf<Table['buildIdentifier']> }
+				OmitEach<ArgsOf<Builders['buildGenericType']>[0], 'content'> & { content: ArgsOf<Builders['buildIdentifier']> }
 			>,
-		options?: OptionsArg<Table['buildGenericType']>
-	) => ReturnType<Table['buildGenericType']>;
+		options?: OptionsArg<Builders['buildGenericType']>
+	) => ReturnType<Builders['buildGenericType']>;
 	readonly genericType$scopedTypeIdentifier: <
-		const V extends OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildScopedTypeIdentifier']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildGenericType']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildScopedTypeIdentifier']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildScopedTypeIdentifier']>[0]>
+				OmitEach<ArgsOf<Builders['buildGenericType']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildScopedTypeIdentifier']>[0]>
 			>,
-		options?: OptionsArg<Table['buildGenericType']>
-	) => ReturnType<Table['buildGenericType']>;
-	readonly genericType: Table['buildGenericType'] & {
-		readonly identifier: Overlay.Routes<Table>['genericType$identifier'];
-		readonly scopedTypeIdentifier: Overlay.Routes<Table>['genericType$scopedTypeIdentifier'];
+		options?: OptionsArg<Builders['buildGenericType']>
+	) => ReturnType<Builders['buildGenericType']>;
+	readonly genericType: Builders['buildGenericType'] & {
+		readonly identifier: Overlay.Routes<Builders>['genericType$identifier'];
+		readonly scopedTypeIdentifier: Overlay.Routes<Builders>['genericType$scopedTypeIdentifier'];
 	};
 	readonly recordPattern$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & {
-			content: ArgsOf<Table['buildIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & { content: ArgsOf<Table['buildIdentifier']> }
+				OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildIdentifier']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildRecordPattern']>
-	) => ReturnType<Table['buildRecordPattern']>;
+		options?: OptionsArg<Builders['buildRecordPattern']>
+	) => ReturnType<Builders['buildRecordPattern']>;
 	readonly recordPattern$genericType: <
-		const V extends OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildGenericType']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildGenericType']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & ConfigObject<ArgsOf<Table['buildGenericType']>[0]>
+				OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildGenericType']>[0]>
 			>,
-		options?: OptionsArg<Table['buildRecordPattern']>
-	) => ReturnType<Table['buildRecordPattern']>;
+		options?: OptionsArg<Builders['buildRecordPattern']>
+	) => ReturnType<Builders['buildRecordPattern']>;
 	readonly recordPattern$genericType$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['genericType$identifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['genericType$identifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['genericType$identifier']>;
+				OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['genericType$identifier']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRecordPattern']>
-	) => ReturnType<Table['buildRecordPattern']>;
+		options?: OptionsArg<Builders['buildRecordPattern']>
+	) => ReturnType<Builders['buildRecordPattern']>;
 	readonly recordPattern$genericType$scopedTypeIdentifier: <
-		const V extends OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['genericType$scopedTypeIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['genericType$scopedTypeIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['genericType$scopedTypeIdentifier']>;
+				OmitEach<ArgsOf<Builders['buildRecordPattern']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['genericType$scopedTypeIdentifier']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRecordPattern']>
-	) => ReturnType<Table['buildRecordPattern']>;
-	readonly recordPattern: Table['buildRecordPattern'] & {
-		readonly identifier: Overlay.Routes<Table>['recordPattern$identifier'];
-		readonly genericType: Overlay.Routes<Table>['recordPattern$genericType'] & {
-			readonly identifier: Overlay.Routes<Table>['recordPattern$genericType$identifier'];
-			readonly scopedTypeIdentifier: Overlay.Routes<Table>['recordPattern$genericType$scopedTypeIdentifier'];
+		options?: OptionsArg<Builders['buildRecordPattern']>
+	) => ReturnType<Builders['buildRecordPattern']>;
+	readonly recordPattern: Builders['buildRecordPattern'] & {
+		readonly identifier: Overlay.Routes<Builders>['recordPattern$identifier'];
+		readonly genericType: Overlay.Routes<Builders>['recordPattern$genericType'] & {
+			readonly identifier: Overlay.Routes<Builders>['recordPattern$genericType$identifier'];
+			readonly scopedTypeIdentifier: Overlay.Routes<Builders>['recordPattern$genericType$scopedTypeIdentifier'];
 		};
 	};
-	readonly pattern$typePattern: Seat<ArgsOf<Table['buildTypePattern']>, ReturnType<typeof F.buildPattern>>;
-	readonly pattern$recordPattern: Seat<ArgsOf<Table['buildRecordPattern']>, ReturnType<typeof F.buildPattern>>;
+	readonly pattern$typePattern: Seat<ArgsOf<Builders['buildTypePattern']>, ReturnType<typeof F.buildPattern>>;
+	readonly pattern$recordPattern: Seat<ArgsOf<Builders['buildRecordPattern']>, ReturnType<typeof F.buildPattern>>;
 	readonly pattern$typePattern$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['typePattern$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['typePattern$identifier']>,
 		ReturnType<typeof F.buildPattern>
 	>;
 	readonly pattern$recordPattern$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['recordPattern$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['recordPattern$identifier']>,
 		ReturnType<typeof F.buildPattern>
 	>;
 	readonly pattern$recordPattern$genericType: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['recordPattern$genericType'] & {
-				readonly identifier: Overlay.Routes<Table>['recordPattern$genericType$identifier'];
-				readonly scopedTypeIdentifier: Overlay.Routes<Table>['recordPattern$genericType$scopedTypeIdentifier'];
+			Overlay.Routes<Builders>['recordPattern$genericType'] & {
+				readonly identifier: Overlay.Routes<Builders>['recordPattern$genericType$identifier'];
+				readonly scopedTypeIdentifier: Overlay.Routes<Builders>['recordPattern$genericType$scopedTypeIdentifier'];
 			}
 		>,
 		ReturnType<typeof F.buildPattern>
 	>;
 	readonly pattern$recordPattern$genericType$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['recordPattern$genericType$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['recordPattern$genericType$identifier']>,
 		ReturnType<typeof F.buildPattern>
 	>;
 	readonly pattern$recordPattern$genericType$scopedTypeIdentifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['recordPattern$genericType$scopedTypeIdentifier']>,
+		ArgsOf<Overlay.Routes<Builders>['recordPattern$genericType$scopedTypeIdentifier']>,
 		ReturnType<typeof F.buildPattern>
 	>;
-	readonly pattern: Table['buildPattern'] & {
-		readonly typePattern: Overlay.Routes<Table>['pattern$typePattern'] & {
-			readonly identifier: Overlay.Routes<Table>['pattern$typePattern$identifier'];
+	readonly pattern: Builders['buildPattern'] & {
+		readonly typePattern: Overlay.Routes<Builders>['pattern$typePattern'] & {
+			readonly identifier: Overlay.Routes<Builders>['pattern$typePattern$identifier'];
 		};
-		readonly recordPattern: Overlay.Routes<Table>['pattern$recordPattern'] & {
-			readonly identifier: Overlay.Routes<Table>['pattern$recordPattern$identifier'];
-			readonly genericType: Overlay.Routes<Table>['pattern$recordPattern$genericType'] & {
-				readonly identifier: Overlay.Routes<Table>['pattern$recordPattern$genericType$identifier'];
-				readonly scopedTypeIdentifier: Overlay.Routes<Table>['pattern$recordPattern$genericType$scopedTypeIdentifier'];
+		readonly recordPattern: Overlay.Routes<Builders>['pattern$recordPattern'] & {
+			readonly identifier: Overlay.Routes<Builders>['pattern$recordPattern$identifier'];
+			readonly genericType: Overlay.Routes<Builders>['pattern$recordPattern$genericType'] & {
+				readonly identifier: Overlay.Routes<Builders>['pattern$recordPattern$genericType$identifier'];
+				readonly scopedTypeIdentifier: Overlay.Routes<Builders>['pattern$recordPattern$genericType$scopedTypeIdentifier'];
 			};
 		};
 	};
-	readonly switchLabel$arm: Seat<ArgsOf<Table['buildSwitchLabelArm']>, ReturnType<typeof F.buildSwitchLabel>>;
+	readonly switchLabel$arm: Seat<ArgsOf<Builders['buildSwitchLabelArm']>, ReturnType<typeof F.buildSwitchLabel>>;
 	readonly switchLabel$default: (
-		options?: OptionsArg<Table['buildSwitchLabel']>
-	) => ReturnType<Table['buildSwitchLabel']>;
-	readonly switchLabel: Table['buildSwitchLabel'] & {
-		readonly arm: Overlay.Routes<Table>['switchLabel$arm'];
-		readonly default: Overlay.Routes<Table>['switchLabel$default'];
+		options?: OptionsArg<Builders['buildSwitchLabel']>
+	) => ReturnType<Builders['buildSwitchLabel']>;
+	readonly switchLabel: Builders['buildSwitchLabel'] & {
+		readonly arm: Overlay.Routes<Builders>['switchLabel$arm'];
+		readonly default: Overlay.Routes<Builders>['switchLabel$default'];
 	};
 	readonly recordPatternComponentArm$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildRecordPatternComponentArm']>[0], 'identifier'> & {
-			identifier: ArgsOf<Table['buildIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildRecordPatternComponentArm']>[0], 'identifier'> & {
+			identifier: ArgsOf<Builders['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRecordPatternComponentArm']>[0], 'identifier'> & {
-					identifier: ArgsOf<Table['buildIdentifier']>;
+				OmitEach<ArgsOf<Builders['buildRecordPatternComponentArm']>[0], 'identifier'> & {
+					identifier: ArgsOf<Builders['buildIdentifier']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildRecordPatternComponentArm']>
-	) => ReturnType<Table['buildRecordPatternComponentArm']>;
+		options?: OptionsArg<Builders['buildRecordPatternComponentArm']>
+	) => ReturnType<Builders['buildRecordPatternComponentArm']>;
 	readonly recordPatternComponentArm: {
-		readonly identifier: Overlay.Routes<Table>['recordPatternComponentArm$identifier'];
+		readonly identifier: Overlay.Routes<Builders>['recordPatternComponentArm$identifier'];
 	};
 	readonly recordPatternComponent$underscorePattern: (
-		options?: OptionsArg<Table['buildRecordPatternComponent']>
-	) => ReturnType<Table['buildRecordPatternComponent']>;
+		options?: OptionsArg<Builders['buildRecordPatternComponent']>
+	) => ReturnType<Builders['buildRecordPatternComponent']>;
 	readonly recordPatternComponent$arm: Seat<
-		ArgsOf<Table['buildRecordPatternComponentArm']>,
+		ArgsOf<Builders['buildRecordPatternComponentArm']>,
 		ReturnType<typeof F.buildRecordPatternComponent>
 	>;
 	readonly recordPatternComponent$arm$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['recordPatternComponentArm$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['recordPatternComponentArm$identifier']>,
 		ReturnType<typeof F.buildRecordPatternComponent>
 	>;
-	readonly recordPatternComponent: Table['buildRecordPatternComponent'] & {
-		readonly underscorePattern: Overlay.Routes<Table>['recordPatternComponent$underscorePattern'];
-		readonly arm: Overlay.Routes<Table>['recordPatternComponent$arm'] & {
-			readonly identifier: Overlay.Routes<Table>['recordPatternComponent$arm$identifier'];
+	readonly recordPatternComponent: Builders['buildRecordPatternComponent'] & {
+		readonly underscorePattern: Overlay.Routes<Builders>['recordPatternComponent$underscorePattern'];
+		readonly arm: Overlay.Routes<Builders>['recordPatternComponent$arm'] & {
+			readonly identifier: Overlay.Routes<Builders>['recordPatternComponent$arm$identifier'];
 		};
 	};
-	readonly resource$arm: Seat<ArgsOf<Table['buildResourceArm']>, ReturnType<typeof F.buildResource>>;
-	readonly resource$identifier: Seat<ArgsOf<Table['buildIdentifier']>, ReturnType<typeof F.buildResource>>;
-	readonly resource$fieldAccess: Seat<ArgsOf<Table['buildFieldAccess']>, ReturnType<typeof F.buildResource>>;
-	readonly resource: Table['buildResource'] & {
-		readonly arm: Overlay.Routes<Table>['resource$arm'];
-		readonly identifier: Overlay.Routes<Table>['resource$identifier'];
-		readonly fieldAccess: Overlay.Routes<Table>['resource$fieldAccess'];
+	readonly resource$arm: Seat<ArgsOf<Builders['buildResourceArm']>, ReturnType<typeof F.buildResource>>;
+	readonly resource$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildResource>>;
+	readonly resource$fieldAccess: Seat<ArgsOf<Builders['buildFieldAccess']>, ReturnType<typeof F.buildResource>>;
+	readonly resource: Builders['buildResource'] & {
+		readonly arm: Overlay.Routes<Builders>['resource$arm'];
+		readonly identifier: Overlay.Routes<Builders>['resource$identifier'];
+		readonly fieldAccess: Overlay.Routes<Builders>['resource$fieldAccess'];
 	};
 	readonly forStatement$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & {
-			content: ArgsOf<Table['buildForStatementArm']>;
+		const V extends OmitEach<ArgsOf<Builders['buildForStatement']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildForStatementArm']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & { content: ArgsOf<Table['buildForStatementArm']> }
+				OmitEach<ArgsOf<Builders['buildForStatement']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildForStatementArm']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildForStatement']>
-	) => ReturnType<Table['buildForStatement']>;
-	readonly forStatement: Table['buildForStatement'] & { readonly arm: Overlay.Routes<Table>['forStatement$arm'] };
+		options?: OptionsArg<Builders['buildForStatement']>
+	) => ReturnType<Builders['buildForStatement']>;
+	readonly forStatement: Builders['buildForStatement'] & { readonly arm: Overlay.Routes<Builders>['forStatement$arm'] };
 	readonly packageDeclaration$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildPackageDeclaration']>[0], 'name'> & {
-			name: ArgsOf<Table['buildIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildPackageDeclaration']>[0], 'name'> & {
+			name: ArgsOf<Builders['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildPackageDeclaration']>[0], 'name'> & { name: ArgsOf<Table['buildIdentifier']> }
+				OmitEach<ArgsOf<Builders['buildPackageDeclaration']>[0], 'name'> & { name: ArgsOf<Builders['buildIdentifier']> }
 			>,
-		options?: OptionsArg<Table['buildPackageDeclaration']>
-	) => ReturnType<Table['buildPackageDeclaration']>;
+		options?: OptionsArg<Builders['buildPackageDeclaration']>
+	) => ReturnType<Builders['buildPackageDeclaration']>;
 	readonly packageDeclaration$scopedIdentifier: <
-		const V extends OmitEach<ArgsOf<Table['buildPackageDeclaration']>[0], 'name'> &
-			ConfigObject<ArgsOf<Table['buildScopedIdentifier']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildPackageDeclaration']>[0], 'name'> &
+			ConfigObject<ArgsOf<Builders['buildScopedIdentifier']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildPackageDeclaration']>[0], 'name'> &
-					ConfigObject<ArgsOf<Table['buildScopedIdentifier']>[0]>
+				OmitEach<ArgsOf<Builders['buildPackageDeclaration']>[0], 'name'> &
+					ConfigObject<ArgsOf<Builders['buildScopedIdentifier']>[0]>
 			>,
-		options?: OptionsArg<Table['buildPackageDeclaration']>
-	) => ReturnType<Table['buildPackageDeclaration']>;
-	readonly packageDeclaration: Table['buildPackageDeclaration'] & {
-		readonly identifier: Overlay.Routes<Table>['packageDeclaration$identifier'];
-		readonly scopedIdentifier: Overlay.Routes<Table>['packageDeclaration$scopedIdentifier'];
+		options?: OptionsArg<Builders['buildPackageDeclaration']>
+	) => ReturnType<Builders['buildPackageDeclaration']>;
+	readonly packageDeclaration: Builders['buildPackageDeclaration'] & {
+		readonly identifier: Overlay.Routes<Builders>['packageDeclaration$identifier'];
+		readonly scopedIdentifier: Overlay.Routes<Builders>['packageDeclaration$scopedIdentifier'];
 	};
-	readonly enumBody: Table['enumBody$seated'];
+	readonly enumBody: Builders['enumBody$seated'];
 	readonly explicitConstructorInvocation$arm1: <
-		const V extends OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm1']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExplicitConstructorInvocation']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildExplicitConstructorInvocationArm1']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm1']>[0]>
+				OmitEach<ArgsOf<Builders['buildExplicitConstructorInvocation']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildExplicitConstructorInvocationArm1']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExplicitConstructorInvocation']>
-	) => ReturnType<Table['buildExplicitConstructorInvocation']>;
+		options?: OptionsArg<Builders['buildExplicitConstructorInvocation']>
+	) => ReturnType<Builders['buildExplicitConstructorInvocation']>;
 	readonly explicitConstructorInvocation$arm2: <
-		const V extends OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm2']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExplicitConstructorInvocation']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildExplicitConstructorInvocationArm2']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm2']>[0]>
+				OmitEach<ArgsOf<Builders['buildExplicitConstructorInvocation']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildExplicitConstructorInvocationArm2']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExplicitConstructorInvocation']>
-	) => ReturnType<Table['buildExplicitConstructorInvocation']>;
-	readonly explicitConstructorInvocation: Table['buildExplicitConstructorInvocation'] & {
-		readonly arm1: Overlay.Routes<Table>['explicitConstructorInvocation$arm1'];
-		readonly arm2: Overlay.Routes<Table>['explicitConstructorInvocation$arm2'];
+		options?: OptionsArg<Builders['buildExplicitConstructorInvocation']>
+	) => ReturnType<Builders['buildExplicitConstructorInvocation']>;
+	readonly explicitConstructorInvocation: Builders['buildExplicitConstructorInvocation'] & {
+		readonly arm1: Overlay.Routes<Builders>['explicitConstructorInvocation$arm1'];
+		readonly arm2: Overlay.Routes<Builders>['explicitConstructorInvocation$arm2'];
 	};
-	readonly methodDeclaration: Table['methodDeclaration$seated'];
+	readonly methodDeclaration: Builders['methodDeclaration$seated'];
 	readonly formalParametersReceiver$receiverParameter: Seat<
-		ArgsOf<Table['buildReceiverParameter']>,
+		ArgsOf<Builders['buildReceiverParameter']>,
 		ReturnType<typeof F.buildFormalParametersReceiver>
 	>;
-	readonly formalParametersReceiver: Table['buildFormalParametersReceiver'] & {
-		readonly receiverParameter: Overlay.Routes<Table>['formalParametersReceiver$receiverParameter'];
+	readonly formalParametersReceiver: Builders['buildFormalParametersReceiver'] & {
+		readonly receiverParameter: Overlay.Routes<Builders>['formalParametersReceiver$receiverParameter'];
 	};
 	readonly decimalIntegerLiteral: typeof F.buildDecimalIntegerLiteralArm2 & {
 		readonly arm1: typeof F.buildDecimalIntegerLiteralArm1;
 		readonly arm2: typeof F.buildDecimalIntegerLiteralArm2;
 	};
-	readonly stringLiteral: Table['buildStringLiteralLine'] & {
-		readonly line: Table['buildStringLiteralLine'];
-		readonly textBlock: Table['buildStringLiteralTextBlock'];
+	readonly stringLiteral: Builders['buildStringLiteralLine'] & {
+		readonly line: Builders['buildStringLiteralLine'];
+		readonly textBlock: Builders['buildStringLiteralTextBlock'];
 	};
 	readonly escapeSequence: typeof F.buildEscapeSequenceArm1 & {
 		readonly arm1: typeof F.buildEscapeSequenceArm1;
@@ -466,641 +480,643 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm4: typeof F.buildEscapeSequenceArm4;
 		readonly arm5: typeof F.buildEscapeSequenceArm5;
 	};
-	readonly updateExpression: Table['buildUpdateExpressionPostfix'] & {
-		readonly postfix: Table['buildUpdateExpressionPostfix'];
-		readonly prefix: Table['buildUpdateExpressionPrefix'];
+	readonly updateExpression: Builders['buildUpdateExpressionPostfix'] & {
+		readonly postfix: Builders['buildUpdateExpressionPostfix'];
+		readonly prefix: Builders['buildUpdateExpressionPrefix'];
 	};
 	readonly tryStatement: {
-		readonly catches: Table['buildTryStatementCatches'];
-		readonly finally: Table['buildTryStatementFinally'];
+		readonly catches: Builders['buildTryStatementCatches'];
+		readonly finally: Builders['buildTryStatementFinally'];
 	};
 	readonly declaration: {
-		readonly module: Table['buildModuleDeclaration'];
-		readonly package: Overlay.Routes<Table>['packageDeclaration'];
-		readonly import: Table['buildImportDeclaration'];
-		readonly class: Table['buildClassDeclaration'];
-		readonly record: Table['buildRecordDeclaration'];
-		readonly interface: Table['buildInterfaceDeclaration'];
-		readonly annotationType: Table['buildAnnotationTypeDeclaration'];
-		readonly enum: Table['buildEnumDeclaration'];
+		readonly module: Builders['buildModuleDeclaration'];
+		readonly package: Overlay.Routes<Builders>['packageDeclaration'];
+		readonly import: Builders['buildImportDeclaration'];
+		readonly class: Builders['buildClassDeclaration'];
+		readonly record: Builders['buildRecordDeclaration'];
+		readonly interface: Builders['buildInterfaceDeclaration'];
+		readonly annotationType: Builders['buildAnnotationTypeDeclaration'];
+		readonly enum: Builders['buildEnumDeclaration'];
 	};
 	readonly moduleDirective: {
-		readonly requires: Table['buildRequiresModuleDirective'];
-		readonly exports: Table['buildExportsModuleDirective'];
-		readonly opens: Table['buildOpensModuleDirective'];
-		readonly uses: Table['buildUsesModuleDirective'];
-		readonly provides: Table['buildProvidesModuleDirective'];
+		readonly requires: Builders['buildRequiresModuleDirective'];
+		readonly exports: Builders['buildExportsModuleDirective'];
+		readonly opens: Builders['buildOpensModuleDirective'];
+		readonly uses: Builders['buildUsesModuleDirective'];
+		readonly provides: Builders['buildProvidesModuleDirective'];
 	};
 	readonly formalParameters: {
-		readonly receiver: Overlay.Routes<Table>['formalParametersReceiver'];
-		readonly list: Table['buildFormalParametersList'];
+		readonly receiver: Overlay.Routes<Builders>['formalParametersReceiver'];
+		readonly list: Builders['buildFormalParametersList'];
 	};
-	readonly decimalFloatingPointLiteralArm3: Table['buildDecimalFloatingPointLiteralArm3Arm1'] & {
-		readonly arm1: Table['buildDecimalFloatingPointLiteralArm3Arm1'];
-		readonly arm2: Table['buildDecimalFloatingPointLiteralArm3Arm2'];
+	readonly decimalFloatingPointLiteralArm3: Builders['buildDecimalFloatingPointLiteralArm3Arm1'] & {
+		readonly arm1: Builders['buildDecimalFloatingPointLiteralArm3Arm1'];
+		readonly arm2: Builders['buildDecimalFloatingPointLiteralArm3Arm2'];
 	};
 	readonly decimalFloatingPointLiteralArm4: typeof F.buildDecimalFloatingPointLiteralArm4Arm1 & {
 		readonly arm1: typeof F.buildDecimalFloatingPointLiteralArm4Arm1;
 		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm4Arm2;
 	};
 	readonly literal: {
-		readonly decimalInteger: Overlay.Routes<Table>['decimalIntegerLiteral'];
+		readonly decimalInteger: Overlay.Routes<Builders>['decimalIntegerLiteral'];
 		readonly hexInteger: typeof F.buildHexIntegerLiteral;
-		readonly octalInteger: Table['buildOctalIntegerLiteral'];
-		readonly binaryInteger: Table['buildBinaryIntegerLiteral'];
-		readonly decimalFloatingPoint: Overlay.Routes<Table>['decimalFloatingPointLiteral'];
-		readonly hexFloatingPoint: Overlay.Routes<Table>['hexFloatingPointLiteral'];
+		readonly octalInteger: Builders['buildOctalIntegerLiteral'];
+		readonly binaryInteger: Builders['buildBinaryIntegerLiteral'];
+		readonly decimalFloatingPoint: Overlay.Routes<Builders>['decimalFloatingPointLiteral'];
+		readonly hexFloatingPoint: Overlay.Routes<Builders>['hexFloatingPointLiteral'];
 		readonly true: typeof F.buildTrue;
 		readonly false: typeof F.buildFalse;
 		readonly character: typeof F.buildCharacterLiteral;
-		readonly string: Overlay.Routes<Table>['stringLiteral'];
+		readonly string: Overlay.Routes<Builders>['stringLiteral'];
 		readonly null: typeof F.buildNullLiteral;
 	};
 	readonly methodReference$annotated: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildAnnotatedType']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildAnnotatedType']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildAnnotatedType']>[0]>
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildAnnotatedType']>[0]>
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$class: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildClassLiteral']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildClassLiteral']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildClassLiteral']>[0];
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildClassLiteral']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
-	readonly methodReference$this: <const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
+	readonly methodReference$this: <const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$qualifiedThis: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildQualifiedThis']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildQualifiedThis']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildQualifiedThis']>[0];
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildQualifiedThis']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildIdentifier']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & { content: ArgsOf<Table['buildIdentifier']> }
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildIdentifier']>;
+				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$parenthesized: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildParenthesizedExpression']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildParenthesizedExpression']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildParenthesizedExpression']>[0];
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildParenthesizedExpression']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$objectCreation: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildObjectCreationExpression']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildObjectCreationExpression']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildObjectCreationExpression']>[0];
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildObjectCreationExpression']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$fieldAccess: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildFieldAccess']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildFieldAccess']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildFieldAccess']>[0]>
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildFieldAccess']>[0]>
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$arrayAccess: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildArrayAccess']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildArrayAccess']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildArrayAccess']>[0]>
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildArrayAccess']>[0]>
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$methodInvocation: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildMethodInvocation']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildMethodInvocation']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildMethodInvocation']>[0]>
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildMethodInvocation']>[0]>
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$methodReference: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildMethodReference']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildMethodReference']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildMethodReference']>[0];
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildMethodReference']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$arrayCreation: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildArrayCreationExpression']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildArrayCreationExpression']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildArrayCreationExpression']>[0]>
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildArrayCreationExpression']>[0]>
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$template: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildTemplateExpression']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildTemplateExpression']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildTemplateExpression']>[0]>
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildTemplateExpression']>[0]>
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
-	readonly methodReference$super: <const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'>>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
+	readonly methodReference$super: <const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'>>,
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$qualifiedSuper: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildQualifiedSuper']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildQualifiedSuper']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildQualifiedSuper']>[0];
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildQualifiedSuper']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$decimalInteger: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['decimalIntegerLiteral']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['decimalIntegerLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['decimalIntegerLiteral']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['decimalIntegerLiteral']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$hexInteger: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildHexIntegerLiteral']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildHexIntegerLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildHexIntegerLiteral']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildHexIntegerLiteral']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$octalInteger: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildOctalIntegerLiteral']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildOctalIntegerLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildOctalIntegerLiteral']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildOctalIntegerLiteral']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$binaryInteger: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Table['buildBinaryIntegerLiteral']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildBinaryIntegerLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Table['buildBinaryIntegerLiteral']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildBinaryIntegerLiteral']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$decimalFloatingPoint: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['decimalFloatingPointLiteral']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['decimalFloatingPointLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['decimalFloatingPointLiteral']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['decimalFloatingPointLiteral']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$hexFloatingPoint: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['hexFloatingPointLiteral']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['hexFloatingPointLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['hexFloatingPointLiteral']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['hexFloatingPointLiteral']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$character: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
 			content: ArgsOf<typeof F.buildCharacterLiteral>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
 					content: ArgsOf<typeof F.buildCharacterLiteral>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$literal$string: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['stringLiteral']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['stringLiteral']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['stringLiteral']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['stringLiteral']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$class$voidType: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['classLiteral$voidType']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['classLiteral$voidType']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['classLiteral$voidType']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['classLiteral$voidType']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$objectCreation$unqualifiedObjectCreationExpression: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['objectCreationExpression$unqualifiedObjectCreationExpression']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['objectCreationExpression$unqualifiedObjectCreationExpression']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['objectCreationExpression$unqualifiedObjectCreationExpression']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['objectCreationExpression$unqualifiedObjectCreationExpression']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$objectCreation$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['objectCreationExpression$arm']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['objectCreationExpression$arm']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['objectCreationExpression$arm']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['objectCreationExpression$arm']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$methodInvocation$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['methodInvocation$arm']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['methodInvocation$arm']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['methodInvocation$arm']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['methodInvocation$arm']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$arrayCreation$arm1: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['arrayCreationExpression$arm1']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['arrayCreationExpression$arm1']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['arrayCreationExpression$arm1']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['arrayCreationExpression$arm1']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
 	readonly methodReference$arrayCreation$arm2: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['arrayCreationExpression$arm2']>;
+		const V extends OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['arrayCreationExpression$arm2']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['arrayCreationExpression$arm2']>;
+				OmitEach<ArgsOf<Builders['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['arrayCreationExpression$arm2']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildMethodReference']>
-	) => ReturnType<Table['buildMethodReference']>;
-	readonly methodReference: Table['buildMethodReference'] & {
-		readonly annotated: Overlay.Routes<Table>['methodReference$annotated'];
+		options?: OptionsArg<Builders['buildMethodReference']>
+	) => ReturnType<Builders['buildMethodReference']>;
+	readonly methodReference: Builders['buildMethodReference'] & {
+		readonly annotated: Overlay.Routes<Builders>['methodReference$annotated'];
 		readonly literal: {
-			readonly decimalInteger: Overlay.Routes<Table>['methodReference$literal$decimalInteger'];
-			readonly hexInteger: Overlay.Routes<Table>['methodReference$literal$hexInteger'];
-			readonly octalInteger: Overlay.Routes<Table>['methodReference$literal$octalInteger'];
-			readonly binaryInteger: Overlay.Routes<Table>['methodReference$literal$binaryInteger'];
-			readonly decimalFloatingPoint: Overlay.Routes<Table>['methodReference$literal$decimalFloatingPoint'];
-			readonly hexFloatingPoint: Overlay.Routes<Table>['methodReference$literal$hexFloatingPoint'];
-			readonly character: Overlay.Routes<Table>['methodReference$literal$character'];
-			readonly string: Overlay.Routes<Table>['methodReference$literal$string'];
+			readonly decimalInteger: Overlay.Routes<Builders>['methodReference$literal$decimalInteger'];
+			readonly hexInteger: Overlay.Routes<Builders>['methodReference$literal$hexInteger'];
+			readonly octalInteger: Overlay.Routes<Builders>['methodReference$literal$octalInteger'];
+			readonly binaryInteger: Overlay.Routes<Builders>['methodReference$literal$binaryInteger'];
+			readonly decimalFloatingPoint: Overlay.Routes<Builders>['methodReference$literal$decimalFloatingPoint'];
+			readonly hexFloatingPoint: Overlay.Routes<Builders>['methodReference$literal$hexFloatingPoint'];
+			readonly character: Overlay.Routes<Builders>['methodReference$literal$character'];
+			readonly string: Overlay.Routes<Builders>['methodReference$literal$string'];
 		};
-		readonly class: Overlay.Routes<Table>['methodReference$class'] & {
-			readonly voidType: Overlay.Routes<Table>['methodReference$class$voidType'];
+		readonly class: Overlay.Routes<Builders>['methodReference$class'] & {
+			readonly voidType: Overlay.Routes<Builders>['methodReference$class$voidType'];
 		};
-		readonly this: Overlay.Routes<Table>['methodReference$this'];
-		readonly qualifiedThis: Overlay.Routes<Table>['methodReference$qualifiedThis'];
-		readonly identifier: Overlay.Routes<Table>['methodReference$identifier'];
-		readonly parenthesized: Overlay.Routes<Table>['methodReference$parenthesized'];
-		readonly objectCreation: Overlay.Routes<Table>['methodReference$objectCreation'] & {
-			readonly unqualifiedObjectCreationExpression: Overlay.Routes<Table>['methodReference$objectCreation$unqualifiedObjectCreationExpression'];
-			readonly arm: Overlay.Routes<Table>['methodReference$objectCreation$arm'];
+		readonly this: Overlay.Routes<Builders>['methodReference$this'];
+		readonly qualifiedThis: Overlay.Routes<Builders>['methodReference$qualifiedThis'];
+		readonly identifier: Overlay.Routes<Builders>['methodReference$identifier'];
+		readonly parenthesized: Overlay.Routes<Builders>['methodReference$parenthesized'];
+		readonly objectCreation: Overlay.Routes<Builders>['methodReference$objectCreation'] & {
+			readonly unqualifiedObjectCreationExpression: Overlay.Routes<Builders>['methodReference$objectCreation$unqualifiedObjectCreationExpression'];
+			readonly arm: Overlay.Routes<Builders>['methodReference$objectCreation$arm'];
 		};
-		readonly fieldAccess: Overlay.Routes<Table>['methodReference$fieldAccess'];
-		readonly arrayAccess: Overlay.Routes<Table>['methodReference$arrayAccess'];
-		readonly methodInvocation: Overlay.Routes<Table>['methodReference$methodInvocation'] & {
-			readonly arm: Overlay.Routes<Table>['methodReference$methodInvocation$arm'];
+		readonly fieldAccess: Overlay.Routes<Builders>['methodReference$fieldAccess'];
+		readonly arrayAccess: Overlay.Routes<Builders>['methodReference$arrayAccess'];
+		readonly methodInvocation: Overlay.Routes<Builders>['methodReference$methodInvocation'] & {
+			readonly arm: Overlay.Routes<Builders>['methodReference$methodInvocation$arm'];
 		};
-		readonly methodReference: Overlay.Routes<Table>['methodReference$methodReference'];
-		readonly arrayCreation: Overlay.Routes<Table>['methodReference$arrayCreation'] & {
-			readonly arm1: Overlay.Routes<Table>['methodReference$arrayCreation$arm1'];
-			readonly arm2: Overlay.Routes<Table>['methodReference$arrayCreation$arm2'];
+		readonly methodReference: Overlay.Routes<Builders>['methodReference$methodReference'];
+		readonly arrayCreation: Overlay.Routes<Builders>['methodReference$arrayCreation'] & {
+			readonly arm1: Overlay.Routes<Builders>['methodReference$arrayCreation$arm1'];
+			readonly arm2: Overlay.Routes<Builders>['methodReference$arrayCreation$arm2'];
 		};
-		readonly template: Overlay.Routes<Table>['methodReference$template'];
-		readonly super: Overlay.Routes<Table>['methodReference$super'];
-		readonly qualifiedSuper: Overlay.Routes<Table>['methodReference$qualifiedSuper'];
+		readonly template: Overlay.Routes<Builders>['methodReference$template'];
+		readonly super: Overlay.Routes<Builders>['methodReference$super'];
+		readonly qualifiedSuper: Overlay.Routes<Builders>['methodReference$qualifiedSuper'];
 	};
 	readonly primaryExpression: {
-		readonly literal: Overlay.Routes<Table>['literal'];
-		readonly class: Overlay.Routes<Table>['classLiteral'];
+		readonly literal: Overlay.Routes<Builders>['literal'];
+		readonly class: Overlay.Routes<Builders>['classLiteral'];
 		readonly this: typeof F.buildThis;
-		readonly qualifiedThis: Table['buildQualifiedThis'];
+		readonly qualifiedThis: Builders['buildQualifiedThis'];
 		readonly identifier: typeof F.buildIdentifier;
-		readonly parenthesized: Table['buildParenthesizedExpression'];
-		readonly objectCreation: Overlay.Routes<Table>['objectCreationExpression'];
-		readonly fieldAccess: Table['buildFieldAccess'];
-		readonly arrayAccess: Table['buildArrayAccess'];
-		readonly methodInvocation: Overlay.Routes<Table>['methodInvocation'];
-		readonly methodReference: Overlay.Routes<Table>['methodReference'];
-		readonly arrayCreation: Overlay.Routes<Table>['arrayCreationExpression'];
-		readonly template: Table['buildTemplateExpression'];
+		readonly parenthesized: Builders['buildParenthesizedExpression'];
+		readonly objectCreation: Overlay.Routes<Builders>['objectCreationExpression'];
+		readonly fieldAccess: Builders['buildFieldAccess'];
+		readonly arrayAccess: Builders['buildArrayAccess'];
+		readonly methodInvocation: Overlay.Routes<Builders>['methodInvocation'];
+		readonly methodReference: Overlay.Routes<Builders>['methodReference'];
+		readonly arrayCreation: Overlay.Routes<Builders>['arrayCreationExpression'];
+		readonly template: Builders['buildTemplateExpression'];
 	};
 	readonly assertStatement$arm: Seat<
-		ArgsOf<Table['buildAssertStatementArm']>,
+		ArgsOf<Builders['buildAssertStatementArm']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$assignment: Seat<
-		ArgsOf<Table['buildAssignmentExpression']>,
+		ArgsOf<Builders['buildAssignmentExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$binary: Seat<
-		ArgsOf<Table['buildBinaryExpression']>,
+		ArgsOf<Builders['buildBinaryExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$instanceof: Seat<
-		ArgsOf<Table['buildInstanceofExpression']>,
+		ArgsOf<Builders['buildInstanceofExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$lambda: Seat<
-		ArgsOf<Table['buildLambdaExpression']>,
+		ArgsOf<Builders['buildLambdaExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$ternary: Seat<
-		ArgsOf<Table['buildTernaryExpression']>,
+		ArgsOf<Builders['buildTernaryExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$update: Seat<
-		ArgsOf<Overlay.Routes<Table>['updateExpression']>,
+		ArgsOf<Overlay.Routes<Builders>['updateExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$unary: Seat<
-		ArgsOf<Table['buildUnaryExpression']>,
+		ArgsOf<Builders['buildUnaryExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$cast: Seat<
-		ArgsOf<Overlay.Routes<Table>['castExpression']>,
+		ArgsOf<Overlay.Routes<Builders>['castExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$switch: Seat<
-		ArgsOf<Table['buildSwitchExpression']>,
+		ArgsOf<Builders['buildSwitchExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$update$postfix: Seat<
-		ArgsOf<Table['buildUpdateExpressionPostfix']>,
+		ArgsOf<Builders['buildUpdateExpressionPostfix']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$update$prefix: Seat<
-		ArgsOf<Table['buildUpdateExpressionPrefix']>,
+		ArgsOf<Builders['buildUpdateExpressionPrefix']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$class: Seat<
-		ArgsOf<Overlay.Routes<Table>['classLiteral']>,
+		ArgsOf<Overlay.Routes<Builders>['classLiteral']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$qualifiedThis: Seat<
-		ArgsOf<Table['buildQualifiedThis']>,
+		ArgsOf<Builders['buildQualifiedThis']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$identifier: Seat<
-		ArgsOf<Table['buildIdentifier']>,
+		ArgsOf<Builders['buildIdentifier']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$parenthesized: Seat<
-		ArgsOf<Table['buildParenthesizedExpression']>,
+		ArgsOf<Builders['buildParenthesizedExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$objectCreation: Seat<
-		ArgsOf<Overlay.Routes<Table>['objectCreationExpression']>,
+		ArgsOf<Overlay.Routes<Builders>['objectCreationExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$fieldAccess: Seat<
-		ArgsOf<Table['buildFieldAccess']>,
+		ArgsOf<Builders['buildFieldAccess']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$arrayAccess: Seat<
-		ArgsOf<Table['buildArrayAccess']>,
+		ArgsOf<Builders['buildArrayAccess']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$methodInvocation: Seat<
-		ArgsOf<Overlay.Routes<Table>['methodInvocation']>,
+		ArgsOf<Overlay.Routes<Builders>['methodInvocation']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$methodReference: Seat<
-		ArgsOf<Overlay.Routes<Table>['methodReference']>,
+		ArgsOf<Overlay.Routes<Builders>['methodReference']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$arrayCreation: Seat<
-		ArgsOf<Overlay.Routes<Table>['arrayCreationExpression']>,
+		ArgsOf<Overlay.Routes<Builders>['arrayCreationExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$template: Seat<
-		ArgsOf<Table['buildTemplateExpression']>,
+		ArgsOf<Builders['buildTemplateExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$cast$arm: Seat<
-		ArgsOf<Overlay.Routes<Table>['castExpression$arm']>,
+		ArgsOf<Overlay.Routes<Builders>['castExpression$arm']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
-	readonly assertStatement: Table['buildAssertStatement'] & {
-		readonly arm: Overlay.Routes<Table>['assertStatement$arm'];
-		readonly assignment: Overlay.Routes<Table>['assertStatement$assignment'];
-		readonly binary: Overlay.Routes<Table>['assertStatement$binary'];
-		readonly instanceof: Overlay.Routes<Table>['assertStatement$instanceof'];
-		readonly lambda: Overlay.Routes<Table>['assertStatement$lambda'];
-		readonly ternary: Overlay.Routes<Table>['assertStatement$ternary'];
-		readonly update: Overlay.Routes<Table>['assertStatement$update'] & {
-			readonly postfix: Overlay.Routes<Table>['assertStatement$update$postfix'];
-			readonly prefix: Overlay.Routes<Table>['assertStatement$update$prefix'];
+	readonly assertStatement: Builders['buildAssertStatement'] & {
+		readonly arm: Overlay.Routes<Builders>['assertStatement$arm'];
+		readonly assignment: Overlay.Routes<Builders>['assertStatement$assignment'];
+		readonly binary: Overlay.Routes<Builders>['assertStatement$binary'];
+		readonly instanceof: Overlay.Routes<Builders>['assertStatement$instanceof'];
+		readonly lambda: Overlay.Routes<Builders>['assertStatement$lambda'];
+		readonly ternary: Overlay.Routes<Builders>['assertStatement$ternary'];
+		readonly update: Overlay.Routes<Builders>['assertStatement$update'] & {
+			readonly postfix: Overlay.Routes<Builders>['assertStatement$update$postfix'];
+			readonly prefix: Overlay.Routes<Builders>['assertStatement$update$prefix'];
 		};
 		readonly primary: {
 			readonly literal: {};
-			readonly class: Overlay.Routes<Table>['assertStatement$primary$class'];
-			readonly qualifiedThis: Overlay.Routes<Table>['assertStatement$primary$qualifiedThis'];
-			readonly identifier: Overlay.Routes<Table>['assertStatement$primary$identifier'];
-			readonly parenthesized: Overlay.Routes<Table>['assertStatement$primary$parenthesized'];
-			readonly objectCreation: Overlay.Routes<Table>['assertStatement$primary$objectCreation'];
-			readonly fieldAccess: Overlay.Routes<Table>['assertStatement$primary$fieldAccess'];
-			readonly arrayAccess: Overlay.Routes<Table>['assertStatement$primary$arrayAccess'];
-			readonly methodInvocation: Overlay.Routes<Table>['assertStatement$primary$methodInvocation'];
-			readonly methodReference: Overlay.Routes<Table>['assertStatement$primary$methodReference'];
-			readonly arrayCreation: Overlay.Routes<Table>['assertStatement$primary$arrayCreation'];
-			readonly template: Overlay.Routes<Table>['assertStatement$primary$template'];
+			readonly class: Overlay.Routes<Builders>['assertStatement$primary$class'];
+			readonly qualifiedThis: Overlay.Routes<Builders>['assertStatement$primary$qualifiedThis'];
+			readonly identifier: Overlay.Routes<Builders>['assertStatement$primary$identifier'];
+			readonly parenthesized: Overlay.Routes<Builders>['assertStatement$primary$parenthesized'];
+			readonly objectCreation: Overlay.Routes<Builders>['assertStatement$primary$objectCreation'];
+			readonly fieldAccess: Overlay.Routes<Builders>['assertStatement$primary$fieldAccess'];
+			readonly arrayAccess: Overlay.Routes<Builders>['assertStatement$primary$arrayAccess'];
+			readonly methodInvocation: Overlay.Routes<Builders>['assertStatement$primary$methodInvocation'];
+			readonly methodReference: Overlay.Routes<Builders>['assertStatement$primary$methodReference'];
+			readonly arrayCreation: Overlay.Routes<Builders>['assertStatement$primary$arrayCreation'];
+			readonly template: Overlay.Routes<Builders>['assertStatement$primary$template'];
 		};
-		readonly unary: Overlay.Routes<Table>['assertStatement$unary'];
-		readonly cast: Overlay.Routes<Table>['assertStatement$cast'] & {
-			readonly arm: Overlay.Routes<Table>['assertStatement$cast$arm'];
+		readonly unary: Overlay.Routes<Builders>['assertStatement$unary'];
+		readonly cast: Overlay.Routes<Builders>['assertStatement$cast'] & {
+			readonly arm: Overlay.Routes<Builders>['assertStatement$cast$arm'];
 		};
-		readonly switch: Overlay.Routes<Table>['assertStatement$switch'];
+		readonly switch: Overlay.Routes<Builders>['assertStatement$switch'];
 	};
 	readonly statement: {
-		readonly declaration: Overlay.Routes<Table>['declaration'];
-		readonly expression: Table['buildExpressionStatement'];
-		readonly labeled: Table['buildLabeledStatement'];
-		readonly if: Table['buildIfStatement'];
-		readonly while: Table['buildWhileStatement'];
-		readonly for: Overlay.Routes<Table>['forStatement'];
-		readonly enhancedFor: Table['buildEnhancedForStatement'];
-		readonly block: Table['buildBlock'];
+		readonly declaration: Overlay.Routes<Builders>['declaration'];
+		readonly expression: Builders['buildExpressionStatement'];
+		readonly labeled: Builders['buildLabeledStatement'];
+		readonly if: Builders['buildIfStatement'];
+		readonly while: Builders['buildWhileStatement'];
+		readonly for: Overlay.Routes<Builders>['forStatement'];
+		readonly enhancedFor: Builders['buildEnhancedForStatement'];
+		readonly block: Builders['buildBlock'];
 		readonly semi: typeof TSKindId.Semi;
-		readonly assert: Overlay.Routes<Table>['assertStatement'];
-		readonly do: Table['buildDoStatement'];
-		readonly break: Table['buildBreakStatement'];
-		readonly continue: Table['buildContinueStatement'];
-		readonly return: Table['buildReturnStatement'];
-		readonly yield: Table['buildYieldStatement'];
-		readonly switch: Table['buildSwitchExpression'];
-		readonly synchronized: Table['buildSynchronizedStatement'];
-		readonly localVariable: Table['buildLocalVariableDeclaration'];
-		readonly throw: Table['buildThrowStatement'];
-		readonly try: Overlay.Routes<Table>['tryStatement'];
-		readonly tryWithResources: Table['buildTryWithResourcesStatement'];
+		readonly assert: Overlay.Routes<Builders>['assertStatement'];
+		readonly do: Builders['buildDoStatement'];
+		readonly break: Builders['buildBreakStatement'];
+		readonly continue: Builders['buildContinueStatement'];
+		readonly return: Builders['buildReturnStatement'];
+		readonly yield: Builders['buildYieldStatement'];
+		readonly switch: Builders['buildSwitchExpression'];
+		readonly synchronized: Builders['buildSynchronizedStatement'];
+		readonly localVariable: Builders['buildLocalVariableDeclaration'];
+		readonly throw: Builders['buildThrowStatement'];
+		readonly try: Overlay.Routes<Builders>['tryStatement'];
+		readonly tryWithResources: Builders['buildTryWithResourcesStatement'];
 	};
 	readonly expression: {
-		readonly assignment: Table['buildAssignmentExpression'];
-		readonly binary: Table['buildBinaryExpression'];
-		readonly instanceof: Table['buildInstanceofExpression'];
-		readonly lambda: Table['buildLambdaExpression'];
-		readonly ternary: Table['buildTernaryExpression'];
-		readonly update: Overlay.Routes<Table>['updateExpression'];
-		readonly primary: Overlay.Routes<Table>['primaryExpression'];
-		readonly unary: Table['buildUnaryExpression'];
-		readonly cast: Overlay.Routes<Table>['castExpression'];
-		readonly switch: Table['buildSwitchExpression'];
+		readonly assignment: Builders['buildAssignmentExpression'];
+		readonly binary: Builders['buildBinaryExpression'];
+		readonly instanceof: Builders['buildInstanceofExpression'];
+		readonly lambda: Builders['buildLambdaExpression'];
+		readonly ternary: Builders['buildTernaryExpression'];
+		readonly update: Overlay.Routes<Builders>['updateExpression'];
+		readonly primary: Overlay.Routes<Builders>['primaryExpression'];
+		readonly unary: Builders['buildUnaryExpression'];
+		readonly cast: Overlay.Routes<Builders>['castExpression'];
+		readonly switch: Builders['buildSwitchExpression'];
 	};
 }
 

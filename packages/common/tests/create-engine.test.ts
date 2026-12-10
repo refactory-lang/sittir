@@ -12,9 +12,9 @@ interface FakeRenderOptions {
 	readonly indent?: string;
 }
 
-type TableLoader = () => Promise<object>;
+type NamespaceLoader = () => Promise<object>;
 
-function fakeLanguage(name = 'fake', loaders: { readonly default?: TableLoader; readonly strict?: TableLoader } = {}) {
+function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoader; readonly strict?: NamespaceLoader } = {}) {
 	let loads = 0;
 	const created: (FakeRenderOptions | undefined)[] = [];
 	const natives: { readonly disposed: boolean; dispose: () => void }[] = [];
@@ -29,7 +29,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: TableLoader; 
 	const hooks = {
 		name,
 		renderModuleHash: 'hash',
-		tables: {
+		namespaces: {
 			default: loaders.default ?? (async () => loose),
 			strict: loaders.strict ?? (async () => strict)
 		},
@@ -112,7 +112,7 @@ describe('createEngine', () => {
 		expect(e.kinds).toEqual({ Leaf: 1 });
 	});
 
-	it('builds through nested variant builders, from the table its api names', async () => {
+	it('builds through nested variant builders, from the namespace its api names', async () => {
 		const e = await engineOf();
 		expect(String(e.render(e.build.number.bigint(1n)))).toBe('1');
 		expect(e.build.leaf('a')).not.toHaveProperty('strict');
@@ -121,21 +121,21 @@ describe('createEngine', () => {
 		expect(s.build.number.bigint(1n)).toMatchObject({ strict: true });
 	});
 
-	it('loads only the builder table its api names', async () => {
-		const cause = new Error('table not built');
+	it('loads only the builder namespace its api names', async () => {
+		const cause = new Error('namespace not built');
 		const refuse = (): Promise<object> => {
 			throw cause;
 		};
 		const looseOnly = fakeLanguage('looseOnly', { strict: refuse });
 		expect((await engineOf(undefined, looseOnly)).build.leaf('a')).toMatchObject({ text: 'a' });
 		await expect(engineOf({ api: 'strict' }, looseOnly)).rejects.toMatchObject({
-			message: 'failed to load the strict builder table of language "looseOnly"',
+			message: 'failed to load the strict builder namespace of language "looseOnly"',
 			cause
 		});
 		const strictOnly = fakeLanguage('strictOnly', { default: refuse });
 		expect((await engineOf({ api: 'strict' }, strictOnly)).build.leaf('a')).toMatchObject({ strict: true });
 		await expect(engineOf(undefined, strictOnly)).rejects.toMatchObject({
-			message: 'failed to load the default builder table of language "strictOnly"',
+			message: 'failed to load the default builder namespace of language "strictOnly"',
 			cause
 		});
 	});

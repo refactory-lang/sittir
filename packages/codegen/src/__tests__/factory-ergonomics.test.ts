@@ -105,19 +105,19 @@ describe('factory ergonomics', () => {
 			const factories = (path: string) => resolve(import.meta.dirname, '../../../typescript/src/factories', path);
 			for (const name of ['routes', 'groups', 'ir']) expect(existsSync(factories(`overlays/${name}.ts`))).toBe(true);
 			for (const name of ['build-table', 'combinators']) expect(existsSync(factories(`${name}.ts`))).toBe(false);
-			expect(readFileSync(factories('overlays/ir.ts'), 'utf-8')).toContain("readonly expression: Overlay.Group<Table, 'expression'>;");
+			expect(readFileSync(factories('overlays/ir.ts'), 'utf-8')).toContain("readonly expression: Overlay.Group<Builders, 'expression'>;");
 		});
 	});
 
 	describe('examples cleanup contract', () => {
-		it('gives each engine its own table, the coercer under the default engine and the raw builder under the strict one', async () => {
+		it('gives each engine its own builder module, the coercer under the default engine and the raw builder under the strict one', async () => {
 			const { readFileSync } = await import('node:fs');
 			const { resolve } = await import('node:path');
 			const generated = (path: string) => readFileSync(resolve(import.meta.dirname, '../../../rust/src', path), 'utf-8');
 			expect(generated('factories/loose.ts')).toContain('coerceToSourceFile as buildSourceFile,');
 			expect(generated('factories/strict.ts')).toMatch(/export \{[^}]*\bbuildSourceFile,[^}]*\} from '\.\/raw\.js';/);
-			expect(generated('ir.ts')).toContain("import * as table from './factories/loose.js';");
-			expect(generated('ir-strict.ts')).toContain("import * as table from './factories/strict.js';");
+			expect(generated('ir.ts')).toContain("import * as builders from './factories/loose.js';");
+			expect(generated('ir-strict.ts')).toContain("import * as builders from './factories/strict.js';");
 			expect(generated('factories/overlays/ir.ts')).not.toContain('from: FR.');
 		});
 	});

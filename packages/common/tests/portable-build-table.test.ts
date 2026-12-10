@@ -15,7 +15,7 @@ const tables = Object.fromEntries(
 	await Promise.all(
 		Object.entries(languages).map(async ([name, language]) => {
 			const hooks = await language.load();
-			return [name, { table: await hooks.portableBuild!(), strict: await hooks.tables.strict() }] as const;
+			return [name, { table: await hooks.portableBuild!(), strict: await hooks.namespaces.strict() }] as const;
 		})
 	)
 ) as Record<keyof typeof languages, { readonly table: PortableBuildTable; readonly strict: object }>;

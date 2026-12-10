@@ -4,69 +4,71 @@ import * as K from './routes.js';
 import { delegate } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
-import type { AnyTable } from './routes.js';
+import type { AnyBuilders } from './routes.js';
 
-export interface Ir<Table extends AnyTable> {
-	readonly program: Table['buildProgram'];
-	readonly capture: Table['buildCapture'];
-	readonly string: Table['buildString'];
-	readonly immediateString: Table['buildImmediateString'];
-	readonly stringContent: Overlay.Routes<Table>['stringContent'];
-	readonly parameters: Table['buildParameters'];
-	readonly list: Table['buildList'];
-	readonly grouping: Overlay.Routes<Table>['grouping'];
-	readonly missingNode: Table['buildMissingNode'];
-	readonly anonymousNode: Table['buildAnonymousNode'];
-	readonly fieldDefinition: Table['buildFieldDefinition'];
-	readonly negatedField: Table['buildNegatedField'];
-	readonly predicate: Table['buildPredicate'];
-	readonly listElementQuantifier: Table['buildListElementQuantifier'];
-	readonly groupExpressionArm: Table['buildGroupExpressionArm'];
-	readonly namedNodeExpressionArm: Table['buildNamedNodeExpressionArm'];
-	readonly namedNodePlain: Overlay.Routes<Table>['namedNodePlain'];
-	readonly namedNodeSupertyped: Overlay.Routes<Table>['namedNodeSupertyped'];
-	readonly namedNodeGroupChildren: Overlay.Routes<Table>['namedNodeGroupChildren'];
-	readonly namedNodeGroupAnchoredLast: Overlay.Routes<Table>['namedNodeGroupAnchoredLast'];
-	readonly namedNode: Overlay.Routes<Table>['namedNode'];
-	readonly listElement: Overlay.Routes<Table>['listElement'];
-	readonly namedNodeGroup: Overlay.Routes<Table>['namedNodeGroup'];
-	readonly definition: Overlay.Routes<Table>['definition'];
+export interface Ir<Builders extends AnyBuilders> {
+	readonly program: Builders['buildProgram'];
+	readonly capture: Builders['buildCapture'];
+	readonly string: Builders['buildString'];
+	readonly immediateString: Builders['buildImmediateString'];
+	readonly stringContent: Overlay.Routes<Builders>['stringContent'];
+	readonly parameters: Builders['buildParameters'];
+	readonly list: Builders['buildList'];
+	readonly grouping: Overlay.Routes<Builders>['grouping'];
+	readonly missingNode: Builders['buildMissingNode'];
+	readonly anonymousNode: Builders['buildAnonymousNode'];
+	readonly fieldDefinition: Builders['buildFieldDefinition'];
+	readonly negatedField: Builders['buildNegatedField'];
+	readonly predicate: Builders['buildPredicate'];
+	readonly listElementQuantifier: Builders['buildListElementQuantifier'];
+	readonly groupExpressionArm: Builders['buildGroupExpressionArm'];
+	readonly namedNodeExpressionArm: Builders['buildNamedNodeExpressionArm'];
+	readonly namedNodePlain: Overlay.Routes<Builders>['namedNodePlain'];
+	readonly namedNodeSupertyped: Overlay.Routes<Builders>['namedNodeSupertyped'];
+	readonly namedNodeGroupChildren: Overlay.Routes<Builders>['namedNodeGroupChildren'];
+	readonly namedNodeGroupAnchoredLast: Overlay.Routes<Builders>['namedNodeGroupAnchoredLast'];
+	readonly namedNode: Overlay.Routes<Builders>['namedNode'];
+	readonly listElement: Overlay.Routes<Builders>['listElement'];
+	readonly namedNodeGroup: Overlay.Routes<Builders>['namedNodeGroup'];
+	readonly definition: Overlay.Routes<Builders>['definition'];
 	readonly anchor: typeof F.buildAnchor;
 	readonly escapeSequence: typeof F.buildEscapeSequence;
 	readonly comment: typeof F.buildComment;
 	readonly identifier: typeof F.buildIdentifier;
 	readonly immediateIdentifier: typeof F.buildImmediateIdentifier;
 	readonly stringContentText: typeof F.buildStringContentText;
-	readonly layout: Overlay.Group<Table, 'layout'>;
+	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
-	const $at = <K extends keyof Table>(key: K): Table[K] => $table[key];
-	const stringContent: Overlay.Routes<Table>['stringContent'] = Object.freeze(
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
+	const stringContent: Overlay.Routes<Builders>['stringContent'] = Object.freeze(
 		Object.assign(delegate($at('buildStringContent')), { escapeSequence: F.buildEscapeSequence } as const)
 	);
-	const grouping: Overlay.Routes<Table>['grouping'] = $at('grouping$seated');
-	const namedNodeGroupChildren: Overlay.Routes<Table>['namedNodeGroupChildren'] = $at('namedNodeGroupChildren$seated');
-	const namedNodeGroupAnchoredLast: Overlay.Routes<Table>['namedNodeGroupAnchoredLast'] = $at(
+	const grouping: Overlay.Routes<Builders>['grouping'] = $at('grouping$seated');
+	const namedNodeGroupChildren: Overlay.Routes<Builders>['namedNodeGroupChildren'] = $at(
+		'namedNodeGroupChildren$seated'
+	);
+	const namedNodeGroupAnchoredLast: Overlay.Routes<Builders>['namedNodeGroupAnchoredLast'] = $at(
 		'namedNodeGroupAnchoredLast$seated'
 	);
-	const namedNodePlain$underscore: Overlay.Routes<Table>['namedNodePlain$underscore'] = K.namedNodePlain$underscore(
+	const namedNodePlain$underscore: Overlay.Routes<Builders>['namedNodePlain$underscore'] = K.namedNodePlain$underscore(
 		$at('buildNamedNodePlain'),
 		TSKindId.Underscore
 	);
-	const namedNodePlain$children: Overlay.Routes<Table>['namedNodePlain$children'] = K.namedNodePlain$children(
+	const namedNodePlain$children: Overlay.Routes<Builders>['namedNodePlain$children'] = K.namedNodePlain$children(
 		$at('buildNamedNodePlain'),
 		namedNodeGroupChildren
 	);
-	const namedNodePlain$anchoredLast: Overlay.Routes<Table>['namedNodePlain$anchoredLast'] =
+	const namedNodePlain$anchoredLast: Overlay.Routes<Builders>['namedNodePlain$anchoredLast'] =
 		K.namedNodePlain$anchoredLast($at('buildNamedNodePlain'), namedNodeGroupAnchoredLast);
-	const namedNodePlain$underscore$applied: Overlay.Routes<Table>['namedNodePlain$underscore$applied'] =
+	const namedNodePlain$underscore$applied: Overlay.Routes<Builders>['namedNodePlain$underscore$applied'] =
 		K.namedNodePlain$underscore($at('buildNamedNodePlain'), TSKindId.Underscore);
-	const namedNodePlain$underscorechildren: Overlay.Routes<Table>['namedNodePlain$underscorechildren'] =
+	const namedNodePlain$underscorechildren: Overlay.Routes<Builders>['namedNodePlain$underscorechildren'] =
 		K.namedNodePlain$underscorechildren(namedNodePlain$underscore$applied, namedNodeGroupChildren);
-	const namedNodePlain$underscoreanchoredLast: Overlay.Routes<Table>['namedNodePlain$underscoreanchoredLast'] =
+	const namedNodePlain$underscoreanchoredLast: Overlay.Routes<Builders>['namedNodePlain$underscoreanchoredLast'] =
 		K.namedNodePlain$underscoreanchoredLast(namedNodePlain$underscore$applied, namedNodeGroupAnchoredLast);
-	const namedNodePlain: Overlay.Routes<Table>['namedNodePlain'] = Object.freeze(
+	const namedNodePlain: Overlay.Routes<Builders>['namedNodePlain'] = Object.freeze(
 		Object.assign(delegate($at('buildNamedNodePlain')), {
 			underscore: Object.freeze(
 				Object.assign(namedNodePlain$underscore, {
@@ -78,29 +80,29 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			anchoredLast: namedNodePlain$anchoredLast
 		} as const)
 	);
-	const namedNodeSupertyped$children: Overlay.Routes<Table>['namedNodeSupertyped$children'] =
+	const namedNodeSupertyped$children: Overlay.Routes<Builders>['namedNodeSupertyped$children'] =
 		K.namedNodeSupertyped$children($at('buildNamedNodeSupertyped'), namedNodeGroupChildren);
-	const namedNodeSupertyped$anchoredLast: Overlay.Routes<Table>['namedNodeSupertyped$anchoredLast'] =
+	const namedNodeSupertyped$anchoredLast: Overlay.Routes<Builders>['namedNodeSupertyped$anchoredLast'] =
 		K.namedNodeSupertyped$anchoredLast($at('buildNamedNodeSupertyped'), namedNodeGroupAnchoredLast);
-	const namedNodeSupertyped: Overlay.Routes<Table>['namedNodeSupertyped'] = Object.freeze(
+	const namedNodeSupertyped: Overlay.Routes<Builders>['namedNodeSupertyped'] = Object.freeze(
 		Object.assign(delegate($at('buildNamedNodeSupertyped')), {
 			children: namedNodeSupertyped$children,
 			anchoredLast: namedNodeSupertyped$anchoredLast
 		} as const)
 	);
-	const namedNode: Overlay.Routes<Table>['namedNode'] = Object.freeze({
+	const namedNode: Overlay.Routes<Builders>['namedNode'] = Object.freeze({
 		plain: namedNodePlain,
 		supertyped: namedNodeSupertyped
 	} as const);
-	const listElement: Overlay.Routes<Table>['listElement'] = Object.freeze({
+	const listElement: Overlay.Routes<Builders>['listElement'] = Object.freeze({
 		capture: $at('buildCapture'),
 		quantifier: $at('buildListElementQuantifier')
 	} as const);
-	const namedNodeGroup: Overlay.Routes<Table>['namedNodeGroup'] = Object.freeze({
+	const namedNodeGroup: Overlay.Routes<Builders>['namedNodeGroup'] = Object.freeze({
 		children: namedNodeGroupChildren,
 		anchoredLast: namedNodeGroupAnchoredLast
 	} as const);
-	const definition: Overlay.Routes<Table>['definition'] = Object.freeze({
+	const definition: Overlay.Routes<Builders>['definition'] = Object.freeze({
 		namedNode: namedNode,
 		anonymousNode: $at('buildAnonymousNode'),
 		missingNode: $at('buildMissingNode'),

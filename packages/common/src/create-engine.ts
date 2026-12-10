@@ -78,15 +78,15 @@ function loadLanguage<API extends LanguageAPI>(language: LanguageIdentity<API>):
 	return loading;
 }
 
-async function loadTable<API extends LanguageAPI, M extends BuilderMode>(
+async function loadNamespace<API extends LanguageAPI, M extends BuilderMode>(
 	language: LanguageIdentity<API>,
 	hooks: LanguageHooks<API>,
 	mode: M
 ): Promise<API['build'][M]> {
 	try {
-		return await hooks.tables[mode]();
+		return await hooks.namespaces[mode]();
 	} catch (cause) {
-		throw new Error(`failed to load the ${mode} builder table of language "${language.name}"`, { cause });
+		throw new Error(`failed to load the ${mode} builder namespace of language "${language.name}"`, { cause });
 	}
 }
 
@@ -110,7 +110,7 @@ function unimplementedVerb(verb: 'read'): Error {
 }
 
 function refuseWrite(): never {
-	throw new Error('the build table of an engine is read-only');
+	throw new Error('the builder namespace of an engine is read-only');
 }
 
 function attempting<T>(handle: EngineHandle, run: () => T): T {
@@ -469,13 +469,13 @@ function mergeRenderOptions<O extends object>(engine: O | undefined, call: O | u
 }
 
 /**
- * Creates an engine for `language`, which builds with the builder table its `api` names: the loose builders of the
+ * Creates an engine for `language`, which builds with the builder namespace its `api` names: the loose builders of the
  * default engine, or the strict builders of `api: 'strict'`.
  *
- * @param options - Engine options. `api` picks the builder table, and only that table loads. `render` sets the engine's
+ * @param options - Engine options. `api` picks the builder namespace, and only that one loads. `render` sets the engine's
  * render options and is checked against the language's options.
- * @returns The engine, once the language and its builder table have loaded.
- * @throws When the language or its builder table fails to load.
+ * @returns The engine, once the language and its builder namespace have loaded.
+ * @throws When the language or its builder namespace fails to load.
  */
 export async function createEngine<
 	API extends LanguageAPI,
@@ -502,7 +502,7 @@ export async function createEngine<API extends LanguageAPI>(
 	const mode = options?.api ?? 'default';
 	const storage = nodeStorageOf(options);
 	const [table, records] = await Promise.all([
-		loadTable(language, hooks, mode),
+		loadNamespace(language, hooks, mode),
 		storage === 'arena' ? loadRecords(language, hooks) : undefined
 	]);
 	return assembleEngine(language, hooks, table, options, storage, records);
