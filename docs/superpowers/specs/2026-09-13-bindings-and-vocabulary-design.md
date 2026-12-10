@@ -61,6 +61,7 @@ The maintainer's rulings this spec carries, quoted. A proposal starts from them 
     - `__new__`, `__init_subclass__` and `__class_getitem__` keep `cls` first in `parameters`, as written (65 methods).
     - A def under a compound statement in a class body stays a function (81 methods).
 - **"Eligibility, then the AST"** (2026-12-10, closing the renames plan's open item 3, after "getterness/setterness can't be composed" and "not composable with other modifiers, i.e. readonly set doesn't mean anything.... need a principled approach here i like kinds..."). Where a fact changes no slot's admission, the compiler AST decides: a fact every compiler AST makes a node of its own is a kind, and one the AST keeps as a token, flag or field is a modifier. A getter and a setter stay kinds. See §3.3.
+- **The import and export standard** (2026-12-10: "maybe we need to come of with a cohesive standard for imports and exports"; then "Move under declaration.import (Recommended)", "Reshape to tsc (Recommended)" and "Approve as drafted (Recommended)"; on what an import loads, "module with package or other as an alias...."). See §3.6.
 - **A node is its kind and its modifiers** (2026-12-09: "Modifier, not flag", "Kind = eligibility", "Exclusive values in $path" and "Modifiers may narrow", adopting design's answers to the user's questions: "I feel like flag is a storage form not a semantic one? The semantic concept may be a path transformer/modifier? I.e. can be applied on multiple paths, in any order…", "Do we need a separate concept of flag? Path + modifiers tells you everything you need to know…. Flag or not (I.e. Boolean storage is a low-level api concern) - thoughts?", "And mutual exclusivity, right ? The operator case ... but that is just another way of saying ordered.....", and "Should we permit flags to narrow types? Then we don’t have to really discriminate between paths and flags, right? It’s a language specific fact as to whether a flag restricts other slots…..").
   - A fact that changes which slots admit the node is part of its kind, as `signature` does: an interface body admits it and an object literal does not. Every other fact is a modifier, applied to many kinds in any order. "Flag" is left to the low level's boolean storage.
   - Values that exclude each other in every language are kept in the ordered `$path`, and a yes/no modifier in the unordered `$modifiers`, which replaces `$flags` ("(a) storage stays"). A yes/no modifier that carries data is kept in the path, since only a path's interface types the data ("Keep them in the path"). A guard and a builder take modifiers in any order, and the vocabulary's order binds only the stored path.
@@ -172,7 +173,7 @@ The path relation is unchanged: what lies beneath a prefix as a kind is still st
 A fact the vocabulary states about a node is a slot, part of its kind, or a modifier. Which one is the vocabulary's declaration: its authors decide it, informed by the grammars, and declare it on the fact (§3.4). The bindings name a fact the same way whichever it is (§2.1). The generator maps each claim onto the fact the vocabulary declares, and never infers which it is from a grammar's shape: a choice, a keyword or a slot's arity decides nothing (§5.2).
 
 - **Slots carry data:** a name, parameters, a body, the module `pub(in path)` names. A fact with no data is the kind's or a modifier, never a slot, and no slot restates one: nothing holds an operator, an access level or a getter's `get` beside the path that says it. A choice of values is data: a float exponent's `sign`, `+` or `-`. A token that is only present or absent is a modifier, even where it changes the value: a python complex pattern's leading minus (`sign`) and a rust receiver's `&` (`reference`).
-  - **A statement's data is its own, whatever clause the grammar wraps it in.** An import's and an export's `source` are the statement's, lifted out of the from-clause that holds them. A re-export's clause is its `exportClause`, a `clause.export` (`{ a }`) or a `clause.export.namespace` (`* as ns`). What an export exports is its `declaration` (`export function f() {}`, `export default class C {}`) or its `value` (`export default x;`, and typescript's `export = x;`): one name for the value a module exports, whichever keyword exports it.
+  - **A statement's data is its own, whatever clause the grammar wraps it in.** An import's and a re-export's `module` are the statement's, lifted out of the from-clause that holds them, and a statement's bindings are its `names` (§3.6).
 - **A fact that changes which slots admit the node is part of its kind** (the user, 2026-12-09: "Kind = eligibility"). A kind has a fixed place in the path, and a node has one deepest kind. A path beneath another narrows, never widens: it may add slots and narrow a slot's kind-set; it never makes a required slot optional, and it never admits a kind the path above it does not.
   - `signature`, a declaration with no implementation, which an interface body admits and an object literal does not: `declaration.member.method.signature`.
   - A rust block's `try`, `async`, `gen`, `const` and `unsafe`, `statement.block.try` and the rest: each wraps a body block, fifteen slots admit only a plain block, and a const block is a pattern as well. `move` is a modifier of the async and gen blocks, so `async move { }` is `statement.block.async` with `move`.
@@ -202,7 +203,7 @@ A fact the vocabulary states about a node is a slot, part of its kind, or a modi
   - **Equality is strict.** `expression.binary.comparison.equal` and `.not_equal` compare without coercion in every language: python's and rust's `==` and `!=`, typescript's `===` and `!==`. Typescript's coercing `==` and `!=` are `.loose_equal` and `.loose_not_equal`, siblings owned by `coercive-equality` (§4.3), so a guard for `equal` never holds for a coercing comparison.
   - **A comparison chain is a form of its own.** Python's `a < b <= c` is one node holding its first operand and a list of comparators, each an operator and the operand after it, so no one operator says what the node compares. A comparison with one comparator reads as `expression.binary.comparison.<op>` with `left` and `right`, as rust's and typescript's do. One with two or more is `expression.binary.comparison.chain`, which holds its comparators as links: each link is an `element.comparator.<operator>`, its path naming its operator as `expression.binary`'s does (`element.comparator.comparison.less`, `.membership.not_in`, `.identity.is_not`), so the chain's operators are in its links' paths and still no slot holds one.
 - **A method's receiver is a value kept in the path.** A method that takes an instance is `declaration.member.method`, with no receiver in its path. One that takes its class is `declaration.member.method.class`, python's `@classmethod`, whose `cls` is implicit as `self` is. One that takes neither is `declaration.member.method.static`: python's `@staticmethod` and rust's associated function with no receiver, neither `self` nor a typed `self: Box<Self>`. Typescript's `static` method is `.static` too (the user, 2026-12-09: "`.static`", chosen over `.class`). JavaScript binds no receiver to a static method: its `this` is whatever the call supplies, the constructor it was called on or `undefined` once the method is detached, and an instance does not reach it. Python binds `cls` when the method is looked up, through the class or an instance, and it stays bound. So a JavaScript static has no receiver of its own, as python's `@staticmethod` and rust's associated function have none (the user accepted that reason the same day: "That's fine"). The receiver is written after `signature` and before the access level: `declaration.member.method.signature.static`, `declaration.member.method.static.private`. A field's `static` is kept in `$modifiers` (the user, 2026-12-09, of static and class methods as paths on methods: "And this is the portable api"). Each language's spelling is claimed in its own `bindings.scm`, python's decorators and its implicit `self` and `cls` as its getter's `@property` and lone `self` are, and no general mechanism reads them (the user: "language-specific convention-based lowering so it is part of the bindings.scm vs. future universal lowering work").
-- **An import's or an export's form is a value kept in the path, and type-only is a modifier in `$modifiers`.** Flow's `import typeof` is `statement.import.typeof`, `export default …` is `statement.export.default`, and `export * from …` is `statement.export.all`. Each value is pinned by the keyword or the `*` that spells it, and an export that spells none is `statement.export`. A type-only import or export has `typeOnly` whatever its form, since the form and the `type` keyword combine: `export type * from …` is `statement.export.all` with `typeOnly`.
+- **An import's or an export's form is a kind, and type-only is a modifier in `$modifiers`** (§3.6). A form changes which slots admit a binding (python's `import` admits only the namespace form), and tsc gives each form a node. An exported declaration carries `export`, and a default export `export` and `default`. A type-only import or export has `typeOnly` whatever its form: `export type * from …` is a `statement.export` with `typeOnly`.
 - **What `$modifiers` holds.** It includes `static`, `async`, `abstract`, `readonly`, `declare`, `override`, `const`, `unsafe`, `default`, `move`, `optional`, `generator`, `imaginary`, `privateName` and `computed`, and a binding's modifiers (below).
   - `static` on fields, properties and accessors. A method's is one of its receivers (above).
   - `async` names every async form: a function, a closure, typescript's `for await` and `await using`, and python's `async for` and `async with`.
@@ -323,6 +324,116 @@ The user's answers on the census (2026-12-03):
 The matcher's and the transcriber's token trees are one kind each, since rustc's are: their role is their slot. A `$x` outside a macro's token trees is syntax rustc rejects, so rust's grammar layer patches it out of the host's rules (the semantic-names entry), and `macro.identifier.metavariable` lies only inside the sub-grammar. `declaration.macro` (the `macro_rules!` item) and the macro calls stay in the host as its embedding points.
 
 **The check.** `tool vocabulary-features --check` reports an alias whose target lies across a sub-grammar boundary (rule 2). It also reports a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an `AnyWith…` type (rule 3), beside item 20's checks (§10).
+
+### 3.6 Imports and exports
+
+An import declares names in its file. An export declares names among its module's exports. Each name either one declares comes from one binding, and the bindings are declarations (the user, 2026-12-10: "Move under declaration.import"). Every slot is named for its role (§3.3), and what is a kind follows §3.3: eligibility first, then the compiler AST. The user asked for this standard on 2026-12-10 ("a cohesive standard for imports and exports") and approved it the same day.
+
+**The rules.**
+1. **What an import loads is `module`:** the unit a module adapter turns into files. That covers typescript's module specifier, python's module, go's import path, rust's crate and java's `requires` module (the user: "module for both", then "module with package or other as an alias"). A re-export's source is `module` too. How `package` or another word reaches the slot is open, since §4.2's synonyms spell segments and modifiers only.
+2. **What a binding declares is `name`,** its identity in the scope it declares into: the file's scope for an import, and the module's exports for an export. Where the source writes no rename, `name` holds the name as written and the other side is absent, as tsc's specifiers hold it.
+3. **The other side is named for what it references:**
+   - `export`: a module's export, in an import specifier or a re-export specifier;
+   - `local`: the file's own declaration, in an export specifier;
+   - `module`: a whole module, in a namespace binding;
+   - `path`: an item a qualified path reaches, where the item's kind varies. That covers rust's `use`, java's `import`, typescript's `import x = A.B` and C#'s `using`.
+4. **A binding's form is its kind; a rename is no form.**
+   - The forms are kinds by eligibility: python's `import` admits only the namespace form, and its `from` the named and wildcard forms. tsc gives `ImportSpecifier` and `NamespaceImport` nodes of their own.
+   - A rename is a field in tsc, python's `ast`, rustc_ast, go/ast and Roslyn, so a renamed binding is its form with `name` set.
+   - An import that declares nothing has no form of its own. Typescript's `import 'm'` holds no binding, and go's `import _ "m"` binds the blank identifier, which declares nothing.
+5. **An export mirrors the import it satisfies:**
+   - a re-export specifier is `{export, name}`, as an import specifier is;
+   - `export * as ns from 'm'` is `declaration.export.namespace{name}`, as `import * as ns` is `declaration.import.namespace{name}`.
+6. **A statement holds its bindings in `names`,** python's `ast` word, on both sides: python's list, go's specs, rust's use tree, java's one path, typescript's import clause and its export clause. A clause node stays where tsc nests it.
+7. **Exports take tsc's shape** (the user, 2026-12-10: "Reshape to tsc"):
+   - An exported declaration carries the `export` modifier, and a default export `export` and `default`, as tsc's `ModifierFlags` hold them.
+   - `export default x` and `export = x` are one kind, tsc's `ExportAssignment`, and `export =` is its modifier (tsc's `isExportEquals`).
+   - `statement.export` is tsc's `ExportDeclaration`: re-exports and export lists, with `names` and `module`. `export * from 'm'` is a `statement.export` with a `module` and no `names`, as tsc's has no clause.
+
+   Not checked: whether typescript's `export` states the same fact as rust's `pub` and go's capital letter, visibility outside the module. If it does, it's an access level rather than a modifier of its own.
+
+A binding with no node of its own is held bare in its holder's slot, and its form is its holder's:
+- python's `import a.b` holds `a.b` in `names`, a namespace binding that declares `a`;
+- rust's `use a::b` holds `a::b`, a named binding that declares `b`;
+- java's `import a.b.C` holds `a.b.C`, which declares `C`.
+
+The segment a bare binding declares is a fact of its holder's path, which the resolver reads.
+
+**The forms.**
+
+| form | path | slots | declares | references |
+|---|---|---|---|---|
+| named | `declaration.import.specifier` | `name`, then `export` or `path` | `name`, else the last segment of `path` | one export, or one item by path |
+| namespace | `declaration.import.namespace` | `name?`, `module?` | `name`, else the module's own name | the module |
+| default | `declaration.import.clause` (typescript) | `name?`, `specifiers?` | `name` (tsc's `ImportClause.name`) | the export named `default` |
+| wildcard | `clause.import.wildcard` | `module?` or `path?` | nothing | every export of the module, or every member the path reaches |
+| export specifier | `declaration.export.specifier` | `name`, then `local` or `export` | `name`, among the module's exports | a local declaration, or the source module's export |
+| export namespace | `declaration.export.namespace` | `name` | `name`, among the module's exports | the source module |
+
+A statement that is itself one binding is a declaration by the same rule:
+- `declaration.import.package` is rust's `extern crate` (an item in rustc; `crate` is rust's synonym of `package`), with `{module, name?}`;
+- `declaration.import.alias` is typescript's `import x = …` (tsc's `ImportEqualsDeclaration`). It holds `{name, module}` for `require('m')` and `{name, path}` for `A.B`.
+
+`statement.import` and `statement.import.from` stay statements, as tsc's `ImportDeclaration` and python's `Import` and `ImportFrom` are. These hold no binding of their own and stay clauses:
+- `clause.import.wildcard`;
+- `clause.import.list` and `.list.scoped`;
+- `.relative`;
+- `.attribute`;
+- `clause.export`.
+
+Two more points:
+- Typescript's `import('m')` stays a call, as tsc's `ImportCall` is, and its type form mirrors it, `type.expression.call.import`, with the specifier in its `arguments`.
+- `typeOnly` is a modifier on every form, as tsc's `isTypeOnly` is a flag.
+
+**Imports, by language.**
+
+| language | source | reading |
+|---|---|---|
+| typescript | `import { a } from 'm'` | `statement.import{module: 'm', names: clause{specifiers: [specifier{name: a}]}}` |
+| typescript | `import { a as b } from 'm'` | `specifier{export: a, name: b}` |
+| typescript | `import * as ns from 'm'` | `namespace{name: ns}` |
+| typescript | `import x from 'm'` | `clause{name: x}` |
+| typescript | `import 'm'` | `statement.import{module: 'm'}`, with no binding |
+| typescript | `import x = require('m')` | `declaration.import.alias{name: x, module: 'm'}` |
+| typescript | `import x = A.B` | `declaration.import.alias{name: x, path: A.B}` |
+| python | `import a.b` | `statement.import{names: [a.b]}`, which declares `a` |
+| python | `import a.b as c` | `namespace{module: a.b, name: c}` |
+| python | `from m import x` | `statement.import.from{module: m, names: [x]}` |
+| python | `from m import x as y` | `specifier{export: x, name: y}` |
+| python | `from . import x` | `relative{level: 1}` |
+| python | `from m import *` | `wildcard` |
+| rust | `use a::b;` | `statement.use{names: a::b}`, which declares `b` |
+| rust | `use a::b as c;` | `specifier{path: a::b, name: c}` |
+| rust | `use a::{b, c};` | `names: list.scoped{path: a, list: {items}}` |
+| rust | `use a::*;` | `wildcard{path: a}` |
+| rust | `extern crate serde as s;` | `declaration.import.package{module: serde, name: s}` |
+| go | `import "fmt"` | `namespace{module: "fmt"}`, which declares the package's own name |
+| go | `import f "fmt"` | `namespace{module: "fmt", name: f}` |
+| go | `import . "fmt"` | `wildcard{module: "fmt"}` |
+| go | `import _ "fmt"` | `namespace{module: "fmt", name: _}`, which declares nothing |
+| java | `import a.b.C;` | `statement.import{names: a.b.C}`, which declares `C` |
+| java | `import a.b.*;` | `statement.import{names: wildcard{path: a.b}}` |
+| java | `import static a.B.m;` | `names: a.B.m`, with `static` |
+| C# | `using System.Text;` | `wildcard{path: System.Text}`, every type of the namespace (not checked) |
+| C# | `using A = X.Y;` | `specifier{path: X.Y, name: A}` (not checked) |
+| C# | `using static System.Math;` | `wildcard{path}`, with `static`, as java's (not checked) |
+
+**Exports, by language.**
+
+| language | source | reading |
+|---|---|---|
+| typescript | `export { a, b as c };` | `statement.export{names: clause{specifiers: [specifier{name: a}, specifier{local: b, name: c}]}}` |
+| typescript | `export { a as b } from 'm';` | `statement.export{module: 'm', names: clause{specifiers: [specifier{export: a, name: b}]}}` |
+| typescript | `export * from 'm';` | `statement.export{module: 'm'}` |
+| typescript | `export * as ns from 'm';` | `statement.export{module: 'm', names: namespace{name: ns}}` |
+| typescript | `export function f() {}` | `declaration.function`, with `export` |
+| typescript | `export default function f() {}` | `declaration.function`, with `export` and `default` |
+| typescript | `export default x;`, `export = x;` | tsc's `ExportAssignment` kind, with `value: x`; the second has `export =`'s modifier |
+| typescript | `export import x = A.B;` | `declaration.import.alias{name: x, path: A.B}`, with `export` |
+| typescript | `export type { T };` | `statement.export`, with `typeOnly` |
+| rust | `pub use a::b as c;` | `statement.use.public`, whose bindings are import forms, as rustc holds a re-export |
+| java | `requires m;`, `exports a.b to m;`, `opens a.b;` | `{module}`; `{package, modules}` |
+| python, go, C# | none | python's `__all__` is an assignment; go's capital letter and C#'s `public` are visibility |
 
 ## 4. Features and synonyms
 

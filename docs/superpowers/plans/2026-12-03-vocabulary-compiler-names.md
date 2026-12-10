@@ -40,7 +40,7 @@ Items 1, 3, 4 and 5 are ruled (the user, 2026-12-10), and item 2 in part. The mo
 4. **The private name keeps both spellings** (the user, 2026-12-10: "Keep both (Recommended)"): the declarations take the access level `private_name` in their path (O1), and a member access (`this.#x`) keeps the modifier `privateName` in `$modifiers`.
 5. **CLAUDE.md** says "a path holds slots, options (a slot bound to a preference) and modifiers" (the user, 2026-12-10: "Say 'modifiers' (Recommended)"), where it said "flags".
 6. **The operator census.** That no operator changes a parent's eligibility is not checked. A constructor's `parameters` names `V.Pattern.Rest.Map<G>` (`features/methods/classes/declaration.ts`), and a mapping pattern admits `**rest` where a sequence pattern admits `*rest`, so `pattern.rest.map` may be a kind.
-7. **The role names of § D.** Sittir-brainstorm proposed them from the census, D1's `callee` excepted, which the user picked. Each is an API row. The import and export rows wait for the standard the user asked for (§ D, Review).
+7. **The role names of § D.** Sittir-brainstorm proposed them from the census, D1's `callee` excepted, which the user picked. Each is an API row. The import and export rows follow the standard the user approved (the bindings spec §3.6; § D, Review).
 
 The C# pass (2026-12-03) settled the two held rows: H17 is `pattern.expression.call.construct`, and C3's member is `resources`.
 
@@ -924,7 +924,7 @@ The rows below are sittir-brainstorm's census of the vocabulary's authored files
 - **A module reference is `module`, in both languages** ("module for both"): python's `moduleName` and typescript's `source` both become `module`, C8's `import x = require('y')` included, and N7 goes.
 - **A mapped type's `K` is a type-parameter declaration** ("tsc's typeParameter"): C6 holds `typeParameter: type.declaration.type_parameter{name, bounds}`, as tsc's `MappedTypeNode` does, which gives D23 its declaration. Design edits C6.
 
-On the rest, the user asked for "a cohesive standard for imports and exports" first. So D13–D18 and D25, the import and export rows, wait for that standard, and the other rows wait on item 7.
+On the rest, the user asked for "a cohesive standard for imports and exports" first. It is the bindings spec §3.6, approved 2026-12-10 ("Approve as drafted"). D13–D18 and D25–D29 follow it, and the other rows wait on item 7. Open for design: python's `from __future__ import x` is an `ImportFrom` in python's `ast`, so by "Eligibility, then the AST" `statement.import.future` would fold into `statement.import.from`. That needs a row and the user's call.
 - **Kept:** a qualified identifier's own `qualifier` and `name`, which spell it as `$value` spells a bare identifier, so the slot holding it says its role; and operand slots that admit a name among other expressions (`condition`, `body`, a union's `left` and `right`), already named for their role. A slot whose content is a type or a module keeps a role name it already has: `type`, `returnType`, `trait`, `label`, `path`, `package`.
 - **Where the referenced declaration's kind never varies,** the slot takes that kind's word (`parameter`, `method`, `module`). **Where it varies,** the slot takes its role's word (`callee`).
 - **An import or export specifier** holds its declared name as `name`, as tsc's specifiers do, and the other side in a slot named for what it is.
@@ -943,12 +943,12 @@ On the rest, the user asked for "a cohesive standard for imports and exports" fi
 | D10 | rust `Iterator<Item = T>` | `element.type_binding`'s `name` → `associatedType` | the vocabulary member; rust's claim |
 | D11 | rust, a generic path in a pattern | `pattern.generic`'s `name` → `type`, as D7. Not checked: which source reaches it | the vocabulary member; rust's claim |
 | D12 | java `requires a.b;`, `exports a.b;`, `opens a.b;`, `uses a.b.S;`, `provides a.b.S with …;` | the module directives' `name` → `module` (`requires`), `package` (`exports`, `opens`) and `service` (`uses`, `provides`), the Java Language Specification's words | the vocabulary members; java's claims |
-| D13 | rust `extern crate serde as s;` | `statement.import.package`'s `name` → `package`, the crate it names, and its `alias` → `name`, the declared identity | the vocabulary members; rust's claim |
-| D14 | ts `import { a as b } from 'm'`, `export { a as b }` | `clause.import.specifier`'s `name` → `export` and `alias` → `name`; `clause.export.specifier`'s `name` → `local` and `alias` → `name`. Without `as`, only `name` is set | the vocabulary members; ts's claims |
-| D15 | rust `use a::b as c;`; py `import a.b as c` | `clause.import.alias`'s `name` → `path` and `rename` → `name` | the vocabulary members; rust's and py's claims |
-| D16 | py `from .m import x`, `from . import x`; ts `import … from 'm'` | `clause.import.relative`'s `name` and `statement.import.from`'s `moduleName` → `module`, Python's `ast` `ImportFrom.module`, and typescript's `source` → `module` (the user, 2026-12-10, "module for both"); N7 goes | the vocabulary members; py's and ts's claims |
-| D17 | ts `import x = A.B;` | `statement.import.alias`'s `value` → `namespace` | the vocabulary member; ts's claim |
-| D18 | ts `export * as ns from 'm'` | N21's rename (`moduleExportName` → `name`); not a row of its own | none beyond N21 |
+| D13 | rust `extern crate serde as s;` | `statement.import.package` → `declaration.import.package`, with `name` → `module` and `alias` → `name` (the bindings spec §3.6) | the vocabulary member and its visibility paths; rust's claim |
+| D14 | ts `import { a as b } from 'm'`, `export { a as b }`, `export { a as b } from 'm'` | `clause.import.specifier` → `declaration.import.specifier`, with `name` → `export` and `alias` → `name`. `clause.export.specifier` → `declaration.export.specifier`, with `name` → `local` in a local export and `export` in a re-export, and `alias` → `name`. Without `as`, only `name` is set | the vocabulary members; ts's claims |
+| D15 | rust `use a::b as c;`; py `import a.b as c`, `from m import x as y` | `clause.import.alias` goes, since a rename is no form: rust's is `declaration.import.specifier{path, name}`, python's `import` form `declaration.import.namespace{module, name}`, and its `from` form `declaration.import.specifier{export, name}`. Python's `aliased_import` takes one kind per holder | the vocabulary member goes; rust's and py's claims; python's layer aliases `aliased_import` in one holder (not checked: whether a claim can pin its holder instead) |
+| D16 | py `from .m import x`, `from . import x`; ts `import … from 'm'`; go `import "fmt"` | `clause.import.relative`'s `name` and `statement.import.from`'s `moduleName` → `module`, Python's `ast` `ImportFrom.module`; typescript's `source` → `module` on `statement.import`, `statement.export` and the require form (the user, 2026-12-10, "module for both"); go's import path → `module` (D28). `type.import` keeps H2's call shape, its specifier in `arguments`. N7 goes | the vocabulary members; py's, ts's and go's claims |
+| D17 | ts `import x = A.B;` | `statement.import.alias` → `declaration.import.alias`, with `value` → `path`: `A.B` reaches a namespace, a class, an enum or a value, so its kind varies | the vocabulary member; ts's claim |
+| D18 | ts `export * as ns from 'm'` | N21's rename (`moduleExportName` → `name`), with `clause.export.namespace` → `declaration.export.namespace` (D25) | none beyond N21 and D25 |
 | D19 | rust `<T as Trait>::Item` | N1's rename (`alias` → `trait`, with C11's shape); not a row of its own | none beyond N1 |
 | D20 | rust `pub(in crate::a)` | `modifier.visibility.public.restricted`'s `scope` → `module` | the vocabulary member; rust's claim |
 
@@ -960,7 +960,16 @@ On the rest, the user asked for "a cohesive standard for imports and exports" fi
 | D22 | ts `const f = function g() {}`, a class expression `class C {}` | `expression.function` and `expression.class` join it by an alias, as `expression.lambda` does | the aliases |
 | D23 | ts `infer U`, `{ [K in keyof T]: … }` | each declares in the type sub-grammar's mirror, since no alias crosses a sub-grammar's boundary (the bindings spec §3.5, rule 2): `infer U` at H10's `type.declaration.type_parameter`, and the mapped type's `K` as C6's `typeParameter`, the same path (the user, 2026-12-10, "tsc's typeParameter") | H10; C6, design's edit |
 | D24 | rust `x @ p`; py `case p as x` | H16 already moves `pattern.as` to `pattern.declaration.variable` | none beyond H16 |
-| D25 | ts `import * as ns from 'm'`, `import x = require('m')`, `import { a }` | `clause.import.namespace`, `clause.import.require` and `clause.import.specifier` join the declaration namespace by an alias | the aliases |
+
+**Imports and exports** (the bindings spec §3.6; the user, 2026-12-10). The forms are declarations by path, not by alias:
+
+| # | grammar, source | today → after | edit |
+|---|---|---|---|
+| D25 | ts `import * as ns from 'm'`, `import x from 'm'`, `import x = require('m')`, `export * as ns from 'm'` | the forms are declarations by path (the user, 2026-12-10: "Move under declaration.import (Recommended)"): `clause.import.namespace` → `declaration.import.namespace`, `clause.import.names` → `declaration.import.clause` (tsc's `ImportClause`), `clause.import.require` → `declaration.import.alias` (C8), and `clause.export.namespace` → `declaration.export.namespace` | the vocabulary members; ts's claims |
+| D26 | ts `import x from 'm'` | `declaration.import.clause`'s `default` → `name`, tsc's `ImportClause.name` | the vocabulary member; ts's claim |
+| D27 | every import statement; ts's export statement | a statement's bindings are `names`: rust's and java's `argument`, ts's `importClause`, and `statement.export`'s `exportClause` | the vocabulary members; each claim |
+| D28 | go `import "fmt"`, `import f "fmt"`, `import . "fmt"`, `import _ "fmt"` | go's import spec takes the namespace and wildcard forms: `clause.import` and `.alias` → `declaration.import.namespace{module, name?}`, `.wildcard` holds `module`, and go's path → `module`. `_` declares nothing | the vocabulary members; go's claims, with captures (today they capture nothing) |
+| D29 | ts `export function f() {}`, `export default class C {}`, `export default x;`, `export = x;`, `export * from 'm';` | exports take tsc's shape (the user, 2026-12-10: "Reshape to tsc (Recommended)"): `export` and `default` are modifiers of the declaration they export, so `statement.export`'s `declaration` slot goes. `export default x` and `export = x` are one kind, tsc's `ExportAssignment`, with `export =` its modifier (tsc's `isExportEquals`), so `statement.export.default` and `statement.export`'s `value` go. `statement.export.all` goes: `export * from 'm'` is a `statement.export` with `module` and no `names`. The new kind's and the modifiers' names are this row's | the vocabulary members; ts's claims |
 
 ## Expected generated diff
 
