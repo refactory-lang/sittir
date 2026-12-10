@@ -573,7 +573,7 @@ Nothing is committed but the result, which is appended to the census note as its
 
 ### Task 14b: One time for the model's stamps
 
-**Status:** in progress. The stamps are moved; the ruled ranking and refusal are open. Step 1's one read in the window is none: `registerOptions` reaches none of the seven. `delimiterOf` was already assembly's (`stampDelimiterTokens`), so only `delimiterRole` was late; census §9 is corrected.
+**Status:** done. The stamps are moved, a single root's pair ranks by the longer address and emit refuses the rest. Step 1's one read in the window is none: `registerOptions` reaches none of the seven. `delimiterOf` was already assembly's (`stampDelimiterTokens`), so only `delimiterRole` was late; census §9 is corrected. The regen has no generated diff, no row moves and no committed grammar is refused. The two-root case is tested on compiled typescript.
 
 The two stamps that today land after compile move into compile, so every fact the model holds has one answer once `compileGrammar` returns.
 
@@ -598,14 +598,14 @@ The two stamps that today land after compile move into compile, so every fact th
   - implement's repro, as a unit test: typescript `object_type_content` with `'item:/separator': preference('comma')` beside `item:/separator/kind` resolves `semi` from compile alone and from emit. It is red before the ranking change;
   - a two-root pair that ties at compile and differs only through spacing sites is refused at emit with `option-address-invalid`;
   - over the eight grammars, every choice site's registered arm equals `collectSitePreferences`' arm.
-- [ ] **Step 3: Run it, and see it fail.**
+- [x] **Step 3: Run it, and see it fail.**
   Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/compile-stamps.test.ts`
   Expected: FAIL. `configSlots` is `[]` for both kinds, and no list holds an arm.
-- [ ] **Step 4: Move the stamps.** As in Files.
-- [ ] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
-- [ ] **Step 6: Regen, compare, validate.** Task 15's commands.
+- [x] **Step 4: Move the stamps.** As in Files.
+- [x] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
+- [x] **Step 6: Regen, compare, validate.** Task 15's commands.
   Expected: no generated diff, no row moves and no refusal. A diff from a single-root tie that declaration order decides today, or a refusal in a committed grammar, stops for review. Today the surface reads `configSlots`' earlier answer for the two kinds and the emitters the later one (census §9a, item 1), so a diff in python `string_start`'s or rust `raw_string_literal_start`'s surface output is the earlier answer going away: a stop for review, with the diff.
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
   ```bash
   git commit -m "refactor(codegen): a list's declared arms and the delimiter facets are stamped at compile"
   ```
