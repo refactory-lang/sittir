@@ -1,8 +1,8 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import type { SlotBearingCompound, StorageNode, AssembledAlias } from '../compiler/model/node-map.ts';
-import { CHOICE, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
+import type { TaggedLiteral, SlotBearingCompound, StorageNode, AssembledAlias } from '../compiler/model/node-map.ts';
+import { SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
 import type { NodeMap } from '../compiler/types.ts';
 import {
 	AssembledSupertypeEnvelope,
@@ -68,7 +68,7 @@ import {
 	valueStorageOf
 } from '../compiler/model/field-storage.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
-import type { DelimiterMode, RenderRule } from '../types/rule.ts';
+import type { DelimiterMode } from '../types/rule.ts';
 
 export function isSlotBearingCompound(node: StorageNode): node is SlotBearingCompound;
 export function isSlotBearingCompound(node: AssembledNode): node is SlotBearingCompound | AssembledAlias<SlotBearingCompound>;
@@ -592,8 +592,7 @@ export function ownTextLeaf(node: AssembledNode | undefined): OwnTextLeaf | unde
 
 export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
 	if (node === undefined || lexedContentSlot(node) === undefined) return false;
-	const rule = (storageNodeOf(node) as AbstractAssembledCompound).renderRule;
-	return rule.type === SEQ && rule.members.some((member) => member.type === STRING && member.fieldName === undefined);
+	return sequenceHoldsLiteral((storageNodeOf(node) as AbstractAssembledCompound).templateLayout);
 }
 
 export function bareValueSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
@@ -1346,39 +1345,6 @@ export function aliasEnvelopeIds(envelopes: readonly AssembledSupertypeEnvelope[
 	return [...new Set(envelopes.map((node) => node.aliasTypeId))].sort((a, b) => a - b);
 }
 
-export interface TaggedLiteral {
-	readonly text: string;
-	readonly kindId?: number;
-}
-
-export function fieldTaggedLiterals(node: AssembledNode): ReadonlyMap<string, readonly TaggedLiteral[]> {
-	const out = new Map<string, TaggedLiteral[]>();
-	const walk = (rule: RenderRule, field: string | undefined): void => {
-		const own = (rule as { fieldName?: string }).fieldName ?? field;
-		switch (rule.type) {
-			case STRING:
-				if (own !== undefined && own !== (rule as { fieldName?: string }).fieldName) {
-					const list = out.get(own) ?? [];
-					const kindId = (rule as { aliasedToId?: number; resolvedKindId?: number }).aliasedToId ?? (rule as { resolvedKindId?: number }).resolvedKindId;
-					if (!list.some((literal) => literal.text === rule.value && literal.kindId === kindId)) {
-						list.push({ text: rule.value, ...(kindId === undefined ? {} : { kindId }) });
-					}
-					out.set(own, list);
-				}
-				return;
-			case SEQ:
-			case CHOICE:
-				for (const member of rule.members) walk(member, own);
-				return;
-			default:
-				return;
-		}
-	};
-	const nodeStorage = storageNodeOf(node);
-	if (nodeStorage instanceof AbstractAssembledCompound && !(nodeStorage instanceof AssembledLexedPattern)) walk(nodeStorage.renderRule, undefined);
-	return out;
-}
-
 export function slotDropKindIds(slot: AssembledNonterminal, owner: AssembledNode | undefined, elided: boolean): number[] {
 	const ids: number[] = [];
 	const add = (text: string, kindId: number | undefined): void => {
@@ -1390,7 +1356,17 @@ export function slotDropKindIds(slot: AssembledNonterminal, owner: AssembledNode
 	for (const value of slot.values) {
 		if (value.separator !== undefined && (!elided || value.optionalElement === true)) add(value.separator, value.separatorKindId);
 	}
-	const tagged = owner !== undefined && slot.fieldName !== undefined ? (fieldTaggedLiterals(owner).get(slot.fieldName) ?? []) : [];
+	const tagged = owner !== undefined && slot.fieldName !== undefined ? taggedLiteralsUnder(owner, slot.fieldName) : [];
 	for (const literal of tagged) add(literal.text, literal.kindId);
 	return ids;
+}
+
+function sequenceHoldsLiteral(layout: unknown): boolean {
+	const members = (layout as { readonly [STRING]?: unknown; readonly [SEQ]?: readonly object[] })[SEQ];
+	return members?.some((member) => STRING in member) === true;
+}
+
+function taggedLiteralsUnder(owner: AssembledNode, field: string): readonly TaggedLiteral[] {
+	const nodeStorage = storageNodeOf(owner);
+	return (nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fieldTaggedLiterals.get(field) : undefined) ?? [];
 }

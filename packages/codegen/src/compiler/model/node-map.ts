@@ -2128,17 +2128,56 @@ function slotsBesideEachOther(
 	return { found, pairs };
 }
 
+export interface TaggedLiteral {
+	readonly text: string;
+	readonly kindId?: number;
+}
+
+interface TaggedWalkCtx {
+	readonly field: string | undefined;
+}
+
+export function taggedLiteralsOf(rule: RenderRule): ReadonlyMap<string, readonly TaggedLiteral[]> {
+	const out = new Map<string, TaggedLiteral[]>();
+	const walk = (part: RenderRule, ctx: TaggedWalkCtx): void => {
+		const own = (part as { fieldName?: string }).fieldName ?? ctx.field;
+		switch (part.type) {
+			case STRING:
+				if (own !== undefined && own !== (part as { fieldName?: string }).fieldName) {
+					const list = out.get(own) ?? [];
+					const kindId = (part as { aliasedToId?: number; resolvedKindId?: number }).aliasedToId ?? (part as { resolvedKindId?: number }).resolvedKindId;
+					if (!list.some((literal) => literal.text === part.value && literal.kindId === kindId)) {
+						list.push({ text: part.value, ...(kindId === undefined ? {} : { kindId }) });
+					}
+					out.set(own, list);
+				}
+				return;
+			case SEQ:
+			case CHOICE:
+				for (const member of part.members) walk(member, { field: own });
+				return;
+			default:
+				return;
+		}
+	};
+	walk(rule, { field: undefined });
+	return out;
+}
+
 export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRule> extends AssembledNodeBase<R> {
 	readonly simplifiedRule: SimplifiedRule;
 	readonly renderRule: RenderRule;
 	readonly variantChildKinds: readonly VariantChild[];
 	fullForm?: FullForm;
 	delimited?: Delimited;
+	delimiterSamples?: ReadonlyMap<string, string>;
 	delimiterFacets?: DelimiterFacets;
 	delimiterPreference?: DelimiterPreference;
 	freeText?: FreeText;
 	delimiterOf?: string;
 	readonly spelledFields: Readonly<Record<string, string>>;
+	readonly templateLayout: unknown;
+	readonly fieldTaggedLiterals: ReadonlyMap<string, readonly TaggedLiteral[]>;
 
 	protected readonly _slots: readonly AssembledNonterminal[];
 
@@ -2157,6 +2196,8 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		this.renderRule = renderRule;
 		this.variantChildKinds = opts.variantChildKinds ?? [];
 		this.spelledFields = spelledFieldsWithin(simplifiedRule);
+		this.templateLayout = layoutOf(renderRule);
+		this.fieldTaggedLiterals = (new.target as Function) === AssembledLexedPattern ? new Map() : taggedLiteralsOf(renderRule);
 		if (opts.slots !== undefined) {
 			this._slots = Object.freeze([...opts.slots]);
 		} else {
@@ -2223,10 +2264,6 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 
 	override get slots(): readonly AssembledNonterminal[] {
 		return this._slots;
-	}
-
-	get templateLayout(): unknown {
-		return layoutOf(this.renderRule);
 	}
 
 	get configSlots(): readonly AssembledNonterminal[] {

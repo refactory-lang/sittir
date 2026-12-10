@@ -13,7 +13,7 @@ import {
 	type DelimiterEnd,
 	type FreeText
 } from './node-map.ts';
-import { CharSet, admitsInside, dfaAccepts, includesNonEmpty, leadingChars, patternDfa } from './pattern-automaton.ts';
+import { CharSet, admitsInside, dfaAccepts, includesNonEmpty, leadingChars, patternDfa, shortestAccepted } from './pattern-automaton.ts';
 import { delimiterOwners } from './delimiter-facets.ts';
 
 function firstChars(text: string): CharSet {
@@ -308,7 +308,21 @@ export function stampDelimited({ nodes, rules }: ModelTrees, wordMatcher: RegExp
 		if (node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound) || derived.has(node.kind)) continue;
 		const delimited = delimitedVerdictOf(node, facts, nodes, isWordChar)?.delimited;
 		node.delimited = delimited && { ...delimited, excluded: CharSet.of(delimited.excluded).union(lineBreaks).ranges };
+		if (delimited !== undefined) node.delimiterSamples = delimiterSamplesOf(facts.rules[node.kind]!, nodes);
 	}
+}
+
+function delimiterSamplesOf(rule: RenderRule, nodes: ReadonlyMap<string, AssembledNode>): ReadonlyMap<string, string> {
+	const samples = new Map<string, string>();
+	if (rule.type !== SEQ) return samples;
+	for (const member of [rule.members[0]!, rule.members.at(-1)!]) {
+		if (member.type !== SYMBOL) continue;
+		const leaf = storageNodeOf(nodes.get(member.name));
+		const dfa = leaf instanceof AssembledPattern && leaf.textPattern !== undefined ? patternDfa(leaf.textPattern) : undefined;
+		const sample = dfa === undefined ? undefined : shortestAccepted(dfa);
+		if (sample !== undefined) samples.set(member.name, sample);
+	}
+	return samples;
 }
 
 export function delimitedLeafVerdicts(

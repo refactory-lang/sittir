@@ -13378,10 +13378,6 @@ The Rust constant a parser field has in `field_ids.rs`: the field name in upper 
 
 The source of `render/field_ids.rs`: one `FieldId` constant per entry of the parser's field table, in id order. The ids are `parser.c`'s own, so a generated attribute names a field by constant and the native reader compares ids without looking a name up.
 
-### `packages/codegen/src/emitters/shared.ts::fieldTaggedLiterals`
-
-The literals a compound's render rule places directly under each field, keyed by field name: a `STRING` reached through `CHOICE`/`SEQ` inside `field(name, …)`, each with its text and its stamped kind id (the aliased id when the site aliases it). Tree-sitter tags such a token with the field (the `,` in python's `for_in_clause.right`, the `;` in typescript's `for_statement.condition`), so the reader puts it in the field's storage beside the field's real content. The token is punctuation the render template already emits, so `slotDropKindIds` adds these literals' kind ids to the slot's drop set, and the generated reader leaves them out of the field's storage, for singular slots as well as `many` ones. Lexed-interior compounds are skipped: their interior is one token, not fields.
-
 ### `packages/codegen/src/emitters/shared.ts::slotDropKindIds`
 
 The kind ids of a slot's drop set, for the reader: the `separatorKindId` stamped on each of the slot's separated values, and the kind id of each field-tagged literal. Each id is the public symbol link stamped; a separator with no stamp is an error naming it. The ids come out once each, the separators first and then the field-tagged literals.
@@ -14067,10 +14063,6 @@ The kinds that are scalar leaves.
 ### `packages/codegen/src/emitters/shared.ts::SoleSlotFacts`
 
 The facts of a node with one sole slot.
-
-### `packages/codegen/src/emitters/shared.ts::TaggedLiteral`
-
-A literal carrying a tag that names its kind.
 
 ### `packages/codegen/src/emitters/factory-map.ts::FactorySlotMeta::separator`
 
