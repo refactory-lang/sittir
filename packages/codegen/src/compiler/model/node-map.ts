@@ -2076,21 +2076,21 @@ function slotsBesideEachOther(
 	root: RenderRule,
 	ctx: { readonly slots: readonly AssembledNonterminal[] }
 ): {
-	readonly found: ReadonlySet<AssembledNonterminal>;
-	readonly pairs: ReadonlyMap<AssembledNonterminal, ReadonlySet<AssembledNonterminal>>;
+	readonly found: ReadonlySet<string>;
+	readonly pairs: ReadonlyMap<string, ReadonlySet<string>>;
 } {
 	const owned = { owned: ownedSlotsOf(ctx.slots) };
-	const found = new Set<AssembledNonterminal>();
-	const pairs = new Map<AssembledNonterminal, Set<AssembledNonterminal>>();
+	const found = new Set<string>();
+	const pairs = new Map<string, Set<string>>();
 	const pair = ([a, b]: readonly [AssembledNonterminal, AssembledNonterminal]): void => {
-		const beside = pairs.get(a) ?? new Set<AssembledNonterminal>();
-		beside.add(b);
-		pairs.set(a, beside);
+		const beside = pairs.get(a.name) ?? new Set<string>();
+		beside.add(b.name);
+		pairs.set(a.name, beside);
 	};
 	const walk = (rule: RenderRule): readonly AssembledNonterminal[] => {
 		const slot = rule === root ? undefined : slotWrittenAt(rule, owned);
 		if (slot !== undefined) {
-			found.add(slot);
+			found.add(slot.name);
 			return [slot];
 		}
 		const groups = renderRuleWalker.childrenOf(rule).map(walk);
@@ -2321,11 +2321,11 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return real.length > 0 || this._slots.every((slot) => slot.values.every(isFixedTextValue)) ? real : this._slots;
 	}
 
-	readonly #beside: { readonly found: ReadonlySet<AssembledNonterminal>; readonly pairs: ReadonlyMap<AssembledNonterminal, ReadonlySet<AssembledNonterminal>> };
+	readonly #beside: ReturnType<typeof slotsBesideEachOther>;
 
 	sittingBeside(slot: AssembledNonterminal): (other: AssembledNonterminal) => boolean {
 		const { found, pairs } = this.#beside;
-		return (other) => !found.has(slot) || !found.has(other) || pairs.get(slot)?.has(other) === true;
+		return (other) => !found.has(slot.name) || !found.has(other.name) || pairs.get(slot.name)?.has(other.name) === true;
 	}
 
 	get soleSlot(): AssembledNonterminal | undefined {

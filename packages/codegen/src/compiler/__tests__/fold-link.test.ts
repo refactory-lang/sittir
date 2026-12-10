@@ -116,6 +116,14 @@ describe('a merge folds its kinds into one display node', () => {
 		]);
 	});
 
+	it('keeps slots of two arms from sitting beside each other on the display, whose slots the fold rebuilt', () => {
+		const either = (right: string) => SEQ(CHOICE(FIELD('left', SYM('word')), FIELD('right', SYM(right))), STRING('!'));
+		const { nodeMap } = assembleUnsurfaced(grammarOf({ scoped: either('word'), scoped_type: either('type_word') }, true));
+		const display = storageNodeOf(nodeMap.nodes.get('path')!) as AbstractAssembledCompound;
+		const [left, right] = ['left', 'right'].map((name) => display.slots.find((slot) => slot.name === name)!);
+		expect(display.sittingBeside(left!)(right!)).toBe(false);
+	});
+
 	it('takes the join stamps of every kind together in the fold template, and keeps each kind its own slots', () => {
 		const { nodeMap } = assembleUnsurfaced(grammarOf(rules, true));
 		const [scoped, scopedType, display] = ['scoped', 'scoped_type', 'path'].map((kind) => storageNodeOf(nodeMap.nodes.get(kind)!) as AbstractAssembledCompound);
