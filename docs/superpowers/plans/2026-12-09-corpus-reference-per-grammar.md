@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-corpus-reference-per-grammar-design.md` (approved by the user, 2026-12-09).
 
-**Status:** branch `tools/corpus-per-grammar`; Tasks 1–5 done; Task 6 next.
+**Status:** branch `tools/corpus-per-grammar`; Tasks 1–6 done; Task 7 next.
 
 **Executor:** sittir-tooling. **Reviewer:** sittir-brainstorm. All tasks are one PR, gated once on its final head. The merge needs the user's word.
 
@@ -138,9 +138,9 @@
   - It runs only the admitted corpora of that grammar.
   - `WALK` names the built probe, replacing `TS_WALK`.
 - `ReferenceRow` gains `grammar` and `fidelity: { fetched: number, admitted: number, refused: number, admittedBytes: number, rendersDiffering: number }`, read from each corpus's admitted manifest and the sittir results.
-- `referenceMarkdown` writes one section per grammar: fidelity first, then the phases, the deep read, the walk and RSS. Its labels say "walk", not "ts".
+- `referenceMarkdown` writes one section per grammar: fidelity first, then the phases, the deep read, the walk and RSS. Its labels say "walk", not "ts". Query, text read and text reread are shown in milliseconds, apart from the MB/s rows. A render that differs from its source is reported as fidelity and no longer fails the summary.
 
-- [ ] **Step 1: The failing tests** (`reference-summary.test.ts`), over a fixture of two grammars' result directories:
+- [x] **Step 1: The failing tests** (`reference-summary.test.ts`), over a fixture of two grammars' result directories:
   - typescript, with oxfmt and oxlint results;
   - rust, with none, and with an admitted manifest of 4 fetched files, 1 admitted.
 
@@ -148,11 +148,11 @@
   - two sections, typescript's with its oxfmt and oxlint rows and rust's without;
   - rust's fidelity reads 1 of 4 admitted (25%);
   - a grammar with 0 admitted files gets a fidelity line and no phase table, with no `NaN` or `Infinity` anywhere in the output.
-- [ ] **Step 2:** Run `pnpm exec vitest run packages/tools/tests/reference-summary.test.ts`. Expected: the new tests fail.
-- [ ] **Step 3:** Implement, and write the glossary entries.
-- [ ] **Step 4:** The tests pass. Then run `run.py` locally for rust with 2 batches and 1 round, and summarize.
+- [x] **Step 2:** Run `pnpm exec vitest run packages/tools/tests/reference-summary.test.ts`. Expected: the new tests fail.
+- [x] **Step 3:** Implement, and write the glossary entries.
+- [x] **Step 4:** The tests pass. Then run `run.py` locally for rust with 2 batches and 1 round, and summarize.
   - **Expected:** a rust section with every measure filled in.
-- [ ] **Step 5:** Commit.
+- [x] **Step 5:** Commit.
 
 ### Task 7: Building by grammar, and the workflow
 

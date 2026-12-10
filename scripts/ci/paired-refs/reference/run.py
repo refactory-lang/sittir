@@ -1,46 +1,55 @@
-# Usage: python3 run.py <out-dir> <tree> <corpora-dir> [<batches>] [<rounds>]
-# Rounds of the speed reference over every corpus admit.mjs admitted in
-# <corpora-dir>. Each round runs, for each corpus, five fresh processes: sittir
-# (built at <tree>) in object and in arena storage, the arena whole read's
-# native call alone (deep-read) and oxfmt's format(), each timing <batches>
-# batches (reference-worker.mjs), and oxlint. The order
-# rotates by round and reverses on odd rounds. oxlint runs as its command from
-# <tree>'s node_modules, single-threaded, from the corpus directory over the
-# admitted files' paths, <batches> times; each run is paired with a run of the
-# same command over one empty file from an empty directory, its startup. Each
-# oxlint run records its wall time, peak RSS (wait4) and the time oxlint
-# reports for itself. When TS_WALK names a built ts-walk binary, each round
-# also runs its timing mode (tree-sitter's parse, a TreeCursor walk into flat
-# rows and the tree's drop, <batches> passes) as a sixth process, and after
-# the rounds its memory mode once per corpus (<corpus>-ts-memory.json). Each
-# receipt records the one-minute load beside the process. Defaults: 10
+# Usage: python3 run.py <out-dir> <tree> <corpora-dir> <grammar> [<batches>] [<rounds>]
+# Rounds of the corpus reference over <grammar>'s corpora that admit.mjs
+# admitted in <corpora-dir>, each admitted manifest copied into <out-dir> for
+# the summary. Each round runs, for each corpus, fresh processes: sittir
+# (built at <tree>) in object and in arena storage and the arena whole read's
+# native call alone (deep-read), each timing <batches> batches
+# (reference-worker.mjs); for typescript also oxfmt's format(), as another
+# worker, and oxlint. The order rotates by round and reverses on odd rounds.
+# oxlint runs as its command from <tree>'s node_modules, single-threaded, from
+# the corpus directory over the admitted files' paths, <batches> times; each run
+# is paired with a run of the same command over one empty file from an empty
+# directory, its startup. Each oxlint run records its wall time, peak RSS
+# (wait4) and the time oxlint reports for itself. When WALK names a built walk
+# probe for <grammar>, each round also runs its timing mode (tree-sitter's
+# parse, a TreeCursor walk into flat rows and the tree's drop, <batches>
+# passes), and after the rounds its memory mode once per corpus
+# (<corpus>-walk-memory.json). Each receipt records the one-minute load beside
+# the process. A corpus with no admitted file is not measured. Defaults: 10
 # batches, 5 rounds.
-import datetime, json, os, re, subprocess, sys, time
+import datetime, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 out = Path(sys.argv[1]).resolve()
 tree = Path(sys.argv[2]).resolve()
 corpora = Path(sys.argv[3]).resolve()
-BATCHES = int(sys.argv[4]) if len(sys.argv) > 4 else 10
-ROUNDS = int(sys.argv[5]) if len(sys.argv) > 5 else 5
-TS_WALK = os.environ.get('TS_WALK')
+GRAMMAR = sys.argv[4]
+BATCHES = int(sys.argv[5]) if len(sys.argv) > 5 else 10
+ROUNDS = int(sys.argv[6]) if len(sys.argv) > 6 else 5
+WALK = os.environ.get('WALK')
 TREE_SITTER = re.search(r'^tree-sitter = "=([^"]+)"', (here / 'walk' / 'Cargo.toml').read_text(), re.M).group(1)
-TOOLS = ['object', 'arena', 'deep-read', 'oxfmt', 'oxlint'] + (['ts-walk'] if TS_WALK else [])
+TOOLS = ['object', 'arena', 'deep-read'] + (['oxfmt', 'oxlint'] if GRAMMAR == 'typescript' else []) + (['walk'] if WALK else [])
 OXLINT_FLAGS = ['--threads=1', '--silent', '--disable-nested-config', '--no-ignore']
 out.mkdir(parents=True, exist_ok=True)
 empty = out / 'oxlint-empty'
-empty.mkdir(exist_ok=True)
-(empty / 'empty.ts').write_text('')
 env = dict(os.environ, NODE_ENV='production')
 node = lambda *args: subprocess.run(['node', *args], check=True, capture_output=True, text=True, cwd=tree, env=env).stdout.strip()
 cpu = node('--input-type=module', '-e', f"import {{ cpuModel }} from {json.dumps((here.parent.parent / 'arena-benchmark-cpu.mjs').as_uri())}; console.log(cpuModel())")
 nodeVersion = node('--version')
-oxlintPackage = json.loads(node('-e', "const r=require('node:module').createRequire(process.cwd()+'/package.json');const p=r.resolve('oxlint/package.json');console.log(JSON.stringify({dir:require('node:path').dirname(p),version:require(p).version}))"))
-oxlint = [str(Path(oxlintPackage['dir']) / 'bin' / 'oxlint')]
-admitted = sorted(corpora.glob('*.admitted.json'))
-assert admitted, f'no admitted corpus in {corpora}'
+if 'oxlint' in TOOLS:
+    empty.mkdir(exist_ok=True)
+    (empty / 'empty.ts').write_text('')
+    oxlintPackage = json.loads(node('-e', "const r=require('node:module').createRequire(process.cwd()+'/package.json');const p=r.resolve('oxlint/package.json');console.log(JSON.stringify({dir:require('node:path').dirname(p),version:require(p).version}))"))
+    oxlint = [str(Path(oxlintPackage['dir']) / 'bin' / 'oxlint')]
+manifests = [(path, json.loads(path.read_text())) for path in sorted(corpora.glob('*.admitted.json'))]
+manifests = [(path, manifest) for path, manifest in manifests if manifest['grammar'] == GRAMMAR]
+assert manifests, f'no admitted {GRAMMAR} corpus in {corpora}'
+for path, _ in manifests:
+    shutil.copyfile(path, out / path.name)
+measured_manifests = [(path, manifest) for path, manifest in manifests if manifest['files']]
 receipts = []
+(out / 'receipts.json').write_text('[]\n')
 start = datetime.datetime.now(datetime.timezone.utc).isoformat()
 now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
 MAXRSS_UNIT = 1 if sys.platform == 'darwin' else 1024
@@ -91,15 +100,15 @@ def filesOf(manifest):
     return listed
 
 
-def runTsWalk(mode, manifest, result, *passes):
-    command = [TS_WALK, mode, str(corpora / manifest['name']), str(filesOf(manifest)), *passes, str(out / (result + '.json'))]
+def runWalk(mode, manifest, result, *passes):
+    command = [WALK, mode, str(corpora / manifest['name']), str(filesOf(manifest)), *passes, str(out / (result + '.json'))]
     with (out / (result + '.stdout.txt')).open('w') as so, (out / (result + '.stderr.txt')).open('w') as se:
         code = subprocess.run(command, env=env, stdout=so, stderr=se).returncode
     if code == 0:
         measured = json.loads((out / (result + '.json')).read_text())
-        assert measured['files'] == len(manifest['files']), f"ts-walk read {measured['files']} of {len(manifest['files'])} files"
+        assert measured['files'] == len(manifest['files']), f"walk read {measured['files']} of {len(manifest['files'])} files"
         (out / (result + '.json')).write_text(json.dumps({
-            'at': now(), 'tree': str(tree), 'tool': 'ts-walk', 'version': TREE_SITTER, 'corpus': manifest['name'], 'commit': manifest['commit'],
+            'at': now(), 'tree': str(tree), 'tool': 'walk', 'version': TREE_SITTER, 'corpus': manifest['name'], 'commit': manifest['commit'],
             'node': nodeVersion, 'cpu': cpu, 'loadAverage': list(os.getloadavg()), **measured}, indent=1) + '\n')
     return command, code
 
@@ -112,8 +121,8 @@ def worker(tool, manifestPath, manifest, index):
         command = ['oxlint', *OXLINT_FLAGS]
         runOxlint(manifest, label)
         code = 0
-    elif tool == 'ts-walk':
-        command, code = runTsWalk('timing', manifest, label, str(BATCHES))
+    elif tool == 'walk':
+        command, code = runWalk('timing', manifest, label, str(BATCHES))
     else:
         command = ['node', '--expose-gc', str(here / 'reference-worker.mjs'), str(tree), str(manifestPath), str(out / (label + '.json')), tool, str(BATCHES)]
         with (out / (label + '.stdout.txt')).open('w') as so, (out / (label + '.stderr.txt')).open('w') as se:
@@ -126,17 +135,16 @@ def worker(tool, manifestPath, manifest, index):
         raise SystemExit(code)
 
 
-manifests = [(path, json.loads(path.read_text())) for path in admitted]
 for index in range(ROUNDS):
-    for path, manifest in manifests:
+    for path, manifest in measured_manifests:
         for tool in orderOf(index):
             worker(tool, path, manifest, index)
-if TS_WALK:
-    for _, manifest in manifests:
-        command, code = runTsWalk('memory', manifest, f"{manifest['name']}-ts-memory")
-        print(f"{manifest['name']}-ts-memory", code, flush=True)
+if WALK:
+    for _, manifest in measured_manifests:
+        command, code = runWalk('memory', manifest, f"{manifest['name']}-walk-memory")
+        print(f"{manifest['name']}-walk-memory", code, flush=True)
         if code:
-            sys.stderr.write((out / f"{manifest['name']}-ts-memory.stderr.txt").read_text())
+            sys.stderr.write((out / f"{manifest['name']}-walk-memory.stderr.txt").read_text())
             raise SystemExit(code)
 (out / 'complete.json').write_text(json.dumps({'start': start, 'end': now(), 'cpu': cpu, 'node': nodeVersion, 'tree': str(tree), 'batches': BATCHES, 'rounds': ROUNDS, 'workers': len(receipts),
                                                'corpora': [{k: m[k] for k in ('name', 'url', 'commit', 'license')} | {'files': len(m['files']), 'bytes': sum(f['bytes'] for f in m['files']), 'refused': len(m['refused'])} for _, m in manifests]}, indent=2) + '\n')
