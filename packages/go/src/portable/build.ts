@@ -2355,9 +2355,6 @@ const type_generic = (input: PathInput<GoMap, 'type.generic'>) => {
 const type_parenthesized = (input: PathInput<GoMap, 'type.parenthesized'>) => {
 	return type_parenthesized$155(input);
 };
-const type_pointer = (input: PathInput<GoMap, 'type.pointer'>) => {
-	return type_pointer$159(input);
-};
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
@@ -2382,5 +2379,5 @@ export const portableBuild = {
 	},
 	pattern: { wildcard: pattern_wildcard },
 	statement: { break: statement_break, continue: statement_continue, empty: statement_empty },
-	type: { generic: type_generic, parenthesized: type_parenthesized, pointer: type_pointer }
+	type: { generic: type_generic, parenthesized: type_parenthesized }
 };

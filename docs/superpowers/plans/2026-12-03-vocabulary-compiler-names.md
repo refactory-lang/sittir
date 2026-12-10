@@ -35,7 +35,7 @@ These wait on the user's rulings: the modifier rows (§ O) on items 1–6, and �
 4. **The private name on a member access.** The declarations take the access level `private_name` (O1); a member access (`this.#x`) keeps the modifier `privateName`. One spelling for both?
 5. **CLAUDE.md** says "a path holds slots, options (a slot bound to a preference) and flags"; under the ruling it would read "and modifiers", if the user asks for that edit.
 6. **The operator census.** That no operator changes a parent's eligibility is not checked. A constructor's `parameters` names `V.Pattern.Rest.Map<G>` (`features/methods/classes/declaration.ts`), and a mapping pattern admits `**rest` where a sequence pattern admits `*rest`, so `pattern.rest.map` may be a kind.
-7. **The role names of § D.** Sittir-brainstorm proposed them from the census, D1's `callee` excepted, which the user picked. Each is an API row.
+7. **The role names of § D.** Sittir-brainstorm proposed them from the census, D1's `callee` excepted, which the user picked. Each is an API row. The import and export rows wait for the standard the user asked for (§ D, Review).
 
 The C# pass (2026-12-03) settled the two held rows: H17 is `pattern.expression.call.construct`, and C3's member is `resources`.
 
@@ -914,6 +914,12 @@ The user, 2026-12-09, adopting design's answers to their questions ("Modifier, n
 The user, 2026-12-10, reviewing the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`): a slot's name should tell its role. A declaration's identifier-typed `name` is its identity in its parent. A slot that holds a reference "shouldn't be 'name' and it shouldn't be 'reference' since a node may have more than one reference slot"; "maybe it should simply be given the name of the declaration it references". For a call's target the user picked `callee`, over `functionOrMethod` and today's `function`, since a call's target can be a function, a method, a closure held in a variable or another call's result.
 
 The rows below are sittir-brainstorm's census of the vocabulary's authored files at master `35fa14097`, with proposed names for the user's review (open item 7). Each rename is an API row.
+
+**Review, 2026-12-10.** Design's check found nine places where § D meets its rows: D18 and D19 duplicate N21 and N1; D7 replaces U2; D13–D15 replace U4's `rename`; D5's `parameter` goes into C12's shape; D17 changes C8's `import x = A.B`; D3's `macro` reaches X1's type-level macro call; D16 meets N7; D23 meets H10 and C6. The user ruled two of them the same day:
+- **A module reference is `module`, in both languages** ("module for both"): python's `moduleName` and typescript's `source` both become `module`, C8's `import x = require('y')` included, and N7 goes.
+- **A mapped type's `K` is a type-parameter declaration** ("tsc's typeParameter"): C6 holds `typeParameter: type.declaration.type_parameter{name, bounds}`, as tsc's `MappedTypeNode` does, which gives D23 its declaration. Design edits C6.
+
+On the rest, the user asked for "a cohesive standard for imports and exports" first. So D13–D18 and D25, the import and export rows, wait for that standard, and the other rows wait on item 7.
 - **Kept:** a qualified identifier's own `qualifier` and `name`, which spell it as `$value` spells a bare identifier, so the slot holding it says its role; and operand slots that admit a name among other expressions (`condition`, `body`, a union's `left` and `right`), already named for their role. A slot whose content is a type or a module keeps a role name it already has: `type`, `returnType`, `trait`, `label`, `path`, `package`.
 - **Where the referenced declaration's kind never varies,** the slot takes that kind's word (`parameter`, `method`, `module`). **Where it varies,** the slot takes its role's word (`callee`).
 - **An import or export specifier** holds its declared name as `name`, as tsc's specifiers do, and the other side in a slot named for what it is.
@@ -935,10 +941,10 @@ The rows below are sittir-brainstorm's census of the vocabulary's authored files
 | D13 | rust `extern crate serde as s;` | `statement.import.package`'s `name` → `package`, the crate it names, and its `alias` → `name`, the declared identity | the vocabulary members; rust's claim |
 | D14 | ts `import { a as b } from 'm'`, `export { a as b }` | `clause.import.specifier`'s `name` → `export` and `alias` → `name`; `clause.export.specifier`'s `name` → `local` and `alias` → `name`. Without `as`, only `name` is set | the vocabulary members; ts's claims |
 | D15 | rust `use a::b as c;`; py `import a.b as c` | `clause.import.alias`'s `name` → `path` and `rename` → `name` | the vocabulary members; rust's and py's claims |
-| D16 | py `from .m import x`, `from . import x` | `clause.import.relative`'s `name` → `module`, and `statement.import.from`'s `moduleName` → `module`, Python's `ast` `ImportFrom.module` | the vocabulary members; py's claims |
+| D16 | py `from .m import x`, `from . import x`; ts `import … from 'm'` | `clause.import.relative`'s `name` and `statement.import.from`'s `moduleName` → `module`, Python's `ast` `ImportFrom.module`, and typescript's `source` → `module` (the user, 2026-12-10, "module for both"); N7 goes | the vocabulary members; py's and ts's claims |
 | D17 | ts `import x = A.B;` | `statement.import.alias`'s `value` → `namespace` | the vocabulary member; ts's claim |
-| D18 | ts `export * as ns from 'm'` | `clause.export.namespace`'s `moduleExportName` → `name`, the declared identity | the vocabulary member; ts's claim |
-| D19 | rust `<T as Trait>::Item` | `type.qualified`'s `alias` → `trait` | the vocabulary member; rust's claim |
+| D18 | ts `export * as ns from 'm'` | N21's rename (`moduleExportName` → `name`); not a row of its own | none beyond N21 |
+| D19 | rust `<T as Trait>::Item` | N1's rename (`alias` → `trait`, with C11's shape); not a row of its own | none beyond N1 |
 | D20 | rust `pub(in crate::a)` | `modifier.visibility.public.restricted`'s `scope` → `module` | the vocabulary member; rust's claim |
 
 **Declarations by alias.** The resolver's scope ruling (the user, 2026-12-10, "the rest should be declarations…. (Or aliased to the declaration namespace)") reaches these paths, whose `name` declares but which are not declarations yet. Their `name` stays, as their identity:
@@ -947,7 +953,7 @@ The rows below are sittir-brainstorm's census of the vocabulary's authored files
 |---|---|---|---|
 | D21 | go `switch v := x.(type)` | `statement.switch.type` joins the declaration namespace by an alias | the alias, in the feature that owns the path |
 | D22 | ts `const f = function g() {}`, a class expression `class C {}` | `expression.function` and `expression.class` join it by an alias, as `expression.lambda` does | the aliases |
-| D23 | ts `infer U`, `{ [K in keyof T]: … }` | `type.infer` and `clause.mapped_type` declare in the type sub-grammar's mirror, `type.declaration`, since no alias crosses a sub-grammar's boundary (the bindings spec §3.5, rule 2). Their paths are not chosen here | the vocabulary paths |
+| D23 | ts `infer U`, `{ [K in keyof T]: … }` | each declares in the type sub-grammar's mirror, since no alias crosses a sub-grammar's boundary (the bindings spec §3.5, rule 2): `infer U` at H10's `type.declaration.type_parameter`, and the mapped type's `K` as C6's `typeParameter`, the same path (the user, 2026-12-10, "tsc's typeParameter") | H10; C6, design's edit |
 | D24 | rust `x @ p`; py `case p as x` | H16 already moves `pattern.as` to `pattern.declaration.variable` | none beyond H16 |
 | D25 | ts `import * as ns from 'm'`, `import x = require('m')`, `import { a }` | `clause.import.namespace`, `clause.import.require` and `clause.import.specifier` join the declaration namespace by an alias | the aliases |
 

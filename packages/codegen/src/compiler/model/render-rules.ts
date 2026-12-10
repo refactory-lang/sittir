@@ -8,7 +8,7 @@ import { aliasTargetOf, type RenderRule, type Rule, type RuleId, type SeamOrigin
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
-import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, leftmostTerminalImmediate, slotWrittenAt, storageNodeOf, type AdmitsOnlyTightCtx } from './node-map.ts';
+import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, layoutNodeOf, leftmostTerminalImmediate, slotWrittenAt, storageNodeOf, type AdmitsOnlyTightCtx } from './node-map.ts';
 import { resolveFieldStorageInfo } from './field-storage.ts';
 
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
@@ -933,7 +933,7 @@ function isLexedKind(kind: string, nodeMap: NodeMap): boolean {
 
 function ownsKindEdges(kind: string, nodeMap: NodeMap): boolean {
 	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound) || isLexedKind(kind, nodeMap)) return false;
+	if (node === undefined || layoutNodeOf(node) !== node || !(node instanceof AbstractAssembledCompound) || isLexedKind(kind, nodeMap)) return false;
 	const display = displayNameOf(kind, nodeMap);
 	return kind === display || !nodeMap.nodes.has(display);
 }

@@ -18,7 +18,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
-import { foldedIds, foldedTokens, kindConstants } from './kind-id-rust.ts';
+import { foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, isTextLeaf, slotDropKindIds } from './shared.ts';
@@ -72,7 +72,7 @@ function collectNodeNodes(nodeMap: NodeMap): AssembledNode[] {
 	const nodes: AssembledNode[] = [];
 	const seenTypeNames = supertypeNodeTypeNames(nodeMap);
 	for (const [, node] of nodeMap.nodes) {
-		if (!isConcreteNodeNode(node)) continue;
+		if (!isConcreteNodeNode(node) || node.foldedInto !== undefined) continue;
 		if (seenTypeNames.has(node.typeName)) continue;
 		seenTypeNames.add(node.typeName);
 		nodes.push(node);
@@ -176,7 +176,7 @@ function terminalNodeLiteralForKind(kind: string, nodeMap: NodeMap): NodeLiteral
 export function displayClaimedIds(nodeMap: NodeMap): ReadonlySet<number> {
 	return new Set(
 		[...nodeMap.nodes.values()].flatMap((node) =>
-			node.modelType === 'alias' ? (node.kindId === undefined ? [] : [node.kindId]) : node.modelType === 'supertypeEnvelope' ? [node.aliasTypeId] : []
+			node.modelType === 'alias' ? (node.kindId === undefined ? [] : [node.kindId]) : node.modelType === 'supertypeEnvelope' ? [node.aliasTypeId] : node.foldedKinds !== undefined && node.kindId !== undefined ? [node.kindId] : []
 		)
 	);
 }
@@ -219,7 +219,7 @@ function oneOrList(paths: readonly string[]): string {
 }
 
 function tokenGroup(id: number, ctx: ReadFactsCtx): string {
-	return [id, ...foldedTokens(ctx.folds, id, ctx.kindEntries)].map((each) => ctx.names.kind(each)).join(' | ');
+	return [id, ...foldedTokens(ctx.folds, id, ctx.kindEntries, ctx.nodeMap)].map((each) => ctx.names.kind(each)).join(' | ');
 }
 
 const RENDER_MARKERS: ReadonlySet<string> = new Set([INDENT_TEXT, DEDENT_TEXT]);
@@ -315,10 +315,10 @@ export function nodeArgs(
 			message: `${node.kind} has no parser symbol, so no reader can claim it: a kind minted only after the parser was generated cannot be read`,
 			proposal: `declare ${node.kind} in the grammar so the parser issues it, or stop referring to it from a slot`
 		});
-	const folded = foldedIds(ctx.folds, ctx.nodeMap, ownId, ctx.kindEntries);
+	const folded = foldedTokens(ctx.folds, ownId, ctx.kindEntries, ctx.nodeMap);
 	const displays = displayIdsOf(node.kindId, { nodeMap: ctx.nodeMap });
 	const shown = envelopesOverList(node, ctx.nodeMap);
-	const foldedAway = [...ctx.folds.keys()].some((display) => display !== ownId && foldedTokens(ctx.folds, display, ctx.kindEntries).includes(ownId));
+	const foldedAway = [...ctx.folds.keys()].some((display) => display !== ownId && foldedTokens(ctx.folds, display, ctx.kindEntries, ctx.nodeMap).includes(ownId));
 	const kind = [
 		`kind = ${ctx.names.kind(ownId)}`,
 		...(foldedAway || folded.length > 0 ? [DECIDED_STAMP] : []),

@@ -399,7 +399,7 @@ export interface PortableIds {
 		| TSKindId.MemberExpression
 		| TSKindId.MetaPropertyImportMeta
 		| TSKindId.MetaPropertyNewTarget
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NewExpression
 		| TSKindId.NonNullExpression
@@ -524,7 +524,7 @@ export interface PortableIds {
 	'expression.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.Super
@@ -584,7 +584,7 @@ export interface PortableIds {
 	identifier:
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.Super
@@ -592,7 +592,7 @@ export interface PortableIds {
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
 	'identifier.qualified':
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
@@ -702,7 +702,7 @@ export interface PortableIds {
 		| TSKindId.Identifier
 		| TSKindId.LiteralTypeNegativeNumber
 		| TSKindId.MemberExpression
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NonNullExpression
 		| TSKindId.Null
@@ -742,7 +742,7 @@ export interface PortableIds {
 	'pattern.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.Super
@@ -862,7 +862,7 @@ export interface PortableIds {
 		| TSKindId.MethodSignaturePlain
 		| TSKindId.MethodSignatureSetter
 		| TSKindId.Module
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NewExpression
 		| TSKindId.NonNullExpression
@@ -1016,7 +1016,7 @@ export interface PortableIds {
 		| TSKindId.MemberExpression
 		| TSKindId.MetaPropertyImportMeta
 		| TSKindId.MetaPropertyNewTarget
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NewExpression
 		| TSKindId.NonNullExpression
@@ -1096,7 +1096,7 @@ export interface PortableIds {
 		| TSKindId.IntersectionType
 		| TSKindId.LiteralType
 		| TSKindId.LookupType
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NeverKeyword
 		| TSKindId.NumberKeyword
@@ -1133,7 +1133,7 @@ export interface PortableIds {
 	'type.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.Super
@@ -5142,7 +5142,7 @@ const table: PortableTable = {
 				TSKindId.MemberExpression,
 				TSKindId.MetaPropertyImportMeta,
 				TSKindId.MetaPropertyNewTarget,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.NewExpression,
 				TSKindId.NonNullExpression,
@@ -5284,7 +5284,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.Super,
@@ -5366,7 +5366,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.Super,
@@ -5378,7 +5378,7 @@ const table: PortableTable = {
 		},
 		'identifier.qualified': {
 			ids: [
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation
@@ -5521,7 +5521,7 @@ const table: PortableTable = {
 				TSKindId.Identifier,
 				TSKindId.LiteralTypeNegativeNumber,
 				TSKindId.MemberExpression,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.NonNullExpression,
 				TSKindId.Null,
@@ -5566,7 +5566,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.Super,
@@ -5699,7 +5699,7 @@ const table: PortableTable = {
 				TSKindId.MethodSignaturePlain,
 				TSKindId.MethodSignatureSetter,
 				TSKindId.Module,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.NewExpression,
 				TSKindId.NonNullExpression,
@@ -5867,7 +5867,7 @@ const table: PortableTable = {
 				TSKindId.MemberExpression,
 				TSKindId.MetaPropertyImportMeta,
 				TSKindId.MetaPropertyNewTarget,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.NewExpression,
 				TSKindId.NonNullExpression,
@@ -5955,7 +5955,7 @@ const table: PortableTable = {
 				TSKindId.IntersectionType,
 				TSKindId.LiteralType,
 				TSKindId.LookupType,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.NeverKeyword,
 				TSKindId.NumberKeyword,
@@ -5997,7 +5997,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
-				TSKindId.NestedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.Super,
@@ -6779,7 +6779,7 @@ const table: PortableTable = {
 		[TSKindId.Module]: [{ path: 'declaration.module.external', within: [], test: [] }],
 		[TSKindId.NamespaceExport]: [{ path: 'clause.export.namespace', within: [], test: [] }],
 		[TSKindId.NamespaceImport]: [{ path: 'clause.import.namespace', within: [], test: [] }],
-		[TSKindId.NestedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
+		[TSKindId.QualifiedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.NestedTypeIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.NeverKeyword]: [
 			{ path: 'type.primitive.never', within: [], test: [] },

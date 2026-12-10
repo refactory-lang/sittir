@@ -64,6 +64,12 @@ export interface RenameEffect {
 	readonly to: string;
 }
 
+export interface MergeEffect {
+	readonly kind: 'merge';
+	readonly name: string;
+	readonly kinds: readonly string[];
+}
+
 export interface CopyEffect {
 	readonly kind: 'copy';
 	readonly copy: string;
@@ -76,7 +82,7 @@ export interface CopyEffect {
 	readonly origin: CopyOrigin;
 }
 
-export type Effect = SegmentEffect | AliasEffect | RenameEffect | CopyEffect;
+export type Effect = SegmentEffect | AliasEffect | RenameEffect | MergeEffect | CopyEffect;
 
 export interface LeadEffect extends Lead {
 	readonly kind: 'lead';
@@ -86,7 +92,7 @@ export interface LeadEffect extends Lead {
 	readonly variants: Readonly<Record<string, string>>;
 }
 
-export type BindingEffect = SegmentEffect | AliasEffect | LeadEffect;
+export type BindingEffect = SegmentEffect | AliasEffect | MergeEffect | LeadEffect;
 
 export function leadEffectsOf(effects: readonly BindingEffect[] | undefined): readonly LeadEffect[] {
 	return (effects ?? []).filter((effect): effect is LeadEffect => effect.kind === 'lead');
@@ -573,7 +579,7 @@ export function provenanceOf(effects: readonly Effect[], rules: Readonly<Record<
 		lead.copies.push(effect);
 	}
 	return provenance(splitFrom, leadFrom, renamedFrom, [
-		...effects.filter((effect): effect is SegmentEffect | AliasEffect => effect.kind === 'segment' || effect.kind === 'alias'),
+		...effects.filter((effect): effect is SegmentEffect | AliasEffect | MergeEffect => effect.kind === 'segment' || effect.kind === 'alias' || effect.kind === 'merge'),
 		...[...leads.values()].map((lead) => leadEffectOf(lead, rules))
 	]);
 }

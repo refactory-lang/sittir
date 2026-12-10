@@ -127,6 +127,10 @@ export function placementOf(rule: unknown): Placement | undefined {
 	return readAnnotations(rule)?.placement;
 }
 
+export function foldOf(rule: unknown): readonly string[] | undefined {
+	return readAnnotations(rule)?.fold;
+}
+
 export function isVisibleGroupAlias(rule: unknown): boolean {
 	return (rule as { readonly type?: unknown } | null | undefined)?.type === ALIAS && readAnnotations(rule)?.aliasSource === 'visible-group';
 }
@@ -162,6 +166,7 @@ export interface RuleAnnotationsShape {
 	readonly flattened?: true;
 	readonly tokenForm?: true;
 	readonly emptyChoices?: readonly string[];
+	readonly fold?: readonly string[];
 }
 
 export function withoutDefinedBy<T>(rule: T): T {

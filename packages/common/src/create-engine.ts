@@ -190,7 +190,7 @@ function storedVerifierOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], t
 	if (mode !== 'runtime') return undefined;
 	return (kind, stored) => {
 		const row = table[kind];
-		if (row !== undefined) checkRow(stored, row, membership);
+		if (row !== undefined) checkRow(stored, row, membership, table);
 	};
 }
 

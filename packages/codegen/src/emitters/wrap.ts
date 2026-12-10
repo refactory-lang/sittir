@@ -32,7 +32,7 @@ import {
 } from './shared.ts';
 import { formDefinedProperties } from './refine-emit.ts';
 import { chainReadsAsList, wrapperChainFor } from './surface/wrapper-chain.ts';
-import { armCrossingClears, armRequiredSlot, narrowingChecks, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
+import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { collectKindEntries, errorKindEntry, kindEnumEntryOf, kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
@@ -656,7 +656,6 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 	const kindId = kindIdRef(kindEnumEntryOf(node.kindEntry, kindEntries));
 	return nodeStorage.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
-		const narrowed = (value: string): string => narrowingChecks(node, f, kindEntries).reduce((checked, check) => check(checked), value);
 		const envelopeType = splicedEnvelopeType(f, nodeMap);
 		const admitted = envelopeType === undefined ? '' : ` | ${envelopeType}`;
 		const crossed = isAuthoredCompound(node) ? armCrossingClears(node, nodeStorage.slots, f) : [];
@@ -669,7 +668,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 			return {
 				name: method,
 				params: `...v: ${restType}`,
-				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${narrowed(admittedSlot(kindId, method, splicedEnvelopeAdmission(f, `restItems(${asciiJson(method)}, v)`, nodeMap, kindEntries, node.typeName)))} }, tree)`
+				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, `restItems(${asciiJson(method)}, v)`, nodeMap, kindEntries, node.typeName))} }, tree)`
 			};
 		}
 		const setterValueType = `${storedSlotType(f, node.typeName)}${admitted}${hasBlankArm(f) ? ' | null' : ''}`;
@@ -687,7 +686,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 					? `(v ?? ${asciiJson(f.optionDefaultArm)})`
 					: 'v';
 		const setOf = (cleared: string): string =>
-			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${narrowed(admittedSlot(kindId, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName)))}${branchDefaults} }, tree)`;
+			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName))}${branchDefaults} }, tree)`;
 		const set = setOf('');
 		return {
 			name: method,
@@ -827,13 +826,14 @@ export class WrapEmitter implements CodegenEmitter<string> {
 					`emitWrap: alias envelope '${kind}' has no catalog entry for its type id ${node.aliasTypeId} — the reader stamps that id and nothing could dispatch it`
 				);
 			}
-			const memberName = entry.member;
-			const row = `  [${kindIdRef(entry)}]: (d, t) => wrap${node.typeName}(d as unknown as T.${node.typeName}, t),`;
-			const view = this.#viewKinds.has(kind) ? `  [${kindIdRef(entry)}]: view${node.typeName},` : undefined;
-			const exact = node.modelType === 'supertypeEnvelope' || entry.kind === kind;
-			const native = this.#nativeRow(node, kindIdRef(entry));
-			const existing = rows.get(memberName);
-			if (existing === undefined || (exact && !existing.exact)) rows.set(memberName, { row, view, native, exact });
+			const folded = (node.foldedKinds ?? []).flatMap((member) => this.#kindEntries.filter((own) => own.id === member.kindId && own.member !== entry.member));
+			for (const [own, exact] of [[entry, node.modelType === 'supertypeEnvelope' || entry.kind === kind] as const, ...folded.map((own) => [own, true] as const)]) {
+				const row = `  [${kindIdRef(own)}]: (d, t) => wrap${node.typeName}(d as unknown as T.${node.typeName}, t),`;
+				const view = this.#viewKinds.has(kind) ? `  [${kindIdRef(own)}]: view${node.typeName},` : undefined;
+				const native = this.#nativeRow(node, kindIdRef(own));
+				const existing = rows.get(own.member);
+				if (existing === undefined || (exact && !existing.exact)) rows.set(own.member, { row, view, native, exact });
+			}
 		}
 		const table = new Map([...rows].map(([member, { row }]) => [member, row]));
 		const views = new Map([...rows].flatMap(([member, { view }]) => (view === undefined ? [] : [[member, view] as const])));
@@ -893,7 +893,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const lines: string[] = [
 			GENERATED_HEADER,
 			'',
-			`import { ${['restItems', 'admitSplicedEnvelope', 'admitSlot', 'rejectOutsideNarrowing', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['restItems', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
 			"import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';",
 			"import type { ParsedRoot } from '@sittir/common/engine';",
 			"import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';",
@@ -989,7 +989,6 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'Delimiter',
 			'restItems',
 			'admitSlot',
-			'rejectOutsideNarrowing',
 			'listSlotWith',
 			'hoistedWith',
 			'listElementsHop',

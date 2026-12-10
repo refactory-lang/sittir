@@ -884,6 +884,18 @@ The `rename(to)` placeholder: the name the kind takes.
 
 Whether a value is a `rename` placeholder.
 
+### `packages/codegen/src/dsl/primitives/merge.ts::MergePlaceholder`
+
+The entry `merge(name, kinds)` returns: the display `name` and the kinds it folds, in order, the first of which carries the fold's id.
+
+### `packages/codegen/src/dsl/primitives/merge.ts::isMergePlaceholder`
+
+Whether a value is a `merge` entry.
+
+### `packages/codegen/src/dsl/primitives/merge.ts::merge`
+
+A fold declared: the `'.'` entry of a kind in a layer's edits that names a display and the kinds shown under it. The layer pass shows every reference to a listed kind as the display, in both runtimes, and records the fold. The kinds are held to the same slots, options and templates by the compiler.
+
 ### `packages/codegen/src/dsl/primitives/rename.ts::rename`
 
 A rename entry: `kind: { '.': rename(to) }` renames the kind to `to` in the layer it sits in (`verbs/rename.ts::applyRename`). It applies only at `.`, the kind itself.

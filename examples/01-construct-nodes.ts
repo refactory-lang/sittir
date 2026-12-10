@@ -23,7 +23,7 @@ export function nestedGreetFunction() {
 		// Each arm nests under the arm that reaches it: `pub`, its
 		// parenthesized `scope`, then the `in <path>` form.
 		visibilityModifier: strict.build.visibilityModifier.pub.scope.inPath(
-			strict.build.scopedIdentifier({ qualifier: strict.build.crate, name: strict.build.identifier('x') }),
+			strict.build.qualifiedIdentifier({ qualifier: strict.build.crate, name: strict.build.identifier('x') }),
 		),
 		name: strict.build.identifier('greet'),
 		parameters: strict.build.parametersElements(strict.build.parameter({ name: strict.build.identifier('name'), type: strict.build.identifier('String') })),

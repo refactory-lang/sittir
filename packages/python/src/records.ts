@@ -236,8 +236,6 @@ export const records = {
 		type_: { word: 3, width: 1, forms: 1, built: 3 },
 		default: { word: 4, width: 1, forms: 3, built: 4 }
 	},
-	ListSplatPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 1, built: 2 } },
-	DictionarySplatPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 1, built: 2 } },
 	AsPatternNode: {
 		words: 4,
 		builtWords: 4,
@@ -271,18 +269,6 @@ export const records = {
 		left: { word: 2, width: 1, forms: 3, built: 2 },
 		comparators: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
-	LambdaNode: {
-		words: 4,
-		builtWords: 4,
-		parameters: { word: 2, width: 1, forms: 1, built: 2 },
-		body: { word: 3, width: 1, forms: 3, built: 3 }
-	},
-	LambdaWithinForInClauseNode: {
-		words: 4,
-		builtWords: 4,
-		parameters: { word: 2, width: 1, forms: 1, built: 2 },
-		body: { word: 3, width: 1, forms: 3, built: 3 }
-	},
 	AugmentedAssignmentNode: {
 		words: 5,
 		builtWords: 5,
@@ -290,7 +276,6 @@ export const records = {
 		operator: { word: 3, width: 1, forms: 2, built: 3 },
 		right: { word: 4, width: 1, forms: 3, built: 4 }
 	},
-	PatternListNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	YieldNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	AttributeNode: {
 		words: 4,
@@ -448,7 +433,6 @@ export const records = {
 	TypeParamsNode: { words: 3, builtWords: 3, items: { word: 2, width: 1, forms: 1, built: 2 } },
 	TypeParamsItemsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	TuplePatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
-	CasePatternListNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	TupleElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ExceptClauseExceptionAsNode: {
 		words: 4,
@@ -614,8 +598,6 @@ export const records = {
 	ExceptClauseExceptionListNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ExceptClauseExceptionNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	ParenthesizedImportListNode: { words: 3, builtWords: 3, import_list: { word: 2, width: 1, forms: 1, built: 2 } },
-	SplatPatternListNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
-	SplatPatternDictionaryNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
 	AssignmentEqNode: {
 		words: 4,
 		builtWords: 4,
@@ -697,5 +679,14 @@ export const records = {
 		decorator: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		definition: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	AsPatternTargetNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } }
+	BareTuplePatternNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	RestPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
+	MapRestPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
+	AsPatternTargetNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
+	LambdaExpressionNode: {
+		words: 4,
+		builtWords: 4,
+		parameters: { word: 2, width: 1, forms: 1, built: 2 },
+		body: { word: 3, width: 1, forms: 3, built: 3 }
+	}
 } as const;

@@ -1,3 +1,4 @@
+import type { MergeEffect } from '../dsl/verbs/effects.ts';
 import { emitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import {
 	ALIAS,
@@ -264,7 +265,8 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const stampCtx: StampKindIdsCtx = { kindEntries, misses: stampMisses, aliasBodies };
 	canonicalizeCatalogLiteralRefs(rules, stampCtx);
 	const displayUnions = collectDisplayUnions(rules, stampCtx);
-	mintDisplayUnionRules(rules, { ...stampCtx, displayUnions });
+	const folds = foldsOf(raw.bindingEffects);
+	mintDisplayUnionRules(rules, { ...stampCtx, displayUnions, folds });
 	canonicalizeCatalogLiteralRefsInMap(topLevelAliasBodies, stampCtx);
 	pruneInlinedAliasBodies(rules, { ...stampCtx, topLevelAliasBodies });
 	const aliasSites = literalAliasSites([rules, raw.rules as unknown as Record<string, Rule<'link'>>], stampCtx);
@@ -336,7 +338,8 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		fileTypes: raw.fileTypes,
 		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, collapsedFrom: raw.collapsedFrom },
 		references,
-		displayUnions,
+		displayUnions: new Map([...displayUnions].filter(([display]) => !folds.has(display))),
+		folds: folds.size > 0 ? folds : undefined,
 		topLevelAliasBodies,
 		leafTextPatterns,
 		displayLexemes: displayLexemes.size > 0 ? displayLexemes : undefined,
@@ -1333,11 +1336,15 @@ function collectDisplayUnions(rules: Record<string, Rule<'link'>>, ctx: StampKin
 	return unions;
 }
 
+function foldsOf(effects: readonly { readonly kind: string }[] | undefined): ReadonlyMap<string, readonly string[]> {
+	return new Map((effects ?? []).flatMap((effect) => (effect.kind === 'merge' ? [[(effect as MergeEffect).name, (effect as MergeEffect).kinds] as const] : [])));
+}
+
 function mintDisplayUnionRules(
 	rules: Record<string, Rule<'link'>>,
-	ctx: StampKindIdsCtx & { displayUnions: DisplayUnions }
+	ctx: StampKindIdsCtx & { displayUnions: DisplayUnions; folds: ReadonlyMap<string, readonly string[]> }
 ): void {
-	const { kindEntries, displayUnions } = ctx;
+	const { kindEntries, displayUnions, folds } = ctx;
 	const memberRef = (member: DisplayUnionMember): Rule<'link'> | undefined => {
 		if (member.literal) {
 			const literalEntry = findEntryForLiteralText(kindEntries, member.storage);
@@ -1366,9 +1373,12 @@ function mintDisplayUnionRules(
 	for (const [display, members] of displayUnions) {
 		if (isParserHiddenKind(display, kindEntries) || !isAsciiIdentifier(display) || rules[display] !== undefined)
 			continue;
-		const refs = [...members].map(memberRef).filter((r): r is Rule<'link'> => r !== undefined);
+		const fold = folds.get(display);
+		const refs = (fold === undefined ? [...members] : fold.map((storage) => ({ storage, literal: false })))
+			.map(memberRef)
+			.filter((r): r is Rule<'link'> => r !== undefined);
 		if (refs.length === 0) continue;
-		if (!kindEntries.some((entry) => entry.alias === true && entry.symbolName === display)) continue;
+		if (fold === undefined && !kindEntries.some((entry) => entry.alias === true && entry.symbolName === display)) continue;
 		const content: Rule<'link'> =
 			refs.length === 1
 				? { ...refs[0]!, id: createRuleId(display, { path: [{ edge: 'content' }] }) }

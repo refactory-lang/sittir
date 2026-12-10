@@ -18,8 +18,10 @@ import {
 	isNonEmpty,
 	valueParseKindsOf,
 	storageKindOfRef,
+	storageKindOfValue,
 	delimiterPreferenceOf,
 	type DelimiterFacetRole,
+	AbstractAssembledCompound,
 	AssembledList,
 	AssembledPunctuation
 } from '../compiler/model/node-map.ts';
@@ -95,6 +97,8 @@ interface SerializedNodeBase {
 	anon?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
+	foldedKinds?: readonly string[];
+	kindId?: number;
 	variantOf?: string;
 	factoryShape?: FactoryShape;
 	forwardsTo?: string;
@@ -103,6 +107,7 @@ interface SerializedNodeBase {
 	bareAccepts?: string[];
 	textLeavesThrough?: string[];
 	shownAs?: readonly string[];
+	templateLayout?: unknown;
 }
 
 interface SerializedCompoundNode extends SerializedNodeBase {
@@ -311,7 +316,10 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		...(layoutKinds.has(node.kind) ? { layout: true } : {}),
 		...(node.renamedFrom !== undefined ? { renamedFrom: node.renamedFrom } : {}),
 		...(node.splitFrom !== undefined ? { splitFrom: node.splitFrom } : {}),
-		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {})
+		...(node.foldedKinds !== undefined ? { foldedKinds: node.foldedKinds.map((folded) => folded.kind) } : {}),
+		...(node.foldedInto !== undefined && node.kindId !== undefined ? { kindId: node.kindId } : {}),
+		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {}),
+		...(nodeStorage instanceof AbstractAssembledCompound ? { templateLayout: nodeStorage.templateLayout } : {})
 	};
 	switch (node.modelType) {
 		case 'branch':
@@ -324,7 +332,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 			return {
 				...base,
 				modelType: 'supertype',
-				subtypes: [...node.subtypeNames].sort(),
+				subtypes: node.subtypes.filter(isNodeRef).map((ref) => storageKindOfValue(ref)).sort(),
 				...(node.defaultVariantSubtype === undefined ? {} : { defaultSubtype: storageKindOfRef(node.defaultVariantSubtype!.node) })
 			};
 		case 'pattern':
@@ -439,7 +447,7 @@ function serializeSlot(
 
 function serializeValue(v: NodeOrTerminal, seat: Seat | undefined): SerializedValue {
 	if (isNodeRef(v)) {
-		const name = storageKindOfRef(v.node);
+		const name = storageKindOfValue(v);
 		const out: SerializedValue = {
 			kind: 'node-ref',
 			multiplicity: v.multiplicity

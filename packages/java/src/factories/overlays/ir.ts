@@ -10,8 +10,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly program: Builders['buildProgram'];
 	readonly octalIntegerLiteral: Builders['buildOctalIntegerLiteral'];
 	readonly binaryIntegerLiteral: Builders['buildBinaryIntegerLiteral'];
-	readonly decimalFloatingPointLiteral: Overlay.Routes<Builders>['decimalFloatingPointLiteral'];
-	readonly hexFloatingPointLiteral: Overlay.Routes<Builders>['hexFloatingPointLiteral'];
 	readonly stringInterpolation: Builders['buildStringInterpolation'];
 	readonly multilineStringLiteralArm1: Overlay.Routes<Builders>['multilineStringLiteralArm1'];
 	readonly castExpression: Overlay.Routes<Builders>['castExpression'];
@@ -127,8 +125,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly localVariableDeclaration: Builders['buildLocalVariableDeclaration'];
 	readonly methodDeclaration: Overlay.Routes<Builders>['methodDeclaration'];
 	readonly compactConstructorDeclaration: Builders['buildCompactConstructorDeclaration'];
+	readonly decimalFloatingPointLiteralArm1: Builders['buildDecimalFloatingPointLiteralArm1'];
 	readonly decimalFloatingPointLiteralArm3Arm1: Builders['buildDecimalFloatingPointLiteralArm3Arm1'];
 	readonly decimalFloatingPointLiteralArm3Arm2: Builders['buildDecimalFloatingPointLiteralArm3Arm2'];
+	readonly hexFloatingPointLiteralArm2: Builders['buildHexFloatingPointLiteralArm2'];
 	readonly resources: Builders['buildResources'];
 	readonly elementValues: Builders['buildElementValues'];
 	readonly enumConstants: Builders['buildEnumConstants'];
@@ -144,6 +144,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly updateExpressionPostfix: Builders['buildUpdateExpressionPostfix'];
 	readonly updateExpressionPrefix: Builders['buildUpdateExpressionPrefix'];
 	readonly decimalIntegerLiteral: Overlay.Routes<Builders>['decimalIntegerLiteral'];
+	readonly hexFloatingPointLiteral: Overlay.Routes<Builders>['hexFloatingPointLiteral'];
 	readonly stringLiteral: Overlay.Routes<Builders>['stringLiteral'];
 	readonly escapeSequence: Overlay.Routes<Builders>['escapeSequence'];
 	readonly updateExpression: Overlay.Routes<Builders>['updateExpression'];
@@ -153,9 +154,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly formalParameters: Overlay.Routes<Builders>['formalParameters'];
 	readonly decimalFloatingPointLiteralArm3: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm3'];
 	readonly decimalFloatingPointLiteralArm4: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm4'];
+	readonly decimalFloatingPointLiteral: Overlay.Routes<Builders>['decimalFloatingPointLiteral'];
+	readonly statement: Overlay.Routes<Builders>['statement'];
 	readonly literal: Overlay.Routes<Builders>['literal'];
 	readonly primaryExpression: Overlay.Routes<Builders>['primaryExpression'];
-	readonly statement: Overlay.Routes<Builders>['statement'];
 	readonly expression: Overlay.Routes<Builders>['expression'];
 	readonly true: typeof F.buildTrue;
 	readonly false: typeof F.buildFalse;
@@ -169,6 +171,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly escapeSequenceText: typeof F.buildEscapeSequenceText;
 	readonly lineComment: typeof F.buildLineComment;
 	readonly blockComment: typeof F.buildBlockComment;
+	readonly decimalFloatingPointLiteralArm2: typeof F.buildDecimalFloatingPointLiteralArm2;
 	readonly escapeSequenceArm1: typeof F.buildEscapeSequenceArm1;
 	readonly escapeSequenceArm2: typeof F.buildEscapeSequenceArm2;
 	readonly escapeSequenceArm3: typeof F.buildEscapeSequenceArm3;
@@ -187,22 +190,6 @@ export interface Ir<Builders extends AnyBuilders> {
 
 export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
-	const decimalFloatingPointLiteral: Overlay.Routes<Builders>['decimalFloatingPointLiteral'] = Object.freeze(
-		Object.assign(delegate($at('buildDecimalFloatingPointLiteral')), {
-			arm1: $at('buildDecimalFloatingPointLiteralArm1'),
-			arm2: F.buildDecimalFloatingPointLiteralArm2
-		} as const)
-	);
-	const hexFloatingPointLiteral$arm1: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm1'] =
-		K.hexFloatingPointLiteral$arm1(F.buildHexFloatingPointLiteral, $at('buildHexFloatingPointLiteralArm1'));
-	const hexFloatingPointLiteral$arm2: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm2'] =
-		K.hexFloatingPointLiteral$arm2(F.buildHexFloatingPointLiteral, $at('buildHexFloatingPointLiteralArm2'));
-	const hexFloatingPointLiteral: Overlay.Routes<Builders>['hexFloatingPointLiteral'] = Object.freeze(
-		Object.assign(delegate($at('buildHexFloatingPointLiteral')), {
-			arm1: hexFloatingPointLiteral$arm1,
-			arm2: hexFloatingPointLiteral$arm2
-		} as const)
-	);
 	const multilineStringLiteralArm1$arm1: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm1'] =
 		K.multilineStringLiteralArm1$arm1(F.buildMultilineStringLiteralArm1, F.buildEscapeSequenceArm1);
 	const multilineStringLiteralArm1$arm2: Overlay.Routes<Builders>['multilineStringLiteralArm1$arm2'] =
@@ -488,6 +475,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			arm2: F.buildDecimalIntegerLiteralArm2
 		} as const)
 	);
+	const hexFloatingPointLiteral: Overlay.Routes<Builders>['hexFloatingPointLiteral'] = Object.freeze(
+		Object.assign(delegate(F.buildHexFloatingPointLiteralArm1), {
+			arm1: F.buildHexFloatingPointLiteralArm1,
+			arm2: $at('buildHexFloatingPointLiteralArm2')
+		} as const)
+	);
 	const stringLiteral: Overlay.Routes<Builders>['stringLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildStringLiteralLine')), {
 			line: $at('buildStringLiteralLine'),
@@ -544,6 +537,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		Object.assign(delegate(F.buildDecimalFloatingPointLiteralArm4Arm1), {
 			arm1: F.buildDecimalFloatingPointLiteralArm4Arm1,
 			arm2: F.buildDecimalFloatingPointLiteralArm4Arm2
+		} as const)
+	);
+	const decimalFloatingPointLiteral: Overlay.Routes<Builders>['decimalFloatingPointLiteral'] = Object.freeze(
+		Object.assign(delegate(F.buildDecimalFloatingPointLiteralArm2), {
+			arm1: $at('buildDecimalFloatingPointLiteralArm1'),
+			arm2: F.buildDecimalFloatingPointLiteralArm2,
+			arm3: decimalFloatingPointLiteralArm3,
+			arm4: decimalFloatingPointLiteralArm4
 		} as const)
 	);
 	const literal: Overlay.Routes<Builders>['literal'] = Object.freeze({
@@ -824,8 +825,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		program: $at('buildProgram'),
 		octalIntegerLiteral: $at('buildOctalIntegerLiteral'),
 		binaryIntegerLiteral: $at('buildBinaryIntegerLiteral'),
-		decimalFloatingPointLiteral: decimalFloatingPointLiteral,
-		hexFloatingPointLiteral: hexFloatingPointLiteral,
 		stringInterpolation: $at('buildStringInterpolation'),
 		multilineStringLiteralArm1: multilineStringLiteralArm1,
 		castExpression: castExpression,
@@ -941,8 +940,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		localVariableDeclaration: $at('buildLocalVariableDeclaration'),
 		methodDeclaration: methodDeclaration,
 		compactConstructorDeclaration: $at('buildCompactConstructorDeclaration'),
+		decimalFloatingPointLiteralArm1: $at('buildDecimalFloatingPointLiteralArm1'),
 		decimalFloatingPointLiteralArm3Arm1: $at('buildDecimalFloatingPointLiteralArm3Arm1'),
 		decimalFloatingPointLiteralArm3Arm2: $at('buildDecimalFloatingPointLiteralArm3Arm2'),
+		hexFloatingPointLiteralArm2: $at('buildHexFloatingPointLiteralArm2'),
 		resources: $at('buildResources'),
 		elementValues: $at('buildElementValues'),
 		enumConstants: $at('buildEnumConstants'),
@@ -958,6 +959,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		updateExpressionPostfix: $at('buildUpdateExpressionPostfix'),
 		updateExpressionPrefix: $at('buildUpdateExpressionPrefix'),
 		decimalIntegerLiteral: decimalIntegerLiteral,
+		hexFloatingPointLiteral: hexFloatingPointLiteral,
 		stringLiteral: stringLiteral,
 		escapeSequence: escapeSequence,
 		updateExpression: updateExpression,
@@ -967,9 +969,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		formalParameters: formalParameters,
 		decimalFloatingPointLiteralArm3: decimalFloatingPointLiteralArm3,
 		decimalFloatingPointLiteralArm4: decimalFloatingPointLiteralArm4,
+		decimalFloatingPointLiteral: decimalFloatingPointLiteral,
+		statement: statement,
 		literal: literal,
 		primaryExpression: primaryExpression,
-		statement: statement,
 		expression: expression,
 		true: F.buildTrue,
 		false: F.buildFalse,
@@ -983,6 +986,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		escapeSequenceText: F.buildEscapeSequenceText,
 		lineComment: F.buildLineComment,
 		blockComment: F.buildBlockComment,
+		decimalFloatingPointLiteralArm2: F.buildDecimalFloatingPointLiteralArm2,
 		escapeSequenceArm1: F.buildEscapeSequenceArm1,
 		escapeSequenceArm2: F.buildEscapeSequenceArm2,
 		escapeSequenceArm3: F.buildEscapeSequenceArm3,

@@ -15,25 +15,25 @@ describe('a case tuple pattern with one pattern', () => {
 	it('renders the comma that makes it a sequence match, when built', () => {
 		const item = casePatternOf('a');
 		if (!py.is.casePattern(item)) throw new Error('expected one case pattern');
-		expect(py.build.casePatternList(item).$render()).toBe('a,');
+		expect(py.build.bareTuplePattern(item).$render()).toBe('a,');
 	});
 
 	it('keeps the comma when a parsed one-pattern tuple is rebuilt and placed in a new case', () => {
 		const clause = caseClauseOf('a,');
 		const tuple = clause.pattern();
-		if (!py.is.casePatternList(tuple)) throw new Error('expected a case tuple pattern');
-		const rebuilt = py.build.casePatternList(tuple.elements()[0]!);
+		if (!py.is.bareTuplePattern(tuple)) throw new Error('expected a case tuple pattern');
+		const rebuilt = py.build.bareTuplePattern(tuple.elements()[0]!);
 		const text = py.build.caseClause({ pattern: rebuilt, body: clause.body() }).$render();
 		expect(text).toBe('case a,:\n    pass');
 		const reparsed = py.parse(`match x:\n${text.replace(/^/gm, '    ')}\n`, { errors: 'throw' }).statements()[0]!;
 		if (!py.is.matchStatement(reparsed)) throw new Error('expected a match statement');
-		expect(py.is.casePatternList(reparsed.body()[0]!.pattern())).toBe(true);
+		expect(py.is.bareTuplePattern(reparsed.body()[0]!.pattern())).toBe(true);
 	});
 
 	it('keeps the comma when a parsed tuple of two is cut down to one', () => {
 		const tuple = casePatternOf('a, b');
-		if (!py.is.casePatternList(tuple)) throw new Error('expected a case tuple pattern');
-		expect(py.build.casePatternList(tuple.elements()[0]!).$render()).toBe('a,');
+		if (!py.is.bareTuplePattern(tuple)) throw new Error('expected a case tuple pattern');
+		expect(py.build.bareTuplePattern(tuple.elements()[0]!).$render()).toBe('a,');
 	});
 });
 
@@ -44,7 +44,7 @@ describe('the case forms beside it', () => {
 	});
 
 	it.each(['a,', 'a, b', 'a, b,', 'a, if a', '*a, if a'])('reads %s as a tuple without parentheses', (source) => {
-		expect(py.is.casePatternList(casePatternOf(source))).toBe(true);
+		expect(py.is.bareTuplePattern(casePatternOf(source))).toBe(true);
 	});
 
 	it.each(['case a,:', 'case a, b:', 'case a:', 'case a, if a:'])('preserves the parsed form of %s', (head) => {

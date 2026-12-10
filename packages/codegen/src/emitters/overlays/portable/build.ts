@@ -54,7 +54,9 @@ import {
 	slotFilledWhenOmitted,
 	storageKeyOf,
 	storageKindOfRef,
+	storageKindOfValue,
 	storageNodeOf,
+	surfaceNodeOf,
 	valueParseKindsOf,
 	type AssembledNode,
 	type AssembledNonterminal,
@@ -333,9 +335,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		builders.set(key, shape);
 		return key;
 	};
-	const shapeOf = (kind: string): PortableCallShape => shapes[nodeOf(kind)?.kind ?? kind] ?? 'constant';
+	const builtNodeOf = (kind: string): AssembledNode | undefined => surfaceNodeOf(nodeOf(kind));
+	const shapeOf = (kind: string): PortableCallShape => shapes[builtNodeOf(kind)?.kind ?? kind] ?? 'constant';
 	const plainBuilderOf = (kind: string): string | undefined => {
-		const node = nodeOf(kind);
+		const node = builtNodeOf(kind);
 		const path = node === undefined ? undefined : surfaceOf(node).builderPath;
 		if (node === undefined || path === undefined || fixedText.has(node.kind)) return undefined;
 		const shape = shapes[node.kind];
@@ -444,7 +447,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const visited = new Set<string>();
 		const visit = (refs: readonly NodeRef[]): void => {
 			for (const ref of refs) {
-				const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfRef(ref.node);
+				const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfValue(ref);
 				const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
 				if (kind === undefined || node === undefined || visited.has(kind)) continue;
 				visited.add(kind);
@@ -1470,7 +1473,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const diagnostics: PickDiagnostic[] = [...formDiagnostics, ...tokenDiagnostics.values(), ...presenceDiagnostics.values(), ...armlessDiagnostics, ...steplessDiagnostics.values()];
 	const storageKinds = (refs: readonly NodeRef[], seen = new Set<string>()): string[] =>
 		refs.flatMap((ref) => {
-			const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfRef(ref.node);
+			const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfValue(ref);
 			const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
 			if (kind === undefined || node === undefined || seen.has(kind)) return [];
 			seen.add(kind);
@@ -1783,6 +1786,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			return id === undefined ? [] : [[id, entry] as const];
 		})
 		.sort(([a], [b]) => a - b);
+	const folds = [...nodeMap.nodes.values()]
+		.flatMap((node) => {
+			const members = [...new Set((node.foldedKinds ?? []).flatMap((member) => (member.kindId === undefined || member.kindId === node.kindId ? [] : [member.kindId])))].sort((a, b) => a - b);
+			return node.kindId === undefined || members.length === 0 ? [] : [[node.kindId, members] as const];
+		})
+		.sort(([a], [b]) => a - b);
 	return {
 		table: {
 			builders: Object.fromEntries([...builders].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
@@ -1791,7 +1800,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			...(Object.keys(values).length === 0 ? {} : { values }),
 			...(tokens.length === 0 ? {} : { tokens: Object.fromEntries(tokens) }),
 			...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
-			features
+			features,
+			...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) })
 		},
 		diagnostics,
 		presetCarried,

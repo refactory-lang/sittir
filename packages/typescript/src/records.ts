@@ -196,12 +196,6 @@ export const records = {
 	},
 	ArrayNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ArrayPatternNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
-	NestedIdentifierNode: {
-		words: 4,
-		builtWords: 4,
-		qualifier: { word: 2, width: 1, forms: 1, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 }
-	},
 	ClassNode: {
 		words: 7,
 		builtWords: 7,
@@ -466,12 +460,6 @@ export const records = {
 		name: { word: 2, width: 1, forms: 1, built: 2 },
 		value: { word: 3, width: 1, forms: 1, built: 3 },
 		terminator: { word: 4, width: 1, forms: 2, built: 4 }
-	},
-	NestedTypeIdentifierNode: {
-		words: 4,
-		builtWords: 4,
-		qualifier: { word: 2, width: 1, forms: 1, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	InterfaceDeclarationNode: {
 		words: 6,
@@ -1222,5 +1210,11 @@ export const records = {
 		elements: { word: 2, width: 1, forms: 1, built: 2 }
 	},
 	TernaryQmarkNode: { words: 2, builtWords: 2 },
-	ErrorRecoveryNode: { words: 2, builtWords: 2 }
+	ErrorRecoveryNode: { words: 2, builtWords: 2 },
+	QualifiedIdentifierNode: {
+		words: 4,
+		builtWords: 4,
+		qualifier: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 }
+	}
 } as const;

@@ -31,10 +31,6 @@ pub enum AnyNode {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_FRAGMENT)]
@@ -647,8 +643,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::HexIntegerLiteral(t) => t.prepare(ctx),
             AnyNode::OctalIntegerLiteral(t) => t.prepare(ctx),
             AnyNode::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            AnyNode::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            AnyNode::HexFloatingPointLiteral(t) => t.prepare(ctx),
             AnyNode::CharacterLiteral(t) => t.prepare(ctx),
             AnyNode::StringFragment(t) => t.prepare(ctx),
             AnyNode::MultilineStringFragment(t) => t.prepare(ctx),
@@ -956,8 +950,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::HexIntegerLiteral(t) => t.gap_edges(),
             AnyNode::OctalIntegerLiteral(t) => t.gap_edges(),
             AnyNode::BinaryIntegerLiteral(t) => t.gap_edges(),
-            AnyNode::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            AnyNode::HexFloatingPointLiteral(t) => t.gap_edges(),
             AnyNode::CharacterLiteral(t) => t.gap_edges(),
             AnyNode::StringFragment(t) => t.gap_edges(),
             AnyNode::MultilineStringFragment(t) => t.gap_edges(),
@@ -1265,8 +1257,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::HexIntegerLiteral(t) => t.snapshot_edge(),
             AnyNode::OctalIntegerLiteral(t) => t.snapshot_edge(),
             AnyNode::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            AnyNode::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            AnyNode::HexFloatingPointLiteral(t) => t.snapshot_edge(),
             AnyNode::CharacterLiteral(t) => t.snapshot_edge(),
             AnyNode::StringFragment(t) => t.snapshot_edge(),
             AnyNode::MultilineStringFragment(t) => t.snapshot_edge(),
@@ -1574,8 +1564,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::HexIntegerLiteral(t) => t.source_coordinate(),
             AnyNode::OctalIntegerLiteral(t) => t.source_coordinate(),
             AnyNode::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            AnyNode::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            AnyNode::HexFloatingPointLiteral(t) => t.source_coordinate(),
             AnyNode::CharacterLiteral(t) => t.source_coordinate(),
             AnyNode::StringFragment(t) => t.source_coordinate(),
             AnyNode::MultilineStringFragment(t) => t.source_coordinate(),
@@ -2145,6 +2133,206 @@ impl ::sittir_core::render::Render for DecimalIntegerLiteralNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = DecimalFloatingPointLiteralNodeRecord)]
+pub enum DecimalFloatingPointLiteralNode {
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3)]
+    DecimalFloatingPointLiteralArm3(DecimalFloatingPointLiteralArm3Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4)]
+    DecimalFloatingPointLiteralArm4(DecimalFloatingPointLiteralArm4Node),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for DecimalFloatingPointLiteralNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm3(t) => t.prepare(ctx),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm4(t) => t.prepare(ctx),
+            DecimalFloatingPointLiteralNode::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm3(t) => t.gap_edges(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm4(t) => t.gap_edges(),
+            DecimalFloatingPointLiteralNode::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm3(t) => t.snapshot_edge(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm4(t) => t.snapshot_edge(),
+            DecimalFloatingPointLiteralNode::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm3(t) => t.source_coordinate(),
+            DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm4(t) => t.source_coordinate(),
+            DecimalFloatingPointLiteralNode::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => false,
+        }
+    }
+}
+
+fn decimal_floating_point_literal_node_to_any(t: DecimalFloatingPointLiteralNode) -> AnyNode {
+    match t {
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm1(inner) => AnyNode::DecimalFloatingPointLiteralArm1(inner),
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm2(inner) => AnyNode::DecimalFloatingPointLiteralArm2(inner),
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm3(inner) => decimal_floating_point_literal_arm3_node_to_any(inner),
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm4(inner) => decimal_floating_point_literal_arm4_node_to_any(inner),
+        DecimalFloatingPointLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
+    }
+}
+
+impl ::sittir_core::render::Render for DecimalFloatingPointLiteralNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_decimal_floating_point_literal(self, w)
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => false,
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for DecimalFloatingPointLiteralNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_decimal_floating_point_literal_record(self, w)
+    }
+}
+
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = HexFloatingPointLiteralNodeRecord)]
+pub enum HexFloatingPointLiteralNode {
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for HexFloatingPointLiteralNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            HexFloatingPointLiteralNode::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
+            HexFloatingPointLiteralNode::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            HexFloatingPointLiteralNode::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            HexFloatingPointLiteralNode::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            HexFloatingPointLiteralNode::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for HexFloatingPointLiteralNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+fn hex_floating_point_literal_node_to_any(t: HexFloatingPointLiteralNode) -> AnyNode {
+    match t {
+        HexFloatingPointLiteralNode::HexFloatingPointLiteralArm1(inner) => AnyNode::HexFloatingPointLiteralArm1(inner),
+        HexFloatingPointLiteralNode::HexFloatingPointLiteralArm2(inner) => AnyNode::HexFloatingPointLiteralArm2(inner),
+        HexFloatingPointLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
+    }
+}
+
+impl ::sittir_core::render::Render for HexFloatingPointLiteralNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_hex_floating_point_literal(self, w)
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for HexFloatingPointLiteralNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for HexFloatingPointLiteralNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_hex_floating_point_literal_record(self, w)
+    }
+}
+
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StringLiteralNodeRecord)]
 pub enum StringLiteralNode {
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -2241,7 +2429,7 @@ pub enum ExpressionNode {
     TernaryExpression(TernaryExpressionNode),
     #[kind(kind::UPDATE_EXPRESSION_POSTFIX, kind::UPDATE_EXPRESSION_PREFIX, kind::UPDATE_EXPRESSION)]
     UpdateExpression(UpdateExpressionNode),
-    #[kind(kind::DECIMAL_INTEGER_LITERAL_ARM1, kind::DECIMAL_INTEGER_LITERAL_ARM2, kind::HEX_INTEGER_LITERAL, kind::OCTAL_INTEGER_LITERAL, kind::BINARY_INTEGER_LITERAL, kind::DECIMAL_FLOATING_POINT_LITERAL, kind::HEX_FLOATING_POINT_LITERAL, kind::TRUE, kind::FALSE, kind::CHARACTER_LITERAL, kind::STRING_LITERAL_LINE, kind::STRING_LITERAL_TEXT_BLOCK, kind::NULL_LITERAL, kind::CLASS_LITERAL, kind::THIS, kind::QUALIFIED_THIS, kind::IDENTIFIER, kind::PARENTHESIZED_EXPRESSION, kind::OBJECT_CREATION_EXPRESSION, kind::FIELD_ACCESS, kind::ARRAY_ACCESS, kind::METHOD_INVOCATION, kind::METHOD_REFERENCE, kind::ARRAY_CREATION_EXPRESSION, kind::TEMPLATE_EXPRESSION, kind::PRIMARY_EXPRESSION, kind::_LITERAL)]
+    #[kind(kind::DECIMAL_INTEGER_LITERAL_ARM1, kind::DECIMAL_INTEGER_LITERAL_ARM2, kind::HEX_INTEGER_LITERAL, kind::OCTAL_INTEGER_LITERAL, kind::BINARY_INTEGER_LITERAL, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2, kind::HEX_FLOATING_POINT_LITERAL_ARM1, kind::HEX_FLOATING_POINT_LITERAL_ARM2, kind::TRUE, kind::FALSE, kind::CHARACTER_LITERAL, kind::STRING_LITERAL_LINE, kind::STRING_LITERAL_TEXT_BLOCK, kind::NULL_LITERAL, kind::CLASS_LITERAL, kind::THIS, kind::QUALIFIED_THIS, kind::IDENTIFIER, kind::PARENTHESIZED_EXPRESSION, kind::OBJECT_CREATION_EXPRESSION, kind::FIELD_ACCESS, kind::ARRAY_ACCESS, kind::METHOD_INVOCATION, kind::METHOD_REFERENCE, kind::ARRAY_CREATION_EXPRESSION, kind::TEMPLATE_EXPRESSION, kind::PRIMARY_EXPRESSION, kind::_LITERAL)]
     PrimaryExpression(PrimaryExpressionNode),
     #[kind(kind::UNARY_EXPRESSION)]
     UnaryExpression(UnaryExpressionNode),
@@ -2466,9 +2654,9 @@ pub enum PrimaryExpressionNode {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2, kind::DECIMAL_FLOATING_POINT_LITERAL, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3, kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4)]
     DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1, kind::HEX_FLOATING_POINT_LITERAL_ARM2, kind::HEX_FLOATING_POINT_LITERAL)]
     HexFloatingPointLiteral(HexFloatingPointLiteralNode),
     #[kind(kind::TRUE)]
     #[node(edged)]
@@ -2670,8 +2858,8 @@ fn primary_expression_node_to_any(t: PrimaryExpressionNode) -> AnyNode {
         PrimaryExpressionNode::HexIntegerLiteral(inner) => AnyNode::HexIntegerLiteral(inner),
         PrimaryExpressionNode::OctalIntegerLiteral(inner) => AnyNode::OctalIntegerLiteral(inner),
         PrimaryExpressionNode::BinaryIntegerLiteral(inner) => AnyNode::BinaryIntegerLiteral(inner),
-        PrimaryExpressionNode::DecimalFloatingPointLiteral(inner) => AnyNode::DecimalFloatingPointLiteral(inner),
-        PrimaryExpressionNode::HexFloatingPointLiteral(inner) => AnyNode::HexFloatingPointLiteral(inner),
+        PrimaryExpressionNode::DecimalFloatingPointLiteral(inner) => decimal_floating_point_literal_node_to_any(inner),
+        PrimaryExpressionNode::HexFloatingPointLiteral(inner) => hex_floating_point_literal_node_to_any(inner),
         PrimaryExpressionNode::True(edges) => AnyNode::True(edges),
         PrimaryExpressionNode::False(edges) => AnyNode::False(edges),
         PrimaryExpressionNode::CharacterLiteral(inner) => AnyNode::CharacterLiteral(inner),
@@ -3712,6 +3900,179 @@ impl ::sittir_core::render::Render for FormalParametersNodeRecord<'_> {
 
 }
 
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = DecimalFloatingPointLiteralArm3NodeRecord)]
+pub enum DecimalFloatingPointLiteralArm3Node {
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+}
+
+impl ::sittir_core::prepare::Prepare for DecimalFloatingPointLiteralArm3Node {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralArm3Node {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+fn decimal_floating_point_literal_arm3_node_to_any(t: DecimalFloatingPointLiteralArm3Node) -> AnyNode {
+    match t {
+        DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm1(inner) => AnyNode::DecimalFloatingPointLiteralArm3Arm1(inner),
+        DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm2(inner) => AnyNode::DecimalFloatingPointLiteralArm3Arm2(inner),
+    }
+}
+
+impl ::sittir_core::render::Render for DecimalFloatingPointLiteralArm3Node {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_decimal_floating_point_literal_arm3(self, w)
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralArm3NodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for DecimalFloatingPointLiteralArm3NodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_decimal_floating_point_literal_arm3_record(self, w)
+    }
+}
+
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = DecimalFloatingPointLiteralArm4NodeRecord)]
+pub enum DecimalFloatingPointLiteralArm4Node {
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for DecimalFloatingPointLiteralArm4Node {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            DecimalFloatingPointLiteralArm4Node::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            DecimalFloatingPointLiteralArm4Node::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            DecimalFloatingPointLiteralArm4Node::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            DecimalFloatingPointLiteralArm4Node::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralArm4Node {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+fn decimal_floating_point_literal_arm4_node_to_any(t: DecimalFloatingPointLiteralArm4Node) -> AnyNode {
+    match t {
+        DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm1(inner) => AnyNode::DecimalFloatingPointLiteralArm4Arm1(inner),
+        DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm2(inner) => AnyNode::DecimalFloatingPointLiteralArm4Arm2(inner),
+        DecimalFloatingPointLiteralArm4Node::Verbatim(inner) => AnyNode::Verbatim(inner),
+    }
+}
+
+impl ::sittir_core::render::Render for DecimalFloatingPointLiteralArm4Node {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_decimal_floating_point_literal_arm4(self, w)
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralArm4NodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for DecimalFloatingPointLiteralArm4NodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_decimal_floating_point_literal_arm4_record(self, w)
+    }
+}
+
+}
+
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ProgramToplevelStatementsNodeSlotRecord)]
@@ -4074,226 +4435,6 @@ impl ::sittir_core::render::Render for ProgramToplevelStatementsNodeSlotRecord<'
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = DecimalFloatingPointLiteralContentNodeSlotRecord)]
-pub enum DecimalFloatingPointLiteralContentNodeSlot {
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
-    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
-    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
-    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
-    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
-    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
-    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
-    #[node(verbatim)]
-    Verbatim(VerbatimNode),
-}
-
-impl ::sittir_core::prepare::Prepare for DecimalFloatingPointLiteralContentNodeSlot {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
-            DecimalFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.prepare(ctx),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
-            DecimalFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
-            DecimalFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
-            DecimalFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.source_coordinate(),
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralContentNodeSlot {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for DecimalFloatingPointLiteralContentNodeSlot {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlot::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralContentNodeSlotRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for DecimalFloatingPointLiteralContentNodeSlotRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            DecimalFloatingPointLiteralContentNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
-            DecimalFloatingPointLiteralContentNodeSlotRecord::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = HexFloatingPointLiteralContentNodeSlotRecord)]
-pub enum HexFloatingPointLiteralContentNodeSlot {
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
-    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
-    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
-    #[node(verbatim)]
-    Verbatim(VerbatimNode),
-}
-
-impl ::sittir_core::prepare::Prepare for HexFloatingPointLiteralContentNodeSlot {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
-            HexFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.prepare(ctx),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
-            HexFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
-            HexFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
-            HexFloatingPointLiteralContentNodeSlot::Verbatim(t) => t.source_coordinate(),
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::view::KindOf for HexFloatingPointLiteralContentNodeSlot {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for HexFloatingPointLiteralContentNodeSlot {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
-            HexFloatingPointLiteralContentNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
-            HexFloatingPointLiteralContentNodeSlot::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for HexFloatingPointLiteralContentNodeSlotRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for HexFloatingPointLiteralContentNodeSlotRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            HexFloatingPointLiteralContentNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
-            HexFloatingPointLiteralContentNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
-            HexFloatingPointLiteralContentNodeSlotRecord::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = MultilineStringLiteralArm1ContentNodeSlotRecord)]
 pub enum MultilineStringLiteralArm1ContentNodeSlot {
     #[kind(kind::ESCAPE_SEQUENCE_TEXT)]
@@ -4426,10 +4567,22 @@ pub enum CastExpressionValueNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -4484,8 +4637,14 @@ impl ::sittir_core::prepare::Prepare for CastExpressionValueNodeSlot {
             CastExpressionValueNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             CastExpressionValueNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             CastExpressionValueNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            CastExpressionValueNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            CastExpressionValueNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             CastExpressionValueNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             CastExpressionValueNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             CastExpressionValueNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -4515,8 +4674,14 @@ impl ::sittir_core::prepare::Prepare for CastExpressionValueNodeSlot {
             CastExpressionValueNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             CastExpressionValueNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             CastExpressionValueNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            CastExpressionValueNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            CastExpressionValueNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             CastExpressionValueNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             CastExpressionValueNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             CastExpressionValueNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -4546,8 +4711,14 @@ impl ::sittir_core::prepare::Prepare for CastExpressionValueNodeSlot {
             CastExpressionValueNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             CastExpressionValueNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             CastExpressionValueNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            CastExpressionValueNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            CastExpressionValueNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             CastExpressionValueNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             CastExpressionValueNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             CastExpressionValueNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -4577,8 +4748,14 @@ impl ::sittir_core::prepare::Prepare for CastExpressionValueNodeSlot {
             CastExpressionValueNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             CastExpressionValueNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             CastExpressionValueNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            CastExpressionValueNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            CastExpressionValueNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             CastExpressionValueNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             CastExpressionValueNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             CastExpressionValueNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -4617,8 +4794,14 @@ impl ::sittir_core::view::KindOf for CastExpressionValueNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -4638,7 +4821,7 @@ impl ::sittir_core::view::KindOf for CastExpressionValueNodeSlot {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4651,8 +4834,14 @@ impl ::sittir_core::render::Render for CastExpressionValueNodeSlot {
             CastExpressionValueNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             CastExpressionValueNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             CastExpressionValueNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            CastExpressionValueNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            CastExpressionValueNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             CastExpressionValueNodeSlot::CharacterLiteral(inner) => inner.render(w),
             CastExpressionValueNodeSlot::StringLiteralLine(inner) => inner.render(w),
             CastExpressionValueNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -4686,8 +4875,14 @@ impl ::sittir_core::view::KindOf for CastExpressionValueNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -4707,7 +4902,7 @@ impl ::sittir_core::view::KindOf for CastExpressionValueNodeSlotRecord<'_> {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4720,8 +4915,14 @@ impl ::sittir_core::render::Render for CastExpressionValueNodeSlotRecord<'_> {
             CastExpressionValueNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             CastExpressionValueNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             CastExpressionValueNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            CastExpressionValueNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            CastExpressionValueNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            CastExpressionValueNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             CastExpressionValueNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             CastExpressionValueNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             CastExpressionValueNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -5374,10 +5575,22 @@ pub enum LambdaExpressionBodyNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -5445,8 +5658,14 @@ impl ::sittir_core::prepare::Prepare for LambdaExpressionBodyNodeSlot {
             LambdaExpressionBodyNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             LambdaExpressionBodyNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             LambdaExpressionBodyNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             LambdaExpressionBodyNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             LambdaExpressionBodyNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             LambdaExpressionBodyNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -5486,8 +5705,14 @@ impl ::sittir_core::prepare::Prepare for LambdaExpressionBodyNodeSlot {
             LambdaExpressionBodyNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             LambdaExpressionBodyNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             LambdaExpressionBodyNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             LambdaExpressionBodyNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             LambdaExpressionBodyNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             LambdaExpressionBodyNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -5527,8 +5752,14 @@ impl ::sittir_core::prepare::Prepare for LambdaExpressionBodyNodeSlot {
             LambdaExpressionBodyNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             LambdaExpressionBodyNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             LambdaExpressionBodyNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             LambdaExpressionBodyNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             LambdaExpressionBodyNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             LambdaExpressionBodyNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -5568,8 +5799,14 @@ impl ::sittir_core::prepare::Prepare for LambdaExpressionBodyNodeSlot {
             LambdaExpressionBodyNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             LambdaExpressionBodyNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             LambdaExpressionBodyNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             LambdaExpressionBodyNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             LambdaExpressionBodyNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             LambdaExpressionBodyNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -5618,8 +5855,14 @@ impl ::sittir_core::view::KindOf for LambdaExpressionBodyNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -5642,7 +5885,7 @@ impl ::sittir_core::view::KindOf for LambdaExpressionBodyNodeSlot {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -5662,8 +5905,14 @@ impl ::sittir_core::render::Render for LambdaExpressionBodyNodeSlot {
             LambdaExpressionBodyNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlot::CharacterLiteral(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlot::StringLiteralLine(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -5707,8 +5956,14 @@ impl ::sittir_core::view::KindOf for LambdaExpressionBodyNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -5731,7 +5986,7 @@ impl ::sittir_core::view::KindOf for LambdaExpressionBodyNodeSlotRecord<'_> {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -5751,8 +6006,14 @@ impl ::sittir_core::render::Render for LambdaExpressionBodyNodeSlotRecord<'_> {
             LambdaExpressionBodyNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            LambdaExpressionBodyNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            LambdaExpressionBodyNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            LambdaExpressionBodyNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             LambdaExpressionBodyNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -6237,10 +6498,22 @@ pub enum FieldAccessObjectNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -6297,8 +6570,14 @@ impl ::sittir_core::prepare::Prepare for FieldAccessObjectNodeSlot {
             FieldAccessObjectNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             FieldAccessObjectNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             FieldAccessObjectNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            FieldAccessObjectNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             FieldAccessObjectNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             FieldAccessObjectNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             FieldAccessObjectNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -6329,8 +6608,14 @@ impl ::sittir_core::prepare::Prepare for FieldAccessObjectNodeSlot {
             FieldAccessObjectNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             FieldAccessObjectNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             FieldAccessObjectNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            FieldAccessObjectNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             FieldAccessObjectNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             FieldAccessObjectNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             FieldAccessObjectNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -6361,8 +6646,14 @@ impl ::sittir_core::prepare::Prepare for FieldAccessObjectNodeSlot {
             FieldAccessObjectNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             FieldAccessObjectNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             FieldAccessObjectNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            FieldAccessObjectNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             FieldAccessObjectNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             FieldAccessObjectNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             FieldAccessObjectNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -6393,8 +6684,14 @@ impl ::sittir_core::prepare::Prepare for FieldAccessObjectNodeSlot {
             FieldAccessObjectNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             FieldAccessObjectNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             FieldAccessObjectNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            FieldAccessObjectNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             FieldAccessObjectNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             FieldAccessObjectNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             FieldAccessObjectNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -6434,8 +6731,14 @@ impl ::sittir_core::view::KindOf for FieldAccessObjectNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -6456,7 +6759,7 @@ impl ::sittir_core::view::KindOf for FieldAccessObjectNodeSlot {
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
             Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -6469,8 +6772,14 @@ impl ::sittir_core::render::Render for FieldAccessObjectNodeSlot {
             FieldAccessObjectNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             FieldAccessObjectNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             FieldAccessObjectNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            FieldAccessObjectNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             FieldAccessObjectNodeSlot::CharacterLiteral(inner) => inner.render(w),
             FieldAccessObjectNodeSlot::StringLiteralLine(inner) => inner.render(w),
             FieldAccessObjectNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -6505,8 +6814,14 @@ impl ::sittir_core::view::KindOf for FieldAccessObjectNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -6527,7 +6842,7 @@ impl ::sittir_core::view::KindOf for FieldAccessObjectNodeSlotRecord<'_> {
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
             Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -6540,8 +6855,14 @@ impl ::sittir_core::render::Render for FieldAccessObjectNodeSlotRecord<'_> {
             FieldAccessObjectNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             FieldAccessObjectNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             FieldAccessObjectNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            FieldAccessObjectNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            FieldAccessObjectNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            FieldAccessObjectNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             FieldAccessObjectNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             FieldAccessObjectNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             FieldAccessObjectNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -6775,10 +7096,22 @@ pub enum MethodReferenceContentNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -6843,8 +7176,14 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             MethodReferenceContentNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             MethodReferenceContentNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            MethodReferenceContentNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             MethodReferenceContentNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             MethodReferenceContentNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             MethodReferenceContentNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -6882,8 +7221,14 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             MethodReferenceContentNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             MethodReferenceContentNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            MethodReferenceContentNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             MethodReferenceContentNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             MethodReferenceContentNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             MethodReferenceContentNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -6921,8 +7266,14 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             MethodReferenceContentNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             MethodReferenceContentNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            MethodReferenceContentNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             MethodReferenceContentNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             MethodReferenceContentNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             MethodReferenceContentNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -6960,8 +7311,14 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             MethodReferenceContentNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             MethodReferenceContentNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            MethodReferenceContentNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             MethodReferenceContentNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             MethodReferenceContentNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             MethodReferenceContentNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -7008,8 +7365,14 @@ impl ::sittir_core::view::KindOf for MethodReferenceContentNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -7030,7 +7393,7 @@ impl ::sittir_core::view::KindOf for MethodReferenceContentNodeSlot {
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
             Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -7050,8 +7413,14 @@ impl ::sittir_core::render::Render for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             MethodReferenceContentNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             MethodReferenceContentNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            MethodReferenceContentNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             MethodReferenceContentNodeSlot::CharacterLiteral(inner) => inner.render(w),
             MethodReferenceContentNodeSlot::StringLiteralLine(inner) => inner.render(w),
             MethodReferenceContentNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -7093,8 +7462,14 @@ impl ::sittir_core::view::KindOf for MethodReferenceContentNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -7115,7 +7490,7 @@ impl ::sittir_core::view::KindOf for MethodReferenceContentNodeSlotRecord<'_> {
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
             Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -7135,8 +7510,14 @@ impl ::sittir_core::render::Render for MethodReferenceContentNodeSlotRecord<'_> 
             MethodReferenceContentNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             MethodReferenceContentNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             MethodReferenceContentNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            MethodReferenceContentNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            MethodReferenceContentNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            MethodReferenceContentNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             MethodReferenceContentNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             MethodReferenceContentNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             MethodReferenceContentNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -8094,10 +8475,22 @@ pub enum AssertStatementContentNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -8164,8 +8557,14 @@ impl ::sittir_core::prepare::Prepare for AssertStatementContentNodeSlot {
             AssertStatementContentNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             AssertStatementContentNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             AssertStatementContentNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            AssertStatementContentNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            AssertStatementContentNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             AssertStatementContentNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             AssertStatementContentNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             AssertStatementContentNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -8205,8 +8604,14 @@ impl ::sittir_core::prepare::Prepare for AssertStatementContentNodeSlot {
             AssertStatementContentNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             AssertStatementContentNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             AssertStatementContentNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            AssertStatementContentNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            AssertStatementContentNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             AssertStatementContentNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             AssertStatementContentNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             AssertStatementContentNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -8246,8 +8651,14 @@ impl ::sittir_core::prepare::Prepare for AssertStatementContentNodeSlot {
             AssertStatementContentNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             AssertStatementContentNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             AssertStatementContentNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            AssertStatementContentNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            AssertStatementContentNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             AssertStatementContentNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             AssertStatementContentNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             AssertStatementContentNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -8287,8 +8698,14 @@ impl ::sittir_core::prepare::Prepare for AssertStatementContentNodeSlot {
             AssertStatementContentNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             AssertStatementContentNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             AssertStatementContentNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            AssertStatementContentNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            AssertStatementContentNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             AssertStatementContentNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             AssertStatementContentNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             AssertStatementContentNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -8337,8 +8754,14 @@ impl ::sittir_core::view::KindOf for AssertStatementContentNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -8360,7 +8783,7 @@ impl ::sittir_core::view::KindOf for AssertStatementContentNodeSlot {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -8381,8 +8804,14 @@ impl ::sittir_core::render::Render for AssertStatementContentNodeSlot {
             AssertStatementContentNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             AssertStatementContentNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             AssertStatementContentNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            AssertStatementContentNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            AssertStatementContentNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             AssertStatementContentNodeSlot::CharacterLiteral(inner) => inner.render(w),
             AssertStatementContentNodeSlot::StringLiteralLine(inner) => inner.render(w),
             AssertStatementContentNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -8426,8 +8855,14 @@ impl ::sittir_core::view::KindOf for AssertStatementContentNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -8449,7 +8884,7 @@ impl ::sittir_core::view::KindOf for AssertStatementContentNodeSlotRecord<'_> {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -8470,8 +8905,14 @@ impl ::sittir_core::render::Render for AssertStatementContentNodeSlotRecord<'_> 
             AssertStatementContentNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             AssertStatementContentNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             AssertStatementContentNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            AssertStatementContentNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            AssertStatementContentNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            AssertStatementContentNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             AssertStatementContentNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             AssertStatementContentNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             AssertStatementContentNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -8886,10 +9327,22 @@ pub enum AnnotationArgumentListContentNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -8963,8 +9416,14 @@ impl ::sittir_core::prepare::Prepare for AnnotationArgumentListContentNodeSlot {
             AnnotationArgumentListContentNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             AnnotationArgumentListContentNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             AnnotationArgumentListContentNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             AnnotationArgumentListContentNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             AnnotationArgumentListContentNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             AnnotationArgumentListContentNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -9007,8 +9466,14 @@ impl ::sittir_core::prepare::Prepare for AnnotationArgumentListContentNodeSlot {
             AnnotationArgumentListContentNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             AnnotationArgumentListContentNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             AnnotationArgumentListContentNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             AnnotationArgumentListContentNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             AnnotationArgumentListContentNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             AnnotationArgumentListContentNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -9051,8 +9516,14 @@ impl ::sittir_core::prepare::Prepare for AnnotationArgumentListContentNodeSlot {
             AnnotationArgumentListContentNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             AnnotationArgumentListContentNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             AnnotationArgumentListContentNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             AnnotationArgumentListContentNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             AnnotationArgumentListContentNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             AnnotationArgumentListContentNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -9095,8 +9566,14 @@ impl ::sittir_core::prepare::Prepare for AnnotationArgumentListContentNodeSlot {
             AnnotationArgumentListContentNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             AnnotationArgumentListContentNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             AnnotationArgumentListContentNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             AnnotationArgumentListContentNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             AnnotationArgumentListContentNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             AnnotationArgumentListContentNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -9148,8 +9625,14 @@ impl ::sittir_core::view::KindOf for AnnotationArgumentListContentNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -9175,7 +9658,7 @@ impl ::sittir_core::view::KindOf for AnnotationArgumentListContentNodeSlot {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9195,8 +9678,14 @@ impl ::sittir_core::render::Render for AnnotationArgumentListContentNodeSlot {
             AnnotationArgumentListContentNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlot::CharacterLiteral(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlot::StringLiteralLine(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -9243,8 +9732,14 @@ impl ::sittir_core::view::KindOf for AnnotationArgumentListContentNodeSlotRecord
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -9270,7 +9765,7 @@ impl ::sittir_core::view::KindOf for AnnotationArgumentListContentNodeSlotRecord
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9290,8 +9785,14 @@ impl ::sittir_core::render::Render for AnnotationArgumentListContentNodeSlotReco
             AnnotationArgumentListContentNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            AnnotationArgumentListContentNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            AnnotationArgumentListContentNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            AnnotationArgumentListContentNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             AnnotationArgumentListContentNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -9350,10 +9851,22 @@ pub enum ElementValuePairValueNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -9425,8 +9938,14 @@ impl ::sittir_core::prepare::Prepare for ElementValuePairValueNodeSlot {
             ElementValuePairValueNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             ElementValuePairValueNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             ElementValuePairValueNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            ElementValuePairValueNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             ElementValuePairValueNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             ElementValuePairValueNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             ElementValuePairValueNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -9468,8 +9987,14 @@ impl ::sittir_core::prepare::Prepare for ElementValuePairValueNodeSlot {
             ElementValuePairValueNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             ElementValuePairValueNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             ElementValuePairValueNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            ElementValuePairValueNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             ElementValuePairValueNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             ElementValuePairValueNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             ElementValuePairValueNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -9511,8 +10036,14 @@ impl ::sittir_core::prepare::Prepare for ElementValuePairValueNodeSlot {
             ElementValuePairValueNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             ElementValuePairValueNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             ElementValuePairValueNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            ElementValuePairValueNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             ElementValuePairValueNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             ElementValuePairValueNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             ElementValuePairValueNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -9554,8 +10085,14 @@ impl ::sittir_core::prepare::Prepare for ElementValuePairValueNodeSlot {
             ElementValuePairValueNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             ElementValuePairValueNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             ElementValuePairValueNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            ElementValuePairValueNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             ElementValuePairValueNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             ElementValuePairValueNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             ElementValuePairValueNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -9606,8 +10143,14 @@ impl ::sittir_core::view::KindOf for ElementValuePairValueNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -9632,7 +10175,7 @@ impl ::sittir_core::view::KindOf for ElementValuePairValueNodeSlot {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9652,8 +10195,14 @@ impl ::sittir_core::render::Render for ElementValuePairValueNodeSlot {
             ElementValuePairValueNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             ElementValuePairValueNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             ElementValuePairValueNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            ElementValuePairValueNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             ElementValuePairValueNodeSlot::CharacterLiteral(inner) => inner.render(w),
             ElementValuePairValueNodeSlot::StringLiteralLine(inner) => inner.render(w),
             ElementValuePairValueNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -9699,8 +10248,14 @@ impl ::sittir_core::view::KindOf for ElementValuePairValueNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -9725,7 +10280,7 @@ impl ::sittir_core::view::KindOf for ElementValuePairValueNodeSlotRecord<'_> {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9745,8 +10300,14 @@ impl ::sittir_core::render::Render for ElementValuePairValueNodeSlotRecord<'_> {
             ElementValuePairValueNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             ElementValuePairValueNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             ElementValuePairValueNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            ElementValuePairValueNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            ElementValuePairValueNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            ElementValuePairValueNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             ElementValuePairValueNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             ElementValuePairValueNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             ElementValuePairValueNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -10844,10 +11405,22 @@ pub enum VariableDeclaratorValueNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -10915,8 +11488,14 @@ impl ::sittir_core::prepare::Prepare for VariableDeclaratorValueNodeSlot {
             VariableDeclaratorValueNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             VariableDeclaratorValueNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             VariableDeclaratorValueNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             VariableDeclaratorValueNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             VariableDeclaratorValueNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             VariableDeclaratorValueNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -10956,8 +11535,14 @@ impl ::sittir_core::prepare::Prepare for VariableDeclaratorValueNodeSlot {
             VariableDeclaratorValueNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             VariableDeclaratorValueNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             VariableDeclaratorValueNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             VariableDeclaratorValueNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             VariableDeclaratorValueNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             VariableDeclaratorValueNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -10997,8 +11582,14 @@ impl ::sittir_core::prepare::Prepare for VariableDeclaratorValueNodeSlot {
             VariableDeclaratorValueNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             VariableDeclaratorValueNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             VariableDeclaratorValueNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             VariableDeclaratorValueNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             VariableDeclaratorValueNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             VariableDeclaratorValueNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -11038,8 +11629,14 @@ impl ::sittir_core::prepare::Prepare for VariableDeclaratorValueNodeSlot {
             VariableDeclaratorValueNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             VariableDeclaratorValueNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             VariableDeclaratorValueNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             VariableDeclaratorValueNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             VariableDeclaratorValueNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             VariableDeclaratorValueNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -11088,8 +11685,14 @@ impl ::sittir_core::view::KindOf for VariableDeclaratorValueNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -11112,7 +11715,7 @@ impl ::sittir_core::view::KindOf for VariableDeclaratorValueNodeSlot {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -11132,8 +11735,14 @@ impl ::sittir_core::render::Render for VariableDeclaratorValueNodeSlot {
             VariableDeclaratorValueNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlot::CharacterLiteral(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlot::StringLiteralLine(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -11177,8 +11786,14 @@ impl ::sittir_core::view::KindOf for VariableDeclaratorValueNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -11201,7 +11816,7 @@ impl ::sittir_core::view::KindOf for VariableDeclaratorValueNodeSlotRecord<'_> {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -11221,8 +11836,14 @@ impl ::sittir_core::render::Render for VariableDeclaratorValueNodeSlotRecord<'_>
             VariableDeclaratorValueNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            VariableDeclaratorValueNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            VariableDeclaratorValueNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            VariableDeclaratorValueNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             VariableDeclaratorValueNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -11611,10 +12232,22 @@ pub enum SwitchLabelArmContentNodeSlot {
     OctalIntegerLiteral(OctalIntegerLiteralNode),
     #[kind(kind::BINARY_INTEGER_LITERAL)]
     BinaryIntegerLiteral(BinaryIntegerLiteralNode),
-    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL)]
-    DecimalFloatingPointLiteral(DecimalFloatingPointLiteralNode),
-    #[kind(kind::HEX_FLOATING_POINT_LITERAL)]
-    HexFloatingPointLiteral(HexFloatingPointLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
     #[kind(kind::CHARACTER_LITERAL)]
     CharacterLiteral(CharacterLiteralNode),
     #[kind(kind::STRING_LITERAL_LINE)]
@@ -11681,8 +12314,14 @@ impl ::sittir_core::prepare::Prepare for SwitchLabelArmContentNodeSlot {
             SwitchLabelArmContentNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
             SwitchLabelArmContentNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
             SwitchLabelArmContentNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
-            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteral(t) => t.prepare(ctx),
-            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteral(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
             SwitchLabelArmContentNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
             SwitchLabelArmContentNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
             SwitchLabelArmContentNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
@@ -11722,8 +12361,14 @@ impl ::sittir_core::prepare::Prepare for SwitchLabelArmContentNodeSlot {
             SwitchLabelArmContentNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
             SwitchLabelArmContentNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
             SwitchLabelArmContentNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
-            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteral(t) => t.gap_edges(),
-            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteral(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
             SwitchLabelArmContentNodeSlot::CharacterLiteral(t) => t.gap_edges(),
             SwitchLabelArmContentNodeSlot::StringLiteralLine(t) => t.gap_edges(),
             SwitchLabelArmContentNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
@@ -11763,8 +12408,14 @@ impl ::sittir_core::prepare::Prepare for SwitchLabelArmContentNodeSlot {
             SwitchLabelArmContentNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
             SwitchLabelArmContentNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
             SwitchLabelArmContentNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
-            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteral(t) => t.snapshot_edge(),
-            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteral(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
             SwitchLabelArmContentNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
             SwitchLabelArmContentNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
             SwitchLabelArmContentNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
@@ -11804,8 +12455,14 @@ impl ::sittir_core::prepare::Prepare for SwitchLabelArmContentNodeSlot {
             SwitchLabelArmContentNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
             SwitchLabelArmContentNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
             SwitchLabelArmContentNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
-            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteral(t) => t.source_coordinate(),
-            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteral(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
             SwitchLabelArmContentNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
             SwitchLabelArmContentNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
             SwitchLabelArmContentNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
@@ -11854,8 +12511,14 @@ impl ::sittir_core::view::KindOf for SwitchLabelArmContentNodeSlot {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -11877,7 +12540,7 @@ impl ::sittir_core::view::KindOf for SwitchLabelArmContentNodeSlot {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -11898,8 +12561,14 @@ impl ::sittir_core::render::Render for SwitchLabelArmContentNodeSlot {
             SwitchLabelArmContentNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
-            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteral(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlot::CharacterLiteral(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlot::StringLiteralLine(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
@@ -11943,8 +12612,14 @@ impl ::sittir_core::view::KindOf for SwitchLabelArmContentNodeSlotRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
@@ -11966,7 +12641,7 @@ impl ::sittir_core::view::KindOf for SwitchLabelArmContentNodeSlotRecord<'_> {
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -11987,8 +12662,14 @@ impl ::sittir_core::render::Render for SwitchLabelArmContentNodeSlotRecord<'_> {
             SwitchLabelArmContentNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
-            SwitchLabelArmContentNodeSlotRecord::DecimalFloatingPointLiteral(inner) => inner.render(w),
-            SwitchLabelArmContentNodeSlotRecord::HexFloatingPointLiteral(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            SwitchLabelArmContentNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
             SwitchLabelArmContentNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
@@ -12694,154 +13375,6 @@ impl ::sittir_core::prepare::Prepare for BinaryIntegerLiteralNode {
 fn prepare_binary_integer_literal<N: BinaryIntegerLiteralPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DECIMAL_FLOATING_POINT_LITERAL, words = 3, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = DecimalFloatingPointLiteralFields, prepare = DecimalFloatingPointLiteralPrepare, view = DecimalFloatingPointLiteralNodeRecord, prepare_fn = prepare_decimal_floating_point_literal)]
-pub struct DecimalFloatingPointLiteralNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_content")]
-    #[slot(word = 2, width = 1, forms = 1, built = 2)]
-    pub content: ::sittir_core::SlotValue<DecimalFloatingPointLiteralContentNodeSlot>,
-}
-
-impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(163)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for DecimalFloatingPointLiteralNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(163) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for DecimalFloatingPointLiteralNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(163)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_decimal_floating_point_literal(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(163)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for DecimalFloatingPointLiteralNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(DecimalFloatingPointLiteralFields::layout(self), Some(::sittir_core::types::KindId(163)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_decimal_floating_point_literal(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for DecimalFloatingPointLiteralNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_decimal_floating_point_literal(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_decimal_floating_point_literal<N: DecimalFloatingPointLiteralPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::HEX_FLOATING_POINT_LITERAL, words = 3, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = HexFloatingPointLiteralFields, prepare = HexFloatingPointLiteralPrepare, view = HexFloatingPointLiteralNodeRecord, prepare_fn = prepare_hex_floating_point_literal)]
-pub struct HexFloatingPointLiteralNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_content")]
-    #[slot(word = 2, width = 1, forms = 1, built = 2)]
-    pub content: ::sittir_core::SlotValue<HexFloatingPointLiteralContentNodeSlot>,
-}
-
-impl ::sittir_core::view::KindOf for HexFloatingPointLiteralNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(164)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for HexFloatingPointLiteralNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(164) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for HexFloatingPointLiteralNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(164)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_hex_floating_point_literal(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for HexFloatingPointLiteralNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(164)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for HexFloatingPointLiteralNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(HexFloatingPointLiteralFields::layout(self), Some(::sittir_core::types::KindId(164)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_hex_floating_point_literal(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for HexFloatingPointLiteralNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_hex_floating_point_literal(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_hex_floating_point_literal<N: HexFloatingPointLiteralPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     Ok(())
 }
 
@@ -16546,7 +17079,7 @@ fn prepare_labeled_statement<N: LabeledStatementPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ASSERT_STATEMENT, layout = [kind::ASSERT_KEYWORD, kind::SEMI], words = 3, built_words = 3, order = [content], edges = ([guarded(content, kind::ASSERT_KEYWORD, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(163), ::sittir_core::types::KindId(164), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]), slot(content)], [guarded(content, kind::SEMI, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(163), ::sittir_core::types::KindId(164), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]), slot(content)]), fields = AssertStatementFields, prepare = AssertStatementPrepare, view = AssertStatementNodeRecord, prepare_fn = prepare_assert_statement, seat_through = content)]
+#[node(kind = kind::ASSERT_STATEMENT, layout = [kind::ASSERT_KEYWORD, kind::SEMI], words = 3, built_words = 3, order = [content], edges = ([guarded(content, kind::ASSERT_KEYWORD, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(122), ::sittir_core::types::KindId(123), ::sittir_core::types::KindId(124), ::sittir_core::types::KindId(125), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128), ::sittir_core::types::KindId(129), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]), slot(content)], [guarded(content, kind::SEMI, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(122), ::sittir_core::types::KindId(123), ::sittir_core::types::KindId(124), ::sittir_core::types::KindId(125), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128), ::sittir_core::types::KindId(129), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]), slot(content)]), fields = AssertStatementFields, prepare = AssertStatementPrepare, view = AssertStatementNodeRecord, prepare_fn = prepare_assert_statement, seat_through = content)]
 pub struct AssertStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23989,7 +24522,7 @@ fn prepare_hex_floating_point_literal_arm1<N: HexFloatingPointLiteralArm1Prepare
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::HEX_FLOATING_POINT_LITERAL_ARM2, interior = "^(?<prefix>0x|0X)(?<content>(?:[A-Fa-f0-9]+)?)\\.(?<content3>[A-Fa-f0-9]+(?:(?:[pP])(?:(?:-|\\+))?(?:0|(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?)(?:(?:[fFdD]))?)?)$", words = 10, built_words = 6, fields = HexFloatingPointLiteralArm2Fields, prepare = HexFloatingPointLiteralArm2Prepare, view = HexFloatingPointLiteralArm2NodeRecord, prepare_fn = prepare_hex_floating_point_literal_arm2)]
+#[node(kind = kind::HEX_FLOATING_POINT_LITERAL_ARM2, interior = "^(?<prefix>0x|0X)(?<content>(?:[A-Fa-f0-9]+)?)\\.(?<content3>[A-Fa-f0-9]+(?:[pP])(?:(?:-|\\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$", words = 10, built_words = 6, fields = HexFloatingPointLiteralArm2Fields, prepare = HexFloatingPointLiteralArm2Prepare, view = HexFloatingPointLiteralArm2NodeRecord, prepare_fn = prepare_hex_floating_point_literal_arm2)]
 pub struct HexFloatingPointLiteralArm2Node {
     #[wire(key = "$_layout")]
     #[layout]
@@ -31682,7 +32215,7 @@ impl ::sittir_core::prepare::SeatTarget for CastExpressionValueNodeSlot {
             Self::ArrayCreationExpression(t) => t.seat_target(table, ctx),
             Self::TemplateExpression(t) => t.seat_target(table, ctx),
             Self::LambdaExpression(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -31741,7 +32274,7 @@ impl ::sittir_core::prepare::SeatTarget for LambdaExpressionBodyNodeSlot {
             Self::UnaryExpression(t) => t.seat_target(table, ctx),
             Self::SwitchExpression(t) => t.seat_target(table, ctx),
             Self::Block(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -31795,7 +32328,7 @@ impl ::sittir_core::prepare::SeatTarget for FieldAccessObjectNodeSlot {
             Self::MethodReference(t) => t.seat_target(table, ctx),
             Self::ArrayCreationExpression(t) => t.seat_target(table, ctx),
             Self::TemplateExpression(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::QualifiedSuper { .. } | Self::Super { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::QualifiedSuper { .. } | Self::Super { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -31824,7 +32357,7 @@ impl ::sittir_core::prepare::SeatTarget for MethodReferenceContentNodeSlot {
             Self::MethodReference(t) => t.seat_target(table, ctx),
             Self::ArrayCreationExpression(t) => t.seat_target(table, ctx),
             Self::TemplateExpression(t) => t.seat_target(table, ctx),
-            Self::IntegralType { .. } | Self::FloatingPointType { .. } | Self::Identifier { .. } | Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::QualifiedSuper { .. } | Self::Super { .. } | Self::Verbatim { .. } => None,
+            Self::IntegralType { .. } | Self::FloatingPointType { .. } | Self::Identifier { .. } | Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::QualifiedSuper { .. } | Self::Super { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -31949,7 +32482,7 @@ impl ::sittir_core::prepare::SeatTarget for AssertStatementContentNodeSlot {
             Self::TemplateExpression(t) => t.seat_target(table, ctx),
             Self::UnaryExpression(t) => t.seat_target(table, ctx),
             Self::SwitchExpression(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32014,7 +32547,7 @@ impl ::sittir_core::prepare::SeatTarget for AnnotationArgumentListContentNodeSlo
             Self::MarkerAnnotation(t) => t.seat_target(table, ctx),
             Self::Annotation(t) => t.seat_target(table, ctx),
             Self::ElementValuePair(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32050,7 +32583,7 @@ impl ::sittir_core::prepare::SeatTarget for ElementValuePairValueNodeSlot {
             Self::ElementValueArrayInitializer(t) => t.seat_target(table, ctx),
             Self::MarkerAnnotation(t) => t.seat_target(table, ctx),
             Self::Annotation(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32170,7 +32703,7 @@ impl ::sittir_core::prepare::SeatTarget for VariableDeclaratorValueNodeSlot {
             Self::UnaryExpression(t) => t.seat_target(table, ctx),
             Self::SwitchExpression(t) => t.seat_target(table, ctx),
             Self::ArrayInitializer(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32241,7 +32774,7 @@ impl ::sittir_core::prepare::SeatTarget for SwitchLabelArmContentNodeSlot {
             Self::TemplateExpression(t) => t.seat_target(table, ctx),
             Self::UnaryExpression(t) => t.seat_target(table, ctx),
             Self::SwitchExpression(t) => t.seat_target(table, ctx),
-            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::CastExpression { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32357,7 +32890,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::TryStatementFinally(t) => t.seat_target(table, ctx),
             Self::UpdateExpressionPostfix(t) => t.seat_target(table, ctx),
             Self::UpdateExpressionPrefix(t) => t.seat_target(table, ctx),
-            Self::Program { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::StringFragment { .. } | Self::MultilineStringFragment { .. } | Self::StringInterpolation { .. } | Self::MultilineStringLiteralArm1 { .. } | Self::EscapeSequenceText { .. } | Self::CastExpression { .. } | Self::InferredParameters { .. } | Self::ArgumentList { .. } | Self::TypeArguments { .. } | Self::SwitchBlock { .. } | Self::RecordPatternBody { .. } | Self::Guard { .. } | Self::CatchFormalParameter { .. } | Self::CatchType { .. } | Self::FinallyClause { .. } | Self::ResourceSpecification { .. } | Self::AnnotationArgumentList { .. } | Self::ModuleBody { .. } | Self::RequiresModifier { .. } | Self::Asterisk { .. } | Self::EnumBody { .. } | Self::EnumBodyDeclarations { .. } | Self::Modifiers { .. } | Self::TypeParameters { .. } | Self::TypeBound { .. } | Self::Superclass { .. } | Self::SuperInterfaces { .. } | Self::TypeList { .. } | Self::Permits { .. } | Self::ClassBody { .. } | Self::ConstructorBody { .. } | Self::ExplicitConstructorInvocation { .. } | Self::AnnotationTypeBody { .. } | Self::ExtendsInterfaces { .. } | Self::InterfaceBody { .. } | Self::IntegralType { .. } | Self::FloatingPointType { .. } | Self::ReceiverParameter { .. } | Self::Throws { .. } | Self::Identifier { .. } | Self::LineComment { .. } | Self::BlockComment { .. } | Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::ArrayCreationExpressionArm1 { .. } | Self::ArrayCreationExpressionArm2 { .. } | Self::Resources { .. } | Self::ElementValues { .. } | Self::EnumConstants { .. } | Self::ExplicitConstructorInvocationArm1 { .. } | Self::ExplicitConstructorInvocationArm2 { .. } | Self::VariableInitializers { .. } | Self::CastExpressionArm { .. } | Self::MethodInvocationArm { .. } | Self::WildcardBoundsArm { .. } | Self::ForStatementArm { .. } | Self::QualifiedSuper { .. } | Self::TextBlockWhiteSpace { .. } | Self::FormalParametersReceiver { .. } | Self::FormalParametersList { .. } | Self::UnderscorePattern { .. } | Self::VoidType { .. } | Self::Super { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::BslashLbrace { .. } | Self::Rbrace { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::Eq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::GtGtGtEq { .. } | Self::Gt { .. } | Self::Lt { .. } | Self::GtEq { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Star { .. } | Self::Slash { .. } | Self::Amp { .. } | Self::Pipe { .. } | Self::Caret { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::GtGtGt { .. } | Self::InstanceofKeyword { .. } | Self::DashGt { .. } | Self::Qmark { .. } | Self::Colon { .. } | Self::Bang { .. } | Self::Tilde { .. } | Self::NewKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Dot { .. } | Self::ClassKeyword { .. } | Self::ColonColon { .. } | Self::ExtendsKeyword { .. } | Self::SwitchKeyword { .. } | Self::Lbrace { .. } | Self::DefaultKeyword { .. } | Self::FinalKeyword { .. } | Self::WhenKeyword { .. } | Self::Semi { .. } | Self::AssertKeyword { .. } | Self::DoKeyword { .. } | Self::WhileKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::ReturnKeyword { .. } | Self::YieldKeyword { .. } | Self::SynchronizedKeyword { .. } | Self::ThrowKeyword { .. } | Self::CatchKeyword { .. } | Self::FinallyKeyword { .. } | Self::TryKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::At { .. } | Self::OpenKeyword { .. } | Self::ModuleKeyword { .. } | Self::RequiresKeyword { .. } | Self::TransitiveKeyword { .. } | Self::StaticKeyword { .. } | Self::ExportsKeyword { .. } | Self::ToKeyword { .. } | Self::OpensKeyword { .. } | Self::UsesKeyword { .. } | Self::ProvidesKeyword { .. } | Self::WithKeyword { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::EnumKeyword { .. } | Self::PublicKeyword { .. } | Self::ProtectedKeyword { .. } | Self::PrivateKeyword { .. } | Self::AbstractKeyword { .. } | Self::StrictfpKeyword { .. } | Self::NativeKeyword { .. } | Self::TransientKeyword { .. } | Self::VolatileKeyword { .. } | Self::SealedKeyword { .. } | Self::NonDashsealed { .. } | Self::ImplementsKeyword { .. } | Self::PermitsKeyword { .. } | Self::RecordKeyword { .. } | Self::Atinterface { .. } | Self::InterfaceKeyword { .. } | Self::ByteKeyword { .. } | Self::ShortKeyword { .. } | Self::IntKeyword { .. } | Self::LongKeyword { .. } | Self::CharKeyword { .. } | Self::FloatKeyword { .. } | Self::DoubleKeyword { .. } | Self::DotDotDot { .. } | Self::ThrowsKeyword { .. } | Self::CaseKeyword { .. } | Self::Comma { .. } | Self::Dquote { .. } | Self::DquoteDquoteDquote { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::Verbatim { .. } => None,
+            Self::Program { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::CharacterLiteral { .. } | Self::StringFragment { .. } | Self::MultilineStringFragment { .. } | Self::StringInterpolation { .. } | Self::MultilineStringLiteralArm1 { .. } | Self::EscapeSequenceText { .. } | Self::CastExpression { .. } | Self::InferredParameters { .. } | Self::ArgumentList { .. } | Self::TypeArguments { .. } | Self::SwitchBlock { .. } | Self::RecordPatternBody { .. } | Self::Guard { .. } | Self::CatchFormalParameter { .. } | Self::CatchType { .. } | Self::FinallyClause { .. } | Self::ResourceSpecification { .. } | Self::AnnotationArgumentList { .. } | Self::ModuleBody { .. } | Self::RequiresModifier { .. } | Self::Asterisk { .. } | Self::EnumBody { .. } | Self::EnumBodyDeclarations { .. } | Self::Modifiers { .. } | Self::TypeParameters { .. } | Self::TypeBound { .. } | Self::Superclass { .. } | Self::SuperInterfaces { .. } | Self::TypeList { .. } | Self::Permits { .. } | Self::ClassBody { .. } | Self::ConstructorBody { .. } | Self::ExplicitConstructorInvocation { .. } | Self::AnnotationTypeBody { .. } | Self::ExtendsInterfaces { .. } | Self::InterfaceBody { .. } | Self::IntegralType { .. } | Self::FloatingPointType { .. } | Self::ReceiverParameter { .. } | Self::Throws { .. } | Self::Identifier { .. } | Self::LineComment { .. } | Self::BlockComment { .. } | Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::ArrayCreationExpressionArm1 { .. } | Self::ArrayCreationExpressionArm2 { .. } | Self::Resources { .. } | Self::ElementValues { .. } | Self::EnumConstants { .. } | Self::ExplicitConstructorInvocationArm1 { .. } | Self::ExplicitConstructorInvocationArm2 { .. } | Self::VariableInitializers { .. } | Self::CastExpressionArm { .. } | Self::MethodInvocationArm { .. } | Self::WildcardBoundsArm { .. } | Self::ForStatementArm { .. } | Self::QualifiedSuper { .. } | Self::TextBlockWhiteSpace { .. } | Self::FormalParametersReceiver { .. } | Self::FormalParametersList { .. } | Self::UnderscorePattern { .. } | Self::VoidType { .. } | Self::Super { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::BslashLbrace { .. } | Self::Rbrace { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::Eq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::GtGtGtEq { .. } | Self::Gt { .. } | Self::Lt { .. } | Self::GtEq { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Star { .. } | Self::Slash { .. } | Self::Amp { .. } | Self::Pipe { .. } | Self::Caret { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::GtGtGt { .. } | Self::InstanceofKeyword { .. } | Self::DashGt { .. } | Self::Qmark { .. } | Self::Colon { .. } | Self::Bang { .. } | Self::Tilde { .. } | Self::NewKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Dot { .. } | Self::ClassKeyword { .. } | Self::ColonColon { .. } | Self::ExtendsKeyword { .. } | Self::SwitchKeyword { .. } | Self::Lbrace { .. } | Self::DefaultKeyword { .. } | Self::FinalKeyword { .. } | Self::WhenKeyword { .. } | Self::Semi { .. } | Self::AssertKeyword { .. } | Self::DoKeyword { .. } | Self::WhileKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::ReturnKeyword { .. } | Self::YieldKeyword { .. } | Self::SynchronizedKeyword { .. } | Self::ThrowKeyword { .. } | Self::CatchKeyword { .. } | Self::FinallyKeyword { .. } | Self::TryKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::At { .. } | Self::OpenKeyword { .. } | Self::ModuleKeyword { .. } | Self::RequiresKeyword { .. } | Self::TransitiveKeyword { .. } | Self::StaticKeyword { .. } | Self::ExportsKeyword { .. } | Self::ToKeyword { .. } | Self::OpensKeyword { .. } | Self::UsesKeyword { .. } | Self::ProvidesKeyword { .. } | Self::WithKeyword { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::EnumKeyword { .. } | Self::PublicKeyword { .. } | Self::ProtectedKeyword { .. } | Self::PrivateKeyword { .. } | Self::AbstractKeyword { .. } | Self::StrictfpKeyword { .. } | Self::NativeKeyword { .. } | Self::TransientKeyword { .. } | Self::VolatileKeyword { .. } | Self::SealedKeyword { .. } | Self::NonDashsealed { .. } | Self::ImplementsKeyword { .. } | Self::PermitsKeyword { .. } | Self::RecordKeyword { .. } | Self::Atinterface { .. } | Self::InterfaceKeyword { .. } | Self::ByteKeyword { .. } | Self::ShortKeyword { .. } | Self::IntKeyword { .. } | Self::LongKeyword { .. } | Self::CharKeyword { .. } | Self::FloatKeyword { .. } | Self::DoubleKeyword { .. } | Self::DotDotDot { .. } | Self::ThrowsKeyword { .. } | Self::CaseKeyword { .. } | Self::Comma { .. } | Self::Dquote { .. } | Self::DquoteDquoteDquote { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32415,18 +32948,6 @@ fn render_binary_integer_literal<N: BinaryIntegerLiteralFields + ?Sized>(node: &
         w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_suffix", ::sittir_core::types::ItemIndex(0), w, |w| suffix.render(w))?;
     }
-    Ok(())
-}
-
-fn render_decimal_floating_point_literal<N: DecimalFloatingPointLiteralFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let content = node.content();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    Ok(())
-}
-
-fn render_hex_floating_point_literal<N: HexFloatingPointLiteralFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let content = node.content();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     Ok(())
 }
 
@@ -33134,13 +33655,13 @@ fn render_labeled_statement<N: LabeledStatementFields + ?Sized>(node: &N, w: &mu
 
 fn render_assert_statement<N: AssertStatementFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
-    if content.kind_in(&*w, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(163), ::sittir_core::types::KindId(164), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]) {
+    if content.kind_in(&*w, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(122), ::sittir_core::types::KindId(123), ::sittir_core::types::KindId(124), ::sittir_core::types::KindId(125), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128), ::sittir_core::types::KindId(129), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]) {
         w.text("assert")?;
         w.site_at(options::SITE_ASSERT_STATEMENT_ASSERT_KEYWORD_AFTER);
     }
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    if content.kind_in(&*w, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(163), ::sittir_core::types::KindId(164), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]) {
+    if content.kind_in(&*w, &[::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(3), ::sittir_core::types::KindId(4), ::sittir_core::types::KindId(5), ::sittir_core::types::KindId(6), ::sittir_core::types::KindId(7), ::sittir_core::types::KindId(16), ::sittir_core::types::KindId(115), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(122), ::sittir_core::types::KindId(123), ::sittir_core::types::KindId(124), ::sittir_core::types::KindId(125), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128), ::sittir_core::types::KindId(129), ::sittir_core::types::KindId(172), ::sittir_core::types::KindId(173), ::sittir_core::types::KindId(174), ::sittir_core::types::KindId(175), ::sittir_core::types::KindId(176), ::sittir_core::types::KindId(177), ::sittir_core::types::KindId(179), ::sittir_core::types::KindId(180), ::sittir_core::types::KindId(183), ::sittir_core::types::KindId(185), ::sittir_core::types::KindId(186), ::sittir_core::types::KindId(187), ::sittir_core::types::KindId(189), ::sittir_core::types::KindId(190), ::sittir_core::types::KindId(191), ::sittir_core::types::KindId(192), ::sittir_core::types::KindId(194), ::sittir_core::types::KindId(199), ::sittir_core::types::KindId(327), ::sittir_core::types::KindId(330), ::sittir_core::types::KindId(331), ::sittir_core::types::KindId(334), ::sittir_core::types::KindId(335)]) {
         w.site_at(options::SITE_ASSERT_STATEMENT_SEMI_BEFORE);
         w.text(";")?;
     }
@@ -35797,6 +36318,48 @@ fn render_decimal_integer_literal_record(t: &DecimalIntegerLiteralNodeRecord<'_>
 
 }
 
+fn render_decimal_floating_point_literal(t: &DecimalFloatingPointLiteralNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm3(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm4(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNode::Verbatim(inner) => inner.render(w),
+    }
+}
+
+::sittir_core::records_codec! {
+fn render_decimal_floating_point_literal_record(t: &DecimalFloatingPointLiteralNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        DecimalFloatingPointLiteralNodeRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNodeRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNodeRecord::DecimalFloatingPointLiteralArm3(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNodeRecord::DecimalFloatingPointLiteralArm4(inner) => inner.render(w),
+        DecimalFloatingPointLiteralNodeRecord::Verbatim(inner) => inner.render(w),
+    }
+}
+
+}
+
+fn render_hex_floating_point_literal(t: &HexFloatingPointLiteralNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        HexFloatingPointLiteralNode::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+        HexFloatingPointLiteralNode::HexFloatingPointLiteralArm2(inner) => inner.render(w),
+        HexFloatingPointLiteralNode::Verbatim(inner) => inner.render(w),
+    }
+}
+
+::sittir_core::records_codec! {
+fn render_hex_floating_point_literal_record(t: &HexFloatingPointLiteralNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        HexFloatingPointLiteralNodeRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+        HexFloatingPointLiteralNodeRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
+        HexFloatingPointLiteralNodeRecord::Verbatim(inner) => inner.render(w),
+    }
+}
+
+}
+
 fn render_string_literal(t: &StringLiteralNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         StringLiteralNode::StringLiteralLine(inner) => inner.render(w),
@@ -36145,6 +36708,42 @@ fn render_formal_parameters_record(t: &FormalParametersNodeRecord<'_>, w: &mut d
 
 }
 
+fn render_decimal_floating_point_literal_arm3(t: &DecimalFloatingPointLiteralArm3Node, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+        DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+    }
+}
+
+::sittir_core::records_codec! {
+fn render_decimal_floating_point_literal_arm3_record(t: &DecimalFloatingPointLiteralArm3NodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        DecimalFloatingPointLiteralArm3NodeRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+        DecimalFloatingPointLiteralArm3NodeRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+    }
+}
+
+}
+
+fn render_decimal_floating_point_literal_arm4(t: &DecimalFloatingPointLiteralArm4Node, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+        DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+        DecimalFloatingPointLiteralArm4Node::Verbatim(inner) => inner.render(w),
+    }
+}
+
+::sittir_core::records_codec! {
+fn render_decimal_floating_point_literal_arm4_record(t: &DecimalFloatingPointLiteralArm4NodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        DecimalFloatingPointLiteralArm4NodeRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+        DecimalFloatingPointLiteralArm4NodeRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+        DecimalFloatingPointLiteralArm4NodeRecord::Verbatim(inner) => inner.render(w),
+    }
+}
+
+}
+
 /// Word-class table derived from this grammar's Link-pinned word pattern.
 static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core::spacing::WordMatcher::new(
     [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false],
@@ -36247,8 +36846,6 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringFragment(inner) => inner.kind_in(kinds),
             Self::MultilineStringFragment(inner) => inner.kind_in(kinds),
@@ -36559,8 +37156,6 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::HexIntegerLiteral(t) => t.render(w),
             AnyNode::OctalIntegerLiteral(t) => t.render(w),
             AnyNode::BinaryIntegerLiteral(t) => t.render(w),
-            AnyNode::DecimalFloatingPointLiteral(t) => t.render(w),
-            AnyNode::HexFloatingPointLiteral(t) => t.render(w),
             AnyNode::CharacterLiteral(t) => t.render(w),
             AnyNode::StringFragment(t) => t.render(w),
             AnyNode::MultilineStringFragment(t) => t.render(w),
@@ -36872,8 +37467,6 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
             Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
-            Self::DecimalFloatingPointLiteral(inner) => inner.kind_in(kinds),
-            Self::HexFloatingPointLiteral(inner) => inner.kind_in(kinds),
             Self::CharacterLiteral(inner) => inner.kind_in(kinds),
             Self::StringFragment(inner) => inner.kind_in(kinds),
             Self::MultilineStringFragment(inner) => inner.kind_in(kinds),
@@ -37184,8 +37777,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::HexIntegerLiteral(t) => t.render(w),
             AnyNodeRecord::OctalIntegerLiteral(t) => t.render(w),
             AnyNodeRecord::BinaryIntegerLiteral(t) => t.render(w),
-            AnyNodeRecord::DecimalFloatingPointLiteral(t) => t.render(w),
-            AnyNodeRecord::HexFloatingPointLiteral(t) => t.render(w),
             AnyNodeRecord::CharacterLiteral(t) => t.render(w),
             AnyNodeRecord::StringFragment(t) => t.render(w),
             AnyNodeRecord::MultilineStringFragment(t) => t.render(w),
@@ -37551,8 +38142,10 @@ const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm1Node
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm2Node>() <= 256, "DecimalFloatingPointLiteralArm2Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm3Arm1Node>() <= 256, "DecimalFloatingPointLiteralArm3Arm1Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm3Arm2Node>() <= 256, "DecimalFloatingPointLiteralArm3Arm2Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm3Node>() <= 256, "DecimalFloatingPointLiteralArm3Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm4Arm1Node>() <= 256, "DecimalFloatingPointLiteralArm4Arm1Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm4Arm2Node>() <= 256, "DecimalFloatingPointLiteralArm4Arm2Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm4Node>() <= 256, "DecimalFloatingPointLiteralArm4Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralNode>() <= 256, "DecimalFloatingPointLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecimalIntegerLiteralArm1Node>() <= 256, "DecimalIntegerLiteralArm1Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecimalIntegerLiteralArm2Node>() <= 256, "DecimalIntegerLiteralArm2Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -37694,7 +38287,7 @@ const _: () = assert!(::core::mem::size_of::<WildcardBoundsNode>() <= 256, "Wild
 const _: () = assert!(::core::mem::size_of::<WildcardNode>() <= 256, "WildcardNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, ProgramToplevelStatementsNodeSlot, DecimalFloatingPointLiteralContentNodeSlot, HexFloatingPointLiteralContentNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationNameNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationNameNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -37860,13 +38453,15 @@ const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm3Arm1
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm3Arm2Node>() == 104, "DecimalFloatingPointLiteralArm3Arm2Node is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm3Node>() == 112, "DecimalFloatingPointLiteralArm3Node is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm4Arm1Node>() == 32, "DecimalFloatingPointLiteralArm4Arm1Node is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm4Arm2Node>() == 32, "DecimalFloatingPointLiteralArm4Arm2Node is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralContentNodeSlot>() == 112, "DecimalFloatingPointLiteralContentNodeSlot is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralArm4Node>() == 40, "DecimalFloatingPointLiteralArm4Node is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralNode>() == 128, "DecimalFloatingPointLiteralNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<DecimalFloatingPointLiteralNode>() == 112, "DecimalFloatingPointLiteralNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DecimalIntegerLiteralArm1Node>() == 32, "DecimalIntegerLiteralArm1Node is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -38022,9 +38617,7 @@ const _: () = assert!(::core::mem::size_of::<HexFloatingPointLiteralArm1Node>() 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<HexFloatingPointLiteralArm2Node>() == 104, "HexFloatingPointLiteralArm2Node is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<HexFloatingPointLiteralContentNodeSlot>() == 104, "HexFloatingPointLiteralContentNodeSlot is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<HexFloatingPointLiteralNode>() == 120, "HexFloatingPointLiteralNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<HexFloatingPointLiteralNode>() == 104, "HexFloatingPointLiteralNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<HexIntegerLiteralNode>() == 32, "HexIntegerLiteralNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

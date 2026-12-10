@@ -57,7 +57,7 @@ export interface Groups<Builders extends AnyBuilders> {
 	readonly primaryType: {
 		readonly parenthesized: Builders['buildParenthesizedType'];
 		readonly identifier: typeof F.buildIdentifier;
-		readonly nestedIdentifier: Builders['buildNestedTypeIdentifier'];
+		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly generic: Builders['buildGenericType'];
 		readonly object: Overlay.Routes<Builders>['objectType'];
 		readonly array: Builders['buildArrayType'];

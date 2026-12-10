@@ -49,7 +49,6 @@ export {
 	buildObjectAssignmentPattern,
 	buildArray,
 	buildArrayPattern,
-	buildNestedIdentifier,
 	buildClass,
 	buildClassDeclaration,
 	buildClassHeritage,
@@ -113,7 +112,6 @@ export {
 	buildModule,
 	buildInternalModule,
 	buildImportAlias,
-	buildNestedTypeIdentifier,
 	buildInterfaceDeclaration,
 	buildExtendsTypeClause,
 	buildEnumDeclaration,
@@ -274,6 +272,7 @@ export {
 	buildReceiverParameterDeclaration,
 	buildFormalParametersElementsReceiver,
 	buildFormalParametersElementsReceiverGroup,
+	buildQualifiedIdentifier,
 	buildInterfaceBody,
 	buildThisType
 } from './raw.js';

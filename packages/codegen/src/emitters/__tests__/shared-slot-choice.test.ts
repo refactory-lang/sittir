@@ -121,7 +121,7 @@ describe('a choice whose arms share a slot takes exactly one arm', () => {
 			const { nodeMap } = compile(rules);
 			const designation = slotsOf(nodeMap, 'host').filter((slot) => slot.values.some((value) => storageKindOfValue(value) === 'paren'));
 			expect(designation).toHaveLength(1);
-			expect(designation[0]!.values.map(storageKindOfValue).sort()).toEqual(['discard', 'identifier', 'paren']);
+			expect(designation[0]!.values.map((value) => storageKindOfValue(value)).sort()).toEqual(['discard', 'identifier', 'paren']);
 			const codes = nodeMap.assembleWarnings.filter((warning) => warning.ownerKind === 'host').map((warning) => warning.code);
 			expect(codes).not.toContain('union-slot-content-collision');
 		});

@@ -87,4 +87,5 @@ export type PickDiagnosticCode =
 	| 'portable-value-unshaped'
 	| 'portable-integer-partial'
 	| 'portable-presence-unflagged'
-	| 'portable-preset-stepless';
+	| 'portable-preset-stepless'
+	| 'portable-narrowing-intersected';

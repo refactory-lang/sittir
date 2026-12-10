@@ -6,6 +6,7 @@ import type { SeamOrigin } from '../../types/rule.ts';
 import { DELIMITER_LABEL, SEPARATOR_LABEL, VARIANT_LABEL } from '../../dsl/primitives/spacing.ts';
 import {
 	storageNodeOf,
+	layoutNodeOf,
 	AbstractAssembledCompound,
 	AssembledList,
 	AssembledSupertype,
@@ -169,7 +170,7 @@ function optionTargetOf(nodeMap: NodeMap, site: Pick<SiteCandidate, 'kind' | 'sl
 }
 
 function ownsLayout(node: AssembledNode | undefined): boolean {
-	return node === undefined || node.modelType !== 'alias';
+	return node === undefined || layoutNodeOf(node) === node;
 }
 
 function ownLayouts(nodeMap: NodeMap): [string, AssembledNode][] {

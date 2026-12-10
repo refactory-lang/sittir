@@ -250,7 +250,7 @@ pub const ASSIGNMENT_PATTERN: KindId = KindId(239);
 pub const OBJECT_ASSIGNMENT_PATTERN: KindId = KindId(240);
 pub const ARRAY: KindId = KindId(241);
 pub const ARRAY_PATTERN: KindId = KindId(242);
-pub const NESTED_IDENTIFIER: KindId = KindId(243);
+pub const QUALIFIED_IDENTIFIER: KindId = KindId(243);
 pub const CLASS: KindId = KindId(244);
 pub const CLASS_DECLARATION: KindId = KindId(245);
 pub const CLASS_HERITAGE: KindId = KindId(246);
@@ -548,7 +548,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(189)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 513 | 515) => display,
+        (_, 243 | 513 | 515) => display,
         (7..=10 | 12 | 14 | 16..=19 | 23..=53 | 55..=58 | 64 | 65 | 68..=78 | 135, 1) => display,
         (105, 104) => display,
         (176, 120) => display,
@@ -805,7 +805,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         240 => "object_assignment_pattern", // "object_assignment_pattern"
         241 => "array", // "array"
         242 => "array_pattern", // "array_pattern"
-        243 => "qualified_identifier", // "nested_identifier"
+        243 => "qualified_identifier", // "qualified_identifier"
         244 => "class", // "class"
         245 => "class_declaration", // "class_declaration"
         246 => "class_heritage", // "class_heritage"

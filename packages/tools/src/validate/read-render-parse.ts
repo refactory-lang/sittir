@@ -55,6 +55,7 @@ import {
 	loadNodeModel,
 	dedupeMismatchesByContainment,
 	findSpanNode,
+	type LoadedNodeModel,
 	type TSNode,
 	type TreeParser,
 	type TypedNode,
@@ -140,13 +141,13 @@ export function firstParseDefect(node: TSNode): string | null {
 	return null;
 }
 
-/** The id a node reads as: its display id where it is a relaxed keyword, else its grammar id. */
+/** The id a node reads as: its display id where it is a relaxed keyword or a fold's grammar kind, else its grammar id. */
 export type ReadIdentity = (node: TSNode) => number;
 
 const grammarIdentity: ReadIdentity = (node) => node.grammarId;
 
-export function readIdentityOf(relaxes: (node: TSNode) => boolean): ReadIdentity {
-	return (node) => (relaxes(node) ? node.typeId : node.grammarId);
+export function readIdentityOf(model: Pick<LoadedNodeModel, 'relaxes' | 'folds'>): ReadIdentity {
+	return (node) => (model.relaxes(node) || model.folds.has(node.type) ? node.typeId : node.grammarId);
 }
 
 const isTarget = (node: TSNode, target: string | number, identity: ReadIdentity): boolean =>
@@ -727,6 +728,8 @@ export interface RenderReparseContext {
 	readonly readIdentity: ReadIdentity;
 	readonly placements: ReadonlyMap<string, Placement>;
 	readonly accessorOf: SlotAccessorOf;
+	readonly folds: ReadonlyMap<string, readonly string[]>;
+	readonly foldedKindIds: ReadonlyMap<string, number>;
 }
 
 /** Where a split kind sits: the nearest ancestor that is no split rule, and the source around the kind inside it. */
@@ -773,6 +776,10 @@ export function wrapRendered(
 	if (direct !== null || placement === undefined) return direct;
 	const placed = wrap(`${placement.prefix}${rendered}${placement.suffix}`, placement.kind, placement.display);
 	return placed === null ? null : { text: placed.text, offset: placed.offset + placement.prefix.length };
+}
+
+export function reparseHostKind(renderedKind: string, source: TSNode | null, ctx: Pick<RenderReparseContext, 'folds' | 'foldedKindIds'>): string {
+	return (source === null ? undefined : ctx.folds.get(renderedKind)?.find((kind) => ctx.foldedKindIds.get(kind) === source.grammarId)) ?? renderedKind;
 }
 
 export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => NodeTrivia | undefined): AnyUntypedNode {
@@ -832,8 +839,9 @@ export function renderReparse(
 		writeSync(2, `[dump-render] ${dumpLabel} data=${JSON.stringify(data)}\n`);
 		writeSync(2, `[dump-render] ${dumpLabel} rendered=${JSON.stringify(rendered)}\n`);
 	}
-	const wrapped = wrapRendered(rendered, renderedKind, targetKind, ctx);
-	if (wrapped === null) return { status: 'excluded', reason: hostlessReason(renderedKind, targetKind, ctx), rendered };
+	const hostKind = reparseHostKind(renderedKind, source, ctx);
+	const wrapped = wrapRendered(rendered, hostKind, targetKind, ctx);
+	if (wrapped === null) return { status: 'excluded', reason: hostlessReason(hostKind, targetKind, ctx), rendered };
 	if (rendered.trim() === '') return { status: 'excluded', reason: 'empty-render', rendered };
 	using tree2 = measureRoundtrip(ctx.profile, 'parse', () => ctx.parser.parse(wrapped.text));
 	if (dumpLabel !== undefined) {
@@ -924,10 +932,10 @@ function deriveHostsFor(grammar: string, parser: RenderReparseContext['parser'])
 		for (const table of [types.KIND_NAMES] as ReadonlyMap<number, string>[]) {
 			for (const [id, name] of table) idsByName.set(name, [...new Set([...(idsByName.get(name) ?? []), id])]);
 		}
-		const kindIdsOf = (kind: string): readonly number[] => idsByName.get(kind) ?? [];
+		const kindIdsOf = (kind: string): readonly number[] => [...new Set([kind, ...(model.folds.get(kind) ?? [])].flatMap((name) => (idsByName.get(name) ?? []).concat(model.foldedKindIds.get(name) ?? [])))];
 		const admits = new Map(Object.entries(model.slotKinds).map(([kind, slots]) => [kind, new Set(Object.values(slots).flat())]));
 		for (const [kind, elements] of Object.entries(model.listElementKinds)) admits.set(kind, new Set([...(admits.get(kind) ?? []), ...elements]));
-		const identityOfNode = readIdentityOf(model.relaxes);
+		const identityOfNode = readIdentityOf(model);
 		const derived = deriveReparseHosts({
 			declared,
 			root: model.root,
@@ -969,9 +977,11 @@ export async function loadRenderReparseContext(
 		adoptedVariantKinds: await loadVariantAdoptedKinds(grammar),
 		root: model.root,
 		variantChildKinds: await loadVariantChildKindsByOwner(grammar),
-		readIdentity: readIdentityOf(model.relaxes),
+		readIdentity: readIdentityOf(model),
 		accessorOf: await loadSlotAccessorOf(grammar),
-		placements: placementsOf(grammar, parser, model.splitFrom)
+		placements: placementsOf(grammar, parser, model.splitFrom),
+		folds: model.folds,
+		foldedKindIds: model.foldedKindIds
 	};
 }
 

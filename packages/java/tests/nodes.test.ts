@@ -66,68 +66,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('decimal_floating_point_literal', () => {
-		it('factory produces correct type', () => {
-			const node = ir.decimalFloatingPointLiteral({
-				$type: TSKindId.DecimalFloatingPointLiteralArm4Arm1,
-				text: '0f'
-			} as never);
-			expect(node.$type).toBe(TSKindId.DecimalFloatingPointLiteral);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.decimalFloatingPointLiteral({
-				$type: TSKindId.DecimalFloatingPointLiteralArm4Arm1,
-				text: '0f'
-			} as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('0f');
-		});
-	});
-
-	describe('decimal_floating_point_literal sub-factories', () => {
-		it('arm1 builds the decimal_floating_point_literal_arm1 form', () => {
-			const node = ir.decimalFloatingPointLiteral.arm1({ content: '1', content2: '1' });
-			expect(node.$type).toBe(TSKindId.DecimalFloatingPointLiteralArm1);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2 builds the decimal_floating_point_literal_arm2 form', () => {
-			const node = ir.decimalFloatingPointLiteral.arm2('1');
-			expect(node.$type).toBe(TSKindId.DecimalFloatingPointLiteralArm2);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('hex_floating_point_literal', () => {
-		it('factory produces correct type', () => {
-			const node = ir.hexFloatingPointLiteral({ $type: TSKindId.HexFloatingPointLiteralArm1, text: '0x1' } as never);
-			expect(node.$type).toBe(TSKindId.HexFloatingPointLiteral);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.hexFloatingPointLiteral({ $type: TSKindId.HexFloatingPointLiteralArm1, text: '0x1' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('0x1');
-		});
-	});
-
-	describe('hex_floating_point_literal sub-factories', () => {
-		it('arm1 builds the parent', () => {
-			const node = ir.hexFloatingPointLiteral.arm1('0x1');
-			expect(node.$type).toBe(TSKindId.HexFloatingPointLiteral);
-			expect((node as any).content()?.$type).toBe(TSKindId.HexFloatingPointLiteralArm1);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2 builds the parent', () => {
-			const node = ir.hexFloatingPointLiteral.arm2({ prefix: '0x', content: 'a', content3: 'a' });
-			expect(node.$type).toBe(TSKindId.HexFloatingPointLiteral);
-			expect((node as any).content()?.$type).toBe(TSKindId.HexFloatingPointLiteralArm2);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('true', () => {
 		it('is the kind id', () => {
 			expect(ir.true).toBe(TSKindId.True);
@@ -3006,6 +2944,32 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('decimal_floating_point_literal_arm1', () => {
+		it('factory produces correct type', () => {
+			const node = ir.decimalFloatingPointLiteralArm1({ content: '1', content2: '1' });
+			expect(node.$type).toBe(TSKindId.DecimalFloatingPointLiteralArm1);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.decimalFloatingPointLiteralArm1({ content: '1', content2: '1' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('decimal_floating_point_literal_arm2', () => {
+		it('factory produces correct type', () => {
+			const node = ir.decimalFloatingPointLiteralArm2('1');
+			expect(node.$type).toBe(TSKindId.DecimalFloatingPointLiteralArm2);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.decimalFloatingPointLiteralArm2('1');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('decimal_floating_point_literal_arm3_arm1', () => {
 		it('factory produces correct type', () => {
 			const node = ir.decimalFloatingPointLiteralArm3Arm1({ content: '0e', content2: '1' });
@@ -3027,6 +2991,19 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.decimalFloatingPointLiteralArm3Arm2({ content: '1e', content2: '1' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('hex_floating_point_literal_arm2', () => {
+		it('factory produces correct type', () => {
+			const node = ir.hexFloatingPointLiteralArm2({ prefix: '0x', content: 'a', content3: 'Ap0_0' });
+			expect(node.$type).toBe(TSKindId.HexFloatingPointLiteralArm2);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.hexFloatingPointLiteralArm2({ prefix: '0x', content: 'a', content3: 'Ap0_0' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

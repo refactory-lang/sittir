@@ -10,8 +10,6 @@ export {
 	coerceToHexIntegerLiteral as buildHexIntegerLiteral,
 	coerceToOctalIntegerLiteral as buildOctalIntegerLiteral,
 	coerceToBinaryIntegerLiteral as buildBinaryIntegerLiteral,
-	coerceToDecimalFloatingPointLiteral as buildDecimalFloatingPointLiteral,
-	coerceToHexFloatingPointLiteral as buildHexFloatingPointLiteral,
 	coerceToTrue as buildTrue,
 	coerceToFalse as buildFalse,
 	coerceToCharacterLiteral as buildCharacterLiteral,

@@ -4,7 +4,7 @@ import type { NodeMap } from '../../../compiler/types.ts';
 import { findKindEntry, fixedTextKinds, kindDiscriminantExpr, type KindEnumEntry } from '../../kind-discriminant.ts';
 import type { QueryPlan } from '@sittir/types';
 import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, grammarNodeTypeName, moduleSpecifier } from '../../../grammars.ts';
-import { valueParseKindsOf } from '../../../compiler/model/node-map.ts';
+import { surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
 import { isSlotBearingCompound } from '../../shared.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { emitPortableBuild, type PickDiagnostic } from './build.ts';
@@ -20,6 +20,7 @@ import type { ExactSet } from './exact.ts';
 import type { PortableBuildTable } from '@sittir/types';
 import { readsEmptyWhenAbsent } from '@sittir/common/engine';
 import type { PortableEmitInput, PortableEmitSlot } from '../../../bindings/portable-emit-input.ts';
+import { foldNarrowingsOf } from '../../types.ts';
 
 export interface PortableOutputs {
 	readonly nodeModel: string;
@@ -59,7 +60,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		if (claimed !== undefined && JSON.stringify([...claimed]) !== JSON.stringify([...plans])) throw new Error(`portable: kind id ${id} ('${kind}') has two flag tables`);
 		flags.set(id, plans);
 		plansByKind.set(kind, plans);
-		const node = nodeMap.nodes.get(kind);
+		const node = surfaceNodeOf(nodeMap.nodes.get(kind));
 		const declared = [...plans].flatMap(([flag, plan]) => (plan === null ? [] : [flag]));
 		if (node !== undefined && isSlotBearingCompound(node) && declared.length > 0) flagTypes.push([node.typeName, declared]);
 	}
@@ -75,7 +76,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			const names = [...held].flatMap(([flag, value]) => ('kind' in value ? [] : [flag]));
 			return names.length === 0 ? [] : [[accessor, names] as const];
 		});
-		return isSlotBearingCompound(node) && readable.length > 0 ? [[node.typeName, readable] as const] : [];
+		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
 	const build = emitPortableBuild({ routes, model: input.model, nodeMap, kindEntries, flagPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, flagsOf: (path) => declaredFlags(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), bodies });
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
@@ -86,7 +87,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			grammar: input.grammar,
 			map: grammarMapName(input.grammar),
 			node: grammarNodeTypeName(nodeMap.name),
-			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts') },
+			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types' },
 			table: build.table,
 			slots: emitSlotsOf(typed.slots, scalarInputsOf(build.table), (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
 			viewed: typed.reads.viewed,
@@ -106,6 +107,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			textChoices: build.textChoices,
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
 			decided: Object.fromEntries(typed.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
+			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, member.typeName] as const]))),
 			tails: Object.fromEntries(typed.tails.map(([path, slotTails]) => [path, Object.fromEntries(slotTails.map(([slot, at]) => [slot, Object.fromEntries(at)]))]))
 		},
 		typed,
@@ -113,6 +115,13 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			...build.diagnostics,
 			...routes.unplaced.map(
 				(claim): PickDiagnostic => ({ code: 'portable-claim-unplaced', path: claim.vocab, kinds: [claim.kind ?? (claim.token === undefined ? '(_)' : `"${claim.token}"`)] })
+			),
+			...[...typed.slots].flatMap(([path, sets]) =>
+				[...sets].flatMap(([slot, set]) =>
+					Object.entries(set.narrowings)
+						.filter(([child, admitted]) => set.kinds.includes(child) && admitted.some((names) => names.length > 1))
+						.map(([child, admitted]): PickDiagnostic => ({ code: 'portable-narrowing-intersected', path, slot, kinds: [child, ...admitted.map((names) => names.join(' & '))] }))
+				)
 			)
 		],
 		nodeModel: emitPortableNodeModel(routes, readTest, coverage),
@@ -150,7 +159,8 @@ function emitSlotsOf(
 					unmapped: set.unmapped,
 					string: set.scalars.includes('string'),
 					scalars: [...new Set(set.kinds.flatMap((at) => scalars.get(at) ?? []))].sort(),
-					optional: optional(path, slot)
+					optional: optional(path, slot),
+					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child))
 				}
 			]))
 		])

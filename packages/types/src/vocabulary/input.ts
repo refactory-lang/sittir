@@ -19,13 +19,21 @@ type Tails<G extends GrammarMap, R, M> = R extends { readonly $path: infer P }
 		: {}
 	: {};
 
-type MemberInput<T, G extends GrammarMap, D, S> = T extends readonly unknown[]
-	? { readonly [I in keyof T]: MemberInput<T[I], G, D, S> }
+type Narrowings<G extends GrammarMap, R, M> = R extends { readonly $path: infer P }
+	? P extends keyof G['narrowings']
+		? M extends keyof G['narrowings'][P]
+			? G['narrowings'][P][M]
+			: {}
+		: {}
+	: {};
+
+type MemberInput<T, G extends GrammarMap, D, S, N> = T extends readonly unknown[]
+	? { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N> }
 	: T extends { readonly $path: infer P }
-		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | NodesAt<G, P>
+		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends keyof N ? N[P] : NodesAt<G, P>)
 		: T;
 
-type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>>;
+type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>>;
 
 type Inputs<R, G extends GrammarMap> = { readonly [M in keyof R]: Member<R, G, M> };
 

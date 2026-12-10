@@ -117,13 +117,29 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 		'',
 		`declare module '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'types.ts')}' {`,
 		'\tinterface PortableReads extends PortableIds {}',
-		...flagTypes.flatMap(([typeName, names]) => [`\tinterface ${typeName} {`, `\t\treadonly __flags__?: ${names.map(q).join(' | ')};`, '\t}']),
-		...slotFlagTypes.flatMap(([typeName, slots]) => [
+		...[...namesByType(flagTypes)].flatMap(([typeName, names]) => [`\tinterface ${typeName} {`, `\t\treadonly __flags__?: ${[...names].map(q).join(' | ')};`, '\t}']),
+		...[...slotNamesByType(slotFlagTypes)].flatMap(([typeName, slots]) => [
 			`\tinterface ${typeName} {`,
-			`\t\treadonly __slotFlags__?: { ${slots.map(([accessor, names]) => `readonly ${q(accessor)}: ${names.map(q).join(' | ')}`).join('; ')} };`,
+			`\t\treadonly __slotFlags__?: { ${[...slots].map(([accessor, names]) => `readonly ${q(accessor)}: ${[...names].map(q).join(' | ')}`).join('; ')} };`,
 			'\t}'
 		]),
 		'}',
 		''
 	].join('\n');
+}
+
+function namesByType(rows: PortableSurfaceConfig['flagTypes']): ReadonlyMap<string, ReadonlySet<string>> {
+	const byType = new Map<string, Set<string>>();
+	for (const [typeName, names] of rows) for (const name of names) byType.set(typeName, (byType.get(typeName) ?? new Set()).add(name));
+	return byType;
+}
+
+function slotNamesByType(rows: PortableSurfaceConfig['slotFlagTypes']): ReadonlyMap<string, ReadonlyMap<string, ReadonlySet<string>>> {
+	const byType = new Map<string, Map<string, Set<string>>>();
+	for (const [typeName, slots] of rows) {
+		const byAccessor = byType.get(typeName) ?? new Map<string, Set<string>>();
+		byType.set(typeName, byAccessor);
+		for (const [accessor, names] of slots) for (const name of names) byAccessor.set(accessor, (byAccessor.get(accessor) ?? new Set()).add(name));
+	}
+	return byType;
 }

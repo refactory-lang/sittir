@@ -113,7 +113,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
 	>;
 	readonly visibilityModifierPubScopeInPath$scopedIdentifier: Seat<
-		ArgsOf<Builders['buildScopedIdentifier']>,
+		ArgsOf<Builders['buildQualifiedIdentifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
 	>;
 	readonly visibilityModifierPubScopeInPath: {

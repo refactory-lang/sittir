@@ -33,6 +33,7 @@ import { isRegexPlaceholder, type RegexPlaceholder } from '../primitives/regex.t
 import { sameUpToGroups } from '../../util/pattern-pieces.ts';
 import { isLeadPlaceholder, type LeadPlaceholder } from '../primitives/lead.ts';
 import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narrow.ts';
+import { isMergePlaceholder, type MergePlaceholder } from '../primitives/merge.ts';
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
@@ -65,6 +66,7 @@ import {
 	wireRecordPatchSite,
 	wireQueueLead,
 	wireQueueNarrow,
+	wireQueueMerge,
 	wireQueueRename,
 	wireRefuse,
 	wireWarn,
@@ -137,6 +139,7 @@ export type PatchValue =
 	| NarrowPlaceholder
 	| LeadPlaceholder
 	| RenamePlaceholder
+	| MergePlaceholder
 	| RefinePlaceholder
 	| ReplacingFn;
 
@@ -190,7 +193,7 @@ function applyPatchSet(rule: RuntimeRule, patches: PatchSet, variantKeys: readon
 	recordPatchSites(patches);
 	const hasPathKeys = requiresPathMode(patches);
 	const hasPlaceholderAlias = Object.values(patches).some(
-		(v) => typeof v === 'function' || isAliasPlaceholder(v) || isRulePlaceholder(v) || isVariantPlaceholder(v) || isArmDefault(v) || isGroupPlaceholder(v) || isFlattenPlaceholder(v) || isRegexPlaceholder(v) || isNarrowPlaceholder(v) || isLeadPlaceholder(v) || isRenamePlaceholder(v) || isRefinePlaceholder(v)
+		(v) => typeof v === 'function' || isAliasPlaceholder(v) || isRulePlaceholder(v) || isVariantPlaceholder(v) || isArmDefault(v) || isGroupPlaceholder(v) || isFlattenPlaceholder(v) || isRegexPlaceholder(v) || isNarrowPlaceholder(v) || isLeadPlaceholder(v) || isRenamePlaceholder(v) || isMergePlaceholder(v) || isRefinePlaceholder(v)
 	);
 	if (hasPathKeys || hasPlaceholderAlias) return applyPathPatches(rule, patches, variantKeys);
 	return appliedAtSite(Object.keys(patches).join(', '), () => applyFlatPatches(rule, patches as Record<number | string, RuntimeRule>)) ?? rule;
@@ -247,6 +250,7 @@ function patchFormOf(value: PatchValue): Pick<PatchSite, 'form' | 'name'> {
 	if (isNarrowPlaceholder(value)) return { form: 'narrow' };
 	if (isLeadPlaceholder(value)) return { form: 'lead' };
 	if (isRenamePlaceholder(value)) return { form: 'rename', name: value.to };
+	if (isMergePlaceholder(value)) return { form: 'merge', name: value.name };
 	if (isPreference(value)) return { form: 'preference' };
 	if (isFieldLike(value)) return { form: 'field', name: value.name };
 	return { form: 'literal' };
@@ -277,6 +281,10 @@ function applyPathPatches(original: RuntimeRule, patches: Record<number | string
 			wireQueueRename(value);
 			continue;
 		}
+		if (isMergePlaceholder(value)) {
+			wireQueueMerge(value);
+			continue;
+		}
 		const segments = parsePath(key);
 		const current = rule;
 		rule =
@@ -295,7 +303,8 @@ function applyPathPatches(original: RuntimeRule, patches: Record<number | string
 const DOT_ONLY_ENTRIES = {
 	refine: 'the rule itself',
 	lead: 'the list kind itself',
-	rename: 'the kind itself'
+	rename: 'the kind itself',
+	merge: 'the kind itself'
 } as const;
 
 type DotOnlyEntry = keyof typeof DOT_ONLY_ENTRIES;
@@ -304,6 +313,7 @@ function dotOnlyEntryOf(value: PatchValue): DotOnlyEntry | undefined {
 	if (isRefinePlaceholder(value)) return 'refine';
 	if (isLeadPlaceholder(value)) return 'lead';
 	if (isRenamePlaceholder(value)) return 'rename';
+	if (isMergePlaceholder(value)) return 'merge';
 	return undefined;
 }
 

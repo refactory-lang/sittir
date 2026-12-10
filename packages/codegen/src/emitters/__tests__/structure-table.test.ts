@@ -49,11 +49,16 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			single: [['_target', 'ForInClause.target']],
 			nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 			nodeOnly: [
-				['_target', 'ForInClause.target', 'a built Pattern / PatternList', ids('pattern', 'pattern_list')],
-				['_iterables', 'ForInClause.iterables', 'a built Expression / LambdaWithinForInClause', ids('expression', 'lambda_within_for_in_clause')]
+				['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
+				['_iterables', 'ForInClause.iterables', 'a built Expression / LambdaExpression', ids('expression', 'lambda_expression')]
 			],
 			booleans: [['_async', 'ForInClause.async']],
 			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],
+			folds: [
+				['_target', 'for_in_clause.target', node('rest_pattern').kindId!, ['list_splat_pattern']],
+				['_target', 'for_in_clause.target', node('bare_tuple_pattern').kindId!, ['pattern_list']],
+				['_iterables', 'for_in_clause.iterables', node('rest_pattern').kindId!, ['list_splat_pattern']]
+			],
 			config: ['async', 'target', 'iterables', 'trailingComma'],
 			lists: [['iterables', false, 'key']],
 			options: ['trailingComma']
@@ -86,10 +91,14 @@ describe('the structure table: what a built node of each kind must hold', () => 
 	it('rows a non-empty separated list by its elements, each held to what its storage takes', () => {
 		const list = node('expression_list');
 		expect(list).toBeInstanceOf(AssembledList);
-		expect(listStructureRow(list as AssembledList, nodeMap)).toEqual({
+		expect(listStructureRow(list as AssembledList, nodeMap, kindEntries)).toEqual({
 			kind: 'expression_list',
 			nonEmpty: [['_elements', 'expression_list.elements']],
 			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression', [node('expression').kindId!]]],
+			folds: [
+				['_elements', 'expression_list.elements', node('lambda_expression').kindId!, ['lambda']],
+				['_elements', 'expression_list.elements', node('rest_pattern').kindId!, ['list_splat_pattern']]
+			],
 			lists: [['elements', false, 0]]
 		});
 	});

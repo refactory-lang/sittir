@@ -2089,7 +2089,7 @@
         "list": false
       }
     },
-    "decimal_floating_point_literal": {
+    "decimal_floating_point_literal_arm1": {
       "vocab": "literal.number.float",
       "read": [
         {
@@ -2100,30 +2100,72 @@
           "test": []
         }
       ],
-      "slots": [
+      "slots": []
+    },
+    "decimal_floating_point_literal_arm2": {
+      "vocab": "literal.number.float",
+      "read": [
         {
-          "name": "content",
-          "route": "slot",
-          "slot": "content",
-          "path": [
-            {
-              "owner": "decimal_floating_point_literal",
-              "slot": "content"
-            }
-          ]
+          "vocab": "literal.number.float",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
         }
       ],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "decimal_floating_point_literal_arm1",
-          "decimal_floating_point_literal_arm2",
-          "decimal_floating_point_literal_arm3",
-          "decimal_floating_point_literal_arm4"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      "slots": []
+    },
+    "decimal_floating_point_literal_arm3_arm1": {
+      "vocab": "literal.number.float",
+      "read": [
+        {
+          "vocab": "literal.number.float",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "decimal_floating_point_literal_arm3_arm2": {
+      "vocab": "literal.number.float",
+      "read": [
+        {
+          "vocab": "literal.number.float",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "decimal_floating_point_literal_arm4_arm1": {
+      "vocab": "literal.number.float",
+      "read": [
+        {
+          "vocab": "literal.number.float",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "decimal_floating_point_literal_arm4_arm2": {
+      "vocab": "literal.number.float",
+      "read": [
+        {
+          "vocab": "literal.number.float",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
     },
     "decimal_integer_literal_arm1": {
       "vocab": "literal.number.integer",
@@ -3112,7 +3154,7 @@
         "list": false
       }
     },
-    "hex_floating_point_literal": {
+    "hex_floating_point_literal_arm1": {
       "vocab": "literal.number.float",
       "read": [
         {
@@ -3123,28 +3165,20 @@
           "test": []
         }
       ],
-      "slots": [
+      "slots": []
+    },
+    "hex_floating_point_literal_arm2": {
+      "vocab": "literal.number.float",
+      "read": [
         {
-          "name": "content",
-          "route": "slot",
-          "slot": "content",
-          "path": [
-            {
-              "owner": "hex_floating_point_literal",
-              "slot": "content"
-            }
-          ]
+          "vocab": "literal.number.float",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
         }
       ],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "hex_floating_point_literal_arm1",
-          "hex_floating_point_literal_arm2"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      "slots": []
     },
     "hex_integer_literal": {
       "vocab": "literal.number.integer.hex",
@@ -6119,7 +6153,7 @@
       {
         "depth": 3,
         "paths": 53,
-        "kinds": 57,
+        "kinds": 63,
         "refinements": 26
       },
       {

@@ -536,7 +536,7 @@
         "required": true,
         "types": [
           {
-            "type": "qualified_identifier",
+            "type": "dotted_name",
             "named": true
           }
         ]
@@ -1071,6 +1071,32 @@
     }
   },
   {
+    "type": "block",
+    "named": true,
+    "fields": {
+      "statements": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "_statement",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "dedent",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "block_class_declaration",
     "named": true,
     "fields": {
@@ -1091,40 +1117,6 @@
       "types": [
         {
           "type": "dedent",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "block_statement",
-    "named": true,
-    "fields": {
-      "statements": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "_statement",
-            "named": true
-          },
-          {
-            "type": "simple_statements_elements",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "dedent",
-          "named": true
-        },
-        {
-          "type": "newline",
           "named": true
         }
       ]
@@ -1233,15 +1225,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -1362,15 +1354,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block_class_declaration",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -1416,7 +1408,7 @@
         "required": true,
         "types": [
           {
-            "type": "qualified_identifier",
+            "type": "dotted_name",
             "named": true
           }
         ]
@@ -1717,15 +1709,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2031,6 +2023,36 @@
     }
   },
   {
+    "type": "dotted_name",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "qualifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ".",
+            "named": false
+          },
+          {
+            "type": "dotted_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "elif_clause",
     "named": true,
     "fields": {
@@ -2063,15 +2085,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2087,15 +2109,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2111,15 +2133,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2309,15 +2331,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2407,15 +2429,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2547,15 +2569,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2738,15 +2760,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -2762,7 +2784,7 @@
         "required": true,
         "types": [
           {
-            "type": "qualified_identifier",
+            "type": "dotted_name",
             "named": true
           },
           {
@@ -2804,7 +2826,7 @@
             "named": true
           },
           {
-            "type": "qualified_identifier",
+            "type": "dotted_name",
             "named": true
           }
         ]
@@ -2927,6 +2949,10 @@
             "named": true
           },
           {
+            "type": "dotted_name",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -2940,10 +2966,6 @@
           },
           {
             "type": "none",
-            "named": true
-          },
-          {
-            "type": "qualified_identifier",
             "named": true
           },
           {
@@ -3053,6 +3075,10 @@
             "named": true
           },
           {
+            "type": "dotted_name",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -3066,10 +3092,6 @@
           },
           {
             "type": "none",
-            "named": true
-          },
-          {
-            "type": "qualified_identifier",
             "named": true
           },
           {
@@ -3321,6 +3343,32 @@
     }
   },
   {
+    "type": "member_type",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "qualifier": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "method_declaration",
     "named": true,
     "fields": {
@@ -3339,15 +3387,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -3450,7 +3498,7 @@
             "named": true
           },
           {
-            "type": "qualified_identifier",
+            "type": "dotted_name",
             "named": true
           }
         ]
@@ -3732,40 +3780,6 @@
     }
   },
   {
-    "type": "qualified_identifier",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "qualifier": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": ".",
-            "named": false
-          },
-          {
-            "type": "qualified_identifier",
-            "named": true
-          },
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "raise_statement",
     "named": true,
     "fields": {
@@ -3814,7 +3828,7 @@
         "required": false,
         "types": [
           {
-            "type": "qualified_identifier",
+            "type": "dotted_name",
             "named": true
           }
         ]
@@ -3943,6 +3957,10 @@
           "named": true
         },
         {
+          "type": "dotted_name",
+          "named": true
+        },
+        {
           "type": "false",
           "named": true
         },
@@ -3956,10 +3974,6 @@
         },
         {
           "type": "none",
-          "named": true
-        },
-        {
-          "type": "qualified_identifier",
           "named": true
         },
         {
@@ -4321,7 +4335,7 @@
       "required": true,
       "types": [
         {
-          "type": "block_statement",
+          "type": "block",
           "named": true
         },
         {
@@ -4366,6 +4380,32 @@
     }
   },
   {
+    "type": "suite_inline",
+    "named": true,
+    "fields": {
+      "statements": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "simple_statements_elements",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "newline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "try_statement",
     "named": true,
     "fields": {
@@ -4374,15 +4414,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -4516,7 +4556,7 @@
           "named": true
         },
         {
-          "type": "qualified_identifier",
+          "type": "member_type",
           "named": true
         },
         {
@@ -4824,6 +4864,10 @@
             "named": true
           },
           {
+            "type": "dotted_name",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -4837,10 +4881,6 @@
           },
           {
             "type": "none",
-            "named": true
-          },
-          {
-            "type": "qualified_identifier",
             "named": true
           },
           {
@@ -4898,6 +4938,10 @@
             "named": true
           },
           {
+            "type": "dotted_name",
+            "named": true
+          },
+          {
             "type": "false",
             "named": true
           },
@@ -4911,10 +4955,6 @@
           },
           {
             "type": "none",
-            "named": true
-          },
-          {
-            "type": "qualified_identifier",
             "named": true
           },
           {
@@ -4990,15 +5030,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]
@@ -5108,15 +5148,15 @@
         "required": true,
         "types": [
           {
-            "type": "block_statement",
-            "named": true
-          },
-          {
             "type": "suite_block",
             "named": true
           },
           {
             "type": "suite_empty",
+            "named": true
+          },
+          {
+            "type": "suite_inline",
             "named": true
           }
         ]

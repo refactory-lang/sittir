@@ -36,7 +36,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly metavariable: typeof F.buildMetavariable;
 		readonly pointer: Overlay.Routes<Builders>['pointerType'];
 		readonly generic: Builders['buildGenericType'];
-		readonly scopedIdentifier: Builders['buildScopedTypeIdentifier'];
+		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly tuple: Builders['buildTupleType'];
 		readonly unit: typeof F.buildUnitType;
 		readonly array: Builders['buildArrayType'];
@@ -61,7 +61,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly yield: Builders['buildYieldExpression'];
 		readonly identifier: typeof F.buildIdentifier;
 		readonly self: typeof F.buildSelf;
-		readonly scopedIdentifier: Builders['buildScopedIdentifier'];
+		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly genericFunction: Builders['buildGenericFunction'];
 		readonly await: Builders['buildAwaitExpression'];
 		readonly field: Builders['buildFieldExpression'];

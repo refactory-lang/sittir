@@ -133,6 +133,43 @@ const TYPE_PATTERN_WITNESSES = [
 	}
 ] as const;
 
+const BINARY_EXPONENT_PRODUCTION =
+	'JLS 3.10.2: HexadecimalFloatingPointLiteral: HexSignificand BinaryExponent [FloatTypeSuffix]; BinaryExponent: BinaryExponentIndicator SignedInteger. The binary exponent is required, where upstream makes it optional';
+
+const BINARY_EXPONENT_WITNESSES = [
+	{
+		text: 'class C { double d = 0x5.4; }\n',
+		form: ['0x', '5', '.', '4'],
+		kind: 'hex_floating_point_literal',
+		production: BINARY_EXPONENT_PRODUCTION
+	},
+	{
+		text: 'class C { double d = 0x5.; }\n',
+		form: ['0x', '5', '.'],
+		kind: 'hex_floating_point_literal',
+		production: BINARY_EXPONENT_PRODUCTION
+	},
+	{
+		text: 'class C { double d = 0x.4; }\n',
+		form: ['0x', '.', '4'],
+		kind: 'hex_floating_point_literal',
+		production: BINARY_EXPONENT_PRODUCTION
+	}
+] as const;
+
+const SIGNED_INTEGER_WITNESSES = [
+	{
+		text: 'class C { double d = 0x1p01; }\n',
+		form: ['0x', '1', 'p', '01'],
+		kind: 'hex_floating_point_literal'
+	},
+	{
+		text: 'class C { double d = 0x1p1__0; }\n',
+		form: ['0x', '1', 'p', '1', '__', '0'],
+		kind: 'hex_floating_point_literal'
+	}
+] as const;
+
 const RESERVED_WORDS = [
 	'abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends',
 	'final', 'finally', 'float', 'for', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package', 'private',
@@ -203,6 +240,17 @@ export default grammar(enrich(base), wire({
 			const [, ...types] = original.members;
 			return choice(...types);
 		}),
+		hex_floating_point_literal: reauthored(
+			[
+				['accepts-invalid-syntax', BINARY_EXPONENT_WITNESSES],
+				['rejects-valid-syntax', SIGNED_INTEGER_WITNESSES]
+			],
+			($, original) => {
+				const [prefix, significand, exponent] = original.content.members;
+				const [indicator, sign, , suffix] = exponent.members[0].members;
+				return token(seq(prefix, significand, seq(indicator, sign, token(seq(/[0-9]+/, repeat(seq(/_+/, /[0-9]+/)))), suffix)));
+			}
+		),
 		text_block_white_space: vocabulary(() => token.immediate(/[ \t\f]+/)),
 		_line_terminator: vocabulary(() => token.immediate(/\r?\n|\r/)),
 		_multiline_string_literal: reauthored('accepts-invalid-syntax', TEXT_BLOCK_WITNESSES, ($, original) =>

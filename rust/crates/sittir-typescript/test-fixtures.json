@@ -4966,7 +4966,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ndeclare class Error {\n  constructor: Function\n}\n\ndeclare var foo: number;\n\ndeclare const bar = \"baz\";\n\ndeclare function greet(greeting: string): void;\n\ndeclare namespace myLib {\n    function makeGreeting(s: string): string;\n    let numberOfGreetings: number;\n\n    interface LogOptions {\n      verbose?: boolean;\n    }\n    interface AlertOptions {\n      modal: boolean;\n      title?: string;\n      color?: string;\n    }\n}\n\ndeclare class Greeter {\n  constructor(greeting: string);\n\n  greeting: string;\n  showGreeting(): void;\n}\n\ndeclare module Foo.Bar { export var foo; };\n\ndeclare module Foo {\n  break;\n  continue;\n  debugger;\n  do { } while (true);\n  for (x in null) { }\n  for (;;) { }\n  if (true) { } else { }\n  1;\n  return;\n  switch (x) {\n      case 1:\n          break;\n      default:\n          break;\n  }\n  throw \"hello\";\n  try { }\n  catch (e) { }\n  finally { }\n}\n"
   },
   {
@@ -4975,7 +4975,7 @@
     "expectedSourceOut": "Foo.Bar",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Foo.Bar",
     "wrappedOffset": 11,
     "wrappedText": "import r = Foo.Bar;"
@@ -9554,7 +9554,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nimport r = X.N;\n"
   },
   {
@@ -9563,7 +9563,7 @@
     "expectedSourceOut": "X.N",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "X.N",
     "wrappedOffset": 11,
     "wrappedText": "import r = X.N;"
@@ -9769,7 +9769,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nmodule C {\n  import r = X.N;\n}\n"
   },
   {
@@ -9778,7 +9778,7 @@
     "expectedSourceOut": "X.N",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "X.N",
     "wrappedOffset": 11,
     "wrappedText": "import r = X.N;"
@@ -13922,7 +13922,7 @@
                                 "_type": {
                                   "$type": 350,
                                   "_name": {
-                                    "$type": 318,
+                                    "$type": 243,
                                     "_name": {
                                       "$text": "Keyed",
                                       "$type": 1
@@ -14085,7 +14085,7 @@
                             "_type": {
                               "$type": 350,
                               "_name": {
-                                "$type": 318,
+                                "$type": 243,
                                 "_name": {
                                   "$text": "Keyed",
                                   "$type": 1
@@ -14235,7 +14235,7 @@
                   "_type": {
                     "$type": 350,
                     "_name": {
-                      "$type": 318,
+                      "$type": 243,
                       "_name": {
                         "$text": "Keyed",
                         "$type": 1
@@ -14383,7 +14383,7 @@
                           "_type": {
                             "$type": 350,
                             "_name": {
-                              "$type": 318,
+                              "$type": 243,
                               "_name": {
                                 "$text": "Keyed",
                                 "$type": 1
@@ -14538,7 +14538,7 @@
                         "_type": {
                           "$type": 350,
                           "_name": {
-                            "$type": 318,
+                            "$type": 243,
                             "_name": {
                               "$text": "Keyed",
                               "$type": 1
@@ -14685,7 +14685,7 @@
                       "_type": {
                         "$type": 350,
                         "_name": {
-                          "$type": 318,
+                          "$type": 243,
                           "_name": {
                             "$text": "Keyed",
                             "$type": 1
@@ -14824,7 +14824,7 @@
                 "_type": {
                   "$type": 350,
                   "_name": {
-                    "$type": 318,
+                    "$type": 243,
                     "_name": {
                       "$text": "Keyed",
                       "$type": 1
@@ -15087,7 +15087,7 @@
               "_type": {
                 "$type": 350,
                 "_name": {
-                  "$type": 318,
+                  "$type": 243,
                   "_name": {
                     "$text": "Keyed",
                     "$type": 1
@@ -15159,7 +15159,7 @@
             "_type": {
               "$type": 350,
               "_name": {
-                "$type": 318,
+                "$type": 243,
                 "_name": {
                   "$text": "Keyed",
                   "$type": 1
@@ -15226,7 +15226,7 @@
         "_type": {
           "$type": 350,
           "_name": {
-            "$type": 318,
+            "$type": 243,
             "_name": {
               "$text": "Keyed",
               "$type": 1
@@ -15304,7 +15304,7 @@
       "_type": {
         "$type": 350,
         "_name": {
-          "$type": 318,
+          "$type": 243,
           "_name": {
             "$text": "Keyed",
             "$type": 1
@@ -15399,7 +15399,7 @@
     "input": {
       "$type": 350,
       "_name": {
-        "$type": 318,
+        "$type": 243,
         "_name": {
           "$text": "Keyed",
           "$type": 1
@@ -15488,7 +15488,7 @@
     "expectedOutput": "Iterable.Keyed",
     "grammar": "typescript",
     "input": {
-      "$type": 318,
+      "$type": 243,
       "_name": {
         "$text": "Keyed",
         "$type": 1
@@ -15499,7 +15499,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nexport interface Foo {\n  export function OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;\n}\n"
   },
   {
@@ -15508,7 +15508,7 @@
     "expectedSourceOut": "Iterable.Keyed",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Iterable.Keyed",
     "wrappedOffset": 10,
     "wrappedText": "type _X = Iterable.Keyed[];"
@@ -49244,7 +49244,7 @@
                   {
                     "$type": 377,
                     "_type": {
-                      "$type": 318,
+                      "$type": 243,
                       "_name": {
                         "$text": "D",
                         "$type": 1
@@ -49365,7 +49365,7 @@
               {
                 "$type": 377,
                 "_type": {
-                  "$type": 318,
+                  "$type": 243,
                   "_name": {
                     "$text": "D",
                     "$type": 1
@@ -49478,7 +49478,7 @@
             {
               "$type": 377,
               "_type": {
-                "$type": 318,
+                "$type": 243,
                 "_name": {
                   "$text": "D",
                   "$type": 1
@@ -49590,7 +49590,7 @@
           {
             "$type": 377,
             "_type": {
-              "$type": 318,
+              "$type": 243,
               "_name": {
                 "$text": "D",
                 "$type": 1
@@ -49666,7 +49666,7 @@
         {
           "$type": 377,
           "_type": {
-            "$type": 318,
+            "$type": 243,
             "_name": {
               "$text": "D",
               "$type": 1
@@ -49803,7 +49803,7 @@
     "input": {
       "$type": 377,
       "_type": {
-        "$type": 318,
+        "$type": 243,
         "_name": {
           "$text": "D",
           "$type": 1
@@ -49833,7 +49833,7 @@
     "expectedOutput": "C.D",
     "grammar": "typescript",
     "input": {
-      "$type": 318,
+      "$type": 243,
       "_name": {
         "$text": "D",
         "$type": 1
@@ -49844,7 +49844,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na.b<[C]>();\na<C.D[]>();\n"
   },
   {
@@ -49853,7 +49853,7 @@
     "expectedSourceOut": "C.D",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "C.D",
     "wrappedOffset": 10,
     "wrappedText": "type _X = C.D[];"
@@ -82970,7 +82970,7 @@
           "_value": {
             "$type": 358,
             "_type": {
-              "$type": 318,
+              "$type": 243,
               "_name": {
                 "$text": "P",
                 "$type": 1
@@ -83266,7 +83266,7 @@
       "_value": {
         "$type": 358,
         "_type": {
-          "$type": 318,
+          "$type": 243,
           "_name": {
             "$text": "P",
             "$type": 1
@@ -83679,7 +83679,7 @@
     "input": {
       "$type": 358,
       "_type": {
-        "$type": 318,
+        "$type": 243,
         "_name": {
           "$text": "P",
           "$type": 1
@@ -83860,7 +83860,7 @@
     "expectedOutput": "Person.P",
     "grammar": "typescript",
     "input": {
-      "$type": 318,
+      "$type": 243,
       "_name": {
         "$text": "P",
         "$type": 1
@@ -83871,7 +83871,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ntype T = keyof Person;\ntype T = keyof Person.P;\ntype T = keyof Person<P>;\ntype T = keyof (Person);\n\ntype T = typeof Person;\ntype T = typeof Person.P;\ntype T = typeof import('person');\n\ntype T = keyof typeof Person;\n\ntype T = keyof U[number];\ntype T = keyof U & V;\n\ntype T = typeof array[number];\n"
   },
   {
@@ -83880,7 +83880,7 @@
     "expectedSourceOut": "Person.P",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Person.P",
     "wrappedOffset": 10,
     "wrappedText": "type _X = Person.P[];"
@@ -90181,7 +90181,7 @@
                     }
                   },
                   {
-                    "$type": 318,
+                    "$type": 243,
                     "_name": {
                       "$text": "C",
                       "$type": 1
@@ -90473,7 +90473,7 @@
                 }
               },
               {
-                "$type": 318,
+                "$type": 243,
                 "_name": {
                   "$text": "C",
                   "$type": 1
@@ -90743,7 +90743,7 @@
             }
           },
           {
-            "$type": 318,
+            "$type": 243,
             "_name": {
               "$text": "C",
               "$type": 1
@@ -90966,7 +90966,7 @@
           }
         },
         {
-          "$type": 318,
+          "$type": 243,
           "_name": {
             "$text": "C",
             "$type": 1
@@ -91148,7 +91148,7 @@
               }
             },
             {
-              "$type": 318,
+              "$type": 243,
               "_name": {
                 "$text": "C",
                 "$type": 1
@@ -91231,7 +91231,7 @@
     "expectedOutput": "B.C",
     "grammar": "typescript",
     "input": {
-      "$type": 318,
+      "$type": 243,
       "_name": {
         "$text": "C",
         "$type": 1
@@ -91242,7 +91242,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ntype t = []\ntype t = [A,]\ntype t = [A|B, C]\ntype t = readonly [A[], B.C]\n\n// special optional and rest type syntax\ntype t = [string?, ...B]\n\n// labeled elements\ntype t = [a: A, b?: B, ...c: C[]]\n"
   },
   {
@@ -91251,7 +91251,7 @@
     "expectedSourceOut": "B.C",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "B.C",
     "wrappedOffset": 10,
     "wrappedText": "type _X = B.C[];"
@@ -115207,7 +115207,7 @@
       }
     },
     "kind": "render",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ndeclare class Error {\n  constructor: Function\n}\n\ndeclare var foo: number;\n\ndeclare const bar = \"baz\";\n\ndeclare function greet(greeting: string): void;\n\ndeclare namespace myLib {\n    function makeGreeting(s: string): string;\n    let numberOfGreetings: number;\n\n    interface LogOptions {\n      verbose?: boolean;\n    }\n    interface AlertOptions {\n      modal: boolean;\n      title?: string;\n      color?: string;\n    }\n}\n\ndeclare class Greeter {\n  constructor(greeting: string);\n\n  greeting: string;\n  showGreeting(): void;\n}\n\ndeclare module Foo.Bar { export var foo; };\n\ndeclare module Foo {\n  break;\n  continue;\n  debugger;\n  do { } while (true);\n  for (x in null) { }\n  for (;;) { }\n  for (let i = 0; i < 3; i++) { }\n  if (true) { } else { }\n  1;\n  return;\n  switch (x) {\n      case 1:\n          break;\n      default:\n          break;\n  }\n  throw \"hello\";\n  try { }\n  catch (e) { }\n  finally { }\n}\n"
   },
   {
@@ -115216,7 +115216,7 @@
     "expectedSourceOut": "Foo.Bar",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "nested_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Foo.Bar",
     "wrappedOffset": 11,
     "wrappedText": "import r = Foo.Bar;"

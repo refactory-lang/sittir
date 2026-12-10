@@ -38,7 +38,7 @@ export function rebuildKeywordOpenersPythonGenerated() {
 			condition: py.build.parenthesizedExpression(py.build.identifier("x")),
 		})), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression(py.build.identifier("x")))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
 			name: py.build.identifier("g"),
-			value: py.build.lambda({
+			value: py.build.lambdaExpression({
 				body: py.build.parenthesizedExpression(py.build.identifier("x")),
 			}),
 		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
