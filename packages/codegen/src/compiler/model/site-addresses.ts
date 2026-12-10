@@ -253,7 +253,7 @@ export function resolveLabels(
 	}
 
 	const out = new Map<number, { readonly arm: string; readonly origin: PreferenceOrigin; readonly address: string }>();
-	const order = longerAfterPrefix(
+	const order = overriddenFirst(
 		[...entries].sort((a, b) => b.hits.size - a.hits.size || Number(a.declared) - Number(b.declared)),
 		membersOf
 	);
@@ -281,30 +281,25 @@ export function resolveLabels(
 	return out;
 }
 
-function longerAfterPrefix<T extends { readonly address: string; readonly declared: boolean; readonly hits: ReadonlySet<number> }>(
+function overriddenFirst<T extends { readonly address: string; readonly declared: boolean; readonly hits: ReadonlySet<number> }>(
 	order: readonly T[],
 	membersOf: SupertypeMembers
 ): T[] {
-	const out = [...order];
-	const declared = order
-		.filter((entry) => entry.declared)
-		.map((entry) => ({ entry, segments: addressSegments(entry.address) }))
-		.sort((a, b) => a.segments.length - b.segments.length);
-	for (const { entry, segments } of declared) {
-		const extendsOf = declared.filter(
-			(prefix) =>
-				prefix.segments.length < segments.length &&
-				prefix.entry.hits.size === entry.hits.size &&
-				[...entry.hits].every((site) => prefix.entry.hits.has(site)) &&
-				isPrefixOf(prefix.segments, segments, membersOf, '')
-		);
-		const from = out.indexOf(entry);
-		const to = Math.max(-1, ...extendsOf.map((prefix) => out.indexOf(prefix.entry)));
-		if (to <= from) continue;
-		out.splice(from, 1);
-		out.splice(to, 0, entry);
-	}
-	return out;
+	const declared = order.filter((entry) => entry.declared).map((entry) => ({ entry, segments: addressSegments(entry.address) }));
+	const overridden = new Set(
+		declared
+			.filter(({ entry, segments }) =>
+				declared.some(
+					(longer) =>
+						longer.segments.length > segments.length &&
+						longer.entry.hits.size === entry.hits.size &&
+						[...entry.hits].every((site) => longer.entry.hits.has(site)) &&
+						isPrefixOf(segments, longer.segments, membersOf, '')
+				)
+			)
+			.map(({ entry }) => entry)
+	);
+	return [...order.filter((entry) => overridden.has(entry)), ...order.filter((entry) => !overridden.has(entry))];
 }
 
 export function addressSegments(text: string): readonly PreferenceSegment[] {

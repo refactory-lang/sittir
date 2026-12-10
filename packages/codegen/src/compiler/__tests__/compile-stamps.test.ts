@@ -79,6 +79,22 @@ describe('the stamps a compiled model holds', () => {
 		expect(site?.defaultArm).toBe('semi');
 	}, FULL_PIPELINE_TIMEOUT);
 
+	it('keeps declaration order between two addresses that do not extend each other', async () => {
+		const model = await compiled('typescript');
+		const { nodeMap, raw, generatedIdTables } = model;
+		const declared = raw.options as Record<string, Record<string, unknown>>;
+		const options = {
+			...declared,
+			object_type_content: { ...declared.object_type_content, 'item:/_/kind': preference('comma'), 'item:/separator': preference('comma') }
+		} as NonNullable<typeof raw.options>;
+		const list = storageNodeOf(nodeMap.nodes.get('object_type_content'));
+		if (!(list instanceof AssembledList)) throw new Error('object_type_content is not a list');
+		registerOptions({ nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables), options });
+		expect(list.resolvedSeparatorArm).toBe('comma');
+		const site = emitSitesOf(model, 'typescript', options).find((s) => s.source === 'separator' && s.kind === 'object_type_content');
+		expect(site?.defaultArm).toBe('comma');
+	}, FULL_PIPELINE_TIMEOUT);
+
 	it('refuses at emit a pair from two roots that only spacing sites rank', async () => {
 		const model = await compiled('typescript');
 		const { nodeMap, raw, generatedIdTables } = model;

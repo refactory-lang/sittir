@@ -4176,7 +4176,8 @@ resolving by declaration order.
 Two declarations can reach the identical set of the sites one resolution sees
 while one address extends the other. The longer one wins: its sites lie within
 the shorter's in every resolution, so a resolution that sees fewer sites ranks
-the pair as one that sees all of them does. Every other pair keeps its order.
+the pair as one that sees all of them does. The shorter one can then win no site,
+so it is applied before every other entry and no other pair changes order.
 
 A site one address only reaches through the cascade of a token face is not part of that overlap when the other address names it directly: the direct row refines the cascaded one, so a kind row may span its members (a kind and the variants nested under it) even though the grammar-wide face cascades onto the kind's own edge. The cascade never overwrites a site a direct row reaches, whichever order the entries are resolved in.
 
