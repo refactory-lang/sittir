@@ -80,9 +80,9 @@ flowchart LR
 - `run.py` takes the grammar. Its tools are object, arena, deep-read and walk, plus oxfmt and oxlint for typescript.
 - `reference-worker.mjs`, `admit.mjs` and `corpus.mjs` load `packages/<grammar>` (its dist and its native addon) where they load typescript's today.
 - **The walk probe builds any grammar's parser.** Its build script takes the grammar's name and `.sittir/src`, and a generated shim gives the binary one entry point for the parser's language function, so the binary's code is the same for every grammar. `ts-walk` becomes `walk`.
-- **Unchecked:**
-  - The deep read calls the same addon functions on every grammar (`parseRecords`, `arenaMemory`, `backerParity`). That every grammar's addon exports them is not checked.
-  - `corpus-batch.mjs`'s non-ASCII text phases read sources it chooses per grammar. What they read for go, java, csharp, regex and scm is not checked.
+- **Checked:**
+  - The deep read calls the same addon functions on every grammar (`parseRecords`, `arenaMemory`, `backerParity`, `externalBuffers`). All eight grammars' addons declare them, because all eight come from one `sittir_core::napi_engine!`. Go's, java's and csharp's are read from their typings, not run.
+  - The reference run passes `corpusBatch` no non-ASCII sources, so its non-ASCII text phases time an empty loop in every grammar, typescript included, and the summary leaves them out. A corpus's own non-ASCII files are read inside the text read. `nonAsciiSources` and its synthetic sources belong to the paired runner.
 - The summary job writes one section per grammar, per CPU over the copies that finished:
   - fidelity: accepted, refused, and renders that differ;
   - phase medians in object and arena storage;
