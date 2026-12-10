@@ -375,10 +375,10 @@ describe('a kind edge answers to its edge token’s face as a cascaded address',
 			false
 		);
 		const byAddress = new Map([...resolved].map(([i, v]) => [sites[i]!.address, v]));
-		expect(byAddress.get('args_before')).toEqual({ arm: 'space', origin: 'preference' });
-		expect(byAddress.get('lparen_before')).toEqual({ arm: 'tight', origin: 'literal-default' });
+		expect(byAddress.get('args_before')).toEqual({ arm: 'space', origin: 'preference', address: 'args/before' });
+		expect(byAddress.get('lparen_before')).toEqual({ arm: 'tight', origin: 'literal-default', address: '_/"("/before' });
 		const cascadedOnly = resolveLabels([{ path: '_/"("/before', arm: 'tight' }], [], sites, NO_SUPERTYPES, false);
-		expect(new Map([...cascadedOnly].map(([i, v]) => [sites[i]!.address, v])).get('args_before')).toEqual({ arm: 'tight', origin: 'cascade' });
+		expect(new Map([...cascadedOnly].map(([i, v]) => [sites[i]!.address, v])).get('args_before')).toEqual({ arm: 'tight', origin: 'cascade', address: '_/"("/before' });
 	});
 });
 
@@ -404,9 +404,9 @@ describe('a kind row over a kind and its members refines a site the wildcard onl
 			false
 		);
 		const byAddress = new Map([...resolved].map(([i, v]) => [sites[i]!.address, v]));
-		expect(byAddress.get('args_before')).toEqual({ arm: 'space', origin: 'preference' });
-		expect(byAddress.get('args_in_before')).toEqual({ arm: 'space', origin: 'preference' });
-		expect(byAddress.get('lparen_before')).toEqual({ arm: 'tight', origin: 'literal-default' });
+		expect(byAddress.get('args_before')).toEqual({ arm: 'space', origin: 'preference', address: 'args/before' });
+		expect(byAddress.get('args_in_before')).toEqual({ arm: 'space', origin: 'preference', address: 'args/before' });
+		expect(byAddress.get('lparen_before')).toEqual({ arm: 'tight', origin: 'literal-default', address: '_/"("/before' });
 	});
 });
 

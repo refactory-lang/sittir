@@ -5,6 +5,7 @@ import { deriveSurface } from '../../emitters/surface/surface.ts';
 import { collectGrammarDiagnosticsForGrammar } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { collectGeneratedKindEntries, predictedIdTablesOf, predictedKindsOf, type GeneratedIdEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { registerOptions } from '../../compiler/model/site-preferences.ts';
+import { stampDelimiterFacets } from '../../compiler/model/delimiter-facets.ts';
 import { buildRuleCatalog } from '../../compiler/rule-catalog.ts';
 import type { LinkedGrammar, RawGrammar } from '../../compiler/types.ts';
 import type { NodeMapWithIdTables } from './node-map-fixtures.ts';
@@ -36,6 +37,7 @@ export function assembleUnsurfaced(
 	const normalized = normalizeGrammar(linkPredicted(raw, { generatedIdTables }));
 	const nodeMap = assemble(AssembleCtx.from(normalized));
 	registerOptions({ nodeMap, kindEntries: collectGeneratedKindEntries(normalized.generatedIdTables), options: raw.options });
+	stampDelimiterFacets(nodeMap);
 	return { nodeMap, generatedIdTables: normalized.generatedIdTables };
 }
 

@@ -573,6 +573,8 @@ Nothing is committed but the result, which is appended to the census note as its
 
 ### Task 14b: One time for the model's stamps
 
+**Status:** done. The stamps are moved, a single root's pair ranks by the longer address and emit refuses the rest. Step 1's one read in the window is none: `registerOptions` reaches none of the seven. `delimiterOf` was already assembly's (`stampDelimiterTokens`), so only `delimiterRole` was late; census §9 is corrected. The regen has no generated diff, no row moves and no committed grammar is refused. The two-root case is tested on compiled typescript.
+
 The two stamps that today land after compile move into compile, so every fact the model holds has one answer once `compileGrammar` returns.
 
 **Ruled** (design, 2026-12-10, on implement's report that compile's stamped list arm can differ from emit's): compile resolves the options block without the render rules' spacing sites, so typescript's `item:/separator` and `item:/separator/kind` both reach only the kind site there, and declaration order picks `comma` where emit, seeing every site, gives the preference-address spec's `semi`. Compile is the departure. The fix ranks a single root's pair as that spec's "Resolving: scope by site set" does ("Within a single root the rule degenerates to the longer path winning"), and refuses at emit any pair that only spacing sites rank. Plain depth for every tie is not taken, since the spec defines specificity "on the site set rather than on path length" for two roots. Resolving once at compile against every site would need the joins and `stampStaticSpacing` at compile, against §9's placement, so it isn't queued.
@@ -588,22 +590,22 @@ The two stamps that today land after compile move into compile, so every fact th
 - Modify the glossary entries: `registerOptions`, `collectSitePreferences`, `stampResolvedDefaults` (delete), `stampDelimiterFacets`, `AssembledList::resolvedDelimiterArm`, `AssembledList::resolvedSeparatorArm`, `separatorRequired` ("stamped once resolution has run" becomes "stamped by `registerOptions`").
 - Test: `compiler/__tests__/compile-stamps.test.ts`.
 
-- [ ] **Step 1: Readers before the new place.** With Infigraph `find_all_references`, list every reader of `configSlots`, `soleSlot`, `delimiterOf`, `delimiterRole`, `delimiterFacets`, `resolvedDelimiterArm` and `resolvedSeparatorArm` that runs between assembly and the new `stampDelimiterFacets` call, `registerOptions` included.
+- [x] **Step 1: Readers before the new place.** With Infigraph `find_all_references`, list every reader of `configSlots`, `soleSlot`, `delimiterOf`, `delimiterRole`, `delimiterFacets`, `resolvedDelimiterArm` and `resolvedSeparatorArm` that runs between assembly and the new `stampDelimiterFacets` call, `registerOptions` included.
   Expected: none. A reader there is a stop for review: it reads today's earlier answer.
-- [ ] **Step 2: Write the failing test.** After `compileGrammar` alone (no emit), for python and rust:
+- [x] **Step 2: Write the failing test.** After `compileGrammar` alone (no emit), for python and rust:
   - python `string_start`'s and rust `raw_string_literal_start`'s `configSlots` names are `['prefix']` (census §9a, item 1);
   - for every list over the eight grammars, `resolvedDelimiterArm` and `resolvedSeparatorArm` equal what `collectSitePreferences` resolves for the list's sites after the renderer's rules exist;
   - implement's repro, as a unit test: typescript `object_type_content` with `'item:/separator': preference('comma')` beside `item:/separator/kind` resolves `semi` from compile alone and from emit. It is red before the ranking change;
   - a two-root pair that ties at compile and differs only through spacing sites is refused at emit with `option-address-invalid`;
   - over the eight grammars, every choice site's registered arm equals `collectSitePreferences`' arm.
-- [ ] **Step 3: Run it, and see it fail.**
+- [x] **Step 3: Run it, and see it fail.**
   Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/compile-stamps.test.ts`
   Expected: FAIL. `configSlots` is `[]` for both kinds, and no list holds an arm.
-- [ ] **Step 4: Move the stamps.** As in Files.
-- [ ] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
-- [ ] **Step 6: Regen, compare, validate.** Task 15's commands.
+- [x] **Step 4: Move the stamps.** As in Files.
+- [x] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
+- [x] **Step 6: Regen, compare, validate.** Task 15's commands.
   Expected: no generated diff, no row moves and no refusal. A diff from a single-root tie that declaration order decides today, or a refusal in a committed grammar, stops for review. Today the surface reads `configSlots`' earlier answer for the two kinds and the emitters the later one (census §9a, item 1), so a diff in python `string_start`'s or rust `raw_string_literal_start`'s surface output is the earlier answer going away: a stop for review, with the diff.
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
   ```bash
   git commit -m "refactor(codegen): a list's declared arms and the delimiter facets are stamped at compile"
   ```
