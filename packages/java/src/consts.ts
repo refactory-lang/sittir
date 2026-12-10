@@ -74,7 +74,7 @@ export const TOKEN_INTERIORS = {
 	},
 	hex_floating_point_literal_arm2: {
 		regex:
-			'^(?<prefix>0x|0X)(?<content>(?:[A-Fa-f0-9]+)?)\\.(?<content3>[A-Fa-f0-9]+(?:(?:[pP])(?:(?:-|\\+))?(?:0|(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?)(?:(?:[fFdD]))?)?)$',
+			'^(?<prefix>0x|0X)(?<content>(?:[A-Fa-f0-9]+)?)\\.(?<content3>[A-Fa-f0-9]+(?:[pP])(?:(?:-|\\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$',
 		slots: [
 			{ name: 'prefix', propertyName: 'prefix' },
 			{ name: 'content', propertyName: 'content' },

@@ -40,3 +40,31 @@ enrich would promote the pattern in the `white_space` field to a kind of its
 own, and a layer must be enrich's fixpoint. `bindings.scm` marks it
 `@unclaimed` as a layout token: the white space before the line terminator is
 no part of the string's value.
+
+### `hex_floating_point_literal` (`packages/java/grammar.sittir.ts`, `rules:`)
+
+Reauthored with two causes. In JLS 3.10.2 a HexadecimalFloatingPointLiteral is
+HexSignificand BinaryExponent [FloatTypeSuffix], a BinaryExponent is
+BinaryExponentIndicator SignedInteger, and a SignedInteger is [Sign] Digits.
+
+- `accepts-invalid-syntax`: upstream makes the binary exponent optional, so it
+  reads `0x5.4`, `0x5.` and `0x.4` as literals, which javac rejects
+  ("malformed floating-point literal"). With no exponent, the significand of
+  digits with an optional point is also integer text such as `0xFF`, so a
+  portable integer value would build as either that form or a decimal integer
+  literal, and no default decides between them.
+- `rejects-valid-syntax`: upstream spells the exponent's digits as a decimal
+  integer literal's, which allow no leading zero and only one underscore after
+  the first digit, so it rejects `0x1p01` and `0x1p1__0`, which javac accepts.
+
+The rule keeps upstream's prefix, significand, sign and float type suffix. Its
+exponent is required, and the exponent's digits are JLS Digits,
+`seq(/[0-9]+/, repeat(seq(/_+/, /[0-9]+/)))`, as one token with no choice in
+it. A choice there would split each form of the literal in two, so the literal
+keeps its two forms: `hex_floating_point_literal_arm1`, digits with an optional
+point after them, and `hex_floating_point_literal_arm2`, digits after a point.
+
+Upstream's corpus entry "floating point literals" holds `0x5.4;`, so the
+validators leave it out as a parse error. The local entry "floating point
+literals, each hex one with its binary exponent" is that entry with `0x5.4p0;`
+in its place.

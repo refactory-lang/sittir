@@ -125,7 +125,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.EnhancedForStatement.Parsed
 				| T.FieldAccess.Parsed
 				| T.ForStatement.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -351,7 +350,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -884,7 +882,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -984,7 +981,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1084,7 +1080,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1184,7 +1179,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1284,7 +1278,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1384,7 +1377,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1484,7 +1476,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1584,7 +1575,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1684,7 +1674,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1784,7 +1773,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1884,7 +1872,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -1984,7 +1971,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2078,7 +2064,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2169,7 +2154,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2262,7 +2246,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2353,7 +2336,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2447,7 +2429,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2538,7 +2519,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2632,7 +2612,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2723,7 +2702,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2817,7 +2795,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -2908,7 +2885,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3002,7 +2978,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3093,7 +3068,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3187,7 +3161,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3278,7 +3251,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3372,7 +3344,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3463,7 +3434,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3557,7 +3527,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3648,7 +3617,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3742,7 +3710,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3833,7 +3800,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -3927,7 +3893,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4018,7 +3983,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4112,7 +4076,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4203,7 +4166,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4297,7 +4259,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4388,7 +4349,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4482,7 +4442,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4573,7 +4532,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4667,7 +4625,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4758,7 +4715,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4852,7 +4808,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -4943,7 +4898,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5037,7 +4991,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5128,7 +5081,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5222,7 +5174,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5350,7 +5301,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5468,7 +5418,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5588,7 +5537,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5737,7 +5685,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5828,7 +5775,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -5919,7 +5865,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -6013,7 +5958,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -6108,7 +6052,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -6164,7 +6107,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
@@ -6239,7 +6181,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
@@ -6350,7 +6291,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -6444,7 +6384,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -6692,7 +6631,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.EnhancedForStatement.Parsed
 				| T.FieldAccess.Parsed
 				| T.ForStatement.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -6824,7 +6762,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.EnhancedForStatement.Parsed
 				| T.FieldAccess.Parsed
 				| T.ForStatement.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -6932,7 +6869,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -7045,7 +6981,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -7141,7 +7076,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
 				| T.FieldAccess.Parsed
-				| T.HexFloatingPointLiteralArm1.Parsed
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
@@ -7243,7 +7177,7 @@ export interface JavaMap extends V.GrammarMap {
 	};
 	readonly inputs: {
 		readonly identifier: string;
-		readonly 'literal.number.float': string | number;
+		readonly 'literal.number.float': string;
 		readonly 'literal.number.integer': string | number;
 		readonly 'literal.number.integer.binary': number;
 		readonly 'literal.number.integer.hex': string | number;

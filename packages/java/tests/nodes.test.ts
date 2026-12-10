@@ -2998,12 +2998,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('hex_floating_point_literal_arm2', () => {
 		it('factory produces correct type', () => {
-			const node = ir.hexFloatingPointLiteralArm2({ prefix: '0x', content: 'a', content3: 'a' });
+			const node = ir.hexFloatingPointLiteralArm2({ prefix: '0x', content: 'a', content3: 'Ap0_0' });
 			expect(node.$type).toBe(TSKindId.HexFloatingPointLiteralArm2);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.hexFloatingPointLiteralArm2({ prefix: '0x', content: 'a', content3: 'a' });
+			const node = ir.hexFloatingPointLiteralArm2({ prefix: '0x', content: 'a', content3: 'Ap0_0' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

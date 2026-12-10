@@ -6152,8 +6152,7 @@ export function coerceToHexFloatingPointLiteralArm1<const I extends T.HexFloatin
 export function coerceToHexFloatingPointLiteralArm1(
 	input: T.HexFloatingPointLiteralArm1.Loose
 ): ReturnType<typeof F.buildHexFloatingPointLiteralArm1> {
-	if (typeof input !== 'string' && !(typeof input === 'number' || typeof input === 'bigint'))
-		return input as unknown as ReturnType<typeof F.buildHexFloatingPointLiteralArm1>;
+	if (typeof input !== 'string') return input as unknown as ReturnType<typeof F.buildHexFloatingPointLiteralArm1>;
 	return F.buildHexFloatingPointLiteralArm1(input as Parameters<typeof F.buildHexFloatingPointLiteralArm1>[0]);
 }
 
@@ -6172,13 +6171,11 @@ export function resolveHexFloatingPointLiteralArm2_content(
 export function resolveHexFloatingPointLiteralArm2_content3(
 	value: T.HexFloatingPointLiteralArm2.LooseConfig['content3']
 ): Admit<T.HexFloatingPointLiteralArm2['_content3']> {
-	return typeof value === 'number' || typeof value === 'bigint'
-		? numberText(16, '', value)
-		: _resolveOne<string>(value, _K0, _K0);
+	return _resolveOne<string>(value, _K0, _K0);
 }
 
 export function coerceToHexFloatingPointLiteralArm2<const I extends T.HexFloatingPointLiteralArm2.Loose>(
-	input: I & NumericInput<I, undefined, { content3: true }> & RefuseUndeclared<I, T.HexFloatingPointLiteralArm2.Loose>
+	input: RefusingInput<I, T.HexFloatingPointLiteralArm2.Loose>
 ): ReturnType<typeof F.buildHexFloatingPointLiteralArm2>;
 export function coerceToHexFloatingPointLiteralArm2(
 	input: T.HexFloatingPointLiteralArm2.Loose

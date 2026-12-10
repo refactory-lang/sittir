@@ -24522,7 +24522,7 @@ fn prepare_hex_floating_point_literal_arm1<N: HexFloatingPointLiteralArm1Prepare
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::HEX_FLOATING_POINT_LITERAL_ARM2, interior = "^(?<prefix>0x|0X)(?<content>(?:[A-Fa-f0-9]+)?)\\.(?<content3>[A-Fa-f0-9]+(?:(?:[pP])(?:(?:-|\\+))?(?:0|(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?)(?:(?:[fFdD]))?)?)$", words = 10, built_words = 6, fields = HexFloatingPointLiteralArm2Fields, prepare = HexFloatingPointLiteralArm2Prepare, view = HexFloatingPointLiteralArm2NodeRecord, prepare_fn = prepare_hex_floating_point_literal_arm2)]
+#[node(kind = kind::HEX_FLOATING_POINT_LITERAL_ARM2, interior = "^(?<prefix>0x|0X)(?<content>(?:[A-Fa-f0-9]+)?)\\.(?<content3>[A-Fa-f0-9]+(?:[pP])(?:(?:-|\\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$", words = 10, built_words = 6, fields = HexFloatingPointLiteralArm2Fields, prepare = HexFloatingPointLiteralArm2Prepare, view = HexFloatingPointLiteralArm2NodeRecord, prepare_fn = prepare_hex_floating_point_literal_arm2)]
 pub struct HexFloatingPointLiteralArm2Node {
     #[wire(key = "$_layout")]
     #[layout]

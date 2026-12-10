@@ -273,7 +273,10 @@ export const build: PortableBuildTable = {
 									],
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -410,7 +413,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -529,7 +535,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -2020,7 +2029,10 @@ export const build: PortableBuildTable = {
 									],
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'body',
@@ -6065,7 +6077,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -6135,7 +6150,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6214,7 +6232,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6293,7 +6314,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6372,7 +6396,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6451,7 +6478,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6530,7 +6560,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6609,7 +6642,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6688,7 +6724,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6767,7 +6806,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6846,7 +6888,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6925,7 +6970,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -6986,7 +7034,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7015,7 +7066,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7072,7 +7126,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7101,7 +7158,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7158,7 +7218,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7187,7 +7250,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7244,7 +7310,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7273,7 +7342,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7330,7 +7402,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7359,7 +7434,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7416,7 +7494,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7445,7 +7526,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7502,7 +7586,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7531,7 +7618,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7588,7 +7678,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7617,7 +7710,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7674,7 +7770,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7703,7 +7802,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7760,7 +7862,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7789,7 +7894,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7846,7 +7954,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7875,7 +7986,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -7932,7 +8046,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -7961,7 +8078,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8018,7 +8138,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8047,7 +8170,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8104,7 +8230,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8133,7 +8262,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8190,7 +8322,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8219,7 +8354,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8276,7 +8414,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8305,7 +8446,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8362,7 +8506,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8441,7 +8588,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8469,7 +8619,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8525,7 +8678,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8553,7 +8709,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8609,7 +8768,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'right',
@@ -8637,7 +8799,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -8728,7 +8893,10 @@ export const build: PortableBuildTable = {
 									],
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -8958,7 +9126,10 @@ export const build: PortableBuildTable = {
 									],
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'classBody',
@@ -9067,7 +9238,10 @@ export const build: PortableBuildTable = {
 									],
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'typeArguments',
@@ -9169,7 +9343,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'templateArgument',
@@ -9264,7 +9441,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'castExpressionArm',
@@ -9335,7 +9515,10 @@ export const build: PortableBuildTable = {
 									],
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -9513,7 +9696,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'consequence',
@@ -9542,7 +9728,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'alternative',
@@ -9571,7 +9760,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -9619,7 +9811,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -9717,7 +9912,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -9897,7 +10095,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'property',
@@ -9967,7 +10168,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'property',
@@ -10047,7 +10251,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'typeArguments',
@@ -10166,7 +10373,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -10212,7 +10422,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'index',
@@ -10241,7 +10454,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -10292,7 +10508,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10348,7 +10567,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10404,7 +10626,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10460,7 +10685,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10521,7 +10749,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10576,7 +10807,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10637,7 +10871,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10692,7 +10929,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -10794,7 +11034,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -11242,24 +11485,6 @@ export const build: PortableBuildTable = {
 					]
 				},
 				{
-					kind: 128,
-					builder: 'hexFloatingPointLiteral.arm1',
-					digits: {
-						base: 16,
-						affix: '0x'
-					},
-					slots: [],
-					presets: [],
-					flags: {},
-					scalar: 'integer',
-					when: [
-						{
-							absent: [],
-							required: ['$value']
-						}
-					]
-				},
-				{
 					kind: 126,
 					builder: 'decimalFloatingPointLiteralArm4.arm1',
 					slots: [],
@@ -11284,11 +11509,21 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					]
+				},
+				{
+					kind: 128,
+					builder: 'hexFloatingPointLiteral.arm1',
+					slots: [],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['$value']
+						}
+					]
 				}
-			],
-			builds: {
-				integer: 128
-			}
+			]
 		},
 		'literal.number.integer': {
 			root: true,
@@ -12056,7 +12291,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -12145,7 +12383,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -12317,7 +12558,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'alternative',
@@ -12386,7 +12630,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -12550,7 +12797,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -12599,7 +12849,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'updates',
@@ -12629,7 +12882,10 @@ export const build: PortableBuildTable = {
 									},
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'body',
@@ -12696,7 +12952,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [
@@ -12769,7 +13028,10 @@ export const build: PortableBuildTable = {
 									],
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'condition',
@@ -12799,7 +13061,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'updates',
@@ -12829,7 +13094,10 @@ export const build: PortableBuildTable = {
 									},
 									many: true
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'body',
@@ -12896,7 +13164,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -12982,7 +13253,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'condition',
@@ -13146,7 +13420,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						},
 						{
 							name: 'body',
@@ -13213,7 +13490,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -13316,7 +13596,10 @@ export const build: PortableBuildTable = {
 										}
 									]
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -13500,7 +13783,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -13606,7 +13892,10 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
@@ -13995,6 +14284,14 @@ export const build: PortableBuildTable = {
 					when: []
 				}
 			]
+		}
+	},
+	values: {
+		literal: {
+			integer: 'literal.number.integer'
+		},
+		'literal.number': {
+			integer: 'literal.number.integer'
 		}
 	},
 	tokens: {

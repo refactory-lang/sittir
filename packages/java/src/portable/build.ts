@@ -562,7 +562,10 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.assignment.compound.add.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.add.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -753,7 +756,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -1040,10 +1043,10 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.bitwise_and.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.bitwise_and.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -1234,7 +1237,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -1521,10 +1524,10 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.bitwise_or.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.bitwise_or.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -1715,7 +1718,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -2002,10 +2005,10 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.bitwise_xor.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.bitwise_xor.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -2196,7 +2199,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -2478,7 +2481,10 @@ const expression_assignment_compound_divide$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.assignment.compound.divide.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.divide.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -2669,7 +2675,7 @@ const expression_assignment_compound_divide$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -2951,7 +2957,10 @@ const expression_assignment_compound_modulo$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.assignment.compound.modulo.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.modulo.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -3142,7 +3151,7 @@ const expression_assignment_compound_modulo$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -3429,10 +3438,10 @@ const expression_assignment_compound_multiply$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.multiply.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.multiply.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -3623,7 +3632,7 @@ const expression_assignment_compound_multiply$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -3910,10 +3919,10 @@ const expression_assignment_compound_shift_left$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.shift_left.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.shift_left.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -4104,7 +4113,7 @@ const expression_assignment_compound_shift_left$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -4391,10 +4400,10 @@ const expression_assignment_compound_shift_right$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.shift_right.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.shift_right.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -4585,7 +4594,7 @@ const expression_assignment_compound_shift_right$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -4872,10 +4881,10 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.shift_right_unsigned.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.shift_right_unsigned.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -5066,7 +5075,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -5353,10 +5362,10 @@ const expression_assignment_compound_subtract$174_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.assignment.compound.subtract.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.assignment.compound.subtract.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -5547,7 +5556,7 @@ const expression_assignment_compound_subtract$174_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -5784,7 +5793,10 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.add.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.add.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -5975,7 +5987,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -6212,7 +6224,10 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.add.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.add.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -6403,7 +6418,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -6640,7 +6655,10 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.divide.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.divide.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -6831,7 +6849,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -7068,7 +7086,10 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.divide.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.divide.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -7259,7 +7280,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -7496,7 +7517,10 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.modulo.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.modulo.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -7687,7 +7711,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -7924,7 +7948,10 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.modulo.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.modulo.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -8115,7 +8142,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -8352,7 +8379,10 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.multiply.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.multiply.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -8543,7 +8573,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -8782,7 +8812,10 @@ const expression_binary_arithmetic_multiply$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.multiply.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.multiply.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -8973,7 +9006,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -9210,7 +9243,10 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.subtract.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.subtract.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -9401,7 +9437,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -9640,7 +9676,10 @@ const expression_binary_arithmetic_subtract$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.arithmetic.subtract.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.arithmetic.subtract.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -9831,7 +9870,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -10068,7 +10107,10 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.bitwise.and.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.bitwise.and.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -10259,7 +10301,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -10496,7 +10538,10 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.bitwise.and.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.bitwise.and.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -10687,7 +10732,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -10924,7 +10969,10 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.bitwise.or.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.bitwise.or.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -11115,7 +11163,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -11352,7 +11400,10 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.bitwise.or.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.bitwise.or.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -11543,7 +11594,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -11780,7 +11831,10 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.bitwise.xor.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.bitwise.xor.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -11971,7 +12025,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -12208,7 +12262,10 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.bitwise.xor.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.bitwise.xor.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -12399,7 +12456,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -12636,7 +12693,10 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.comparison.equal.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.equal.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -12827,7 +12887,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.equal.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -13064,7 +13124,10 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.comparison.equal.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.equal.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -13255,7 +13318,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.equal.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -13492,7 +13555,10 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.comparison.greater.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.greater.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -13683,7 +13749,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.greater.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -13920,7 +13986,10 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.comparison.greater.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.greater.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -14111,7 +14180,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.greater.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -14350,10 +14419,10 @@ const expression_binary_comparison_greater_equal$175_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.binary.comparison.greater_equal.left',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.greater_equal.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -14544,7 +14613,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -14783,10 +14852,10 @@ const expression_binary_comparison_greater_equal$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.binary.comparison.greater_equal.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.greater_equal.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -14977,7 +15046,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -15214,7 +15283,10 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.comparison.less.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.less.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -15405,7 +15477,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.less.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -15642,7 +15714,10 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.comparison.less.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.less.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -15833,7 +15908,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.less.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -16072,10 +16147,10 @@ const expression_binary_comparison_less_equal$175_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.binary.comparison.less_equal.left',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.less_equal.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -16266,7 +16341,7 @@ const expression_binary_comparison_less_equal$175_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -16505,10 +16580,10 @@ const expression_binary_comparison_less_equal$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.binary.comparison.less_equal.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.less_equal.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -16699,7 +16774,7 @@ const expression_binary_comparison_less_equal$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -16938,7 +17013,10 @@ const expression_binary_comparison_not_equal$175_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.comparison.not_equal.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.not_equal.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -17129,7 +17207,7 @@ const expression_binary_comparison_not_equal$175_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -17368,10 +17446,10 @@ const expression_binary_comparison_not_equal$175_right = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.binary.comparison.not_equal.right',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.comparison.not_equal.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -17562,7 +17640,7 @@ const expression_binary_comparison_not_equal$175_right = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -17799,7 +17877,10 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.logical.and.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.logical.and.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -17990,7 +18071,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.logical.and.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -18227,7 +18308,10 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.logical.and.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.logical.and.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -18418,7 +18502,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.logical.and.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -18655,7 +18739,10 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.logical.or.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.logical.or.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -18846,7 +18933,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.logical.or.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -19083,7 +19170,10 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.binary.logical.or.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.logical.or.right', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -19274,7 +19364,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.logical.or.right', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -19513,10 +19603,10 @@ const expression_binary_membership_instanceof$176_left = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.binary.membership.instanceof.left',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.membership.instanceof.left', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -19707,7 +19797,7 @@ const expression_binary_membership_instanceof$176_left = (
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.binary.membership.instanceof.left', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -20046,7 +20136,10 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.argumentList(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
+		}
+		return unnumbered('expression.call.arguments', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -20237,7 +20330,7 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 			return b.argumentList(literal_null$16(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.argumentList(literal_number_float$128(value));
+			return unbuilt('expression.call.arguments', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return b.argumentList(literal_number_integer$121(value));
@@ -20474,7 +20567,10 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.call.arguments', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -20665,7 +20761,7 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.call.arguments', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -20926,7 +21022,10 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.member.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.argumentList(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
+		}
+		return unnumbered('expression.call.member.arguments', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -21117,7 +21216,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 			return b.argumentList(literal_null$16(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.argumentList(literal_number_float$128(value));
+			return unbuilt('expression.call.member.arguments', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return b.argumentList(literal_number_integer$121(value));
@@ -21354,7 +21453,10 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.member.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.call.member.arguments', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -21545,7 +21647,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.call.member.arguments', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -21883,7 +21985,10 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.conditional.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.conditional.alternative', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -22074,7 +22179,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.conditional.alternative', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -22311,7 +22416,10 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.conditional.condition', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.conditional.condition', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -22502,7 +22610,7 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.conditional.condition', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -22739,7 +22847,10 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.conditional.consequence', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.conditional.consequence', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -22930,7 +23041,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.conditional.consequence', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -23167,7 +23278,10 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.interpolation.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.interpolation.expression', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -23358,7 +23472,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.interpolation.expression', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -23476,7 +23590,10 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.member.object', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -23544,7 +23661,7 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.member.object', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -23686,7 +23803,10 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.member.object', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -23754,7 +23874,7 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.member.object', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -24285,7 +24405,10 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.member_reference.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.member_reference.object', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -24353,7 +24476,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.member_reference.object', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -24674,7 +24797,10 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.parenthesized.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.parenthesized.expression', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -24865,7 +24991,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('expression.parenthesized.expression', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -25468,7 +25594,10 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('statement.block.statements', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.expressionStatement(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
+		}
+		return unnumbered('statement.block.statements', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -25692,7 +25821,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			return b.expressionStatement(literal_null$16(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$128(value));
+			return unbuilt('statement.block.statements', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return b.expressionStatement(literal_number_integer$121(value));
@@ -26055,7 +26184,10 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('statement.return.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('statement.return.expression', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -26246,7 +26378,7 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('statement.return.expression', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -26483,7 +26615,10 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('statement.throw.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('statement.throw.expression', 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -26674,7 +26809,7 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			return literal_null$16(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$128(value);
+			return unbuilt('statement.throw.expression', value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$121(value);
@@ -27343,14 +27478,6 @@ const literal_null$16 = (input: PathInput<JavaMap, 'literal.null', 'null'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
 	return 16;
-};
-const literal_number_float$128 = (
-	input: PathInput<JavaMap, 'literal.number.float', 'float'>
-): ReturnType<typeof b.hexFloatingPointLiteral.arm1> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.float', unroutedSlot);
-	const value = input.$value;
-	return typeof value === 'bigint' ? b.hexFloatingPointLiteral.arm1(value) : b.hexFloatingPointLiteral.arm1(value);
 };
 const literal_number_integer$121 = (
 	input: PathInput<JavaMap, 'literal.number.integer', 'integer'>

@@ -6182,7 +6182,7 @@ export interface HexFloatingPointLiteralArm2 {
 	readonly __slotHints__?: {
 		readonly prefix: SlotHint<'0x' | '0X'>;
 		readonly content: SlotHint<string>;
-		readonly content3: SlotHint<string | number | bigint>;
+		readonly content3: SlotHint<string>;
 	};
 	readonly prefix: () => '0x' | '0X';
 	readonly content: () => string;
@@ -11942,7 +11942,7 @@ export interface DecimalFloatingPointLiteralArm4Arm2Ns extends LeafNs<
 > {}
 export interface HexFloatingPointLiteralArm1Ns extends LeafNs<
 	HexFloatingPointLiteralArm1,
-	string | number | bigint,
+	string,
 	HexFloatingPointLiteralArm1.Bound,
 	TSKindId.HexFloatingPointLiteralArm1
 > {}
@@ -16470,7 +16470,7 @@ export namespace DecimalFloatingPointLiteralArm3Arm2 {
 	export type Kind = TSKindId.DecimalFloatingPointLiteralArm3Arm2;
 }
 export namespace HexFloatingPointLiteralArm2 {
-	export type Config = WidenSlots<ConfigFor<TSKindId.HexFloatingPointLiteralArm2>, { content3: number | bigint }>;
+	export type Config = ConfigFor<TSKindId.HexFloatingPointLiteralArm2>;
 	export interface Bound extends BoundOf<T.HexFloatingPointLiteralArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.HexFloatingPointLiteralArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -16488,15 +16488,9 @@ export namespace HexFloatingPointLiteralArm2 {
 		>;
 		readonly $snapshot: () => Snapshot<T.HexFloatingPointLiteralArm2['$type']>;
 	}
-	export type Loose =
-		| LooseFor<TSKindId.HexFloatingPointLiteralArm2>
-		| WidenSlots<LooseConfigFor<TSKindId.HexFloatingPointLiteralArm2>, { content3: number | bigint }>
-		| string;
-	export type LooseConfig = WidenSlots<
-		LooseConfigFor<TSKindId.HexFloatingPointLiteralArm2>,
-		{ content3: number | bigint }
-	>;
-	export type BuildArgs = [config: WidenSlots<ConfigOf<T.HexFloatingPointLiteralArm2>, { content3: number | bigint }>];
+	export type Loose = LooseFor<TSKindId.HexFloatingPointLiteralArm2> | string;
+	export type LooseConfig = LooseConfigFor<TSKindId.HexFloatingPointLiteralArm2>;
+	export type BuildArgs = [config: ConfigOf<T.HexFloatingPointLiteralArm2>];
 	export type LooseArgs = [config: T.HexFloatingPointLiteralArm2.Loose];
 	export type Kind = TSKindId.HexFloatingPointLiteralArm2;
 }

@@ -141,7 +141,7 @@ export const _leafRe_buildDecimalFloatingPointLiteralArm4Arm1 = /^(?:0(?:(?:[eE]
 export const _leafRe_buildDecimalFloatingPointLiteralArm4Arm2 =
 	/^(?:(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?(?:(?:[eE])(?:(?:-|\+))?[0-9]+)?(?:[fFdD]))$/u;
 export const _leafRe_buildHexFloatingPointLiteralArm1 =
-	/^(?:(?:0x|0X)[A-Fa-f0-9]+(?:\.)?(?:(?:[pP])(?:(?:-|\+))?(?:0|(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?)(?:(?:[fFdD]))?)?)$/u;
+	/^(?:(?:0x|0X)[A-Fa-f0-9]+(?:\.)?(?:[pP])(?:(?:-|\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$/u;
 export const _leafRe_buildTextBlockWhiteSpace = /^(?:(?:[ \t\f]+))$/u;
 export const _slotRe_buildOctalIntegerLiteral_prefix = /^(?:0o|0O|0)$/u;
 export const _slotRe_buildOctalIntegerLiteral_content = /^(?:[0-7]+)$/u;
@@ -170,7 +170,7 @@ export const _slotRe_buildDecimalFloatingPointLiteralArm3Arm2_content2 =
 export const _slotRe_buildHexFloatingPointLiteralArm2_prefix = /^(?:0x|0X)$/u;
 export const _slotRe_buildHexFloatingPointLiteralArm2_content = /^(?:(?:[A-Fa-f0-9]+)?)$/u;
 export const _slotRe_buildHexFloatingPointLiteralArm2_content3 =
-	/^(?:[A-Fa-f0-9]+(?:(?:[pP])(?:(?:-|\+))?(?:0|(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?)(?:(?:[fFdD]))?)?)$/u;
+	/^(?:[A-Fa-f0-9]+(?:[pP])(?:(?:-|\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$/u;
 export const _slotRe_buildEscapeSequenceArm1_content = /^(?:(?:[^xu0-7]))$/u;
 export const _slotRe_buildEscapeSequenceArm2_content = /^(?:(?:[0-7]{1,3}))$/u;
 export const _slotRe_buildEscapeSequenceArm3_content = /^(?:(?:x[0-9a-fA-F]{2}))$/u;
@@ -11448,13 +11448,9 @@ export function objectDecimalFloatingPointLiteralArm4Arm2$view(
 	return node as unknown as T.DecimalFloatingPointLiteralArm4Arm2.Bound;
 }
 
-export function buildHexFloatingPointLiteralArm1<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
-): LeafLiteral<T.HexFloatingPointLiteralArm1.Bound['$type']>;
 export function buildHexFloatingPointLiteralArm1(
-	text: string | number | bigint
+	text: string
 ): LeafLiteral<T.HexFloatingPointLiteralArm1.Bound['$type']> {
-	text = numberText(16, '0x', text);
 	if (typeof text !== 'string')
 		throw new Error(`hex_floating_point_literal_arm1: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`hex_floating_point_literal_arm1: text must be non-empty`);
@@ -11493,21 +11489,17 @@ export function objectHexFloatingPointLiteralArm1$view(
 }
 
 export function buildHexFloatingPointLiteralArm2<
-	const C extends WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>,
 	PrefixSlot extends T.HexFloatingPointLiteralArm2.Config['prefix'],
 	ContentSlot extends T.HexFloatingPointLiteralArm2.Config['content'],
 	Content3Slot extends T.HexFloatingPointLiteralArm2.Config['content3']
 >(
-	config: C &
-		NumericConfig<C, { content3: true }> &
-		RefuseUndeclared<C, WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>> &
-		RefusingConfig<
-			WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>,
-			{ prefix: PrefixSlot; content: ContentSlot; content3: Content3Slot }
-		>
+	config: RefusingConfig<
+		T.HexFloatingPointLiteralArm2.Config,
+		{ prefix: PrefixSlot; content: ContentSlot; content3: Content3Slot }
+	>
 ): T.HexFloatingPointLiteralArm2.Bound;
 export function buildHexFloatingPointLiteralArm2(
-	config: WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>
+	config: T.HexFloatingPointLiteralArm2.Config
 ): T.HexFloatingPointLiteralArm2.Bound {
 	currentHandle()?.admit?.(TSKindId.HexFloatingPointLiteralArm2, [config]);
 	const _prefix = config.prefix;
@@ -11520,7 +11512,7 @@ export function buildHexFloatingPointLiteralArm2(
 		throw new Error(`hex_floating_point_literal_arm2.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildHexFloatingPointLiteralArm2_content.test(_content))
 		throw new Error(`hex_floating_point_literal_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	const _content3 = numberText(16, '', config.content3);
+	const _content3 = config.content3;
 	if (typeof _content3 !== 'string')
 		throw new Error(`hex_floating_point_literal_arm2.content3: text must be a string: ${describeValue(_content3)}`);
 	if (!_slotRe_buildHexFloatingPointLiteralArm2_content3.test(_content3))
@@ -11579,7 +11571,7 @@ function buildHexFloatingPointLiteralArm2$with(node: Held, setter: string, args:
 				rebuilt(node, handle, () => buildHexFloatingPointLiteralArm2({ ...config, content: value }))
 			);
 		case 'content3':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string>) =>
 				rebuilt(node, handle, () => buildHexFloatingPointLiteralArm2({ ...config, content3: value }))
 			);
 	}
