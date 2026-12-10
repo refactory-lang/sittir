@@ -144,12 +144,13 @@ flowchart LR
 ### A transform
 
 - **A transform is a path to match and a rewrite.** The rewrite takes one match's structure, and the run's resolution. It returns a structure, the same one to leave the match alone, or nothing to skip it.
-- **A match's structure is its projection.** Every object the runner projects remembers its parsed node, in a weak map the runner fills when it projects a match. A parse's own projection is unchanged, so parse, render and query pay nothing, and a match pays one entry per object of its projection. How a primitive leaf keeps its node is a call (§ Calls, design's review). A value returned as given is that parsed node, written as its source bytes. A new structure is built through the language's `portableBuild`.
+- **A match's structure is its projection.** Every object the runner projects remembers its parsed node, in a weak map the runner fills when it projects a match. A parse's own projection is unchanged, so parse, render and query pay nothing, and a match pays one entry per object of its projection. A primitive leaf keeps its node through its holder: a transform asks the runner for it by holder and slot and returns that node, so a moved literal keeps its spelling (the user, 2026-12-10: "Runner lookup"). A primitive moved without it is rebuilt from its value (`0x1F` becomes `31`). A value returned as given is that parsed node, written as its source bytes. A new structure is built through the language's `portableBuild`.
 - **The comparison is by identity, then by slot.**
   - The same object is unchanged.
   - A new object of the same `$path` is compared slot by slot, recursively.
   - A value of another path, a scalar that differs, or a new value is set in place at its slot.
   - In a list, items kept by identity keep their bytes. New items are built in place, and dropped items are removed in place (call 10).
+  - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
 - **A set lands at the grammar slot the portable slot's route reaches.** Where the route passes through a container the source lacks (a python function gaining a return type), the set builds the container through its seat, as a build does.
 - **Matches are found before any write, in tree order.** A match inside another match's subtree is rewritten first. Since a node is a reference, an outer rewrite that returns the inner node as given carries the inner edit with it. One that drops the inner node drops its edit.
 
@@ -377,6 +378,12 @@ The user ruled every call on 2026-12-10:
 - calls 5 and 7, by the same answer: the check and the all-or-none apply per transaction;
 - call 8, "Refuse, list sites (Recommended)";
 - calls 2–4, 6 and 9–14, "Approve as drafted (Recommended)".
+
+Design's review the same day raised four more, which the user ruled:
+- a primitive leaf keeps its node through a runner lookup by holder and slot ("Runner lookup (Recommended)");
+- a token a path value or a modifier spells, and an identifier's text, are set in place ("Yes, in place (Recommended)");
+- whether `$edit`'s list verbs edit a parsed list's items in place is still open, after the user's question about where they live.
+
 
 
 1. **The foundation is approach A:** structures in and out, compared and written back in place, with the source as the template. B and C are the alternatives.

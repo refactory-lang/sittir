@@ -1,6 +1,6 @@
 # sittir's native runtime on ast-grep's Rust port of tree-sitter: design
 
-**Status:** draft, 2026-12-10, not approved. A fork of sittir-brainstorm wrote it at the user's request. Brainstorm checked its claims about the port's activity, its open crash reports and the engine's export list against the repos. Nothing in it was built or measured. The user gave the why on 2026-12-10 (call 1) and held the spikes; calls 2–7 are open. Every number about the port is its author's, on ast-grep's workload.
+**Status:** draft, 2026-12-10, not approved. A fork of sittir-brainstorm wrote it at the user's request. Brainstorm checked its claims about the port's activity, its open crash reports and the engine's export list against the repos. Nothing in it was built or measured. The user gave the why on 2026-12-10 (call 1) and held the spikes. Asked which fork (call 2), the user chose "Wait": no fork now, revisited if upstream tree-sitter or ast-grep adopts the Rust core. Calls 3–7 wait with it. Every number about the port is its author's, on ast-grep's workload.
 **Scope:** the tree-sitter runtime that sittir's native crates link (`sittir-engine`, and through it `sittir-core` and the grammar crates), the walk probe that measures that runtime, and the gates that prove a swap. The tree-sitter CLI and web-tree-sitter at codegen stay as they are (§ What stays).
 
 ## The request
