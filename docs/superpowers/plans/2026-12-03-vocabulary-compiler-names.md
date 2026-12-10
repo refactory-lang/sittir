@@ -28,7 +28,7 @@
 
 ## Open before handoff
 
-Items 1, 3, 4 and 5 are ruled (the user, 2026-12-10). Items 2 and 6 close by the user's "Eligibility, then the AST", through design's census the same day: codegen's `readVocabularySource` over master's vocabulary, 648 kinds and 513 slot types that name one exact kind. Eligibility is drawn at the grammar productions, as the variance scope draws it. § D's names wait on item 7.
+Items 1, 3, 4 and 5 are ruled (the user, 2026-12-10). Items 2 and 6 close by the user's "Eligibility, then the AST", through design's census the same day: codegen's `readVocabularySource` over master's vocabulary, 648 kinds and 513 slot types that name one exact kind. Eligibility is drawn at the grammar productions, as the variance scope draws it. Item 7 is ruled too: the user approved § D's slot names ("Approve all (Recommended)").
 1. **The parameter `?` is a yes/no modifier in `$modifiers`** (the user, 2026-12-10: "$modifiers (Recommended)", replacing the 12-09 "Path"). An optional parameter stands wherever a parameter does, so `function f(x?: number)` reads `declaration.parameter` with `optional`, and typescript's `exclusions:` refuses its initializer (TS1015).
 2. **Paths that only narrow their own slots.** Three move to `$modifiers`, with their narrowing moving to their feature or their grammar's `exclusions:` (the user, 2026-12-10, by "Eligibility, then the AST": tsc keeps each as a token on one node, its `exclamationToken`, `questionToken` and `asteriskToken`):
    - `declaration.variable.definite`: its name an identifier, its type required, no initializer;
@@ -47,7 +47,7 @@ Items 1, 3, 4 and 5 are ruled (the user, 2026-12-10). Items 2 and 6 close by the
 4. **The private name keeps both spellings** (the user, 2026-12-10: "Keep both (Recommended)"): the declarations take the access level `private_name` in their path (O1), and a member access (`this.#x`) keeps the modifier `privateName` in `$modifiers`.
 5. **CLAUDE.md** says "a path holds slots, options (a slot bound to a preference) and modifiers" (the user, 2026-12-10: "Say 'modifiers' (Recommended)"), where it said "flags".
 6. **The operator census.** None of the 87 operator-area paths changes its parent's eligibility: no slot type names an operator value exactly, and the comparison chain's `comparators` names every comparator through its `Any`. The exception is `pattern.rest.map`, a kind by eligibility once python's grammar reads CPython's: its productions admit `*rest` only in a sequence pattern and `**rest` only in a mapping pattern. Sittir's grammar admits both in both today, since `splat_pattern` is reached from `_simple_pattern` and from `dict_pattern_elements` (checked), so that variance is a grammar patch in the renames PR. `pattern.map.elements` and `pattern.list.elements`, typed `unknown` today, gain their types there.
-7. **The role names of § D.** Sittir-brainstorm proposed them from the census, D1's `callee` excepted, which the user picked. Each is an API row. The import and export rows follow the standard the user approved (the bindings spec §3.6; § D, Review).
+7. **The role names of § D are approved** (the user, 2026-12-10: "Approve all (Recommended)", for D2–D12 and D20). Sittir-brainstorm proposed them from the census, D1's `callee` excepted, which the user picked. Each is an API row. The import and export rows follow the standard the user approved (the bindings spec §3.6; § D, Review).
 
 The C# pass (2026-12-03) settled the two held rows: H17 is `pattern.expression.call.construct`, and C3's member is `resources`.
 
@@ -925,13 +925,13 @@ The user, 2026-12-09, adopting design's answers to their questions ("Modifier, n
 
 The user, 2026-12-10, reviewing the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`): a slot's name should tell its role. A declaration's identifier-typed `name` is its identity in its parent. A slot that holds a reference "shouldn't be 'name' and it shouldn't be 'reference' since a node may have more than one reference slot"; "maybe it should simply be given the name of the declaration it references". For a call's target the user picked `callee`, over `functionOrMethod` and today's `function`, since a call's target can be a function, a method, a closure held in a variable or another call's result.
 
-The rows below are sittir-brainstorm's census of the vocabulary's authored files at master `35fa14097`, with proposed names for the user's review (open item 7). Each rename is an API row.
+The rows below are sittir-brainstorm's census of the vocabulary's authored files at master `35fa14097`, with the names the user approved on 2026-12-10 (open item 7: "Approve all (Recommended)"). Each rename is an API row.
 
 **Review, 2026-12-10.** Design's check found nine places where § D meets its rows: D18 and D19 duplicate N21 and N1; D7 replaces U2; D13–D15 replace U4's `rename`; D5's `parameter` goes into C12's shape; D17 changes C8's `import x = A.B`; D3's `macro` reaches X1's type-level macro call; D16 meets N7; D23 meets H10 and C6. The user ruled two of them the same day:
 - **A module reference is `module`, in both languages** ("module for both"): python's `moduleName` and typescript's `source` both become `module`, C8's `import x = require('y')` included, and N7 goes.
 - **A mapped type's `K` is a type-parameter declaration** ("tsc's typeParameter"): C6 holds `typeParameter: type.declaration.type_parameter{name, bounds}`, as tsc's `MappedTypeNode` does, which gives D23 its declaration. Design edits C6.
 
-On the rest, the user asked for "a cohesive standard for imports and exports" first. It is the bindings spec §3.6, approved 2026-12-10 ("Approve as drafted"). D13–D18 and D25–D29 follow it, and the other rows wait on item 7. Python's `from __future__ import x` keeps its own path, `statement.import.future`, a named exception to the AST rule (the user, 2026-12-10: "Keep its own path").
+On the rest, the user asked for "a cohesive standard for imports and exports" first. It is the bindings spec §3.6, approved 2026-12-10 ("Approve as drafted"). D13–D18 and D25–D29 follow it, and item 7 approved the other rows. Python's `from __future__ import x` keeps its own path, `statement.import.future`, a named exception to the AST rule (the user, 2026-12-10: "Keep its own path").
 - **Kept:** a qualified identifier's own `qualifier` and `name`, which spell it as `$value` spells a bare identifier, so the slot holding it says its role; and operand slots that admit a name among other expressions (`condition`, `body`, a union's `left` and `right`), already named for their role. A slot whose content is a type or a module keeps a role name it already has: `type`, `returnType`, `trait`, `label`, `path`, `package`.
 - **Where the referenced declaration's kind never varies,** the slot takes that kind's word (`parameter`, `method`, `module`). **Where it varies,** the slot takes its role's word (`callee`).
 - **An import or export specifier** holds its declared name as `name`, as tsc's specifiers do, and the other side in a slot named for what it is.
@@ -957,7 +957,7 @@ On the rest, the user asked for "a cohesive standard for imports and exports" fi
 | D17 | ts `import x = A.B;` | `statement.import.alias` → `declaration.import.alias`, with `value` → `path`: `A.B` reaches a namespace, a class, an enum or a value, so its kind varies | the vocabulary member; ts's claim |
 | D18 | ts `export * as ns from 'm'` | N21's rename (`moduleExportName` → `name`), with `clause.export.namespace` → `declaration.export.namespace` (D25) | none beyond N21 and D25 |
 | D19 | rust `<T as Trait>::Item` | N1's rename (`alias` → `trait`, with C11's shape); not a row of its own | none beyond N1 |
-| D20 | rust `pub(in crate::a)` | `modifier.visibility.public.restricted`'s `scope` → `module` | the vocabulary member; rust's claim |
+| D20 | rust `pub(in crate::a)` | `modifier.visibility.public.restricted`'s `scope` → `module` | the vocabulary member; every rust visibility claim's `@scope` → `@module`; the bindings spec §3.3 and §4.3 say `module` (brainstorm, 2026-12-10) |
 
 **Declarations by alias.** The resolver's scope ruling (the user, 2026-12-10, "the rest should be declarations…. (Or aliased to the declaration namespace)") reaches these paths, whose `name` declares but which are not declarations yet. Their `name` stays, as their identity:
 
