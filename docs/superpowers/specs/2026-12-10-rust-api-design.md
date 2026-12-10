@@ -114,6 +114,7 @@ flowchart LR
 
 - The derive emits the view from the slot attributes it already reads, with one public method per slot.
 - A view borrows the tree, so a tool can't keep one past it.
+- **A tree with parse errors has no typed root** (the user, 2026-12-10, "root() refuses", over a `Result` from every slot method). Where the parse holds an `ERROR` or missing node, `root()` refuses with the tree's error regions, so a slot method never meets a node its type doesn't allow and stays infallible. Such a tree still serializes, writing its `ERROR` nodes.
 - The public view type is named for the kind (`GeneratorFunction<'t>`). The record view the renderer uses stays crate-private, or becomes this type if their methods agree.
 - A choice or supertype is an enum over its members' views, as the generated `AnyNode` and supertype enums are over the node structs.
 
