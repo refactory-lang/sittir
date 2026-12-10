@@ -21,11 +21,11 @@ The next.js run tells us three things about typescript on real code: fidelity, p
 
 ```mermaid
 flowchart LR
-  pin["corpora.json pin"] --> fetch["fetch-corpora.py"]
+  pin["corpora.json pin"] --> fetch["fetch-corpora.mts"]
   fetch --> admit["admit.mjs"]
   fetch -.->|"typescript's corpus"| derive["regex literals"]
   derive --> admit
-  admit --> run["run.py: object, arena, deep-read, walk"]
+  admit --> run["run.mts: object, arena, deep-read, walk"]
   run --> summary["reference-summary"]
 ```
 
@@ -62,7 +62,7 @@ flowchart LR
 | regex | the regex literals of typescript's corpus | next.js's pin | MIT | one file per literal's pattern |
 
 - matter.js leaves `corpora.json`, so typescript's numbers from here on cover next.js alone.
-- Each pin names its grammar and its file extensions. `fetch-corpora.py` keeps the files with those extensions and writes the manifest it writes today: path, bytes and sha256 for each file, with the license file it finds at the pin. The licenses above are as each project states them (not checked at these pins).
+- Each pin names its grammar and its file extensions. `fetch-corpora.mts` keeps the files with those extensions and writes the manifest it writes today: path, bytes and sha256 for each file, with the license file it finds at the pin. The licenses above are as each project states them (not checked at these pins).
 - **A size cap.** A corpus over 25 MB keeps every k-th file in path order, k the least that brings it under 25 MB, so the subset spans the whole project. The fetch applies it and the manifest records k. Next.js (23.9 MB) is under the cap; aspnetcore will not be (not measured).
 - **The regex corpus is derived, not fetched.** After typescript's corpus is fetched, sittir's typescript engine parses each of its files. It writes the pattern of every regex literal as a file of its own, in file order, under the same manifest format. A literal whose pattern the parse does not yield whole is left out.
 
@@ -77,7 +77,8 @@ flowchart LR
 - The workflow runs one job per grammar and copy, 8 × 3 = 24 jobs. A `grammars` input names a subset, and the default is all eight.
 - Each job builds only its grammar's package and addon. `build-trees.sh` builds the stable grammars' addons today, so go's, java's and csharp's are built by name. The regex job also builds typescript's, which derives its corpus.
 - Each job fetches only its own corpus; the regex job fetches typescript's to derive from.
-- `run.py` takes the grammar. Its tools are object, arena, deep-read and walk, plus oxfmt and oxlint for typescript.
+- **The scripts are TypeScript** (the user, 2026-12-10: "Can you implement these in ts, not Python please"). `fetch-corpora.mts`, its test and `run.mts` replace `fetch-corpora.py`, its unittest and `run.py`. `profile.py`, which this work doesn't change, stays as it is.
+- `run.mts` takes the grammar. Its tools are object, arena, deep-read and walk, plus oxfmt and oxlint for typescript.
 - `reference-worker.mjs`, `admit.mjs` and `corpus.mjs` load `packages/<grammar>` (its dist and its native addon) where they load typescript's today.
 - **The walk probe builds any grammar's parser.** Its build script takes the grammar's name and `.sittir/src`, and a generated shim gives the binary one entry point for the parser's language function, so the binary's code is the same for every grammar. `ts-walk` becomes `walk`.
 - **Checked:**
@@ -91,7 +92,7 @@ flowchart LR
 
 ## Local runs
 
-The scripts run the same way on a developer machine, over built trees. The corpora are fetched with `fetch-corpora.py` into the session's scratchpad, never into a watched tree, and deleted once the measurement is reported.
+The scripts run the same way on a developer machine, over built trees. The corpora are fetched with `fetch-corpora.mts` into the session's scratchpad, never into a watched tree, and deleted once the measurement is reported.
 
 ## Calls made here, for review
 
