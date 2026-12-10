@@ -932,7 +932,7 @@ The directory that holds `grammar`'s corpus: its fetched upstream files (`upstre
 
 ### `packages/codegen/src/generate.ts::compileForGeneration`
 
-The compile whose result generation emits from: `compileGrammar`, after refusing stale grammar bindings for a package it reads them from (`bindings/module.ts::assertPackageBindingsFresh`). `generate` and `run-codegen.ts`'s gated compile both go through it, since the latter hands its compilation to the former. A caller of `compileGrammar` itself does not get the check.
+The compile whose result generation emits from: `compileGrammar`, after refusing stale grammar bindings for a package it reads them from (`bindings/module.ts::assertPackageBindingsFresh`). `generate` and `run-codegen.ts`'s gated compile both go through it, since the latter hands its compilation to the former. A caller of `compileGrammar` itself does not get the check, and `generate` trusts a compilation it is handed: freshness is checked where the compilation is made.
 
 ### `packages/codegen/src/generate.ts::generate`
 
