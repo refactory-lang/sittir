@@ -99,7 +99,7 @@ jobs:
         # The benchmark workflows run these with `node --test` before any
         # build, so they stay outside vitest.
         run: |
-          node --test scripts/ci/arena-benchmark-*.test.mjs scripts/ci/paired-refs/built-text.test.mjs scripts/ci/paired-refs/resolve-refs.test.mjs scripts/ci/paired-refs/build-store.test.mts scripts/ci/paired-refs/paired-args.test.mjs
+          node --test scripts/ci/arena-benchmark-*.test.mjs scripts/ci/paired-refs/built-text.test.mjs scripts/ci/paired-refs/resolve-refs.test.mjs scripts/ci/paired-refs/build-store.test.mts scripts/ci/paired-refs/paired-args.test.mjs scripts/ci/paired-refs/reference/admit.test.mjs scripts/ci/paired-refs/reference/derive-regex-corpus.test.mjs
           python3 -I -m unittest discover -s scripts/ci/paired-refs/reference -p 'test_*.py'
 
       - name: Security Audit

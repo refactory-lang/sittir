@@ -34,6 +34,8 @@ const [tree, admitted, out, tool, batchesArg] = process.argv.slice(2);
 const batches = Number(batchesArg);
 assert(Number.isInteger(batches) && batches > 0, `batches: ${batchesArg}`);
 const { manifest, paths, sources, bytes } = loadCorpus(path.resolve(admitted));
+const { grammar } = manifest;
+assert(tool !== 'oxfmt' || grammar === 'typescript', `oxfmt does not format ${grammar}`);
 const chunks = [[]];
 let chunkBytes = 0;
 for (const [i, file] of manifest.files.entries()) {
@@ -55,7 +57,7 @@ if (tool === 'oxfmt') {
     return { times: { formatMs }, signature: { formatted: hash(codes), entries: codes.length } };
   };
 } else if (tool === 'deep-read') {
-  const native = loadNative(path.resolve(tree));
+  const native = loadNative(path.resolve(tree), grammar);
   native.externalBuffers();
   const withEngine = (use) => {
     const engine = new native.SittirEngine();
@@ -87,7 +89,7 @@ if (tool === 'oxfmt') {
   };
 } else {
   assert(tool === 'object' || tool === 'arena', `tool: ${tool}`);
-  const first = await loadSittir(path.resolve(tree), tool);
+  const first = await loadSittir(path.resolve(tree), grammar, tool);
   describe = { tool: 'sittir', nodeStorage: tool, buildProfile: first.diagnostics.buildProfile };
   const shared = tool === 'object' ? first : undefined;
   if (shared === undefined) first.dispose();
@@ -97,7 +99,7 @@ if (tool === 'oxfmt') {
     const renders = [];
     const editedRenders = [];
     for (const chunk of chunks) {
-      const engine = shared ?? await loadSittir(path.resolve(tree), tool);
+      const engine = shared ?? await loadSittir(path.resolve(tree), grammar, tool);
       const pass = corpusBatch(engine, chunk);
       const start = performance.now();
       if (shared === undefined) engine.dispose();

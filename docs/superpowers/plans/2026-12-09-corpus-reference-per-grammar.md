@@ -10,7 +10,9 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-corpus-reference-per-grammar-design.md` (approved by the user, 2026-12-09).
 
-**Executor:** assigned at handoff. **Reviewer:** sittir-brainstorm. All tasks are one PR, gated once on its final head. The merge needs the user's word.
+**Status:** branch `tools/corpus-per-grammar`; Tasks 1–5 done; Task 6 next.
+
+**Executor:** sittir-tooling. **Reviewer:** sittir-brainstorm. All tasks are one PR, gated once on its final head. The merge needs the user's word.
 
 ## Global Constraints
 
@@ -18,7 +20,7 @@
 - A corpus is never checked in, and nothing a fetched project contains is checked out, installed, built or run. The fetch reads blobs from a bare repository, as today.
 - The cap is 25,000,000 bytes. Path order is the byte order of git's paths, as `entries.sort()` gives today.
 - Typescript admits a file only when sittir's parse has no `ERROR` or `MISSING` region and oxfmt formats it without error. Every other grammar admits on sittir's parse alone.
-- Tests for `scripts/ci/**` are `node:test` files, added to `ci.yml`'s "Benchmark reporting tests" step; they run before any build, so they need no built tree. The fetch's Python tests use `unittest`, run by `python3 -I -m unittest` in the same step. `packages/tools` tests run in vitest.
+- Tests for `scripts/ci/**` are `node:test` files, added to `ci.yml`'s "Benchmark reporting tests" step; they run before any build, so they need no built tree. The fetch's Python tests use `unittest`, run by `python3 -I -m unittest discover -s scripts/ci/paired-refs/reference -p 'test_*.py'` in the same step (`-I` drops the working directory from `sys.path`, so a test cannot be named by path). `packages/tools` tests run in vitest.
 - No explanatory comments in `packages/tools/src` (a script's usage header in `scripts/ci` stays, as the existing ones have). A new export in `packages/tools/src` gets its glossary entry in the same commit (`mcp__infigraph__doc_entry`).
 - No new jargon: corpus, pin, admit, walk probe, phase, object and arena storage, deep read.
 - This is tooling, so the proof is running the scripts, not validation rows (coding standards, rule 5's second paragraph).
@@ -38,9 +40,9 @@
 
 **Files:** none changed. The report goes to sittir-brainstorm.
 
-- [ ] **Step 1:** For each of the eight grammars, read whether its addon (`packages/<grammar>/native`, typed by its `index.d.ts`) exports `parseRecords`, `arenaMemory` and `backerParity`, the three functions the deep read calls.
+- [x] **Step 1:** For each of the eight grammars, read whether its addon (`packages/<grammar>/native`, typed by its `index.d.ts`) exports `parseRecords`, `arenaMemory` and `backerParity`, the three functions the deep read calls.
   - **Expected:** a table of grammar × function. A missing function stops the task: report it, and brainstorm decides whether that grammar's run leaves out the deep read.
-- [ ] **Step 2:** Read which sources `corpus-batch.mjs`'s non-ASCII text phases (`nonAsciiTextReadMs`, `nonAsciiTextRereadMs`) read for each grammar.
+- [x] **Step 2:** Read which sources `corpus-batch.mjs`'s non-ASCII text phases (`nonAsciiTextReadMs`, `nonAsciiTextRereadMs`) read for each grammar.
   - **Expected:** a table. A grammar with none has those phases report nothing; confirm that is what happens, not a failure.
 
 ### Task 2: Pins, filters and the size cap
@@ -55,20 +57,20 @@
 - `fetch-corpora.py` gains, behind an `if __name__ == '__main__':` guard:
   - `kept(path: str, extensions: list[str], exclude: list[str]) -> bool` (today's `admitted`, generalized);
   - `stride(sizes: list[int], cap: int) -> int`: the least k ≥ 1 such that the bytes of the entries at indices 0, k, 2k, … are at most `cap`.
-- The manifest gains `stride` (1 when uncapped), `skipped: [{ path, reason }]` and `licenseFile`: the first of `LICENSE`, `LICENSE.md`, `LICENSE.txt` and `COPYING` at the pin's root, or `null`.
+- The manifest gains `stride` (1 when uncapped), `skipped: [{ path, reason }]` and `licenseFile`: the first of `LICENSE`, `LICENSE.md`, `LICENSE.txt` and `COPYING` at the pin's root, matched ignoring case (next.js's is `license.md`), or `null`.
 
-- [ ] **Step 1: The failing tests.**
+- [x] **Step 1: The failing tests.**
   - `kept('src/a.rs', ['.rs'], [])` is true; `kept('node_modules/x/a.rs', ['.rs'], [])`, `kept('../a.rs', …)`, `kept('/a.rs', …)` and `kept('a.d.ts', ['.ts'], ['.d.ts'])` are false.
   - `stride([10, 10, 10, 10], 25) == 2`, `stride([10, 10], 25) == 1`, `stride([30], 25) == 1`. A single file over the cap is kept: the cap never empties a corpus.
   - Writing two entries `A/x.cs` and `a/x.cs` keeps `A/x.cs` and skips `a/x.cs`, with reason `case collision with A/x.cs`.
   - A blob `b'\xff\xfe'` under a kept path is skipped with reason `not UTF-8`.
-- [ ] **Step 2:** Run `python3 -I -m unittest scripts/ci/paired-refs/reference/test_fetch_corpora.py`. Expected: the four tests fail.
-- [ ] **Step 3: Implement.** Sizes come from `git ls-tree -r -l -z`, so only the sampled blobs are read with `cat-file --batch`. Write the six new pins from the spec's table and remove matter.js.
-- [ ] **Step 4:** Run the unittest command. Expected: it passes.
-- [ ] **Step 5: Fetch every pin** into the session scratchpad: `python3 -I scripts/ci/paired-refs/reference/fetch-corpora.py <scratchpad>/corpora`.
+- [x] **Step 2:** Run `python3 -I -m unittest discover -s scripts/ci/paired-refs/reference -p 'test_*.py'`. Expected: the tests fail.
+- [x] **Step 3: Implement.** Sizes come from `git ls-tree -r -l -z`, so only the sampled blobs are read with `cat-file --batch`. Write the six new pins from the spec's table and remove matter.js.
+- [x] **Step 4:** Run the unittest command. Expected: it passes.
+- [x] **Step 5: Fetch every pin** into the session scratchpad: `python3 -I scripts/ci/paired-refs/reference/fetch-corpora.py <scratchpad>/corpora`.
   - **Expected:** one line per corpus giving files, MiB and stride. Next.js's stride is 1; aspnetcore's is above 1.
   - Report the table to brainstorm, then delete the corpora.
-- [ ] **Step 6:** Commit.
+- [x] **Step 6:** Commit.
 
 ### Task 3: Admission, loading and the worker per grammar
 
@@ -81,15 +83,15 @@
 - `admit.mjs` reads each manifest's `grammar`. It exports the pure function `admits(grammar: string, counts: { sittirErrors: number, oxfmtErrors?: number }) -> boolean`, which needs `oxfmtErrors === 0` only for typescript. Refused files carry their counts, as today.
 - `reference-worker.mjs` takes the grammar from the admitted manifest and refuses the `oxfmt` tool for any other grammar.
 
-- [ ] **Step 1: The failing test** (`admit.test.mjs`):
+- [x] **Step 1: The failing test** (`admit.test.mjs`):
   - `admits('typescript', { sittirErrors: 0, oxfmtErrors: 1 })` is false, and `admits('typescript', { sittirErrors: 0, oxfmtErrors: 0 })` is true;
   - `admits('rust', { sittirErrors: 0 })` is true, and `admits('rust', { sittirErrors: 2 })` is false.
-- [ ] **Step 2:** Run `node --test scripts/ci/paired-refs/reference/admit.test.mjs`. Expected: it fails.
-- [ ] **Step 3:** Implement, and add the test to `ci.yml`'s list.
-- [ ] **Step 4:** The test passes.
+- [x] **Step 2:** Run `node --test scripts/ci/paired-refs/reference/admit.test.mjs`. Expected: it fails.
+- [x] **Step 3:** Implement, and add the test to `ci.yml`'s list.
+- [x] **Step 4:** The test passes.
   - Then, on a built tree with every grammar's addon (`pnpm run build:native` builds the stable five; build go, java and csharp by name, as Task 7's `GRAMMARS` does), run `admit.mjs` over the fetched corpora.
   - **Expected:** one line per corpus giving files admitted of files fetched and refused counts. Report it to brainstorm.
-- [ ] **Step 5:** Commit.
+- [x] **Step 5:** Commit.
 
 ### Task 4: The regex corpus
 
@@ -98,16 +100,16 @@
 
 **Interfaces:**
 - `node derive-regex-corpus.mjs <tree> <corpora-dir>` reads `next.js.json` and its files (`loadCorpus`). It parses each file with the typescript engine in object storage (`loadSittir(tree, 'typescript', 'object')`, from Task 3), and takes the `$text` of every `regex_pattern` node (the `pattern` of a `regex`), in file order and then tree order.
-- It writes the files through the exported pure function `regexCorpus(next: { name, commit }, patterns: Array<{ path: string, texts: string[] }>) -> { manifest, files: Array<{ path, text }> }`. The n-th pattern of `<path>` is at `<path>/<n>.regex`, counting from 0. The manifest is `{ name: 'next.js-regex', grammar: 'regex', derivedFrom: { name, commit }, rule, files: [{ path, bytes, sha256 }] }`.
+- It writes the files through the exported pure function `regexCorpus(next: { name, commit }, patterns: Array<{ path: string, texts: string[] }>) -> { manifest, files: Array<{ path, text }> }`. The n-th pattern of `<path>` is at `<path>/<n>.regex`, counting from 0. The manifest is `{ name: 'next.js-regex', grammar: 'regex', url, commit, license, derivedFrom: { name, commit }, rule, files: [{ path, bytes, sha256 }] }`; `url`, `commit` and `license` are the source corpus's, since the run and the summary read them from every manifest.
 
-- [ ] **Step 1: The failing test.** `regexCorpus({ name: 'next.js', commit: 'c' }, [{ path: 'a.ts', texts: ['a+b', '[x-z]{2}'] }, { path: 'b.ts', texts: [] }])` gives:
+- [x] **Step 1: The failing test.** `regexCorpus({ name: 'next.js', commit: 'c' }, [{ path: 'a.ts', texts: ['a+b', '[x-z]{2}'] }, { path: 'b.ts', texts: [] }])` gives:
   - `a.ts/0.regex` with `a+b` and `a.ts/1.regex` with `[x-z]{2}`, each file's sha256 of its UTF-8 bytes;
   - nothing for `b.ts`;
   - `derivedFrom` set to `{ name: 'next.js', commit: 'c' }`.
-- [ ] **Step 2:** Run `node --test scripts/ci/paired-refs/reference/derive-regex-corpus.test.mjs`. Expected: it fails.
-- [ ] **Step 3:** Implement, and add the test to `ci.yml`'s `node --test` list.
-- [ ] **Step 4:** The test passes. Then run the script on the fetched next.js corpus. Expected: a count of patterns and bytes, reported to brainstorm.
-- [ ] **Step 5:** Commit.
+- [x] **Step 2:** Run `node --test scripts/ci/paired-refs/reference/derive-regex-corpus.test.mjs`. Expected: it fails.
+- [x] **Step 3:** Implement, and add the test to `ci.yml`'s `node --test` list.
+- [x] **Step 4:** The test passes. Then run the script on the fetched next.js corpus. Expected: a count of patterns and bytes, reported to brainstorm.
+- [x] **Step 5:** Commit.
 
 ### Task 5: The walk probe for every grammar
 
@@ -116,13 +118,13 @@
 - Modify: `walk/build.rs`, `walk/src/main.rs`, `walk/Cargo.toml` (the package name `walk`)
 
 **Interfaces:**
-- `build.rs` reads `SITTIR_GRAMMAR` and `SITTIR_SRC`, which replace `SITTIR_TS_SRC`. Into `OUT_DIR` it writes a C shim that defines `const void *sittir_walk_language(void) { return tree_sitter_<grammar>(); }`, compiled with the parser and its scanner.
+- `build.rs` reads `SITTIR_GRAMMAR` and `SITTIR_SRC`, which replace `SITTIR_TS_SRC`. Into `OUT_DIR` it writes a C shim that defines `const void *sittir_walk_language(void) { return tree_sitter_<name>(); }`, compiled with the parser and its scanner; `<name>` is `grammar.json`'s, which for csharp is `c_sharp`.
 - `main.rs` declares `fn sittir_walk_language() -> *const ()` in place of `tree_sitter_typescript`, and writes `grammar` (from the `SITTIR_GRAMMAR` value baked in at build time, `env!`) into each JSON it writes.
 
-- [ ] **Step 1:** Build the probe for typescript and for rust. Run `walk timing` over three files of each fetched corpus with 2 passes.
+- [x] **Step 1:** Build the probe for typescript and for rust. Run `walk timing` over three files of each fetched corpus with 2 passes.
   - **Expected:** `files == 3`, the same checksum in both passes, and `grammar` matching.
   - Run `walk memory` once on each. **Expected:** it reports tree bytes.
-- [ ] **Step 2:** Commit.
+- [x] **Step 2:** Commit.
 
 ### Task 6: `run.py` and the summary per grammar
 
