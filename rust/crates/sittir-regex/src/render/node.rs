@@ -6119,11 +6119,11 @@ impl ::sittir_core::render::Render for ColonNode {
 
 fn render_pattern<N: PatternFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
-    w.edge(::sittir_core::types::KindId(51), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.root_edge(::sittir_core::types::KindId(51), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before, true);
     if content.kind_in(&*w, &[::sittir_core::types::KindId(52)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
     if content.kind_in(&*w, &[::sittir_core::types::KindId(53)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    w.edge(::sittir_core::types::KindId(51), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    w.root_edge(::sittir_core::types::KindId(51), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after, true);
     Ok(())
 }
 

@@ -51453,12 +51453,12 @@ fn render_compilation_unit<N: CompilationUnitFields + ?Sized>(node: &N, w: &mut 
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_top_level_items"),
         join: ::sittir_core::render::JoinArm::NEXT,
     };
-    w.edge(::sittir_core::types::KindId(252), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.root_edge(::sittir_core::types::KindId(252), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before, false);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_shebang_directive", ::sittir_core::types::ItemIndex(0), w, |w| shebang_directive.render(w))?;
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if top_level_items.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
     top_level_items.render(w)?;
-    w.edge(::sittir_core::types::KindId(252), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    w.root_edge(::sittir_core::types::KindId(252), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after, false);
     Ok(())
 }
 

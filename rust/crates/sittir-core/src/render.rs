@@ -713,10 +713,16 @@ pub trait RenderSink {
     }
     /// One side of a kind's edge: the node's stamp when it carries one, else
     /// the kind's edge row (`ResolvedOptions::edge_arm`). A kind with no edge
-    /// site on that side writes nothing, and neither does a node of the root
-    /// kind inside another node on a side whose edge is a flank only
-    /// (`KindFlags::flank`).
+    /// site on that side writes nothing. The grammar root writes its edges
+    /// through `root_edge`.
     fn edge(&mut self, kind: KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>);
+    /// One side of the grammar root's own edge, which its generated render
+    /// writes in place of `edge`. At the top of a render it is the render's
+    /// own flank, written at the render's start or end instead of dropped
+    /// there; inside another node it is an edge like any kind's, or nothing
+    /// when `flank` says the side is a flank only, where a space would change
+    /// the parse.
+    fn root_edge(&mut self, kind: KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>, flank: bool);
     /// One side of a node's stamped edge, written around the node itself when
     /// its kind has no edge site on that side, so that no stamp goes unwritten.
     /// A kind with an edge site writes its stamp through `edge`, from its

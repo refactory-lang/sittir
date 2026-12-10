@@ -521,11 +521,10 @@ fn filling_root_edges_keeps_a_side_the_wire_set() {
     assert_eq!(root.edges, Edges { before: Some(wire(4)), after: Some(wire(3)) });
 }
 
-static ROOT_FLAGS: &[sittir_core::options::KindFlags] = &[sittir_core::options::KindFlags::NONE, sittir_core::options::KindFlags::NONE, sittir_core::options::KindFlags::NONE, sittir_core::options::KindFlags::ROOT];
 static ROOT_SPECS: &[SiteSpec] = &[SiteSpec { default_arm: KindId(1), strength: SeamStrength::Cascade }, SiteSpec { default_arm: KindId(3), strength: SeamStrength::Cascade }];
 
-fn root_render(kind_flags: &'static [sittir_core::options::KindFlags], write: impl FnOnce(&mut SpacingWriter<'_, String>)) -> String {
-    let opts = ResolvedOptions { edges: EDGE_ROWS, edge_rows: EDGE_ROW_OF, kind_flags, ..at_defaults(ROOT_SPECS) };
+fn root_render(write: impl FnOnce(&mut SpacingWriter<'_, String>)) -> String {
+    let opts = ResolvedOptions { edges: EDGE_ROWS, edge_rows: EDGE_ROW_OF, ..at_defaults(ROOT_SPECS) };
     let mut out = String::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&FLANKS).with_options(&opts);
     write(&mut w);
@@ -536,15 +535,15 @@ fn root_render(kind_flags: &'static [sittir_core::options::KindFlags], write: im
 #[test]
 fn the_roots_edges_are_written_at_both_ends_of_its_render() {
     let root = |before: Option<EdgeArm>| {
-        root_render(ROOT_FLAGS, |w| {
-            w.edge(KindId(3), Side::Before, before);
+        root_render(|w| {
+            w.root_edge(KindId(3), Side::Before, before, false);
             w.text("a").unwrap();
-            w.edge(KindId(3), Side::After, None);
+            w.root_edge(KindId(3), Side::After, None, false);
         })
     };
     assert_eq!(root(None), "a\n");
     assert_eq!(root(Some(wire(4))), "\n\na\n");
-    let not_root = root_render(&[], |w| {
+    let not_root = root_render(|w| {
         w.edge(KindId(3), Side::Before, Some(wire(4)));
         w.text("a").unwrap();
         w.edge(KindId(3), Side::After, None);
@@ -555,16 +554,16 @@ fn the_roots_edges_are_written_at_both_ends_of_its_render() {
 #[test]
 fn a_node_of_the_root_kind_inside_another_meets_its_neighbours_as_any_node() {
     let group = |nested: bool| {
-        root_render(ROOT_FLAGS, |w| {
+        root_render(|w| {
             w.open_frame(None);
             w.text("(").unwrap();
             w.seam(LayoutKinds::NEWLINE);
             if nested {
                 w.open_frame(None);
             }
-            w.edge(KindId(3), Side::Before, None);
+            w.root_edge(KindId(3), Side::Before, None, false);
             w.text("b").unwrap();
-            w.edge(KindId(3), Side::After, None);
+            w.root_edge(KindId(3), Side::After, None, false);
             if nested {
                 w.close_frame();
             }
@@ -576,50 +575,41 @@ fn a_node_of_the_root_kind_inside_another_meets_its_neighbours_as_any_node() {
     assert_eq!(group(false), "(b\n)");
 }
 
-static ROOT_FLANK_FLAGS: &[sittir_core::options::KindFlags] = &[
-    sittir_core::options::KindFlags::NONE,
-    sittir_core::options::KindFlags::NONE,
-    sittir_core::options::KindFlags::NONE,
-    sittir_core::options::KindFlags(
-        sittir_core::options::KindFlags::ROOT.0 | sittir_core::options::KindFlags::FLANK_BEFORE.0 | sittir_core::options::KindFlags::FLANK_AFTER.0,
-    ),
-];
-
 #[test]
 fn a_root_kind_whose_edges_are_flanks_only_writes_no_edge_inside_another_node() {
-    let nested = root_render(ROOT_FLANK_FLAGS, |w| {
+    let nested = root_render(|w| {
         w.open_frame(None);
         w.text("(").unwrap();
         w.open_frame(None);
-        w.edge(KindId(3), Side::Before, Some(wire(4)));
+        w.root_edge(KindId(3), Side::Before, Some(wire(4)), true);
         w.text("b").unwrap();
-        w.edge(KindId(3), Side::After, None);
+        w.root_edge(KindId(3), Side::After, None, true);
         w.close_frame();
         w.text(")").unwrap();
         w.close_frame();
     });
     assert_eq!(nested, "(b)");
-    let root = root_render(ROOT_FLANK_FLAGS, |w| {
-        w.edge(KindId(3), Side::Before, Some(wire(4)));
+    let root = root_render(|w| {
+        w.root_edge(KindId(3), Side::Before, Some(wire(4)), true);
         w.text("a").unwrap();
-        w.edge(KindId(3), Side::After, None);
+        w.root_edge(KindId(3), Side::After, None, true);
     });
     assert_eq!(root, "\n\na\n");
 }
 
 #[test]
 fn a_root_edge_decides_its_gap_and_only_a_terminated_break_floors_it() {
-    let replaced = root_render(ROOT_FLAGS, |w| {
+    let replaced = root_render(|w| {
         w.text("a").unwrap();
         w.hold_line_end(sittir_core::render::LineHold::Break);
-        w.edge(KindId(3), Side::After, Some(wire(1)));
+        w.root_edge(KindId(3), Side::After, Some(wire(1)), false);
         w.site_with(KindId(4), sittir_core::spacing::SeamStrength::Trivia);
     });
     assert_eq!(replaced, "a");
-    let floored = root_render(ROOT_FLAGS, |w| {
+    let floored = root_render(|w| {
         w.text("// c").unwrap();
         w.hold_line_end(sittir_core::render::LineHold::Terminated);
-        w.edge(KindId(3), Side::After, Some(wire(1)));
+        w.root_edge(KindId(3), Side::After, Some(wire(1)), false);
     });
     assert_eq!(floored, "// c\n");
 }

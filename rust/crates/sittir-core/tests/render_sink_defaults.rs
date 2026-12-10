@@ -25,6 +25,7 @@ impl RenderSink for Recorder {
     fn site(&mut self, _: KindId) {}
     fn site_at(&mut self, _: SiteId) {}
     fn edge(&mut self, _: KindId, _: Side, _: Option<EdgeArm>) {}
+    fn root_edge(&mut self, _: KindId, _: Side, _: Option<EdgeArm>, _: bool) {}
     fn seam(&mut self, _: LayoutKinds) {}
     fn indent(&mut self) {}
     fn dedent(&mut self, _: LayoutKinds) {}

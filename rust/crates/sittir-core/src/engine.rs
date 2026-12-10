@@ -803,6 +803,10 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// level, not structure: the walk does not return it. Nor does it return
     /// a node the read does not take (`EngineGrammar::admits`), such as a
     /// capture inside a token, which is part of its token; an `ERROR` it does.
+    /// A node whose kind is one token, its own text, whether built or read (a
+    /// text leaf or an interior kind, `KindFlags::OWN_TEXT`), the walk
+    /// returns but does not enter: what the parser nests inside it is part
+    /// of that token.
     /// It returns a child of a kind whose read routes its children as a
     /// coordinate only when that read stores the child in a slot: a child
     /// the kind's own template writes is no node of its surface, and is
@@ -830,6 +834,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let unit_text = |kind: KindId| self.unit_text(kind);
         let query = crate::query::QueryCtx { source: self.source(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text };
         let surface = self.grammar().surface_kinds();
+        let options = self.options();
+        let own_text = |at: &Kid| options.kind_has(stamp(at), crate::options::KindFlags::OWN_TEXT);
         for &child in resume.unwrap_or_default() {
             let parent = levels.last().map_or(start, |(kids, at)| kids[*at]);
             let kids = nodes.kids(parent.index);
@@ -843,7 +849,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
         if start.error() {
             return Ok((items, None));
         }
-        while let Some(kid) = Self::advance(nodes, start, &mut levels, depth) {
+        while let Some(kid) = Self::advance(nodes, start, &mut levels, depth, own_text) {
             let held_unit = nodes.is_unit(kid.index);
             if !kid.named || kid.extra || surface.is_depth_member(kid.grammar) || !(held_unit || kid.error() || self.grammar().admits(kid.grammar, kid.display)) {
                 continue;
@@ -867,12 +873,13 @@ pub trait Backing<G: EngineGrammar>: Sized {
     }
 
     /// The node after the walk's last in pre-order below `start`, at most
-    /// `depth` levels down and never into an extra, `levels` holding the
-    /// children of each node the walk is inside and where it is among them;
-    /// `None` once the walk is done.
-    fn advance(nodes: &mut Navigation<'_>, start: Kid, levels: &mut Vec<(crate::nodes::Kids, usize)>, depth: usize) -> Option<Kid> {
+    /// `depth` levels down and never into an extra or a node `own_text` says
+    /// is one token, its own text, `levels` holding the children of each node
+    /// the walk is inside and where it is among them; `None` once the walk is
+    /// done.
+    fn advance(nodes: &mut Navigation<'_>, start: Kid, levels: &mut Vec<(crate::nodes::Kids, usize)>, depth: usize, own_text: impl Fn(&Kid) -> bool) -> Option<Kid> {
         let current = levels.last().map_or(start, |(kids, at)| kids[*at]);
-        if levels.len() < depth && !current.extra && current.count > 1 {
+        if levels.len() < depth && !current.extra && current.count > 1 && !own_text(&current) {
             let kids = nodes.kids(current.index);
             let first = kids[0];
             levels.push((kids, 0));
@@ -3914,7 +3921,11 @@ mod tests {
     }
 
     fn parsed(source: &str) -> (ParsedTree<TestGrammar>, TreeHandle) {
-        let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
+        parsed_with(source, ResolvedOptions::default())
+    }
+
+    fn parsed_with(source: &str, options: ResolvedOptions) -> (ParsedTree<TestGrammar>, TreeHandle) {
+        let mut engine = Engine::new(TestGrammar, options).expect("engine");
         let tree = engine.parse(source, claim()).expect("parse");
         let handle = encode_handle(tree.tree_id(), crate::types::NodeIndex(0));
         (tree, handle)
@@ -4047,6 +4058,17 @@ mod tests {
             assert_eq!(Some(&decode_handle(coord.handle).1), expected.get(&node.id()));
             assert_eq!((Span::of(&node), crate::read::grammar_id(&node)), (coord.span, coord.kind));
         }
+    }
+
+    #[test]
+    fn a_walk_returns_a_node_whose_kind_is_its_own_text_but_not_what_the_parser_nests_inside_it() {
+        let literal = kind_id("string_literal").index();
+        let mut kind_flags = vec![crate::options::KindFlags::NONE; literal + 1];
+        kind_flags[literal] = crate::options::KindFlags::OWN_TEXT;
+        let (tree, root) = parsed_with("fn f() { let s = \"a\\n\"; }\n", ResolvedOptions { kind_flags: Box::leak(kind_flags.into_boxed_slice()), ..ResolvedOptions::default() });
+        let literals = walk(&tree, root, &[kind_id("string_literal")], None, u32::MAX);
+        assert_eq!(texts(&tree, &literals), ["\"a\\n\""]);
+        assert_eq!(texts(&tree, &walk(&tree, root, &[kind_id("string_content"), kind_id("escape_sequence")], None, u32::MAX)), Vec::<String>::new());
     }
 
     #[test]

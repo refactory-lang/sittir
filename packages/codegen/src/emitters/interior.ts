@@ -15,7 +15,7 @@ import {
 	type AssembledNode
 } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { lexedContentSlot, ownTextLeaf, resolveSingleFieldFactorySlot, slotLiteralValues, type LooseRefusal } from './shared.ts';
+import { isTextLeaf, lexedContentSlot, ownTextLeaf, resolveSingleFieldFactorySlot, slotLiteralValues, type LooseRefusal } from './shared.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { includesNonEmpty, patternDfa, patternsMeet } from '../compiler/model/pattern-automaton.ts';
 import { integerSpelling } from '@sittir/common/portable/utils';
@@ -203,6 +203,10 @@ function interiorTreeOf(node: AssembledNode): InteriorNode[] | undefined {
 	const rule = nodeStorage.renderRule;
 	if (rule.type !== SEQ) unsupported(node.kind, `its render rule is a ${rule.type}, not a sequence of literals and slots`);
 	return walkInterior(nodeStorage, rule.members);
+}
+
+export function isOwnText(node: AssembledNode): boolean {
+	return isTextLeaf(node) || interiorOf(node) !== undefined;
 }
 
 export function interiorOf(node: AssembledNode): NodeInterior | undefined {

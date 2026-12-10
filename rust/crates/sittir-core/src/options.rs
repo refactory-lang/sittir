@@ -80,7 +80,7 @@ pub struct ResolvedOptions {
     pub edge_rows: &'static [Option<EdgeRow>],
     /// Per spacing site, in vector order: the arm its table holds by default and the strength that default carries.
     pub sites: &'static [SiteSpec],
-    /// Per kind id, the kind's flags (`KIND_ANON`, `KIND_LINE_TERMINATED`, `KIND_LINE_BREAK_TERMINATED`, `KIND_ROOT`, `KindFlags::JOINS_NEXT`, `KindFlags::TERMINATOR_ONLY`).
+    /// Per kind id, the kind's flags (`KindFlags`).
     pub kind_flags: &'static [KindFlags],
     /// Per kind id of a wrapper, the way its seat passes through to the node
     /// it holds; none for any other kind (`prepare::SeatSlot`).
@@ -135,9 +135,11 @@ impl KindFlags {
     /// its span leaves out, and is not the end of an enclosing kind that does:
     /// the node written after it starts a new line.
     pub const LINE_BREAK_TERMINATED: Self = Self(1 << 2);
-    /// The grammar's root kind: its edges are the render's own flanks, written
-    /// at the start and the end of a render instead of dropped there.
-    pub const ROOT: Self = Self(1 << 3);
+    /// A kind whose node is one token, its own text, whether built or read (a
+    /// text leaf or an interior kind): what the parser nests inside it is
+    /// part of that token, so a query walk returns the node but does not
+    /// enter it.
+    pub const OWN_TEXT: Self = Self(1 << 3);
     /// A kind whose last token can join the token written after it into a
     /// third token: some grammar position that can end the kind holds a
     /// derived `next` bit (`render::JoinArm::next`). A slice of the kind
@@ -147,24 +149,6 @@ impl KindFlags {
     /// of its list ends with (an empty statement): no line break goes
     /// before it, whatever the options' arm for the list's gaps.
     pub const TERMINATOR_ONLY: Self = Self(1 << 5);
-    /// The grammar root's edge before it is a flank only: written at the
-    /// start of a render, and nothing where a node of the root kind meets
-    /// the token before it inside another node, since a space there would
-    /// change the parse.
-    pub const FLANK_BEFORE: Self = Self(1 << 6);
-    /// The grammar root's edge after it is a flank only: written at the end
-    /// of a render, and nothing where a node of the root kind meets the
-    /// token after it inside another node.
-    pub const FLANK_AFTER: Self = Self(1 << 7);
-
-    /// The flag that makes a kind's edge on `side` a flank only.
-    #[must_use]
-    pub const fn flank(side: Side) -> Self {
-        match side {
-            Side::Before => Self::FLANK_BEFORE,
-            Side::After => Self::FLANK_AFTER,
-        }
-    }
 
     /// Whether the set holds any flag of `other`.
     #[must_use]

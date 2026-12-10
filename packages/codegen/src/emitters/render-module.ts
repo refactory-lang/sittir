@@ -9,7 +9,7 @@ import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { isDepthText, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
 import type { SpacingAddress } from '../types/spacing.ts';
 import {
-	displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
+	admittedIdsOf, displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import { NEWLINE_KINDS, PREFERRED_NEWLINE, breakingKindsOfText, TIGHT_KINDS, layoutKindsOfText, leafEdgesOf } from '../compiler/model/layout-kinds.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -145,7 +145,7 @@ import {
 	bodySlotOrder,
 	writesDepth,
 	type ArmSeams,
-	type Body,
+	type Body, type KindEdge,
 	type EdgePartSpec,
 	type Flanks,
 	type ViewKind
@@ -1043,6 +1043,7 @@ const EMPTY_PLAN: RenderPlan = {
 	dedentId: 0,
 	whitespaceText: [],
 	kindFlags: [],
+	rootFlanks: [],
 			leafEdges: [],
 			seatWrappers: [],
 			gaps: [],
@@ -2963,16 +2964,15 @@ function kindEdgeSidesOf(plan: RenderPlan, node: AssembledNode): ReadonlyMap<str
 	return out;
 }
 
-function kindEdgeWriterOf(
-	plan: RenderPlan,
-	node: AssembledNode | undefined
-): (name: string) => { readonly kindId: number; readonly side: 'before' | 'after' } | undefined {
+function kindEdgeWriterOf(plan: RenderPlan, node: AssembledNode | undefined): (name: string) => KindEdge | undefined {
 	const sides = node === undefined ? new Map<string, 'before' | 'after'>() : kindEdgeSidesOf(plan, node);
 	if (node === undefined || sides.size === 0) return () => undefined;
 	const kindId = edgeIdOf(plan, node);
+	const root = node.grammarRoot === true;
 	return (name) => {
 		const side = sides.get(rustFieldIdent(name));
-		return side === undefined ? undefined : { kindId, side };
+		if (side === undefined) return undefined;
+		return root ? { kindId, side, flank: plan.rootFlanks.includes(side) } : { kindId, side };
 	};
 }
 
@@ -3667,7 +3667,7 @@ function renderNodeDataStruct(
 	const ownId = findKindEntry(kindEntries, node.kind)?.id;
 	const displayIds = displayIdsOf(node.kindId, { nodeMap });
 	const printedSlots = isCompoundOf(node) ? structSlotsOf(node, slotModel, nodeMap) : [];
-	admit(read, structName, node.modelType === 'supertypeEnvelope' ? [node.aliasTypeId] : ownId === undefined ? [] : [ownId, ...displayIds]);
+	admit(read, structName, admittedIdsOf(node, ownId, { nodeMap }));
 	const layout = nodeRecordLayout(node, nodeMap) ?? recordLayoutOf([]);
 	read.records.set(structName, layout);
 	const placeOf = new Map(layout.places.map((place) => [place.field, place]));

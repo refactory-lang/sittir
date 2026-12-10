@@ -4294,6 +4294,11 @@ arms, so a gap prints once.
 A slot that can hold a unit (`RustBodyPrinter.unitSlot`) prints through
 `BodyLayout::render_unit(node.layout(), "<key>", 0, w, |w| <slot>.render(w))`.
 
+A seam that is a kind's own edge (`RustBodyPrinter.edge`, a `KindEdge`)
+prints as `w.edge(<kind>, <side>, <stamp>)`, and the grammar root's as
+`w.root_edge(<kind>, <side>, <stamp>, <flank>)`; any other seam prints as
+`w.site_at(<site>)`.
+
 ### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::unitSlot`
 
 The wire key (`slotWireKey`) of a slot that can hold a unit, a kind its
@@ -12224,6 +12229,8 @@ grouping whether a slot has seats.
 
 `indent` is the grammar's declared indent unit (`indentUnitOf`), empty for a grammar whose whitespace admits no indent characters. `renderOptionsRs` writes it into the generated `defaults()` as `indent: "<unit>".to_string()`, so the unit is the grammar's and core has no default of its own; an empty unit emits no line and `defaults()` keeps core's empty unit.
 
+`rootFlanks` is the sides on which the grammar root's edges are flanks only (`rootFlanksOf`). `options.rs` does not hold them: the root's generated render passes each side's to `RenderSink::root_edge` as `flank`.
+
 ### `packages/codegen/src/emitters/render-options-rs.ts::stampOf`
 
 The kind id a planned row carries for a kind, read from the node the model stamped, or nothing for a kind with no id. A spacing site stamps its source kind with it and a seated site stamps its seat, so neither re-resolves an id by name.
@@ -12452,7 +12459,7 @@ Per kind id, the leaf's `LeafEdges` packed into one cell: the leading set in the
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::kindFlagsOf`
 
-Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_ROOT` for the grammar root (`grammarRoot`), whose edges the writer writes at a render's two ends, `KIND_FLANK_BEFORE` and `KIND_FLANK_AFTER` on the root for each of its sides in `tightSides`, where a node of the root kind inside another node writes no edge, `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
+Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). `KIND_OWN_TEXT` goes on every id the read admits a kind holding its own text by (`ownTextIdsOf`): a query walk returns a node of it but does not enter it. The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::EdgeSiteRow`
 
@@ -12680,9 +12687,12 @@ read at prepare time. Arm sites exist only where the compiler saw such a slot
 
 ### `packages/codegen/src/emitters/render-module.ts::kindEdgeWriterOf`
 
-The body printer's `edge` lookup for one struct: a seam name answers its
-kind id and side when it is the kind's own edge, nothing otherwise. A kind
-with edge sites resolves its id once, through `edgeIdOf`.
+The body printer's `edge` lookup for one struct (`KindEdge`): a seam name answers its
+kind id and side when it is the kind's own edge, nothing otherwise. On the
+grammar root's edges it also answers whether the side is a flank only (the
+plan's `rootFlanks`), so the printer writes them through
+`RenderSink::root_edge`. A kind with edge sites resolves its id once,
+through `edgeIdOf`.
 
 ### `packages/codegen/src/emitters/render-module.ts::edgeIdOf`
 
@@ -13074,6 +13084,10 @@ A render body node that writes `body` once for each occurrence the count slot `t
 ### `packages/codegen/src/emitters/render-body.ts::repeat`
 
 Builds a `RepeatNode`: `body` written once per occurrence the count slot `test` holds. The template emits one for a repeated literal whose slot's storage is count.
+
+### `packages/codegen/src/emitters/render-body.ts::KindEdge`
+
+A kind's own edge, as the body printer's `edge` lookup answers it for a seam name (`kindEdgeWriterOf`): the kind's id, the side, and on the grammar root's edges only `flank`, whether that side is a flank only. `printStatements` writes an edge that has a `flank` through `RenderSink::root_edge`, passing it, and any other through `RenderSink::edge`.
 
 ### `packages/codegen/src/emitters/factories.ts::slotGuardKey`
 
@@ -14512,6 +14526,14 @@ The slot a stored accessor reads.
 
 The kind id of the delimiter site, when it has one.
 
+### `packages/codegen/src/emitters/render-options-rs.ts::ownTextIdsOf`
+
+The ids `KIND_OWN_TEXT` goes on: every id the read admits a kind holding its own text by (`isOwnText`, `admittedIdsOf`), over every kind of the model. A kind with no node struct of its own, such as an anonymous token, is flagged too and changes nothing, since it has no children to enter. An id the read also admits a kind the walk enters by halts with `own-text-id-shared`: one bit per id could not say whether to enter a node of it.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::rootFlanksOf`
+
+The sides on which the grammar root meets its neighbours tight (its entry in `tightSides`): on those sides its edges are flanks only, written at a render's start or end and nothing where a node of the root kind sits inside another node, since a space there would change the parse. It is the plan's `rootFlanks`, which `kindEdgeWriterOf` reads for the root's own edges; no other kind's tight sides reach it.
+
 ### `packages/codegen/src/emitters/emit.ts::EmitAllResult::tableFiles`
 
 The builder table files the emit run wrote, by path.
@@ -14831,6 +14853,10 @@ The arm's text form.
 ### `packages/codegen/src/emitters/interior.ts::bareNumberShape`
 
 The number shape of the bare value a kind's loose entry takes as its whole text: the shape of its interior when the kind is a lexed leaf that takes a bare string, otherwise that of its sole numeric slot, `undefined` when it takes none. `numericInputRefusal` (the coercer's own refusal) and `numericSeatRefusal` (a seat's) both read it, so a bare number is judged one way wherever it is refused.
+
+### `packages/codegen/src/emitters/interior.ts::isOwnText`
+
+Whether a kind's node is one token, its own text, whether built or read: a text leaf (`isTextLeaf`) or an interior kind (`interiorOf`), the two the node struct's stamp writes as `text` and `interior` (`nodeArgs`). The kind flag table's `KIND_OWN_TEXT` comes from it (`ownTextIdsOf`), so a query walk returns such a node but does not enter what the parser nests inside it.
 
 ### `packages/codegen/src/types/diagnostics.ts::PickDiagnosticCode`
 

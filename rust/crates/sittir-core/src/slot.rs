@@ -341,6 +341,9 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>) {
         self.w.edge(kind, side, stamped);
     }
+    fn root_edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>, flank: bool) {
+        self.w.root_edge(kind, side, stamped, flank);
+    }
     fn seam(&mut self, _: crate::layout_kinds::LayoutKinds) {}
     fn indent(&mut self) {}
     fn dedent(&mut self, _: crate::layout_kinds::LayoutKinds) {}

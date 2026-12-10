@@ -19,6 +19,7 @@ import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
 import { ENVELOPE_PINS } from '../envelope-claims.ts';
 import { collectKindEntries, findKindEntry, findKindEntryForLiteral } from '../kind-discriminant.ts';
 import { decidedKindOf } from '../kind-id-rust.ts';
+import { rootKindIds } from '../wrap.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { PATTERN, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
@@ -108,13 +109,13 @@ const _optionsRs = new Map<string, string>();
 
 const _models = new Map<string, ReturnType<typeof buildModel>>();
 
-async function buildModel(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
+async function buildModel(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex') {
 	const { raw, nodeMap, kindEntries, generatedIdTables, renderRules, joins } = await emitReadyModel(grammar);
 	const templates = runTemplateEmitter({ grammar, nodeMap, kindEntries, renderRules, joins });
 	return { raw, nodeMap, kindEntries, generatedIdTables, templates, renderRules, joins };
 }
 
-function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
+function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex') {
 	const cached = _models.get(grammar);
 	if (cached !== undefined) return cached;
 	const built = buildModel(grammar);
@@ -122,7 +123,7 @@ function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
 	return built;
 }
 
-async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'python'): Promise<string> {
+async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex'): Promise<string> {
 	const { raw, nodeMap, kindEntries, generatedIdTables, templates, renderRules, joins } = await modelFor(grammar);
 	if (grammar === 'rust') _rustKindEntries = kindEntries;
 	const emit = emitRenderModule(
@@ -134,6 +135,11 @@ async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'pyt
 	);
 	_optionsRs.set(grammar, emit.optionsRs.contents);
 	return emit.nodeRs.contents;
+}
+
+function kindFlagTable(optionsRs: string): number[] {
+	const table = /pub static KIND_FLAGS: &\[KindFlags\] = &\[([^\]]*)\];/.exec(optionsRs)![1]!;
+	return [...table.matchAll(/KindFlags\((\d+)\)/g)].map(([, bits]) => Number(bits));
 }
 
 async function getRustOptionsRs(): Promise<string> {
@@ -1150,5 +1156,41 @@ describe('closeUsedSupertypes', () => {
 		const used = closeUsedSupertypes(new Set([expression.typeName]), nodeMap);
 		expect(used.has(number.typeName)).toBe(true);
 		expect(used.has(literal.typeName)).toBe(false);
+	});
+});
+
+describe('the grammar root', () => {
+	const call = (root: number, side: 'before' | 'after', flank: boolean) =>
+		`w.root_edge(::sittir_core::types::KindId(${root}), ::sittir_core::options::Side::${side === 'before' ? 'Before' : 'After'}, ::sittir_core::layout::BodyLayout::edges(node.layout()).${side}, ${flank});`;
+
+	it('writes its edges through root_edge, a flank only on neither side when its edges meet nothing tight', async () => {
+		const nodeRs = await getRustTemplatesRs();
+		const [root] = rootKindIds((await modelFor('rust')).nodeMap);
+		expect(nodeRs).toContain(call(root!, 'before', false));
+		expect(nodeRs).toContain(call(root!, 'after', false));
+		expect(nodeRs).not.toContain(`w.edge(::sittir_core::types::KindId(${root}),`);
+	});
+
+	it('says of each side whether it is a flank only, from the sides on which the root meets its neighbours tight', async () => {
+		const { raw, nodeMap, generatedIdTables, templates, renderRules, joins } = await modelFor('regex');
+		const root = [...nodeMap.nodes.values()].find((node) => node.grammarRoot === true)!;
+		const tightSides = new Map<string, ReadonlySet<'before' | 'after'>>([...(renderRules.tightSides ?? []), [root.kind, new Set(['before'] as const)]]);
+		const nodeRs = emitRenderModule('regex', templates, nodeMap, generatedIdTables, {
+			...grammarRenderInputs('regex', { renderRules: { ...renderRules, tightSides }, renderAs: raw.renderAs, options: raw.options, joins }),
+			envelopePins: undefined
+		}).nodeRs.contents;
+		expect(nodeRs).toContain(call(root.kindId!, 'before', true));
+		expect(nodeRs).toContain(call(root.kindId!, 'after', false));
+	});
+});
+
+describe('the kind flag table', () => {
+	it('flags a kind holding its own text under every id its read admits it by', async () => {
+		const OWN_TEXT = 8;
+		await getNodeRsForGrammar('regex');
+		const flags = kindFlagTable(_optionsRs.get('regex')!);
+		const { kindEntries } = await modelFor('regex');
+		const ownText = (kind: string) => ((flags[kindEntries.find((entry) => entry.kind === kind)!.id!] ?? 0) & OWN_TEXT) !== 0;
+		expect(['unicode_property', '_unicode_property_name', 'control_escape', 'pattern'].filter(ownText)).toEqual(['unicode_property', '_unicode_property_name', 'control_escape']);
 	});
 });

@@ -3352,7 +3352,7 @@ grammar-wide face as well as to `<kind>_before`/`_after` (see
 own; a kind row still overrides it, and a kind whose edge is a slot cascades
 nothing.
 
-The grammar root always owns its edges, whatever its rule's shape: a root rule that is not a seq (python's `module`, regex's `pattern`) is wrapped in one to hold them. Its edges are the render's own flanks, not seams between neighbours, so their defaults come from `rootEdgeKinds` and the writer writes them at the start and the end of a render instead of dropping them there (`KindFlags::ROOT` in the grammar's `KIND_FLAGS`). A parsed root keeps its source flanks: rendered untouched, its slice already holds them; rebuilt through `$with`, its prepare classifies the tree bytes before its first and after its last coordinate item into these sites (`rootEdgeStamp`), and an item that was rebuilt leaves the edge to the options and the default.
+The grammar root always owns its edges, whatever its rule's shape: a root rule that is not a seq (python's `module`, regex's `pattern`) is wrapped in one to hold them. Its edges are the render's own flanks, not seams between neighbours, so their defaults come from `rootEdgeKinds` and the writer writes them at the start and the end of a render instead of dropping them there: the root's generated render writes them through `RenderSink::root_edge`. A parsed root keeps its source flanks: rendered untouched, its slice already holds them; rebuilt through `$with`, its prepare classifies the tree bytes before its first and after its last coordinate item into these sites (`rootEdgeStamp`), and an item that was rebuilt leaves the edge to the options and the default.
 
 The after edge of a line-terminated kind (`lineTerminatedKinds`) is the exception to the `space` fallback: its arms are `lineBreakingKinds` and its default is the first of them, so `line_comment_after` is `newline`. A kind with no seq rule, such as python's pattern-leaf `comment` or typescript's lexed `hash_bang_line`, owns no edges; the runtime still breaks after it, from the line-terminated fact itself, which reaches the runtime as `KindFlags::LINE_TERMINATED` in the grammar's `KIND_FLAGS` table.
 
@@ -5643,7 +5643,7 @@ The member `rule` stamped `staticSeamBefore: 'glued'`. `withTokenSeams` stamps t
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::tightEdgeSides`
 
-The sides on which `kind` meets its neighbours tight: before, when its rule starts immediate or `tightKindEdgesOf` lists it there; after, when `tightKindEdgesOf` does. `withKindEdges` drops the edge site on those sides for every kind but the grammar root, whose edges are the render's flanks; `seamRenderRules` computes them once per kind and carries them as `tightSides`, where `withKindEdges` and the kind flag table read them. They decide only a kind's edge sites; the gap before a slot's value is decided at its own position (`tightSlotArmsOf`).
+The sides on which `kind` meets its neighbours tight: before, when its rule starts immediate or `tightKindEdgesOf` lists it there; after, when `tightKindEdgesOf` does. `withKindEdges` drops the edge site on those sides for every kind but the grammar root, whose edges are the render's flanks; `seamRenderRules` computes them once per kind and carries them as `tightSides`, where `withKindEdges` reads them and the render options plan takes the grammar root's (`rootFlanksOf`). They decide only a kind's edge sites; the gap before a slot's value is decided at its own position (`tightSlotArmsOf`).
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorValueClassOf`
 
@@ -6469,4 +6469,8 @@ Whether the alias's rule is a token form, stamped from its bag when the alias is
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledPolymorph::defaultArms`
 
 The arms of the polymorph their author flagged `default`, read once from their bags.
+
+### `packages/codegen/src/compiler/model/node-map.ts::admittedIdsOf`
+
+The ids the read admits a kind's node by: an envelope's display id (`aliasTypeId`); for any other kind, its own id (`ownId`, from its kind entry; a kind the parser issues no symbol for has none and admits nothing) and its display ids (`displayIdsOf`). The render module admits each struct by them (`admit`), and the kind flag table flags a kind holding its own text under every one of them (`ownTextIdsOf`), so the read and the flag go by one list.
 

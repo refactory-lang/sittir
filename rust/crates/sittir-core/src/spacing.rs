@@ -1493,12 +1493,21 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
         self.merge_payload(Payload { set: gap, pick: gap }, strength, flank);
     }
 
-    /// The grammar root's edge: the render's own flank at its start or its
-    /// end, which decides its gap outright instead of merging with the node
-    /// edges it meets there, and which a later mark never replaces. Only the
-    /// render's outermost node takes it (`edge`, at most one frame open): a
-    /// node of the root kind nested inside another, such as a regex group's
-    /// pattern, meets its neighbours as any edge does. A seam a
+    /// The seam one side of a kind's edge writes: the node's stamp when it
+    /// carries one, else the kind's edge row; none for a kind with no edge
+    /// site on that side.
+    fn edge_seam(&self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>) -> Option<crate::slot::SeamArm> {
+        debug_assert!(self.options.is_some(), "a render that writes kind edges must attach the resolved options");
+        self.options?.edge_arm(kind, side, stamped, None)
+    }
+
+    /// The grammar root's edge at the top of a render: the render's own flank
+    /// at its start or its end, which decides its gap outright instead of
+    /// merging with the node edges it meets there, and which a later mark
+    /// never replaces. Only the render's outermost node takes it
+    /// (`root_edge`, at most one frame open): a node of the root kind nested
+    /// inside another, such as a regex group's pattern, meets its neighbours
+    /// as any edge does, or writes nothing on a flank side. A seam a
     /// lexed token's own pattern spells (`SeamToken::Lexeme`) floors it, a
     /// document's end included: that whitespace lies inside the token's span,
     /// so no gap after the token stands for it. So does a line-terminated
@@ -1507,7 +1516,7 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
     /// where nothing follows; a break the line already ended satisfies one
     /// line break of the edge. A line continuation held at that gap already
     /// ends the line, so it stands.
-    fn root_edge(&mut self, side: crate::options::Side, arm: crate::types::KindId, strength: SeamStrength) {
+    fn render_flank(&mut self, side: crate::options::Side, arm: crate::types::KindId, strength: SeamStrength) {
         let Some(table) = self.table else {
             return;
         };
@@ -1728,16 +1737,18 @@ impl<W: std::fmt::Write + ?Sized> crate::render::RenderSink for SpacingWriter<'_
     }
 
     fn edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>) {
-        debug_assert!(self.options.is_some(), "a render that writes kind edges must attach the resolved options");
-        let Some(options) = self.options else {
+        if let Some(seam) = self.edge_seam(kind, side, stamped) {
+            self.seam_arm(seam);
+        }
+    }
+
+    fn root_edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>, flank: bool) {
+        let Some(seam) = self.edge_seam(kind, side, stamped) else {
             return;
         };
-        let Some(seam) = options.edge_arm(kind, side, stamped, None) else {
-            return;
-        };
-        if options.kind_has(kind, crate::options::KindFlags::ROOT) && self.frames.len() <= 1 {
-            self.root_edge(side, seam.arm, seam.strength);
-        } else if !options.kind_has(kind, crate::options::KindFlags::flank(side)) {
+        if self.frames.len() <= 1 {
+            self.render_flank(side, seam.arm, seam.strength);
+        } else if !flank {
             self.seam_arm(seam);
         }
     }
@@ -3042,7 +3053,7 @@ mod strength_tests {
             } else {
                 w.seam(LayoutKinds::NEWLINE);
             }
-            w.root_edge(crate::options::Side::After, gap, SeamStrength::Declared);
+            w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared);
             w.finish().unwrap();
             out
         };
@@ -3059,7 +3070,7 @@ mod strength_tests {
         let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_document(true);
         w.text("// c").unwrap();
         w.hold_line_end(crate::render::LineHold::Terminated);
-        w.root_edge(crate::options::Side::Before, KindId(1), SeamStrength::Declared);
+        w.render_flank(crate::options::Side::Before, KindId(1), SeamStrength::Declared);
         w.text("fn").unwrap();
         w.finish().unwrap();
         assert_eq!(out, "// c\nfn");
