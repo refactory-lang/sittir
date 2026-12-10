@@ -34,6 +34,22 @@ class License(unittest.TestCase):
         self.assertIsNone(fetch.license_file({'a.ts'}))
 
 
+PINS = [{'name': 'next.js', 'grammar': 'typescript'}, {'name': 'tokio', 'grammar': 'rust'}, {'name': 'next.js-regex', 'grammar': 'regex', 'derivedFrom': 'next.js'}]
+
+
+class Selection(unittest.TestCase):
+    def test_a_grammar_fetches_its_own_pin_and_a_derived_one_its_source(self):
+        self.assertEqual([p['name'] for p in fetch.pins_for(PINS, 'rust')], ['tokio'])
+        self.assertEqual([p['name'] for p in fetch.pins_for(PINS, 'regex')], ['next.js'])
+        self.assertEqual([p['name'] for p in fetch.pins_for(PINS, None)], ['next.js', 'tokio'])
+
+    def test_a_run_names_pinned_grammars_or_takes_every_one(self):
+        self.assertEqual(fetch.selected(PINS, ''), ['typescript', 'rust', 'regex'])
+        self.assertEqual(fetch.selected(PINS, ' regex  rust '), ['regex', 'rust'])
+        with self.assertRaisesRegex(SystemExit, 'no corpus is pinned for: cobol'):
+            fetch.selected(PINS, 'rust cobol')
+
+
 class Write(unittest.TestCase):
     def write(self, blobs):
         with tempfile.TemporaryDirectory() as tmp:

@@ -174,9 +174,11 @@
   - summarizes its copy.
 
   The `summarize` job writes every grammar's section from every finished copy. The store job keeps typescript's bundle upload. Whether other grammars upload theirs is the executor's call; report it.
-- `benchmarks.yml`'s `oxc-reference` option becomes `corpus-reference`, which passes `grammars`.
+- `benchmarks.yml`'s `oxc-reference` option becomes `corpus-reference`, which passes `grammars`. That input is shared with the probes, so its default is empty and each reads empty its own way: the probes as `python regex typescript`, the corpus reference as every grammar `corpora.json` pins (a `plan` job reads them there).
+- `fetch-corpora.py` and `admit.mjs` take an optional grammar, so a job fetches and admits its own corpus alone.
+- Typescript's job alone packs and stores its bundles.
 
-- [ ] **Step 1:** If `actionlint` is installed, run it on the changed workflows. Expected: no errors.
+- [x] **Step 1:** If `actionlint` is installed, run it on the changed workflows. Expected: no errors. (Not installed; the workflows were parsed as YAML only.)
 - [ ] **Step 2:** Commit, push the branch, and dispatch `benchmarks.yml` with `benchmark: corpus-reference` and `grammars: rust`.
   - **Expected:** three rust jobs, each finishing with a summary section, and a `summarize` job with rust's section.
   - Report the run's URL and its summary to brainstorm. Hand CI watching to sittir-maint.

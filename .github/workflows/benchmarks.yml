@@ -1,5 +1,5 @@
 name: Arena benchmarks
-run-name: Arena benchmarks (${{ inputs.benchmark == 'oxc-reference' && format('oxc-reference {0}', inputs.feature-ref) || (inputs.benchmark == 'paired-refs' || inputs.benchmark == 'phase-profile' || inputs.benchmark == 'phase-flat' || inputs.benchmark == 'alloc-count') && format('{0} {1} vs {2}{3}', inputs.benchmark == 'phase-profile' && format('{0}-phase-profile', inputs.phase) || inputs.benchmark == 'phase-flat' && format('{0}-phase-flat', inputs.phase) || inputs.benchmark == 'alloc-count' && format('{0}-allocs', inputs.phase) || inputs.benchmark, inputs.feature-ref, inputs.master-ref, inputs.candidates && format(' + {0}', inputs.candidates) || '') || format('{0} {1}', inputs.benchmark, inputs.master-ref) }})
+run-name: Arena benchmarks (${{ inputs.benchmark == 'corpus-reference' && format('corpus-reference {0}', inputs.feature-ref) || (inputs.benchmark == 'paired-refs' || inputs.benchmark == 'phase-profile' || inputs.benchmark == 'phase-flat' || inputs.benchmark == 'alloc-count') && format('{0} {1} vs {2}{3}', inputs.benchmark == 'phase-profile' && format('{0}-phase-profile', inputs.phase) || inputs.benchmark == 'phase-flat' && format('{0}-phase-flat', inputs.phase) || inputs.benchmark == 'alloc-count' && format('{0}-allocs', inputs.phase) || inputs.benchmark, inputs.feature-ref, inputs.master-ref, inputs.candidates && format(' + {0}', inputs.candidates) || '') || format('{0} {1}', inputs.benchmark, inputs.master-ref) }})
 
 on:
   workflow_dispatch:
@@ -8,9 +8,9 @@ on:
         description: Benchmark to run
         type: choice
         default: paired-refs
-        options: [paired-refs, paired-aa, phase-profile, phase-flat, alloc-count, oxc-reference]
+        options: [paired-refs, paired-aa, phase-profile, phase-flat, alloc-count, corpus-reference]
       feature-ref:
-        description: paired-refs and the profiles, the feature branch or commit; oxc-reference, the one tree measured against oxfmt and oxlint.
+        description: paired-refs and the profiles, the feature branch or commit; corpus-reference, the one tree measured.
         type: string
         default: feat/records
       master-ref:
@@ -18,7 +18,7 @@ on:
         type: string
         default: master
       profile:
-        description: paired-refs, paired-aa, the profiles and oxc-reference. The cargo profile every addon is built with.
+        description: paired-refs, paired-aa, the profiles and corpus-reference. The cargo profile every addon is built with.
         type: choice
         default: release
         options: [release, gate]
@@ -27,9 +27,9 @@ on:
         type: boolean
         default: true
       grammars:
-        description: phase-profile and alloc-count. The grammars to probe, space-separated.
+        description: phase-profile, alloc-count and corpus-reference. The grammars to probe or measure, space-separated. Empty probes python, regex and typescript, and measures every grammar with a pinned corpus.
         type: string
-        default: python regex typescript
+        default: ''
       phase:
         description: phase-profile, phase-flat and alloc-count. The corpus phase run; built, the render of built Rust function items; or worker, the paired construction worker's whole timed loop (both with grammars rust). phase-profile samples parse, render, built or worker natively under perf, or edit as JavaScript frames under the inspector's Profiler; alloc-count counts any phase's allocations natively; phase-flat samples any phase by shared object and symbol with no call chains, on the builds a paired run measures. To time a phase with no profiler, run paired-refs with its rows (parseMs, renderMs, editMs; construction:<step> for built and worker).
         type: choice
@@ -123,15 +123,16 @@ jobs:
       runner: ${{ inputs.runner }}
       master-ref: ${{ inputs.master-ref }}
       profile: ${{ inputs.profile }}
-  oxc-reference:
+  corpus-reference:
     permissions:
       contents: write
-    if: inputs.benchmark == 'oxc-reference'
-    uses: ./.github/workflows/benchmark-oxc-reference.yml
+    if: inputs.benchmark == 'corpus-reference'
+    uses: ./.github/workflows/benchmark-corpus-reference.yml
     with:
       runner: ${{ inputs.runner }}
       sittir-ref: ${{ inputs.feature-ref }}
       profile: ${{ inputs.profile }}
+      grammars: ${{ inputs.grammars }}
   probe:
     permissions:
       contents: write
@@ -149,6 +150,6 @@ jobs:
       master-ref: ${{ inputs.master-ref }}
       profile: ${{ inputs.profile }}
       arena: ${{ inputs.arena }}
-      grammars: ${{ inputs.grammars }}
+      grammars: ${{ inputs.grammars || 'python regex typescript' }}
       candidates: ${{ inputs.candidates }}
       build-path: ${{ inputs.build-path }}

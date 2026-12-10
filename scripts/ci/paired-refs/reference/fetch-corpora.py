@@ -1,5 +1,7 @@
-# Usage: python3 -I fetch-corpora.py <out-dir>
-# Fetches each repository corpora.json pins, at its pinned commit, into a bare
+# Usage: python3 -I fetch-corpora.py <out-dir> [<grammar>]
+#        python3 -I fetch-corpora.py --grammars '<grammar> ...'
+# Fetches each repository corpora.json pins (or only the one <grammar>'s corpus
+# comes from), at its pinned commit, into a bare
 # repository under <out-dir> and writes the corpus out of its objects: every
 # tracked regular file with one of the pin's extensions, outside node_modules,
 # that ends in none of the pin's excluded suffixes. A corpus over CAP bytes
@@ -11,7 +13,8 @@
 # for each file and <out-dir>/<name>.json (the pin, the stride, the license file
 # at the pin, every file's path, bytes and sha256, and what was skipped), then
 # removes the bare repository. A pin with derivedFrom is derived from another
-# corpus, not fetched.
+# corpus, not fetched. --grammars prints the named grammars, or every pinned one
+# when none is named, as a GitHub Actions output: grammars=<JSON array>.
 import hashlib, json, shutil, subprocess, sys
 from pathlib import Path, PurePosixPath
 
@@ -38,6 +41,21 @@ def stride(sizes, cap):
 
 def license_file(root):
     return next((name for wanted in LICENSES for name in sorted(root) if name.casefold() == wanted.casefold()), None)
+
+
+def pins_for(pins, grammar):
+    wanted = [pin for pin in pins if grammar in (None, pin['grammar'])]
+    sources = {pin['derivedFrom'] for pin in wanted if 'derivedFrom' in pin}
+    return [pin for pin in pins if 'derivedFrom' not in pin and (pin in wanted or pin['name'] in sources)]
+
+
+def selected(pins, names):
+    pinned = [pin['grammar'] for pin in pins]
+    chosen = names.split()
+    unknown = [name for name in chosen if name not in pinned]
+    if unknown:
+        raise SystemExit(f"no corpus is pinned for: {', '.join(unknown)}")
+    return chosen or pinned
 
 
 def write_corpus(corpus, blobs):
@@ -109,8 +127,11 @@ def fetch(pin, out):
 
 
 if __name__ == '__main__':
+    pins = json.loads((here / 'corpora.json').read_text())
+    if sys.argv[1] == '--grammars':
+        print(f'grammars={json.dumps(selected(pins, sys.argv[2]))}')
+        raise SystemExit
     out = Path(sys.argv[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    for pin in json.loads((here / 'corpora.json').read_text()):
-        if 'derivedFrom' not in pin:
-            fetch(pin, out)
+    for pin in pins_for(pins, sys.argv[2] if len(sys.argv) > 2 else None):
+        fetch(pin, out)
