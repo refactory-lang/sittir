@@ -1726,7 +1726,7 @@ export class Arena {
 		const text = source.text ?? this.#wholeText(source, node);
 		const { start, end } = span;
 		if (!(start <= end && end <= source.length)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
-		const table = source.table!;
+		const table = source.table === undefined ? (source.table = byteIndexTable(text)) : source.table;
 		const slice = table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end));
 		return slice.length < SHORTEST_SLICED_STRING ? slice : (' ' + slice).slice(1);
 	}
@@ -1740,7 +1740,7 @@ export class Arena {
 		const text = typeof source.raw === 'string' ? source.raw.toWellFormed() : decoder.decode(bytes.subarray(start, start + length));
 		source.raw = null;
 		source.length = length;
-		source.table = length === text.length ? null : byteIndexTable(text);
+		source.table = length === text.length ? null : undefined;
 		source.text = text;
 		return text;
 	}
