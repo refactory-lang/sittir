@@ -573,6 +573,8 @@ Nothing is committed but the result, which is appended to the census note as its
 
 ### Task 14b: One time for the model's stamps
 
+**Status:** done. Step 1's one read in the window is none: `registerOptions` reaches none of the seven. `delimiterOf` was already assembly's (`stampDelimiterTokens`), so only `delimiterRole` was late; census §9 is corrected. The regen has no generated diff and no row moves.
+
 The two stamps that today land after compile move into compile, so every fact the model holds has one answer once `compileGrammar` returns.
 
 **Files:**
@@ -583,19 +585,19 @@ The two stamps that today land after compile move into compile, so every fact th
 - Modify the glossary entries: `registerOptions`, `collectSitePreferences`, `stampResolvedDefaults` (delete), `stampDelimiterFacets`, `AssembledList::resolvedDelimiterArm`, `AssembledList::resolvedSeparatorArm`, `separatorRequired` ("stamped once resolution has run" becomes "stamped by `registerOptions`").
 - Test: `compiler/__tests__/compile-stamps.test.ts`.
 
-- [ ] **Step 1: Readers before the new place.** With Infigraph `find_all_references`, list every reader of `configSlots`, `soleSlot`, `delimiterOf`, `delimiterRole`, `delimiterFacets`, `resolvedDelimiterArm` and `resolvedSeparatorArm` that runs between assembly and the new `stampDelimiterFacets` call, `registerOptions` included.
+- [x] **Step 1: Readers before the new place.** With Infigraph `find_all_references`, list every reader of `configSlots`, `soleSlot`, `delimiterOf`, `delimiterRole`, `delimiterFacets`, `resolvedDelimiterArm` and `resolvedSeparatorArm` that runs between assembly and the new `stampDelimiterFacets` call, `registerOptions` included.
   Expected: none. A reader there is a stop for review: it reads today's earlier answer.
-- [ ] **Step 2: Write the failing test.** After `compileGrammar` alone (no emit), for python and rust:
+- [x] **Step 2: Write the failing test.** After `compileGrammar` alone (no emit), for python and rust:
   - python `string_start`'s and rust `raw_string_literal_start`'s `configSlots` names are `['prefix']` (census §9a, item 1);
   - for every list over the eight grammars, `resolvedDelimiterArm` and `resolvedSeparatorArm` equal what `collectSitePreferences` resolves for the list's sites after the renderer's rules exist.
-- [ ] **Step 3: Run it, and see it fail.**
+- [x] **Step 3: Run it, and see it fail.**
   Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/compile-stamps.test.ts`
   Expected: FAIL. `configSlots` is `[]` for both kinds, and no list holds an arm.
-- [ ] **Step 4: Move the stamps.** As in Files.
-- [ ] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
-- [ ] **Step 6: Regen, compare, validate.** Task 15's commands.
+- [x] **Step 4: Move the stamps.** As in Files.
+- [x] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
+- [x] **Step 6: Regen, compare, validate.** Task 15's commands.
   Expected: no generated diff and no row moves. Today the surface reads `configSlots`' earlier answer for the two kinds and the emitters the later one (census §9a, item 1), so a diff in python `string_start`'s or rust `raw_string_literal_start`'s surface output is the earlier answer going away: a stop for review, with the diff.
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
   ```bash
   git commit -m "refactor(codegen): a list's declared arms and the delimiter facets are stamped at compile"
   ```
