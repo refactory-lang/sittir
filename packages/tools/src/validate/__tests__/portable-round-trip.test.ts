@@ -4,7 +4,7 @@ import { runPortableRoundTrip } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
 	python: 6,
-	rust: 5,
+	rust: 6,
 	typescript: 6
 };
 

@@ -185,9 +185,9 @@
 		{
 			"entry": "Impls with default functions",
 			"line": 2,
-			"class": "whitespace",
+			"class": "text",
 			"live": "  const default fn bar() -> i32 {",
-			"snapshot": "    const default fn bar() -> i32 {"
+			"snapshot": "    const fn default bar() -> i32 {"
 		},
 		{
 			"entry": "Trait declarations",
@@ -496,6 +496,13 @@
 			"class": "whitespace",
 			"live": "d as *mut E<<F as E>::G>;",
 			"snapshot": "d as *mut E< <F as E>::G>;"
+		},
+		{
+			"entry": "Impls with default functions, qualifiers in rustc's order",
+			"line": 2,
+			"class": "whitespace",
+			"live": "  default const fn bar() -> i32 {",
+			"snapshot": "    default const fn bar() -> i32 {"
 		}
 	],
 	"typescript": [
