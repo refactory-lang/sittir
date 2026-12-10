@@ -387,6 +387,10 @@ Design's review the same day raised four more, which the user ruled:
 
 Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" (§ Writing back), and then approved the spec ("Approve (Recommended)").
 
+From an arena audit the same day, the user queued a probe of arena memory under repeated list rebuilds, run before this spec's plan ("List-rebuild growth probe"). The arena only appends, so a transform that rebuilds lists grows memory until a whole chunk dies. The arena spec measured a plateau near 43–50× the live words for `$with` edits, but list rebuilds were never measured.
+
+The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one long list's memory settling near the square of its length when its items are rebuilt one per step, while many short lists settle as the arena spec found. The fix is the record-deduplication plan's Task 15: a long run takes a chunk of its own (the user, 2026-12-10: "Long runs, own chunks", replacing "Go with 1 as is", under which an inner list's run would still pin the root's). It lands as its own PR ahead of this spec's list tasks.
+
 
 
 1. **The foundation is approach A:** structures in and out, compared and written back in place, with the source as the template. B and C are the alternatives.

@@ -28,6 +28,7 @@
 - **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11 and 12, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase).
 - **The gates run once, on the PR's final head:** the full suite, validate history, the ARM64 paired runs, the census and Codex's review. Until then each task's commits stay green on the task's targeted tests, CI's cargo tests (navigation parity included) and the commit hooks (the user, 2026-12-09, replacing a gate per task). Each task's Status line names its branch, its head and what is left; the PR updates it as it pushes.
 - **Two renames ride the PR** (the user, 2026-12-09): the handle field `$entry` becomes `$textRef`, and `Arena.placeEntry` becomes `placeTextRef`, since each holds a TextRef now.
+- **Task 15 is a follow-up, its own PR** after the deduplication PR merges and ahead of the transforms plan's list tasks (the user, 2026-12-10: "dedupe plan rather").
 
 ## Review Focus
 
@@ -251,3 +252,41 @@ The position takes a row's `inner` word when the row holds no entries inside it,
 - [ ] **Step 2:** Report what the spec's § Measured at Phase 6 lists besides: native chunk residency, the chunk table's kind beside its base, link records under edit workloads, malformed python and rust, and the cost of interning a read's source.
 - [ ] **Step 3:** Fix a material regression in the implementation, the first-text row's included, and measure again. Arena storage is never slower than object storage.
 - [ ] **Step 4:** Report to brainstorm with the table; the PR is unarmed.
+
+## Follow-up: list memory
+
+### Task 15: A long run takes a chunk of its own
+
+**Status:** not started.
+
+The list-rebuild probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one long list's memory settling near the square of its length when its items are rebuilt one per step: 3000 items hold 177 MiB, where one copy takes 0.27 MiB. Each step's new run shares its chunk with records that outlive it, and a chunk is freed only when nothing in it is live. Reordering alone costs nothing. So a run of at least `longRunWords` words is written to a chunk sized exactly to it, as an allocation over the chunk limit already is, and a superseded long run frees its chunk whatever else lives on (the user, 2026-12-10: "Long runs, own chunks"). The cut is by size, not by kind: a run in a chunk shared only with other runs would still be pinned by an inner list's run that outlives it, since an edit inside a function body rewrites both the body's run and the root's. A run keeps its layout, a length word and one cell per item.
+
+**Files:**
+- Modify: the Rust file that defines `ARENA_CHUNK_SHIFT`: `ARENA_LONG_RUN_WORDS` beside it, exported through the codec the same way; native's chunk policy applies it wherever native writes a run.
+- Modify: `packages/common/src/record-cell.ts`: `CellFormat.longRunWords`, read in `cellFormatOf` from `codec.ARENA_LONG_RUN_WORDS`.
+- Modify: `packages/common/src/built-arena.ts`: `Chunks.alloc`, `Arena.#place`, `Arena.run`.
+- Modify: `docs/superpowers/probes/2026-12-10-list-rebuild-growth/probe.mts` and its README.
+- Test: `packages/rust/tests/long-lists.test.ts`.
+
+**Interfaces:**
+- Produces: `ARENA_LONG_RUN_WORDS: u32` (Rust); `CellFormat.longRunWords: number`; `Chunks.alloc(size: number, own?: boolean)`, which takes the own-chunk path (`#claim(#push(size), size)`) when `own` is set or `size` passes the limit; `Arena.#place(size: number, count: number, own?: boolean)`. `Arena.run(length)` keeps its signature and passes `own` when `length + 1 >= format.longRunWords`.
+
+- [ ] **Step 1: The nested shape, measured before any change.** Add a shape to the probe: a parsed file of N functions whose bodies hold M statements, where each step rebuilds one statement inside one body, which rewrites the body's run and the root's run, and releases the previous root. Run it and the existing edit shape at N = 1000 and 3000 on master, and record both levels in the README. The README's "Not measured" loses its first bullet.
+- [ ] **Step 2: Failing tests** in `long-lists.test.ts`, each at `2 * longRunWords` items, read from `cellFormatOf`:
+  - `a long run rebuilt item by item settles near one copy`: the probe's edit shape, run until every item has been rebuilt twice; built bytes above the first step's stay under 4 × one dense copy.
+  - `a long run inside a list rebuilt item by item settles near one copy`: the nested shape, the same bound.
+  - `a short run stays in the open chunk`: a run of `longRunWords - 2` items lies in the same chunk as the record written before it.
+  - `a long run's chunk is freed with its last holder`: the arena's chunk count after the holder's release equals the count before the run was written.
+  Run: `pnpm exec vitest run packages/rust/tests/long-lists.test.ts`. Expected: the first two fail on the bound, the third and fourth fail on the missing `longRunWords`.
+- [ ] **Step 3: Implement** per Interfaces, with native's chunk policy following the same rule. Run Step 2's command. Expected: pass.
+- [ ] **Step 4: The threshold.** Rerun both probe shapes with `ARENA_LONG_RUN_WORDS` at 256, 1024 and 4096 words. Keep the smallest at which the paired runner's build and built-root edit rows on ARM64 move by no more than the A/A floor. Record the table in the probe's README.
+- [ ] **Step 5: Gate and commit.** `sittir validate history` +0 −0 on every grammar, since allocation changes no output. CI's cargo test, the vitest suite, and the paired build and edit rows: arena storage is never slower than object storage. New exported declarations get glossary entries in the same commit.
+
+### Task 16: A side written on a parsed unit reparses nothing
+
+**Status:** not started. Step 1 comes after the deduplication PR merges.
+
+An arena audit (2026-12-10) found that writing a side on a unit of a parsed node reparses its whole source. `Arena.#siteSpan` asks `readUnitSpan` for a unit's cell, and `Engine::unit_span` (`arena/built.rs`) builds a new `Parser`, parses the source and walks down from the root to find the unit's bytes. So 1,000 comment writes on operators cost 1,000 parses. That re-derives a fact the read had, against working standard 3. A flag's sides never take this path: they are found by the flag's site (the arena-trees spec, "A comment beside a flag is the flag's side").
+
+- [ ] **Step 1: A costed proposal, before any code.** Weigh the audit's two options with numbers: one parse cached per source across a batch of writes, or the unit's span stamped at read, which every parse pays. Measure the stamp's cost on the paired parse rows, and the cache's on a write-heavy edit row. The user picks.
+- [ ] **Step 2 onward** follow the pick, red first: 1,000 side writes on the units of one parsed source run no parse after the first, or none.

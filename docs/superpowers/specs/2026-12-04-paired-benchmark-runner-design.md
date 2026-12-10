@@ -244,6 +244,11 @@ One statistics module serves the paired summary and the reference summary.
 2. **Placement:** one runner, `sittir tool paired-refs` in `packages/tools`, grown from `bench-storage` (approach 1). The master reference is `scratchpad/wt-bench-master`, locked.
 3. **No stability study** (the user, later the same day: "no need to overthink no study just implement"). The runner is implemented through local A/B, the CI switch and the rest of Python without a study stop. The A/A control stays in every run, and its pairs build the noise-floor history that widens δ. That replaces § Order's first stage.
 
+## Decided (the user, 2026-12-10)
+
+- **Memory by class, with ceilings** ("Memory by class + ceilings", from an arena audit). The arena reports its bytes by class of chunk: read records, built records, sources and text entries, trivia and count tables. It keeps one counter per class, added to when a chunk opens and taken from when one is freed, with nothing per record. The memory rows report each class, and each row carries a memory ceiling per class. Then a retention problem, such as one kept string holding its whole source, shows as a class rising past its ceiling rather than as drift in external memory.
+- **The ceilings' form** (the user, 2026-12-10: "Approve the form"). Each held row (held-read, held-unread, held-dropped) has a ceiling per class of k × the corpus's source bytes + 64 KiB, one k for every grammar, and a row over a ceiling fails. Each k is set from the first measurement after the deduplication PR, rounded up, and only comes down. The design expects, in all three rows: sources and text 1.25, read records 12, built records 0, trivia 1, count tables 1.5. A measurement past its expectation is a finding with an owner, never a reason to raise the expectation. The held rows keep their engine, so a dropped tree's read records stay until parsed release lands.
+
 ## Left to the builder
 
 - How the calibration picks the count (one timed probe batch, or a short doubling search).
