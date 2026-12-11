@@ -761,6 +761,11 @@ impl<'a> Walk<'a> {
 
     /// The word of the run, from where `rest` stands, at which the row
     /// describing the cell at `site` starts; none when no row ahead does.
+    /// A record that keeps its run keeps the row of each of its cells
+    /// (`OpenRun::leave_named_out`), so where its cells follow the run's
+    /// order the row lies just ahead of `rest`, and a listing reads each
+    /// entry a bounded number of times; a cell whose row the listing passed
+    /// already reads on to the run's end.
     fn row_ahead(rest: &RunEntries<'a>, site: CellSite) -> Result<Option<u32>, ArenaError> {
         let mut ahead = rest.clone();
         loop {
