@@ -3433,8 +3433,11 @@ its arm renders: `for (init; cond; inc)` seats `semi/after` in the
 initializer's expression arm and nowhere else, so `for (let i = 0; i < 3; …)`
 spaces after its `;` while `for (;;)` stays tight. A bare token arm is
 wrapped in a sequence to hold the seam; a sequence arm takes it at its edge.
-An arm's token is its literal (`literalTokenOf`) or, for a reference to a
-visible punctuation kind, that kind's text (`punctuationReferenceTokenOf`).
+An arm's token is its literal (`literalTokenOf`), for a reference to a
+visible punctuation kind that kind's text (`punctuationReferenceTokenOf`),
+or for a keyword slot its slot name (`keywordSlotOf`), so
+`choice(static, abstract)` seats `static_after` and `abstract_after` each in
+its own arm.
 A choice that is itself one seam site (a token set or an enum slot, which
 `seamNameOf` names as a whole) is left to the boundary's own token seams.
 An arm that is itself a choice is walked the same way, so a terminator of
@@ -3576,18 +3579,24 @@ slot, else nothing.
 The slot name, the field name as the model spells it (case kept, like the key it may derive from), of a member that is a field referencing a keyword node
 (`AssembledKeyword` with the `word` flag), such as an arrow function's
 `async`. It names a seam like an enum slot does, so a cascaded
-opener after the marker meets the keyword's face instead of nothing. A
-member inside a choice arm (`RenderRulesConfig.choiceArmNodes`) is left
-alone: the modifier-ordering arms of `public_field_definition` repeat the
-same marker per arm, and a seam beside each breaks the emitter's fold of
-those arms into one gate per marker.
+opener after the marker meets the keyword's face instead of nothing. An arm
+of a choice that holds one slot's alternatives
+(`RenderRulesConfig.choiceArmNodes`) is left alone, since that choice is one
+site. A member of an arm's sequence, and an arm of a choice of different
+slots, name their seams as in a flat sequence: the emitter folds a slot's
+own seams into its presence gate, so the modifier-ordering arms of
+`public_field_definition` still fold into one gate per marker, each with its
+sites.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::choiceArmNodesOf`
 
-Every node under any arm of any choice in a kind's rule, by identity. The
-seam pass computes it once per kind and hands it down as
-`RenderRulesConfig.choiceArmNodes`; leaves keep their identity through the
-rebuild, so `keywordSlotOf` can ask whether a member sat in an arm.
+The arms of each choice in a kind's rule that holds one slot's alternatives,
+by identity. A choice each of whose arms is a field, each a different one,
+holds different slots, and none of its arms is marked; nothing inside an
+arm is marked either. The seam pass computes it once per kind and hands it
+down as `RenderRulesConfig.choiceArmNodes`; leaves keep their identity
+through the rebuild, so `keywordSlotOf` can ask whether a member is such an
+arm.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::isOptionalRule`
 

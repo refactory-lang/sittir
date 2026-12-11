@@ -740,7 +740,7 @@ fn common_inits(fields: &[Field<'_>], skip: Option<&Ident>, units: bool) -> Vec<
         .filter_map(|field| {
             let name = field.ident;
             match field.role {
-                Role::Layout if units => Some(quote!(#name: Some(ctx.layout_with_units(index, __at, false, __units)),)),
+                Role::Layout if units => Some(quote!(#name: Some(ctx.layout_with_units(index, __at, false, __units, __flags)),)),
                 Role::Layout => Some(quote!(#name: Some(ctx.layout(index, __at, false)),)),
                 Role::Space(_) | Role::Text => Some(quote!(#name: ::core::default::Default::default(),)),
                 Role::Kind => Some(quote!(#name: __stored_kind(&__node),)),
@@ -1025,7 +1025,18 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
     }
 
     let accs: Vec<Ident> = slots.iter().map(|(i, ..)| format_ident!("__acc{}", i)).collect();
-    let presences: Vec<bool> = slots.iter().map(|(_, _, slot)| slot.cell.is_presence()).collect();
+    let presences = slots
+        .iter()
+        .map(|(_, field, slot)| match (slot.cell.count, slot.cell.word, slot.cell.bit) {
+            (true, ..) => Ok(quote!(::core::option::Option::Some(__rt::Presence::Count))),
+            (false, Some(word), Some(bit)) => {
+                let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(field.ident, "a flag's bit fits in a word"))?;
+                Ok(quote!(::core::option::Option::Some(__rt::Presence::Flag { word: #word, bit: #bit })))
+            }
+            (false, None, Some(_)) => Err(syn::Error::new_spanned(field.ident, "a flag's bit states its `word`")),
+            (false, _, None) => Ok(quote!(::core::option::Option::None)),
+        })
+        .collect::<syn::Result<Vec<TokenStream>>>()?;
     let tys: Vec<&Type> = slots.iter().map(|(_, field, _)| field.ty).collect();
     let idxs: Vec<TokenStream> = slots.iter().map(|&(i, ..)| slot_id(i)).collect();
     let names: Vec<&Ident> = slots.iter().map(|(_, field, _)| field.ident).collect();
@@ -1036,6 +1047,19 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
         .iter()
         .map(|(_, field, _)| field.key.as_ref().ok_or_else(|| syn::Error::new_spanned(field.ident, "a slot crosses the wire under a key: `#[wire(key = \"…\")]`")))
         .collect::<syn::Result<_>>()?;
+    let flag_reads: Vec<TokenStream> = slots
+        .iter()
+        .zip(&keys)
+        .map(|((_, _, slot), key)| match (slot.cell.bit, slot.cell.count) {
+            (Some(_), false) => quote! {
+                if let ::core::option::Option::Some(__sides) = __rt::flag_sides(&routes, __PRESENCES, i, #key, __child, ctx) {
+                    __flags.push(__sides);
+                }
+            },
+            _ => TokenStream::new(),
+        })
+        .collect();
+    let flags = if flag_reads.iter().any(|read| !read.is_empty()) { quote!(let mut __flags = ::std::vec::Vec::new();) } else { quote!(let __flags = ::core::iter::empty();) };
     let mut inits = common_inits(fields, None, true);
     for (((name, ty), acc), label) in names.iter().zip(&tys).zip(&accs).zip(&labels) {
         inits.push(quote!(#name: <#ty as __rt::ReadSlot>::finish(#acc, __rt::SlotSite { kind: __KIND, slot: #label, index })?,));
@@ -1071,7 +1095,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
         },
         items: quote! {
             const __ELIDED: &[bool] = &[#(<#tys as __rt::ReadSlot>::ELIDED),*];
-            const __PRESENCES: &[bool] = &[#(#presences),*];
+            const __PRESENCES: &[::core::option::Option<__rt::Presence>] = &[#(#presences),*];
             #[allow(unused_variables)]
             fn __unit(slot: ::sittir_core::types::SlotId, nodes: &mut dyn __rt::Nodes<'_>, at: &__rt::Kid) -> ::core::option::Option<__Kind> {
                 match slot {
@@ -1101,6 +1125,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
             #list_span
             #(let mut #accs = <#tys as __rt::ReadSlot>::start();)*
             let mut __units = ::std::vec::Vec::new();
+            #flags
             let __unit_items = __rt::unit_items(&routes, __ELIDED);
             if cursor.goto_first_child() {
                 let mut i = 0usize;
@@ -1118,6 +1143,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                             if let (true, ::core::option::Option::Some(__item)) = (scalar, __unit_items.get(i).copied().flatten()) {
                                 __units.push(__rt::UnitRead { slot: #keys, item: __item, row: __child, trivia: ctx.unit_sides(__child, #depths) });
                             }
+                            #flag_reads
                         })*
                         #(__rt::Route::Separator { slot: #idxs, tagged } => <#tys as __rt::ReadSlot>::separator(&mut #accs, tagged),)*
                         _ => {}

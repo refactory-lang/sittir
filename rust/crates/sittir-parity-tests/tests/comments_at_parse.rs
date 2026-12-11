@@ -5,10 +5,12 @@
 //! with a line-break member in each gap the side holds whose whitespace
 //! holds a line break in the source, and in no other. A
 //! unit has no inside: what the tree's placement assigns inside one, the
-//! parse keeps nowhere. A node its holder keeps as a fixed token or a presence
+//! parse keeps nowhere. A node its holder keeps as a fixed token or a count
 //! slot's keyword has no side: what the tree's placement seats on one of the
 //! named fixed tokens, the parse seats on a neighbour, as a built node has it,
-//! and the tree's placement gives a presence slot's keyword no side. The parse sets apart the list items the tree's lookup does: an item
+//! and the tree's placement gives a count slot's keyword no side. A flag's
+//! keyword holds its flag's sides, which the parse keeps at the flag's site,
+//! as it keeps any node's. The parse sets apart the list items the tree's lookup does: an item
 //! with a record in its record's header, any other with a blank-line member
 //! first on the leading side it places. Looking up every side of every node
 //! of the records' tree takes its placement no step.
@@ -21,7 +23,7 @@ use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::Nodes;
 use sittir_core::options::ResolvedOptions;
 use sittir_core::layout_kinds::LayoutKinds;
-use sittir_core::read::SideEntry;
+use sittir_core::read::{Presence, SideEntry};
 use sittir_core::slot::SlotValue;
 use sittir_core::trivia::{TriviaEntry, TriviaSeam};
 use sittir_core::trivia_store::Place;
@@ -56,7 +58,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
         let routed = grammar.slot_routes(&mut theirs, &at);
         for kid in theirs.kids(row).iter() {
             under.push(kid.index);
-            if !routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_presence(kid.index)) {
+            if !routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_presence(kid.index) && !matches!(routed.presence(kid.index), Some(Presence::Flag { .. }))) {
                 continue;
             }
             for side in [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner] {
@@ -80,8 +82,8 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
             let at = theirs.kid(holder);
             grammar.slot_routes(&mut theirs, &at)
         });
-        let fixed_token_or_presence = routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_presence(row));
-        let presence = routed.as_ref().is_some_and(|routed| routed.is_presence(row));
+        let presence = routed.as_ref().and_then(|routed| routed.presence(row));
+        let fixed_token_or_presence = routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_presence(row)) && !matches!(presence, Some(Presence::Flag { .. }));
         for side in [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner] {
             let inside_a_unit = side == TriviaSide::Inner && grammar.surface_kinds().units.contains(&theirs.kid(row).grammar);
             let kept: Vec<Bytes> = placement
@@ -107,9 +109,9 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
                 })
                 .collect();
             assigned += kept.len();
-            if presence && placement.tables().any(|table| !table.side(row, side).is_empty()) {
+            if presence == Some(Presence::Count) && placement.tables().any(|table| !table.side(row, side).is_empty()) {
                 let kid = theirs.kid(row);
-                apart.push(format!("{}..{} {} {side:?}: the tree's placement gives a presence slot's keyword a side", kid.start, kid.end, G::kind_name(kid.grammar)));
+                apart.push(format!("{}..{} {} {side:?}: the tree's placement gives a count slot's keyword a side", kid.start, kid.end, G::kind_name(kid.grammar)));
             }
             drop(records.side_entries(run, side, false));
             seated_beside.extend(placed.iter().flatten().filter(|bytes| beside_fixed.contains(bytes)).copied());
@@ -267,7 +269,7 @@ fn a_parse_places_an_error_at_a_zero_width_token_by_its_place_in_the_tree_as_the
 }
 
 #[test]
-fn a_parse_keeps_no_side_of_a_node_its_holder_keeps_as_a_fixed_token_or_a_flag() {
+fn a_parse_keeps_no_side_of_a_fixed_token_and_keeps_a_flag_s_sides_at_the_flag() {
     let rust = [
         "fn f() { let y = & /*c*/ mut x; }\n",
         "fn f() { let y = &mut /*c*/ x; }\n",

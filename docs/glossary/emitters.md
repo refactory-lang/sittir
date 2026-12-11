@@ -4295,12 +4295,13 @@ A slot that can hold a unit (`RustBodyPrinter.unitSlot`) prints through
 ### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::unitSlot`
 
 The wire key (`slotWireKey`) of a slot that can hold a unit, a kind its
-slot stores bare and that so carries no layout of its own; `undefined` for a
-list, a presence, or a slot with no node field. `printStatements`
-writes such a slot through `BodyLayout::render_unit`, which frames the value by
-the sides the node's layout holds for item 0 of that slot
-(`NodeLayout::units`). A list's items are framed by its `ListView`'s
-`units`.
+slot stores bare and that so carries no layout of its own, or of a flag,
+whose keyword holds the flag's sides; `undefined` for a list, a count slot,
+or a slot with no node field. `printStatements` writes such a slot through
+`BodyLayout::render_unit`, which frames the value by the sides the node's
+layout holds for item 0 of that slot (`NodeLayout::units`); a flag with no
+sides there writes its keyword bare. A list's items are framed by its
+`ListView`'s `units`.
 
 ### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::innerGap`
 

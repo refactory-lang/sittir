@@ -185,9 +185,9 @@
 		{
 			"entry": "Impls with default functions",
 			"line": 2,
-			"class": "text",
+			"class": "whitespace",
 			"live": "  const default fn bar() -> i32 {",
-			"snapshot": "    const fn default bar() -> i32 {"
+			"snapshot": "    const default fn bar() -> i32 {"
 		},
 		{
 			"entry": "Trait declarations",

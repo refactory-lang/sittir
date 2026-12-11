@@ -4324,8 +4324,16 @@
 					"test": "static",
 					"body": [
 						{
+							"kind": "seam",
+							"field": "static_before"
+						},
+						{
 							"kind": "slot",
 							"name": "static"
+						},
+						{
+							"kind": "seam",
+							"field": "static_after"
 						}
 					]
 				}
@@ -4338,8 +4346,16 @@
 					"test": "async",
 					"body": [
 						{
+							"kind": "seam",
+							"field": "async_before"
+						},
+						{
 							"kind": "slot",
 							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
 						}
 					]
 				}
@@ -5376,8 +5392,16 @@
 					"test": "this",
 					"body": [
 						{
+							"kind": "seam",
+							"field": "this_before"
+						},
+						{
 							"kind": "slot",
 							"name": "this"
+						},
+						{
+							"kind": "seam",
+							"field": "this_after"
 						}
 					]
 				}
@@ -5390,8 +5414,16 @@
 					"test": "scoped",
 					"body": [
 						{
+							"kind": "seam",
+							"field": "scoped_before"
+						},
+						{
 							"kind": "slot",
 							"name": "scoped"
+						},
+						{
+							"kind": "seam",
+							"field": "scoped_after"
 						}
 					]
 				}

@@ -6219,15 +6219,15 @@ fn render_character_class<N: CharacterClassFields + ?Sized>(node: &N, w: &mut dy
     let negation = View::new(::sittir_core::view::Presence::new(node.negation(), NegationNode::Negation), "{}");
     let trailing = View::new(node.trailing(), "-");
     w.text("[")?;
-    negation.render(w)?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_negation", ::sittir_core::types::ItemIndex(0), w, |w| negation.render(w))?;
     if leading.is_present() {
-        leading.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_leading", ::sittir_core::types::ItemIndex(0), w, |w| leading.render(w))?;
         if leading.is_present() {
             w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         }
     }
     class_atoms.render(w)?;
-    trailing.render(w)?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_trailing", ::sittir_core::types::ItemIndex(0), w, |w| trailing.render(w))?;
     w.text("]")?;
     Ok(())
 }
@@ -6305,21 +6305,21 @@ fn render_flags<N: FlagsFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::rende
 fn render_zero_or_more<N: ZeroOrMoreFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let lazy = View::new(::sittir_core::view::Presence::new(node.lazy(), LazyNode::Lazy), "{}");
     w.text("*")?;
-    lazy.render(w)?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_lazy", ::sittir_core::types::ItemIndex(0), w, |w| lazy.render(w))?;
     Ok(())
 }
 
 fn render_one_or_more<N: OneOrMoreFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let lazy = View::new(::sittir_core::view::Presence::new(node.lazy(), LazyNode::Lazy), "{}");
     w.text("+")?;
-    lazy.render(w)?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_lazy", ::sittir_core::types::ItemIndex(0), w, |w| lazy.render(w))?;
     Ok(())
 }
 
 fn render_optional<N: OptionalFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let lazy = View::new(::sittir_core::view::Presence::new(node.lazy(), LazyNode::Lazy), "{}");
     w.text("?")?;
-    lazy.render(w)?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_lazy", ::sittir_core::types::ItemIndex(0), w, |w| lazy.render(w))?;
     Ok(())
 }
 
@@ -6336,7 +6336,7 @@ fn render_count_quantifier<N: CountQuantifierFields + ?Sized>(node: &N, w: &mut 
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.site_at(options::SITE_COUNT_QUANTIFIER_RBRACE_BEFORE);
     w.text("}")?;
-    lazy.render(w)?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_lazy", ::sittir_core::types::ItemIndex(0), w, |w| lazy.render(w))?;
     Ok(())
 }
 

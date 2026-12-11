@@ -937,7 +937,7 @@ Gives a built node its unit children's sides as held layout (`$_layout.units`), 
 
 ### `packages/common/src/node-data.ts::realignedUnits`
 
-Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
+Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. A flag set on both (`true`) is aligned as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the rebuild turned off takes them away. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
 
 ### `packages/common/src/interior.ts::interiorPattern`
 
@@ -1430,6 +1430,17 @@ Counts the engine's dispose as a release (`releaseCount`). The engine's `dispose
 ### `packages/common/src/built-arena.ts::Arena::drop`
 
 Drops one count of the entry at `at`, which `held` names the form of (`#dropCount`). The release it queues moves the release count (`releaseCount`) unless `movesCount` is false. Only `#writeOver` passes false, for a side record it blanked, whose release can free nothing a view names.
+
+### `packages/common/src/built-arena.ts::isFlagPlace`
+
+Whether a place row (`BuiltPlaceRow`) is a flag's: its word, its bit and
+its slot's storage key. A side row has three members too, so a flag row is
+told apart by its numeric word, never by its length. A flag's sides are kept
+at the site its word and bit name, the bit standing where a unit's item
+does, so the arena's one lookup between a slot's key and its site
+(`Arena::#slotSite`, and `Arena::#sitePlace` the other way) serves units and
+flags alike; `setSlot` and a copy's carry (`Arena::#carryPlace`) set the bit
+through it.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 

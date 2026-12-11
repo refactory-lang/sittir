@@ -676,13 +676,10 @@ function choiceArmNodesOf(rule: RenderRule): Set<RenderRule> {
 	const out = new Set<RenderRule>();
 	walker.fold(rule, undefined, (_, node) => {
 		if (bag(node).type !== CHOICE) return undefined;
-		for (const arm of bag(node).members ?? []) {
-			out.add(arm);
-			walker.fold(arm, undefined, (__, inner) => {
-				out.add(inner);
-				return undefined;
-			});
-		}
+		const arms = bag(node).members ?? [];
+		const fields = arms.map((arm) => bag(arm).fieldName);
+		if (fields.every((field) => field !== undefined) && new Set(fields).size === fields.length) return undefined;
+		for (const arm of arms) out.add(arm);
 		return undefined;
 	});
 	return out;
@@ -802,7 +799,7 @@ function withArmEdgeSeams(
 		const edge = edgeMember(arm, side) ?? arm;
 		if (isAnyWhitespaceChoice(edge)) return arm;
 		if (side === 'first' && isImmediateArm(choice, edge, config)) return arm;
-		const token = literalTokenOf(edge, config) ?? punctuationReferenceTokenOf(edge, config);
+		const token = literalTokenOf(edge, config) ?? punctuationReferenceTokenOf(edge, config) ?? keywordSlotOf(edge, config);
 		if (token === undefined) return arm;
 		const seam = seamChoice(kind, { at: 'seam', token, side: side === 'last' ? 'after' : 'before' }, resolver, seams, undefined, isKeywordSeam(edge, config));
 		changed = true;
