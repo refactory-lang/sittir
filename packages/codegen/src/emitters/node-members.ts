@@ -216,7 +216,7 @@ export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 		'    toJSON: refuseJSON,',
 		'    $equals: nodeEquals,',
 		...(spec.trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
-		...(spec.parsed
+		...(spec.parsed && spec.text !== true
 			? [
 					'    $query: handle && indexOf(data) !== undefined ? objectQuery : undefined,',
 					'    $snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,'

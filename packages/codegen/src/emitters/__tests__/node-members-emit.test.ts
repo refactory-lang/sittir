@@ -159,3 +159,17 @@ describe('the grammar root saves itself, and a parsed root carries its errors', 
 		expect(members({}).some((line) => line.includes('$save') || line.includes('$errors'))).toBe(false);
 	});
 });
+
+describe('the parsed-only members, $query and $snapshot', () => {
+	const members = (spec: { readonly parsed?: true; readonly text?: true }): string => nodeMemberParts({ members: 'objectNode', accessors: [], trivia: undefined, ...spec }).members.join('\n');
+
+	it('a parsed node with structure has both', () => {
+		expect(members({ parsed: true })).toMatch(/^ {4}\$query: /m);
+		expect(members({ parsed: true })).toMatch(/^ {4}\$snapshot: /m);
+	});
+
+	it('a parsed leaf has neither, and a built node has neither', () => {
+		expect(members({ parsed: true, text: true })).not.toMatch(/\$query|\$snapshot/);
+		expect(members({ text: true })).not.toMatch(/\$query|\$snapshot/);
+	});
+});

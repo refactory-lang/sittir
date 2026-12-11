@@ -250,7 +250,7 @@ The seed report needs every grammar's node model and binding facts, so the gener
 
 ### Task 1c: Rust's function modifiers, on the function in rustc's order
 
-**Status:** done, in #1383 (opened 2026-12-10 at d852f00a7): the two generator defects, Steps 1 to 5, and Step 6 with its review fix. The merge sha goes here when it lands.
+**Status:** done, in #1383 (opened 2026-12-10 at d852f00a7): the two generator defects, Steps 1 to 5, and Step 6 with its review fix. The merge sha goes here when it lands. Also in it, by the user's ruling of 2026-12-11 ("it shouldn't be on there for parsed arena leaves... there'd be no where to put it"): a parsed leaf carries no `$query` and no `$snapshot` in either storage, and `engine.query(leaf)` gives its empty facet. This reverses the leaf `$query` pinned when leaves became nodes; leaves stay nodes and keep their other members.
 
 **Cost, accepted** (the user, 2026-12-11, "Accept the cost"). Each of the five slots gives every built node a reader and a `$with` setter, 8 B each, in both storages, and object storage one field per slot. Measured against master on the paired runs: heap ×1.107 in object storage and ×1.175 in arena; object construction ×1.10–1.35; arena construction not decidedly slower. All of it is this task's; Step 6 moves no row. Node members stay in the builder's literal: no prototype, no per-kind map.
 
