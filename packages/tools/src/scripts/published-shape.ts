@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import {
@@ -26,12 +26,14 @@ import {
 	pack,
 	packWorkspacePackage,
 	platformPackGaps,
+	privateDependencyGaps,
 	readManifest,
 	releaseGroupGaps,
 	unexpectedNativeFiles,
 	type ExportMap,
 	type GrammarManifest,
-	type PlatformPackageManifest
+	type PlatformPackageManifest,
+	type WorkspaceManifest
 } from '../native-pack.ts';
 import { packageBin, run } from '../spawn.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
@@ -87,6 +89,10 @@ try {
 
 	const dependencies: Record<string, string> = {};
 	const gaps: string[] = releaseGroupGaps(changesetFixedGroups(), stableGrammars().map(grammarPackageName));
+	const workspacePackages = readdirSync(PACKAGES_DIR)
+		.map((dir) => join(PACKAGES_DIR, dir))
+		.filter((dir) => existsSync(join(dir, 'package.json')));
+	gaps.push(...privateDependencyGaps(workspacePackages.map((dir) => readManifest<WorkspaceManifest>(dir))));
 	const specifiers: string[] = [];
 	for (const name of LIBRARIES) {
 		const label = `@sittir/${name}`;

@@ -13,6 +13,7 @@ import {
 	nativePackGaps,
 	optionalDependencyGaps,
 	platformPackGaps,
+	privateDependencyGaps,
 	releaseGroupGaps,
 	shipLinkedCopies,
 	unexpectedNativeFiles,
@@ -295,5 +296,24 @@ describe('exportGaps', () => {
 		const exports = { '.': built, './lost': built, './testing': built };
 		const entries = packed('dist/index.d.ts', 'dist/index.js');
 		expect(exportGaps(exports, { '.': built }, entries, ['./testing'])).toEqual(['./lost: exported in the workspace but not by the pack']);
+	});
+});
+
+describe('privateDependencyGaps', () => {
+	const tools = { name: '@sittir/tools', private: true };
+
+	it('names each private package a published one depends on', () => {
+		const cli = { name: '@sittir/cli', dependencies: { '@sittir/tools': 'workspace:*', commander: '^15' } };
+		const peer = { name: '@sittir/peer', peerDependencies: { '@sittir/tools': 'workspace:*' } };
+		expect(privateDependencyGaps([tools, cli, peer])).toEqual([
+			'@sittir/cli: depends on @sittir/tools, which is not published',
+			'@sittir/peer: depends on @sittir/tools, which is not published'
+		]);
+	});
+
+	it('lets a private package depend on one, and ignores devDependencies', () => {
+		const cli = { name: '@sittir/cli', private: true, dependencies: { '@sittir/tools': 'workspace:*' } };
+		const common = { name: '@sittir/common', devDependencies: { '@sittir/tools': 'workspace:*' } };
+		expect(privateDependencyGaps([tools, cli, common])).toEqual([]);
 	});
 });

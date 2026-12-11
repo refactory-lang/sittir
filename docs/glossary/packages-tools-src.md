@@ -268,6 +268,17 @@ The census behind the typing rule, run over the compiled grammar's node map (ref
 
 Every kind `argumentOptional` says can be built with no argument is built with none, rendered through the engine, and re-parsed: the render must round-trip. The model's claim that a slot is filled when omitted is thereby tested against the real factory, not only derived.
 
+### `packages/tools/src/native-pack.ts::WorkspaceManifest`
+
+The fields of a workspace package's manifest that decide whether it can be installed
+from the registry.
+
+### `packages/tools/src/native-pack.ts::privateDependencyGaps`
+
+A published package that depends on a private one cannot be installed. Dependencies,
+peer dependencies and optional dependencies count; devDependencies are not installed
+with a package.
+
 ### `packages/tools/src/native-pack.ts::ExportMap`
 
 A package manifest's `exports`: each subpath's conditions and the file each one names.
