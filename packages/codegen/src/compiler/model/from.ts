@@ -1,9 +1,8 @@
 import type { NodeMap } from '../types.ts';
-import { foldedKindOf } from './node-map.ts';
+import { foldedKindOf, canonicalSeparatedListField } from './node-map.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
 import { bareValueSlot, fromBareInput, transparentContentKindNames, classifyKindsForResolver } from './shared.ts';
-import { canonicalSeparatedListField } from '../../emitters/shared.ts';
 import { classifyFromEmission } from './shared.ts';
 import { AssembledList, AssembledEnvelope, AssembledEnum, isNodeRef, storageKindIdByNameOf, storageKindOfRef, storageNodeOf } from './node-map.ts';
 import type { NodeOrTerminal } from './node-map.ts';

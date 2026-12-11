@@ -1,11 +1,10 @@
 import { armsDiffer } from '@sittir/common/arms';
 import type { AssembledAlias, AuthoredCompound } from './node-map.ts';
 import type { NodeMap } from '../types.ts';
-import { storageNodeOf } from './node-map.ts';
+import { storageNodeOf, isAuthoredCompound } from './node-map.ts';
 import { hasCatalogEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { type AssembledNode, type AssembledNonterminal, AbstractAssembledCompound } from './node-map.ts';
 import { factoryTakesSpreadChildren, soleSlotFacts, type SoleSlotFacts } from './shared.ts';
-import { isAuthoredCompound } from '../../emitters/shared.ts';
 import { registeredSlots } from './shared.ts';
 import { classifyFactoryShape, forwardedTargetKind, resolveDirectFactorySlot } from './shared.ts';
 
