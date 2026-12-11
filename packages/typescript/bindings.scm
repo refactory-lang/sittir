@@ -167,7 +167,8 @@
 (call_signature) @declaration.member.signature.call
 (construct_signature) @declaration.member.signature.construct
 (index_signature) @declaration.member.signature.index
-(index_signature_mapped_type_clause) @declaration.member.signature.index.mapped
+(index_signature (index_signature_arm name: (_) @name))
+(index_signature (index_signature_arm index_type: (_) @indexType))
 
 ; Each owner keeps the ordinary list after receiver extraction.
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
@@ -318,7 +319,6 @@
 (namespace_export (_) @name)
 (export_specifier) @clause.export.specifier
 (export_specifier type_keyword: "type" @typeOnly)
-(mapped_type_clause) @clause.mapped_type
 ; type annotations are transparent wrappers: the annotated member takes the type
 ((constraint ["extends" ":"] @dropped) (#set! reason "the owning grammar rule determines the bounds introducer"))
 
@@ -477,6 +477,22 @@
 (constructor_type) @type.function.constructor
 (constructor_type "abstract" @abstract)
 (object_type) @type.object
+(mapped_type !members) @type.mapped
+(mapped_type !members question_token: (mapped_type_question_token)) @type.mapped.optional
+(mapped_type !members question_token: (mapped_type_question_token sign: "-")) @type.mapped.required
+(mapped_type !members readonly_token: (mapped_type_readonly_token)) @type.mapped.readonly
+(mapped_type !members readonly_token: (mapped_type_readonly_token) question_token: (mapped_type_question_token)) @type.mapped.readonly.optional
+(mapped_type !members readonly_token: (mapped_type_readonly_token) question_token: (mapped_type_question_token sign: "-")) @type.mapped.readonly.required
+(mapped_type !members readonly_token: (mapped_type_readonly_token sign: "-")) @type.mapped.mutable
+(mapped_type !members readonly_token: (mapped_type_readonly_token sign: "-") question_token: (mapped_type_question_token)) @type.mapped.mutable.optional
+(mapped_type !members readonly_token: (mapped_type_readonly_token sign: "-") question_token: (mapped_type_question_token sign: "-")) @type.mapped.mutable.required
+((mapped_type readonly_token: (mapped_type_readonly_token) @dropped) (#set! reason "the path tells a mapped type's readonly modifier"))
+((mapped_type question_token: (mapped_type_question_token) @dropped) (#set! reason "the path tells a mapped type's optionality modifier"))
+(mapped_type type_parameter: (_) @typeParameter)
+(mapped_type name_type: (_) @nameType)
+(mapped_type type: (_ type: (_) @type))
+(mapped_type_type_parameter) @type.declaration.type_parameter
+(mapped_type_type_parameter type: (_) @bounds)
 (literal_type) @type.literal
 (literal_type (_) @value)
 (lookup_type) @type.indexed_access

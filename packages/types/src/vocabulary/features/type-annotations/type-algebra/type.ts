@@ -10,6 +10,14 @@ export namespace Type {
 		readonly consequence: Slot<G, K, 'consequence', V.Identifier.Any<G> | V.Type.Any<G>>;
 		readonly extendsType: Slot<G, K, 'extendsType', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
+	export namespace Declaration {
+		export interface TypeParameter<G extends GrammarMap, K extends Under<'type.declaration.type_parameter'> = 'type.declaration.type_parameter'> extends SubKindOf<V.Type<G, K>> {
+			// claimed by t
+			readonly $path: K;
+			readonly bounds?: Slot<G, K, 'bounds', V.Identifier.Any<G> | V.Type.Any<G>>;
+			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
+		}
+	}
 	// claimed by t
 	export type Existential<G extends GrammarMap> = Text<G, 'type.existential'>;
 	export namespace Function {
@@ -51,6 +59,51 @@ export namespace Type {
 		// claimed by t
 		readonly $path: K;
 		readonly value: Slot<G, K, 'value', unknown>;
+	}
+	export interface Mapped<G extends GrammarMap, K extends Under<'type.mapped'> = 'type.mapped'> extends SubKindOf<V.Type<G, K>> {
+		// claimed by t
+		readonly $path: K;
+		readonly nameType?: Slot<G, K, 'nameType', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly typeParameter: Slot<G, K, 'typeParameter', V.Type.Declaration.TypeParameter<G>>;
+	}
+	export namespace Mapped {
+		export interface Mutable<G extends GrammarMap, K extends Under<'type.mapped.mutable'> = 'type.mapped.mutable'> extends SubKindOf<V.Type.Mapped<G, K>> {
+			// claimed by t
+			readonly $path: K;
+		}
+		export namespace Mutable {
+			export interface Optional<G extends GrammarMap, K extends Under<'type.mapped.mutable.optional'> = 'type.mapped.mutable.optional'> extends SubKindOf<V.Type.Mapped.Mutable<G, K>> {
+				// claimed by t
+				readonly $path: K;
+			}
+			export interface Required<G extends GrammarMap, K extends Under<'type.mapped.mutable.required'> = 'type.mapped.mutable.required'> extends SubKindOf<V.Type.Mapped.Mutable<G, K>> {
+				// claimed by t
+				readonly $path: K;
+			}
+		}
+		export interface Readonly<G extends GrammarMap, K extends Under<'type.mapped.readonly'> = 'type.mapped.readonly'> extends SubKindOf<V.Type.Mapped<G, K>> {
+			// claimed by t
+			readonly $path: K;
+		}
+		export namespace Readonly {
+			export interface Optional<G extends GrammarMap, K extends Under<'type.mapped.readonly.optional'> = 'type.mapped.readonly.optional'> extends SubKindOf<V.Type.Mapped.Readonly<G, K>> {
+				// claimed by t
+				readonly $path: K;
+			}
+			export interface Required<G extends GrammarMap, K extends Under<'type.mapped.readonly.required'> = 'type.mapped.readonly.required'> extends SubKindOf<V.Type.Mapped.Readonly<G, K>> {
+				// claimed by t
+				readonly $path: K;
+			}
+		}
+		export interface Optional<G extends GrammarMap, K extends Under<'type.mapped.optional'> = 'type.mapped.optional'> extends SubKindOf<V.Type.Mapped<G, K>> {
+			// claimed by t
+			readonly $path: K;
+		}
+		export interface Required<G extends GrammarMap, K extends Under<'type.mapped.required'> = 'type.mapped.required'> extends SubKindOf<V.Type.Mapped<G, K>> {
+			// claimed by t
+			readonly $path: K;
+		}
 	}
 	export interface Object<G extends GrammarMap, K extends Under<'type.object'> = 'type.object'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t

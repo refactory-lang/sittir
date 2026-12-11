@@ -499,10 +499,6 @@ declare module './clause.ts' {
 			> extends syntacticMetaprogramming.Clause.Macro.Rule<G, K> {}
 			type Any<G extends GrammarMap> = V.Clause.Macro<G> | V.Clause.Macro.Rule<G>;
 		}
-		interface MappedType<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.mapped_type'> = 'clause.mapped_type'
-		> extends typeAlgebra.Clause.MappedType<G, K> {}
 		namespace Module {
 			interface Exports<
 				G extends GrammarMap,
@@ -579,7 +575,6 @@ declare module './clause.ts' {
 			| V.Clause.Let.Chain<G>
 			| V.Clause.Macro<G>
 			| V.Clause.Macro.Rule<G>
-			| V.Clause.MappedType<G>
 			| V.Clause.Module.Exports<G>
 			| V.Clause.Module.Opens<G>
 			| V.Clause.Module.Provides<G>
@@ -1915,22 +1910,11 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.signature.index'> = 'declaration.member.signature.index'
 				> extends structuralConformance.Declaration.Member.Signature.Index<G, K> {}
-				namespace Index {
-					interface Mapped<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.signature.index.mapped'> =
-							'declaration.member.signature.index.mapped'
-					> extends structuralConformance.Declaration.Member.Signature.Index.Mapped<G, K> {}
-					type Any<G extends GrammarMap> =
-						| V.Declaration.Member.Signature.Index<G>
-						| V.Declaration.Member.Signature.Index.Mapped<G>;
-				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Signature<G>
 					| V.Declaration.Member.Signature.Call<G>
 					| V.Declaration.Member.Signature.Construct<G>
-					| V.Declaration.Member.Signature.Index<G>
-					| V.Declaration.Member.Signature.Index.Mapped<G>;
+					| V.Declaration.Member.Signature.Index<G>;
 			}
 			interface StaticBlock<
 				G extends GrammarMap,
@@ -2031,7 +2015,6 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Signature.Call<G>
 				| V.Declaration.Member.Signature.Construct<G>
 				| V.Declaration.Member.Signature.Index<G>
-				| V.Declaration.Member.Signature.Index.Mapped<G>
 				| V.Declaration.Member.StaticBlock<G>
 				| V.Declaration.Member.Type<G>
 				| V.Declaration.Member.TypeAlias<G>;
@@ -3042,7 +3025,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Signature.Call<G>
 			| V.Declaration.Member.Signature.Construct<G>
 			| V.Declaration.Member.Signature.Index<G>
-			| V.Declaration.Member.Signature.Index.Mapped<G>
 			| V.Declaration.Member.StaticBlock<G>
 			| V.Declaration.Member.Type<G>
 			| V.Declaration.Member.TypeAlias<G>
@@ -5495,7 +5477,11 @@ declare module './type.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'type.declaration.interface'> = 'type.declaration.interface'
 			> extends goTypes.Type.Declaration.Interface<G, K> {}
-			type Any<G extends GrammarMap> = V.Type.Declaration.Interface<G>;
+			interface TypeParameter<
+				G extends GrammarMap,
+				K extends gate.Under<'type.declaration.type_parameter'> = 'type.declaration.type_parameter'
+			> extends typeAlgebra.Type.Declaration.TypeParameter<G, K> {}
+			type Any<G extends GrammarMap> = V.Type.Declaration.Interface<G> | V.Type.Declaration.TypeParameter<G>;
 		}
 		interface Dynamic<G extends GrammarMap, K extends gate.Under<'type.dynamic'> = 'type.dynamic'> extends systemsTypes
 			.Type.Dynamic<G, K> {}
@@ -5583,6 +5569,64 @@ declare module './type.ts' {
 		interface Literal<G extends GrammarMap, K extends gate.Under<'type.literal'> = 'type.literal'> extends typeAlgebra
 			.Type.Literal<G, K> {}
 		type Macro<G extends GrammarMap> = gate.In<G, features.SyntacticMetaprogramming, V.Expression.Call.Macro<G>>;
+		interface Mapped<G extends GrammarMap, K extends gate.Under<'type.mapped'> = 'type.mapped'> extends typeAlgebra.Type
+			.Mapped<G, K> {}
+		namespace Mapped {
+			interface Mutable<
+				G extends GrammarMap,
+				K extends gate.Under<'type.mapped.mutable'> = 'type.mapped.mutable'
+			> extends typeAlgebra.Type.Mapped.Mutable<G, K> {}
+			namespace Mutable {
+				interface Optional<
+					G extends GrammarMap,
+					K extends gate.Under<'type.mapped.mutable.optional'> = 'type.mapped.mutable.optional'
+				> extends typeAlgebra.Type.Mapped.Mutable.Optional<G, K> {}
+				interface Required<
+					G extends GrammarMap,
+					K extends gate.Under<'type.mapped.mutable.required'> = 'type.mapped.mutable.required'
+				> extends typeAlgebra.Type.Mapped.Mutable.Required<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Type.Mapped.Mutable<G>
+					| V.Type.Mapped.Mutable.Optional<G>
+					| V.Type.Mapped.Mutable.Required<G>;
+			}
+			interface Optional<
+				G extends GrammarMap,
+				K extends gate.Under<'type.mapped.optional'> = 'type.mapped.optional'
+			> extends typeAlgebra.Type.Mapped.Optional<G, K> {}
+			interface Readonly<
+				G extends GrammarMap,
+				K extends gate.Under<'type.mapped.readonly'> = 'type.mapped.readonly'
+			> extends typeAlgebra.Type.Mapped.Readonly<G, K> {}
+			namespace Readonly {
+				interface Optional<
+					G extends GrammarMap,
+					K extends gate.Under<'type.mapped.readonly.optional'> = 'type.mapped.readonly.optional'
+				> extends typeAlgebra.Type.Mapped.Readonly.Optional<G, K> {}
+				interface Required<
+					G extends GrammarMap,
+					K extends gate.Under<'type.mapped.readonly.required'> = 'type.mapped.readonly.required'
+				> extends typeAlgebra.Type.Mapped.Readonly.Required<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Type.Mapped.Readonly<G>
+					| V.Type.Mapped.Readonly.Optional<G>
+					| V.Type.Mapped.Readonly.Required<G>;
+			}
+			interface Required<
+				G extends GrammarMap,
+				K extends gate.Under<'type.mapped.required'> = 'type.mapped.required'
+			> extends typeAlgebra.Type.Mapped.Required<G, K> {}
+			type Any<G extends GrammarMap> =
+				| V.Type.Mapped<G>
+				| V.Type.Mapped.Mutable<G>
+				| V.Type.Mapped.Mutable.Optional<G>
+				| V.Type.Mapped.Mutable.Required<G>
+				| V.Type.Mapped.Optional<G>
+				| V.Type.Mapped.Readonly<G>
+				| V.Type.Mapped.Readonly.Optional<G>
+				| V.Type.Mapped.Readonly.Required<G>
+				| V.Type.Mapped.Required<G>;
+		}
 		interface Nullable<
 			G extends GrammarMap,
 			K extends gate.Under<'type.nullable'> = 'type.nullable'
@@ -5722,6 +5766,7 @@ declare module './type.ts' {
 			| V.Type.Conditional<G>
 			| V.Type.Constrained<G>
 			| V.Type.Declaration.Interface<G>
+			| V.Type.Declaration.TypeParameter<G>
 			| V.Type.Dynamic<G>
 			| V.Type.Element.Attributed<G>
 			| V.Type.Existential<G>
@@ -5738,6 +5783,15 @@ declare module './type.ts' {
 			| V.Type.Intersection<G>
 			| V.Type.Literal<G>
 			| V.Type.Macro<G>
+			| V.Type.Mapped<G>
+			| V.Type.Mapped.Mutable<G>
+			| V.Type.Mapped.Mutable.Optional<G>
+			| V.Type.Mapped.Mutable.Required<G>
+			| V.Type.Mapped.Optional<G>
+			| V.Type.Mapped.Readonly<G>
+			| V.Type.Mapped.Readonly.Optional<G>
+			| V.Type.Mapped.Readonly.Required<G>
+			| V.Type.Mapped.Required<G>
 			| V.Type.Nullable<G>
 			| V.Type.Object<G>
 			| V.Type.Operator<G>
@@ -5842,7 +5896,6 @@ declare module './map.ts' {
 		readonly 'clause.let.chain': gate.In<G, features.LetPatterns, V.Clause.Let.Chain<G>>;
 		readonly 'clause.macro': gate.In<G, features.SyntacticMetaprogramming, V.Clause.Macro<G>>;
 		readonly 'clause.macro.rule': gate.In<G, features.SyntacticMetaprogramming, V.Clause.Macro.Rule<G>>;
-		readonly 'clause.mapped_type': gate.In<G, features.TypeAlgebra, V.Clause.MappedType<G>>;
 		readonly 'clause.module.exports': gate.In<G, features.JavaModules, V.Clause.Module.Exports<G>>;
 		readonly 'clause.module.opens': gate.In<G, features.JavaModules, V.Clause.Module.Opens<G>>;
 		readonly 'clause.module.provides': gate.In<G, features.JavaModules, V.Clause.Module.Provides<G>>;
@@ -6343,11 +6396,6 @@ declare module './map.ts' {
 			G,
 			features.StructuralConformance,
 			V.Declaration.Member.Signature.Index<G>
-		>;
-		readonly 'declaration.member.signature.index.mapped': gate.In<
-			G,
-			features.StructuralConformance,
-			V.Declaration.Member.Signature.Index.Mapped<G>
 		>;
 		readonly 'declaration.member.static_block': gate.In<
 			G,
@@ -7338,6 +7386,7 @@ declare module './map.ts' {
 		readonly 'type.conditional': gate.In<G, features.TypeAlgebra, V.Type.Conditional<G>>;
 		readonly 'type.constrained': gate.In<G, features.PythonTypeForms, V.Type.Constrained<G>>;
 		readonly 'type.declaration.interface': gate.In<G, features.GoTypes, V.Type.Declaration.Interface<G>>;
+		readonly 'type.declaration.type_parameter': gate.In<G, features.TypeAlgebra, V.Type.Declaration.TypeParameter<G>>;
 		readonly 'type.dynamic': gate.In<G, features.SystemsTypes, V.Type.Dynamic<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
 		readonly 'type.existential': gate.In<G, features.TypeAlgebra, V.Type.Existential<G>>;
@@ -7352,6 +7401,15 @@ declare module './map.ts' {
 		readonly 'type.infer': gate.In<G, features.TypeAlgebra, V.Type.Infer<G>>;
 		readonly 'type.intersection': gate.In<G, features.TypeAlgebra, V.Type.Intersection<G>>;
 		readonly 'type.literal': gate.In<G, features.TypeAlgebra, V.Type.Literal<G>>;
+		readonly 'type.mapped': gate.In<G, features.TypeAlgebra, V.Type.Mapped<G>>;
+		readonly 'type.mapped.mutable': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable<G>>;
+		readonly 'type.mapped.mutable.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Optional<G>>;
+		readonly 'type.mapped.mutable.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Required<G>>;
+		readonly 'type.mapped.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Optional<G>>;
+		readonly 'type.mapped.readonly': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly<G>>;
+		readonly 'type.mapped.readonly.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Optional<G>>;
+		readonly 'type.mapped.readonly.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Required<G>>;
+		readonly 'type.mapped.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Required<G>>;
 		readonly 'type.nullable': gate.In<G, features.NullableTypes, V.Type.Nullable<G>>;
 		readonly 'type.object': gate.In<G, features.TypeAlgebra, V.Type.Object<G>>;
 		readonly 'type.operator': gate.In<G, features.TypeAlgebra, V.Type.Operator<G>>;
@@ -8142,7 +8200,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.signature.construct': { readonly abstract: features.AbstractClasses };
 		readonly 'declaration.member.signature.index': { readonly readonly: object };
-		readonly 'declaration.member.signature.index.mapped': { readonly readonly: object };
 		readonly 'declaration.module': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly reflective: features.OpenModules;

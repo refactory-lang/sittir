@@ -105,9 +105,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeAliasDeclaration: Builders['buildTypeAliasDeclaration'];
 	readonly requiredParameter: Builders['buildRequiredParameter'];
 	readonly optionalParameter: Builders['buildOptionalParameter'];
-	readonly omittingTypeAnnotation: Builders['buildOmittingTypeAnnotation'];
-	readonly addingTypeAnnotation: Builders['buildAddingTypeAnnotation'];
-	readonly optingTypeAnnotation: Builders['buildOptingTypeAnnotation'];
 	readonly typeAnnotation: Builders['buildTypeAnnotation'];
 	readonly typeQueryMemberExpressionInTypeAnnotation: Builders['buildTypeQueryMemberExpressionInTypeAnnotation'];
 	readonly typeQueryCallExpressionInTypeAnnotation: Builders['buildTypeQueryCallExpressionInTypeAnnotation'];
@@ -132,7 +129,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeQuery: Builders['buildTypeQuery'];
 	readonly indexTypeQuery: Builders['buildIndexTypeQuery'];
 	readonly lookupType: Builders['buildLookupType'];
-	readonly mappedTypeClause: Builders['buildMappedTypeClause'];
 	readonly literalType: Overlay.Routes<Builders>['literalType'];
 	readonly parenthesizedType: Builders['buildParenthesizedType'];
 	readonly typeArguments: Builders['buildTypeArguments'];
@@ -144,6 +140,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly defaultType: Builders['buildDefaultType'];
 	readonly constraint: Overlay.Routes<Builders>['constraint'];
 	readonly constructSignature: Builders['buildConstructSignature'];
+	readonly indexSignature: Overlay.Routes<Builders>['indexSignature'];
 	readonly arrayType: Builders['buildArrayType'];
 	readonly tupleType: Builders['buildTupleType'];
 	readonly readonlyType: Builders['buildReadonlyType'];
@@ -158,6 +155,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly types: Builders['buildTypes'];
 	readonly typeParametersElements: Builders['buildTypeParametersElements'];
 	readonly tupleTypeMembers: Builders['buildTupleTypeMembers'];
+	readonly mappedTypeTypeParameter: Builders['buildMappedTypeTypeParameter'];
+	readonly mappedTypeReadonlyToken: Builders['buildMappedTypeReadonlyToken'];
+	readonly mappedTypeQuestionToken: Builders['buildMappedTypeQuestionToken'];
+	readonly mappedType: Builders['buildMappedType'];
 	readonly ambientDeclarationGlobal: Builders['buildAmbientDeclarationGlobal'];
 	readonly ambientDeclarationModule: Builders['buildAmbientDeclarationModule'];
 	readonly forBinding: Builders['buildForBinding'];
@@ -173,8 +174,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly classBodyMemberMethod: Overlay.Routes<Builders>['classBodyMemberMethod'];
 	readonly classBodyMemberMethodSig: Overlay.Routes<Builders>['classBodyMemberMethodSig'];
 	readonly classBodyMemberDeclaration: Builders['buildClassBodyMemberDeclaration'];
-	readonly indexSignatureColon: Builders['buildIndexSignatureColon'];
-	readonly indexSignatureMappedTypeClause: Builders['buildIndexSignatureMappedTypeClause'];
 	readonly importSpecifierName: Builders['buildImportSpecifierName'];
 	readonly importSpecifierAs: Overlay.Routes<Builders>['importSpecifierAs'];
 	readonly parenthesizedExpressionTyped: Builders['buildParenthesizedExpressionTyped'];
@@ -231,7 +230,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly publicFieldDefinition: Overlay.Routes<Builders>['publicFieldDefinition'];
 	readonly methodSignature: Overlay.Routes<Builders>['methodSignature'];
 	readonly abstractMethodSignature: Overlay.Routes<Builders>['abstractMethodSignature'];
-	readonly indexSignature: Overlay.Routes<Builders>['indexSignature'];
 	readonly classBodyMember: Overlay.Routes<Builders>['classBodyMember'];
 	readonly enumBodyElement: Overlay.Routes<Builders>['enumBodyElement'];
 	readonly forInitializer: Overlay.Routes<Builders>['forInitializer'];
@@ -558,6 +556,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const constraint: Overlay.Routes<Builders>['constraint'] = Object.freeze(
 		Object.assign(delegate($at('buildConstraint')), { extends: constraint$extends, colon: constraint$colon } as const)
+	);
+	const indexSignature$arm: Overlay.Routes<Builders>['indexSignature$arm'] = K.indexSignature$arm(
+		$at('buildIndexSignature'),
+		$at('buildIndexSignatureArm')
+	);
+	const indexSignature: Overlay.Routes<Builders>['indexSignature'] = Object.freeze(
+		Object.assign(delegate($at('buildIndexSignature')), { arm: indexSignature$arm } as const)
 	);
 	const classBodyMemberMethod$plain: Overlay.Routes<Builders>['classBodyMemberMethod$plain'] =
 		K.classBodyMemberMethod$plain($at('buildClassBodyMemberMethod'), $at('buildMethodDefinitionPlain'));
@@ -1149,10 +1154,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		getter: $at('buildAbstractMethodSignatureGetter'),
 		setter: $at('buildAbstractMethodSignatureSetter')
 	} as const);
-	const indexSignature: Overlay.Routes<Builders>['indexSignature'] = Object.freeze({
-		colon: $at('buildIndexSignatureColon'),
-		mappedTypeClause: $at('buildIndexSignatureMappedTypeClause')
-	} as const);
 	const classBodyMember: Overlay.Routes<Builders>['classBodyMember'] = Object.freeze({
 		method: classBodyMemberMethod,
 		methodSig: classBodyMemberMethodSig,
@@ -1424,9 +1425,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeAliasDeclaration: $at('buildTypeAliasDeclaration'),
 		requiredParameter: $at('buildRequiredParameter'),
 		optionalParameter: $at('buildOptionalParameter'),
-		omittingTypeAnnotation: $at('buildOmittingTypeAnnotation'),
-		addingTypeAnnotation: $at('buildAddingTypeAnnotation'),
-		optingTypeAnnotation: $at('buildOptingTypeAnnotation'),
 		typeAnnotation: $at('buildTypeAnnotation'),
 		typeQueryMemberExpressionInTypeAnnotation: $at('buildTypeQueryMemberExpressionInTypeAnnotation'),
 		typeQueryCallExpressionInTypeAnnotation: $at('buildTypeQueryCallExpressionInTypeAnnotation'),
@@ -1451,7 +1449,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeQuery: $at('buildTypeQuery'),
 		indexTypeQuery: $at('buildIndexTypeQuery'),
 		lookupType: $at('buildLookupType'),
-		mappedTypeClause: $at('buildMappedTypeClause'),
 		literalType: literalType,
 		parenthesizedType: $at('buildParenthesizedType'),
 		typeArguments: $at('buildTypeArguments'),
@@ -1463,6 +1460,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		defaultType: $at('buildDefaultType'),
 		constraint: constraint,
 		constructSignature: $at('buildConstructSignature'),
+		indexSignature: indexSignature,
 		arrayType: $at('buildArrayType'),
 		tupleType: $at('buildTupleType'),
 		readonlyType: $at('buildReadonlyType'),
@@ -1477,6 +1475,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		types: $at('buildTypes'),
 		typeParametersElements: $at('buildTypeParametersElements'),
 		tupleTypeMembers: $at('buildTupleTypeMembers'),
+		mappedTypeTypeParameter: $at('buildMappedTypeTypeParameter'),
+		mappedTypeReadonlyToken: $at('buildMappedTypeReadonlyToken'),
+		mappedTypeQuestionToken: $at('buildMappedTypeQuestionToken'),
+		mappedType: $at('buildMappedType'),
 		ambientDeclarationGlobal: $at('buildAmbientDeclarationGlobal'),
 		ambientDeclarationModule: $at('buildAmbientDeclarationModule'),
 		forBinding: $at('buildForBinding'),
@@ -1492,8 +1494,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		classBodyMemberMethod: classBodyMemberMethod,
 		classBodyMemberMethodSig: classBodyMemberMethodSig,
 		classBodyMemberDeclaration: $at('buildClassBodyMemberDeclaration'),
-		indexSignatureColon: $at('buildIndexSignatureColon'),
-		indexSignatureMappedTypeClause: $at('buildIndexSignatureMappedTypeClause'),
 		importSpecifierName: $at('buildImportSpecifierName'),
 		importSpecifierAs: importSpecifierAs,
 		parenthesizedExpressionTyped: $at('buildParenthesizedExpressionTyped'),
@@ -1550,7 +1550,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		publicFieldDefinition: publicFieldDefinition,
 		methodSignature: methodSignature,
 		abstractMethodSignature: abstractMethodSignature,
-		indexSignature: indexSignature,
 		classBodyMember: classBodyMember,
 		enumBodyElement: enumBodyElement,
 		forInitializer: forInitializer,
@@ -1660,7 +1659,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			conditional: $at('buildConditionalType'),
 			templateLiteral: $at('buildTemplateLiteralType'),
 			intersection: $at('buildIntersectionType'),
-			union: $at('buildUnionType')
+			union: $at('buildUnionType'),
+			mapped: $at('buildMappedType')
 		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,

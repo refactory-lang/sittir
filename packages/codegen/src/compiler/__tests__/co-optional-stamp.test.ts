@@ -167,11 +167,11 @@ describe('coOptional stamp', () => {
 			expect(surface.buildArgs).toMatch(/'exponentSign'/);
 			expect(surface.looseArgs).toMatch(/^CoOptionalRows<\[config: T\.NumberFloatPoint\.Loose/);
 			expect(typescriptSurface('number_float_scientific')!.buildArgs).not.toContain('CoOptionalRows');
-			expect(typescriptSurface('index_signature_colon')!.buildArgs).not.toContain('CoOptionalRows');
+			expect(typescriptSurface('index_signature_arm')!.buildArgs).not.toContain('CoOptionalRows');
 		});
 
 		it('leaves a group kind unstamped, since its optional lies on the parent', () => {
-			const slots = stamps(typescript, 'index_signature_colon');
+			const slots = stamps(typescript, 'index_signature_arm');
 			expect(Object.values(slots).every((s) => s === undefined)).toBe(true);
 		});
 

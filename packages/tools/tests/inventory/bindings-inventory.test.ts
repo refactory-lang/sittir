@@ -223,7 +223,6 @@ describe('deriveVocabulary', () => {
 			'declaration.member.property.signature.getter',
 			'declaration.member.property.signature.setter',
 			'declaration.member.signature.index',
-			'declaration.member.signature.index.mapped',
 			'declaration.member.static_block'
 		]);
 		expect(members?.multiple).toBe(true);

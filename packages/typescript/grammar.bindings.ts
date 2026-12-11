@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "1e28ef2326d807706f77243fb72e2c8327da10bc65fbccf781fba0e1e4d12d83";
+export const hash = "f8cbaf5ed0747ec8a36604d896a48f5ab4d975e8c832d2e525e2b7312173c6ba";
 
 export const renames = {
 	program: "file",
@@ -32,7 +32,6 @@ export const renames = {
 	call_signature: "call_signature_declaration",
 	construct_signature: "construct_signature_declaration",
 	index_signature: "index_signature_declaration",
-	index_signature_mapped_type_clause: "mapped_index_signature_declaration",
 	statement_block: "block_statement",
 	for_statement: "counted_loop_statement",
 	for_in_statement: "for_each_loop_statement",
@@ -76,6 +75,7 @@ export const renames = {
 	array_pattern: "list_pattern",
 	predefined_type: "primitive_type",
 	constructor_type: "constructor_function_type",
+	mapped_type_type_parameter: "type_parameter_type",
 	lookup_type: "indexed_access_type",
 	type_query: "query_type",
 	type_predicate: "predicate_type",
@@ -141,8 +141,8 @@ export default grammar(
 			import_specifier_as: { "0/0": field("type_only") },
 			import_specifier_name: { "0/0": field("type_only") },
 			import_statement: { "3/0": field("attributes") },
-			index_signature_mapped_type_clause: { "2": field("mapped_type_clause") },
 			instantiation_expression: { "0": field("function") },
+			mapped_type_type_parameter: { "2": field("bounds") },
 			method_definition_plain: { "5/0": field("generator") },
 			method_signature_plain: { "5/0": field("generator") },
 			nested_identifier: [{ "0": field("qualifier"), "2": field("name") }, { ".": merge("qualified_identifier", ["nested_identifier", "nested_type_identifier"]) }],
@@ -168,7 +168,7 @@ export default grammar(
 			_lhs_expression: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_augmented_assignment_lhs: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_property_name: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
-			index_signature_colon: { "2/0/name:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
+			index_signature_arm: { "0/name:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			arrow_function_parameter: { "parameter:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }
 		}
 	})

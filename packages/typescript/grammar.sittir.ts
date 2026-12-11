@@ -216,6 +216,35 @@ const FLOW_TYPE_WITNESSES = [
 	{ text: 'let x: Array<*>;\n', form: [{ symbol: 'existential_type' }], kind: 'primary_type', production: FLOW_EXISTENTIAL_TYPE },
 	{ text: 'let x: ?number;\n', form: [{ symbol: 'flow_maybe_type' }], kind: 'primary_type', production: FLOW_MAYBE_TYPE }
 ] as const;
+const MAPPED_KEY_AS_MEMBER = 'TypeScript MappedType: `[K in T]` opens a mapped type only first in a type literal\'s braces; after another member, or in an interface body, `[` opens a computed property name, and `K in keyof T` is no expression (tsc TS1005)';
+const INDEX_SIGNATURE_SIGN = 'TypeScript IndexSignature: an index signature takes the `readonly` modifier alone, never a `+` or `-` sign before it (tsc TS1131)';
+const INDEX_SIGNATURE_OPTIONALITY = 'TypeScript IndexSignature: an index signature\'s annotation is `:` Type; `?:`, `+?:` and `-?:` belong to a mapped type (tsc TS1005)';
+const INDEX_SIGNATURE_WITNESSES = [
+	{ text: 'type M = { a: string; [K in keyof T]: T[K] };\n', form: ['[', { symbol: 'mapped_type_clause' }, ']', { symbol: 'type_annotation' }], kind: 'index_signature', production: MAPPED_KEY_AS_MEMBER },
+	{ text: 'interface I { [K in keyof T]: T[K] }\n', form: ['[', { symbol: 'mapped_type_clause' }, ']', { symbol: 'type_annotation' }], kind: 'index_signature', production: MAPPED_KEY_AS_MEMBER },
+	{ text: 'interface I { -readonly [k: string]: number }\n', form: ['-', 'readonly', '[', { symbol: 'identifier' }, ':', { symbol: 'type' }, ']', { symbol: 'type_annotation' }], kind: 'index_signature', production: INDEX_SIGNATURE_SIGN },
+	{ text: 'interface I { +readonly [k: string]: number }\n', form: ['+', 'readonly', '[', { symbol: 'identifier' }, ':', { symbol: 'type' }, ']', { symbol: 'type_annotation' }], kind: 'index_signature', production: INDEX_SIGNATURE_SIGN },
+	{ text: 'interface I { [k: string]?: number }\n', form: ['[', { symbol: 'identifier' }, ':', { symbol: 'type' }, ']', { symbol: 'opting_type_annotation' }], kind: 'index_signature', production: INDEX_SIGNATURE_OPTIONALITY },
+	{ text: 'interface I { [k: string]-?: number }\n', form: ['[', { symbol: 'identifier' }, ':', { symbol: 'type' }, ']', { symbol: 'omitting_type_annotation' }], kind: 'index_signature', production: INDEX_SIGNATURE_OPTIONALITY },
+	{ text: 'interface I { [k: string]+?: number }\n', form: ['[', { symbol: 'identifier' }, ':', { symbol: 'type' }, ']', { symbol: 'adding_type_annotation' }], kind: 'index_signature', production: INDEX_SIGNATURE_OPTIONALITY }
+] as const;
+const MAPPED_SEPARATOR = 'TypeScript MappedType: a semicolon, or a line break before it, ends the mapped member; a comma there is refused (tsc TS1005)';
+const MAPPED_SEPARATOR_WITNESSES = [
+	{ text: 'type M = { [K in keyof T]: T[K], }\n', form: ['[', { symbol: 'mapped_type_clause' }, ']', { symbol: 'type_annotation' }], kind: 'index_signature', production: MAPPED_SEPARATOR },
+	{ text: 'type M = { [K in keyof T]: T[K], a: string };\n', form: ['[', { symbol: 'mapped_type_clause' }, ']', { symbol: 'type_annotation' }], kind: 'index_signature', production: MAPPED_SEPARATOR }
+] as const;
+const MAPPED_OBJECT_WITNESSES = [
+	{
+		text: 'type M = { [K in keyof T]: T[K] };\n',
+		form: [{ symbol: 'object_type' }],
+		kind: 'primary_type',
+		meaning: 'A mapped type: braces whose first member is `[K in T]` map each key of T to a member (tsc MappedTypeNode), where upstream reads a type literal holding an index signature.'
+	}
+] as const;
+const MAPPED_TEMPLATE_WITNESSES = [
+	{ text: 'type M = { [K in keyof T] };\n', form: ['{', '[', { symbol: 'mapped_type_type_parameter' }, ']', '}'], kind: 'primary_type' },
+	{ text: 'type M = { [K in keyof T]? };\n', form: ['{', '[', { symbol: 'mapped_type_type_parameter' }, ']', { symbol: 'mapped_type_question_token' }, '}'], kind: 'primary_type' }
+] as const;
 const LEGACY_OCTAL_WITNESSES = [
 	{
 		text: 'let x = 0377;\n',
@@ -364,11 +393,10 @@ export default grammar(enrich(base), wire({
 		object_pattern: { 'properties:/start': preference('space'), 'properties:/end': preference('space') },
 		ternary_expression: { '"?"/after': preference('space'), '":"/before': preference('space') },
 		conditional_type: { '"?"/after': preference('space'), '":"/before': preference('space') },
-		index_signature_colon: { '"["/before': preference('space'), 'sign:/after': preference('tight') },
-		index_signature_mapped_type_clause: { '"["/before': preference('space'), 'sign:/after': preference('tight'), '"]"/after': preference('tight') },
-		adding_type_annotation: { '"+?:"/after': preference('space') },
-		omitting_type_annotation: { '"-?:"/after': preference('space') },
-		opting_type_annotation: { '"?:"/after': preference('space') },
+		index_signature: { '"["/before': preference('space') },
+		mapped_type: { '"["/before': preference('space'), '"]"/after': preference('tight') },
+		mapped_type_readonly_token: { 'sign:/after': preference('tight') },
+		mapped_type_question_token: { 'sign:/after': preference('tight') },
 		for_statement: { '"("/before': preference('space'), '";"/after': preference('space'), '")"/after': preference('space') },
 		for_in_statement: { '"("/before': preference('space') },
 		formal_parameters_elements_receiver_group: { '","/after': preference('space') },
@@ -400,6 +428,8 @@ export default grammar(enrich(base), wire({
 			'enum_body/"}"/before': 'body/after',
 			'object_type/opening:/after': 'body/before',
 			'object_type/closing:/before': 'body/after',
+			'mapped_type/"{"/after': 'body/before',
+			'mapped_type/"}"/before': 'body/after',
 			'switch_case/body:/start': 'case_body/start',
 			'switch_case/body:/end': 'case_body/end',
 			'switch_default/body:/start': 'case_body/start',
@@ -531,18 +561,6 @@ export default grammar(enrich(base), wire({
 			3: field('value'),
 			4: field('terminator')
 		},
-
-		index_signature: [
-			{
-				// Presence carrier for the bare `readonly` modifier: the
-				// enclosing optional group's only other slot (`sign`) is
-				// itself optional, so without this field a sign-less
-				// `readonly [k: string]: T` has nothing recording the
-				// group's occurrence and render drops the keyword.
-				'0/0/1': field('readonly')
-			},
-			{ '2/0': variant('colon'), '2/1': variant('mapped_type_clause') }
-		],
 
 		import_statement: [
 			{ '2/0': variant('clause_from') },
@@ -863,7 +881,36 @@ export default grammar(enrich(base), wire({
 		import_statement: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_WITNESSES, ($, original) => edit(original, { '1/0': 'type' })),
 		import_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
 		export_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
-		primary_type: reauthored('accepts-invalid-syntax', FLOW_TYPE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('existential_type'), match('flow_maybe_type')) })),
+		primary_type: reauthored(
+			[
+				['accepts-invalid-syntax', FLOW_TYPE_WITNESSES],
+				['semantic-gap', MAPPED_OBJECT_WITNESSES],
+				['rejects-valid-syntax', MAPPED_TEMPLATE_WITNESSES]
+			],
+			($, original) => choice(edit(original, { '.': narrow.except(match('existential_type'), match('flow_maybe_type')) }), $.mapped_type)
+		),
+		index_signature: reauthored('accepts-invalid-syntax', [...INDEX_SIGNATURE_WITNESSES, ...MAPPED_SEPARATOR_WITNESSES], ($, original) =>
+			edit(original, { 0: optional(field('readonly', 'readonly')), 2: narrow.except(match('mapped_type_clause')), 4: field('type', $.type_annotation) })
+		),
+		mapped_type_type_parameter: vocabulary(($) => prec(1, seq(field('name', $._type_identifier), 'in', field('type', $.type)))),
+		_mapped_type_name_type: vocabulary(($) => seq('as', field('name_type', $.type))),
+		mapped_type_readonly_token: vocabulary(() => seq(optional(field('sign', choice('-', '+'))), field('readonly', 'readonly'))),
+		mapped_type_question_token: vocabulary(() => seq(optional(field('sign', choice('-', '+'))), '?')),
+		mapped_type: vocabulary(($) =>
+			seq(
+				'{',
+				optional(field('readonly_token', $.mapped_type_readonly_token)),
+				'[',
+				field('type_parameter', $.mapped_type_type_parameter),
+				optional($._mapped_type_name_type),
+				']',
+				optional(field('question_token', $.mapped_type_question_token)),
+				optional(field('type', $.type_annotation)),
+				field('terminator', $._semicolon),
+				optional(field('members', $.object_type_content)),
+				'}'
+			)
+		),
 		_type_query_call_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_CALL_WITNESSES, ($) => seq(field('function', $.import), field('arguments', $.arguments))),
 		abstract_method_signature: reauthored('accepts-invalid-syntax', ABSTRACT_METHOD_SIGNATURE_WITNESSES, ($, original) =>
 			accessorArms($, original, { override: 2, dropped: [], kind: 3, optional: 5, signature: 6 })

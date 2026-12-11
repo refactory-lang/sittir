@@ -71,6 +71,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly templateLiteral: Builders['buildTemplateLiteralType'];
 		readonly intersection: Builders['buildIntersectionType'];
 		readonly union: Builders['buildUnionType'];
+		readonly mapped: Builders['buildMappedType'];
 	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;

@@ -586,12 +586,14 @@ describe('portable is: typescript', async () => {
 		expect(methods.map((n) => at('declaration.member.method')(n))).toEqual([true, true, true, true]);
 	});
 
-	it('reads a mapped index signature by its form', () => {
+	it('reads a mapped type as a kind of its own, apart from an index signature', () => {
 		const SOURCE = 'type M = { [K in keyof T]: T[K] };\ninterface I { [k: string]: number }\n';
-		const mapped = find(SOURCE, 'index_signature_mapped_type_clause');
-		const colon = find(SOURCE, 'index_signature_colon');
-		expect(at('declaration.member.signature.index.mapped')(mapped)).toBe(true);
-		expect(at('declaration.member.signature.index.mapped')(colon)).toBe(false);
+		const mapped = find(SOURCE, 'mapped_type');
+		const index = find(SOURCE, 'index_signature');
+		expect(at('type.mapped')(mapped)).toBe(true);
+		expect(at('type.mapped')(index)).toBe(false);
+		expect(at('declaration.member.signature.index')(index)).toBe(true);
+		expect(at('declaration.member.signature.index')(mapped)).toBe(false);
 	});
 
 	it('pins a typeof import by its keyword, and reads a type-only import as an import', () => {

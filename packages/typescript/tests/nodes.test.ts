@@ -2328,48 +2328,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('omitting_type_annotation', () => {
-		it('factory produces correct type', () => {
-			const node = ir.omittingTypeAnnotation({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.OmittingTypeAnnotation);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.omittingTypeAnnotation({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
-		});
-	});
-
-	describe('adding_type_annotation', () => {
-		it('factory produces correct type', () => {
-			const node = ir.addingTypeAnnotation({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.AddingTypeAnnotation);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.addingTypeAnnotation({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
-		});
-	});
-
-	describe('opting_type_annotation', () => {
-		it('factory produces correct type', () => {
-			const node = ir.optingTypeAnnotation({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.OptingTypeAnnotation);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.optingTypeAnnotation({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
-		});
-	});
-
 	describe('type_annotation', () => {
 		it('factory produces correct type', () => {
 			const node = ir.typeAnnotation({ $type: TSKindId.Identifier, text: 'test' } as never);
@@ -2838,25 +2796,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('mapped_type_clause', () => {
-		it('factory produces correct type', () => {
-			const node = ir.mappedTypeClause({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.MappedTypeClause);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.mappedTypeClause({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('literal_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.literalType(TSKindId.True as never);
@@ -3158,6 +3097,46 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('index_signature', () => {
+		it('factory produces correct type', () => {
+			const node = ir.indexSignature({
+				indexSignatureArm: {
+					$type: TSKindId.IndexSignatureArm,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					indexType: { $type: TSKindId.Identifier, text: 'test' } as never
+				} as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.IndexSignature);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.indexSignature({
+				indexSignatureArm: {
+					$type: TSKindId.IndexSignatureArm,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					indexType: { $type: TSKindId.Identifier, text: 'test' } as never
+				} as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('index_signature sub-factories', () => {
+		it('arm builds the parent', () => {
+			const node = ir.indexSignature.arm({
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				indexType: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.IndexSignature);
+			expect((node as any).indexSignatureArm()?.$type).toBe(TSKindId.IndexSignatureArm);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('array_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.arrayType({ $type: TSKindId.Identifier, text: 'test' } as never);
@@ -3386,6 +3365,80 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.tupleTypeMembers(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('mapped_type_type_parameter', () => {
+		it('factory produces correct type', () => {
+			const node = ir.mappedTypeTypeParameter({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				bounds: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.MappedTypeTypeParameter);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.mappedTypeTypeParameter({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				bounds: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('mapped_type_readonly_token', () => {
+		it('factory produces correct type', () => {
+			const node = ir.mappedTypeReadonlyToken({});
+			expect(node.$type).toBe(TSKindId.MappedTypeReadonlyToken);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.mappedTypeReadonlyToken({});
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('mapped_type_question_token', () => {
+		it('factory produces correct type', () => {
+			const node = ir.mappedTypeQuestionToken({});
+			expect(node.$type).toBe(TSKindId.MappedTypeQuestionToken);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.mappedTypeQuestionToken({});
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('mapped_type', () => {
+		it('factory produces correct type', () => {
+			const node = ir.mappedType(
+				{
+					typeParameter: {
+						$type: TSKindId.MappedTypeTypeParameter,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never,
+						bounds: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.MappedType);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.mappedType(
+				{
+					typeParameter: {
+						$type: TSKindId.MappedTypeTypeParameter,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never,
+						bounds: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
@@ -3851,24 +3904,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.classBodyMemberDeclaration(
 				{
-					$type: TSKindId.AbstractMethodSignaturePlain,
-					accessibilityModifier: TSKindId.PublicKeyword,
-					override: true,
-					generator: true,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					optional: true,
-					typeParameters: [
-						{ $type: TSKindId.TypeParameter, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-					],
-					parameters: ir.formalParametersElements({
-						$type: TSKindId.RequiredParameter,
-						decorators: [],
-						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-					} as never) as never,
-					returnType: {
-						$type: TSKindId.TypeAnnotation,
-						type: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
+					$type: TSKindId.IndexSignature,
+					readonly: true,
+					indexSignatureArm: {
+						$type: TSKindId.IndexSignatureArm,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never,
+						indexType: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never,
+					type: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
 				{ terminator: TSKindId.AutomaticSemicolon }
 			);
@@ -3878,79 +3921,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.classBodyMemberDeclaration(
 				{
-					$type: TSKindId.AbstractMethodSignaturePlain,
-					accessibilityModifier: TSKindId.PublicKeyword,
-					override: true,
-					generator: true,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					optional: true,
-					typeParameters: [
-						{ $type: TSKindId.TypeParameter, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-					],
-					parameters: ir.formalParametersElements({
-						$type: TSKindId.RequiredParameter,
-						decorators: [],
-						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-					} as never) as never,
-					returnType: {
-						$type: TSKindId.TypeAnnotation,
-						type: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
+					$type: TSKindId.IndexSignature,
+					readonly: true,
+					indexSignatureArm: {
+						$type: TSKindId.IndexSignatureArm,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never,
+						indexType: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never,
+					type: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
 				{ terminator: TSKindId.AutomaticSemicolon }
 			);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');
-			expect(rendered).toContain('undefined');
-		});
-	});
-
-	describe('index_signature_colon', () => {
-		it('factory produces correct type', () => {
-			const node = ir.indexSignatureColon({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				indexType: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.TypeAnnotation, type: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-			});
-			expect(node.$type).toBe(TSKindId.IndexSignatureColon);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.indexSignatureColon({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				indexType: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.TypeAnnotation, type: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('index_signature_mapped_type_clause', () => {
-		it('factory produces correct type', () => {
-			const node = ir.indexSignatureMappedTypeClause({
-				mappedTypeClause: {
-					$type: TSKindId.MappedTypeClause,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					type: { $type: TSKindId.Identifier, text: 'test' } as never
-				} as never,
-				type: { $type: TSKindId.TypeAnnotation, type: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-			});
-			expect(node.$type).toBe(TSKindId.IndexSignatureMappedTypeClause);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.indexSignatureMappedTypeClause({
-				mappedTypeClause: {
-					$type: TSKindId.MappedTypeClause,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					type: { $type: TSKindId.Identifier, text: 'test' } as never
-				} as never,
-				type: { $type: TSKindId.TypeAnnotation, type: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 

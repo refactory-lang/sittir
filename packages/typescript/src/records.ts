@@ -514,9 +514,6 @@ export const records = {
 		type_: { word: 6, width: 1, forms: 1, built: 6 },
 		value: { word: 7, width: 1, forms: 3, built: 7 }
 	},
-	OmittingTypeAnnotationNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
-	AddingTypeAnnotationNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
-	OptingTypeAnnotationNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	TypeAnnotationNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	TypeQueryMemberExpressionInTypeAnnotationNode: {
 		words: 4,
@@ -612,13 +609,6 @@ export const records = {
 		object_type: { word: 2, width: 1, forms: 3, built: 2 },
 		index_type: { word: 3, width: 1, forms: 3, built: 3 }
 	},
-	MappedTypeClauseNode: {
-		words: 5,
-		builtWords: 5,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
-		type_: { word: 3, width: 1, forms: 3, built: 3 },
-		alias: { word: 4, width: 1, forms: 3, built: 4 }
-	},
 	LiteralTypeNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	ParenthesizedTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	TypeArgumentsNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -671,6 +661,13 @@ export const records = {
 		parameters: { word: 4, width: 1, forms: 1, built: 4 },
 		type_: { word: 5, width: 1, forms: 1, built: 5 }
 	},
+	IndexSignatureNode: {
+		words: 5,
+		builtWords: 5,
+		readonly: { word: 2, bit: 0 },
+		index_signature_arm: { word: 3, width: 1, forms: 1, built: 3 },
+		type_: { word: 4, width: 1, forms: 1, built: 4 }
+	},
 	ArrayTypeNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, forms: 3, built: 2 } },
 	TupleTypeNode: { words: 3, builtWords: 3, tuple_type_members: { word: 2, width: 1, forms: 1, built: 2 } },
 	ReadonlyTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
@@ -708,7 +705,32 @@ export const records = {
 		parameter: { word: 2, width: 1, forms: 1, built: 2 },
 		type_: { word: 3, width: 1, forms: 1, built: 3 }
 	},
+	IndexSignatureArmNode: {
+		words: 4,
+		builtWords: 4,
+		name: { word: 2, width: 1, forms: 1, built: 2 },
+		index_type: { word: 3, width: 1, forms: 3, built: 3 }
+	},
 	GetAccessorSignatureNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 1, built: 2 } },
+	MappedTypeTypeParameterNode: {
+		words: 4,
+		builtWords: 4,
+		name: { word: 2, width: 1, forms: 1, built: 2 },
+		bounds: { word: 3, width: 1, forms: 3, built: 3 }
+	},
+	MappedTypeReadonlyTokenNode: { words: 3, builtWords: 3, sign: { word: 2, width: 1, forms: 2, built: 2 } },
+	MappedTypeQuestionTokenNode: { words: 3, builtWords: 3, sign: { word: 2, width: 1, forms: 2, built: 2 } },
+	MappedTypeNode: {
+		words: 9,
+		builtWords: 9,
+		readonly_token: { word: 2, width: 1, forms: 1, built: 2 },
+		type_parameter: { word: 3, width: 1, forms: 1, built: 3 },
+		name_type: { word: 4, width: 1, forms: 3, built: 4 },
+		question_token: { word: 5, width: 1, forms: 1, built: 5 },
+		type_: { word: 6, width: 1, forms: 1, built: 6 },
+		terminator: { word: 7, width: 1, forms: 2, built: 7 },
+		members: { word: 8, width: 1, forms: 1, built: 8 }
+	},
 	AmbientDeclarationGlobalNode: { words: 3, builtWords: 3, body: { word: 2, width: 1, forms: 1, built: 2 } },
 	AmbientDeclarationModuleNode: {
 		words: 5,
@@ -843,23 +865,6 @@ export const records = {
 		builtWords: 4,
 		member: { word: 2, width: 1, forms: 1, built: 2 },
 		terminator: { word: 3, width: 1, forms: 2, built: 3 }
-	},
-	IndexSignatureColonNode: {
-		words: 7,
-		builtWords: 7,
-		sign: { word: 3, width: 1, forms: 2, built: 3 },
-		readonly: { word: 2, bit: 0 },
-		name: { word: 4, width: 1, forms: 1, built: 4 },
-		index_type: { word: 5, width: 1, forms: 3, built: 5 },
-		type_: { word: 6, width: 1, forms: 1, built: 6 }
-	},
-	IndexSignatureMappedTypeClauseNode: {
-		words: 6,
-		builtWords: 6,
-		sign: { word: 3, width: 1, forms: 2, built: 3 },
-		readonly: { word: 2, bit: 0 },
-		mapped_type_clause: { word: 4, width: 1, forms: 1, built: 4 },
-		type_: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	ImportStatementClauseFromNode: {
 		words: 4,

@@ -10266,159 +10266,6 @@ export function objectOptionalParameter$with$value(this: WithMembers, ...args: u
 	return callSetter(this, 'value', args);
 }
 
-export function buildOmittingTypeAnnotation<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V>
-): T.OmittingTypeAnnotation.Bound;
-export function buildOmittingTypeAnnotation(value: Admit<T.Type>): T.OmittingTypeAnnotation.Bound {
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.OmittingTypeAnnotation['_type']>>(value),
-		'OmittingTypeAnnotation.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'omitting_type_annotation', { type: _type });
-	const node = {
-		$type: TSKindId.OmittingTypeAnnotation as const,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		type: objectOmittingTypeAnnotation$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildOmittingTypeAnnotation$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: objectOmittingTypeAnnotation$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.OmittingTypeAnnotation.Bound;
-}
-
-function buildOmittingTypeAnnotation$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
-				rebuilt(node, handle, () => buildOmittingTypeAnnotation(value))
-			);
-	}
-	throw new Error(`omitting_type_annotation has no $with.${setter}`);
-}
-export function objectOmittingTypeAnnotation$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectOmittingTypeAnnotation$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-
-export function buildAddingTypeAnnotation<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V>
-): T.AddingTypeAnnotation.Bound;
-export function buildAddingTypeAnnotation(value: Admit<T.Type>): T.AddingTypeAnnotation.Bound {
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.AddingTypeAnnotation['_type']>>(value),
-		'AddingTypeAnnotation.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'adding_type_annotation', { type: _type });
-	const node = {
-		$type: TSKindId.AddingTypeAnnotation as const,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		type: objectAddingTypeAnnotation$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildAddingTypeAnnotation$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: objectAddingTypeAnnotation$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AddingTypeAnnotation.Bound;
-}
-
-function buildAddingTypeAnnotation$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
-				rebuilt(node, handle, () => buildAddingTypeAnnotation(value))
-			);
-	}
-	throw new Error(`adding_type_annotation has no $with.${setter}`);
-}
-export function objectAddingTypeAnnotation$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectAddingTypeAnnotation$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-
-export function buildOptingTypeAnnotation<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V>
-): T.OptingTypeAnnotation.Bound;
-export function buildOptingTypeAnnotation(value: Admit<T.Type>): T.OptingTypeAnnotation.Bound {
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.OptingTypeAnnotation['_type']>>(value),
-		'OptingTypeAnnotation.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'opting_type_annotation', { type: _type });
-	const node = {
-		$type: TSKindId.OptingTypeAnnotation as const,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		type: objectOptingTypeAnnotation$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildOptingTypeAnnotation$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: objectOptingTypeAnnotation$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.OptingTypeAnnotation.Bound;
-}
-
-function buildOptingTypeAnnotation$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
-				rebuilt(node, handle, () => buildOptingTypeAnnotation(value))
-			);
-	}
-	throw new Error(`opting_type_annotation has no $with.${setter}`);
-}
-export function objectOptingTypeAnnotation$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectOptingTypeAnnotation$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-
 export function buildTypeAnnotation<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.TypeAnnotation.Bound;
 export function buildTypeAnnotation(value: Admit<T.Type>): T.TypeAnnotation.Bound {
 	const _type = rejectReservedText(
@@ -12496,100 +12343,6 @@ export function objectLookupType$with$indexType(this: WithMembers, ...args: unkn
 	return callSetter(this, 'indexType', args);
 }
 
-export function buildMappedTypeClause<
-	NameSlot extends T.MappedTypeClause.Config['name'],
-	TypeSlot extends T.MappedTypeClause.Config['type'],
-	AliasSlot extends T.MappedTypeClause.Config['alias']
->(
-	config: RefusingConfig<T.MappedTypeClause.Config, { name: NameSlot; type: TypeSlot; alias: AliasSlot }>
-): T.MappedTypeClause.Bound;
-export function buildMappedTypeClause(config: T.MappedTypeClause.Config): T.MappedTypeClause.Bound {
-	currentHandle()?.admit?.(TSKindId.MappedTypeClause, [config]);
-	const _name = rejectReservedText(config.name, 'MappedTypeClause.name', TSKindId.Identifier, _reservedWordset_global);
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.MappedTypeClause['_type']>>(config.type),
-		'MappedTypeClause.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _alias = rejectReservedText(
-		kindIdStorage<NonNullable<T.MappedTypeClause['_alias']>>(config.alias),
-		'MappedTypeClause.alias',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'mapped_type_clause', { name: _name, type: _type, alias: _alias });
-	const node = {
-		$type: TSKindId.MappedTypeClause as const,
-		_name,
-		_type,
-		_alias,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		name: objectMappedTypeClause$name,
-		type: objectMappedTypeClause$type,
-		alias: objectMappedTypeClause$alias,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildMappedTypeClause$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: objectMappedTypeClause$with$name,
-		type: objectMappedTypeClause$with$type,
-		alias: objectMappedTypeClause$with$alias,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.MappedTypeClause.Bound;
-}
-
-function buildMappedTypeClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.MappedTypeClause.Config;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildMappedTypeClause({ ...config, name: value }))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.MappedTypeClause.Config>['type']>) =>
-				rebuilt(node, handle, () => buildMappedTypeClause({ ...config, type: value }))
-			);
-		case 'alias':
-			return applySetter(args, (value?: Admit<NonNullable<T.MappedTypeClause.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildMappedTypeClause({ ...config, alias: value }))
-			);
-	}
-	throw new Error(`mapped_type_clause has no $with.${setter}`);
-}
-export function objectMappedTypeClause$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectMappedTypeClause$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectMappedTypeClause$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_alias');
-}
-export function objectMappedTypeClause$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectMappedTypeClause$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function objectMappedTypeClause$with$alias(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alias', args);
-}
-
 export function buildLiteralType<
 	V extends Admit<
 		| T.LiteralTypeNegativeNumber
@@ -14038,6 +13791,110 @@ export function objectConstructSignature$with$parameters(this: WithMembers, ...a
 	return callSetter(this, 'parameters', args);
 }
 export function objectConstructSignature$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+
+export function buildIndexSignature<
+	IndexSignatureArmSlot extends T.IndexSignature.Config['indexSignatureArm'],
+	TypeSlot extends T.IndexSignature.Config['type']
+>(
+	config: RefusingConfig<T.IndexSignature.Config, { indexSignatureArm: IndexSignatureArmSlot; type: TypeSlot }>
+): T.IndexSignature.Bound;
+export function buildIndexSignature(config: T.IndexSignature.Config): T.IndexSignature.Bound {
+	currentHandle()?.admit?.(TSKindId.IndexSignature, [config]);
+	const _readonly = strictBooleanStorage(config.readonly);
+	const _index_signature_arm = config.indexSignatureArm;
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'index_signature', {
+			readonly: _readonly,
+			indexSignatureArm: _index_signature_arm,
+			type: _type
+		});
+	const node = {
+		$type: TSKindId.IndexSignature as const,
+		_readonly,
+		_index_signature_arm,
+		_type,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		readonly: objectIndexSignature$readonly,
+		indexSignatureArm: objectIndexSignature$indexSignatureArm,
+		type: objectIndexSignature$type,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildIndexSignature$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		readonly: objectIndexSignature$with$readonly,
+		indexSignatureArm: objectIndexSignature$with$indexSignatureArm,
+		type: objectIndexSignature$with$type,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IndexSignature.Bound;
+}
+
+function buildIndexSignature$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.IndexSignature.Config;
+	switch (setter) {
+		case 'readonly':
+			return applySetter(args, (value?: Admit<NonNullable<T.IndexSignature.Config>['readonly']>) =>
+				rebuilt(node, handle, () => buildIndexSignature({ ...config, readonly: value }))
+			);
+		case 'indexSignatureArm':
+			return applySetter(args, (value: Admit<T.IndexSignatureArm>) =>
+				rebuilt(node, handle, () => buildIndexSignature({ ...config, indexSignatureArm: value }))
+			);
+		case 'type':
+			return hoistedWith(
+				node,
+				'type',
+				'_type',
+				'type',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.IndexSignature.Config>['type']>) =>
+						rebuilt(node, handle, () => buildIndexSignature({ ...config, type: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
+				TSKindId.TypeAnnotation
+			);
+	}
+	throw new Error(`index_signature has no $with.${setter}`);
+}
+export function objectIndexSignature$readonly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._readonly;
+}
+export function objectIndexSignature$indexSignatureArm(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_index_signature_arm');
+}
+const objectIndexSignature$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
+export function objectIndexSignature$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type'), objectIndexSignature$type$hops, false);
+}
+export function objectIndexSignature$with$readonly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'readonly', args);
+}
+export function objectIndexSignature$with$indexSignatureArm(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'indexSignatureArm', args);
+}
+export function objectIndexSignature$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
 }
 
@@ -15682,6 +15539,85 @@ export function objectCatchClauseGroup$with$type(this: WithMembers, ...args: unk
 	return callSetter(this, 'type', args);
 }
 
+export function buildIndexSignatureArm<
+	NameSlot extends T.IndexSignatureArm.Config['name'],
+	IndexTypeSlot extends T.IndexSignatureArm.Config['indexType']
+>(
+	config: RefusingConfig<T.IndexSignatureArm.Config, { name: NameSlot; indexType: IndexTypeSlot }>
+): T.IndexSignatureArm.Bound;
+export function buildIndexSignatureArm(config: T.IndexSignatureArm.Config): T.IndexSignatureArm.Bound {
+	currentHandle()?.admit?.(TSKindId.IndexSignatureArm, [config]);
+	const _name = rejectReservedText(
+		config.name,
+		'IndexSignatureArm.name',
+		TSKindId.Identifier,
+		_reservedWordset_global_without_export_new
+	);
+	const _index_type = rejectReservedText(
+		kindIdStorage<NonNullable<T.IndexSignatureArm['_index_type']>>(config.indexType),
+		'IndexSignatureArm.indexType',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'index_signature_arm', { name: _name, indexType: _index_type });
+	const node = {
+		$type: TSKindId.IndexSignatureArm as const,
+		_name,
+		_index_type,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		name: objectIndexSignatureArm$name,
+		indexType: objectIndexSignatureArm$indexType,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildIndexSignatureArm$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		name: objectIndexSignatureArm$with$name,
+		indexType: objectIndexSignatureArm$with$indexType,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IndexSignatureArm.Bound;
+}
+
+function buildIndexSignatureArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.IndexSignatureArm.Config;
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildIndexSignatureArm({ ...config, name: value }))
+			);
+		case 'indexType':
+			return applySetter(args, (value: Admit<NonNullable<T.IndexSignatureArm.Config>['indexType']>) =>
+				rebuilt(node, handle, () => buildIndexSignatureArm({ ...config, indexType: value }))
+			);
+	}
+	throw new Error(`index_signature_arm has no $with.${setter}`);
+}
+export function objectIndexSignatureArm$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectIndexSignatureArm$indexType(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_index_type');
+}
+export function objectIndexSignatureArm$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function objectIndexSignatureArm$with$indexType(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'indexType', args);
+}
+
 export function buildGetAccessorSignature<TypeSlot extends T.GetAccessorSignature.Config['type']>(
 	config?: RefusingConfig<Partial<T.GetAccessorSignature.Config>, { type: TypeSlot }>
 ): T.GetAccessorSignature.Bound;
@@ -15731,6 +15667,406 @@ export function objectGetAccessorSignature$type(this: Held & Readonly<Record<str
 }
 export function objectGetAccessorSignature$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
+}
+
+export function buildMappedTypeTypeParameter<
+	NameSlot extends T.MappedTypeTypeParameter.Config['name'],
+	BoundsSlot extends T.MappedTypeTypeParameter.Config['bounds']
+>(
+	config: RefusingConfig<T.MappedTypeTypeParameter.Config, { name: NameSlot; bounds: BoundsSlot }>
+): T.MappedTypeTypeParameter.Bound;
+export function buildMappedTypeTypeParameter(
+	config: T.MappedTypeTypeParameter.Config
+): T.MappedTypeTypeParameter.Bound {
+	currentHandle()?.admit?.(TSKindId.MappedTypeTypeParameter, [config]);
+	const _name = rejectReservedText(
+		config.name,
+		'MappedTypeTypeParameter.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const _bounds = rejectReservedText(
+		kindIdStorage<NonNullable<T.MappedTypeTypeParameter['_bounds']>>(config.bounds),
+		'MappedTypeTypeParameter.bounds',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'mapped_type_type_parameter', { name: _name, bounds: _bounds });
+	const node = {
+		$type: TSKindId.MappedTypeTypeParameter as const,
+		_name,
+		_bounds,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		name: objectMappedTypeTypeParameter$name,
+		bounds: objectMappedTypeTypeParameter$bounds,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildMappedTypeTypeParameter$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		name: objectMappedTypeTypeParameter$with$name,
+		bounds: objectMappedTypeTypeParameter$with$bounds,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.MappedTypeTypeParameter.Bound;
+}
+
+function buildMappedTypeTypeParameter$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.MappedTypeTypeParameter.Config;
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildMappedTypeTypeParameter({ ...config, name: value }))
+			);
+		case 'bounds':
+			return applySetter(args, (value: Admit<NonNullable<T.MappedTypeTypeParameter.Config>['bounds']>) =>
+				rebuilt(node, handle, () => buildMappedTypeTypeParameter({ ...config, bounds: value }))
+			);
+	}
+	throw new Error(`mapped_type_type_parameter has no $with.${setter}`);
+}
+export function objectMappedTypeTypeParameter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectMappedTypeTypeParameter$bounds(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_bounds');
+}
+export function objectMappedTypeTypeParameter$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function objectMappedTypeTypeParameter$with$bounds(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'bounds', args);
+}
+
+export function buildMappedTypeReadonlyToken<V extends Admit<TSKindId.Dash | TSKindId.Plus>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): T.MappedTypeReadonlyToken.Bound;
+export function buildMappedTypeReadonlyToken(
+	value?: Admit<TSKindId.Dash | TSKindId.Plus>
+): T.MappedTypeReadonlyToken.Bound {
+	const _sign = kindIdStorage<NonNullable<T.MappedTypeReadonlyToken['_sign']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'mapped_type_readonly_token', { sign: _sign });
+	const node = {
+		$type: TSKindId.MappedTypeReadonlyToken as const,
+		_sign,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		sign: objectMappedTypeReadonlyToken$sign,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildMappedTypeReadonlyToken$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { sign: objectMappedTypeReadonlyToken$with$sign, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.MappedTypeReadonlyToken.Bound;
+}
+
+function buildMappedTypeReadonlyToken$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'sign':
+			return applySetter(args, (value?: Admit<NonNullable<TSKindId.Dash | TSKindId.Plus>>) =>
+				rebuilt(node, handle, () => buildMappedTypeReadonlyToken(value))
+			);
+	}
+	throw new Error(`mapped_type_readonly_token has no $with.${setter}`);
+}
+export function objectMappedTypeReadonlyToken$sign(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._sign;
+}
+export function objectMappedTypeReadonlyToken$with$sign(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'sign', args);
+}
+
+export function buildMappedTypeQuestionToken<V extends Admit<TSKindId.Dash | TSKindId.Plus>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): T.MappedTypeQuestionToken.Bound;
+export function buildMappedTypeQuestionToken(
+	value?: Admit<TSKindId.Dash | TSKindId.Plus>
+): T.MappedTypeQuestionToken.Bound {
+	const _sign = kindIdStorage<NonNullable<T.MappedTypeQuestionToken['_sign']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'mapped_type_question_token', { sign: _sign });
+	const node = {
+		$type: TSKindId.MappedTypeQuestionToken as const,
+		_sign,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		sign: objectMappedTypeQuestionToken$sign,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildMappedTypeQuestionToken$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { sign: objectMappedTypeQuestionToken$with$sign, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.MappedTypeQuestionToken.Bound;
+}
+
+function buildMappedTypeQuestionToken$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'sign':
+			return applySetter(args, (value?: Admit<NonNullable<TSKindId.Dash | TSKindId.Plus>>) =>
+				rebuilt(node, handle, () => buildMappedTypeQuestionToken(value))
+			);
+	}
+	throw new Error(`mapped_type_question_token has no $with.${setter}`);
+}
+export function objectMappedTypeQuestionToken$sign(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._sign;
+}
+export function objectMappedTypeQuestionToken$with$sign(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'sign', args);
+}
+
+export function buildMappedType<
+	ReadonlyTokenSlot extends T.MappedType.Config['readonlyToken'],
+	TypeParameterSlot extends T.MappedType.Config['typeParameter'],
+	NameTypeSlot extends T.MappedType.Config['nameType'],
+	QuestionTokenSlot extends T.MappedType.Config['questionToken'],
+	TypeSlot extends T.MappedType.Config['type'],
+	MembersSlot extends T.MappedType.Config['members']
+>(
+	config: RefusingConfig<
+		T.MappedType.Config,
+		{
+			readonlyToken: ReadonlyTokenSlot;
+			typeParameter: TypeParameterSlot;
+			nameType: NameTypeSlot;
+			questionToken: QuestionTokenSlot;
+			type: TypeSlot;
+			members: MembersSlot;
+		}
+	>,
+	options?: T.MappedType.Options
+): T.MappedType.Bound;
+export function buildMappedType(config: T.MappedType.Config, options?: T.MappedType.Options): T.MappedType.Bound {
+	currentHandle()?.admit?.(TSKindId.MappedType, [config]);
+	const _readonly_token = config.readonlyToken;
+	const _type_parameter = config.typeParameter;
+	const _name_type = rejectReservedText(
+		kindIdStorage<NonNullable<T.MappedType['_name_type']>>(config.nameType),
+		'MappedType.nameType',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const _question_token = config.questionToken;
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.MappedType['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const _members = wrapHoisted(
+		config.members,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ObjectTypeContent
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'mapped_type', {
+			readonlyToken: _readonly_token,
+			typeParameter: _type_parameter,
+			nameType: _name_type,
+			questionToken: _question_token,
+			type: _type,
+			terminator: _terminator,
+			members: _members
+		});
+	const node = {
+		$type: TSKindId.MappedType as const,
+		_readonly_token,
+		_type_parameter,
+		_name_type,
+		_question_token,
+		_type,
+		_terminator,
+		_members,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		readonlyToken: objectMappedType$readonlyToken,
+		typeParameter: objectMappedType$typeParameter,
+		nameType: objectMappedType$nameType,
+		questionToken: objectMappedType$questionToken,
+		type: objectMappedType$type,
+		terminator: objectMappedType$terminator,
+		members: objectMappedType$members,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildMappedType$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		readonlyToken: objectMappedType$with$readonlyToken,
+		typeParameter: objectMappedType$with$typeParameter,
+		nameType: objectMappedType$with$nameType,
+		questionToken: objectMappedType$with$questionToken,
+		type: objectMappedType$with$type,
+		terminator: objectMappedType$with$terminator,
+		members: objectMappedType$with$members,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.MappedType.Bound;
+}
+
+function buildMappedType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.MappedType.Config;
+	const options = node[OPTIONS] as T.MappedType.Options;
+	switch (setter) {
+		case 'readonlyToken':
+			return applySetter(args, (value?: Admit<T.MappedTypeReadonlyToken>) =>
+				rebuilt(node, handle, () => buildMappedType({ ...config, readonlyToken: value }, options))
+			);
+		case 'typeParameter':
+			return applySetter(args, (value: Admit<T.MappedTypeTypeParameter>) =>
+				rebuilt(node, handle, () => buildMappedType({ ...config, typeParameter: value }, options))
+			);
+		case 'nameType':
+			return applySetter(args, (value?: Admit<NonNullable<T.MappedType.Config>['nameType']>) =>
+				rebuilt(node, handle, () => buildMappedType({ ...config, nameType: value }, options))
+			);
+		case 'questionToken':
+			return applySetter(args, (value?: Admit<T.MappedTypeQuestionToken>) =>
+				rebuilt(node, handle, () => buildMappedType({ ...config, questionToken: value }, options))
+			);
+		case 'type':
+			return hoistedWith(
+				node,
+				'type',
+				'_type',
+				'type',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.MappedType.Config>['type']>) =>
+						rebuilt(node, handle, () => buildMappedType({ ...config, type: value }, options))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
+				TSKindId.TypeAnnotation
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildMappedType(config, { ...options, terminator: spelling }))
+			);
+		case 'members':
+			return hoistedWith(
+				node,
+				'members',
+				'_members',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ObjectTypeContent as const, optional: true, make: buildObjectTypeContent },
+								(value?: Admit<NonNullable<T.MappedType.Config>['members']>) =>
+									buildMappedType({ ...config, members: value }, options)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ObjectTypeContent
+			);
+	}
+	throw new Error(`mapped_type has no $with.${setter}`);
+}
+export function objectMappedType$readonlyToken(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_readonly_token');
+}
+export function objectMappedType$typeParameter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type_parameter');
+}
+export function objectMappedType$nameType(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name_type');
+}
+export function objectMappedType$questionToken(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_question_token');
+}
+const objectMappedType$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
+export function objectMappedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type'), objectMappedType$type$hops, false);
+}
+export function objectMappedType$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+const objectMappedType$members$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
+export function objectMappedType$members(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_members'), objectMappedType$members$hops, true);
+}
+export function objectMappedType$with$readonlyToken(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'readonlyToken', args);
+}
+export function objectMappedType$with$typeParameter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameter', args);
+}
+export function objectMappedType$with$nameType(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'nameType', args);
+}
+export function objectMappedType$with$questionToken(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'questionToken', args);
+}
+export function objectMappedType$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+export function objectMappedType$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+export function objectMappedType$with$members(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'members', args);
 }
 
 export function buildAmbientDeclarationGlobal<V extends Admit<T.StatementBlock>>(
@@ -17845,252 +18181,6 @@ export function objectClassBodyMemberDeclaration$with$member(this: WithMembers, 
 }
 export function objectClassBodyMemberDeclaration$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
-}
-
-export function buildIndexSignatureColon<
-	NameSlot extends T.IndexSignatureColon.Config['name'],
-	IndexTypeSlot extends T.IndexSignatureColon.Config['indexType'],
-	TypeSlot extends T.IndexSignatureColon.Config['type']
->(
-	config: RefusingConfig<T.IndexSignatureColon.Config, { name: NameSlot; indexType: IndexTypeSlot; type: TypeSlot }>
-): T.IndexSignatureColon.Bound;
-export function buildIndexSignatureColon(config: T.IndexSignatureColon.Config): T.IndexSignatureColon.Bound {
-	currentHandle()?.admit?.(TSKindId.IndexSignatureColon, [config]);
-	const _sign = kindIdStorage<NonNullable<T.IndexSignatureColon['_sign']>>(config.sign);
-	const _readonly = strictBooleanStorage(config.readonly);
-	const _name = rejectReservedText(
-		config.name,
-		'IndexSignatureColon.name',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const _index_type = rejectReservedText(
-		kindIdStorage<NonNullable<T.IndexSignatureColon['_index_type']>>(config.indexType),
-		'IndexSignatureColon.indexType',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _type = config.type;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'index_signature_colon', {
-			sign: _sign,
-			readonly: _readonly,
-			name: _name,
-			indexType: _index_type,
-			type: _type
-		});
-	const node = {
-		$type: TSKindId.IndexSignatureColon as const,
-		_sign,
-		_readonly,
-		_name,
-		_index_type,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		sign: objectIndexSignatureColon$sign,
-		readonly: objectIndexSignatureColon$readonly,
-		name: objectIndexSignatureColon$name,
-		indexType: objectIndexSignatureColon$indexType,
-		type: objectIndexSignatureColon$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildIndexSignatureColon$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		sign: objectIndexSignatureColon$with$sign,
-		readonly: objectIndexSignatureColon$with$readonly,
-		name: objectIndexSignatureColon$with$name,
-		indexType: objectIndexSignatureColon$with$indexType,
-		type: objectIndexSignatureColon$with$type,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IndexSignatureColon.Bound;
-}
-
-function buildIndexSignatureColon$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.IndexSignatureColon.Config;
-	switch (setter) {
-		case 'sign':
-			return applySetter(args, (value?: Admit<NonNullable<T.IndexSignatureColon.Config>['sign']>) =>
-				rebuilt(node, handle, () => buildIndexSignatureColon({ ...config, sign: value }))
-			);
-		case 'readonly':
-			return applySetter(args, (value?: Admit<NonNullable<T.IndexSignatureColon.Config>['readonly']>) =>
-				rebuilt(node, handle, () => buildIndexSignatureColon({ ...config, readonly: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildIndexSignatureColon({ ...config, name: value }))
-			);
-		case 'indexType':
-			return applySetter(args, (value: Admit<NonNullable<T.IndexSignatureColon.Config>['indexType']>) =>
-				rebuilt(node, handle, () => buildIndexSignatureColon({ ...config, indexType: value }))
-			);
-		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.TypeAnnotation | T.OmittingTypeAnnotation | T.AddingTypeAnnotation | T.OptingTypeAnnotation>) =>
-					rebuilt(node, handle, () => buildIndexSignatureColon({ ...config, type: value }))
-			);
-	}
-	throw new Error(`index_signature_colon has no $with.${setter}`);
-}
-export function objectIndexSignatureColon$sign(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._sign;
-}
-export function objectIndexSignatureColon$readonly(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._readonly;
-}
-export function objectIndexSignatureColon$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectIndexSignatureColon$indexType(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_index_type');
-}
-export function objectIndexSignatureColon$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectIndexSignatureColon$with$sign(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'sign', args);
-}
-export function objectIndexSignatureColon$with$readonly(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'readonly', args);
-}
-export function objectIndexSignatureColon$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectIndexSignatureColon$with$indexType(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'indexType', args);
-}
-export function objectIndexSignatureColon$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-
-export function buildIndexSignatureMappedTypeClause<
-	MappedTypeClauseSlot extends T.IndexSignatureMappedTypeClause.Config['mappedTypeClause'],
-	TypeSlot extends T.IndexSignatureMappedTypeClause.Config['type']
->(
-	config: RefusingConfig<
-		T.IndexSignatureMappedTypeClause.Config,
-		{ mappedTypeClause: MappedTypeClauseSlot; type: TypeSlot }
-	>
-): T.IndexSignatureMappedTypeClause.Bound;
-export function buildIndexSignatureMappedTypeClause(
-	config: T.IndexSignatureMappedTypeClause.Config
-): T.IndexSignatureMappedTypeClause.Bound {
-	currentHandle()?.admit?.(TSKindId.IndexSignatureMappedTypeClause, [config]);
-	const _sign = kindIdStorage<NonNullable<T.IndexSignatureMappedTypeClause['_sign']>>(config.sign);
-	const _readonly = strictBooleanStorage(config.readonly);
-	const _mapped_type_clause = config.mappedTypeClause;
-	const _type = config.type;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'index_signature_mapped_type_clause', {
-			sign: _sign,
-			readonly: _readonly,
-			mappedTypeClause: _mapped_type_clause,
-			type: _type
-		});
-	const node = {
-		$type: TSKindId.IndexSignatureMappedTypeClause as const,
-		_sign,
-		_readonly,
-		_mapped_type_clause,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		sign: objectIndexSignatureMappedTypeClause$sign,
-		readonly: objectIndexSignatureMappedTypeClause$readonly,
-		mappedTypeClause: objectIndexSignatureMappedTypeClause$mappedTypeClause,
-		type: objectIndexSignatureMappedTypeClause$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildIndexSignatureMappedTypeClause$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		sign: objectIndexSignatureMappedTypeClause$with$sign,
-		readonly: objectIndexSignatureMappedTypeClause$with$readonly,
-		mappedTypeClause: objectIndexSignatureMappedTypeClause$with$mappedTypeClause,
-		type: objectIndexSignatureMappedTypeClause$with$type,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IndexSignatureMappedTypeClause.Bound;
-}
-
-function buildIndexSignatureMappedTypeClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.IndexSignatureMappedTypeClause.Config;
-	switch (setter) {
-		case 'sign':
-			return applySetter(args, (value?: Admit<NonNullable<T.IndexSignatureMappedTypeClause.Config>['sign']>) =>
-				rebuilt(node, handle, () => buildIndexSignatureMappedTypeClause({ ...config, sign: value }))
-			);
-		case 'readonly':
-			return applySetter(args, (value?: Admit<NonNullable<T.IndexSignatureMappedTypeClause.Config>['readonly']>) =>
-				rebuilt(node, handle, () => buildIndexSignatureMappedTypeClause({ ...config, readonly: value }))
-			);
-		case 'mappedTypeClause':
-			return applySetter(args, (value: Admit<T.MappedTypeClause>) =>
-				rebuilt(node, handle, () => buildIndexSignatureMappedTypeClause({ ...config, mappedTypeClause: value }))
-			);
-		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.TypeAnnotation | T.OmittingTypeAnnotation | T.AddingTypeAnnotation | T.OptingTypeAnnotation>) =>
-					rebuilt(node, handle, () => buildIndexSignatureMappedTypeClause({ ...config, type: value }))
-			);
-	}
-	throw new Error(`index_signature_mapped_type_clause has no $with.${setter}`);
-}
-export function objectIndexSignatureMappedTypeClause$sign(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._sign;
-}
-export function objectIndexSignatureMappedTypeClause$readonly(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._readonly;
-}
-export function objectIndexSignatureMappedTypeClause$mappedTypeClause(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_mapped_type_clause');
-}
-export function objectIndexSignatureMappedTypeClause$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectIndexSignatureMappedTypeClause$with$sign(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'sign', args);
-}
-export function objectIndexSignatureMappedTypeClause$with$readonly(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'readonly', args);
-}
-export function objectIndexSignatureMappedTypeClause$with$mappedTypeClause(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'mappedTypeClause', args);
-}
-export function objectIndexSignatureMappedTypeClause$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
 }
 
 export function buildImportStatementClauseFrom<
@@ -24933,9 +25023,6 @@ export type FluentKindMap = {
 	override_modifier: T.OverrideModifier;
 	required_parameter: T.RequiredParameter.Bound;
 	optional_parameter: T.OptionalParameter.Bound;
-	omitting_type_annotation: T.OmittingTypeAnnotation.Bound;
-	adding_type_annotation: T.AddingTypeAnnotation.Bound;
-	opting_type_annotation: T.OptingTypeAnnotation.Bound;
 	type_annotation: T.TypeAnnotation.Bound;
 	type_query_member_expression_in_type_annotation: T.TypeQueryMemberExpressionInTypeAnnotation.Bound;
 	type_query_call_expression_in_type_annotation: T.TypeQueryCallExpressionInTypeAnnotation.Bound;
@@ -24960,7 +25047,6 @@ export type FluentKindMap = {
 	type_query: T.TypeQuery.Bound;
 	index_type_query: T.IndexTypeQuery.Bound;
 	lookup_type: T.LookupType.Bound;
-	mapped_type_clause: T.MappedTypeClause.Bound;
 	literal_type: T.LiteralType.Bound;
 	parenthesized_type: T.ParenthesizedType.Bound;
 	type_arguments: T.TypeArguments.Bound;
@@ -24972,6 +25058,7 @@ export type FluentKindMap = {
 	default_type: T.DefaultType.Bound;
 	constraint: T.Constraint.Bound;
 	construct_signature: T.ConstructSignature.Bound;
+	index_signature: T.IndexSignature.Bound;
 	array_type: T.ArrayType.Bound;
 	tuple_type: T.TupleType.Bound;
 	readonly_type: T.ReadonlyType.Bound;
@@ -24988,7 +25075,12 @@ export type FluentKindMap = {
 	tuple_type_members: T.TupleTypeMembers.Bound;
 	import_clause_group: T.ImportClauseGroup.Bound;
 	catch_clause_group: T.CatchClauseGroup.Bound;
+	index_signature_arm: T.IndexSignatureArm.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
+	mapped_type_type_parameter: T.MappedTypeTypeParameter.Bound;
+	mapped_type_readonly_token: T.MappedTypeReadonlyToken.Bound;
+	mapped_type_question_token: T.MappedTypeQuestionToken.Bound;
+	mapped_type: T.MappedType.Bound;
 	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
 	ambient_declaration_module: T.AmbientDeclarationModule.Bound;
 	for_binding: T.ForBinding.Bound;
@@ -25015,8 +25107,6 @@ export type FluentKindMap = {
 	class_body_member_method: T.ClassBodyMemberMethod.Bound;
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
 	class_body_member_declaration: T.ClassBodyMemberDeclaration.Bound;
-	index_signature_colon: T.IndexSignatureColon.Bound;
-	index_signature_mapped_type_clause: T.IndexSignatureMappedTypeClause.Bound;
 	import_statement_clause_from: T.ImportStatementClauseFrom.Bound;
 	yield_expression_delegate: T.YieldExpressionDelegate.Bound;
 	optional_chain_marker: T.OptionalChainMarker;
@@ -25207,9 +25297,6 @@ export const _factoryMap = {
 	override_modifier: buildOverrideModifier,
 	required_parameter: buildRequiredParameter,
 	optional_parameter: buildOptionalParameter,
-	omitting_type_annotation: buildOmittingTypeAnnotation,
-	adding_type_annotation: buildAddingTypeAnnotation,
-	opting_type_annotation: buildOptingTypeAnnotation,
 	type_annotation: buildTypeAnnotation,
 	type_query_member_expression_in_type_annotation: buildTypeQueryMemberExpressionInTypeAnnotation,
 	type_query_call_expression_in_type_annotation: buildTypeQueryCallExpressionInTypeAnnotation,
@@ -25234,7 +25321,6 @@ export const _factoryMap = {
 	type_query: buildTypeQuery,
 	index_type_query: buildIndexTypeQuery,
 	lookup_type: buildLookupType,
-	mapped_type_clause: buildMappedTypeClause,
 	literal_type: buildLiteralType,
 	parenthesized_type: buildParenthesizedType,
 	type_arguments: buildTypeArguments,
@@ -25246,6 +25332,7 @@ export const _factoryMap = {
 	default_type: buildDefaultType,
 	constraint: buildConstraint,
 	construct_signature: buildConstructSignature,
+	index_signature: buildIndexSignature,
 	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	readonly_type: buildReadonlyType,
@@ -25262,7 +25349,12 @@ export const _factoryMap = {
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
 	catch_clause_group: buildCatchClauseGroup,
+	index_signature_arm: buildIndexSignatureArm,
 	_get_accessor_signature: buildGetAccessorSignature,
+	mapped_type_type_parameter: buildMappedTypeTypeParameter,
+	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
+	mapped_type_question_token: buildMappedTypeQuestionToken,
+	mapped_type: buildMappedType,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	ambient_declaration_module: buildAmbientDeclarationModule,
 	for_binding: buildForBinding,
@@ -25289,8 +25381,6 @@ export const _factoryMap = {
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
-	index_signature_colon: buildIndexSignatureColon,
-	index_signature_mapped_type_clause: buildIndexSignatureMappedTypeClause,
 	import_statement_clause_from: buildImportStatementClauseFrom,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,

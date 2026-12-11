@@ -121,8 +121,6 @@ export interface SubBuilderRowKind {
 	'forInitializer.varKind': TSKindId.ForInitializerVarKind;
 	'importSpecifier.as': TSKindId.ImportSpecifierAs;
 	'importSpecifier.name': TSKindId.ImportSpecifierName;
-	'indexSignature.colon': TSKindId.IndexSignatureColon;
-	'indexSignature.mappedTypeClause': TSKindId.IndexSignatureMappedTypeClause;
 	'metaProperty.importMeta': TSKindId.MetaPropertyImportMeta;
 	'metaProperty.newTarget': TSKindId.MetaPropertyNewTarget;
 	'methodDefinition.getter': TSKindId.MethodDefinitionGetter;
