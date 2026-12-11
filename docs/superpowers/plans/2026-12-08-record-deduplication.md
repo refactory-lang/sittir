@@ -25,7 +25,7 @@
 ## PRs and status
 
 - **Tasks 1 to 4** merged from `perf/dedup-phase3` on 2026-12-08 as cc66efb49, and **the parity records (Tasks 7 and 10)** from master the same day as cdacd30ab, by sittir-implement. The parity records are recorded through the reader APIs, so every later task runs against them.
-- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11, 12 and 15, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase). Task 15 joined on 2026-12-11: the user picked "Fold it in" over its own PR after this one, so the final gate, Codex's review and the paired session run once for both, the paired session taking Task 15's threshold rows.
+- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11, 12, 15 and 17, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase). Task 15 joined on 2026-12-11: the user picked "Fold it in" over its own PR after this one, so the final gate, Codex's review and the paired session run once for both, the paired session taking Task 15's threshold rows. Task 17 joined the same day, the user taking care of its render gap in this PR rather than the next, its rows in the same paired session.
 - **The gates run once, on the PR's final head:** the full suite, validate history, the ARM64 paired runs, the census and Codex's review. Until then each task's commits stay green on the task's targeted tests, CI's cargo tests (navigation parity included) and the commit hooks (the user, 2026-12-09, replacing a gate per task). Each task's Status line names its branch, its head and what is left; the PR updates it as it pushes.
 - **Two renames ride the PR** (the user, 2026-12-09): the handle field `$entry` becomes `$textRef`, and `Arena.placeEntry` becomes `placeTextRef`, since each holds a TextRef now.
 - **Task 15 lands ahead of the transforms plan's list tasks** (the user, 2026-12-10: "dedupe plan rather").
@@ -295,10 +295,10 @@ An arena audit (2026-12-10) found that writing a side on a unit of a parsed node
 
 ### Task 17: A list with a comment on every item renders in linear time
 
-**Status:** not started. It is the next PR from master after the deduplication PR merges. That PR narrows this gap without closing it, and arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09), worked in the next PR rather than filed.
+**Status:** not started; in the deduplication PR (the user, 2026-12-11, over the next PR). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
 
 Rendering one list of 6,400 items, each with a comment, took 119 ms in arena storage on master, 80 ms on the deduplication branch and 50 ms in object storage (measured locally on 2026-12-11; no paired row yet). Arena's time grows faster than the list's length, on master and on the branch. The branch's build of such a list read its holder's site rows once per leaf, which a binary search removed; the render's cause is not yet named.
 
 - [ ] **Step 1: The rows, red.** A paired row renders one list of N items, each with a comment, for N doubling from 800 to 6,400, in both storages on ARM64. Expected on master: arena ÷ object above 1, rising with N.
-- [ ] **Step 2: The cause, named with numbers before any code:** the per-item work that grows with the list, and what the fix adds on the success path.
-- [ ] **Step 3: Fix, then gate.** Arena's time grows linearly in N, and its ratio to object storage is at most 1 within the A/A floor at every N. `sittir validate history` +0 −0 on every grammar, since no render output changes; CI's cargo test and the vitest suite pass.
+- [ ] **Step 2: The cause, named with numbers before any code:** the per-item work that grows with the list, and what the fix adds on the success path. A fix that adds work on the success path goes to brainstorm with its cost before its code.
+- [ ] **Step 3: Fix.** Arena's time grows linearly in N, and its ratio to object storage is at most 1 within the A/A floor at every N, on the PR's paired session. The commits stay green on the row's targeted checks; the PR's final gate takes the rest: `sittir validate history` +0 −0 on every grammar, since no render output changes, CI's cargo test and the vitest suite.
