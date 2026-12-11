@@ -1248,23 +1248,16 @@
 			"line": 1,
 			"class": "whitespace",
 			"live": "a = f\"{ {1} }\"",
-			"snapshot": "a = f\"{{1}}\""
+			"snapshot": "a = f\"{ {1}}\""
 		}
 	],
 	"scm": [
 		{
-			"entry": "Anonymous nodes",
-			"line": 3,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "\";\""
-		},
-		{
 			"entry": "Wildcard nodes",
-			"line": 2,
+			"line": 7,
 			"class": "whitespace",
-			"live": "",
-			"snapshot": "(_) @wildcard"
+			"live": "(program",
+			"snapshot": "(program name: (_))"
 		},
 		{
 			"entry": "Field names",
@@ -1309,13 +1302,6 @@
 			"snapshot": "(program (identifier)? @variable* @spell)"
 		},
 		{
-			"entry": "Groups",
-			"line": 2,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "((node) [(node) \"test\"])"
-		},
-		{
 			"entry": "Captures",
 			"line": 1,
 			"class": "whitespace",
@@ -1337,13 +1323,6 @@
 			"snapshot": "((identifier) @v (#eq? @v \"test\" local _))"
 		},
 		{
-			"entry": "Anchor Operator",
-			"line": 3,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "(\"test\" . \"test\")"
-		},
-		{
 			"entry": "Strings",
 			"line": 1,
 			"class": "whitespace",
@@ -1355,7 +1334,7 @@
 			"line": 1,
 			"class": "whitespace",
 			"live": "(#match?",
-			"snapshot": "(#match? @foo"
+			"snapshot": "(#match? @foo ; bar"
 		},
 		{
 			"entry": "Supertypes",
@@ -1363,13 +1342,6 @@
 			"class": "whitespace",
 			"live": "(program",
 			"snapshot": "(program (named_node name: (identifier) (supertype/subtype)))"
-		},
-		{
-			"entry": "Missing keyword",
-			"line": 2,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "(MISSING) @missing"
 		}
 	],
 	"regex": [
