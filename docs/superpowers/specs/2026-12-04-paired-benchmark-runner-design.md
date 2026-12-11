@@ -120,6 +120,7 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
   | `render` | every parity render fixture's input, rendered by the version's engine | `fixtureRenderMs` |
   | `hydration` | each corpus entry parsed straight into arena records by the version's addon, its root rendered | `recordParseMs`, `recordRenderMs`, `recordPipelineMs` |
   | `memory`, `held-read`, `held-unread`, `held-dropped` | retained memory; trees held in each mode, from a GC-settled baseline | `heapUsedBytes`, `externalBytes`, `rssBytes`, heap and external apart so native memory reads apart from JS handles |
+  | `rebuilt-flat`, `rebuilt-nested` | a parsed rust list rebuilt item by item, the previous root released at each step: 1,000 functions, 8,000 rebuilds; 3,000 functions of four, 6,000 rebuilds of an inner one | the memory rows, and `arenaChunkBytes` under arena storage |
   | `validation` | a pass of each validation bucket by the version's own validators (§ Constraints) | `validation:<phase>Ms` |
   | `library` | the resident set after loading one grammar, then every grammar; uncalibrated, in bytes | `oneGrammarRssBytes`, `allGrammarsRssBytes` |
 
