@@ -324,14 +324,14 @@ pub fn text_span(text: super::TextRef) -> Option<Span> {
 /// with no record of its own.
 fn site_cell(arena: &dyn ArenaRead, holder: Address, word: u32, item: u32) -> Result<CellWord, ArenaError> {
     if word < HEADER_WORDS {
-        return Err(malformed("link site word", word));
+        return Err(malformed("cell site word", word));
     }
-    let held = CellWord(arena.word(holder.offset(word).ok_or(malformed("link site word", word))?)?);
+    let held = CellWord(arena.word(holder.offset(word).ok_or(malformed("cell site word", word))?)?);
     if held.0 != 0 && arena.chunk_kind(held.address().chunk()) == Some(ChunkKind::Words) {
-        return ListCell::of_word(held, arena)?.run_words(arena, 1)?.get(item as usize).map(|&word| CellWord(word)).ok_or(malformed("link site item", item));
+        return ListCell::of_word(held, arena)?.run_words(arena, 1)?.get(item as usize).map(|&word| CellWord(word)).ok_or(malformed("cell site item", item));
     }
     if item != 0 {
-        return Err(malformed("link site item", item));
+        return Err(malformed("cell site item", item));
     }
     Ok(held)
 }

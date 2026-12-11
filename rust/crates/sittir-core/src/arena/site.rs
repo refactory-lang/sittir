@@ -28,9 +28,9 @@ fn shape_of(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<
     Ok((shape, arena.words(holder, shape.words)?))
 }
 
-/// The cell at `site` of the read's record at `holder`, the record's shape
-/// found by `shape`, undecoded; none for an item past the end of the list
-/// there.
+/// The cell at `site` of the record at `holder`, a read's or a built one,
+/// the record's shape found by `shape`, undecoded; none for an item past
+/// the end of the list there.
 fn cell_word(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, site: CellSite) -> Result<Option<CellWord>, ArenaError> {
     let (shape, words) = shape_of(arena, holder, shape)?;
     let cell: CellShape = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("cell site word", site.word))?;
@@ -44,9 +44,10 @@ fn cell_word(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option
     Ok(Some(held))
 }
 
-/// The cell at `site` of the read's record at `holder`, the record's shape
-/// found by `shape`; none for an item past the end of the list there.
-pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, site: CellSite) -> Result<Option<Cell>, ArenaError> {
+/// The cell at `site` of the record at `holder`, a read's or a built one,
+/// the record's shape found by `shape`; none for an item past the end of
+/// the list there.
+pub(crate) fn cell_at(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, site: CellSite) -> Result<Option<Cell>, ArenaError> {
     cell_word(arena, holder, shape, site)?.map(|word| Cell::decode(word, arena)).transpose()
 }
 
@@ -69,23 +70,9 @@ pub fn site_row(arena: &dyn ArenaRead, holder: Address, site: CellSite) -> Resul
 /// # Errors
 ///
 /// What reading the record refuses, and `ArenaError::Malformed` for a site
-/// no cell of the record is at.
+/// no cell of the record is at, or an item past 0 in a slot of one cell.
 pub fn holds_unit(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, site: CellSite) -> Result<bool, ArenaError> {
-    if arena.parsed_chunk(holder.chunk()) {
-        return Ok(matches!(parsed_cell(arena, holder, shape, site)?, Some(Cell::Unit { .. })));
-    }
-    let (record, _) = shape_of(arena, holder, shape)?;
-    if !record.cells.iter().any(|cell| cell.word == site.word) {
-        return Err(malformed("cell site word", site.word));
-    }
-    let mut unit = false;
-    super::cell::record_cells(arena, holder, record, super::cell::Lists::Items, |cell, item, word| {
-        if cell.word == site.word && item == site.item {
-            unit = matches!(Cell::decode(word, arena)?, Cell::Unit { .. });
-        }
-        Ok(())
-    })?;
-    Ok(unit)
+    Ok(matches!(cell_at(arena, holder, shape, site)?, Some(Cell::Unit { .. })))
 }
 
 /// The rows of each read's record that describe a cell, with the cell's
@@ -244,7 +231,7 @@ pub fn node_site(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>
     let found = match held.row(arena, site)? {
         Some(1) => super::NodeSite::Record(holder),
         Some(row) => super::NodeSite::Row { holder, word: row - 2 },
-        None => match parsed_cell(arena, holder, shape, site)? {
+        None => match cell_at(arena, holder, shape, site)? {
             Some(Cell::Leaf { .. }) => super::NodeSite::Leaf(crate::trivia_store::Site { holder, word, item: crate::types::ItemIndex(item) }),
             Some(Cell::Unit { .. }) => super::NodeSite::Unit(crate::trivia_store::Site { holder, word, item: crate::types::ItemIndex(item) }),
             Some(_) => return Err(malformed("cell site", word)),
@@ -296,6 +283,34 @@ mod tests {
         assert_eq!(site_row(&image, holder, own), Ok(1));
         assert_eq!(node_site(&image, shape, NodeId::leaf(holder.0, named.word, named.item), &mut SiteRows::default()), Ok(NodeSite::Row { holder, word: 0 }));
         assert_eq!(row_sites(&image, holder), Ok(vec![(1, own), (2, named)]));
+    }
+
+    const LISTED: KindId = KindId(21);
+    const LISTED_CELLS: &[CellShape] = &[
+        CellShape { word: 2, run: false, key: "_head", ..CellShape::BARE },
+        CellShape { word: 3, run: true, key: "_items", ..CellShape::BARE },
+    ];
+
+    fn listed(kind: KindId) -> Option<RecordShape> {
+        (kind == LISTED).then_some(RecordShape { words: 4, cells: LISTED_CELLS, ..RecordShape::BARE })
+    }
+
+    #[test]
+    fn a_built_record_s_unit_is_the_cell_at_its_site_a_list_item_past_the_list_none() {
+        let mut image = BuiltImage::new();
+        let source = image.entry("a");
+        let leaf = built_cell(image.text_ref(&TextRef::Slice { kind: KindId(12), entry: source, offset: 0, len: 1 }), ChangedEdges::default());
+        let unit = crate::arena::built_image::unit_cell(KindId(7));
+        let items = image.run(&[leaf, unit, leaf]);
+        let holder = image.record(LISTED, 4, &[(2, unit), (3, items)]);
+        let unit_at = |word, item| holds_unit(&image, holder, listed, CellSite { word, item });
+        assert_eq!(unit_at(2, 0), Ok(true));
+        assert!(unit_at(2, 1).is_err(), "a slot of one cell holds no second item");
+        assert_eq!(unit_at(3, 0), Ok(false));
+        assert_eq!(unit_at(3, 1), Ok(true));
+        assert_eq!(unit_at(3, 2), Ok(false));
+        assert_eq!(unit_at(3, 3), Ok(false), "an item past the list's end holds no child");
+        assert!(unit_at(5, 0).is_err(), "no cell of the record is at word 5");
     }
 
     /// A record whose run holds six rows, each describing an item of the

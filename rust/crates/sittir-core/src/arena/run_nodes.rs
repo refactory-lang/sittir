@@ -448,7 +448,7 @@ impl<'a> Walk<'a> {
         let holder = site.holder;
         let shape = shape_of(self.arena.header_kind(holder)?).ok_or(malformed("a leaf's holder shape", holder))?;
         let cell = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("a leaf's cell word", holder))?;
-        let Some(Cell::Leaf { kind, text, .. }) = super::site::parsed_cell(self.arena, holder, shape_of, CellSite { word: site.word, item: site.item.0 })? else {
+        let Some(Cell::Leaf { kind, text, .. }) = super::site::cell_at(self.arena, holder, shape_of, CellSite { word: site.word, item: site.item.0 })? else {
             return Err(malformed("a leaf's site", holder));
         };
         let span = Self::leaf_span(self.arena, text)?;

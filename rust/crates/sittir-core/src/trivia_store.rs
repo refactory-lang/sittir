@@ -661,7 +661,10 @@ impl<T: Clone> TriviaStore<T> {
     fn header_and_rows(&self, place: Place, list: crate::arena::CellWord, arena: &dyn ArenaRead) -> Result<(Option<Header>, Option<crate::arena::RowFields>), ArenaError> {
         let Place::Node(name) = place else { return Ok((None, None)) };
         let holder = Address(name.address());
-        let (header, _, rows) = crate::arena::RowFields::of_record(arena, holder)?;
+        let (header, _, rows) = match name.site() {
+            Some([word, item]) => crate::arena::RowFields::of_record_at_site(arena, holder, word, item)?,
+            None => crate::arena::RowFields::of_record(arena, holder)?,
+        };
         let mut header = self.header_of(place, header)?;
         let overlaid = Self::read_overlay(holder, &mut header, rows.as_ref(), list, arena)?;
         Ok((header, overlaid.or(rows)))

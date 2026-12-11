@@ -232,6 +232,21 @@ impl RowFields {
         Ok((header, side, Self::of_side(arena, side, mask)?))
     }
 
+    /// `of_record` for the unit or leaf at item `item` of the slot whose
+    /// stamped word is `word`: of the record's sites, only that one's rows,
+    /// found by a binary search of its site table (`read_site`).
+    ///
+    /// # Errors
+    ///
+    /// As `of_record`.
+    pub fn of_record_at_site(arena: &dyn ArenaRead, at: Address, word: u32, item: u32) -> Result<(u32, Address, Option<RowFields>), ArenaError> {
+        let (header, side, mask) = super::header_side_mask(arena, at)?;
+        if side == Address::NONE || mask.is_some_and(|mask| mask & mask::ROWS == 0) {
+            return Ok((header, side, None));
+        }
+        Ok((header, side, Self::read_site(arena, side, word, item)?))
+    }
+
     /// The rows of the side record at `side`, `mask` its mask when its
     /// caller read it: none for address 0 and for a side record of other
     /// fields, which `mask` tells without a read.
@@ -402,12 +417,27 @@ impl RowFields {
     /// fields, a row cell that marks changed edges, a `next` of address 0 or
     /// sites out of key order; and what reading its words refuses.
     pub fn read(arena: &dyn ArenaRead, at: Address) -> Result<Option<RowFields>, ArenaError> {
+        Self::read_keys(arena, at, None)
+    }
+
+    /// `read`, keeping of its sites only the rows of the unit or leaf at
+    /// item `item` of the slot whose stamped word is `word`, found by a
+    /// binary search of the site table, which is read no further.
+    ///
+    /// # Errors
+    ///
+    /// As `read`, for the rows it reads.
+    pub fn read_site(arena: &dyn ArenaRead, at: Address, word: u32, item: u32) -> Result<Option<RowFields>, ArenaError> {
+        Self::read_keys(arena, at, Some([Self::site_key(word, item, 0), Self::site_key(word, item, (1 << Self::SIDE_BITS) - 1)]))
+    }
+
+    fn read_keys(arena: &dyn ArenaRead, at: Address, keys: Option<[u32; 2]>) -> Result<Option<RowFields>, ArenaError> {
         let mut fields = Fields::of(arena, at);
         let [flags] = fields.array()?;
         if flags & mask::ROWS == 0 {
             return Ok(None);
         }
-        Self::read_after(&mut fields, flags, Vec::new()).map(Some)
+        Self::read_after(&mut fields, flags, Vec::new(), keys).map(Some)
     }
 
     /// The side record that the side record of rows whose mask is `flags`
@@ -427,8 +457,10 @@ impl RowFields {
     }
 
     /// The rows of the side record of rows whose mask is `flags`, from the
-    /// word after its mask, its site rows in `sites`, emptied first.
-    fn read_after(fields: &mut Fields<'_>, flags: u32, mut sites: Vec<(u32, CellWord)>) -> Result<RowFields, ArenaError> {
+    /// word after its mask, its site rows in `sites`, emptied first: every
+    /// site's, or with `keys` only those whose keys lie from its first to its
+    /// last.
+    fn read_after(fields: &mut Fields<'_>, flags: u32, mut sites: Vec<(u32, CellWord)>, keys: Option<[u32; 2]>) -> Result<RowFields, ArenaError> {
         sites.clear();
         let mut rows = RowFields { next: Self::next_after(fields, flags)?, sites, ..RowFields::default() };
         let row = |fields: &mut Fields<'_>| -> Result<CellWord, ArenaError> {
@@ -447,6 +479,14 @@ impl RowFields {
             let [count] = fields.array()?;
             let words = fields.take(count.checked_mul(field::SITE_WORDS).filter(|&words| words != 0).ok_or(malformed("side record site count", count))?)?;
             let (pairs, _) = words.as_chunks::<{ field::SITE_WORDS as usize }>();
+            let pairs = match keys {
+                None => pairs,
+                Some([first, last]) => {
+                    let start = pairs.partition_point(|&[key, _]| key < first);
+                    let end = start + pairs[start..].partition_point(|&[key, _]| key <= last);
+                    &pairs[start..end]
+                }
+            };
             for &[key, cell] in pairs {
                 if cell & 3 != 0 {
                     return Err(malformed("side record row cell", cell));
@@ -1215,7 +1255,7 @@ impl SideRecord {
         let mut fields = Fields::of(arena, at);
         let flags = read_mask(&mut fields)?;
         if flags & mask::ROWS != 0 {
-            let rows = RowFields::read_after(&mut fields, flags, std::mem::take(&mut record.rows.sites))?;
+            let rows = RowFields::read_after(&mut fields, flags, std::mem::take(&mut record.rows.sites), None)?;
             let found = match rows.next {
                 Some(next) => record.read_into(arena, next, slots, entries)?,
                 None => ListsAt::default(),
@@ -2101,6 +2141,22 @@ mod tests {
         }
         let [at, key, offset, row] = Replaced { node: NodeId::record(40), side: TriviaSide::Leading, offset: 17, row: CellWord(0) }.words();
         assert!(Replaced::of_words([at, key | Replaced::SLOT, offset, row]).is_err(), "a slot, which no write replaces yet");
+    }
+
+    #[test]
+    fn one_site_s_rows_read_alone_are_the_ones_the_whole_read_holds_for_it() {
+        let mut arena = Arena::new();
+        let sites = (0..40).flat_map(|item| [(RowFields::site_key(3, item, 0), CellWord((100 + item) << 2)), (RowFields::site_key(3, item, 1), CellWord((200 + item) << 2))]).collect();
+        let rows = RowFields { leading: Some(CellWord(8 << 2)), sites, ..RowFields::default() };
+        let at = arena.push(&rows.words().expect("its words")).expect("room");
+        let whole = RowFields::read(&arena, at).expect("read").expect("its rows");
+        for item in [0, 17, 39] {
+            let alone = RowFields::read_site(&arena, at, 3, item).expect("read").expect("its rows");
+            assert_eq!(alone.leading, whole.leading);
+            assert_eq!(alone.sites, whole.sites.iter().copied().filter(|&(key, _)| RowFields::site_of(key).1 == item).collect::<Vec<_>>());
+        }
+        assert_eq!(RowFields::read_site(&arena, at, 3, 40).expect("read").expect("its rows").sites, Vec::new(), "an item past the rows kept has none");
+        assert_eq!(RowFields::read_site(&arena, at, 2, 0).expect("read").expect("its rows").sites, Vec::new(), "a slot no row is kept at has none");
     }
 
     #[test]

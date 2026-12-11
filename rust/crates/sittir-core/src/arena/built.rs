@@ -333,7 +333,7 @@ pub struct RecordRoot<'a> {
 pub(crate) fn named_root<G: RecordGrammar>(built: &super::ArenaChunks, id: crate::types::NodeId) -> Result<CellAt, RenderError> {
     let holder = Address(id.address());
     let Some([word, item]) = id.site() else { return root_at::<G>(built, holder, ChangedEdges::default()) };
-    let cell = super::site::parsed_cell(built, holder, G::shape, super::site::CellSite { word, item })
+    let cell = super::site::cell_at(built, holder, G::shape, super::site::CellSite { word, item })
         .map_err(RenderError::Record)?
         .ok_or(RenderError::Record(ArenaError::Malformed { what: "named leaf item", word: item }))?;
     Ok(CellAt { cell, node: Some(crate::types::NodeId::record(holder.0)), site: None })
