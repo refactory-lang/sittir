@@ -62,6 +62,9 @@ struct Tally {
     /// The bytes every chunk of the reads' engines takes, its counts
     /// included (`ArenaChunks::allocated_bytes`).
     allocated_bytes: u64,
+    /// The most bytes the chunks of one read's engine take: what of a
+    /// run's peak resident set the arena holds.
+    largest_read_bytes: u64,
     /// Entries the walk did not reach, each taken to run to the next entry's
     /// start, or for a chunk's last entry to its last nonzero word.
     entries_unwalked: u64,
@@ -395,6 +398,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         tally.allocated_bytes += built.allocated_bytes() as u64;
+        tally.largest_read_bytes = tally.largest_read_bytes.max(built.allocated_bytes() as u64);
         tally.extents.clear();
         if let Some(root) = parsed.root {
             let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
