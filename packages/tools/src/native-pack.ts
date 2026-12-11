@@ -111,6 +111,40 @@ export function unexpectedNativeFiles(entries: readonly string[], binding: Packe
 	return unpacked(entries).filter((file) => file.startsWith('native/') && !shipped.has(file));
 }
 
+export interface WorkspaceManifest {
+	readonly name: string;
+	readonly private?: boolean;
+	readonly dependencies?: Readonly<Record<string, string>>;
+	readonly peerDependencies?: Readonly<Record<string, string>>;
+	readonly optionalDependencies?: Readonly<Record<string, string>>;
+}
+
+export function privateDependencyGaps(manifests: readonly WorkspaceManifest[]): string[] {
+	const unpublished = new Set(manifests.filter((manifest) => manifest.private === true).map((manifest) => manifest.name));
+	return manifests
+		.filter((manifest) => manifest.private !== true)
+		.flatMap(({ name, dependencies, peerDependencies, optionalDependencies }) =>
+			Object.keys({ ...dependencies, ...peerDependencies, ...optionalDependencies })
+				.filter((dependency) => unpublished.has(dependency))
+				.map((dependency) => `${name}: depends on ${dependency}, which is not published`)
+		);
+}
+
+export type ExportMap = Readonly<Record<string, Readonly<Record<string, string>>>>;
+
+export function exportGaps(workspace: ExportMap, packed: ExportMap, entries: readonly string[], workspaceOnly: readonly string[]): string[] {
+	const held = new Set(entries.map((entry) => entry.replace(/^package\//, './')));
+	const dropped = Object.keys(workspace)
+		.filter((subpath) => !(subpath in packed) && !workspaceOnly.includes(subpath))
+		.map((subpath) => `${subpath}: exported in the workspace but not by the pack`);
+	const missing = Object.entries(packed).flatMap(([subpath, conditions]) =>
+		Object.entries(conditions)
+			.filter(([, target]) => !held.has(target))
+			.map(([condition, target]) => `${subpath}: ${condition} points at ${target}, which the pack does not hold`)
+	);
+	return [...dropped, ...missing];
+}
+
 export interface GrammarManifest {
 	readonly version: string;
 	readonly optionalDependencies?: Readonly<Record<string, string>>;
