@@ -290,3 +290,15 @@ An arena audit (2026-12-10) found that writing a side on a unit of a parsed node
 
 - [ ] **Step 1: A costed proposal, before any code.** Weigh the audit's two options with numbers: one parse cached per source across a batch of writes, or the unit's span stamped at read, which every parse pays. Measure the stamp's cost on the paired parse rows, and the cache's on a write-heavy edit row. The user picks.
 - [ ] **Step 2 onward** follow the pick, red first: 1,000 side writes on the units of one parsed source run no parse after the first, or none.
+
+## Follow-up: list render
+
+### Task 17: A list with a comment on every item renders in linear time
+
+**Status:** not started. It is the next PR from master after the deduplication PR merges. That PR narrows this gap without closing it, and arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09), worked in the next PR rather than filed.
+
+Rendering one list of 6,400 items, each with a comment, took 119 ms in arena storage on master, 80 ms on the deduplication branch and 50 ms in object storage (measured locally on 2026-12-11; no paired row yet). Arena's time grows faster than the list's length, on master and on the branch. The branch's build of such a list read its holder's site rows once per leaf, which a binary search removed; the render's cause is not yet named.
+
+- [ ] **Step 1: The rows, red.** A paired row renders one list of N items, each with a comment, for N doubling from 800 to 6,400, in both storages on ARM64. Expected on master: arena ÷ object above 1, rising with N.
+- [ ] **Step 2: The cause, named with numbers before any code:** the per-item work that grows with the list, and what the fix adds on the success path.
+- [ ] **Step 3: Fix, then gate.** Arena's time grows linearly in N, and its ratio to object storage is at most 1 within the A/A floor at every N. `sittir validate history` +0 −0 on every grammar, since no render output changes; CI's cargo test and the vitest suite pass.
