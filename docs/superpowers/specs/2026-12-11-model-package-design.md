@@ -158,7 +158,7 @@ The user approved these with the amendment ("Forwarded modules only"):
 ## Order
 
 Four parts, each its own PR, each gated as the coding standards require:
-1. **The package, the shared facts, and the tooling model's types other than the record and other than those that name a rule type.** It sets up the package, its publishing, its paths, the pinned check's rule, the pinned build and the glossary.
+1. **The package, the shared facts, and the tooling model's types other than the record, those that name the record's types, and those that name a rule type.** It sets up the package, its publishing, its paths, the pinned check's rule, the pinned build and the glossary. A tooling type that names the record's types moves in part 2, once they exist.
 2. **The node model's shapes and the record.** It replaces the metadata plan's serializer and reader tasks, and comes after the rule model part if a shape needs a rule type (the census says which).
 3. **The DSL model.** Its types import nothing from the rule model, so it needs only the package.
 4. **The rule model, with the tooling types that name a rule type, then the helpers tools reaches for.** The import sweep touches about 425 lines across codegen, so brainstorm schedules it for a time when few codegen branches are open. Each branch still open afterwards merges master, resolving import lines only.
