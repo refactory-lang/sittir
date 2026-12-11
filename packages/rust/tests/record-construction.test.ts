@@ -282,14 +282,21 @@ describe('record construction', () => {
 		expect(recordOf(records.build.useWildcard(records.build.identifier('a')))).toBeTypeOf('number');
 	});
 
-	it('holds untouched parsed children by link, returning nodes $equals the parsed ones', () => {
+	it('holds an untouched parsed child with a record as that record, and names a parsed leaf with no side by its TextRef', () => {
 		const parsed = functionItemOf(records, 'fn f() { g(); }');
 		const name = parsed.name();
 		const body = parsed.body();
 		const fn = records.build.functionItem({ name, parameters: records.build.parameters(), body });
 		expect(recordOf(fn)).toBeTypeOf('number');
-		expect(asNode(fn.name()).$equals(name)).toBe(true);
 		expect(asNode(fn.body()).$equals(body)).toBe(true);
+		expect(asNode(fn.name()).$equals(name)).toBe(false);
+		expect([asNode(fn.name()).$type, asNode(fn.name()).$text?.()]).toEqual([name.$type, 'f']);
+	});
+
+	it('holds a parsed leaf with a side by link, returning a node $equals the parsed one', () => {
+		const name = functionItemOf(records, 'fn /* n */ f() { g(); }').name();
+		const fn = records.build.functionItem({ name, parameters: records.build.parameters(), body: records.build.block() });
+		expect(asNode(fn.name()).$equals(name)).toBe(true);
 	});
 
 	it('keeps the $type of a type name it holds by link, as object storage does', () => {

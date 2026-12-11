@@ -212,6 +212,10 @@ impl ArenaRead for CountedChunks<'_> {
         self.0.string_chunk(n)
     }
 
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
+        self.0.text_ref_chunk(n)
+    }
+
     fn parsed_chunk(&self, n: u32) -> bool {
         self.0.parsed_chunk(n)
     }

@@ -376,7 +376,7 @@
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "h",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -389,20 +389,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "h",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -415,20 +415,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "h",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -441,20 +441,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "h",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -467,20 +467,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "h",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -493,20 +493,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "h",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -519,13 +519,13 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
 		"observed": {
@@ -688,7 +688,7 @@
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "k",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -701,20 +701,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "k",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -727,20 +727,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "k",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -753,20 +753,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "k",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -779,20 +779,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "k",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -805,20 +805,20 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
 		"observed": {
 			"kind": "Identifier",
 			"kindIsRead": true,
 			"text": "k",
-			"span": "3..4",
+			"span": "none",
 			"leading": [],
 			"trailing": [],
 			"inner": [],
@@ -831,13 +831,13 @@
 			}
 		},
 		"identity": {
-			"twoPlacementsAreOneNode": true,
+			"twoPlacementsAreOneNode": false,
 			"equalSpellingFromAnotherReadIsOneNode": false,
-			"queryAddress": true,
-			"twoPlacementsShareAnAddress": true,
+			"queryAddress": false,
+			"twoPlacementsShareAnAddress": false,
 			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
 		"observed": {

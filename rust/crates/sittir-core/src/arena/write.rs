@@ -200,8 +200,10 @@ impl<T: Clone + HeapBytes> WriteCell<T> for TriviaText {
 
 /// The cell of an untouched node a coordinate names, with the edges whose
 /// neighbour the holder changed: its record itself when a read left it in
-/// the arena the sink writes, or, for a node with no record of its own
-/// that the coordinate names past the call, a link record naming it.
+/// the arena the sink writes; for a node with no record of its own that the
+/// coordinate names past the call, its leaf's `TextRef` when the placement
+/// observes no occurrence of it (`leaf_text_ref`), else a link record naming
+/// it.
 ///
 /// # Errors
 ///
@@ -211,7 +213,13 @@ pub fn coordinate_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, coord
     let kind = coord.kind.ok_or(ArenaError::Unwritable("a coordinate with no stamped kind"))?;
     let changed = coord.changed();
     match coord.name() {
-        Some(name) if name.site().is_some() => return CellWord::of(sink.writer.link(kind, name, coord.span)?, changed),
+        Some(name) if name.site().is_some() => {
+            let cell = match leaf_text_ref(sink, kind, name)? {
+                Some(text) => text,
+                None => sink.writer.link(kind, name, coord.span)?,
+            };
+            return CellWord::of(cell, changed);
+        }
         Some(name) if sink.writer.hold_read(Address(name.address()))? => return CellWord::of(Address(name.address()), changed),
         _ => {}
     }
@@ -220,6 +228,32 @@ pub fn coordinate_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, coord
         Linked::Record(_) => Err(ArenaError::Unwritable("a node of a tree in a built record: a built record names only nodes whose records outlive their tree")),
         Linked::Leaf(_) => Err(ArenaError::Unwritable("a parsed leaf in a built record, which a link record names and only a builder writes")),
     }
+}
+
+/// The `TextRef` the cell at the site `name` names in the record a read
+/// left, held once more for the built cell that names it in place of a
+/// link, when a placement of its leaf observes no occurrence of it: a
+/// `TextRef` of `kind`, at a site that is not the record's own node's,
+/// whose leaf holds no side; `None` otherwise, a holder no read left among
+/// them.
+///
+/// # Errors
+///
+/// What reading the holder's cell, its side record or the leaf's sides
+/// refuses.
+fn leaf_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: crate::types::NodeId) -> Result<Option<Address>, ArenaError> {
+    let chunks: &ArenaChunks = sink.writer.chunks_mut();
+    let holder = Address(name.address());
+    if !super::ArenaRead::read_entry(chunks, holder) {
+        return Ok(None);
+    }
+    let Some(text) = super::cell::site_text_ref(chunks, name)? else { return Ok(None) };
+    let own = super::side::SideFacts::at_site_at(chunks, super::borrowed::side_of(chunks, holder)?)?;
+    if super::ArenaRead::text_ref_at(chunks, text)?.kind() != kind || own.is_some_and(|site| name.site() == Some([site.word, site.item])) || sink.store.holds_sides(Place::Node(name), chunks)? {
+        return Ok(None);
+    }
+    sink.writer.chunks_mut().hold_text(text)?;
+    Ok(Some(text))
 }
 
 /// Whether a built leaf's layout holds nothing its cell and its site cannot
@@ -645,7 +679,7 @@ mod tests {
     }
 
     #[test]
-    fn a_built_record_links_a_node_named_by_its_site_and_refuses_a_node_of_a_tree() {
+    fn a_built_record_names_a_read_leaf_with_no_side_by_its_text_ref_and_refuses_a_node_of_a_tree() {
         let (mut chunks, store) = (chunks(), TriviaStore::default());
         let of_tree = Address::new(0, 1).expect("an address");
         let mut link = |coord: &NodeCoordinate| Ok(if coord.index == NodeIndex(5) { Linked::Record(of_tree) } else { Linked::Leaf("y".to_owned()) });
@@ -655,7 +689,8 @@ mod tests {
         let node = pair(None, SlotValue::Coord(moved(7).named(Some(name))), Vec::new());
         let cell = node.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut link)).expect("written");
         let (_, _, _, left, _) = pair_record(&chunks, cell);
-        assert!(matches!(left, Cell::ReadLeaf { kind: NAME, name: linked, span, changed: edges, .. } if linked == name && span == moved(7).span && edges == changed), "{left:?}");
+        let own = crate::arena::cell::site_text_ref(&chunks, name).expect("the read's cell").expect("a leaf's TextRef");
+        assert!(matches!(left, Cell::Leaf { kind: NAME, text, changed: edges } if text == own && edges == changed), "{left:?}");
         for refused in [pair(None, SlotValue::Coord(moved(5)), Vec::new()), pair(None, SlotValue::Coord(moved(7).named(Some(name))), vec![SlotValue::Coord(moved(6))])] {
             assert!(matches!(refused.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut link)), Err(ArenaError::Unwritable(_))));
         }

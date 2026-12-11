@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import rust from '../../rust/src/index.ts';
+import { arenaRefOf } from '../src/built-ref.ts';
+import { coordinateOf } from '../src/node-data.ts';
 import { nodeText } from '../src/utils.ts';
 import { functionItemOf, identifierOf } from './fixtures/function-item.mts';
 
@@ -34,14 +36,35 @@ describe('a TextRef held across holders', () => {
 	type Name = ReturnType<typeof identifierOf> | ReturnType<Engine['build']['identifier']>;
 	const holder = (rs: Engine, name: Name) => rs.build.functionItem({ name, parameters: rs.build.parameters(), body: rs.build.block() });
 
-	it("resolves a read's leaf placed under a built holder after the read's root's release, its link holding the read's holder until the holder's release", async () => {
+	const recordOf = (node: object): number => (coordinateOf(node) as { readonly $node: number }).$node;
+
+	it("resolves a read's leaf with no side placed under a built holder after the read's root's release, which frees the read's holder", async () => {
 		using rs = await arena();
 		const round = (): void => {
 			const root = rs.parse(`fn ${NAME}() {}\n`);
-			const built = holder(rs, identifierOf(functionItemOf(root)));
+			const read = functionItemOf(root);
+			const built = holder(rs, identifierOf(read));
 			rs.release(root);
 			expect(String(built)).toBe(`fn ${NAME}() {}`);
 			expect(nodeText(built.name())).toBe(NAME);
+			expect(() => arenaRefOf(built)!.arena.refuseReleased(recordOf(read))).toThrow('released');
+			rs.release(built);
+		};
+		round();
+		const released = memory(rs);
+		round();
+		expect(memory(rs)).toEqual(released);
+	});
+
+	it("keeps the link of a read's leaf with a side, which holds the read's holder until the built holder's release", async () => {
+		using rs = await arena();
+		const round = (): void => {
+			const root = rs.parse(`fn /* n */ ${NAME}() {}\n`);
+			const read = functionItemOf(root);
+			const built = holder(rs, identifierOf(read));
+			rs.release(root);
+			expect(String(built)).toBe(`fn /* n */ ${NAME}() {}`);
+			expect(() => arenaRefOf(built)!.arena.refuseReleased(recordOf(read))).not.toThrow();
 			rs.release(built);
 		};
 		round();

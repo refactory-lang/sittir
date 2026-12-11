@@ -725,6 +725,23 @@ impl<T: Clone> TriviaStore<T> {
         Ok(matches!(self.kept_of(place, side, list, arena)?.as_deref().and_then(<[CompactEntry]>::last), Some(&CompactEntry::Layout { kind: last }) if last == kind))
     }
 
+    /// Whether the leading or the trailing side of the node at `place` holds
+    /// an entry, read under `arena`.
+    ///
+    /// # Errors
+    ///
+    /// As `side`.
+    #[cfg(feature = "arena")]
+    pub fn holds_sides(&self, place: Place, arena: &dyn ArenaRead) -> Result<bool, ArenaError> {
+        let list = self.list_of_place(place, arena)?;
+        for side in [TriviaSide::Leading, TriviaSide::Trailing] {
+            if self.kept_of(place, side, list, arena)?.is_some_and(|kept| !kept.is_empty()) {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
     /// The sides writes gave the node at `place`, as its trivia, or `None`
     /// when no write gave it any, read under `arena`.
     ///

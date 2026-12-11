@@ -1283,7 +1283,7 @@ Whether a record is the root `parse` recorded for its source. `rootEdges` asks i
 
 ### `packages/common/src/built-arena.ts::Arena::linkRow`
 
-Writes the link record that lets a built record hold, untouched, a node a read left with no record of its own. The link names the node by its holder record and cell site, as the node's read coordinate does, and carries its kind and span for the render. `builtCell` writes one when a build takes such a node as a slot value.
+Writes the link record that lets a built record hold, untouched, a node a read left with no record of its own. The link names the node by its holder record and cell site, as the node's read coordinate does, and carries its kind and span for the render. `parsedCell` writes one when a build takes such a node as a slot value and the placement observes its occurrence: a side of it holds an entry, its site is its record's own node's, or its placed kind is not its `TextRef`'s. Every other such node is named by its `TextRef` (`leafTextRef`). The link holds its holder record, so the read's records stay while the built record does.
 
 ### `packages/common/src/built-arena.ts::Arena::named`
 
@@ -1530,6 +1530,10 @@ Claims `size` units for one entry. A shared entry goes in the open chunk while i
 ### `packages/common/src/built-arena.ts::Arena::run`
 
 Places a list's run: its length word, then one cell per item, held by the one list cell that names it. A run of `CellFormat.longRunWords` words or more takes a chunk of its own (`Chunks.alloc` with `own`). Rebuilding a list writes a whole new run while the items it names live on, so a long run sharing a chunk with them would keep that chunk, and every superseded run in it, until each of them was rebuilt. Native's writer applies the same rule to the runs it builds (`BuiltWriter::run`). A read's runs stay in its read chunks.
+
+### `packages/common/src/built-arena.ts::Arena::leafTextRef`
+
+Lets a built record name a read's leaf by the leaf's own `TextRef`, the one its holder's cell names, in place of a link record. That holds only where the placement observes no occurrence of the leaf: the `TextRef`'s kind is the placed kind, the site is not the record's own node's (whose sides are the record's own), and neither the leaf's leading nor its trailing side holds an entry, whether the read gave it or a write did (`readSide`). It then takes one count of the `TextRef` chunk for the built cell, as any built cell naming a `TextRef` does, so the built record keeps the leaf's text and the source entry it lies in, and nothing keeps the read's holder record. Otherwise it answers `undefined`, and `parsedCell` writes a link (`linkRow`). The placed leaf is a built leaf from then on: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address and coordinate span are a built leaf's. Native's record writer applies the same test (`arena::write::coordinate_cell`, `TriviaStore::holds_sides`).
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 

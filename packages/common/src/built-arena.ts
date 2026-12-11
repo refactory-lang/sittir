@@ -1124,6 +1124,17 @@ export class Arena {
 		return site !== undefined && site[0] === word && site[1] === item;
 	}
 
+	/** The TextRef the cell at `site` of the read's record at `holder` names, with one count for the built cell that names it in place of a link, when a placement of its leaf observes no occurrence of it: a TextRef of `kind`, at a site that is not the record's own node's, whose leaf holds no side; `undefined` otherwise. */
+	leafTextRef(holder: number, site: CellSite, kind: number): number | undefined {
+		const [word, item] = site;
+		const cell = this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), word), item);
+		if (cell?.form !== 'leaf' || cell.kind !== kind || this.namesOwnNode(holder, word, item)) return undefined;
+		const key = coordinateIndex({ $node: holder, $site: site } as unknown as NodeCoordinate, this.format.nodeId);
+		if (TRIVIA_SIDE_NAMES.some((side) => (this.readSide(key, side)?.length ?? 0) !== 0)) return undefined;
+		this.holdText(cell.text);
+		return cell.text;
+	}
+
 	/** The link record naming the node a read left in the cell at `site` of its record at `holder` (no site for the content sharing the record's own row), a node of `kind` with no record of its own, spanning `span`, with one count for the cell that names it. */
 	linkRow(kind: number, holder: number, site: CellSite | undefined, span: { readonly start: number; readonly end: number }): number {
 		const words = [this.header(kind, this.format.linkFlag), holder, packedSite(site, this.format.nodeId), span.start, span.end];
@@ -2212,8 +2223,9 @@ export function storeFlag(data: WritableWords, at: number, mask: number): void {
 }
 
 /**
- * The cell of a slot holding the untouched parsed node `value`: its link record, which names its tree, its row and
- * span, and its record there when it has one. The arena holds the tree from then on.
+ * The cell of a slot holding the untouched parsed node `value`: its record when it has one of its kind; else its
+ * leaf's TextRef when the placement observes no occurrence of it (`Arena.leafTextRef`); else its link record, which
+ * names its holder, its site and its span, and holds its holder.
  *
  * @throws For a node no read produced, or one read through an engine that does not read trees as records.
  */
@@ -2227,7 +2239,9 @@ function parsedCell(arena: Arena, value: object): number {
 			arena.hold(named.$node);
 			return builtCell(named.$node);
 		}
-		return builtCell(arena.linkRow(typeof kind === 'number' ? kind : named.$type!, named.$node, named.$site, coordinate.$span));
+		const placed = typeof kind === 'number' ? kind : named.$type!;
+		const text = named.$site === undefined ? undefined : arena.leafTextRef(named.$node, named.$site, placed);
+		return builtCell(text ?? arena.linkRow(placed, named.$node, named.$site, coordinate.$span));
 	}
 	throw new Error(`a built record holds only nodes its own engine built or parsed, not ${foreignValue(value)}`);
 }
