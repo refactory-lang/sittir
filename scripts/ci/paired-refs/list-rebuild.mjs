@@ -1,9 +1,11 @@
 // One parsed rust file's list rebuilt item by item with `$with`, the previous
 // root released at each step: the memory the rebuilds leave behind, read after
-// forced GCs. `flat` rebuilds one function of the root's list; `nested`
-// rebuilds one function inside one function's body, so each step writes the
-// body's list and the root's. A fixed sequence picks the items, so every
-// version rebuilds the same ones in the same order. The step counts are far
+// forced GCs. `flat` renames one function of the root's list; `nested` renames
+// one function inside one function's body, so each step writes the body's list
+// and the root's. A fixed sequence picks the items, so every version rebuilds
+// the same ones in the same order, and each rebuild names its item after its
+// step, so the names left at the end say which rebuild reached each item last:
+// a run in which a rebuild did not take effect throws. The step counts are far
 // enough to separate a list's run kept in a shared chunk from one freed with
 // its holder, not to the level either settles at. The paired runner's rebuilt
 // kinds run it.
@@ -20,23 +22,31 @@ const sequence = (seed) => {
   };
 };
 
-const renamed = (node) => node.$with.name(node.name());
+const textOf = (name) => (typeof name === 'string' ? name : name.$text());
 
 const SHAPES = {
   flat: {
     items: 1000,
     steps: 8000,
-    item: (i) => `fn f${i}() { ${i} }\n`,
-    rebuild: (item) => renamed(item)
+    source: (i) => `fn f${i}() { ${i} }\n`,
+    names: (i) => [`f${i}`],
+    namesOf: (item) => [textOf(item.name())],
+    rebuild: (item, i, step, _next, names) => {
+      names[0] = `f${i}_${step}`;
+      return item.$with.name(names[0]);
+    }
   },
   nested: {
     items: 3000,
     steps: 6000,
-    item: (i) => `fn f${i}() {${Array.from({ length: INNER }, (_, at) => ` fn g${at}() {}`).join('')} }\n`,
-    rebuild: (item, next) => {
+    source: (i) => `fn f${i}() {${Array.from({ length: INNER }, (_, at) => ` fn g${at}() {}`).join('')} }\n`,
+    names: () => Array.from({ length: INNER }, (_, at) => `g${at}`),
+    namesOf: (item) => [...item.body().statements()].map((inner) => textOf(inner.name())),
+    rebuild: (item, _i, step, next, names) => {
       const inner = [...item.body().statements()];
       const within = next(INNER);
-      inner[within] = renamed(inner[within]);
+      names[within] = `g${within}_${step}`;
+      inner[within] = inner[within].$with.name(names[within]);
       return item.$with.body(item.body().$with.statements(...inner));
     }
   }
@@ -44,10 +54,10 @@ const SHAPES = {
 
 /** `shape`'s list rebuilt in `engine`: the process and arena memory the rebuilds added, and the last root's render. `release` releases that root. */
 export async function rebuiltList(engine, shape) {
-  const { items, steps, item, rebuild } = SHAPES[shape];
-  const source = Array.from({ length: items }, (_, i) => item(i)).join('');
+  const { items, steps, source, names, namesOf, rebuild } = SHAPES[shape];
+  const expected = Array.from({ length: items }, (_, i) => names(i));
   const next = sequence(1);
-  let root = engine.parse(source);
+  let root = engine.parse(Array.from({ length: items }, (_, i) => source(i)).join(''));
   root.statements();
   await settle();
   const baseline = process.memoryUsage();
@@ -56,18 +66,24 @@ export async function rebuiltList(engine, shape) {
     const previous = root;
     const list = [...previous.statements()];
     const at = next(list.length);
-    list[at] = rebuild(list[at], next);
+    list[at] = rebuild(list[at], at, step, next, expected[at]);
     root = previous.$with.statements(...list);
     engine.release(previous);
   }
   await settle();
   const after = process.memoryUsage();
   const arena = engine.diagnostics?.arenaMemory?.();
+  const list = [...root.statements()];
+  if (list.length !== items) throw new Error(`${shape}: the root holds ${list.length} of ${items} items`);
+  list.forEach((item, i) => {
+    const held = namesOf(item).join(' ');
+    if (held !== expected[i].join(' ')) throw new Error(`${shape}: item ${i} holds ${held}, not the names its rebuilds left, ${expected[i].join(' ')}`);
+  });
   const rendered = engine.render(root);
   const sha256 = createHash('sha256').update(rendered.toString()).digest('hex');
   rendered[Symbol.dispose]?.();
   return {
-    items: root.statements().length,
+    items,
     steps,
     sha256,
     delta: Object.fromEntries(Object.keys(after).map((key) => [key, after[key] - baseline[key]])),
