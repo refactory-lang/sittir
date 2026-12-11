@@ -1281,6 +1281,7 @@ export interface NodeSurface extends SurfaceFacts {
 export interface RecordFacts {
 	readonly bareAccepts: ReadonlySet<string> | undefined;
 	readonly textLeavesThrough: readonly string[];
+	readonly interiorPart: string | undefined;
 }
 
 export abstract class SurfacedNode {
@@ -1315,6 +1316,10 @@ export abstract class SurfacedNode {
 
 	get textLeavesThrough(): readonly string[] {
 		return this.recorded().textLeavesThrough;
+	}
+
+	get interiorPart(): string | undefined {
+		return this.recorded().interiorPart;
 	}
 
 	get builderPath(): readonly string[] | undefined {

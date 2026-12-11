@@ -26,4 +26,8 @@ describe("the record's facts, on the compiled python model", () => {
 		const lists = [...python.nodeMap.nodes.values()].filter((node): node is AssembledList => node.modelType === 'list');
 		expect(lists.map((list) => list.defaultDelimiter)).toContain('Delimiter.None');
 	});
+
+	it('holds the one interior part of a compound on the node', () => {
+		expect([...python.nodeMap.nodes.values()].some((node) => node.interiorPart !== undefined)).toBe(true);
+	});
 });

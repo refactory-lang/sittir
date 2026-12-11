@@ -1,6 +1,7 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
-import type { AssembledNode, AssembledNonterminal, PassFacts } from './node-map.ts';
+import { isAuthoredCompound, type AssembledNode, type AssembledNonterminal, type PassFacts } from './node-map.ts';
+import { interiorOf } from './interior.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
@@ -56,5 +57,12 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words]))
 	});
 	const bareAccepts = bareAcceptClosure(nodeMap, kindEntries);
-	for (const [kind, node] of nodeMap.nodes) node.stampRecordFacts({ bareAccepts: bareAccepts.get(kind), textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap) });
+	for (const [kind, node] of nodeMap.nodes) {
+		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
+		node.stampRecordFacts({
+			bareAccepts: bareAccepts.get(kind),
+			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
+			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined
+		});
+	}
 }

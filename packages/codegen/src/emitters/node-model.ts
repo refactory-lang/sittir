@@ -31,7 +31,6 @@ import { printRecordLines } from '../util/record-lines.ts';
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
 import { collectKindEntries, findKindEntry } from '../compiler/model/kind-discriminant.ts';
-import { interiorOf } from '../compiler/model/interior.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import type { ModelSlot } from '../bindings/facts.ts';
 import type { FactoryShape, FactorySlotMeta } from '../compiler/model/factory-map.ts';
@@ -403,8 +402,7 @@ function serializeCompoundNode(
 	if (Object.keys(node.spelledFields).length > 0) out.spelledFields = node.spelledFields;
 	const preference = delimiterPreferenceOf(node);
 	if (preference !== undefined) out.preference = { name: preference.facet.propertyName, slot: preference.facet.name, open: preference.open.name, default: preference.facet.optionDefaultArm! };
-	const parts = interiorOf(node)?.slots ?? [];
-	if (parts.length === 1 && parts[0]!.flag !== true) out.interiorPart = parts[0]!.name;
+	if (node.interiorPart !== undefined) out.interiorPart = node.interiorPart;
 	return out;
 }
 

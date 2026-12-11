@@ -7925,7 +7925,7 @@ The kinds a list admits at its content slot: the slot's own kinds and, when ther
 
 ### `packages/codegen/src/compiler/model/node-map.ts::RecordFacts`
 
-The record's facts the surface pass writes on a node, apart from its surface. `bareAccepts`: the kind names the kind's `from` takes bare, undefined when its `from` takes no bare input (an empty set is a kind that takes one and names none). `textLeavesThrough`: the leaf kinds a text reaches through a transparent envelope, empty for every other kind.
+The record's facts the surface pass writes on a node, apart from its surface. `bareAccepts`: the kind names the kind's `from` takes bare, undefined when its `from` takes no bare input (an empty set is a kind that takes one and names none). `textLeavesThrough`: the leaf kinds a text reaches through a transparent envelope, empty for every other kind. `interiorPart`: the name of a compound's one interior part when it has exactly one and that part is not a flag.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampRecordFacts`
 
@@ -7948,3 +7948,31 @@ built without a delimiter leaves `_delimiter` unset, and the render takes the
 default from the options table, the one channel for preference defaults. The
 node model records it for tools that compare a list's delimiter with its
 default.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampSurface`
+
+Writes a node's surface once. A second write throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::builderPath`
+
+The path from `ir` to the builder for this kind, undefined when no builder exists. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::builderPathAlternates`
+
+Every other `ir` path that builds this kind, present only when there is one. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::exported`
+
+Whether the `ir` plan exports the kind. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::bareAccepts`
+
+The kind names the kind's `from` takes bare, or undefined (`RecordFacts`). Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::textLeavesThrough`
+
+The leaf kinds a text reaches through this envelope (`RecordFacts`). Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::interiorPart`
+
+The one interior part's name, or undefined (`RecordFacts`). Throws before the surface pass.
