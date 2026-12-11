@@ -690,7 +690,6 @@ export const vocabularyAliases = Object.freeze([
 	['declaration.member.type_alias', 'declaration.type.type_alias', 'AssociatedTypes'],
 	['declaration.parameter.identifier', 'identifier', 'PythonDeclarations'],
 	['declaration.parameter.rest', 'pattern.rest', 'PythonDeclarations'],
-	['declaration.parameter.tuple', 'pattern.tuple', 'PythonDeclarations'],
 	['expression.block', 'statement.block', 'RustExpressions'],
 	['expression.break', 'statement.break', 'RustExpressions'],
 	['expression.continue', 'statement.continue', 'RustExpressions'],

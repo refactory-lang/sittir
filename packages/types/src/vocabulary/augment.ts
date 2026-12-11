@@ -2108,6 +2108,7 @@ declare module './declaration.ts' {
 			readonly type?: gate.In<G, features.TypeAnnotations, typeAnnotations.Declaration.Parameter<G, K>['type']>;
 		}
 		namespace Parameter {
+			type AnyWithPattern<G extends GrammarMap> = pythonDeclarations.Declaration.Parameter.AnyWithPattern<G>;
 			interface Constant<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.constant'> = 'declaration.parameter.constant'
@@ -2147,7 +2148,6 @@ declare module './declaration.ts' {
 				>;
 			}
 			type Rest<G extends GrammarMap> = gate.In<G, features.PythonDeclarations, V.Pattern.Rest.Any<G>>;
-			type Tuple<G extends GrammarMap> = gate.In<G, features.PythonDeclarations, V.Pattern.Tuple.Any<G>>;
 			interface Variadic<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.variadic'> = 'declaration.parameter.variadic'
@@ -2167,7 +2167,6 @@ declare module './declaration.ts' {
 				| V.Declaration.Parameter.Public<G>
 				| V.Declaration.Parameter.Receiver<G>
 				| V.Declaration.Parameter.Rest<G>
-				| V.Declaration.Parameter.Tuple<G>
 				| V.Declaration.Parameter.Variadic<G>;
 		}
 		namespace Type {
@@ -3046,7 +3045,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Parameter.Public<G>
 			| V.Declaration.Parameter.Receiver<G>
 			| V.Declaration.Parameter.Rest<G>
-			| V.Declaration.Parameter.Tuple<G>
 			| V.Declaration.Parameter.Variadic<G>
 			| V.Declaration.Type.Class<G>
 			| V.Declaration.Type.Class.Record<G>

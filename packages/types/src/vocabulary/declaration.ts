@@ -25,7 +25,7 @@ export namespace Declaration {
 		// claimed by prt
 		readonly $path: K;
 		readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithType<G> | V.Clause.Bounds.Removed<G> | string>[];
+		readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithPattern<G> | V.Declaration.Parameter.AnyWithType<G> | V.Clause.Bounds.Removed<G> | string>[];
 		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 	}
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> extends SubKindOf<V.Declaration<G, K>> {

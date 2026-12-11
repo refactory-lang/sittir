@@ -203,30 +203,7 @@ export namespace Expression {
 		readonly $path: K;
 		readonly body?: Slot<G, K, 'body', V.Expression.Any<G> | string>;
 		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-		readonly parameters?:
-			Slot<
-			G,
-			K,
-			'parameters',
-			| V.Identifier.Any<G>
-			| V.Pattern.Any<G>
-			| V.Declaration.Parameter<G>
-			| V.Declaration.Parameter.Private<G>
-			| V.Declaration.Parameter.Protected<G>
-			| V.Declaration.Parameter.Public<G>
-			| V.Declaration.Parameter.Receiver<G>
-		> | Slot<
-			G,
-			K,
-			'parameters',
-			| V.Identifier.Any<G>
-			| V.Pattern.Any<G>
-			| V.Declaration.Parameter<G>
-			| V.Declaration.Parameter.Private<G>
-			| V.Declaration.Parameter.Protected<G>
-			| V.Declaration.Parameter.Public<G>
-			| V.Declaration.Parameter.Receiver<G>
-		>[];
+		readonly parameters?: Slot<G, K, 'parameters', V.Identifier.Any<G> | V.Declaration.Parameter.AnyWithPattern<G>> | Slot<G, K, 'parameters', V.Identifier.Any<G> | V.Declaration.Parameter.AnyWithPattern<G>>[];
 	}
 	export interface Member<G extends GrammarMap, K extends Under<'expression.member'> = 'expression.member'> extends SubKindOf<V.Expression<G, K>> {
 		// claimed by prt

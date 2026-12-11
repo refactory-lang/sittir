@@ -32,8 +32,6 @@ export interface PortableIds {
 		| TSKindId.AssignmentEq
 		| TSKindId.AssignmentType
 		| TSKindId.AssignmentTyped
-		| TSKindId.CasePatternList
-		| TSKindId.CaseTuplePattern
 		| TSKindId.ClassDefinition
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.DefaultParameter
@@ -44,10 +42,8 @@ export interface PortableIds {
 		| TSKindId.RestPattern
 		| TSKindId.MemberType
 		| TSKindId.MethodDeclaration
-		| TSKindId.BareTuplePattern
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList
-		| TSKindId.TuplePattern
 		| TSKindId.TypeAliasStatement
 		| TSKindId.TypeParamParamSpec
 		| TSKindId.TypeParamTypeVar
@@ -73,18 +69,14 @@ export interface PortableIds {
 	'declaration.member.property.setter': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
-		| TSKindId.CasePatternList
-		| TSKindId.CaseTuplePattern
 		| TSKindId.DefaultParameter
 		| TSKindId.MapRestPattern
 		| TSKindId.DottedName
 		| TSKindId.Identifier
 		| TSKindId.RestPattern
 		| TSKindId.MemberType
-		| TSKindId.BareTuplePattern
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList
-		| TSKindId.TuplePattern
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
 	'declaration.parameter.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
@@ -93,11 +85,6 @@ export interface PortableIds {
 		| TSKindId.RestPattern
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList;
-	'declaration.parameter.tuple':
-		| TSKindId.CasePatternList
-		| TSKindId.CaseTuplePattern
-		| TSKindId.BareTuplePattern
-		| TSKindId.TuplePattern;
 	'declaration.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.type.class': TSKindId.ClassDefinition;
 	'declaration.type.type_alias': TSKindId.TypeAliasStatement;
@@ -597,8 +584,6 @@ export interface PortableIds {
 		| TSKindId.BooleanOperator
 		| TSKindId.BreakStatement
 		| TSKindId.Call
-		| TSKindId.CasePatternList
-		| TSKindId.CaseTuplePattern
 		| TSKindId.ClassDefinition
 		| TSKindId.ComparisonOperator
 		| TSKindId.ConcatenatedString
@@ -665,7 +650,6 @@ export interface PortableIds {
 		| TSKindId.NotOperator
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.PassStatement
-		| TSKindId.BareTuplePattern
 		| TSKindId.PrintStatementChevron
 		| TSKindId.PrintStatementPlain
 		| TSKindId.RaiseStatement
@@ -686,7 +670,6 @@ export interface PortableIds {
 		| TSKindId.True
 		| TSKindId.TryStatement
 		| TSKindId.Tuple
-		| TSKindId.TuplePattern
 		| TSKindId.TypeAliasStatement
 		| TSKindId.TypeConversion
 		| TSKindId.TypeParamParamSpec
@@ -706,8 +689,6 @@ export interface PortableIds {
 		| TSKindId.AssignmentEq
 		| TSKindId.AssignmentType
 		| TSKindId.AssignmentTyped
-		| TSKindId.CasePatternList
-		| TSKindId.CaseTuplePattern
 		| TSKindId.ClassDefinition
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.DefaultParameter
@@ -718,10 +699,8 @@ export interface PortableIds {
 		| TSKindId.RestPattern
 		| TSKindId.MemberType
 		| TSKindId.MethodDeclaration
-		| TSKindId.BareTuplePattern
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList
-		| TSKindId.TuplePattern
 		| TSKindId.TypeAliasStatement
 		| TSKindId.TypeParamParamSpec
 		| TSKindId.TypeParamTypeVar
@@ -864,7 +843,6 @@ export interface PortableTexts {
 	'declaration.parameter': never;
 	'declaration.parameter.identifier': never;
 	'declaration.parameter.rest': never;
-	'declaration.parameter.tuple': never;
 	'declaration.type': never;
 	'declaration.type.class': never;
 	'declaration.type.type_alias': never;
@@ -1144,11 +1122,9 @@ export interface PortableKindsAt {
 		readonly $path: 'declaration.parameter';
 		readonly identifier: PortableKindsAt['declaration.parameter.identifier'];
 		readonly rest: PortableKindsAt['declaration.parameter.rest'];
-		readonly tuple: PortableKindsAt['declaration.parameter.tuple'];
 	};
 	'declaration.parameter.identifier': { readonly $namespace: 'declaration.parameter.identifier' };
 	'declaration.parameter.rest': { readonly $namespace: 'declaration.parameter.rest' };
-	'declaration.parameter.tuple': { readonly $namespace: 'declaration.parameter.tuple' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
 		readonly class: PortableKindsAt['declaration.type.class'];
@@ -1818,7 +1794,6 @@ export interface PortableIsAt {
 	> & {
 		readonly identifier: PortableIsAt['declaration.parameter.identifier'];
 		readonly rest: PortableIsAt['declaration.parameter.rest'];
-		readonly tuple: PortableIsAt['declaration.parameter.tuple'];
 	};
 	'declaration.parameter.identifier': PortableGuard<
 		PortableIds['declaration.parameter.identifier'],
@@ -1831,12 +1806,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.parameter.rest']
-	> & {};
-	'declaration.parameter.tuple': PortableGuard<
-		PortableIds['declaration.parameter.tuple'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.parameter.tuple']
 	> & {};
 	'declaration.type': PortableGuard<
 		PortableIds['declaration.type'],
@@ -3266,8 +3235,6 @@ const table: PortableTable = {
 				TSKindId.AssignmentEq,
 				TSKindId.AssignmentType,
 				TSKindId.AssignmentTyped,
-				TSKindId.CasePatternList,
-				TSKindId.CaseTuplePattern,
 				TSKindId.ClassDefinition,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.DefaultParameter,
@@ -3278,10 +3245,8 @@ const table: PortableTable = {
 				TSKindId.RestPattern,
 				TSKindId.MemberType,
 				TSKindId.MethodDeclaration,
-				TSKindId.BareTuplePattern,
 				TSKindId.SplatPatternDictionary,
 				TSKindId.SplatPatternList,
-				TSKindId.TuplePattern,
 				TSKindId.TypeAliasStatement,
 				TSKindId.TypeParamParamSpec,
 				TSKindId.TypeParamTypeVar,
@@ -3290,7 +3255,7 @@ const table: PortableTable = {
 				TSKindId.TypedParameter
 			],
 			exact: true,
-			targets: ['declaration.constant', 'declaration.type', 'identifier', 'pattern.rest', 'pattern.tuple']
+			targets: ['declaration.constant', 'declaration.type', 'identifier', 'pattern.rest']
 		},
 		'declaration.constant': {
 			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
@@ -3331,23 +3296,19 @@ const table: PortableTable = {
 		},
 		'declaration.parameter': {
 			ids: [
-				TSKindId.CasePatternList,
-				TSKindId.CaseTuplePattern,
 				TSKindId.DefaultParameter,
 				TSKindId.MapRestPattern,
 				TSKindId.DottedName,
 				TSKindId.Identifier,
 				TSKindId.RestPattern,
 				TSKindId.MemberType,
-				TSKindId.BareTuplePattern,
 				TSKindId.SplatPatternDictionary,
 				TSKindId.SplatPatternList,
-				TSKindId.TuplePattern,
 				TSKindId.TypedDefaultParameter,
 				TSKindId.TypedParameter
 			],
 			exact: true,
-			targets: ['identifier', 'pattern.rest', 'pattern.tuple']
+			targets: ['identifier', 'pattern.rest']
 		},
 		'declaration.parameter.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
@@ -3358,11 +3319,6 @@ const table: PortableTable = {
 			ids: [TSKindId.MapRestPattern, TSKindId.RestPattern, TSKindId.SplatPatternDictionary, TSKindId.SplatPatternList],
 			exact: true,
 			targets: ['pattern.rest']
-		},
-		'declaration.parameter.tuple': {
-			ids: [TSKindId.CasePatternList, TSKindId.CaseTuplePattern, TSKindId.BareTuplePattern, TSKindId.TuplePattern],
-			exact: true,
-			targets: ['pattern.tuple']
 		},
 		'declaration.type': { ids: [TSKindId.ClassDefinition, TSKindId.TypeAliasStatement], exact: true },
 		'declaration.type.class': { ids: [TSKindId.ClassDefinition], exact: true },
@@ -3947,8 +3903,6 @@ const table: PortableTable = {
 				TSKindId.BooleanOperator,
 				TSKindId.BreakStatement,
 				TSKindId.Call,
-				TSKindId.CasePatternList,
-				TSKindId.CaseTuplePattern,
 				TSKindId.ClassDefinition,
 				TSKindId.ComparisonOperator,
 				TSKindId.ConcatenatedString,
@@ -4015,7 +3969,6 @@ const table: PortableTable = {
 				TSKindId.NotOperator,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.PassStatement,
-				TSKindId.BareTuplePattern,
 				TSKindId.PrintStatementChevron,
 				TSKindId.PrintStatementPlain,
 				TSKindId.RaiseStatement,
@@ -4036,7 +3989,6 @@ const table: PortableTable = {
 				TSKindId.True,
 				TSKindId.TryStatement,
 				TSKindId.Tuple,
-				TSKindId.TuplePattern,
 				TSKindId.TypeAliasStatement,
 				TSKindId.TypeConversion,
 				TSKindId.TypeParamParamSpec,
@@ -4057,8 +4009,7 @@ const table: PortableTable = {
 				'expression',
 				'identifier',
 				'literal',
-				'pattern.rest',
-				'pattern.tuple'
+				'pattern.rest'
 			]
 		},
 		'statement.assert': { ids: [TSKindId.AssertStatement], exact: true },
@@ -4073,8 +4024,6 @@ const table: PortableTable = {
 				TSKindId.AssignmentEq,
 				TSKindId.AssignmentType,
 				TSKindId.AssignmentTyped,
-				TSKindId.CasePatternList,
-				TSKindId.CaseTuplePattern,
 				TSKindId.ClassDefinition,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.DefaultParameter,
@@ -4085,10 +4034,8 @@ const table: PortableTable = {
 				TSKindId.RestPattern,
 				TSKindId.MemberType,
 				TSKindId.MethodDeclaration,
-				TSKindId.BareTuplePattern,
 				TSKindId.SplatPatternDictionary,
 				TSKindId.SplatPatternList,
-				TSKindId.TuplePattern,
 				TSKindId.TypeAliasStatement,
 				TSKindId.TypeParamParamSpec,
 				TSKindId.TypeParamTypeVar,
@@ -4097,14 +4044,7 @@ const table: PortableTable = {
 				TSKindId.TypedParameter
 			],
 			exact: true,
-			targets: [
-				'declaration',
-				'declaration.constant',
-				'declaration.type',
-				'identifier',
-				'pattern.rest',
-				'pattern.tuple'
-			]
+			targets: ['declaration', 'declaration.constant', 'declaration.type', 'identifier', 'pattern.rest']
 		},
 		'statement.delete': { ids: [TSKindId.DeleteStatement], exact: true },
 		'statement.empty': { ids: [TSKindId.PassStatement], exact: true },

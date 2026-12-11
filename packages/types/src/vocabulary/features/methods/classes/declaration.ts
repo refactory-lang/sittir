@@ -16,21 +16,7 @@ export namespace Declaration {
 		export interface Constructor<G extends GrammarMap, K extends Under<'declaration.member.constructor'> = 'declaration.member.constructor'> extends SubKindOf<V.Declaration<G, K>> {
 			// claimed by pt
 			readonly $path: K;
-			readonly parameters: Slot<
-				G,
-				K,
-				'parameters',
-				| V.Declaration.Parameter<G>
-				| V.Declaration.Parameter.Private<G>
-				| V.Declaration.Parameter.Protected<G>
-				| V.Declaration.Parameter.Public<G>
-				| V.Declaration.Parameter.Receiver<G>
-				| V.Identifier.Any<G>
-				| V.Pattern.Rest<G>
-				| V.Pattern.Rest.Map<G>
-				| V.Pattern.Tuple<G>
-				| string
-			>[];
+			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithPattern<G> | V.Identifier.Any<G> | string>[];
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 		}
 		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> {
