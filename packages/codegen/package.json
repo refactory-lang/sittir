@@ -1,6 +1,7 @@
 {
 	"name": "@sittir/codegen",
 	"version": "0.1.0",
+	"private": true,
 	"description": "Generate typed IR builders from tree-sitter grammars",
 	"keywords": [
 		"ast",

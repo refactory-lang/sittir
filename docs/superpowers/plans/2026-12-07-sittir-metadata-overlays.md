@@ -29,7 +29,7 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 - Phase 4 is Tasks 10–11.
 - Phase 5, the bindings compiler, is Task 12: done.
 - Phase 6, render seams and preferences, is Task 13: a sizing, done 2026-12-10 on a clean annotations check.
-- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17. It was measured at `70489f2d3` (census §9). On design's review (2026-12-10), §4's last pass stays at compile's end, and the two stamps that landed after compile move into compile as Task 14b, before Task 15.
+- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17. It was measured at `70489f2d3` (census §9). On design's review (2026-12-10), §4's last pass stays at compile's end, and the two stamps that landed after compile move into compile as Task 14b, before Task 15. Tasks 18–19 are replaced by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`, Tasks 6–10), which follows the model package spec (the user, 2026-12-11); Phase 7 here ends at Task 17.
 
 ## Global Constraints
 
@@ -37,7 +37,7 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 - Phases 1, 3, 5 and 6: `pnpm run regen:all --force` leaves `git status --short -- packages/*/src packages/*/.sittir rust/crates` empty.
 - Phase 2: the same, except each grammar's `.sittir/src/grammar.json`, whose diff only moves `fieldSource`, `symbolSource` and `aliasSource` from `metadata` into `annotations`. `parser.c` is byte-identical.
 - Phase 4: the generated diff only moves declarations between files (Task 11's check).
-- Phase 7: Tasks 15–17 and 19 hold the Phase 1 gate; Task 18's generated diff holds only each grammar's `.sittir/node-model.json5`.
+- Phase 7: Tasks 15–17 hold the Phase 1 gate. The record's generated diff is the model package plan's to bound.
 - No generated file is hand-edited. Regen runs after the last codegen edit of a task.
 - Hand-written source under `packages/codegen/src/` carries no explanatory comments. Every exported declaration a task adds, moves or renames gets its glossary entry in the same commit, through `mcp__infigraph__doc_entry`. `emitters/surface/` files go in a new `docs/glossary/emitters-surface.md`.
 - A test that pins a moved internal is updated to the new place. Under the refactor invariant, the gates are the byte-identical regen and `validate history`, not internal tests.
@@ -718,6 +718,8 @@ The two stamps that today land after compile move into compile, so every fact th
 
 ### Task 18: One serializer
 
+**Replaced** by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`), where the record is the node model's declared shapes written out, with no exclusions list. Nobody executes this task; its text stays as the record of what Part 2 replaces.
+
 **Files:**
 - Modify: `emitters/node-model.ts`.
   - One serializer writes the map, each node, each slot and each value: every own field, and every getter that takes no argument.
@@ -746,6 +748,8 @@ The two stamps that today land after compile move into compile, so every fact th
   ```
 
 ### Task 19: The tools read the record's facts
+
+**Replaced** by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`, Task 9). Nobody executes this task.
 
 **Files:**
 - Modify: `tools/src/validate/common.ts`. `parseNodeModel`'s rebuilt facts (`flagTokens`, `delimiterFacets`, `slotDefaults`, `relaxes`, `factorySlots`, `isLeafKind`; census §4, item 1) read the record's fields. `factorySlotMetaOf` reads the slot's facts.

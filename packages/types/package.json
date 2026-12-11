@@ -37,6 +37,10 @@
 			".": {
 				"types": "./dist/index.d.ts",
 				"import": "./dist/index.js"
+			},
+			"./vocabulary": {
+				"types": "./dist/vocabulary/index.d.ts",
+				"import": "./dist/vocabulary/index.js"
 			}
 		}
 	},
@@ -44,7 +48,7 @@
 		"node": ">=24.12.0"
 	},
 	"scripts": {
-		"build": "tsrs --build tsconfig.build.json && tsdown",
+		"build": "tsrs --build tsconfig.build.json && tsdown && node -e \"fs.cpSync('build/vocabulary', 'dist/vocabulary', { recursive: true })\"",
 		"clean": "rm -rf build dist tsconfig.build.tsbuildinfo tsconfig.tsbuildinfo",
 		"dev": "tsrs --build tsconfig.build.json --watch",
 		"type-check": "tsrs --noEmit"
