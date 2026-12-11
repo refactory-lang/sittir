@@ -8,7 +8,7 @@ import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { SeqRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 const slotRule: SeqRule<'link'> = {
 	type: SEQ,

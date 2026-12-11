@@ -13,7 +13,7 @@ describe.each([
 		async () => {
 			const nodeMap = await loader('typescript');
 			const { AbstractAssembledCompound, storageNodeOf } = await load('modelNodeMap');
-			const { registeredSlots } = await load('emittersShared');
+			const { registeredSlots } = await load('modelShared');
 			const node = storageNodeOf(nodeMap.nodes.get('expression_statement'));
 			if (!(node instanceof AbstractAssembledCompound)) throw new Error('Expected expression_statement compound');
 
@@ -29,7 +29,7 @@ describe.each([
 		async () => {
 			const nodeMap = await loader('rust');
 			const { suppliesNoContent } = await load('modelNodeMap');
-			const { classifyFactoryShape } = await load('emittersShared');
+			const { classifyFactoryShape } = await load('modelShared');
 			const shapeOf = (kind: string) => {
 				const node = nodeMap.nodes.get(kind);
 				if (node === undefined) throw new Error(`Expected ${kind}`);

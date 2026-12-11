@@ -16,10 +16,11 @@ import { predictedSymbolSourceOf } from '../../dsl/symbol-table.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { builtTypeSurfaceOf } from '../factories.ts';
-import { collectPolymorphWires, seatedRowsOf } from '../overlays/polymorphs.ts';
+import { seatedRowsOf } from '../overlays/polymorphs.ts';
+import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { listRestParamType } from '../shared.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampConfigFacts, storageNodeOf } from '../../compiler/model/node-map.ts';
 
 // ---------------------------------------------------------------------------

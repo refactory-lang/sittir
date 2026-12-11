@@ -1,6 +1,5 @@
-import type { NodeMap } from '../../compiler/types.ts';
-import { storageNodeOf, AssembledEnvelope, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
-import { irSurfaceOf } from './surface.ts';
+import type { NodeMap } from '../types.ts';
+import { storageNodeOf, AssembledEnvelope, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 
 export function splicedEnvelopesOf(nodeMap: NodeMap, exported: ReadonlySet<string>): ReadonlyMap<AssembledNonterminal, string> {
 	const spliced = new Map<AssembledNonterminal, string>();
@@ -14,7 +13,7 @@ export function splicedEnvelopesOf(nodeMap: NodeMap, exported: ReadonlySet<strin
 }
 
 export function splicedEnvelopeOf(slot: AssembledNonterminal, nodeMap: NodeMap): AssembledNode | undefined {
-	const kind = irSurfaceOf(nodeMap).splicedEnvelopes.get(slot);
+	const kind = nodeMap.irSurface.splicedEnvelopes.get(slot);
 	return kind === undefined ? undefined : nodeMap.nodes.get(kind);
 }
 

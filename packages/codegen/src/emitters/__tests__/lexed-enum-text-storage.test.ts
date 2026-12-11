@@ -6,7 +6,7 @@ import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 
-import { interiorEnumArms, interiorOf } from '../interior.ts';
+import { interiorEnumArms, interiorOf } from '../../compiler/model/interior.ts';
 import { computeFieldStorageInfo, isTextEnum, resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 
 const suffixRule = {

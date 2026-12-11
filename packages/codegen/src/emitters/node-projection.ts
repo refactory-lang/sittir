@@ -16,13 +16,15 @@ import {
 	kindIdText,
 	storageNodeOf,	storageTargetOf
 } from '../compiler/model/node-map.ts';
-import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
+import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
 import { foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
-import { canonicalSeparatedListField, fieldTypeComponents, isTextLeaf, slotDropKindIds } from './shared.ts';
-import { affixedInterior, interiorOf } from './interior.ts';
+import { canonicalSeparatedListField, fieldTypeComponents, slotDropKindIds } from './shared.ts';
+import { isTextLeaf } from '../compiler/model/shared.ts';
+import { affixedInterior } from './interior.ts';
+import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
 import { rustStringLiteral } from '../util/string-literal.ts';
 import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
