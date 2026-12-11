@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
+import { compileGrammar } from '../../compiler/compile.ts';
 import { AssembledList, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { emitClientUtils } from '../client-utils.ts';
 import { compoundStructureRow, listStructureRow } from '../factories.ts';
-import { collectKindEntries, type KindEnumEntry } from '../kind-discriminant.ts';
+import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 
 describe('the structure table: what a built node of each kind must hold', () => {
@@ -15,7 +15,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 	const node = (kind: string): AssembledNode => nodeMap.nodes.get(kind)!;
 
 	beforeAll(async () => {
-		const { nodeMap: compiled, generatedIdTables } = await compileSurfaced({ package: grammarPackage('python') });
+		const { nodeMap: compiled, generatedIdTables } = await compileGrammar({ package: grammarPackage('python') });
 		nodeMap = compiled;
 		kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	}, FULL_PIPELINE_TIMEOUT);

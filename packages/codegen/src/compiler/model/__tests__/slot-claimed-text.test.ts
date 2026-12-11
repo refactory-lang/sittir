@@ -4,11 +4,11 @@ import { assemblePredicted, linkPredicted, predictedRawGrammarOf, rawIdTablesOf,
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import { emitAll } from '../../../emitters/emit.ts';
 import { unexpectableExpectEntries } from '../../diagnostics/grammar-diagnostics.ts';
-import { collectKindEntries } from '../../../emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../kind-discriminant.ts';
 import { runTemplateEmitter } from '../../../emitters/templates.ts';
 import { assemble, AssembleCtx, hydrateSlotRefs } from '../../assemble.ts';
 import { normalizeGrammar } from '../../normalize.ts';
-import { deriveSurface } from '../../../emitters/surface/surface.ts';
+import { deriveSurface } from '../surface.ts';
 import { NO_JOINS } from '../join-seams/index.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });

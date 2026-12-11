@@ -1,4 +1,4 @@
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { FIELD, PATTERN, SEQ, STRING, SYMBOL, CHOICE } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
@@ -7,8 +7,8 @@ import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
-import { classifyFromEmission } from '../shared.ts';
-import { bundleKeyedNodes } from '../surface/ir-surface.ts';
+import { classifyFromEmission } from '../../compiler/model/shared.ts';
+import { bundleKeyedNodes } from '../../compiler/model/ir-surface.ts';
 
 /**
  * Mirrors rust's `impl_item` trait clause: a single-value slot whose two arms

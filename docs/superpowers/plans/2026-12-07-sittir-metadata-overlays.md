@@ -29,7 +29,7 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 - Phase 4 is Tasks 10–11.
 - Phase 5, the bindings compiler, is Task 12: done.
 - Phase 6, render seams and preferences, is Task 13: a sizing, done 2026-12-10 on a clean annotations check.
-- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17. It was measured at `70489f2d3` (census §9). On design's review (2026-12-10), §4's last pass stays at compile's end, and the two stamps that landed after compile move into compile as Task 14b, before Task 15.
+- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17. It was measured at `70489f2d3` (census §9). On design's review (2026-12-10), §4's last pass stays at compile's end, and the two stamps that landed after compile move into compile as Task 14b, before Task 15. Tasks 18–19 are replaced by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`, Tasks 6–10), which follows the model package spec (the user, 2026-12-11); Phase 7 here ends at Task 17.
 
 ## Global Constraints
 
@@ -37,7 +37,7 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 - Phases 1, 3, 5 and 6: `pnpm run regen:all --force` leaves `git status --short -- packages/*/src packages/*/.sittir rust/crates` empty.
 - Phase 2: the same, except each grammar's `.sittir/src/grammar.json`, whose diff only moves `fieldSource`, `symbolSource` and `aliasSource` from `metadata` into `annotations`. `parser.c` is byte-identical.
 - Phase 4: the generated diff only moves declarations between files (Task 11's check).
-- Phase 7: Tasks 15–17 and 19 hold the Phase 1 gate; Task 18's generated diff holds only each grammar's `.sittir/node-model.json5`.
+- Phase 7: Tasks 15–17 hold the Phase 1 gate. The record's generated diff is the model package plan's to bound.
 - No generated file is hand-edited. Regen runs after the last codegen edit of a task.
 - Hand-written source under `packages/codegen/src/` carries no explanatory comments. Every exported declaration a task adds, moves or renames gets its glossary entry in the same commit, through `mcp__infigraph__doc_entry`. `emitters/surface/` files go in a new `docs/glossary/emitters-surface.md`.
 - A test that pins a moved internal is updated to the new place. Under the refactor invariant, the gates are the byte-identical regen and `validate history`, not internal tests.
@@ -612,7 +612,7 @@ The two stamps that today land after compile move into compile, so every fact th
 
 ### Task 15: Hydrate the node
 
-**Status:** done. No node holds a rule tree. Three things differ from the steps below. `configSlots`, `soleSlot` and the compound's `parameterless` are stamped by one pass, `stampConfigFacts`, that `completeNodeMap` runs after `hydrateSlotRefs`: at the points named below, slot references are still unresolved. A read before the pass throws. `innerGaps`' tree comes from the node map's table through its context, and a hand-built test map holds an empty template for each node. The discovery tools read a compound's rule from the render table and a leaf's or a list's from the simplified one, and print what they printed before. The regen has no generated diff and no row moves.
+**Status:** done, merged in `9e40ba34e`. No node holds a rule tree. Three things differ from the steps below. `configSlots`, `soleSlot` and the compound's `parameterless` are stamped by one pass, `stampConfigFacts`, that `completeNodeMap` runs after `hydrateSlotRefs`: at the points named below, slot references are still unresolved. A read before the pass throws. `innerGaps`' tree comes from the node map's table through its context, and a hand-built test map holds an empty template for each node. The discovery tools read a compound's rule from the render table and a leaf's or a list's from the simplified one, and print what they printed before. The regen has no generated diff and no row moves.
 
 **Files:**
 - Modify: `compiler/model/node-map.ts`.
@@ -633,7 +633,7 @@ The two stamps that today land after compile move into compile, so every fact th
 - Modify the tools: `discover/assemble-shape-census.ts`, `classify.ts` and `separated-lists.ts` read `compilation.normalized` by kind.
 - Test: `compiler/__tests__/node-hydration.test.ts`.
 
-- [ ] **Step 1: Write the failing test.**
+- [x] **Step 1: Write the failing test.**
   ```ts
   it('holds no rule tree on any node, slot or value', async () => {
   	for (const grammar of ['typescript', 'rust', 'python']) {
@@ -644,17 +644,17 @@ The two stamps that today land after compile move into compile, so every fact th
   ```
   `ruleObjectsReachableFrom` walks own properties, through slots, values and arrays. It reports any object whose `type` is a rule type and that holds a rule's `id`. It doesn't follow a reference to another node. The helper is the test's own.
   Also add a `@ts-expect-error` row for each of `node.renderRule`, `node.simplifiedRule`, `node.rule` and `list.separatorRule`.
-- [ ] **Step 2: Run it, and see it fail.**
+- [x] **Step 2: Run it, and see it fail.**
   Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/node-hydration.test.ts`
   Expected: FAIL. Every compound reports its `simplifiedRule` and `renderRule`.
-- [ ] **Step 3: Hydrate.** tsrs lists every reader of the deleted members. Census §7 is the expected list, and a reader it doesn't name is a stop for review.
-- [ ] **Step 4: Run the test, tsrs and the suite.**
+- [x] **Step 3: Hydrate.** tsrs lists every reader of the deleted members. Census §7 is the expected list, and a reader it doesn't name is a stop for review.
+- [x] **Step 4: Run the test, tsrs and the suite.**
   Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/node-hydration.test.ts && pnpm --dir packages/codegen exec tsrs --noEmit && pnpm exec vitest run packages/codegen packages/tools`
   Expected: the test passes, tsrs is clean, and the suite has the base's failures only.
-- [ ] **Step 5: Regen, compare, validate.**
+- [x] **Step 5: Regen, compare, validate.**
   Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
   Expected: the status is empty and no row moves. A generated diff is a stop for review.
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
   ```bash
   git commit -m "refactor(codegen): a node holds no rule tree; its constructor stamps the facts read from them"
   ```
@@ -674,12 +674,14 @@ The two stamps that today land after compile move into compile, so every fact th
 - Modify the readers: `exportedIrKeyOf(node)` drops its `nodeMap` argument and reads `node.exported`. Every `surfaceOf` and `irSurfaceOf` reader reads the field.
 - Test: `surface.test.ts` moves beside its module and reads fields. `surface-opacity.test.ts` becomes the throw rows: a read before the pass throws, and a second `deriveSurface` throws.
 
-- [ ] **Step 1: Write the failing test.** In python's compilation (`compileGrammar({ package: grammarPackage('python') })`), the `module` node has `builderPath` set, and `nodeMap.irSurface.exported` holds `module`.
-- [ ] **Step 2: Run it, and see it fail.** Run: `pnpm exec vitest run packages/codegen/src/compiler/model/__tests__/surface.test.ts`. Expected: FAIL, because `compileGrammar` doesn't derive the surface.
-- [ ] **Step 3: Move, wire, delete the bags.** Commit the rename-only move first.
-- [ ] **Step 4: Run the tests, tsrs and the suite.** These are Task 15's commands. Expected: green, and the base's failures only.
-- [ ] **Step 5: Regen, compare, validate.** These are Task 15's commands. Expected: no generated diff and no row moves.
-- [ ] **Step 6: Commit**
+**Status:** done. `completeNodeMap` ends with `deriveSurface`, so `compileGrammar` and the surface-side check of a blocked diagnosis both return a surfaced map. The node, map and slot fact bags are gone; the tools' synthetic slot holds `origin` as a field. `compileSurfaced` is deleted. The regen has no generated diff.
+
+- [x] **Step 1: Write the failing test.** In python's compilation (`compileGrammar({ package: grammarPackage('python') })`), the `module` node has `builderPath` set, and `nodeMap.irSurface.exported` holds `module`.
+- [x] **Step 2: Run it, and see it fail.** Run: `pnpm exec vitest run packages/codegen/src/compiler/model/__tests__/surface.test.ts`. Expected: FAIL, because `compileGrammar` doesn't derive the surface.
+- [x] **Step 3: Move, wire, delete the bags.** Commit the rename-only move first.
+- [x] **Step 4: Run the tests, tsrs and the suite.** These are Task 15's commands. Expected: green, and the base's failures only.
+- [x] **Step 5: Regen, compare, validate.** These are Task 15's commands. Expected: no generated diff and no row moves.
+- [x] **Step 6: Commit**
   ```bash
   git commit -m "refactor(codegen): compile ends with the surface pass, which writes node and map fields instead of bags"
   ```
@@ -700,14 +702,23 @@ The two stamps that today land after compile move into compile, so every fact th
 - Modify: `emitters/factory-map.ts`. `buildFactoryMap` runs once, in the last pass, and the factory map is the fields. Its emitter callers read the fields.
 - Test: `compiler/__tests__/record-facts.test.ts`. For each table row, the python model holds the fact on the object spec §4 names.
 
-- [ ] **Step 1: Write the failing test.** Take one assertion per row from python's current `node-model.json5`, for example `module`'s `builderPath`, a list's `defaultDelimiter` and a slot's `chain`.
-- [ ] **Step 2: Run it, and see it fail.**
-- [ ] **Step 3: Move each computation.** Make one commit per table row, each regen-checked. The factory map's row comes before `shownAs`'s.
-- [ ] **Step 4: Run the tests, tsrs and the suite.** Expected: green, and the base's failures only.
-- [ ] **Step 5: Regen, compare, validate.** Expected: no generated diff, `node-model.json5` included.
-- [ ] **Step 6: Commit** (one per row)
+**Status:** done, one commit per row, with no generated diff. Departures from the steps:
+- `defaultDelimiter` is a getter on `AssembledList` over `resolvedDelimiterArm`, not a stored copy.
+- The record's `registered`, `optionDefault` and `separator` are derived by the record builder from facts the slot and the list already hold. The slot holds `valueSource` and `blank`. Task 18 drops the `separator` key, and its readers read the list.
+- The check that a shown storage has a node stays with the record builder.
+- `factoryArgumentsOf` and `takesDirectParam` split the factory's slot decision from its type text, which the `seat` row needed.
+- Refusals the surface pass raises now fire while the model is built instead of at first emit: an unsupported or ambiguous lexed interior, a group key that spells its own seat, and a numeric slot that is no part of a decimal spelling. `compileGrammar` keeps the grammar's records on such a refusal, so `grammar-diagnostics.json` is still written.
+
+- [x] **Step 1: Write the failing test.** Take one assertion per row from python's current `node-model.json5`, for example `module`'s `builderPath`, a list's `defaultDelimiter` and a slot's `chain`.
+- [x] **Step 2: Run it, and see it fail.**
+- [x] **Step 3: Move each computation.** Make one commit per table row, each regen-checked. The factory map's row comes before `shownAs`'s.
+- [x] **Step 4: Run the tests, tsrs and the suite.** Expected: green, and the base's failures only.
+- [x] **Step 5: Regen, compare, validate.** Expected: no generated diff, `node-model.json5` included.
+- [x] **Step 6: Commit** (one per row)
 
 ### Task 18: One serializer
+
+**Replaced** by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`), where the record is the node model's declared shapes written out, with no exclusions list. Nobody executes this task; its text stays as the record of what Part 2 replaces.
 
 **Files:**
 - Modify: `emitters/node-model.ts`.
@@ -737,6 +748,8 @@ The two stamps that today land after compile move into compile, so every fact th
   ```
 
 ### Task 19: The tools read the record's facts
+
+**Replaced** by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`, Task 9). Nobody executes this task.
 
 **Files:**
 - Modify: `tools/src/validate/common.ts`. `parseNodeModel`'s rebuilt facts (`flagTokens`, `delimiterFacets`, `slotDefaults`, `relaxes`, `factorySlots`, `isLeafKind`; census §4, item 1) read the record's fields. `factorySlotMetaOf` reads the slot's facts.

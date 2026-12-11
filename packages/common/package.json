@@ -104,5 +104,64 @@
 	},
 	"devDependencies": {
 		"@types/node": "^25.6.0"
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"import": "./dist/index.js",
+				"default": "./dist/index.js"
+			},
+			"./engine": {
+				"types": "./dist/engine-boundary.d.ts",
+				"import": "./dist/engine-boundary.js",
+				"default": "./dist/engine-boundary.js"
+			},
+			"./native-binding": {
+				"types": "./dist/native-binding.d.ts",
+				"import": "./dist/native-binding.js",
+				"default": "./dist/native-binding.js"
+			},
+			"./arms": {
+				"types": "./dist/arms.d.ts",
+				"import": "./dist/arms.js",
+				"default": "./dist/arms.js"
+			},
+			"./blank-arm": {
+				"types": "./dist/blank-arm.d.ts",
+				"import": "./dist/blank-arm.js",
+				"default": "./dist/blank-arm.js"
+			},
+			"./delimiter": {
+				"types": "./dist/delimiter.d.ts",
+				"import": "./dist/delimiter.js",
+				"default": "./dist/delimiter.js"
+			},
+			"./error-kind": {
+				"types": "./dist/error-kind.d.ts",
+				"import": "./dist/error-kind.js",
+				"default": "./dist/error-kind.js"
+			},
+			"./language": {
+				"types": "./dist/language.d.ts",
+				"import": "./dist/language.js",
+				"default": "./dist/language.js"
+			},
+			"./portable": {
+				"types": "./dist/portable/index.d.ts",
+				"import": "./dist/portable/index.js",
+				"default": "./dist/portable/index.js"
+			},
+			"./portable/utils": {
+				"types": "./dist/portable/utils.d.ts",
+				"import": "./dist/portable/utils.js",
+				"default": "./dist/portable/utils.js"
+			},
+			"./utils": {
+				"types": "./dist/utils.d.ts",
+				"import": "./dist/utils.js",
+				"default": "./dist/utils.js"
+			}
+		}
 	}
 }

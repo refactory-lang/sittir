@@ -12,7 +12,7 @@ import {
 } from '../../compiler/model/node-map.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { emptyDefaultOf } from '../shared.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { makeNodeMapWith, withGeneratedIdTables, withParseName } from '../../__tests__/helpers/node-map-fixtures.ts';
 
 /**

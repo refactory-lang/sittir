@@ -17,7 +17,8 @@ import { closeUsedSupertypes, emitRenderModule, grammarRenderInputs, holderArmSe
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
 import { ENVELOPE_PINS } from '../envelope-claims.ts';
-import { collectKindEntries, findKindEntry, findKindEntryForLiteral } from '../kind-discriminant.ts';
+import { findKindEntryForLiteral } from '../kind-discriminant.ts';
+import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
 import { decidedKindOf } from '../kind-id-rust.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
@@ -26,7 +27,8 @@ import { runTemplateEmitter } from '../templates.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { generatedFieldIds, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { listViewOwners, wrappedItemLists } from '../factories.ts';
-import { isTextLeaf, slotAliases } from '../shared.ts';
+import { slotAliases } from '../shared.ts';
+import { isTextLeaf } from '../../compiler/model/shared.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledLexedPattern,

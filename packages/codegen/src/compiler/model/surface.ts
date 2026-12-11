@@ -1,0 +1,137 @@
+import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
+import type { NodeMap } from '../types.ts';
+import { isAuthoredCompound, isNodeRef, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts, type NodeOrTerminal } from './node-map.ts';
+import { buildFactoryMap, type FactoryMapData } from './factory-map.ts';
+import { collectPolymorphWires } from './polymorphs.ts';
+import { shownAsOf, spelledSeat } from './node-model.ts';
+import { seatOf, type Seat } from './sub-factories.ts';
+import { compareOrdinal } from '../../util/ordinal.ts';
+import { interiorOf } from './interior.ts';
+import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
+import { reservedWordset } from '../../dsl/symbol-table.ts';
+import { layoutTokenKindsOf } from './layout-kinds.ts';
+import { spelledTriviaTable } from './spelled-trivia.ts';
+import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
+import { collectKindEntries } from './kind-discriminant.ts';
+import type {
+	ArmRoutes,
+	FlattenedVariantParent,
+	FormRoute,
+	IrKeyedNode,
+	IrPlan
+} from './ir-surface.ts';
+import { deriveIrSurface, ownerRoutesOf, resolveBuilderPaths } from './ir-surface.ts';
+
+export interface SurfaceFacts {
+	readonly builderPath: readonly string[] | undefined;
+	readonly builderPathAlternates: readonly (readonly string[])[] | undefined;
+}
+
+export interface IrSurface {
+	readonly bundles: readonly IrKeyedNode[];
+	readonly ownText: readonly IrKeyedNode[];
+	readonly flattened: readonly FlattenedVariantParent[];
+	readonly armRoutes: ArmRoutes;
+	readonly formRoutes: ReadonlyMap<string, readonly FormRoute[]>;
+	readonly plan: IrPlan;
+	readonly exported: ReadonlySet<string>;
+	readonly splicedEnvelopes: ReadonlyMap<AssembledNonterminal, string>;
+}
+
+export function exportedIrKeyOf(node: AssembledNode): string | undefined {
+	return node.exported ? node.irKey : undefined;
+}
+
+function writeOnce(nodeMap: NodeMap, facts: Partial<PassFacts>): void {
+	for (const [fact, value] of Object.entries(facts)) {
+		const held = Object.getOwnPropertyDescriptor(nodeMap, fact);
+		if (held !== undefined && held.get === undefined) throw new Error(`surface: '${nodeMap.name}' already has its surface; the surface is derived once`);
+		Object.defineProperty(nodeMap, fact, { value, enumerable: true, writable: false, configurable: false });
+	}
+}
+
+function stampSlotFactoryFacts(nodeMap: NodeMap, { factoryShapes, factorySlots }: FactoryMapData): void {
+	const facts = new Map<AssembledNonterminal, SlotFactoryFacts>();
+	for (const [kind, node] of nodeMap.nodes) {
+		const metas = factorySlots[kind];
+		if (metas !== undefined && factoryShapes[kind] === undefined) {
+			throw new Error(`surface: '${kind}' has factory slots but no factory shape, so its readers cannot tell it has a factory`);
+		}
+		for (const slot of storageNodeOf(node).slots) {
+			const own = { valueSource: metas?.[slot.name]?.valueSource === true, blank: metas?.[slot.name]?.blank === true };
+			const held = facts.get(slot);
+			facts.set(slot, { valueSource: own.valueSource || held?.valueSource === true, blank: own.blank || held?.blank === true });
+		}
+	}
+	for (const [slot, own] of facts) slot.stampFactoryFacts(own);
+}
+
+type SeatAt = (parent: AssembledNode, slot: AssembledNonterminal, value: NodeOrTerminal) => Seat | undefined;
+
+function stampValueSeats(nodes: Iterable<AssembledNode>, seatAt: SeatAt): void {
+	const decided = new Map<NodeOrTerminal, string>();
+	for (const node of nodes) {
+		if (node.modelType === 'alias') continue;
+		for (const slot of node.slots) {
+			for (const value of slot.values) {
+				if (!isNodeRef(value)) continue;
+				const seat = seatAt(node, slot, value);
+				const spelled = JSON.stringify(seat ?? null);
+				if ((decided.get(value) ?? spelled) !== spelled) {
+					throw new Error(`surface: a value of '${node.kind}.${slot.name}' is held under two seats, so one seat cannot be recorded on it`);
+				}
+				decided.set(value, spelled);
+				if (seat !== undefined) value.seat = seat;
+			}
+		}
+	}
+}
+
+function elementSeatsOf(node: AssembledNode, seatAt: SeatAt): readonly Seat[] | undefined {
+	if (node.modelType !== 'list') return undefined;
+	const slot = node.slots.find((f) => f.arity === 'many') ?? node.slots[0];
+	if (slot === undefined) return undefined;
+	const seats = node.elements.flatMap((value) => seatAt(node, slot, value) ?? []);
+	return seats.length === 0 ? undefined : seats;
+}
+
+export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap: NodeMap; readonly generatedIdTables: GeneratedIdTables }): void {
+	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+	const surface = deriveIrSurface(nodeMap, kindEntries);
+	const owners = ownerRoutesOf(nodeMap, surface.flattened, surface.armRoutes, surface.plan);
+	const paths = resolveBuilderPaths(nodeMap.name, nodeMap.nodes.values(), owners, surface.exported);
+	for (const node of nodeMap.nodes.values()) node.stampSurface({ ...paths.get(node.kind)!, exported: surface.exported.has(node.kind) });
+	writeOnce(nodeMap, { irSurface: surface });
+	writeOnce(nodeMap, {
+		layout: layoutTokenKindsOf(nodeMap),
+		spelledTrivia: spelledTriviaTable(nodeMap),
+		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words]))
+	});
+	const factory = buildFactoryMap(nodeMap, kindEntries);
+	writeOnce(nodeMap, { polymorphVariants: factory.polymorphVariants, fieldAliasMap: factory.fieldAliasMap });
+	const bareAccepts = bareAcceptClosure(nodeMap, kindEntries);
+	const shownAs = shownAsOf(Object.fromEntries([...(nodeMap.displayUnions ?? [])].sort(([a], [b]) => compareOrdinal(a, b))), factory.fieldAliasMap, kindEntries);
+	const wires = collectPolymorphWires(nodeMap, { silent: true });
+	const seatAt = (parent: AssembledNode, slot: AssembledNonterminal, value: NodeOrTerminal): Seat | undefined =>
+		spelledSeat(parent.kind, seatOf(parent, slot, value, nodeMap, wires.byKind.get(parent.kind)), wires);
+	stampValueSeats(nodeMap.nodes.values(), seatAt);
+	for (const [kind, node] of nodeMap.nodes) {
+		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
+		node.stampRecordFacts({
+			bareAccepts: bareAccepts.get(kind),
+			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
+			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined,
+			factoryShape: factory.factoryShapes[kind],
+			forwardsTo: factory.forwardsTo[kind],
+			forwardsArguments: factory.forwardsArguments.has(kind),
+			factoryFields: factory.factoryFields[kind],
+			shownAs: shownAs.get(kind),
+			elementSeats: elementSeatsOf(node, seatAt)
+		});
+	}
+	stampSlotFactoryFacts(nodeMap, factory);
+	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
+		const chain = wrapperChainOfSlot(nodeMap, slot);
+		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });
+	}
+}

@@ -5,7 +5,7 @@ import { kindsOfRows } from '../src/profile/paired-workloads.ts';
 describe('the worker kinds', () => {
 	it('leave forced collection out unless asked for', () => {
 		expect(selectedKinds(undefined, false)).toEqual(['corpus', 'built', 'construction', 'list', 'render', 'hydration']);
-		expect(selectedKinds(undefined, true)).toEqual(['corpus', 'built', 'construction', 'list', 'render', 'hydration', 'memory', 'held-read', 'held-unread', 'held-dropped']);
+		expect(selectedKinds(undefined, true)).toEqual(['corpus', 'built', 'construction', 'list', 'render', 'hydration', 'memory', 'held-read', 'held-unread', 'held-dropped', 'rebuilt-flat', 'rebuilt-nested']);
 		expect(selectedKinds([], false)).toEqual(selectedKinds(undefined, false));
 	});
 
@@ -22,11 +22,12 @@ describe('the worker kinds', () => {
 	it('measure the rust kinds on rust alone, when rust is among the grammars', () => {
 		expect(grammarsOf('construction', ['regex', 'rust'])).toEqual(['rust']);
 		expect(grammarsOf('memory', ['regex'])).toEqual([]);
+		expect(grammarsOf('rebuilt-nested', ['regex', 'rust'])).toEqual(['rust']);
 		expect(grammarsOf('held-read', ['regex', 'rust'])).toEqual(['regex', 'rust']);
 	});
 
 	it('calibrate only the timed kinds', () => {
-		expect(Object.entries(KINDS).filter(([, traits]) => !traits.calibrated).map(([kind]) => kind)).toEqual(['memory', 'held-read', 'held-unread', 'held-dropped', 'library']);
+		expect(Object.entries(KINDS).filter(([, traits]) => !traits.calibrated).map(([kind]) => kind)).toEqual(['memory', 'held-read', 'held-unread', 'held-dropped', 'rebuilt-flat', 'rebuilt-nested', 'library']);
 	});
 
 	it("name a row by its last part, a kind's steps by the kind and the step", () => {

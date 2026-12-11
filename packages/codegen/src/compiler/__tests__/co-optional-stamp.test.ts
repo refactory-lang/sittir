@@ -5,9 +5,10 @@ import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
-import { isSlotBearingCompound } from '../../emitters/shared.ts';
-import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
-import { builtTypeSurfaceOf, coOptionalBranchOfNode } from '../../emitters/factories.ts';
+import { isSlotBearingCompound } from '../model/shared.ts';
+import { collectKindEntries } from '../model/kind-discriminant.ts';
+import { coOptionalBranchOfNode } from '../model/factories.ts';
+import { builtTypeSurfaceOf } from '../../emitters/factories.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
 function synthetic(rules: Record<string, unknown>): NodeMap {

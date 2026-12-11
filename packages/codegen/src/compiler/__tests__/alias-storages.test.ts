@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { grammarPackage } from '../../grammars.ts';
-import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
+import { compileGrammar } from '../compile.ts';
 import { loadPackageIdTables } from '../generated-metadata.ts';
 import { buildNodeModel } from '../../emitters/node-model.ts';
 import { resolvedModelNodes } from '../../bindings/input.ts';
@@ -9,7 +9,7 @@ import { CHOICE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { AssembledAlias, aliasesByStorage, storageNodeOf } from '../model/node-map.ts';
 
 const generatedIdTables = await loadPackageIdTables(grammarPackage('typescript'));
-const { nodeMap } = await compileSurfaced({ package: grammarPackage('typescript'), generatedIdTables });
+const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript'), generatedIdTables });
 
 describe('an alias over a visible kind is an AssembledAlias', () => {
 	const alias = nodeMap.nodes.get('interface_body')!;

@@ -13,7 +13,8 @@ import {
 	type PreferenceArm,
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
-import { kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
+import { kindIdRef } from './kind-discriminant.ts';
+import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { DELIMITER_IMPORT } from './shared.ts';
 import { indentChars, newlineArms, whitespaceKindsOf, layoutKindsOf } from '../compiler/model/layout-kinds.ts';
 import { addressSegments, addressSites, matchAddress, type AddressedSite } from '../compiler/model/site-addresses.ts';

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { planRenderOptions } from '../render-options-rs.ts';
 
 const COMPILE_TIMEOUT = 120_000;

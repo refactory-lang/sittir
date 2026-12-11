@@ -11,7 +11,9 @@ import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
 import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { AliasStorage } from './alias-envelopes.ts';
-import type { OpaqueFacts } from './opaque-facts.ts';
+import type { IrSurface } from './model/surface.ts';
+import type { SpelledTriviaTable } from './model/spelled-trivia.ts';
+import type { PolymorphVariantMap } from '../polymorph-variant.ts';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
@@ -365,7 +367,12 @@ export interface NodeMap {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
-	readonly metadata: OpaqueFacts;
+	readonly irSurface: IrSurface;
+	readonly layout: ReadonlySet<string>;
+	readonly spelledTrivia: SpelledTriviaTable | undefined;
+	readonly reservedWordsets: Readonly<Record<string, readonly string[]>>;
+	readonly polymorphVariants: PolymorphVariantMap;
+	readonly fieldAliasMap: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;
 }

@@ -1,4 +1,4 @@
-import type { NodeMap } from '../../compiler/types.ts';
+import type { NodeMap } from '../types.ts';
 import type { RenderRule } from '../../types/rule.ts';
 import { guaranteesOne, isRepeatedMultiplicity } from '../../types/rule.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
@@ -23,7 +23,7 @@ import {
 	type OwnedSlotsCtx,
 	type SlotCardinality,
 	type AssembledNonterminal
-} from '../../compiler/model/node-map.ts';
+} from './node-map.ts';
 
 export interface WrapperChain {
 	readonly holder: string;

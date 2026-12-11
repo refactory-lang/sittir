@@ -1,40 +1,24 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
-import { collectPolymorphWires, seatedRowsOf, type PolymorphWires } from './overlays/polymorphs.ts';
+import { seatedRowsOf } from './overlays/polymorphs.ts';
+import { collectPolymorphWires, type PolymorphWires } from '../compiler/model/polymorphs.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '../dsl/symbol-table.ts';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isUnresolvedRef, isWordOrBuilderTextLeaf, surfaceNodeOf, type NodeOrTerminal } from '../compiler/model/node-map.ts';
-import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
-import { bareInteriorText, kindNumberShape, numberInputType, numericLeafInputTypes, numericLeafShape } from './interior.ts';
-import {
-	collectKindEntries,
-	collectCatalogKinds,
-	kindDiscriminantExpr,
-	kindIdMemberName,
-	errorKindEntry,
-	findKindEntry,
-	findKindEntryForLiteral,
-	fixedTextKinds,
-	hasKindId,
-	kindIdRef,
-	isUncarriedCopyEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+import { numberInputType, numericLeafInputTypes } from './interior.ts';
+import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
+import { kindDiscriminantExpr, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { grammarNodeTypeName } from '../grammars.ts';
 import { grammarTypeMapName } from './engine.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
-export {
-	collectKindEntries,
-	collectCatalogKinds,
-	kindDiscriminantExpr,
-	kindIdMemberName,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
+export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 
 function stampedDiscriminant(
 	kind: string,
@@ -66,57 +50,12 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import {
-	DELIMITER_IMPORT,
-	isRequired,
-	isMultiple,
-	slotListTypeOf,
-	finalSeatOf,
-	slotLiteralValues,
-	referencedKinds,
-	fieldTypeComponents,
-	nodeTypeText,
-	subtypesThroughCopies,
-	isSlotBearingCompound,
-	isListStorage,
-	emitsBuildArgsAlias,
-	emitsPlainBuiltAlias,
-	isWrapChildrenKind,
-	stringConstructibleTexts,
-	classifyFromEmission,
-	fromBareInput,
-	bareValueSlot,
-	scalarLeafKinds,
-	canonicalSeparatedListField,
-	enumMemberDiscriminant,
-	pruneUnusedImports,
-	importLocalName,
-	needsNonEmptyHoist,
-	quoteKey,
-	spelledReadType,
-	parenthesizeUnion
-} from './shared.ts';
-import { wrapperChainFor, type WrapperChain } from './surface/wrapper-chain.ts';
-import {
-	armClearsOfNode,
-	coOptionalBranchOfNode,
-	constructorTargetKind,
-	builtTypeSurfaceOf,
-	listViewHint,
-	elementConfigsOf,
-	listSlotHints,
-	groupSeatHints,
-	omitRegistered,
-	spellingTypeOf,
-	widenSlotInputs,
-	splicedEnvelopeType,
-	refineFormBuiltTypeSurfaceOf,
-	separatedListSurface,
-	listOptionStorageMembers,
-	slotSetter,
-	withHoles,
-	type BuiltTypeSurface
-} from './factories.ts';
+import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
+import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
+import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegistered, spellingTypeOf, widenSlotInputs, splicedEnvelopeType, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageMembers, slotSetter, withHoles, type BuiltTypeSurface } from './factories.ts';
+import { coOptionalBranchOfNode, constructorTargetKind } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { resolveBitflagConstName } from './consts.ts';
@@ -298,7 +237,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		const node = nodeMap.nodes.get(kind)!;
 		return isFixedTextLeaf(node) && generatedTypes.has(node.typeName) && hasKindId(kind, kindEntries);
 	});
-	const layoutKinds = layoutTokenKindsOf(nodeMap);
+	const layoutKinds = nodeMap.layout;
 	for (const kind of keywordNamespaceKinds) {
 		const node = nodeMap.nodes.get(kind)!;
 		const id = kindDiscriminantExpr(kind, nodeMap, kindEntries);
@@ -574,7 +513,7 @@ interface NodeCategories {
 }
 
 function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
-	const layout = layoutTokenKindsOf(nodeMap);
+	const layout = nodeMap.layout;
 	const structNodes: StructuralNode[] = [];
 	const leafKinds: string[] = [];
 	const supertypes: { kind: string; subtypes: string[] }[] = [];
@@ -1460,7 +1399,7 @@ function wrapChildrenListHint(
 	const kind = kinds[0]!;
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries)) return undefined;
-	const target = nodeMap.nodes.get(constructorTargetKind(kind, nodeMap, kindEntries));
+	const target = nodeMap.nodes.get(constructorTargetKind(kind, nodeMap));
 	if (target === undefined) return undefined;
 	const targetStorage = storageNodeOf(target);
 	if (!isSlotBearingCompound(targetStorage)) {

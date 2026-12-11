@@ -15,7 +15,7 @@ Generate typed factories, templates, and native bindings from a grammar
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-o, --output <dir>` — Output directory
 - `-a, --all` — Generate TS + native render-module artifacts (full chain)
 - `--tests-dir <dir>` — Output directory for test files
@@ -140,7 +140,7 @@ Census the rule shapes that reach each Assembled* constructor, grouped by modelT
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every stable grammar
 - `--format <fmt>` — Output format: table | json (default: `table`)
 - `--view <view>` — Which rule view to census: constructor | simplified | both (default: `both`)
@@ -162,7 +162,7 @@ Compare the tree-sitter parse trees of two files with the validator's AST compar
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -195,7 +195,7 @@ Fetch a grammar's upstream test corpus at the version its package depends on
 
 **Options**
 
-- `-g, --grammar <name...>` — Grammar(s) to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name...>` — Grammar(s) to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all` — Fetch every grammar on disk
 - `--update` — Refetch even when the installed upstream version differs from the recorded one
 
@@ -243,7 +243,7 @@ Inspect kind classification through the compiler phases
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--kind <name>` — Show only this kind (repeatable) (default: ``)
 - `--modeltype <type>` — Filter output to this modelType
 - `--all` — Show all assembled kinds
@@ -275,7 +275,7 @@ Declared rule kinds with zero corpus exposure
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every stable grammar
 - `--format <fmt>` — Output format: list | json (default: `list`)
 
@@ -312,7 +312,7 @@ Group read-render-parse failures by defect signature (deepest node frame)
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -330,7 +330,7 @@ Dump per-kind validator failures for a grammar
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -344,7 +344,7 @@ Diagnostic for read-render-parse AST gaps
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every stable grammar
 - `-m, --mode <mode>` — Mode: deep | shallow | diff (default: `deep`)
 - `-f, --filter <substr>` — Restrict to entries whose name contains substr
@@ -395,7 +395,7 @@ Print the strict factory source that rebuilds a source file
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-f, --file <path>` — Source file to rebuild
 - `-e, --export <name>` — Exported function name (default: rebuild<Basename>)
 - `-o, --out <path>` — Write the module here instead of stdout
@@ -435,7 +435,7 @@ Exercise factory round-trips with built-in or corpus cases
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-k, --kinds <kind,...>` — Comma-separated kind list to exercise
 
 **Example**
@@ -450,7 +450,7 @@ Field source tracking (override/enriched/grammar)
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-k, --kind <K>` — Filter to a single rule kind
 - `--redundant` — Only print redundant-nested FIELD rows
 - `--source <src>` — Filter by source tag: override|enriched|grammar|inferred
@@ -485,7 +485,7 @@ Run pre-codegen grammar diagnostics
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--stage <stage>` — diagnose an evaluated stage: raw (the upstream base) or enriched (the base after enrich), both with no wire config — choices: `raw` | `enriched`
 
 **Example**
@@ -504,7 +504,7 @@ Print one rule of a grammar.json compactly: seq, choice, opt, repeat, field, ali
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -518,7 +518,7 @@ List every holder slot that reads through a wrapper, grouped by wrapper chain
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -532,7 +532,7 @@ Count hoisted kinds and list the ones no parent slot seats
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -546,7 +546,7 @@ Inspect the references to a symbol: who names it with a field, and who refers to
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--symbol <name>` — Target symbol name (default: `_type_identifier`)
 - `--base` — Use base grammar.js instead of overrides
 
@@ -562,7 +562,7 @@ Inspect Loose/Config type shapes via the TS compiler API
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--entry <kindNs>` — Single namespace interface to inspect
 - `--namespaces <ns,...>` — Comma-separated list of namespaces (overrides --entry)
 - `--slots` — Print each slot type on the resolved Loose shape
@@ -580,7 +580,7 @@ List groups, unaliased, and phantom kinds
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--groups` — List all group-modelled kinds
 - `--unaliased` — List groups with no visible non-group twin
 - `--phantom` — List phantom kinds (nodeMap without a parser symbol)
@@ -638,7 +638,7 @@ List hand-written rules and patch sites, with the diagnostic records they resolv
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--json` — Print the census as JSON
 
 **Example**
@@ -659,7 +659,7 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 
 - `--versus <comparisons...>` — Comparisons as <other>/<base>, every version in one (each version against the first unless named); each is calibrated on its base and runs its own pairs, with an A/A pair of its base at each end
 - `--grammars <grammars...>` — Defaults to all stable grammars
-- `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, render, hydration, memory, held-read, held-unread, held-dropped, validation, library (unless named, the timed ones without forced collection, and with --gc those with it; validation and library only when named; construction, list and memory measure rust alone)
+- `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, render, hydration, memory, held-read, held-unread, held-dropped, rebuilt-flat, rebuilt-nested, validation, library (unless named, the timed ones without forced collection, and with --gc those with it; validation and library only when named; construction, list, memory and the rebuilt kinds measure rust alone)
 - `--rows <rows...>` — Only these rows, and only the workers that time them: corpus, built, render, hydration and library rows by name, construction and validation steps as construction:<step> and validation:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs
 - `--gc` — Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds
 - `--identity <version>` — The version whose renders and edits every version must hold (the base unless named); where it differs from the base, the base may be held
@@ -743,7 +743,7 @@ Structured diagnostics for one parse → read → render cycle
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-s, --source <text>` — Source text to probe
 - `--stdin` — Read source from stdin
 - `-k, --kind <kind>` — Find first node of this kind and probe it
@@ -773,7 +773,7 @@ Probe read-render-parse coverage for a target kind
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-t, --target <kind>` — Target kind to check coverage for (default: `visibility_modifier`)
 
 **Example**
@@ -788,7 +788,7 @@ Dump a rule shape at every compiler phase
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-k, --kind <kind>` — Rule kind to probe
 - `--no-overrides` — Skip grammar.sittir.ts, use base grammar.js directly
 - `--compact` — Compact JSON output (no indent)
@@ -807,7 +807,7 @@ Probe a corpus entry through read → wrap → render pipeline
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-e, --entry <name>` — Corpus entry name (exact match)
 - `--entry-pattern <regex>` — Corpus entry name (regex match, first hit)
 - `--first-failing` — Probe the first RT-failing entry for the grammar
@@ -831,7 +831,7 @@ Aggregate validator failures across grammars
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--top <n>` — Number of top patterns (default: `15`)
 
 **Example**
@@ -846,7 +846,7 @@ Profile factory-storage failures
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--ast` — Include AST mismatch breakdown
 
 **Example**
@@ -879,7 +879,7 @@ Census separated-list shapes: flank-carrying (visible-kind hoist) vs flankless (
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every stable grammar
 - `--format <fmt>` — Output format: table | json (default: `table`)
 
@@ -977,7 +977,7 @@ List texts a higher-ranked candidate text kind takes from a lower-ranked one in 
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -991,7 +991,7 @@ List the comment kinds a trivia position builds from text spelled in full, or wh
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 
 **Example**
 
@@ -1005,7 +1005,7 @@ Report the owner and position the reader gives every corpus extra; exits 1 if an
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every stable grammar
 - `--json` — Print rows and summary as JSON
 
@@ -1021,7 +1021,7 @@ Census the source gaps between adjacent list items: exact versus the nearest mem
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every stable grammar
 - `--files <paths...>` — Measure these source files of the grammar instead of its corpus
 - `--crlf` — Convert the files to CRLF line endings in memory before measuring
@@ -1059,7 +1059,7 @@ Compare object and arena storage on every source of the validation corpus: snaps
 
 **Options**
 
-- `-g, --grammar <name...>` — Grammar(s) to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name...>` — Grammar(s) to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--json` — Print the report and its verdict as JSON
 
 **Example**
@@ -1074,7 +1074,7 @@ Time reading every node's leading trivia after a deep parse of a file (one line-
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-f, --file <path>` — Source file to parse
 - `-r, --rounds <n>` — Rounds to run; the best is reported (default: `3`)
 - `--json` — Print the timing as JSON
@@ -1091,7 +1091,7 @@ List corpus nodes whose non-whitespace text no child covers, with the hidden gra
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every grammar
 - `--json` — Print the census as JSON
 
@@ -1107,7 +1107,7 @@ Assert the live structural variantChildKinds derivation equals committed node-mo
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `--all-grammars` — Run every stable grammar
 
 **Example**
@@ -1137,7 +1137,7 @@ Walk a parsed tree and print kind counts
 
 **Options**
 
-- `-g, --grammar <name>` — Grammar to operate on — choices: `python` | `regex` | `rust` | `scm` | `typescript`
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-s, --source <text>` — Source text to parse
 - `--render` — Render each visited node
 

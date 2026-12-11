@@ -42,7 +42,9 @@ import { foldOf, readBag } from '../../dsl/annotations.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
-import { opaqueFacts, type OpaqueFacts } from '../opaque-facts.ts';
+import type { SurfaceFacts } from './surface.ts';
+import type { FactoryShape } from './shared.ts';
+import type { Seat } from './sub-factories.ts';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -232,6 +234,7 @@ export interface ArmFacts {
 }
 
 export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFacts {
+	seat?: Seat;
 	readonly node?: T | UnresolvedRef;
 	readonly storageKindId?: number;
 	storage?: ValueStorage;
@@ -1275,7 +1278,114 @@ function tokenFormOf(annotations: RuleAnnotations | undefined): boolean {
 	return readBag(annotations)?.tokenForm === true;
 }
 
-export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
+export interface NodeSurface extends SurfaceFacts {
+	readonly exported: boolean;
+}
+
+export interface RecordFacts {
+	readonly bareAccepts: ReadonlySet<string> | undefined;
+	readonly textLeavesThrough: readonly string[];
+	readonly interiorPart: string | undefined;
+	readonly factoryShape: FactoryShape | undefined;
+	readonly forwardsTo: string | undefined;
+	readonly forwardsArguments: boolean;
+	readonly factoryFields: readonly string[] | undefined;
+	readonly shownAs: readonly string[] | undefined;
+	readonly elementSeats: readonly Seat[] | undefined;
+}
+
+export abstract class SurfacedNode {
+	abstract readonly kind: string;
+	private surface: NodeSurface | undefined;
+
+	stampSurface(surface: NodeSurface): void {
+		if (this.surface !== undefined) throw new Error(`surface: '${this.kind}' already has its surface; the surface is derived once`);
+		this.surface = surface;
+	}
+
+	private surfaced(): NodeSurface {
+		if (this.surface === undefined) throw new Error(`surface: '${this.kind}' has no surface yet (compile derives it last)`);
+		return this.surface;
+	}
+
+	private recordFacts: RecordFacts | undefined;
+
+	stampRecordFacts(facts: RecordFacts): void {
+		if (this.recordFacts !== undefined) throw new Error(`surface: '${this.kind}' already has its record facts; the surface is derived once`);
+		this.recordFacts = facts;
+	}
+
+	private recorded(): RecordFacts {
+		if (this.recordFacts === undefined) throw new Error(`surface: '${this.kind}' has no record facts yet (compile derives them last)`);
+		return this.recordFacts;
+	}
+
+	get bareAccepts(): ReadonlySet<string> | undefined {
+		return this.recorded().bareAccepts;
+	}
+
+	get textLeavesThrough(): readonly string[] {
+		return this.recorded().textLeavesThrough;
+	}
+
+	get interiorPart(): string | undefined {
+		return this.recorded().interiorPart;
+	}
+
+	get factoryShape(): FactoryShape | undefined {
+		return this.recorded().factoryShape;
+	}
+
+	get forwardsTo(): string | undefined {
+		return this.recorded().forwardsTo;
+	}
+
+	get forwardsArguments(): boolean {
+		return this.recorded().forwardsArguments;
+	}
+
+	get factoryFields(): readonly string[] | undefined {
+		return this.recorded().factoryFields;
+	}
+
+	get shownAs(): readonly string[] | undefined {
+		return this.recorded().shownAs;
+	}
+
+	get elementSeats(): readonly Seat[] | undefined {
+		return this.recorded().elementSeats;
+	}
+
+	get builderPath(): readonly string[] | undefined {
+		return this.surfaced().builderPath;
+	}
+
+	get builderPathAlternates(): readonly (readonly string[])[] | undefined {
+		return this.surfaced().builderPathAlternates;
+	}
+
+	get exported(): boolean {
+		return this.surfaced().exported;
+	}
+}
+
+export const PASS_FACTS = ['irSurface', 'layout', 'spelledTrivia', 'reservedWordsets', 'polymorphVariants', 'fieldAliasMap'] as const satisfies readonly (keyof NodeMap)[];
+
+export type PassFacts = Pick<NodeMap, (typeof PASS_FACTS)[number]>;
+
+export function unwrittenPassFacts<M extends { readonly name: string }>(map: M): M & PassFacts {
+	for (const fact of PASS_FACTS) {
+		Object.defineProperty(map, fact, {
+			configurable: true,
+			get(): never {
+				throw new Error(`surface: '${map.name}' has no surface yet, so no ${fact} (compile derives it last)`);
+			}
+		});
+	}
+	return map as M & PassFacts;
+}
+
+export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends SurfacedNode {
 	static [Symbol.hasInstance]<V>(value: unknown extends V ? V : [Extract<V, { readonly modelType: 'alias' }>] extends [never] ? V : never): boolean {
 		return Function.prototype[Symbol.hasInstance].call(this, value);
 	}
@@ -1294,7 +1404,6 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	readonly hidden: boolean;
 	irKey?: string;
 	typeKey?: string;
-	readonly metadata: OpaqueFacts = opaqueFacts({});
 	abstract readonly modelType: ModelType;
 
 	get kindId(): number | undefined {
@@ -1351,6 +1460,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			rowless?: RowlessDisplaySource;
 		}
 	) {
+		super();
 		this.endTerminals = ruleEdgeTerminals(rule, { edge: 'end' });
 		this.leadingTerminals = ruleEdgeTerminals(rule, { edge: 'start' });
 		this.wordMatcher = opts.wordMatcher;
@@ -1409,7 +1519,6 @@ export interface AssembledNonterminalInit {
 	readonly trailingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
-	readonly metadata?: OpaqueFacts;
 	readonly reservedWordsets?: readonly string[];
 	readonly required?: true;
 	readonly coOptional?: SlotCoOptional;
@@ -1446,7 +1555,50 @@ export function mergeSourceRuleIds(...groups: readonly (readonly RuleId[] | unde
 	return out;
 }
 
+export interface SlotChain {
+	readonly storage: readonly string[];
+	readonly slots: readonly string[];
+	readonly list?: true;
+}
+
+export interface SlotFactoryFacts {
+	readonly valueSource: boolean;
+	readonly blank: boolean;
+}
+
 export class AssembledNonterminal {
+	private factoryFacts: SlotFactoryFacts | undefined;
+
+	stampFactoryFacts(facts: SlotFactoryFacts): void {
+		if (this.factoryFacts !== undefined) throw new Error(`surface: slot '${this.name}' already has its factory facts; the surface is derived once`);
+		this.factoryFacts = facts;
+	}
+
+	private factoryFacted(): SlotFactoryFacts {
+		if (this.factoryFacts === undefined) throw new Error(`surface: slot '${this.name}' has no factory facts yet (compile derives them last)`);
+		return this.factoryFacts;
+	}
+
+	get valueSource(): boolean {
+		return this.factoryFacted().valueSource;
+	}
+
+	get blank(): boolean {
+		return this.factoryFacted().blank;
+	}
+
+	private chainFact: { readonly chain: SlotChain | undefined } | undefined;
+
+	stampChain(chain: SlotChain | undefined): void {
+		if (this.chainFact !== undefined) throw new Error(`surface: slot '${this.name}' already has its chain; the surface is derived once`);
+		this.chainFact = { chain };
+	}
+
+	get chain(): SlotChain | undefined {
+		if (this.chainFact === undefined) throw new Error(`surface: slot '${this.name}' has no chain fact yet (compile derives it last)`);
+		return this.chainFact.chain;
+	}
+
 	readonly values: readonly NodeOrTerminal[];
 	readonly fieldName?: string;
 	readonly inlinedFrom?: string;
@@ -1455,7 +1607,6 @@ export class AssembledNonterminal {
 	readonly trailingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
-	readonly metadata: OpaqueFacts;
 	readonly declaredWordsets?: readonly string[];
 	readonly required?: true;
 	readonly coOptional?: SlotCoOptional;
@@ -1509,7 +1660,6 @@ export class AssembledNonterminal {
 		this.trailingDelimiter = init.trailingDelimiter ?? (init.hasTrailingDelimiter ? 'mandatory' : 'none');
 		this.leadingDelimiter = init.leadingDelimiter ?? (init.hasLeadingDelimiter ? 'mandatory' : 'none');
 		this.sourceRuleIds = init.sourceRuleIds;
-		this.metadata = init.metadata ?? opaqueFacts({});
 		this.declaredWordsets = init.reservedWordsets;
 		this.required = init.required;
 		this.coOptional = init.coOptional;
@@ -1527,7 +1677,6 @@ export class AssembledNonterminal {
 			trailingDelimiter: this.trailingDelimiter,
 			leadingDelimiter: this.leadingDelimiter,
 			sourceRuleIds: this.sourceRuleIds,
-			metadata: this.metadata,
 			reservedWordsets: this.declaredWordsets,
 			required: this.required,
 			coOptional: this.coOptional,
@@ -2962,6 +3111,10 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly terminatedSeparator: boolean;
 	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
+
+	get defaultDelimiter(): string {
+		return this.resolvedDelimiterArm ?? 'Delimiter.None';
+	}
 	resolvedSeparatorArm?: string;
 
 	constructor(
@@ -3053,7 +3206,7 @@ export function fromFunctionNameOf(identity: { readonly factoryName?: string | u
 	return `coerceTo${identity.typeName}`;
 }
 
-export class AssembledAlias<T extends StorageNode = StorageNode> {
+export class AssembledAlias<T extends StorageNode = StorageNode> extends SurfacedNode {
 	readonly modelType = 'alias' as const;
 	readonly kind: string;
 	readonly kindEntry: GeneratedKindEntry | undefined;
@@ -3069,7 +3222,6 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	irKey: string;
 	readonly tokenForm: boolean;
 	typeKey: string | undefined = undefined;
-	readonly metadata: OpaqueFacts = opaqueFacts({});
 	userFacing: boolean = true;
 	factoryInline: boolean = false;
 	triviaInterior: boolean = false;
@@ -3083,6 +3235,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	#storageNode: T | undefined;
 
 	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
+		super();
 		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, tokenForm: this.tokenForm } = identity);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
