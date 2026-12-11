@@ -17,18 +17,8 @@ import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
-import {
-	interiorSlotGuards,
-	numberInputType,
-	numberTextArgs,
-	numericLiteralSignature,
-	numericConfigSlots,
-	numericLeafShape,
-	numericSlotKeys,
-	numericSlotShape,
-	optionalGroupPeers,
-	numericSlotInputs
-} from './interior.ts';
+import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
+import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { kindIdRef, kindDiscriminantExpr, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -56,7 +46,8 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, parenthesizeUnion, slotListTypeOf, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, factoryTakesSpreadChildren, forwardedOptionsTarget, forwardsTargetArguments, reportSkippedParserSymbol, soleSlotFacts, type SoleSlotFacts, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, transparentWrapperContentSlot, isAuthoredCompound, enumMemberDiscriminant, registeredSlots, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, transparentContentKindNames, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, parenthesizeUnion, slotListTypeOf, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, factoryTakesSpreadChildren, forwardedOptionsTarget, reportSkippedParserSymbol, soleSlotFacts, type SoleSlotFacts, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, transparentWrapperContentSlot, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, transparentContentKindNames, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, resolveDirectFactorySlot, isListStorage } from '../compiler/model/shared.ts';
 import {
 	collectRefineKindInfos,

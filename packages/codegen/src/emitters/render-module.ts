@@ -71,7 +71,7 @@ import {
 	type NodeProjection
 } from './node-projection.ts';
 import { listViewOwners, wrappedItemLists } from './factories.ts';
-import { interiorOf } from './interior.ts';
+import { interiorOf } from '../compiler/model/interior.ts';
 import { ENVELOPE_PINS, assertEnvelopeExtrasPinned, type EnvelopeClaims, type EnvelopePin } from './envelope-claims.ts';
 import { boxedPayloadsOf, nodeSizesOf, PAYLOAD_CEILING_BYTES } from './boxed-payloads.ts';
 import { getNodeProjection } from './node-projection-cache.ts';

@@ -1,17 +1,17 @@
-import type { NodeMap } from '../compiler/types.ts';
-import type { AssembledNode, AssembledNonterminal, DelimiterFacetRole } from '../compiler/model/node-map.ts';
-import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import type { NodeMap } from '../types.ts';
+import type { AssembledNode, AssembledNonterminal, DelimiterFacetRole } from './node-map.ts';
+import type { KindEnumEntry } from './kind-discriminant.ts';
 import { armIdOf } from './render-options-rs.ts';
-import { hasBlankArm } from '../compiler/model/site-preferences.ts';
+import { hasBlankArm } from './site-preferences.ts';
 import { numberSlotsOf } from './interior.ts';
-import { AssembledList, deriveSlotCardinality, resolveSlotAliasPairs, storageNodeOf } from '../compiler/model/node-map.ts';
-import { hoistedCardinality, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { collectAliasSourceKinds, forwardsTargetArguments, resolveFactoryFieldNames, isAuthoredCompound, registeredSlots } from './shared.ts';
-import { classifyFactoryShape, forwardedTargetKind } from '../compiler/model/shared.ts';
-import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
+import { AssembledList, deriveSlotCardinality, isAuthoredCompound, resolveSlotAliasPairs, storageNodeOf } from './node-map.ts';
+import { hoistedCardinality, wrapperChainOfSlot } from './wrapper-chain.ts';
+import { collectAliasSourceKinds, forwardsTargetArguments, resolveFactoryFieldNames, registeredSlots } from './shared.ts';
+import { classifyFactoryShape, forwardedTargetKind } from './shared.ts';
+import { resolveFieldStorageInfo } from './field-storage.ts';
 import type { FactoryShape } from './shared.ts';
-import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '../polymorph-variant.ts';
-import type { VariantChild } from '../compiler/model/variant-children.ts';
+import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '../../polymorph-variant.ts';
+import type { VariantChild } from './variant-children.ts';
 
 export type { FactoryShape } from './shared.ts';
 

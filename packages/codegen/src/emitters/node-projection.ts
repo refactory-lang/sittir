@@ -23,7 +23,8 @@ import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, slotDropKindIds } from './shared.ts';
 import { isTextLeaf } from '../compiler/model/shared.ts';
-import { affixedInterior, interiorOf } from './interior.ts';
+import { affixedInterior } from './interior.ts';
+import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
 import { rustStringLiteral } from '../util/string-literal.ts';
 import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts

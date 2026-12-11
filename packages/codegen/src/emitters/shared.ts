@@ -94,28 +94,10 @@ import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindIdRef, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
-import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, isListStorage, isSlotBearingCompound, lexedContentSlot, resolveDirectFactorySlot, slotLiteralValues, type ClassifiedFactoryShape, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
+import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, isListStorage, isSlotBearingCompound, lexedContentSlot, resolveDirectFactorySlot, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
+import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
-
-export function collectAliasSourceKinds(nodeMap: NodeMap): Set<string> {
-	const out = new Set<string>();
-	for (const [, n] of nodeMap.nodes) {
-		const nStorage = storageNodeOf(n);
-		if (nStorage instanceof AssembledSupertype) {
-			for (const name of Object.keys(nStorage.subtypeParseNames ?? {}))
-				if (nodeMap.nodes.get(name)?.surfaceHidden === true) out.add(name);
-		}
-		for (const slot of nStorage.slots) {
-			for (const v of slot.values) {
-				if (!isNodeRef(v)) continue;
-				const name = storageKindOfRef(v.node);
-				if (nodeMap.nodes.get(name)?.surfaceHidden === true) out.add(name);
-			}
-		}
-	}
-	return out;
-}
 
 export function collectAliasTargetToSourceMap(nodeMap: NodeMap): Map<string, string> {
 	const out = new Map<string, string>();
@@ -300,7 +282,6 @@ export function kindEnumAltIdPairs(
 	}
 	return out;
 }
-export type FactoryShape = ClassifiedFactoryShape;
 export type ChildFactorySurface = 'direct' | 'spread';
 
 export function stringConstructibleTexts(kind: string, nodeMap: NodeMap): string[] {
@@ -412,26 +393,12 @@ export function transparentContentKindNames(kinds: readonly string[], nodeMap: N
 	return content === undefined ? [...kinds] : [...kinds, ...slotKindNames(content)];
 }
 
-export function forwardsTargetArguments(node: AssembledNode, nodeMap: NodeMap): boolean {
-	return forwardedTargetKind(node, nodeMap) !== null && registeredSlots(storageNodeOf(node)).length === 0;
-}
-
 export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
 	if (!forwardsTargetArguments(node, nodeMap)) return undefined;
 	const target = nodeMap.nodes.get(forwardedTargetKind(node, nodeMap)!)!;
 	if (registeredSlots(storageNodeOf(target)).length === 0) return undefined;
 	const shape = classifyFactoryShape(target, nodeMap);
 	return shape === 'spread' || shape === 'elements' ? undefined : target;
-}
-
-export function resolveFactoryFieldNames(node: AssembledNode): readonly string[] | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (nodeStorage instanceof AbstractAssembledCompound) {
-		if (nodeStorage.slots.length === 0) return undefined;
-		return nodeStorage.configSlots.map((field) => field.name);
-	}
-	if (nodeStorage instanceof AssembledList) return [canonicalSeparatedListField(nodeStorage).name];
-	return undefined;
 }
 
 function classifyChildFactorySurface(node: AssembledNode, nodeMap: NodeMap): ChildFactorySurface | null {
@@ -661,15 +628,6 @@ export function assertOmittedSlotsFilled(
 			throw emitShapeFailure({ code: 'required-slot-without-empty-default', message: `${node.kind}: its builder may omit the required slot ${slot.name}, which has no empty default` });
 		}
 	}
-}
-
-export function registeredSlots(node: {
-	readonly slots: readonly AssembledNonterminal[];
-	readonly configSlots?: readonly AssembledNonterminal[];
-}): readonly AssembledNonterminal[] {
-	if (node.configSlots === undefined) return node.slots.filter((slot) => slot.registeredOption !== undefined);
-	const config = new Set(node.configSlots);
-	return node.slots.filter((slot) => !config.has(slot));
 }
 
 export function optionKeysOf(node: {

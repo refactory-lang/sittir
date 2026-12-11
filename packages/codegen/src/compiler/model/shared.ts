@@ -2,7 +2,7 @@ import { asciiJson } from '../../util/generated-source.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { SlotBearingCompound, StorageNode, AssembledAlias } from './node-map.ts';
 import type { NodeMap } from '../types.ts';
-import { storageNodeOf, type FullFormAffix, isWordOrBuilderTextLeaf, isBuilderTextLeaf, suppliesNoContent, isBuilderlessPunctuationLeaf, isHiddenPresenceMarker, isDelimiterToken } from './node-map.ts';
+import { storageNodeOf, type FullFormAffix, isWordOrBuilderTextLeaf, isBuilderTextLeaf, suppliesNoContent, isBuilderlessPunctuationLeaf, isHiddenPresenceMarker, isDelimiterToken, AssembledSupertype, isNodeRef, storageKindOfRef, canonicalSeparatedListField } from './node-map.ts';
 import type { AssembledNonterminal, NodeOrTerminal, AssembledNode } from './node-map.ts';
 import { isNamelessCopy, AssembledKeyword, AssembledPunctuation, AssembledEnum, isTerminalValue, isPatternValue, isRequired, isMultiple, AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledList } from './node-map.ts';
 import { slotKindNames } from './slot-kinds.ts';
@@ -189,4 +189,48 @@ export function classifyFromEmission(kind: string, node: AssembledNode, context:
 	const parserSymbolEmission = classifyParserSymbolEmission(kind, { kindEntries: context.kindEntries });
 	if (parserSymbolEmission !== 'emit') return parserSymbolEmission;
 	return node.rawFactoryName && node.fromFunctionName ? 'emit' : 'skip-no-from-surface';
+}
+
+export function collectAliasSourceKinds(nodeMap: NodeMap): Set<string> {
+	const out = new Set<string>();
+	for (const [, n] of nodeMap.nodes) {
+		const nStorage = storageNodeOf(n);
+		if (nStorage instanceof AssembledSupertype) {
+			for (const name of Object.keys(nStorage.subtypeParseNames ?? {}))
+				if (nodeMap.nodes.get(name)?.surfaceHidden === true) out.add(name);
+		}
+		for (const slot of nStorage.slots) {
+			for (const v of slot.values) {
+				if (!isNodeRef(v)) continue;
+				const name = storageKindOfRef(v.node);
+				if (nodeMap.nodes.get(name)?.surfaceHidden === true) out.add(name);
+			}
+		}
+	}
+	return out;
+}
+
+export type FactoryShape = ClassifiedFactoryShape;
+
+export function forwardsTargetArguments(node: AssembledNode, nodeMap: NodeMap): boolean {
+	return forwardedTargetKind(node, nodeMap) !== null && registeredSlots(storageNodeOf(node)).length === 0;
+}
+
+export function resolveFactoryFieldNames(node: AssembledNode): readonly string[] | undefined {
+	const nodeStorage = storageNodeOf(node);
+	if (nodeStorage instanceof AbstractAssembledCompound) {
+		if (nodeStorage.slots.length === 0) return undefined;
+		return nodeStorage.configSlots.map((field) => field.name);
+	}
+	if (nodeStorage instanceof AssembledList) return [canonicalSeparatedListField(nodeStorage).name];
+	return undefined;
+}
+
+export function registeredSlots(node: {
+	readonly slots: readonly AssembledNonterminal[];
+	readonly configSlots?: readonly AssembledNonterminal[];
+}): readonly AssembledNonterminal[] {
+	if (node.configSlots === undefined) return node.slots.filter((slot) => slot.registeredOption !== undefined);
+	const config = new Set(node.configSlots);
+	return node.slots.filter((slot) => !config.has(slot));
 }

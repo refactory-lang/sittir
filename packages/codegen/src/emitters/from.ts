@@ -8,7 +8,8 @@ import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
 import { foldedKindOf, hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
 import { configKeysOf } from '../compiler/model/sub-factories.ts';
-import { bareInteriorText, bareNumberShape, interiorSlotGuards, kindNumberShape, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts, numericLeafShape, numericSlotShape, type NumberShape } from './interior.ts';
+import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts } from './interior.ts';
+import { bareInteriorText, kindNumberShape, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { kindIdRef, kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -22,7 +23,8 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, bareValueSlot, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, fromBareInput, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, soleSlotFacts, type SoleSlotFacts, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, transparentContentKindNames, transparentWrapperContentSlot, registeredSlots, pruneUnusedImports, classifyKindsForResolver, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, bareValueSlot, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, fromBareInput, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, soleSlotFacts, type SoleSlotFacts, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, transparentContentKindNames, transparentWrapperContentSlot, pruneUnusedImports, classifyKindsForResolver, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, slotLiteralValues, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import {
 	admitStatement,

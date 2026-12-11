@@ -62,15 +62,17 @@ import {
 	type NodeRef
 } from '../../../compiler/model/node-map.ts';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
-import { buildFactoryMap } from '../../factory-map.ts';
+import { buildFactoryMap } from '../../../compiler/model/factory-map.ts';
 import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
 import { slotResolverKinds, transparentEnvelopeTextLeaves } from '../../from.ts';
-import { DECIMAL_PARTS, interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, kindNumberShape, numberSlotsSpellValue, numberSpelling, numericSlotShape, readsEveryInteger, slotPattern, wholeTextPattern, wholeTextShape, type NumberShape } from '../../interior.ts';
+import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
+import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
 import { leafReDeclaration } from '../../factories.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
-import { finalSeatOf, registeredSlots } from '../../shared.ts';
+import { finalSeatOf } from '../../shared.ts';
+import { registeredSlots } from '../../../compiler/model/shared.ts';
 import { lexedContentSlot } from '../../../compiler/model/shared.ts';
 import type { PickDiagnosticCode } from '../../../types/diagnostics.ts';
 import { resolveFieldStorageInfo } from '../../../compiler/model/field-storage.ts';

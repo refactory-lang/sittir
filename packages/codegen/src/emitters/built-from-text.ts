@@ -4,7 +4,7 @@ import { isBuilderTextLeaf, isDelimiterToken, isPatternLeaf, storageNodeOf, type
 import { anchoredLeafRegex } from '../compiler/model/leaf-pattern.ts';
 import { isAffixedLeaf, referencedKinds } from './shared.ts';
 import { classifyFactoryEmission } from '../compiler/model/shared.ts';
-import { interiorOf, type NodeInterior } from './interior.ts';
+import { interiorOf, type NodeInterior } from '../compiler/model/interior.ts';
 import { leafReDeclaration } from './factories.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 

@@ -8,9 +8,10 @@ import { REPARSE_HOSTS } from '../../../../rust/src/reparse-hosts.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import type { NodeMap } from '../types.ts';
 import { AssembledList, type AssembledNode, storageNodeOf } from '../model/node-map.ts';
-import { factoryTakesSpreadChildren, fromForwardsToChildFactory, resolveFactoryFieldNames, soleSlotFacts } from '../../emitters/shared.ts';
+import { factoryTakesSpreadChildren, fromForwardsToChildFactory, soleSlotFacts } from '../../emitters/shared.ts';
+import { resolveFactoryFieldNames } from '../model/shared.ts';
 import { classifyFactoryShape } from '../model/shared.ts';
-import { buildFactoryMap } from '../../emitters/factory-map.ts';
+import { buildFactoryMap } from '../model/factory-map.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 

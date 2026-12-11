@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { RenderRule } from '../../types/rule.ts';
 import { AssembledBranch, AssembledNonterminal, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTables, withParseName } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { buildFactoryMap } from '../factory-map.ts';
+import { buildFactoryMap } from '../../compiler/model/factory-map.ts';
 
 const rule = { type: 'SEQ', members: [] } as unknown as RenderRule;
 const text = (value: string): NodeOrTerminal => ({ kind: 'terminal', value, multiplicity: 'single' }) as unknown as NodeOrTerminal;

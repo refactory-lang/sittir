@@ -7535,3 +7535,255 @@ The non-default arms of a polymorph, each with its leading regex (the `leadSourc
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::leadSources`
 
 The alternatives a kind's text can begin with (`LeadAlternative`): each literal, each pattern, and each symbol resolved through the node map. A kind that can begin empty throws, since any text could read as it, and so does one the node map cannot read.
+
+### `packages/codegen/src/compiler/model/shared.ts::collectAliasSourceKinds`
+
+```text
+/**
+ * Collect hidden source kinds (`surfaceHidden` nodes) referenced via any field
+ * / child value slot across the node map, and every hidden subtype a
+ * supertype aliases to a visible name (its `subtypeParseNames`). These are
+ * the kinds whose factory stamps `$type: '_X'` at construction — emission
+ * paths (factories, templates, types) must include them even though they're
+ * hidden. A flattened variant parent is a supertype whose variant children
+ * are aliased (`_assignment_eq` as `assignment_eq`), so they are reached
+ * through that alias, not through a slot.
+ */
+```
+
+### `packages/codegen/src/compiler/model/shared.ts::resolveFactoryFieldNames`
+
+```text
+/** The factory's declared field names — a compound's slots as the model
+ *  holds them (every slot is a factory field; the class is the surface),
+ *  a list's canonical element field. */
+```
+
+### `packages/codegen/src/compiler/model/interior.ts::numberShape`
+
+The numeric shape of a guard pattern: an integer written in base 2, 8, 10 or 16 with the prefix the pattern requires (`0x`, `0o`, `0b`, or none), or a float, or nothing. It is found by probing the anchored pattern, never by reading its source: a base is taken when the pattern accepts digits of that base (with the prefix, when it needs one) and rejects a digit outside it, so `0x[0-9a-f]+` is hex with prefix `0x`, a bare `[\da-fA-F]+` is hex with no prefix, `\d+` is decimal, and a pattern that accepts a letter outside the base, or the empty string, has no shape. A float is a pattern that accepts a float numeral and no letter; its shape also carries the spelling a whole number takes in it, probed as `1.0`, `1.` then `1e0` (rust's `float_literal` takes `.0`, so `1` writes `1.0`), or none when the pattern spells no whole number (a leading-point float), leaving a whole number to its plain text for the guard to reject. The one classifier behind bare-number coercion, the number acceptance of builders and the widened config types.
+
+### `packages/codegen/src/compiler/model/interior.ts::numberShapeOfPattern`
+
+`numberShape` of a pattern source, compiled the way every leaf guard is.
+
+### `packages/codegen/src/compiler/model/interior.ts::numericSlotShape`
+
+The shape of a text slot whose values are one pattern; a slot of any other kind has none.
+
+### `packages/codegen/src/compiler/model/interior.ts::numericLeafShape`
+
+The shape of a pattern leaf's own text pattern.
+
+### `packages/codegen/src/compiler/model/interior.ts::bareInteriorText`
+
+Whether a lexed kind with no single content slot takes a bare string as its whole text, and the number shape of that text when it is numeric (`numberShape` over the interior guard, compiled once by `interiorGuard` for the leaf guard and for this probe). A bare string is projected onto the kind's slots through its token interior.
+
+### `packages/codegen/src/compiler/model/shared.ts::registeredSlots`
+
+The slots of a node that take their value from the options argument instead of the config: the node's slots minus its `configSlots`. The options argument trails a direct value or a config and leads spread children (`leadingOptionsOf`). It inherits the model's inert-registration rule, so a compound whose every slot is registered keeps them all as config slots and has no registered slots here. Every consumer that asks whether a slot is registered (the factory surface, `from()`, the test emitter, `leadingOptionsOf` and the exported `FactorySlotMeta.registered`) reads it from this one function, never from the raw `registeredOption` stamp. A node with no `configSlots` falls back to the stamp.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactoryMapData::polymorphVariants`
+
+Polymorph variant discriminators, one `PolymorphVariantDescriptor` per
+polymorph parent kind, read by `nodeToConfig` to stamp `$variant` on a
+derived config the caller didn't supply one for.
+`collectVariantAdoptedBranches` builds it: every authored compound
+(`isAuthoredCompound`) with at least one variant child, kept even when
+parser-hidden if it aliases into a visible kind. `childKind` maps each
+child kind to its variant name (`mapVariantChildKindsToNames`, reading the
+name variant-structural derivation already resolved). `definedBy` is
+`'enrich'` only when every one of the kind's variant children was itself
+enrich-stamped (`VariantChild.definedBy`); one hand-declared arm (a
+`variant()` override) makes the whole kind `'override'`.
+
+### `packages/codegen/src/compiler/model/shared.ts::collectAliasSourceKinds`
+
+```text
+/**
+ * Compute the set of kind names referenced by any structural node in the
+ * NodeMap — walked once, consumed by multiple emitters.
+ *
+ * A kind is "referenced" when it appears in:
+ *   - A structural node's `fields[*].values` (node-ref kind names).
+ *   - A structural node's `children[*].values` (node-ref kind names).
+ *   - A polymorph form's fields / children (same, per form).
+ *   - A supertype's `subtypes` list.
+ *
+ * Emitters that decide which terminal aliases to emit
+ * use this to skip unreferenced terminals whose only consumer is a missing
+ * factory binding. Previously duplicated in `types.ts::computeReferencedKinds`,
+ * `type-test.ts` (inline walker), and `types.ts::collectAndEmitTokenTypeAliases`
+ * (inline walker) — one walk, three derivations that had to stay in sync.
+ *
+ * @param nodeMap - The assembled node map to walk.
+ * @returns The set of referenced kind strings.
+ */
+```
+
+### `packages/codegen/src/compiler/model/factory-map.ts::collectVariantAdoptedBranches`
+
+Variant-adopted branches are kinds that classify as `branch` but still
+carry the variant-child kinds on `variantChildKinds`. They must land in
+`polymorphVariants` so that `.from()`-dispatch and the validator's deep-read
+path both know which kinds participate in `variant()` adoption.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::mapVariantChildKindsToNames`
+
+Reads the name each variant child already carries. The name was resolved once
+during structural derivation — from the author's declaration where there is
+one, else from the prefix convention — so this is a projection into the
+`{childKind: name}` shape the model file wants, not a second derivation.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::module`
+
+```text
+/**
+ * `buildFactoryMap` — the single derivation for validator-only factory
+ * metadata (factory shapes, field-alias map, factory field lists, per-kind
+ * slot metadata, polymorph variant dispatch tables).
+ *
+ * this metadata is no longer emitted to a standalone `factory-map.json5`.
+ * `emitters/node-model.ts` calls `buildFactoryMap` ONCE and folds its output
+ * into `node-model.json5` (per-node `factoryShape`/`factoryFields`; top-level
+ * `polymorphVariants`/`factorySlots`/`fieldAliasMap`). The validators read it
+ * back via `validate/common.ts`'s `loadNodeModel`. This module is therefore a
+ * pure derivation library — it produces no on-disk artifact of its own.
+ *
+ * The function-valued `_factoryMap` stays in `factories.ts` — it can't
+ * round-trip through JSON.
+ */
+```
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactoryMapData::forwardsTo`
+
+```text
+/** Companion fact to a `'forwarded'` factoryShape: the kind whose
+	 *  constructor the factory forwards. Present iff the shape is
+	 *  'forwarded'; transitive chains resolve by following entries. */
+```
+
+### `packages/codegen/src/compiler/model/render-options-rs.ts::armIdOf`
+
+The kind id one preference arm stands for: `BLANK_KIND_ID` for the blank arm,
+else the id of the arm's kind (or of its value, for an arm with no kind). The
+native options table's allowed and default ids, and the factory map's
+`optionDefault`, both come from it.
+
+### `packages/codegen/src/compiler/model/interior.ts::interiorOf`
+
+```text
+The slot structure of a lexed kind, derived once from its render rule and its slots: an ordered list of
+literal, flag, enum and slot entries, the anchored regex with one named group per slot, and the config key of
+each slot. `node-model.json5`, `TOKEN_INTERIORS`, the wrap projection, the leaf registry and the per-slot
+guards all read this; nothing re-derives it. Slots are matched left to right, each greedy (the regex's own
+semantics, the lexer's longest match over the whole token). A lexed kind whose render rule is not a sequence, or
+whose member is neither template text nor a slot, is a compile-time error naming the kind and the member. An
+optional literal followed by a literal it cannot be told apart from at their first differing character is a
+compile-time error naming both. An optional group of members (a nested optional sequence) is walked
+recursively: the regex wraps it in an optional non-capturing group, while `entries` stays the flat list of
+literal, flag, enum and slot entries every consumer reads, so a slot inside a group is guarded, typed and
+projected like any other, and an optional pattern slot is an optional named group.
+```
+
+### `packages/codegen/src/compiler/model/interior.ts::walkInterior`
+
+Resolves a lexed kind's `interiorTree` against its slots: an entry for a literal, flag, enum or slot, and a group node for a nested sequence, walked recursively. A member that is none of these, or names no slot, is refused here, when the interior is asked for, not when the node is built.
+
+### `packages/codegen/src/compiler/model/interior.ts::interiorNodesOf`
+
+The resolved interior of a lexed kind, or `undefined` for any other node.
+
+### `packages/codegen/src/compiler/model/interior.ts::interiorNodePattern`
+
+The regex of an interior node: an entry's own pattern, or a group's members joined inside an optional non-capturing group.
+
+### `packages/codegen/src/compiler/model/interior.ts::flattenNodes`
+
+The leaf entries of an interior tree in order, the flat list consumers read.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta::registered`
+
+```text
+/** A registered (spelling/choice) slot has no home in the factory's
+	 * config object — it moves to the trailing options argument. */
+```
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta::optionDefault`
+
+The grammar default of a registered slot, in the value domain the builder takes:
+the spelling text for a spelling slot, the arm's kind id for a choice slot
+(`BLANK_KIND_ID` for the blank arm). Absent when the map was built without kind
+entries. The validator's argument builder and the example printer omit a value
+equal to it.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::optionDefaultOf`
+
+Resolves a registered slot's `optionDefault`: the stamped `optionDefaultArm`
+as text for a spelling slot, else `armIdOf` over the arm's stamped kind, so
+the id matches the native options table's default for the same site.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::createFactorySlotMeta`
+
+One slot's factory metadata: its model name (`propertyName`, the key a config holds it under), its arity facts plus, for a registered slot,
+`registered` and `optionDefault`.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactoryMapData`
+
+The data the factory map is built from: shapes, forwards, field aliases, slots and variants.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactoryMapData::forwardsArguments`
+
+The kinds whose factory forwards its arguments to another factory.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta`
+
+The metadata of one factory slot.
+
+### `packages/codegen/src/compiler/model/shared.ts::forwardsTargetArguments`
+
+Whether a node's factory forwards its arguments to its target.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta::separator`
+
+The separator a factory slot takes.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta::blank`
+
+True when the slot has a blank arm, so the factory's writes store the blank marker for `null`.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta::delimiterRole`
+
+The delimiter role of the slot the factory builds, when it plays one.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta::preferenceOf`
+
+The open token and facet the slot prefers to render with, when it has a preference.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::FactorySlotMeta::spellings`
+
+The spellings of the slot's members, as the factory builds them.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::unbuilt`
+
+Whether a kind has no builder of its own: a surface-hidden kind no alias shows, or a kind under a fold, which is built through its fold. `buildFactoryMap` gives such a kind no factory shape, fields or slots, and `collectVariantAdoptedBranches` no variant entry.
+
+### `packages/codegen/src/compiler/model/interior.ts::NumberShape::complete`
+
+Whether a number shape has every part it needs to read a number.
+
+### `packages/codegen/src/compiler/model/interior.ts::DECIMAL_PARTS`
+
+The decimal parts a number kind's slots can spell, in the order a spelling writes them: integer, fraction, exponent, marker, exponent sign. Each is a key of `PortableDecimalParts`. `numberSlotsOf` returns a kind's numeric slots in this order and refuses a numeric slot that is none of them.
+
+### `packages/codegen/src/compiler/model/interior.ts::numberSlotsOf`
+
+The slots a number kind's value is written from, for a kind with a number shape; none for any other kind. When the kind's builder takes no config, they are the slots of its lexed content's number spelling. When it takes a config, they are the numeric slots that spell their own base, or, with none, its lexed content's spelling or its base prefix and digits (`prefixedDigits`); two or more must each be a decimal part (`DECIMAL_PARTS`) and come back in that order, else the emit fails with `portable-vocabulary-mismatch`. The factory map stamps them, less the kind's options, as the slots' `valueSource`.
+
+### `packages/codegen/src/compiler/model/interior.ts::prefixedDigits`
+
+The base-prefix slot and the digits slot of a config kind whose prefix is a choice of its own: the whole text has a prefixed integer shape, the interior opens with an enum slot holding that prefix, and one slot holds digits of that base. Empty for any other kind.
+
+### `packages/codegen/src/compiler/model/render-options-rs.ts::idOf`
+
+The catalog id of a kind. A kind with no entry or no id fails, naming the site that asked for it.
