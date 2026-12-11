@@ -612,4 +612,4 @@ Refuses a measurement that would time code other than what its sources say. The 
 
 ### `packages/tools/src/codegen-surface.ts::assembledRuleOf`
 
-The rule a node was assembled from, read from the compilation's table: a list's simplified rule, any other kind's render rule. A keyword or punctuation the catalog supplies has no entry, and its rule is its own text. The discovery tools read it, since a node holds no rule.
+The rule a node was assembled from, read from the compilation's tables: a compound's render rule, a list's or a leaf's simplified rule. A keyword or punctuation the catalog supplies has no entry, and its rule is its own text. The discovery tools read it, since a node holds no rule.

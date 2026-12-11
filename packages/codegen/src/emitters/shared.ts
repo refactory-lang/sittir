@@ -2,7 +2,6 @@ import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { TaggedLiteral, SlotBearingCompound, StorageNode, AssembledAlias } from '../compiler/model/node-map.ts';
-import { SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
 import type { NodeMap } from '../compiler/types.ts';
 import {
 	AssembledSupertypeEnvelope,
@@ -592,7 +591,8 @@ export function ownTextLeaf(node: AssembledNode | undefined): OwnTextLeaf | unde
 
 export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
 	if (node === undefined || lexedContentSlot(node) === undefined) return false;
-	return sequenceHoldsLiteral((storageNodeOf(node) as AbstractAssembledCompound).templateLayout);
+	const tree = (storageNodeOf(node) as AssembledLexedPattern).interiorTree;
+	return !('rootType' in tree) && tree.some((member) => 'lit' in member);
 }
 
 export function bareValueSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
@@ -1359,11 +1359,6 @@ export function slotDropKindIds(slot: AssembledNonterminal, owner: AssembledNode
 	const tagged = owner !== undefined && slot.fieldName !== undefined ? taggedLiteralsUnder(owner, slot.fieldName) : [];
 	for (const literal of tagged) add(literal.text, literal.kindId);
 	return ids;
-}
-
-function sequenceHoldsLiteral(layout: unknown): boolean {
-	const members = (layout as { readonly [STRING]?: unknown; readonly [SEQ]?: readonly object[] })[SEQ];
-	return members?.some((member) => STRING in member) === true;
 }
 
 function taggedLiteralsUnder(owner: AssembledNode, field: string): readonly TaggedLiteral[] {
