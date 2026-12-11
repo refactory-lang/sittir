@@ -34,7 +34,7 @@ function arenaEngine() {
 	return {
 		at: (chunk: number, word: number) => addressOf(chunk, word, format),
 		words: (values: readonly number[], length = values.length) => {
-			const chunk = arenaWords(length);
+			const chunk = arenaWords(length, false);
 			chunk.data.set(values);
 			return chunk;
 		},
@@ -72,15 +72,15 @@ const recordEngine = () => rust.createEngine();
 describe('a built arena rendered natively', () => {
 	it('writes records into native chunks in place, numbered from 1 as they are made, frees one it leaves with nothing live, and refuses an empty chunk', () => {
 		const native = arenaEngine();
-		const first = native.arenaWords(4);
+		const first = native.arenaWords(4, false);
 		expect(first.chunk).toBe(1);
 		expect(Array.from(first.data)).toEqual([0, 0, 0, 0]);
 		first.data.set([TSKindId.Identifier, 0]);
 		expect(Array.from(first.data)).toEqual([TSKindId.Identifier, 0, 0, 0]);
-		const second = native.arenaWords(8);
+		const second = native.arenaWords(8, false);
 		expect([second.chunk, second.data.length, second.freed]).toEqual([2, 8, [1]]);
 		expect(first.data.length).toBe(0);
-		expect(() => native.arenaWords(0)).toThrow(/chunk past/);
+		expect(() => native.arenaWords(0, false)).toThrow(/chunk past/);
 	});
 
 	it('reads a word no builder wrote as zero, inside its chunk', () => {
@@ -135,7 +135,7 @@ describe('a built arena rendered natively', () => {
 		native.dispose();
 		expect(data.length).toBe(0);
 		expect(() => native.arenaRender(native.at(chunk, 0))).toThrow(/the arena that built a side's record was released/);
-		expect(() => native.arenaWords(4)).toThrow(/the arena that built a side's record was released/);
+		expect(() => native.arenaWords(4, false)).toThrow(/the arena that built a side's record was released/);
 	});
 
 	it("refuses, by name, a record in a side once the engine that built it is disposed, and renders the rest after", async () => {
