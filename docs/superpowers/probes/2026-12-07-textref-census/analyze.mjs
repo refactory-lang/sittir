@@ -36,12 +36,13 @@ table(
 
 table(
 	'Word storage, by holder',
-	['grammar corpus', 'chunks', 'capacity words', 'used words', 'live words', 'unused', 'records', 'side records', 'list runs', 'link records', 'read sides'],
+	['grammar corpus', 'chunks', 'allocated bytes', 'capacity words', 'used words', 'live words', 'unused', 'records', 'side records', 'list runs', 'link records', 'read sides'],
 	lines.map((t) => {
 		const capacity = t.textref.chunk_capacity_words;
 		return [
 			label(t),
 			n(t.read_chunks),
+			n(t.allocated_bytes),
 			n(capacity),
 			n(t.used_words),
 			n(t.live_words),

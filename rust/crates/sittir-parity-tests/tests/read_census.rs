@@ -59,6 +59,9 @@ struct Tally {
     live_words: u64,
     /// The words from each read chunk's start to its last entry's end.
     used_words: u64,
+    /// The bytes every chunk of the reads' engines takes, its counts
+    /// included (`ArenaChunks::allocated_bytes`).
+    allocated_bytes: u64,
     /// Entries the walk did not reach, each taken to run to the next entry's
     /// start, or for a chunk's last entry to its last nonzero word.
     entries_unwalked: u64,
@@ -180,6 +183,7 @@ struct ReadWords {
     source: usize,
     live_words: u64,
     used_words: u64,
+    allocated_bytes: u64,
     capacity: u64,
     records: u64,
     side: u64,
@@ -213,6 +217,7 @@ impl ReadWords {
             source: tally.textref.source_index,
             live_words: tally.live_words,
             used_words: tally.used_words,
+            allocated_bytes: tally.allocated_bytes,
             capacity: tally.textref.chunk_capacity_words,
             records: tally.records.words,
             side: tally.side_encoded_words,
@@ -246,6 +251,7 @@ impl ReadWords {
         };
         self.live_words -= before.live_words;
         self.used_words -= before.used_words;
+        self.allocated_bytes -= before.allocated_bytes;
         self.capacity -= before.capacity;
         self.records -= before.records;
         self.side -= before.side;
@@ -388,6 +394,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         }
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
+        tally.allocated_bytes += built.allocated_bytes() as u64;
         tally.extents.clear();
         if let Some(root) = parsed.root {
             let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
