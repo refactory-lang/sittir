@@ -1503,24 +1503,54 @@ impl SideFacts {
 /// its byte span.
 pub(super) type SiteRow = (NodeIndex, KindId, Span);
 
-/// The rows of the parsed record at `holder`, by their number (`SideFacts::cell_row`) or by the site of
-/// the cell each describes (`SideFacts::site_row`), its side record's facts
-/// read on the first.
+/// Where the searches of one holder's rows by site stand: its side record's
+/// facts once read, the word of its run after the entries the searches
+/// read, and, once a search set off past the run's start finds none, each
+/// row's site with its row, in site order.
+#[derive(Debug, Default)]
+pub(super) struct RowSearch {
+    facts: Option<SideFacts>,
+    after: u32,
+    listed: Option<Vec<(CellSite, u32)>>,
+}
+
+/// A row `HolderRows::find` found: by a search of the run, with its kind
+/// and byte span, or among the rows listed, by its number alone.
+enum Found {
+    Searched(Option<SiteRow>),
+    Listed(Option<NodeIndex>),
+}
+
+/// The rows of the parsed record at `holder`, by their number
+/// (`SideFacts::cell_row`) or by the site of the cell each describes,
+/// searched from where the last search stood (`RowSearch`): sites asked in
+/// the order the run holds their rows read each entry once, and sites asked
+/// in any other order read them once more.
 pub(super) struct HolderRows<'a> {
     arena: &'a dyn ArenaRead,
     holder: Address,
-    facts: Option<SideFacts>,
+    search: RowSearch,
 }
 
 impl<'a> HolderRows<'a> {
     pub(super) fn new(arena: &'a dyn ArenaRead, holder: Address) -> Self {
-        Self { arena, holder, facts: None }
+        Self::resume(arena, holder, RowSearch::default())
+    }
+
+    /// The rows of `holder`, searched on from where `search` stood.
+    pub(super) fn resume(arena: &'a dyn ArenaRead, holder: Address, search: RowSearch) -> Self {
+        Self { arena, holder, search }
+    }
+
+    /// Where the searches stand, for `resume`.
+    pub(super) fn into_search(self) -> RowSearch {
+        self.search
     }
 
     fn facts(&mut self) -> Result<SideFacts, ArenaError> {
-        match self.facts {
+        match self.search.facts {
             Some(facts) => Ok(facts),
-            None => Ok(*self.facts.insert(SideFacts::read(self.arena, super::side_of(self.arena, self.holder)?)?)),
+            None => Ok(*self.search.facts.insert(SideFacts::read(self.arena, super::side_of(self.arena, self.holder)?)?)),
         }
     }
 
@@ -1535,27 +1565,50 @@ impl<'a> HolderRows<'a> {
         self.facts()?.cell_row(arena, row, || arena.header_kind(holder))
     }
 
-    /// The row describing the cell at `site`, with its kind and byte span
-    /// (`SideFacts::site_row`).
+    /// The row describing the cell at `site`, with its kind and byte span.
     ///
     /// # Errors
     ///
-    /// What reading the holder's side record and `SideFacts::site_row`
-    /// refuse.
+    /// What `site_index` and `row` refuse.
     pub(super) fn site(&mut self, site: CellSite) -> Result<Option<SiteRow>, ArenaError> {
-        Ok(self.site_from(site, 0)?.0)
+        match self.find(site)? {
+            Found::Searched(found) => Ok(found),
+            Found::Listed(row) => row.map(|row| self.row(row).map(|(kind, span)| (row, kind, span))).transpose(),
+        }
     }
 
-    /// `site`, looked for from the entry starting at word `from` of the run
-    /// on, with the word of the run after the entries read
-    /// (`SideFacts::site_row`).
+    /// The number of the row describing the cell at `site`: 1 for the
+    /// record's own node.
     ///
     /// # Errors
     ///
-    /// What `site` refuses.
-    pub(super) fn site_from(&mut self, site: CellSite, from: u32) -> Result<(Option<SiteRow>, u32), ArenaError> {
-        let (arena, holder) = (self.arena, self.holder);
-        self.facts()?.site_row(arena, site, from, || arena.header_kind(holder))
+    /// What reading the holder's side record and its run refuses
+    /// (`SideFacts::site_row`).
+    pub(super) fn site_index(&mut self, site: CellSite) -> Result<Option<NodeIndex>, ArenaError> {
+        Ok(match self.find(site)? {
+            Found::Searched(found) => found.map(|(row, ..)| row),
+            Found::Listed(row) => row,
+        })
+    }
+
+    /// The row describing the cell at `site`: looked up among the rows once
+    /// they are listed; else looked for ahead of the entries searched so
+    /// far, the rows listed when a search set off past the run's start finds
+    /// none.
+    fn find(&mut self, site: CellSite) -> Result<Found, ArenaError> {
+        if let Some(listed) = &self.search.listed {
+            return Ok(Found::Listed(listed.binary_search_by_key(&site, |&(site, _)| site).ok().map(|at| NodeIndex(listed[at].1))));
+        }
+        let (arena, holder, after) = (self.arena, self.holder, self.search.after);
+        let (found, read) = self.facts()?.site_row(arena, site, after, || arena.header_kind(holder))?;
+        if found.is_some() || after == 0 {
+            self.search.after = read;
+            return Ok(Found::Searched(found));
+        }
+        let mut listed: Vec<(CellSite, u32)> = super::site::row_sites(arena, holder)?.into_iter().map(|(row, site)| (site, row)).collect();
+        listed.sort_unstable();
+        self.search.listed = Some(listed);
+        self.find(site)
     }
 }
 

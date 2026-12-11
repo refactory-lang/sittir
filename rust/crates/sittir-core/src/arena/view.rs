@@ -121,8 +121,8 @@ impl<'a, T> RecordCtx<'a, T> {
                 let own = super::side::SideFacts::at_site_at(self.arena, super::side_of(self.arena, holder)?)? == Some(site);
                 Cell::NamedLeaf { kind, text, id: id(own) }
             }
-            Cell::Unit { kind } if kind != KindId::BLANK => match super::side::HolderRows::new(self.arena, holder).site(site)? {
-                Some((row, ..)) => Cell::NamedUnit { kind, id: id(row.0 == 1) },
+            Cell::Unit { kind } if kind != KindId::BLANK => match super::side::HolderRows::new(self.arena, holder).site_index(site)? {
+                Some(row) => Cell::NamedUnit { kind, id: id(row.0 == 1) },
                 None => cell,
             },
             cell => cell,

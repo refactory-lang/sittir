@@ -58,7 +58,7 @@ pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(Kind
 /// What reading the record's side record and header refuses, and
 /// `ArenaError::Malformed` for a site no kept row describes.
 pub fn site_row(arena: &dyn ArenaRead, holder: Address, site: CellSite) -> Result<u32, ArenaError> {
-    HolderRows::new(arena, holder).site(site)?.map(|(row, ..)| row.0).ok_or(malformed("cell site", site.word))
+    HolderRows::new(arena, holder).site_index(site)?.map(|row| row.0).ok_or(malformed("cell site", site.word))
 }
 
 /// Whether the child the record at `holder` holds at `site` is a unit: the
@@ -197,35 +197,24 @@ pub struct SiteRows {
 }
 
 /// Where `node_site` stands in one holder's run: the site it was last
-/// asked and where that node is kept, the word of the run after the entries
-/// its searches have read, and, once a search passes the run's end, each
-/// row's site with its row, in site order.
+/// asked and where that node is kept, and where its searches of the
+/// holder's rows stand (`HolderRows`).
 #[derive(Debug)]
 struct HolderSites {
     holder: Address,
     last: Option<(CellSite, super::NodeSite)>,
-    after: u32,
-    rows: Option<Vec<(CellSite, u32)>>,
+    search: super::side::RowSearch,
 }
 
 impl HolderSites {
-    /// The row of the run of `holder` that describes the cell at `site`:
-    /// looked up among its rows once they are listed; else looked for ahead
-    /// of the entries read so far, the rows listed when the search set off
-    /// past the run's start and finds none.
+    /// The row of the run of `holder` that describes the cell at `site`
+    /// (`HolderRows::site_index`), searched on from where the last search
+    /// stood.
     fn row(&mut self, arena: &dyn ArenaRead, site: CellSite) -> Result<Option<u32>, ArenaError> {
-        let listed = |rows: &[(CellSite, u32)]| rows.binary_search_by_key(&site, |&(site, _)| site).ok().map(|at| rows[at].1);
-        if let Some(rows) = &self.rows {
-            return Ok(listed(rows));
-        }
-        let (found, read) = HolderRows::new(arena, self.holder).site_from(site, self.after)?;
-        if found.is_some() || self.after == 0 {
-            self.after = read;
-            return Ok(found.map(|(row, ..)| row.0));
-        }
-        let mut rows: Vec<(CellSite, u32)> = row_sites(arena, self.holder)?.into_iter().map(|(row, site)| (site, row)).collect();
-        rows.sort_unstable();
-        Ok(listed(self.rows.insert(rows)))
+        let mut rows = HolderRows::resume(arena, self.holder, std::mem::take(&mut self.search));
+        let found = rows.site_index(site);
+        self.search = rows.into_search();
+        Ok(found?.map(|row| row.0))
     }
 }
 
@@ -247,7 +236,7 @@ pub fn node_site(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>
     rows.held[..=at.unwrap_or(SITE_HOLDERS - 1)].rotate_right(1);
     let held = match &mut rows.held[0] {
         Some(held) if held.holder == holder => held,
-        place => place.insert(HolderSites { holder, last: None, after: 0, rows: None }),
+        place => place.insert(HolderSites { holder, last: None, search: super::side::RowSearch::default() }),
     };
     if let Some((_, found)) = held.last.filter(|&(asked, _)| asked == site) {
         return Ok(found);
@@ -382,6 +371,18 @@ mod tests {
         if !crate::read::DEBUG_READ_CHECKS {
             assert_eq!(super::super::side::run_entries_decoded() - before, 6, "each name reads its own row's entry alone");
         }
+    }
+
+    #[test]
+    fn a_holders_rows_asked_for_sites_in_run_order_read_each_entry_once() {
+        let mut image = BuiltImage::new();
+        let (holder, sites) = six_rows(&mut image);
+        let mut rows = super::super::side::HolderRows::new(&image, holder);
+        let before = super::super::side::run_entries_decoded();
+        for (n, &site) in (0..6).zip(&sites) {
+            assert_eq!(rows.site(site).map(|found| found.map(|(row, ..)| row)), Ok(Some(crate::types::NodeIndex(4 * n + 2))));
+        }
+        assert_eq!(super::super::side::run_entries_decoded() - before, 6, "each run entry read once");
     }
 
     #[test]

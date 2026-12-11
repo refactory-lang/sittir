@@ -146,8 +146,8 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
         let site = super::site::CellSite { word: shape.word, item };
         let named = match cell {
             Cell::Leaf { kind, text, .. } => {
-                let index = match rows.site(site)? {
-                    Some((row, ..)) => Some(runs.row_index(at, row.0)?),
+                let index = match rows.site_index(site)? {
+                    Some(row) => Some(runs.row_index(at, row.0)?),
                     None => runs.index_at(super::NodeSite::Leaf(crate::trivia_store::Site { holder: at, word: shape.word, item: crate::types::ItemIndex(item) })),
                 };
                 match (index, super::text_span(arena.text_ref_at(text)?)) {
@@ -158,8 +158,8 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
                     _ => false,
                 }
             }
-            Cell::Unit { kind } if kind != KindId::BLANK => match rows.site(site)? {
-                Some((row, ..)) => {
+            Cell::Unit { kind } if kind != KindId::BLANK => match rows.site_index(site)? {
+                Some(row) => {
                     let index = runs.row_index(at, row.0)?;
                     (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
                 }
