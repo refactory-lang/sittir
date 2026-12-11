@@ -251,7 +251,7 @@ struct Releasing {
 /// What a released count held, by what it is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Held {
-    /// A record, or a link record, which a cell names.
+    /// A record, which a cell names.
     Record(Address),
     /// A list's run, which a list cell names.
     Run(Address),
@@ -436,11 +436,10 @@ impl ArenaChunks {
     /// cells name, the cells' string chunks and its side record; a parsed
     /// record, as its kind's shape lays out its cells, also its lists' runs
     /// and each record its side record's run names that no cell of it
-    /// names; a link record the record it names a node of; a side record of
-    /// rows each run it names and the side record under it; any other side
-    /// record the source it names and the record its sides name. A sealed
-    /// chunk left with no live entry is freed, a chunk a read wrote as a
-    /// built one.
+    /// names; a side record of rows each run it names and the side record
+    /// under it; any other side record the source it names and the record
+    /// its sides name. A sealed chunk left with no live entry is freed, a
+    /// chunk a read wrote as a built one.
     ///
     /// # Errors
     ///

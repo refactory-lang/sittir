@@ -10,8 +10,8 @@
 // none, so the API never makes that edit. Past the first occurrences of a
 // kind, one that fills a slot none of them fills is taken too. Two runs
 // of the same sequence print the same lines when both modes write the same
-// arena. A child process per mode, because tree ids come from one counter
-// per process, and link records name them.
+// arena. A child process per mode, because the capture wraps the process's
+// one native module and takes every chunk it hands out.
 import { createHash } from 'node:crypto';
 import { createEngine } from '@sittir/common';
 import { armsRequireSlot } from '@sittir/model/arms';

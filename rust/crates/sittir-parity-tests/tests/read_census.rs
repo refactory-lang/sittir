@@ -177,7 +177,7 @@ struct TextRefCensus {
 /// A read's words by what holds them, the difference of the tally across
 /// the read's walk: its chunks' live words, used extent and capacity, its records,
 /// side records and list runs, its side-row records and their list runs,
-/// its read-level sides and link records, each side-record field's words,
+/// its read-level sides, each side-record field's words,
 /// the run's record entries and rows by role, its extra and error records,
 /// its leaf and captured-text cells, and whether the read has a root.
 #[derive(Default, serde::Serialize)]

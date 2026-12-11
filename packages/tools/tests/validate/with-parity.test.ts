@@ -4,7 +4,7 @@
 // bytes at the same addresses, the same counts, the same chunks freed in the
 // same order once every handle is released, and the same renders. Each mode
 // runs in its own child process (`fixtures/with-parity.mts`), since the
-// parsed trees that link records name are numbered per process.
+// fixture captures every chunk the process's one native module hands out.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

@@ -1,7 +1,7 @@
 //! A built arena image a test writes, in the form JavaScript's builders
-//! write one: word, `TextRef` and string chunks numbered from 1, records and
-//! link records in word chunks, `TextRef`s in `TextRef` chunks, pool
-//! entries in string chunks.
+//! write one: word, `TextRef` and string chunks numbered from 1, records in
+//! word chunks, `TextRef`s in `TextRef` chunks, pool entries in string
+//! chunks.
 
 use super::cell::{header, CellWord, ListCell};
 use super::{Address, ArenaRead, ChunkKind, TextRef, CHUNK_WORDS};

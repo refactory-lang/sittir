@@ -6,7 +6,8 @@ import type { TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
-import { coordinateOf } from '../../common/src/node-data.ts';
+import { coordinateIndex, coordinateOf } from '../../common/src/node-data.ts';
+import { decodeCell, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
@@ -56,6 +57,14 @@ function functionItemOf(engine: typeof objects, source: string | ReturnType<type
 	const [statement] = (typeof source === 'string' ? engine.parse(source) : source).statements();
 	if (typeof statement !== 'object' || statement.$type !== TSKindId.FunctionItem) throw new Error('the source reads as a function item');
 	return statement;
+}
+
+function nameOwnNode(arena: Arena, holder: number, site: readonly [number, number]): void {
+	const { format } = arena;
+	const rows = arena.words(holder, 2)[wordOf(holder, format) + 1]!;
+	if (sideUnderRows(arena, rows) === rows) throw new Error("the read's record holds no side record of rows");
+	const own = arena.push([format.sideRead.bit | format.sideRun.atSite.bit, arena.readOf(holder), packedSite(site, format.nodeId)], 1);
+	(arena.words(rows, 2) as unknown as Uint32Array)[wordOf(rows, format) + 1] = own;
 }
 
 function typeNameOf(engine: typeof objects, source: string) {
@@ -337,6 +346,24 @@ describe('record construction', () => {
 		name[Symbol.dispose]();
 		rs.release(root);
 		expect(arena.textOf(other)).toBe('f');
+	});
+
+	it("names a read record placed at a kind not its own by its own leaf's TextRef, with the record's own sides", async () => {
+		using rs = await rust.createEngine();
+		const item = functionItemOf(rs, '// own\nfn f() {}');
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder } = coordinateOf(item as never) as unknown as { readonly $node: number };
+		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		const kind = item.name().$type;
+		expect(() => arena.leafTextRef(arena.draft(TSKindId.Arguments, 3), 2, 0, holder, undefined, kind)).toThrow('names no own node at a site');
+		nameOwnNode(arena, holder, site);
+		const record = arena.draft(TSKindId.Arguments, 3);
+		const text = arena.leafTextRef(record, 2, 0, holder, undefined, kind);
+		const cell = decodeCell(arena, arena.words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
+		expect(cell).toMatchObject({ form: 'leaf', kind, text });
+		const own = arena.readSide(coordinateIndex({ $node: holder } as never, arena.format.nodeId), 'leading')!;
+		expect(own).toHaveLength(1);
+		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), entries: own }]);
 	});
 
 	it('keeps the $type of a type name it places, as object storage does', () => {

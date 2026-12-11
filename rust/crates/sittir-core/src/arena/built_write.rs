@@ -291,8 +291,8 @@ impl super::RecordSpace for ParsedWriter<'_> {
     }
 }
 
-/// Writes entries into a built arena's chunks: records, runs, side records
-/// and link records into word chunks, leaf entries into string chunks.
+/// Writes entries into a built arena's chunks: records, runs and side
+/// records into word chunks, leaf entries into string chunks.
 pub struct BuiltWriter<'a> {
     chunks: &'a mut ArenaChunks,
     words: Option<Open<u32>>,
