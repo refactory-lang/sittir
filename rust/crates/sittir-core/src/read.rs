@@ -1274,8 +1274,8 @@ pub fn unit_items(routes: &[Route], elided: &[bool]) -> Vec<Option<ItemIndex>> {
 
 /// The sides of each unit child `routed` names, a child its slot stores as a
 /// bare kind, by its slot's key and its item there (`unit_items`), as `ctx`
-/// seats them (`ReadCtx::unit_sides`): only those that have any. Then each
-/// flag's keyword's beside trivia (`flag_sides`), at its slot's item 0.
+/// seats them (`ReadCtx::unit_sides`): only those that have any. Then the
+/// sides of its set flags' keywords (`flags_of`).
 #[must_use]
 pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx: &ReadCtx<'_>) -> Vec<crate::layout::UnitSides<T>> {
     unit_items(&routed.routes, routed.elided)
@@ -1287,25 +1287,52 @@ pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx
             let trivia = ctx.unit_sides(routed.children[at].index, Depth::ONE)?;
             Some(crate::layout::UnitSides { slot: routed.keys[slot.index()].to_owned(), item, trivia })
         })
-        .chain(routed.routes.iter().enumerate().filter_map(|(at, &route)| {
-            let (Route::Slot { slot, .. }, Some(Presence::Flag { .. })) = (route, route.presence(routed.presences)) else { return None };
-            flag_sides(&routed.routes, routed.keys[slot.index()], routed.children[at].index, ctx)
-        }))
+        .chain(flags_of(&routed.routes, &routed.children, routed.keys, routed.presences, ctx))
         .collect()
 }
 
-/// The sides of the keyword of the flag keyed `key`, the child at `index`,
-/// at the slot's item 0, as `ctx` seats them (`ReadCtx::child_sides`):
-/// none unless its holder's `routes` hold an extra, the only place an entry
-/// of a flag's sides comes from. A record lists its flags and its rowless
-/// units before the trivia between its cells, so the extra need not be
-/// listed beside the flag it sits beside.
-#[must_use]
-pub fn flag_sides<T: crate::trivia::FromTriviaText + 'static>(routes: &[Route], key: &'static str, index: NodeIndex, ctx: &ReadCtx<'_>) -> Option<crate::layout::UnitSides<T>> {
-    if !routes.iter().any(|route| matches!(route, Route::Trivia)) {
-        return None;
+/// Holds in `units` the unit child at `row`, at its item `item` of the slot
+/// keyed `key`, when its slot stores it as a bare kind (`item` is some), with
+/// its sides read at `depth` as `ctx` seats them (`ReadCtx::unit_sides`).
+pub fn push_unit<T: crate::trivia::FromTriviaText + 'static>(
+    units: &mut Vec<UnitRead<T>>,
+    item: Option<ItemIndex>,
+    key: &'static str,
+    row: NodeIndex,
+    depth: Depth,
+    ctx: &ReadCtx<'_>,
+) {
+    if let Some(item) = item {
+        units.push(UnitRead { slot: key, item, row, trivia: ctx.unit_sides(row, depth) });
     }
-    Some(crate::layout::UnitSides { slot: key.to_owned(), item: ItemIndex(0), trivia: ctx.child_sides(index)? })
+}
+
+/// The sides of each set flag's keyword among `children`, by its slot's key
+/// in `keys` and at the slot's item 0, as `ctx` seats them
+/// (`ReadCtx::child_sides`): only those that have any, and none unless
+/// `routes` hold an extra, the only place an entry of a flag's sides comes
+/// from. A record lists its flags and its rowless units before the trivia
+/// between its cells, so the extra need not be listed beside the flag it
+/// sits beside.
+#[must_use]
+pub fn flags_of<T: crate::trivia::FromTriviaText + 'static>(
+    routes: &[Route],
+    children: &[Kid],
+    keys: &[&'static str],
+    presences: &[Option<Presence>],
+    ctx: &ReadCtx<'_>,
+) -> Vec<crate::layout::UnitSides<T>> {
+    if !routes.iter().any(|route| matches!(route, Route::Trivia)) {
+        return Vec::new();
+    }
+    routes
+        .iter()
+        .zip(children)
+        .filter_map(|(&route, child)| {
+            let (Route::Slot { slot, .. }, Some(Presence::Flag { .. })) = (route, route.presence(presences)) else { return None };
+            Some(crate::layout::UnitSides { slot: keys[slot.index()].to_owned(), item: ItemIndex(0), trivia: ctx.child_sides(child.index)? })
+        })
+        .collect()
 }
 
 /// The unit child `routed` names at the slot keyed `key`, at its item `item`

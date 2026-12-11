@@ -1047,19 +1047,11 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
         .iter()
         .map(|(_, field, _)| field.key.as_ref().ok_or_else(|| syn::Error::new_spanned(field.ident, "a slot crosses the wire under a key: `#[wire(key = \"…\")]`")))
         .collect::<syn::Result<_>>()?;
-    let flag_reads: Vec<TokenStream> = slots
-        .iter()
-        .zip(&keys)
-        .map(|((_, _, slot), key)| match (slot.cell.bit, slot.cell.count) {
-            (Some(_), false) => quote! {
-                if let ::core::option::Option::Some(__sides) = __rt::flag_sides(&routes, #key, __child, ctx) {
-                    __flags.push(__sides);
-                }
-            },
-            _ => TokenStream::new(),
-        })
-        .collect();
-    let flags = if flag_reads.iter().any(|read| !read.is_empty()) { quote!(let mut __flags = ::std::vec::Vec::new();) } else { quote!(let __flags = ::core::iter::empty();) };
+    let flags = if slots.iter().any(|(_, _, slot)| slot.cell.bit.is_some() && !slot.cell.count) {
+        quote!(let __flags = __rt::flags_of(&routes, &children, __KEYS, __PRESENCES, ctx);)
+    } else {
+        quote!(let __flags = ::core::iter::empty();)
+    };
     let mut inits = common_inits(fields, None, true);
     for (((name, ty), acc), label) in names.iter().zip(&tys).zip(&accs).zip(&labels) {
         inits.push(quote!(#name: <#ty as __rt::ReadSlot>::finish(#acc, __rt::SlotSite { kind: __KIND, slot: #label, index })?,));
@@ -1086,7 +1078,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                 }
                 let children = nodes.kids(at.index).to_vec();
                 let routes = children.iter().map(__route).collect::<::core::result::Result<::std::vec::Vec<__rt::Route>, __rt::ReadError>>().ok()?;
-                ::core::option::Option::Some(__rt::Routed { children, routes, keys: &[#(#keys),*], elided: __ELIDED, presences: __PRESENCES })
+                ::core::option::Option::Some(__rt::Routed { children, routes, keys: __KEYS, elided: __ELIDED, presences: __PRESENCES })
             }
             fn router(grammar: __Kind, display: __Kind) -> ::core::option::Option<__rt::Router> {
                 <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Children(__route, __unit, <Self as __rt::ReadNode>::routes))
@@ -1094,6 +1086,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
             #delimiter
         },
         items: quote! {
+            const __KEYS: &[&str] = &[#(#keys),*];
             const __ELIDED: &[bool] = &[#(<#tys as __rt::ReadSlot>::ELIDED),*];
             const __PRESENCES: &[::core::option::Option<__rt::Presence>] = &[#(#presences),*];
             #[allow(unused_variables)]
@@ -1125,7 +1118,6 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
             #list_span
             #(let mut #accs = <#tys as __rt::ReadSlot>::start();)*
             let mut __units = ::std::vec::Vec::new();
-            #flags
             let __unit_items = __rt::unit_items(&routes, __ELIDED);
             if cursor.goto_first_child() {
                 let mut i = 0usize;
@@ -1140,10 +1132,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                                 #depths,
                                 __rt::SlotSite { kind: __KIND, slot: #labels, index },
                             )?;
-                            if let (true, ::core::option::Option::Some(__item)) = (scalar, __unit_items.get(i).copied().flatten()) {
-                                __units.push(__rt::UnitRead { slot: #keys, item: __item, row: __child, trivia: ctx.unit_sides(__child, #depths) });
-                            }
-                            #flag_reads
+                            __rt::push_unit(&mut __units, if scalar { __unit_items.get(i).copied().flatten() } else { ::core::option::Option::None }, #keys, __child, #depths, ctx);
                         })*
                         #(__rt::Route::Separator { slot: #idxs, tagged } => <#tys as __rt::ReadSlot>::separator(&mut #accs, tagged),)*
                         _ => {}
@@ -1155,6 +1144,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                 }
                 cursor.goto_parent();
             }
+            #flags
             ::core::result::Result::Ok(#built)
         },
     })
