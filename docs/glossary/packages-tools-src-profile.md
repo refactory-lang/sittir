@@ -637,3 +637,39 @@ The reference summary as Markdown: what was measured and how, the output differe
 ### `packages/tools/src/profile/reference-summary.ts::summarizeReference`
 
 Summarizes the copies into the Markdown file named and `summary.json` beside it, prints the Markdown and appends it to `$GITHUB_STEP_SUMMARY` when that is set; 1 when any output difference was found, else 0. The script's entry point, `<out.md> <copy dir>...`, which the corpus reference workflow runs from the built tools package.
+
+### `packages/tools/src/profile/paired-memory.ts::ARENA_CLASSES`
+
+The classes of arena chunk the held rows report, each with the row it is reported as, the field of `arenaMemory()` it is read from, the multiple of the source bytes the design expects of it, and its ceiling. A ceiling is a multiple of the corpus's source bytes, the same for every grammar. It is set from the first measurement of the class counters, rounded up, and only comes down. A measurement past its expectation is a finding with an owner, never a reason to raise the expectation. An engine that counts no such class adds no row.
+
+### `packages/tools/src/profile/paired-memory.ts::CHUNK_ALLOWANCE_BYTES`
+
+What every bound adds for the one chunk of a class that is partly filled.
+
+### `packages/tools/src/profile/paired-memory.ts::arenaReadings`
+
+One reading for each held kind, grammar, version and class: the largest figure that version's workers read. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports and a ceiling must apply to a class the base does not count.
+
+### `packages/tools/src/profile/paired-memory.ts::arenaSection`
+
+The summary's table of those readings.
+
+### `packages/tools/src/profile/paired-memory.ts::ArenaClass`
+
+One class of arena chunk as the held rows report it (see `ARENA_CLASSES`).
+
+### `packages/tools/src/profile/paired-memory.ts::arenaClassValues`
+
+The held rows' values for the classes an engine's `arenaMemory()` reports; object storage reports none.
+
+### `packages/tools/src/profile/paired-memory.ts::classBound`
+
+A multiple of the source bytes plus the chunk allowance.
+
+### `packages/tools/src/profile/paired-memory.ts::ArenaReading`
+
+One version's figure for one class, against its expectation and ceiling.
+
+### `packages/tools/src/profile/paired-memory.ts::ArenaMeasurement`
+
+One worker's rows with the source bytes it parsed.
