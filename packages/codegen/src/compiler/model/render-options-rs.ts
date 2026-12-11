@@ -1,4 +1,4 @@
-import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import type { KindEntryLike } from '../../dsl/symbol-table.ts';
 import { findEntryForKindName } from '../../dsl/symbol-table.ts';
 import { BLANK_ARM, type PreferenceArm } from './site-preferences.ts';

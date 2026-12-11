@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_CONFLICT_RESOLUTIONS, type ConflictResolutionsFile, type DerivedResolution } from '../../dsl/conflict-resolutions.ts';
+import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
+import { type ConflictResolutionsFile, type DerivedResolution } from '@sittir/model/conflict-resolutions';
 import type { ConflictReport, GenerateOutcome } from '../conflict-summary.ts';
 import { settleConflictResolutions, type ConflictResolutionsStore, type GeneratedGrammar } from '../conflict-driver.ts';
 import type { DerivationInputs } from '../evaluate-for-derivation.ts';

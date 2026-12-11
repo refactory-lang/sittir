@@ -3,7 +3,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { findEntryForLiteralText, findOwnKindEntry } from '../dsl/symbol-table.ts';
 import { kindIdText } from '../compiler/model/node-map.ts';
-import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 
 export function collectCatalogKinds(generatedIdTables: GeneratedIdTables): readonly string[] {

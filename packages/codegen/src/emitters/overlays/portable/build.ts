@@ -23,13 +23,13 @@ import type {
 	QuerySubject
 } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
-import { Delimiter } from '@sittir/common/delimiter';
+import { Delimiter } from '@sittir/model/delimiter';
 import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, SlotStep } from '../../../bindings/routes.ts';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
-import type { Body } from '../../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 import { nodeSlotShapeOf } from '../../render-module.ts';
 import type { ModelMount, ModelSlot, SlotModel, TemplateFact } from '../../../bindings/facts.ts';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';

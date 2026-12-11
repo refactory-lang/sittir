@@ -1,5 +1,6 @@
 import { SEPARATING_KINDS, TIGHT_KINDS, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
-import { isWhitespaceOnly, type Body, type BodyNode } from './render-body.ts';
+import { isWhitespaceOnly } from './render-body.ts';
+import { type Body, type BodyNode } from '@sittir/model/render-body';
 
 export type BoundarySide = 'before' | 'after';
 

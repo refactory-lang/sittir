@@ -1,12 +1,5 @@
-import {
-	draftOf,
-	sameConflictSet,
-	sourceChain,
-	upstreamSourcesOf,
-	type DerivedResolution,
-	type ResolutionSection,
-	type SectionDraft
-} from '../dsl/conflict-resolutions.ts';
+import { draftOf, sameConflictSet, sourceChain, upstreamSourcesOf, type SectionDraft } from '../dsl/conflict-resolutions.ts';
+import { type DerivedResolution, type ResolutionSection } from '@sittir/model/conflict-resolutions';
 import { conflictKey, type ConflictReport, type GenerateOutcome } from './conflict-summary.ts';
 import { mappedName } from '../dsl/bind.ts';
 

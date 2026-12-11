@@ -49,6 +49,7 @@ import { readParserTables } from './parser-tables.ts';
 import { isRuleIdUnder } from '../../rule-catalog.ts';
 import { alignRuleIds, rebasedIdsOf } from './rule-ids.ts';
 import { SeamWalk } from './walk.ts';
+import type { JoinArm } from '@sittir/model/render-body';
 
 type JoinVerdict = 'differs' | 'same' | 'unbuildable' | 'tight-only' | 'inseparable';
 
@@ -82,11 +83,6 @@ export type JoinInputs = Pick<
 	JoinSeamInput,
 	'externalRoles' | 'externalBodies' | 'wordMatcher' | 'whitespace' | 'lineEnds' | 'corpus' | 'tokenRules'
 >;
-
-export interface JoinArm {
-	readonly previous: boolean;
-	readonly next: boolean;
-}
 
 export interface JoinFacts {
 	readonly joinsNext: ReadonlySet<RuleId>;

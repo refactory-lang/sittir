@@ -4192,10 +4192,6 @@ An optional slot whose arms are all tokens (each names a kind) also offers a `bl
 
 The name of the arm a registered optional choice slot takes when it holds no token, as a declaration spells it (`preference('blank')`). It is `blank`, not `none`, because a grammar may have a kind named `none` (python's `None`).
 
-### `packages/common/src/blank-arm.ts::BLANK_KIND_ID`
-
-The id the blank arm stores and crosses as: 0, which no parser kind holds. The builder, the wrap, the options table and the native slot enum all use it, and the render core's `KindId::BLANK` is the same number.
-
 ### `packages/codegen/src/compiler/model/site-preferences.ts::hasBlankArm`
 
 Whether a slot has a blank arm: it is registered as a choice preference and optional. Builders, the wrap, the options types and the render module all ask here.
