@@ -5,7 +5,7 @@ import { AssembledLexedPattern } from '../../compiler/model/node-map.ts';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
 import { flatten } from '../../compiler/flatten.ts';
 import { collidesWithEarlier, interiorTextForm, numberSlotsSpellValue, textFormsCollide } from '../interior.ts';
-import { assertUnambiguous, interiorEntryPattern, interiorOf, numberSlotsOf, type InteriorEntry } from '../../compiler/model/interior.ts';
+import { assertUnambiguous, interiorEntryPattern, numberSlotsOf, type InteriorEntry } from '../../compiler/model/interior.ts';
 
 describe('interiorEntryPattern', () => {
 	it('escapes literals and names slots, flags and enums', () => {
@@ -54,20 +54,18 @@ describe('interiorOf', () => {
 	};
 
 	it('fails closed, naming the kind, when a lexed kind is not a sequence', () => {
-		const node = withGeneratedIdTablesNode((kindEntries) => lexed({ type: CHOICE, members: [{ type: STRING, value: 'a' }, { type: STRING, value: 'b' }] }, kindEntries));
-		expect(() => interiorOf(node)).toThrow(/'shape' is a lexed kind but its render rule is a CHOICE/);
+		expect(() => withGeneratedIdTablesNode((kindEntries) => lexed({ type: CHOICE, members: [{ type: STRING, value: 'a' }, { type: STRING, value: 'b' }] }, kindEntries))).toThrow(/'shape' is a lexed kind but its render rule is a CHOICE/);
 	});
 
 	it('fails closed, naming the kind and the member, when a member is neither template text nor a slot', () => {
-		const node = withGeneratedIdTablesNode((kindEntries) => lexed({
+		expect(() => withGeneratedIdTablesNode((kindEntries) => lexed({
 			type: SEQ,
 			members: [
 				{ type: STRING, value: '#' },
 				{ type: FIELD, name: 'content', content: { type: PATTERN, value: '[a-z]+' } },
 				{ type: PATTERN, value: '[0-9]' }
 			]
-		}, kindEntries));
-		expect(() => interiorOf(node)).toThrow(/'shape' is a lexed kind but member of type PATTERN is neither template text nor a slot/);
+		}, kindEntries))).toThrow(/'shape' is a lexed kind but member of type PATTERN is neither template text nor a slot/);
 	});
 });
 
