@@ -27,7 +27,7 @@ const sourcesUnder = (dir: string): string[] =>
 				.map((file) => join(dir, file))
 		: [];
 
-const parse = (file: string): ts.SourceFile => ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+const parse = (file: string, text = readFileSync(file, 'utf8')): ts.SourceFile => ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
 
 const modules = (): string[] =>
 	readdirSync(PACKAGES).flatMap((name) => ['src', 'tests', 'scripts'].flatMap((folder) => sourcesUnder(join(PACKAGES, name, folder))));
@@ -60,12 +60,14 @@ const namedOf = (statement: ts.ImportDeclaration): readonly ts.ImportSpecifier[]
 };
 
 function reExportsOfModel(file: string): string[] {
+	const text = readFileSync(file, 'utf8');
+	if (!file.startsWith(join(PACKAGES, 'model')) && !text.includes('model')) return [];
 	const published = Object.keys(manifest().publishConfig?.exports ?? {});
 	const forwards = (specifier: string): boolean =>
 		file.startsWith(join(PACKAGES, 'common', 'src')) && published.includes(`.${specifier.slice(MODEL.length)}`);
 	const imported = new Map<string, string>();
 	const found: string[] = [];
-	for (const statement of parse(file).statements) {
+	for (const statement of parse(file, text).statements) {
 		if (ts.isImportDeclaration(statement)) {
 			const specifier = specifierOf(statement);
 			if (specifier !== undefined && namesModel(file, specifier)) for (const element of namedOf(statement)) imported.set(element.name.text, specifier);
