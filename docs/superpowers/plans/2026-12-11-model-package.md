@@ -51,9 +51,9 @@ The census lists, for each input, the declaration (file and line), its readers o
 
 **Inputs:**
 1. Each data file codegen writes under `packages/<grammar>/.sittir/`, except `node-model.json5`: `grammar-diagnostics.json`, `join-seams.json`, `node-model-portable.json5`, `parser.json`, `render-bodies.json`, `resolutions.json`, `seam-census.json` and `upstream.json`. For each file, it lists the writer, the type the file is written with, and each reader outside codegen (TypeScript, Rust, CI scripts, tests), with that reader's own copy of the type, if it has one.
-2. Each of `packages/tools/src/codegen-surface.ts`'s 25 type re-exports.
+2. Each of `packages/tools/src/codegen-surface.ts`'s 24 type re-exports.
 3. Each type that a module outside codegen imports from codegen's source by relative path.
-4. Each declaration that codegen or tools imports from `@sittir/common`, with whether the runtime uses it too: common's own code, generated code, or a grammar package's runtime.
+4. Each declaration that codegen imports from `@sittir/common`, with whether the runtime uses it too: common's own code, generated code, or a grammar package's runtime. A declaration only tools imports is tools using the runtime, and stays in common.
 
 **Sorts,** one per declaration:
 - **Shared, Part 1:** a declaration of input 4. It moves to the model, and common forwards it from the subpath that exports it today.
@@ -397,7 +397,25 @@ The census, which goes in the PR body:
 
 ## Task 1 notes
 
-Brainstorm records the census of the tooling model and the shared facts here.
+The census, by sittir-implement at 443817deb, reviewed by brainstorm on 2026-12-11. Readers were found through import resolution, re-exports included, and a text search for the file names. Its three open rows are ruled by the spec's rules:
+1. **`ConflictResolutionsFile`** (`dsl/conflict-resolutions.ts`, with the four declarations it names there): tooling, Part 1. `resolutions.json` is read outside codegen: a tools test imports the type, and each grammar file imports the JSON to hand to `wire`. It moves to `packages/model/src/conflict-resolutions.ts`, and the DSL model's census finds it there.
+2. **The portable node model** (`node-model-portable.json5`): tooling, Part 1. Its writer, `emitPortableNodeModel`, declares no type, and its readers keep copies of their own: `PortableModel` and `ModelKind` in two tools tests, and `PortableNodeModel` in codegen's `portable-read-entries-unique.test.ts`. Part 1 declares the file's type once, as `PortableNodeModel`, and types the writer with it; every copy goes. Its module is named after the file it types, `node-model-portable.ts`, since `node-model.ts` is the record's. Task 4 traces its closure first. A declaration it names that isn't plain data and isn't already the model's stops for review.
+3. **`arenaRefOf`, `indexOf`, `writeTrivia`, `writeUnitSides`, `sharedEngine`:** they stay in common. Tools uses them as a consumer of the runtime, and codegen uses none of them, so they aren't shared facts. Input 4 now says so.
+
+| sort | declarations |
+|---|---|
+| shared, Part 1 | `ERROR_KIND_ID`, `ERROR_KIND_NAME`, `Delimiter`, `BLANK_KIND_ID`, `armsDiffer`, `armsRequireSlot` |
+| stays in common | `blankArmStored` and `blankArmRead`, so `blank-arm.ts` splits; the five of ruling 3 |
+| shared, Part 4 | `Multiplicity`, still in codegen's `types/rule.ts` |
+| tooling, Part 1 | `Body`, with its 13 node types and `JoinArm` (`render-bodies.json`); `ConflictResolutionsFile`, with the four it names (`resolutions.json`); `PortableNodeModel`, declared new (`node-model-portable.json5`) |
+| tooling, Part 4 | `GrammarDiagnostic`, which names 50 declarations, nearly all rule types; its readers' copies, `GrammarDiagnosticEntry` and `DiagnosticEntryBase` (`validation-report.ts`) and `UnionSlotRoutedDiagnostic` (`template-coverage.ts`), keep only what they add |
+| node model, Part 2 | `NodeMap`, `AssembledNode`, `PolymorphVariantDescriptor`, `PolymorphVariantMap`, `FactoryShape`, `FactorySlotMeta`, `DelimiterFacetRole`, `SerializedNodeModel`, `SpelledTriviaForm`, `SpelledTriviaTable` (the record's `spelledTrivia`) |
+| rule model, Part 4 | `RenderRule`, `SimplifiedRule` |
+| DSL model, for Task 11 | `SeqRule`, `AuthoringRule`, `StringRule`, `FieldRule`, `TokenRule`, `ChoiceRule`, `GrammarRule`, `SymbolRule` (`grammar-shapes/grammar-json.ts`); `ReplacingFn` (`dsl/transform/transform.ts`); `RuntimeRule` (`types/runtime-shapes.ts`); all read by grammar files |
+| stays in codegen | the types of files only codegen reads: `JoinSeamsFile` (`join-seams.json`), `ParserRecord` (`parser.json`), `UpstreamRecord` (`upstream.json`), and `seam-census.json`'s literal; `codegen-surface.ts`' 12 loader and phase types, `GeneratedIdTables` and `GeneratedKindEntry` among them; `RefinedClaim`, `GrammarInput`, `ReadEntry`, `FormRoute`, `RenderRules`, `MisreadWitness`, `RuleCause`, `GrammarName`, `RecordPlace`, `NativeProfile` |
+| for Task 15 | the values tools imports from codegen's source: 9 classes, 106 functions and 41 constants |
+
+`codegen-surface.ts` re-exports 24 types, not 25.
 
 ## Task 6 notes
 
