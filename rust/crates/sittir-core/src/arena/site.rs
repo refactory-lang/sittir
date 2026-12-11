@@ -163,24 +163,23 @@ pub fn row_sites(arena: &dyn ArenaRead, holder: Address) -> Result<Vec<(u32, Cel
     Ok(sites)
 }
 
-/// The name of the node kept at `site`, read from its holder's rows in
-/// place, with no list of them kept; none for a row that describes no cell,
-/// and for a flag.
+/// The name of the node kept at `site`, a row's read from its own run
+/// entry in place (`SideFacts::run_entry`); none for a row that describes
+/// no cell, and for a flag.
 ///
 /// # Errors
 ///
-/// What reading the holder's rows refuses.
+/// What reading the holder's side record and the row's entry refuses.
 pub(crate) fn site_name_in_place(arena: &dyn ArenaRead, site: super::NodeSite) -> Result<Option<crate::types::NodeId>, ArenaError> {
-    let (holder, named) = match site {
+    let (holder, word) = match site {
         super::NodeSite::Record(at) => return Ok(Some(crate::types::NodeId::record(at.0))),
-        super::NodeSite::Row { holder, word } => (holder, word + 2),
+        super::NodeSite::Row { holder, word } => (holder, word),
         super::NodeSite::Leaf(site) | super::NodeSite::Unit(site) => return Ok(Some(crate::types::NodeId::leaf(site.holder.0, site.word, site.item.0))),
         super::NodeSite::Flag { .. } | super::NodeSite::Count { .. } => return Ok(None),
     };
-    let found = visit_row_sites(arena, holder, |row, site| if row == named { std::ops::ControlFlow::Break(site) } else { std::ops::ControlFlow::Continue(()) })?;
-    Ok(match found {
-        std::ops::ControlFlow::Break(CellSite { word, item }) => Some(crate::types::NodeId::leaf(holder.0, word, item)),
-        std::ops::ControlFlow::Continue(()) => None,
+    Ok(match super::side::SideFacts::read(arena, super::side_of(arena, holder)?)?.run_entry(arena, word)? {
+        Some(super::side::RunEntry::Row { site: Some(CellSite { word, item }), .. }) => Some(crate::types::NodeId::leaf(holder.0, word, item)),
+        _ => None,
     })
 }
 
@@ -310,9 +309,9 @@ mod tests {
         assert_eq!(row_sites(&image, holder), Ok(vec![(1, own), (2, named)]));
     }
 
-    #[test]
-    fn names_asked_in_their_holders_run_order_read_each_entry_once_and_a_name_asked_again_reads_none() {
-        let mut image = BuiltImage::new();
+    /// A record whose run holds six rows, each describing an item of the
+    /// list cell at word 3 and starting four words after the one before.
+    fn six_rows(image: &mut BuiltImage) -> (Address, Vec<CellSite>) {
         let source = image.entry("f(a,b,c,d,e)");
         let facts = NodeFacts { kind: KindId(12), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
         let sites: Vec<CellSite> = (0..6).map(|item| CellSite { word: 3, item }).collect();
@@ -321,9 +320,15 @@ mod tests {
             run: (0..).zip(&sites).map(|(n, &site)| RunEntry::Row { facts, span: Span { start: 2 * n, end: 2 * n + 1 }, inner: 0, site: Some(site) }).collect(),
             ..SideRecord::default()
         }
-        .write(&mut |words| Ok(BuiltImage::words(&mut image, words)))
+        .write(&mut |words| Ok(BuiltImage::words(image, words)))
         .expect("a side record");
-        let holder = image.record(HOLDER, 4, &[(1, side.0)]);
+        (image.record(HOLDER, 4, &[(1, side.0)]), sites)
+    }
+
+    #[test]
+    fn names_asked_in_their_holders_run_order_read_each_entry_once_and_a_name_asked_again_reads_none() {
+        let mut image = BuiltImage::new();
+        let (holder, sites) = six_rows(&mut image);
         let named = |rows: &mut SiteRows, site: CellSite| node_site(&image, shape, NodeId::leaf(holder.0, site.word, site.item), rows);
         let mut rows = SiteRows::default();
         let before = super::super::side::run_entries_decoded();
@@ -364,6 +369,19 @@ mod tests {
         assert_eq!(named(first), Ok(NodeSite::Row { holder, word: 4 }), "the missing node's cell finds its own row, the second at the offset");
         assert_eq!(named(second), Ok(NodeSite::Row { holder, word: 0 }), "the zero-width node's cell finds its own row, the first at the offset");
         assert_eq!((site_row(&image, holder, first), site_row(&image, holder, second)), (Ok(6), Ok(2)));
+    }
+
+    #[test]
+    fn a_rows_name_reads_its_own_run_entry_alone() {
+        let mut image = BuiltImage::new();
+        let (holder, sites) = six_rows(&mut image);
+        let before = super::super::side::run_entries_decoded();
+        for (n, &CellSite { word, item }) in (0..6).zip(&sites).rev() {
+            assert_eq!(site_name_in_place(&image, NodeSite::Row { holder, word: 4 * n }), Ok(Some(NodeId::leaf(holder.0, word, item))));
+        }
+        if !crate::read::DEBUG_READ_CHECKS {
+            assert_eq!(super::super::side::run_entries_decoded() - before, 6, "each name reads its own row's entry alone");
+        }
     }
 
     #[test]

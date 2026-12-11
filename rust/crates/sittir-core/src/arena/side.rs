@@ -1372,6 +1372,23 @@ impl SideFacts {
         read_span(fields.take(TextRef::words_of(head))?).map(Some)
     }
 
+    /// The entry of this side record's run that starts at word `word` of
+    /// it, decoded alone; none for a record with no run and for a word past
+    /// the run's end. Under `read-debug-checks`, none too for a word inside
+    /// an entry, found by walking the run from its first entry.
+    ///
+    /// # Errors
+    ///
+    /// What reading the run and decoding the entry refuse.
+    pub(super) fn run_entry(&self, arena: &dyn ArenaRead, word: u32) -> Result<Option<RunEntry>, ArenaError> {
+        let Some(run) = self.run else { return Ok(None) };
+        let entries = run.in_place(arena)?;
+        if crate::read::DEBUG_READ_CHECKS && !starts_an_entry(entries.clone(), word)? {
+            return Ok(None);
+        }
+        entries.at_word(word).and_then(|mut entries| entries.next()).transpose()
+    }
+
     /// The kind and byte span of the row `row` of this side record's
     /// record names, as a parsed cell names it: row 1 is the record's own
     /// node, the kind `own` reads from its header and its span (`at`); any
@@ -1392,17 +1409,10 @@ impl SideFacts {
                 let span = self.at.and_then(super::text_span).ok_or_else(outside)?;
                 Ok((own()?, span))
             }
-            word => {
-                let entries = self.run.ok_or_else(outside)?.in_place(arena)?;
-                if crate::read::DEBUG_READ_CHECKS && !starts_an_entry(entries.clone(), word - 2)? {
-                    return Err(outside());
-                }
-                match entries.at_word(word - 2).ok_or_else(outside)?.next() {
-                    Some(Ok(RunEntry::Row { facts, span, .. })) => Ok((facts.stamped_kind(), span)),
-                    Some(Err(refused)) => Err(refused),
-                    _ => Err(outside()),
-                }
-            }
+            word => match self.run_entry(arena, word - 2)? {
+                Some(RunEntry::Row { facts, span, .. }) => Ok((facts.stamped_kind(), span)),
+                _ => Err(outside()),
+            },
         }
     }
 
