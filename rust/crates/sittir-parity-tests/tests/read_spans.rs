@@ -74,7 +74,10 @@ fn a_chunk_a_build_took_between_a_read_s_chunks_parts_its_spans() {
     let built = engine.written().built_mut().alloc_words(16).expect("a builder's chunk").chunk;
     let second = parse(&mut engine, &joined(150));
     let spans = spans(&engine, second);
-    assert_eq!(spans.len(), 2, "{spans:?}");
+    let arena = engine.written().built();
+    let chunks: Vec<u32> = (1..MAX_CHUNKS).filter(|&n| arena.parsed_chunk(n) && arena.chunk(n).is_some()).collect();
+    assert!(chunks.windows(2).any(|pair| pair[0] < built && built < pair[1]), "the build's chunk lies between two of the reads' chunks {chunks:?}");
+    assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
     let inside = Address::new(built, 0).expect("an address");
     assert!(!spans.iter().any(|span| span.contains(&inside)), "no span holds the build's chunk");
     assert!(records(&engine, second).iter().all(|at| spans.iter().any(|span| span.contains(at))), "every record lies in a span");
@@ -176,4 +179,12 @@ fn releasing_a_read_releases_its_source_entry_through_its_read_side_record() {
     let built = engine.written().built();
     assert!(built.chunk(parse.read.chunk()).is_none(), "the read side record's chunk is freed with the read's records");
     assert!(built.string_chunk(parse.source.chunk()).is_none(), "the entry's chunk is freed once the read side record gives back its count");
+}
+
+#[test]
+fn a_small_read_in_a_new_engine_takes_less_memory_than_one_shared_chunk() {
+    let mut engine = engine();
+    engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse");
+    let allocated = engine.written().built().allocated_bytes();
+    assert!(allocated < sittir_core::arena::CHUNK_WORDS as usize * 4, "{allocated} bytes for one small read");
 }

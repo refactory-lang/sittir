@@ -761,7 +761,7 @@ impl ArenaChunks {
         let words = text.words();
         let chunk = match self.text_refs.as_ref().map(|&(open, _)| open).filter(|&open| self.text_refs_room(open) >= words) {
             Some(open) => open,
-            None => self.alloc_text_refs()?,
+            None => self.alloc_text_refs(words)?,
         };
         let Some(Some(ArenaChunk::TextRefs { refs })) = self.chunks.get(chunk as usize) else {
             return Err(ArenaError::OutOfBounds { chunk, word: 0, len: words });
@@ -791,10 +791,22 @@ impl ArenaChunks {
         }
     }
 
-    /// A new `TextRef` chunk, zeroed: its number, its memory and its meta.
-    fn new_text_refs(&mut self) -> Result<NewChunk<u32>, ArenaError> {
-        let chunk = self.number(CHUNK_WORDS)?;
-        let refs = NewChunk { chunk, mem: ChunkMem::zeroed(CHUNK_WORDS as usize), meta: ChunkMem::zeroed(count::CELLS_META_BYTES), sealed: None };
+    /// The words of the `TextRef` chunk `chunk`; none for a chunk that is
+    /// no `TextRef` chunk, or no longer lives.
+    fn text_refs_len(&self, chunk: Option<u32>) -> Option<u32> {
+        match self.chunks.get(chunk? as usize) {
+            Some(Some(ArenaChunk::TextRefs { refs })) => u32::try_from(refs.mem.len()).ok(),
+            _ => None,
+        }
+    }
+
+    /// A new `TextRef` chunk, zeroed, after one of `last` words: double it,
+    /// from `FIRST_CHUNK_WORDS` up to `CHUNK_WORDS`, and at least `least`
+    /// (`next_limit`). Its number, its memory and its meta.
+    fn new_text_refs(&mut self, last: Option<u32>, least: u32) -> Result<NewChunk<u32>, ArenaError> {
+        let len = next_limit(last, FIRST_CHUNK_WORDS, CHUNK_WORDS, least);
+        let chunk = self.number(len)?;
+        let refs = NewChunk { chunk, mem: ChunkMem::zeroed(len as usize), meta: ChunkMem::zeroed(count::CELLS_META_BYTES), sealed: None };
         self.put(chunk, ArenaChunk::TextRefs { refs: refs.clone() });
         Ok(refs)
     }
@@ -816,13 +828,13 @@ impl ArenaChunks {
         if let Some(open) = self.open[2].filter(|&open| self.text_refs_room(open) >= least).and_then(|open| self.text_refs_mem(open)) {
             return Ok(open);
         }
-        let refs = self.new_text_refs()?;
+        let refs = self.new_text_refs(self.text_refs_len(self.open[2]), least)?;
         self.opened(2, refs.chunk, true)?;
         Ok(refs)
     }
 
-    fn alloc_text_refs(&mut self) -> Result<u32, ArenaError> {
-        let chunk = self.new_text_refs()?.chunk;
+    fn alloc_text_refs(&mut self, least: u32) -> Result<u32, ArenaError> {
+        let chunk = self.new_text_refs(self.text_refs_len(self.text_refs.as_ref().map(|&(open, _)| open)), least)?.chunk;
         self.text_refs = Some((chunk, Vec::new()));
         Ok(chunk)
     }
@@ -1191,6 +1203,33 @@ mod tests {
         let at = chunks.intern("ab").expect("room");
         assert!(chunks.entry_text(Address::new(at.chunk() + 1, 0).expect("an address")).is_err(), "no chunk");
         assert!(chunks.entry_text(Address::new(at.chunk(), 2).expect("an address")).is_err(), "inside a word");
+    }
+
+    #[test]
+    fn a_read_s_word_and_text_ref_chunks_start_at_the_first_chunk_s_words_and_each_next_one_doubles() {
+        let mut arena = ArenaChunks::new(|_| None);
+        let entry = arena.intern("x").expect("a source");
+        let mut writer = ParsedWriter::new(&mut arena);
+        let read = writer.open_read(entry, true).expect("its side record");
+        let text = TextRef::Slice { kind: crate::types::KindId(1), entry, offset: 0, len: 1 };
+        for _ in 0..CHUNK_WORDS {
+            writer.text_ref(&text).expect("a TextRef");
+            RecordSpace::alloc(&mut writer, 2).expect("a record's words");
+        }
+        writer.chunks_mut().hold(read).expect("a holder of the read");
+        writer.finish(entry, None).expect("the read's end");
+        let sizes = |words: bool| -> Vec<usize> {
+            arena.chunks.iter().flatten().filter_map(|chunk| match chunk {
+                ArenaChunk::Words { mem, parsed: true, .. } if words => Some(mem.len()),
+                ArenaChunk::TextRefs { refs } if !words => Some(refs.mem.len()),
+                _ => None,
+            }).collect()
+        };
+        let doubling = |sizes: Vec<usize>| sizes.iter().zip(sizes.iter().skip(1)).all(|(&one, &next)| next == (2 * one).min(CHUNK_WORDS as usize));
+        for (what, sizes) in [("word", sizes(true)), ("TextRef", sizes(false))] {
+            assert_eq!(sizes.first(), Some(&(FIRST_CHUNK_WORDS as usize)), "the first {what} chunk: {sizes:?}");
+            assert!(sizes.len() > 5 && doubling(sizes.clone()), "each next {what} chunk doubles the last, up to a shared chunk's words: {sizes:?}");
+        }
     }
 
     mod resolving {

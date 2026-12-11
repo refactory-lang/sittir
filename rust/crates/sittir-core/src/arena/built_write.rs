@@ -267,14 +267,15 @@ impl super::ArenaRead for ParsedWriter<'_> {
 impl super::RecordSpace for ParsedWriter<'_> {
 
     fn alloc(&mut self, words: u32) -> Result<Address, ArenaError> {
-        let (at, taken) = match self.chunks.reads {
+        let open = self.chunks.reads.and_then(|(chunk, used)| Some((chunk, used, u32::try_from(self.chunks.words_mem(chunk)?.len()).ok()?)));
+        let (at, taken) = match open {
             _ if words > CHUNK_WORDS => (Address::new(self.chunks.alloc_parsed_words(words)?, 0), Taken::Own),
-            Some((chunk, used)) if used + words <= CHUNK_WORDS => {
+            Some((chunk, used, len)) if used + words <= len => {
                 self.chunks.reads = Some((chunk, used + words));
                 (Address::new(chunk, used), Taken::Open)
             }
             _ => {
-                let chunk = self.chunks.alloc_parsed_words(CHUNK_WORDS)?;
+                let chunk = self.chunks.alloc_parsed_words(super::next_limit(open.map(|(.., len)| len), super::FIRST_CHUNK_WORDS, CHUNK_WORDS, words))?;
                 self.chunks.reads = Some((chunk, words));
                 (Address::new(chunk, 0), Taken::Opened)
             }
@@ -552,7 +553,7 @@ mod tests {
         let earlier = ParsedWriter::new(&mut chunks).alloc(4).expect("an earlier read's record");
         let mut read = ParsedWriter::new(&mut chunks);
         let first = read.alloc(6).expect("a record");
-        let filling = read.alloc(CHUNK_WORDS - 10).expect("a record filling the chunk");
+        let filling = read.alloc(crate::arena::FIRST_CHUNK_WORDS - 10).expect("a record filling the chunk");
         let next = read.alloc(6).expect("a record in the next number");
         assert_eq!((first, filling.chunk(), next.chunk()), (past(earlier, 4), first.chunk(), first.chunk() + 1));
         assert_eq!(read.spans(), vec![first..past(next, 6)], "from the read's first record, past the earlier read's, to its last word");

@@ -1172,9 +1172,8 @@ mod tests {
 
     #[test]
     fn a_full_text_ref_chunk_gives_way_to_a_new_one() {
-        use crate::arena::CHUNK_WORDS;
         let mut arena = ArenaChunks::new(shape);
-        let fill = CHUNK_WORDS / 3 + 1;
+        let fill = crate::arena::FIRST_CHUNK_WORDS / 3 + 1;
         let (_, read, written) = read_with_text_refs(&mut arena, "alpha", fill);
         let (first, last) = (written[0].chunk(), written[written.len() - 1].chunk());
         assert_ne!(first, last, "the slice past the first chunk's room takes the next");
