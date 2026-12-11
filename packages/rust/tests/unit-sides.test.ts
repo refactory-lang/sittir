@@ -57,6 +57,44 @@ describe.each(constructions)("a built node's sites once it takes the place of a 
 	});
 });
 
+type Item = { name(): { readonly $trivia: { leading(...entries: unknown[]): void; trailing(...entries: unknown[]): void } }; readonly $with: { body(body: unknown): unknown } };
+
+describe.each(constructions)("a read leaf's sides through a placement (%s)", (storage, rs) => {
+	const shared = storage === 'objects';
+	const comment = (text: string) => rs.build.blockComment(rs.build.blockCommentRegular(text));
+	const rendered = (node: unknown) => rs.render(node as never).toString();
+	const placed = () => {
+		const root = rs.parse('fn /* n */ f() {}\n');
+		const read = root.statements()[0] as unknown as Item;
+		const name = read.name();
+		const fn = rs.build.functionItem({ name: name as never, parameters: rs.build.parameters(), body: rs.build.block() }) as unknown as Item;
+		return { root, read, name, fn };
+	};
+
+	it('carries the sides it holds when placed', () => {
+		expect(rendered(placed().fn)).toBe('fn /* n */ f() {}');
+	});
+
+	it("writes a side of the placed leaf at its site in the built holder, the object storage's read sharing the node", () => {
+		const { root, fn } = placed();
+		fn.name().$trivia.trailing(comment(' t '));
+		expect([rendered(fn), root.$render()]).toEqual(['fn /* n */ f /* t */() {}', shared ? 'fn /* n */ f /* t */() {}\n' : 'fn /* n */ f() {}\n']);
+	});
+
+	it("keeps a write on the read's leaf out of an earlier placement, the object storage's sharing the node", () => {
+		const { root, name, fn } = placed();
+		name.$trivia.leading(comment(' late '));
+		expect([rendered(fn), root.$render()]).toEqual([shared ? 'fn /* late */ f() {}' : 'fn /* n */ f() {}', 'fn /* late */ f() {}\n']);
+	});
+
+	it("carries the sides into a rebuild of the read's holder, and keeps a later write on the read's leaf out of it", () => {
+		const { read, name } = placed();
+		const carried = read.$with.body(rs.build.block());
+		name.$trivia.leading(comment(' late '));
+		expect([rendered(carried), rendered(read.$with.body(rs.build.block()))]).toEqual([shared ? 'fn /* late */ f() {}' : 'fn /* n */ f() {}', 'fn /* late */ f() {}']);
+	});
+});
+
 describe("a rebuild's carried unit sides once its parsed source is gone", () => {
 	it("render at the rebuild's first render in both storages; object storage's rebuild holds the source tree and refuses once it is released, and record storage's holds no tree", () => {
 		// A collection can only be forced under `--expose-gc`, so the case runs

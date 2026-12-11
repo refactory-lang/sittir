@@ -56,7 +56,7 @@ describe('a TextRef held across holders', () => {
 		expect(memory(rs)).toEqual(released);
 	});
 
-	it("keeps the link of a read's leaf with a side, which holds the read's holder until the built holder's release", async () => {
+	it("copies a read's leaf's sides to its site under a built holder, which holds nothing of the read once its root is released", async () => {
 		using rs = await arena();
 		const round = (): void => {
 			const root = rs.parse(`fn /* n */ ${NAME}() {}\n`);
@@ -64,7 +64,7 @@ describe('a TextRef held across holders', () => {
 			const built = holder(rs, identifierOf(read));
 			rs.release(root);
 			expect(String(built)).toBe(`fn /* n */ ${NAME}() {}`);
-			expect(() => arenaRefOf(built)!.arena.refuseReleased(recordOf(read))).not.toThrow();
+			expect(() => arenaRefOf(built)!.arena.refuseReleased(recordOf(read))).toThrow('released');
 			rs.release(built);
 		};
 		round();

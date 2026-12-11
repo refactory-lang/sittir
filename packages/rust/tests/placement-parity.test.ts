@@ -7,9 +7,10 @@
 // of a built leaf of the same kind and text placed the same way), both, or
 // only its text, kind and span. Whether the placed node $equals the read's is
 // recorded apart, as an observation. Object storage is the oracle: its answers
-// equal the records', except on a row of only text, kind and span, which
-// records place by the leaf's TextRef, giving up its identity and its read's
-// coordinate and span (the record-deduplication spec, § Links), and on the
+// equal the records', except for the identity and the span of a leaf's row,
+// which records place by the leaf's TextRef, its sides copied to its site,
+// giving up its identity and its read's coordinate and span (the
+// record-deduplication spec, § Links and § Ownership), and on the
 // rows named in EXCEPTIONS, where a comment owned by the replaced value goes
 // with it in object storage and stays in records (trivia-ownership design,
 // Placement rule: a comment on the replaced value's row is that value's
@@ -121,8 +122,8 @@ const rowKey = (source: string, slot: Slot, path: Path): string => `${JSON.strin
 
 const TEXT_ONLY = 'text, kind and span only';
 
-const oracleOf = (row: unknown, recorded: unknown): unknown => {
-	if ((recorded as { readonly classified: string }).classified !== TEXT_ONLY) return row;
+const oracleOf = (key: string, row: unknown): unknown => {
+	if (!key.includes(` ${SLOTS.name.what} `)) return row;
 	const { observed } = row as { readonly observed: Observed };
 	return { ...observed, span: undefined };
 };
@@ -176,7 +177,7 @@ describe('a read node placed under a built holder', () => {
 		const held = rowsOf(records);
 		await expect(JSON.stringify(held.rows, null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-parity.json');
 		const alike = rowsOf(objects).rows;
-		const parted = Object.keys(held.rows).filter((key) => JSON.stringify(oracleOf(held.rows[key], held.rows[key])) !== JSON.stringify(oracleOf(alike[key], held.rows[key])));
+		const parted = Object.keys(held.rows).filter((key) => JSON.stringify(oracleOf(key, held.rows[key])) !== JSON.stringify(oracleOf(key, alike[key])));
 		expect(Object.keys(alike)).toEqual(Object.keys(held.rows));
 		expect(parted).toEqual(EXCEPTIONS);
 		await expect(JSON.stringify(Object.fromEntries(parted.map((key) => [key, { records: held.rows[key], objects: alike[key] }])), null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-exceptions.json');

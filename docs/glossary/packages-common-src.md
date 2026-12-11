@@ -1153,13 +1153,15 @@ Closes the commits opened above a build's mark, then the mark itself, keeping ev
 
 The node of the compound record its builder just wrote: a view of the record, which also records the record's length, a fact the builder knows as it allocates and `storeInline` needs to copy the record into a parent.
 
+It finishes the record's sites first. A copy (`$with` of a built record) takes the source's unit and leaf site rows for every slot it did not patch (`#copySites`). Each side of a read's leaf the record names by its `TextRef` (`leafTextRef`) is written at that leaf's site, in one write over the record's side record of rows, the same writer a unit side write uses; each record the side names is held once more, not taken from a handle, since the read's leaf keeps its own side. Writing them here, after every slot and the list settings are stored, keeps a settings write from replacing the side word the rows hang from.
+
 ### `packages/common/src/built-arena.ts::storeCell`
 
 Writes one slot's cell into a fresh record at the literal word offset a generated builder passes: nothing for no value (a fresh record is zeroed, which is an absent cell), a unit for a kind id, a captured string for text, a built leaf for a leaf literal or a placed leaf's view, its text interned once per kind, and a child for a compound node, each naming the record of a node this arena's builders made. Which cell a value takes is a fact of the value, not of the layout, so it is decided here; the layout's offsets stay literal in the builder. A node from another arena or engine, or one no builder made, is refused.
 
 ### `packages/common/src/built-arena.ts::storeList`
 
-Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf, a literal or a placed leaf's view, at an item a node's name cannot hold is refused (`leafItemPastNames`).
+Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf, a literal or a placed leaf's view, at an item a node's name cannot hold is refused (`leafItemPastNames`); a read's leaf there is named by a link, which names it at its own site in its read (`leafTextRef`, `linkRow`).
 
 ### `packages/common/src/built-arena.ts::storeListOptions`
 
@@ -1283,7 +1285,7 @@ Whether a record is the root `parse` recorded for its source. `rootEdges` asks i
 
 ### `packages/common/src/built-arena.ts::Arena::linkRow`
 
-Writes the link record that lets a built record hold, untouched, a node a read left with no record of its own. The link names the node by its holder record and cell site, as the node's read coordinate does, and carries its kind and span for the render. `parsedCell` writes one when a build takes such a node as a slot value and the placement observes its occurrence: a side of it holds an entry, its site is its record's own node's, or its placed kind is not its `TextRef`'s. Every other such node is named by its `TextRef` (`leafTextRef`). The link holds its holder record, so the read's records stay while the built record does.
+Writes the link record that lets a built record hold, untouched, a node a read left with no record of its own. The link names the node by its holder record and cell site, as the node's read coordinate does, and carries its kind and span for the render. `parsedCell` writes one when a build takes such a node as a slot value and its `TextRef` cannot name it: its site is its record's own node's, its placed kind is not its `TextRef`'s, or it is placed at a list item past those a node's name gives, where a leaf has no site for its sides. Every other such node is named by its `TextRef`, its sides copied to its site (`leafTextRef`). The link holds its holder record, so the read's records stay while the built record does.
 
 ### `packages/common/src/built-arena.ts::Arena::named`
 
@@ -1533,7 +1535,9 @@ Places a list's run: its length word, then one cell per item, held by the one li
 
 ### `packages/common/src/built-arena.ts::Arena::leafTextRef`
 
-Lets a built record name a read's leaf by the leaf's own `TextRef`, the one its holder's cell names, in place of a link record. That holds only where the placement observes no occurrence of the leaf: the `TextRef`'s kind is the placed kind, the site is not the record's own node's (whose sides are the record's own), and neither the leaf's leading nor its trailing side holds an entry, whether the read gave it or a write did (`readSide`). It then takes one count of the `TextRef` chunk for the built cell, as any built cell naming a `TextRef` does, so the built record keeps the leaf's text and the source entry it lies in, and nothing keeps the read's holder record. Otherwise it answers `undefined`, and `parsedCell` writes a link (`linkRow`). The placed leaf is a built leaf from then on: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address and coordinate span are a built leaf's. Native's record writer applies the same test (`arena::write::coordinate_cell`, `TriviaStore::holds_sides`).
+Lets a built record name a read's leaf by the leaf's own `TextRef`, the one its holder's cell names, in place of a link record, wherever that `TextRef` can name it: its kind is the placed kind, the site is not the record's own node's (whose sides are the record's own), and the item it is placed at is one a node's name gives (`storeList`). It takes one count of the `TextRef` chunk for the built cell, as any built cell naming a `TextRef` does, so the built record keeps the leaf's text and the source entry it lies in, and nothing keeps the read's holder record. Otherwise it answers `undefined`, and `parsedCell` writes a link (`linkRow`).
+
+The leaf's sides are occurrence facts of its site, as a unit's are, so they move as a unit's do: each side of it that holds an entry, whether the read gave it or a write did (`readSide`), is kept on the draft for the leaf's site in the built record, and `view` copies it there. A write on the placed leaf goes to that site from then on, and a write on the read's leaf stays the read's; object storage, which holds the read's node itself, shares it both ways. The placed leaf is a built leaf: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address and coordinate span are a built leaf's. Native's record writer does the same (`arena::write::coordinate_cell`, `TriviaStore::kept_sides`, `TriviaStore::write_copied_in`).
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 

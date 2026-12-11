@@ -725,21 +725,23 @@ impl<T: Clone> TriviaStore<T> {
         Ok(matches!(self.kept_of(place, side, list, arena)?.as_deref().and_then(<[CompactEntry]>::last), Some(&CompactEntry::Layout { kind: last }) if last == kind))
     }
 
-    /// Whether the leading or the trailing side of the node at `place` holds
-    /// an entry, read under `arena`.
+    /// The leading and the trailing side of the node at `place` that hold
+    /// an entry, each with its entries as this store keeps them, read under
+    /// `arena`.
     ///
     /// # Errors
     ///
     /// As `side`.
     #[cfg(feature = "arena")]
-    pub fn holds_sides(&self, place: Place, arena: &dyn ArenaRead) -> Result<bool, ArenaError> {
+    pub fn kept_sides(&self, place: Place, arena: &dyn ArenaRead) -> Result<Vec<(TriviaSide, Vec<CompactEntry>)>, ArenaError> {
         let list = self.list_of_place(place, arena)?;
+        let mut sides = Vec::new();
         for side in [TriviaSide::Leading, TriviaSide::Trailing] {
-            if self.kept_of(place, side, list, arena)?.is_some_and(|kept| !kept.is_empty()) {
-                return Ok(true);
+            if let Some(kept) = self.kept_of(place, side, list, arena)?.filter(|kept| !kept.is_empty()) {
+                sides.push((side, kept));
             }
         }
-        Ok(false)
+        Ok(sides)
     }
 
     /// The sides writes gave the node at `place`, as its trivia, or `None`
@@ -962,6 +964,19 @@ impl<T: Clone> TriviaStore<T> {
             return Err(ArenaError::Unwritable(READ_SIDE));
         }
         self.keep_kept(chunks, place, side, kept)
+    }
+
+    /// `side` of the built node at `place` holds `kept`, the entries a side
+    /// of another node holds as this store keeps them (`kept_sides`), each
+    /// record and `TextRef` they name held once more (`write_kept_in`).
+    ///
+    /// # Errors
+    ///
+    /// As `write_kept_in`, and what holding an entry refuses.
+    #[cfg(feature = "arena")]
+    pub fn write_copied_in(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
+        Self::hold_kept_in(chunks, &kept)?;
+        self.write_kept_in(chunks, place, side, kept)
     }
 
     /// `side` of the node at `place`, which this store keeps, holds `kept`:

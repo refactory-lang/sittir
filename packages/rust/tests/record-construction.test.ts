@@ -1,11 +1,12 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
 import { Arena, type NativeModuleLike } from '@sittir/common/engine';
-import { recordOf } from '@sittir/common/utils';
+import { recordOf, storeList } from '@sittir/common/utils';
 import type { TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
+import { decodeCell, decodeListCell, wordOf } from '../../common/src/record-cell.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
@@ -293,10 +294,27 @@ describe('record construction', () => {
 		expect([fn.name().$type, String(records.render(fn.name()))]).toEqual([name.$type, 'f']);
 	});
 
-	it('holds a parsed leaf with a side by link, returning a node $equals the parsed one', () => {
+	it('names a parsed leaf with a side by its TextRef too, its sides at its site there', () => {
 		const name = functionItemOf(records, 'fn /* n */ f() { g(); }').name();
 		const fn = records.build.functionItem({ name, parameters: records.build.parameters(), body: records.build.block() });
-		expect(asNode(fn.name()).$equals(name)).toBe(true);
+		expect(asNode(fn.name()).$equals(name)).toBe(false);
+		expect(String(records.render(fn))).toBe('fn /* n */ f() {}');
+	});
+
+	it('names a parsed leaf placed past the leaf items a list slot holds by a link, which names it at its own site', async () => {
+		using rs = await rust.createEngine();
+		const name = functionItemOf(rs, 'fn f() {}').name();
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const limit = 2 ** arena.format.nodeId.itemBits;
+		const items: unknown[] = Array.from({ length: limit + 1 }, () => 'a');
+		items[limit - 1] = name;
+		items[limit] = name;
+		const record = arena.draft(TSKindId.Arguments, 3);
+		storeList(arena, record, 2, items);
+		const { run } = decodeListCell(arena, record.data[record.base + 2]!);
+		const cells = arena.words(run, limit + 1);
+		const start = wordOf(run, arena.format);
+		expect([decodeCell(arena, cells[start + limit - 1]!).form, decodeCell(arena, cells[start + limit]!).form]).toEqual(['leaf', 'linkedLeaf']);
 	});
 
 	it('keeps the $type of a type name it holds by link, as object storage does', () => {
