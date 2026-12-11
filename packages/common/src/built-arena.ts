@@ -8,7 +8,7 @@ import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, sideSiteRow, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
-import { decodeTextRef, textRefWords } from './text-ref.ts';
+import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
@@ -1015,7 +1015,7 @@ export class Arena {
 		return run;
 	}
 
-	/** `words` written at a fresh address, `count` holding it: a side record or a link record. */
+	/** `words` written at a fresh address, `count` holding it: a side record. */
 	push(words: readonly number[], count: number): number {
 		const place = this.#place(words.length, count);
 		place.data.set(words, place.base);
@@ -1734,11 +1734,12 @@ export class Arena {
 	}
 
 	/** Writes the rows of every unit and leaf site of the record at `from`, a read's with its read's list of replaced ranges in their place, at the same site of the record at `to`, except a site at a word `skip` names; each copied row is held once more. */
-	#copySites(from: number, to: number, skip: readonly number[]): void {
+	#copySites(from: number, to: number, skip: readonly number[], naming?: readonly number[]): void {
 		this.settle(from);
 		const own = this.#sitesOf(from);
 		if (own.length === 0) return;
-		const copied = this.#siteRows(from, own).filter(([key]) => !skip.includes(siteOfKey(key, this.format).word));
+		const leaf = naming === undefined ? undefined : this.#ownLeafOf(naming);
+		const copied = this.#siteRows(from, own).filter(([key]) => !skip.includes(siteOfKey(key, this.format).word) && (leaf === undefined || !this.#holdsLeafAt(from, key, leaf)));
 		if (copied.length === 0) return;
 		for (const [, cell] of copied) if (cell !== 0) this.hold(cell >>> 2);
 		const side = this.#sideWordOf(to);
@@ -1948,18 +1949,39 @@ export class Arena {
 			const words = this.#chunk(at, 2);
 			const head = wordOf(at, this.format);
 			const side = words[head + 1]!;
-			words[head + 1] = this.#sidesNaming(side, naming, true);
+			words[head + 1] = this.#sidesNaming(at, side, naming, true);
 			if (side !== 0) this.drop(side, this.format.held.side);
 			return node;
 		}
 		return this.scope(() => {
 			const kind = this.kindAt(at);
 			const record = this.record(kind);
-			record.data[record.base + 1] = this.#sidesNaming(this.words(at, 2)[wordOf(at, this.format) + 1]!, naming, false);
+			record.data[record.base + 1] = this.#sidesNaming(at, this.words(at, 2)[wordOf(at, this.format) + 1]!, naming, false);
 			this.#copyCells(at, kind, record, false);
-			this.#copySites(at, record.at, []);
+			this.#copySites(at, record.at, [], naming);
 			return this.#view(record.at, kind, record.data);
 		});
+	}
+
+	#ownLeafOf(naming: readonly number[]): TextRefFields | undefined {
+		if (naming[1] !== 0) return undefined;
+		const holder = naming[0]!;
+		const own = this.#ownSite(holder);
+		if (own === undefined) return undefined;
+		const content = this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), own[0]), own[1]);
+		return content?.form === 'leaf' ? this.#textRefFields(content.text) : undefined;
+	}
+
+	#holdsLeafAt(at: number, key: number, leaf: TextRefFields): boolean {
+		const { word, item } = siteOfKey(key, this.format);
+		const cell = this.#cellAt(at, this.#cellPlace(this.kindAt(at), word), item);
+		if (cell?.form !== 'leaf') return false;
+		const placed = this.#textRefFields(cell.text);
+		return placed.entry === leaf.entry && placed.offset === leaf.offset && placed.length === leaf.length;
+	}
+
+	#textRefFields(textRef: number): TextRefFields {
+		return decodeTextRef(this.textRefs(textRef)!, wordOf(textRef, this.format), this.format);
 	}
 
 	#heldOnlyByHandle(at: number): boolean {
@@ -1967,23 +1989,34 @@ export class Arena {
 		return counts[index] === (this.format.countOwned | 1);
 	}
 
-	#sidesNaming(side: number, sides: readonly number[], keepRows: boolean): number {
+	#sidesNaming(holder: number, side: number, sides: readonly number[], keepRows: boolean): number {
 		const under = sideUnderRows(this, side);
 		const named = this.#baseNaming(under, sides);
-		return keepRows && under !== side ? this.#rowsOver(side, named) : named;
+		return keepRows && under !== side ? this.#rowsOver(side, named, holder, sides) : named;
 	}
 
-	#rowsOver(rows: number, under: number): number {
+	#rowsOver(rows: number, under: number, holder: number, naming: readonly number[]): number {
 		const fields = this.format.sideRows;
 		const start = wordOf(rows, this.format);
 		const mask = this.#chunk(rows, 1)[start]!;
 		const own = [fields.leading, fields.trailing, fields.inner].filter((bit) => (mask & bit) !== 0).length;
 		const after = (mask & fields.next) === 0 ? 1 : 2;
 		const sites = (mask & fields.sites) === 0 ? 0 : 1 + this.#chunk(rows, after + own + 1)[start + after + own]! * fields.siteWords;
-		const cells = Array.from(this.#chunk(rows, after + own + sites).subarray(start + after, start + after + own + sites));
+		const read = Array.from(this.#chunk(rows, after + own + sites).subarray(start + after, start + after + own + sites));
+		const leaf = sites === 0 ? undefined : this.#ownLeafOf(naming);
+		const cells = leaf === undefined ? read : this.#withoutLeafSites(read, own, holder, leaf);
+		if (cells.length === 0) return under;
+		const kept = cells.length === own ? (mask & ~fields.sites) >>> 0 : mask;
 		for (let n = 0; n < own; n++) this.holdCell(cells[n]!);
 		for (let n = own + 2; n < cells.length; n += fields.siteWords) this.holdCell(cells[n]!);
-		return this.push(under === 0 ? [(mask & ~fields.next) >>> 0, ...cells] : [(mask | fields.next) >>> 0, under, ...cells], 1);
+		return this.push(under === 0 ? [(kept & ~fields.next) >>> 0, ...cells] : [(kept | fields.next) >>> 0, under, ...cells], 1);
+	}
+
+	#withoutLeafSites(cells: readonly number[], own: number, holder: number, leaf: TextRefFields): number[] {
+		const { siteWords } = this.format.sideRows;
+		const sites: number[] = [];
+		for (let n = own + 1; n < cells.length; n += siteWords) if (!this.#holdsLeafAt(holder, cells[n]!, leaf)) sites.push(...cells.slice(n, n + siteWords));
+		return sites.length === 0 ? cells.slice(0, own) : [...cells.slice(0, own), sites.length / siteWords, ...sites];
 	}
 
 	#baseNaming(side: number, sides: readonly number[]): number {

@@ -59,8 +59,9 @@ enum LeafSides<T> {
     /// (`RecordSink::kept`).
     Written(NodeTrivia<T>),
     /// A read's leaf's sides, as the store keeps them (`kept_sides`),
-    /// held once more for the site (`keep_sides`).
-    Copied(Vec<(TriviaSide, Vec<CompactEntry>)>),
+    /// held once more for the site (`keep_sides`); `record` names the read's
+    /// record when the leaf is its own node, whose sides are the record's.
+    Copied { record: Option<Address>, sides: Vec<(TriviaSide, Vec<CompactEntry>)> },
 }
 
 impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
@@ -135,7 +136,7 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
             let place = Place::site(Site { holder: at, word, item });
             match leaf {
                 LeafSides::Written(trivia) => self.kept_sides(place, &trivia, &mut sides)?,
-                LeafSides::Copied(copied) => {
+                LeafSides::Copied { sides: copied, .. } => {
                     for (side, kept) in copied {
                         TriviaStore::<T>::hold_kept_in(self.writer.chunks_mut(), &kept)?;
                         sides.push((place, side, kept));
@@ -288,7 +289,7 @@ fn read_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: cra
     let chunks = sink.writer.chunks_mut();
     let text = if held.kind() == kind { text } else { chunks.write_text_ref(&held.with_kind(kind))? };
     chunks.hold_text(text)?;
-    sink.leaf = (!copied.is_empty()).then_some(LeafSides::Copied(copied));
+    sink.leaf = (!copied.is_empty()).then_some(LeafSides::Copied { record: (own == Some([word, item])).then_some(holder), sides: copied });
     Ok(text)
 }
 
@@ -371,8 +372,10 @@ pub fn write_record<T: Clone + HeapBytes>(
     let leaves = std::mem::replace(&mut sink.leaves, outer_leaves);
     sink.nested = nested;
     written?;
+    let rebuilt_from = side.sides.and_then(super::side::Sides::name).and_then(crate::types::NodeId::as_record).map(Address);
     let leaves = leaves
         .into_iter()
+        .filter(|(_, _, trivia)| !matches!(trivia, LeafSides::Copied { record: Some(record), .. } if Some(*record) == rebuilt_from))
         .map(|(slot, item, trivia)| slot_word(&slot).map(|word| (word, item, trivia)).ok_or_else(|| ArenaError::UnknownSlot(slot.into_boxed_str())))
         .collect::<Result<Vec<_>, _>>()?;
     if !side.is_empty() {
@@ -867,6 +870,18 @@ mod tests {
         assert!(matches!(left, Cell::Leaf { kind: NAME, text, .. } if text == content), "{left:?}");
         let Cell::Child { at: built, .. } = decode(&chunks, cell) else { panic!("a record") };
         assert_eq!(store.side(Place::site(Site { holder: built, word: 3, item: ItemIndex(0) }), TriviaSide::Leading, &chunks).expect("read"), Some(vec![entry("// own")]));
+    }
+
+    #[test]
+    fn a_record_s_own_leaf_placed_into_a_rebuild_of_the_record_holds_no_sides_of_its_own() {
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
+        let holder = read_own_leaf(&mut chunks, &store);
+        let record = Some(crate::types::NodeId::record(holder.0));
+        let own = NodeCoordinate { kind: Some(NAME), ..at(7, 8) }.named(record);
+        let rebuilt = Box::new(NodeLayout { sides: Some(NodeCoordinate { kind: Some(PAIR), ..at(7, 8) }.named(record)), ..NodeLayout::default() });
+        let cell = pair(Some(rebuilt), SlotValue::Coord(own), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).expect("written");
+        let Cell::Child { at: built, .. } = decode(&chunks, cell) else { panic!("a record") };
+        assert_eq!(store.side(Place::site(Site { holder: built, word: 3, item: ItemIndex(0) }), TriviaSide::Leading, &chunks).expect("read"), None);
     }
 
     #[test]

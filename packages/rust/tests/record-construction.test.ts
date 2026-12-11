@@ -8,6 +8,7 @@ import { TSKindId } from '../src/kinds.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
 import { coordinateIndex, coordinateOf } from '../../common/src/node-data.ts';
 import { decodeCell, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
+import { textRefWords } from '../../common/src/text-ref.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
@@ -62,8 +63,14 @@ function functionItemOf(engine: typeof objects, source: string | ReturnType<type
 function nameOwnNode(arena: Arena, holder: number, site: readonly [number, number]): void {
 	const { format } = arena;
 	const rows = arena.words(holder, 2)[wordOf(holder, format) + 1]!;
-	if (sideUnderRows(arena, rows) === rows) throw new Error("the read's record holds no side record of rows");
-	const own = arena.push([format.sideRead.bit | format.sideRun.atSite.bit, arena.readOf(holder), packedSite(site, format.nodeId)], 1);
+	const under = sideUnderRows(arena, rows);
+	if (under === rows) throw new Error("the read's record holds no side record of rows");
+	const start = wordOf(under, format);
+	const mask = arena.words(under, 1)[start]!;
+	if ((mask & format.sideAt) === 0 || (mask & format.sideReplaced.bit) !== 0) throw new Error("the read's record's side record starts with its span");
+	const width = textRefWords(arena.words(under, 2)[start + 1]!, format);
+	const span = Array.from(arena.words(under, 1 + width).subarray(start + 1, start + 1 + width));
+	const own = arena.push([format.sideAt | format.sideRead.bit | format.sideRun.atSite.bit, ...span, arena.readOf(holder), packedSite(site, format.nodeId)], 1);
 	(arena.words(rows, 2) as unknown as Uint32Array)[wordOf(rows, format) + 1] = own;
 }
 
@@ -364,6 +371,36 @@ describe('record construction', () => {
 		const own = arena.readSide(coordinateIndex({ $node: holder } as never, arena.format.nodeId), 'leading')!;
 		expect(own).toHaveLength(1);
 		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), entries: own }]);
+	});
+
+	it.each([
+		['by copy', {}],
+		['by its builder', { verifyStructure: 'runtime' as const }]
+	])("gives a read record's own leaf placed into a rebuild of that record the record's sides once, rebuilt %s", async (_, options) => {
+		using rs = await rust.createEngine(options);
+		const item = functionItemOf(rs, '// own\nfn f() {}');
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder } = coordinateOf(item as never) as unknown as { readonly $node: number };
+		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		nameOwnNode(arena, holder, site);
+		expect(String(rs.render(item.$with.name(item.name())))).toBe('// own\nfn f() {}');
+		expect(String(rs.render(item.$with.parameters(rs.build.parameters())))).toBe('// own\nfn f() {}');
+	});
+
+	it.each([
+		['in place', true],
+		['as a copy', false]
+	])("gives a built record holding a read record's own leaf the record's sides once when it is rebuilt from that record %s", async (_, own) => {
+		using rs = await rust.createEngine();
+		const item = functionItemOf(rs, '// own\nfn f() {}');
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder, $span: span } = coordinateOf(item as never) as unknown as { readonly $node: number; readonly $span: { readonly start: number; readonly end: number } };
+		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		nameOwnNode(arena, holder, site);
+		const built = rs.build.functionItem({ name: item.name(), parameters: rs.build.parameters(), body: rs.build.block() });
+		expect(String(rs.render(built))).toBe('fn // own\nf() {}');
+		const rebuilt = arena.rebuiltFromParsed(built, coordinateIndex({ $node: holder } as never, arena.format.nodeId), span, own);
+		expect(String(rs.render(rebuilt as never))).toBe('// own\nfn f() {}');
 	});
 
 	it('keeps the $type of a type name it places, as object storage does', () => {
