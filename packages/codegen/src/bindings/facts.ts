@@ -7,6 +7,8 @@ import type { LiteralSplit, SitedName } from '../dsl/bind.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import { boundKindName } from './names.ts';
 import { grammarPackageDir, PACKAGES_DIR, stableGrammars, type GrammarName } from '../grammars.ts';
+import type { ListDelimiter } from '@sittir/model/node-model-members';
+import type { EnumMember } from '@sittir/model/node-model-members';
 
 export const WILDCARD = '_';
 
@@ -187,11 +189,6 @@ export interface ModelMount {
 	readonly call: PortableMountCall;
 	readonly nested?: Readonly<Record<string, PortableMountCall>>;
 }
-
-export interface EnumMember {
-	readonly kind: string;
-	readonly text: string;
-}
 export interface ModelNode {
 	readonly kind: string;
 	readonly modelType: string;
@@ -217,8 +214,6 @@ export interface ModelNode {
 	readonly list?: ModelList;
 	readonly templateLayout?: unknown;
 }
-
-export type ListDelimiter = 'mandatory' | 'optional' | 'none';
 
 export interface ModelList {
 	readonly trailing: ListDelimiter;

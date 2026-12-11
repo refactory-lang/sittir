@@ -232,7 +232,7 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 	const ordered = arms.length < listed.length;
 	const testedOnUnrequired = arms.some((arm) => {
 		const slots = slotsIn(arm.rule);
-		const tested = slots.find((slot) => isMultiple(slot) || slot.required === true) ?? slots[0];
+		const tested = slots.find((slot) => isMultiple(slot) || slot.declaredRequired === true) ?? slots[0];
 		const required = requiredParts(arm.rule);
 		return tested !== undefined && required.length > 0 && !required.some((part) => part.includes(slotNameInBody(tested)));
 	});

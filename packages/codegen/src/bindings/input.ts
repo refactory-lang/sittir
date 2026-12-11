@@ -10,7 +10,9 @@ import { CHOICE, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../types/rule-types
 import { boundFieldNameOf, leadEffectsOf, type BindingEffect } from '../dsl/verbs/effects.ts';
 import { parsePreferencePath } from '../dsl/primitives/preference-path.ts';
 import { type OptionsConfig, readOptionsBlock } from '../dsl/wire/options-block.ts';
-import { bindFacts, bindingsPath, type EnumMember, type ListDelimiter, type ModelMount, type ModelNode, type ModelSlot, type SlotModel, VOCABULARY_DIR } from './facts.ts';
+import { bindFacts, bindingsPath, type ModelMount, type ModelNode, type ModelSlot, type SlotModel, VOCABULARY_DIR } from './facts.ts';
+import { type EnumMember } from '@sittir/model/node-model-members';
+import { type ListDelimiter } from '@sittir/model/node-model-members';
 import { readBindings } from './read.ts';
 import { expandHeldSlots, projectLeadFacts } from './lead-facts.ts';
 import type { GrammarInput, LayoutSlot } from './routes.ts';

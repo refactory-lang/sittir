@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import type { Seat } from '@sittir/model/node-model-members';
 import { join } from 'node:path';
 import {
 	NO_REPARSE_HOSTS,
@@ -74,14 +75,8 @@ import {
 } from '../grammar-internals.ts';
 import { resolvedModelNodes, type NodeModelEntry } from '@sittir/codegen/bindings';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, REPO_ROOT, UPSTREAM_WASM, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf, upstreamPackage } from '@sittir/codegen/grammars';
-import type {
-	CodegenSurface,
-	ParserLanguage,
-	PolymorphVariantMap,
-	FactoryShape,
-	FactorySlotMeta,
-	DelimiterFacetRole
-} from '../codegen-surface.ts';
+import type { CodegenSurface, ParserLanguage, FactorySlotMeta } from '../codegen-surface.ts';
+import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@sittir/model/node-model-members';
 
 const { languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
@@ -440,14 +435,6 @@ export async function readNodeOf(grammar: string): Promise<(tree: TreeHandle, co
 
 export async function hydrateOf(grammar: string): Promise<Hydrate> {
 	return (await requireGrammarModule(grammar, 'wrap.ts')).hydrate;
-}
-
-export interface Seat {
-	readonly kind: string;
-	readonly shape: 'arm' | 'flatten' | 'elements' | 'tuple' | 'forwarded';
-	readonly mount?: string;
-	readonly seated?: true;
-	readonly always?: true;
 }
 
 export type SeatTable = Record<string, Record<string, Record<string, Seat>>>;

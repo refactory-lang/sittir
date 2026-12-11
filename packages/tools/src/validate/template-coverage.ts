@@ -31,7 +31,8 @@ import { join } from 'node:path';
 import { NODE_MODEL_FILE, grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { sharedDisplayEntries, type DisplayFamilies } from './display-families.ts';
-import type { RawNodeEntry, PolymorphVariantMap } from '../codegen-surface.ts';
+import type { RawNodeEntry } from '../codegen-surface.ts';
+import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
 const { isPrecWrapperType } = await load('runtimeShapes');

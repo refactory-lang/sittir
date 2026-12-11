@@ -9,6 +9,8 @@
 			"@sittir/model/conflict-resolutions": ["./packages/model/src/conflict-resolutions.ts"],
 			"@sittir/model/delimiter": ["./packages/model/src/delimiter.ts"],
 			"@sittir/model/error-kind": ["./packages/model/src/error-kind.ts"],
+			"@sittir/model/node-model": ["./packages/model/src/node-model.ts"],
+			"@sittir/model/node-model-members": ["./packages/model/src/node-model-members.ts"],
 			"@sittir/model/render-body": ["./packages/model/src/render-body.ts"],
 			"@sittir/types": ["./packages/types/src/index.ts"],
 			"@sittir/types/vocabulary": ["./packages/types/src/vocabulary/index.ts"],

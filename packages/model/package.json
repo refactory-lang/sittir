@@ -38,6 +38,16 @@
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
 		},
+		"./node-model": {
+			"types": "./src/node-model.ts",
+			"import": "./src/node-model.ts",
+			"default": "./src/node-model.ts"
+		},
+		"./node-model-members": {
+			"types": "./src/node-model-members.ts",
+			"import": "./src/node-model-members.ts",
+			"default": "./src/node-model-members.ts"
+		},
 		"./render-body": {
 			"types": "./src/render-body.ts",
 			"import": "./src/render-body.ts",

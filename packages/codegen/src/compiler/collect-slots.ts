@@ -161,7 +161,7 @@ function mergeChoiceArms(arms: AssembledNonterminal[][]): AssembledNonterminal[]
 				slot.name,
 				prev.with({
 					values,
-					required: foldedRequired({ parts: [prev, slot], values }, { inSequence: false }),
+					declaredRequired: foldedRequired({ parts: [prev, slot], values }, { inSequence: false }),
 					hasTrailingDelimiter: prev.hasTrailingDelimiter || slot.hasTrailingDelimiter,
 					hasLeadingDelimiter: prev.hasLeadingDelimiter || slot.hasLeadingDelimiter,
 					trailingDelimiter: mergeDelimiterMode([prev.trailingDelimiter, slot.trailingDelimiter]),
@@ -199,7 +199,7 @@ function stampArms(
 
 function relaxToOptional(slot: AssembledNonterminal): AssembledNonterminal {
 	return slot.with({
-		required: undefined,
+		declaredRequired: undefined,
 		values: dedupeValues(
 			slot.values.map((v) =>
 				v.multiplicity === 'single'

@@ -2,7 +2,8 @@ import { asciiJson } from '../../util/generated-source.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { SlotBearingCompound, StorageNode, AssembledAlias } from './node-map.ts';
 import type { NodeMap } from '../types.ts';
-import { storageNodeOf, type FullFormAffix, isWordOrBuilderTextLeaf, isBuilderTextLeaf, suppliesNoContent, isBuilderlessPunctuationLeaf, isHiddenPresenceMarker, isDelimiterToken, AssembledSupertype, isNodeRef, storageKindOfRef, canonicalSeparatedListField } from './node-map.ts';
+import { storageNodeOf, isWordOrBuilderTextLeaf, isBuilderTextLeaf, suppliesNoContent, isBuilderlessPunctuationLeaf, isHiddenPresenceMarker, isDelimiterToken, AssembledSupertype, isNodeRef, storageKindOfRef, canonicalSeparatedListField } from './node-map.ts';
+import { type FullFormAffix } from '@sittir/model/node-model-members';
 import type { AssembledNonterminal, NodeOrTerminal, AssembledNode } from './node-map.ts';
 import { isNamelessCopy, AssembledKeyword, AssembledPunctuation, AssembledEnum, isTerminalValue, isPatternValue, isRequired, isMultiple, AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledList } from './node-map.ts';
 import { slotKindNames } from './slot-kinds.ts';
@@ -10,6 +11,7 @@ import { keywordPresenceKind, resolveFieldStorageInfo } from './field-storage.ts
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import { hasCatalogEntry } from './kind-discriminant.ts';
 import { isNonEmpty } from './node-map.ts';
+import type { ClassifiedFactoryShape } from '@sittir/model/node-model-members';
 
 export function isSlotBearingCompound(node: StorageNode): node is SlotBearingCompound;
 
@@ -30,8 +32,6 @@ export function isTextLeaf(node: AssembledNode): boolean {
 export function slotLiteralValues(slot: { values: readonly NodeOrTerminal[] }): string[] {
 	return slot.values.filter(isTerminalValue).map((v) => v.value);
 }
-
-export type ClassifiedFactoryShape = 'config' | 'spread' | 'text' | 'constant' | 'nullary' | 'direct' | 'elements' | 'forwarded';
 
 export function resolveSingleFieldFactorySlot(
 	node: AssembledNode,
@@ -210,8 +210,6 @@ export function collectAliasSourceKinds(nodeMap: NodeMap): Set<string> {
 	}
 	return out;
 }
-
-export type FactoryShape = ClassifiedFactoryShape;
 
 export function forwardsTargetArguments(node: AssembledNode, nodeMap: NodeMap): boolean {
 	return forwardedTargetKind(node, nodeMap) !== null && registeredSlots(storageNodeOf(node)).length === 0;

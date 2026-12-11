@@ -1,10 +1,11 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
-import { isAuthoredCompound, isNodeRef, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts, type NodeOrTerminal } from './node-map.ts';
+import { isAuthoredCompound, isNodeRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts, type NodeOrTerminal } from './node-map.ts';
 import { buildFactoryMap, type FactoryMapData } from './factory-map.ts';
 import { collectPolymorphWires } from './polymorphs.ts';
 import { shownAsOf, spelledSeat } from './node-model.ts';
-import { seatOf, type Seat } from './sub-factories.ts';
+import { seatOf } from './sub-factories.ts';
+import { type Seat } from '@sittir/model/node-model-members';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { interiorOf } from './interior.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
@@ -12,7 +13,7 @@ import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
-import { collectKindEntries } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
 import type {
 	ArmRoutes,
 	FlattenedVariantParent,
@@ -48,6 +49,25 @@ function writeOnce(nodeMap: NodeMap, facts: Partial<PassFacts>): void {
 		if (held !== undefined && held.get === undefined) throw new Error(`surface: '${nodeMap.name}' already has its surface; the surface is derived once`);
 		Object.defineProperty(nodeMap, fact, { value, enumerable: true, writable: false, configurable: false });
 	}
+}
+
+function relaxedKeywordsOf(nodeMap: NodeMap): Readonly<Record<string, readonly string[]>> {
+	const byWord = new Map<string, Set<string>>();
+	const add = (word: string, texts: readonly string[]): void => {
+		const held = byWord.get(word) ?? new Set<string>();
+		for (const text of texts) held.add(text);
+		byWord.set(word, held);
+	};
+	for (const [word, texts] of Object.entries(nodeMap.fixedNameLiterals)) add(word, texts);
+	for (const node of nodeMap.nodes.values()) {
+		for (const slot of storageNodeOf(node).slots) {
+			for (const value of slot.values) {
+				const word = value.parseKind?.name ?? value.name;
+				if (word !== undefined && value.relaxedKeywords !== undefined) add(word, value.relaxedKeywords);
+			}
+		}
+	}
+	return Object.fromEntries([...byWord].sort(([a], [b]) => compareOrdinal(a, b)).map(([word, texts]) => [word, [...texts].sort(compareOrdinal)]));
 }
 
 function stampSlotFactoryFacts(nodeMap: NodeMap, { factoryShapes, factorySlots }: FactoryMapData): void {
@@ -104,7 +124,7 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 	writeOnce(nodeMap, { irSurface: surface });
 	writeOnce(nodeMap, {
 		layout: layoutTokenKindsOf(nodeMap),
-		spelledTrivia: spelledTriviaTable(nodeMap),
+		spelledTrivia: spelledTriviaTable(nodeMap) ?? null,
 		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words]))
 	});
 	const factory = buildFactoryMap(nodeMap, kindEntries);
@@ -126,10 +146,20 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			forwardsArguments: factory.forwardsArguments.has(kind),
 			factoryFields: factory.factoryFields[kind],
 			shownAs: shownAs.get(kind),
-			elementSeats: elementSeatsOf(node, seatAt)
+			elementSeats: elementSeatsOf(node, seatAt),
+			layout: nodeMap.layout.has(kind),
+			anon: findKindEntry(kindEntries, kind)?.anon === true
 		});
 	}
 	stampSlotFactoryFacts(nodeMap, factory);
+	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
+		for (const value of slot.values) {
+			if (!isNodeRef(value)) continue;
+			const name = storageKindOfValue(value);
+			if (name !== value.parseKind?.name) value.name = name;
+		}
+	}
+	writeOnce(nodeMap, { relaxedKeywords: relaxedKeywordsOf(nodeMap) });
 	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
 		const chain = wrapperChainOfSlot(nodeMap, slot);
 		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });

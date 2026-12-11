@@ -1407,10 +1407,6 @@ The kinds a slot route reads. A slot holding several kinds whose non-flag captur
 
 Every wildcard claim that lands on a list kind or a declared container, one line each with the pattern and the kind. Such a claim reads the list or container node, which stands between its enclosing kind and the members the claim means, as when the grammar's enrich lifts a group into a list node the bindings do not name. The inventory prints them and fails. An explicit claim on a list or a wrapper is deliberate and not reported.
 
-### `packages/codegen/src/bindings/facts.ts::EnumMember`
-
-One member of an enum kind as the assembled model stamps it: the member's kind, which a node of the enum is stored and read as, and the member's text.
-
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact`
 
 A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`flag`, `vocabulary.ts::flagSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
@@ -2201,10 +2197,6 @@ The slot's flattened member names, when it flattens.
 ### `packages/codegen/src/bindings/facts.ts::ModelSlot::tuples`
 
 The slot's tuple member names, when it has tuples.
-
-### `packages/codegen/src/bindings/facts.ts::ListDelimiter`
-
-A list's delimiter: `mandatory`, `optional`, or `none`.
 
 ### `packages/codegen/src/bindings/facts.ts::ModelList`
 

@@ -271,37 +271,6 @@ The upstream judge: `.sittir/upstream.wasm`, the unmodified grammar sittir build
 
 The grammar's wrapped read, built from the generated wrap module's `wrapNode` and `hydrate`: the root, or the node a coordinate names, read `depth` levels down and wrapped, so nodes arrive under their source kind. The wrap module is required (`requireGrammarModule`): a module that cannot load, or lacks either export, throws, and each validator turns that into its failed run.
 
-### `packages/tools/src/validate/common.ts::Seat`
-
-```text
-/**
- * The validator-facing factory metadata: five sections of `node-model.json5`
- * (emitted from the single `buildFactoryMap` derivation), which the validators
- * read here — there is no validator-side re-derivation.
- */
-```
-
-```text
-/**
- * Where a hoisted kind sits on the author-facing surface of its parent, as
- * the overlay decided and the node model stamped: an `arm` is reached through
- * the parent's mount route (`ir.<parent>.<mount>`), a `splice` spreads the
- * group's keys into the parent's config, `elements` keeps each element as
- * the group's config object.
- */
-```
-
-A `forwarded` seat names a group whose builder forwards to another kind's
-builder: the parent takes the group's value whole under the slot key.
-
-### `packages/tools/src/validate/common.ts::Seat::seated`
-
-```text
-/** An arm whose config-shaped child is handed to the wrapper as its own
-	 *  config under the slot key, because a key it would merge is also a slot
-	 *  of the parent. */
-```
-
 ### `packages/tools/src/validate/common.ts::SeatTable`
 
 ```text
@@ -1827,10 +1796,6 @@ Each kind's derived slot names, from the loaded node model. A kind with none map
 ### `packages/tools/src/validate/common.ts::sameSpelledMeaning`
 
 Whether two texts carry the same spelled meaning under a delimiter spelling: they project to equal content facets, and each input facet agrees under its spellings.
-
-### `packages/tools/src/validate/common.ts::Seat::always`
-
-`true` on a flatten seat that always merges its group's members into the parent, rather than nesting them under the key.
 
 ### `packages/tools/src/validate/common.ts::storageEngineOf`
 

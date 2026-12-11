@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", and Task 7 is next; Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", Task 7 is done, and Task 8 is next; Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
 
 ## Global Constraints
 
@@ -231,15 +231,17 @@ It also proposes the shapes' names, and the name of the mapped type that writes 
 **Interfaces:**
 - Produces, from `@sittir/model/node-model`: the shapes and key lists Task 6 names; `NodeModelRecord`, `NodeModelNode`, `NodeModelSlot`, `NodeModelValue`, `NodeModelAlias` and `NodeModelEntry`.
 
-- [ ] **Step 1: Declare the shapes, their key lists and the record's types.**
-- [ ] **Step 2: Add the `implements` clauses and `NodeMap`'s `extends`.**
+- [x] **Step 1: Declare the shapes, their key lists and the record's types.**
+- [x] **Step 2: Add the `implements` clauses and `NodeMap`'s `extends`.**
   Run: `pnpm exec tsrs -p packages/codegen/tsconfig.json --noEmit`
   Expected: green.
-- [ ] **Step 3: Prove the check once.** Change one class member's type to one its shape refuses, see tsrs fail on that class, and revert.
-- [ ] **Step 4: Commit**
+- [x] **Step 3: Prove the check once.** Change one class member's type to one its shape refuses, see tsrs fail on that class, and revert.
+- [x] **Step 4: Commit**
   ```bash
   git commit -m "refactor(model): the node model's shapes, which the node-model classes implement"
   ```
+
+**Status:** done. The shapes are in `node-model.ts`; the member types they name are in `node-model-members.ts` (workspace-only exports). The slot's input is `declaredRequired`, and `required`, `multiple` and `nonEmpty` are its getters. `layout`, `anon` and a value's `name` are stamped with the record facts; `leaf`, `flagTokens`, `slotDefaults`, `spellings`, `leafPattern`, `elementKinds` and the map's `relaxedKeywords` are getters or pass facts. The delimiter facets get no member: the slots' `delimiterRole` carries them. A getter keeps the model's order; what has no order is written sorted (Task 8). The `delimiterPreference` record value's structure change awaits the user.
 
 ### Task 8: The serializer writes the shapes' members
 

@@ -10,7 +10,8 @@ import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/
 import {
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
-import type { DisplayUnions, DisplayUnionMember, NodeMap } from '../compiler/types.ts';
+import type { NodeMap } from '../compiler/types.ts';
+import type { DisplayUnions, DisplayUnionMember } from '@sittir/model/node-model-members';
 import { displayNameOf } from '../compiler/model/display-name.ts';
 import { admitsDepth, type EdgeArm } from '../compiler/model/render-rules.ts';
 import { DEDENT_TEXT, INDENT_TEXT, depthBreakOf, siteKey } from '../dsl/primitives/spacing.ts';

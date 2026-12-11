@@ -225,15 +225,9 @@ export type AssembledNodeMap = ReturnType<CodegenSurface['assemble']['assemble']
 export type Compilation = Awaited<ReturnType<CodegenSurface['compile']['compileGrammar']>>;
 export type GrammarDiagnostic =
 	import('../../codegen/src/compiler/diagnostics/grammar-diagnostics.ts').GrammarDiagnostic;
-export type PolymorphVariantDescriptor = import('../../codegen/src/polymorph-variant.ts').PolymorphVariantDescriptor;
-export type PolymorphVariantMap = import('../../codegen/src/polymorph-variant.ts').PolymorphVariantMap;
-export type FactoryShape = import('../../codegen/src/compiler/model/factory-map.ts').FactoryShape;
 export type FactorySlotMeta = import('../../codegen/src/compiler/model/factory-map.ts').FactorySlotMeta;
-export type DelimiterFacetRole = import('../../codegen/src/compiler/model/node-map.ts').DelimiterFacetRole;
 export type SerializedNodeModel = import('../../codegen/src/emitters/node-model.ts').SerializedNodeModel;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
-export type SpelledTriviaForm = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaForm;
-export type SpelledTriviaTable = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaTable;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;
 
 // ---------------------------------------------------------------------------

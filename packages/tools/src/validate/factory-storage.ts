@@ -23,7 +23,8 @@
 import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
 import { isNode, listSeparatorOf, nodeText, placeOf, spanOf, spelledMember } from '@sittir/common/utils';
 import type { TreeHandle } from '@sittir/common/utils';
-import type { FactoryShape, FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
 import { load } from '../codegen-surface.ts';
 
 const { storageKeyOf } = await load('modelNodeMap');

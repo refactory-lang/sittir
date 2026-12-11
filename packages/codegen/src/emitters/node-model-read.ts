@@ -1,5 +1,6 @@
 import type { FactorySlotMeta } from '../compiler/model/factory-map.ts';
-import { storageCollapsesMultiplicity, type DelimiterFacetRole } from '../compiler/model/node-map.ts';
+import { storageCollapsesMultiplicity } from '../compiler/model/node-map.ts';
+import { type DelimiterFacetRole } from '@sittir/model/node-model-members';
 
 export interface WrittenValue {
 	readonly kind?: string;

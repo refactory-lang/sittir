@@ -1,29 +1,18 @@
-import type { AssembledAlias, AssembledEnum, AuthoredCompound, FullForm, StorageNode } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledEnum, AuthoredCompound, StorageNode } from '../compiler/model/node-map.ts';
+import type { FullForm } from '@sittir/model/node-model-members';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 
-import { type Seat } from '../compiler/model/sub-factories.ts';
+import { type Seat } from '@sittir/model/node-model-members';
 import { type GeneratedIdTables } from '../dsl/symbol-table.ts';
-import type { DisplayUnionMember, NodeMap } from '../compiler/types.ts';
+import type { NodeMap } from '../compiler/types.ts';
+import type { DisplayUnionMember } from '@sittir/model/node-model-members';
 import type {
 	AssembledNode,
 	AssembledNonterminal,
 	NodeOrTerminal
 } from '../compiler/model/node-map.ts';
-import {
-	isNodeRef,
-	isUnresolvedRef,
-	isRequired,
-	isMultiple,
-	isNonEmpty,
-	valueParseKindsOf,
-	storageKindOfRef,
-	storageKindOfValue,
-	delimiterPreferenceOf,
-	type DelimiterFacetRole,
-	AbstractAssembledCompound,
-	AssembledList,
-	AssembledPunctuation
-} from '../compiler/model/node-map.ts';
+import { isNodeRef, isUnresolvedRef, isRequired, isMultiple, isNonEmpty, valueParseKindsOf, storageKindOfRef, storageKindOfValue, delimiterPreferenceOf, AbstractAssembledCompound, AssembledList, AssembledPunctuation } from '../compiler/model/node-map.ts';
+import { type DelimiterFacetRole } from '@sittir/model/node-model-members';
 import { optionDefaultOf } from '../compiler/model/factory-map.ts';
 import { shownAsOf } from '../compiler/model/node-model.ts';
 import { armIdOf } from '../compiler/model/render-options-rs.ts';
@@ -36,11 +25,11 @@ import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
 import { collectKindEntries, findKindEntry } from '../compiler/model/kind-discriminant.ts';
 import type { ModelSlot } from '../bindings/facts.ts';
-import type { FactoryShape } from '../compiler/model/factory-map.ts';
-import type { PolymorphVariantMap } from '../polymorph-variant.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
+import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
-import type { SpelledTriviaTable } from '../compiler/model/spelled-trivia.ts';
+import type { SpelledTriviaTable } from '@sittir/model/node-model-members';
 import { exportedIrKeyOf } from '../compiler/model/surface.ts';
 
 export interface EmitNodeModelConfig {
