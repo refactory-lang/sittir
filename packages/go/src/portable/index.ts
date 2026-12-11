@@ -393,7 +393,6 @@ export interface PortableIds {
 		| TSKindId.ImaginaryLiteralArm9Arm1
 		| TSKindId.ImaginaryLiteralArm9Arm2
 		| TSKindId.ImaginaryLiteralArm9Arm3
-		| TSKindId.IndexExpression
 		| TSKindId.IntLiteralArm1
 		| TSKindId.IntLiteralArm2
 		| TSKindId.IntLiteralArm3
@@ -411,7 +410,6 @@ export interface PortableIds {
 		| TSKindId.RuneLiteralArm2Arm3
 		| TSKindId.RuneLiteralArm2Arm4
 		| TSKindId.RuneLiteralArm2Arm5
-		| TSKindId.SelectorExpression
 		| TSKindId.True;
 	'pattern.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
 	'pattern.literal':
@@ -455,8 +453,6 @@ export interface PortableIds {
 		| TSKindId.RuneLiteralArm2Arm4
 		| TSKindId.RuneLiteralArm2Arm5
 		| TSKindId.True;
-	'pattern.member': TSKindId.SelectorExpression;
-	'pattern.subscript': TSKindId.IndexExpression;
 	'pattern.wildcard': TSKindId.BlankIdentifier;
 	statement:
 		| TSKindId.AssignmentStatement
@@ -775,8 +771,6 @@ export interface PortableTexts {
 	pattern: '_';
 	'pattern.identifier': never;
 	'pattern.literal': never;
-	'pattern.member': never;
-	'pattern.subscript': never;
 	'pattern.wildcard': '_';
 	statement: ';';
 	'statement.block': never;
@@ -1119,14 +1113,10 @@ export interface PortableKindsAt {
 		readonly $path: 'pattern';
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly literal: PortableKindsAt['pattern.literal'];
-		readonly member: PortableKindsAt['pattern.member'];
-		readonly subscript: PortableKindsAt['pattern.subscript'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.member': { readonly $namespace: 'pattern.member' };
-	'pattern.subscript': { readonly $namespace: 'pattern.subscript' };
 	'pattern.wildcard': { readonly $path: 'pattern.wildcard' };
 	statement: {
 		readonly $path: 'statement';
@@ -2012,8 +2002,6 @@ export interface PortableIsAt {
 	pattern: PortableGuard<PortableIds['pattern'], GoNode, TSKindId, PortableTexts['pattern']> & {
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly literal: PortableIsAt['pattern.literal'];
-		readonly member: PortableIsAt['pattern.member'];
-		readonly subscript: PortableIsAt['pattern.subscript'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
 	'pattern.identifier': PortableGuard<
@@ -2027,18 +2015,6 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['pattern.literal']
-	> & {};
-	'pattern.member': PortableGuard<
-		PortableIds['pattern.member'],
-		GoNode,
-		TSKindId,
-		PortableTexts['pattern.member']
-	> & {};
-	'pattern.subscript': PortableGuard<
-		PortableIds['pattern.subscript'],
-		GoNode,
-		TSKindId,
-		PortableTexts['pattern.subscript']
 	> & {};
 	'pattern.wildcard': PortableGuard<
 		PortableIds['pattern.wildcard'],
@@ -2644,7 +2620,6 @@ const table: PortableTable = {
 				TSKindId.ImaginaryLiteralArm9Arm1,
 				TSKindId.ImaginaryLiteralArm9Arm2,
 				TSKindId.ImaginaryLiteralArm9Arm3,
-				TSKindId.IndexExpression,
 				TSKindId.IntLiteralArm1,
 				TSKindId.IntLiteralArm2,
 				TSKindId.IntLiteralArm3,
@@ -2662,11 +2637,10 @@ const table: PortableTable = {
 				TSKindId.RuneLiteralArm2Arm3,
 				TSKindId.RuneLiteralArm2Arm4,
 				TSKindId.RuneLiteralArm2Arm5,
-				TSKindId.SelectorExpression,
 				TSKindId.True
 			],
 			exact: true,
-			targets: ['expression.member', 'expression.subscript', 'identifier', 'literal']
+			targets: ['identifier', 'literal']
 		},
 		'pattern.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] },
 		'pattern.literal': {
@@ -2715,8 +2689,6 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.member': { ids: [TSKindId.SelectorExpression], exact: true, targets: ['expression.member'] },
-		'pattern.subscript': { ids: [TSKindId.IndexExpression], exact: true, targets: ['expression.subscript'] },
 		'pattern.wildcard': { ids: [TSKindId.BlankIdentifier], exact: true },
 		statement: {
 			ids: [

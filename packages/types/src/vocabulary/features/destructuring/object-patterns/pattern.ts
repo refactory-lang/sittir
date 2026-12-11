@@ -6,7 +6,7 @@ export namespace Pattern {
 		// claimed by t
 		readonly $path: K;
 		readonly default: Slot<G, K, 'default', V.Expression.Any<G>>;
-		readonly name: Slot<G, K, 'name', V.Pattern.Any<G>>;
+		readonly name: Slot<G, K, 'name', V.Pattern.AnyWithExpression<G>>;
 	}
 	export interface Object<G extends GrammarMap, K extends Under<'pattern.object'> = 'pattern.object'> extends SubKindOf<V.Pattern<G, K>> {
 		// claimed by t
@@ -24,15 +24,7 @@ export namespace Pattern {
 			// claimed by t
 			readonly $path: K;
 			readonly key: Slot<G, K, 'key', V.Expression.Any<G> | string>;
-			readonly value?: Slot<
-				G,
-				K,
-				'value',
-				| V.Expression.Any<G>
-				| V.Identifier.Any<G>
-				| V.Literal.Null.Undefined<G>
-				| V.Pattern.Any<G>
-			>;
+			readonly value?: Slot<G, K, 'value', V.Pattern.AnyWithExpression<G>>;
 		}
 	}
 }

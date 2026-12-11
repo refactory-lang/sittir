@@ -4865,7 +4865,6 @@ declare module './pattern.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'pattern.mutable'> = 'pattern.mutable'
 		> extends rustDeclarations.Pattern.Mutable<G, K> {}
-		type NonNull<G extends GrammarMap> = gate.In<G, features.NonNullAssertions, V.Expression.Cast.NonNull<G>>;
 		interface Object<
 			G extends GrammarMap,
 			K extends gate.Under<'pattern.object'> = 'pattern.object'
@@ -4970,9 +4969,7 @@ declare module './pattern.ts' {
 			| V.Pattern.Literal<G>
 			| V.Pattern.Macro<G>
 			| V.Pattern.Map<G>
-			| V.Pattern.Member<G>
 			| V.Pattern.Mutable<G>
-			| V.Pattern.NonNull<G>
 			| V.Pattern.Object<G>
 			| V.Pattern.Object.Assignment<G>
 			| V.Pattern.Object.Pair<G>
@@ -4988,7 +4985,6 @@ declare module './pattern.ts' {
 			| V.Pattern.Struct<G>
 			| V.Pattern.Struct.Field<G>
 			| V.Pattern.Struct.Rest<G>
-			| V.Pattern.Subscript<G>
 			| V.Pattern.Tuple<G>
 			| V.Pattern.Tuple.Bare<G>
 			| V.Pattern.Wildcard<G>;

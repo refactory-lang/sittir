@@ -350,7 +350,6 @@ export interface PortableIds {
 	'literal.string.text': TSKindId.MultilineStringFragment | TSKindId.StringFragment;
 	modifier: TSKindId.Modifiers;
 	pattern:
-		| TSKindId.ArrayAccess
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassLiteral
@@ -368,18 +367,14 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
-		| TSKindId.FieldAccess
 		| TSKindId.HexFloatingPointLiteralArm1
 		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
-		| TSKindId.MethodInvocationArm
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.Pattern
-		| TSKindId.QualifiedSuper
-		| TSKindId.QualifiedThis
 		| TSKindId.RecordPattern
 		| TSKindId.RecordPatternComponent
 		| TSKindId.ScopedIdentifier
@@ -428,14 +423,8 @@ export interface PortableIds {
 		| TSKindId.StringLiteralLine
 		| TSKindId.StringLiteralTextBlock
 		| TSKindId.True;
-	'pattern.member':
-		| TSKindId.FieldAccess
-		| TSKindId.MethodInvocationArm
-		| TSKindId.QualifiedSuper
-		| TSKindId.QualifiedThis;
 	'pattern.struct': TSKindId.RecordPatternComponent;
 	'pattern.struct.field': TSKindId.RecordPatternComponent;
-	'pattern.subscript': TSKindId.ArrayAccess;
 	'pattern.wildcard': TSKindId.UnderscorePattern;
 	statement:
 		| TSKindId.UnqualifiedObjectCreationExpression
@@ -824,10 +813,8 @@ export interface PortableTexts {
 	'pattern.expression.call.construct': never;
 	'pattern.identifier': 'super' | 'this';
 	'pattern.literal': never;
-	'pattern.member': never;
 	'pattern.struct': never;
 	'pattern.struct.field': never;
-	'pattern.subscript': never;
 	'pattern.wildcard': '_';
 	statement: 'super' | 'this';
 	'statement.assert': never;
@@ -1209,9 +1196,7 @@ export interface PortableKindsAt {
 		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly literal: PortableKindsAt['pattern.literal'];
-		readonly member: PortableKindsAt['pattern.member'];
 		readonly struct: PortableKindsAt['pattern.struct'];
-		readonly subscript: PortableKindsAt['pattern.subscript'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
 	'pattern.expression': {
@@ -1225,10 +1210,8 @@ export interface PortableKindsAt {
 	'pattern.expression.call.construct': { readonly $path: 'pattern.expression.call.construct' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.member': { readonly $namespace: 'pattern.member' };
 	'pattern.struct': { readonly $path: 'pattern.struct'; readonly field: PortableKindsAt['pattern.struct.field'] };
 	'pattern.struct.field': { readonly $path: 'pattern.struct.field' };
-	'pattern.subscript': { readonly $namespace: 'pattern.subscript' };
 	'pattern.wildcard': { readonly $path: 'pattern.wildcard' };
 	statement: {
 		readonly $path: 'statement';
@@ -2220,9 +2203,7 @@ export interface PortableIsAt {
 		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly literal: PortableIsAt['pattern.literal'];
-		readonly member: PortableIsAt['pattern.member'];
 		readonly struct: PortableIsAt['pattern.struct'];
-		readonly subscript: PortableIsAt['pattern.subscript'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
 	'pattern.expression': PortableGuard<
@@ -2255,12 +2236,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['pattern.literal']
 	> & {};
-	'pattern.member': PortableGuard<
-		PortableIds['pattern.member'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['pattern.member']
-	> & {};
 	'pattern.struct': PortableGuard<
 		PortableIds['pattern.struct'],
 		JavaNode,
@@ -2272,12 +2247,6 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['pattern.struct.field']
-	> & {};
-	'pattern.subscript': PortableGuard<
-		PortableIds['pattern.subscript'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['pattern.subscript']
 	> & {};
 	'pattern.wildcard': PortableGuard<
 		PortableIds['pattern.wildcard'],
@@ -2973,7 +2942,6 @@ const table: PortableTable = {
 		modifier: { ids: [TSKindId.Modifiers], exact: true },
 		pattern: {
 			ids: [
-				TSKindId.ArrayAccess,
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassLiteral,
@@ -2991,18 +2959,14 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm4,
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
-				TSKindId.FieldAccess,
 				TSKindId.HexFloatingPointLiteralArm1,
 				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.Identifier,
-				TSKindId.MethodInvocationArm,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.OctalIntegerLiteral,
 				TSKindId.Pattern,
-				TSKindId.QualifiedSuper,
-				TSKindId.QualifiedThis,
 				TSKindId.RecordPattern,
 				TSKindId.RecordPatternComponent,
 				TSKindId.ScopedIdentifier,
@@ -3016,7 +2980,7 @@ const table: PortableTable = {
 				TSKindId.UnderscorePattern
 			],
 			exact: true,
-			targets: ['expression.member', 'expression.subscript', 'identifier', 'literal']
+			targets: ['identifier', 'literal']
 		},
 		'pattern.expression': { ids: [TSKindId.RecordPattern], exact: true },
 		'pattern.expression.call': { ids: [TSKindId.RecordPattern], exact: true },
@@ -3065,14 +3029,8 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.member': {
-			ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm, TSKindId.QualifiedSuper, TSKindId.QualifiedThis],
-			exact: true,
-			targets: ['expression.member']
-		},
 		'pattern.struct': { ids: [TSKindId.RecordPatternComponent], exact: true },
 		'pattern.struct.field': { ids: [TSKindId.RecordPatternComponent], exact: true },
-		'pattern.subscript': { ids: [TSKindId.ArrayAccess], exact: true, targets: ['expression.subscript'] },
 		'pattern.wildcard': { ids: [TSKindId.UnderscorePattern], exact: true },
 		statement: {
 			ids: [

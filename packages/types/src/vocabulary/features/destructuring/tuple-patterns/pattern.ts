@@ -5,15 +5,6 @@ export namespace Pattern {
 	export interface Tuple<G extends GrammarMap, K extends Under<'pattern.tuple'> = 'pattern.tuple'> extends SubKindOf<V.Pattern<G, K>> {
 		// claimed by pr
 		readonly $path: K;
-		readonly elements?: Slot<
-			G,
-			K,
-			'elements',
-			| V.Expression.Any<G>
-			| V.Identifier.Any<G>
-			| V.Literal.Any<G>
-			| V.Pattern.Any<G>
-			| V.Type.Primitive<G>
-		>[];
+		readonly elements?: Slot<G, K, 'elements', V.Pattern.AnyWithExpression<G>>[];
 	}
 }

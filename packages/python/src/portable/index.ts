@@ -476,7 +476,6 @@ export interface PortableIds {
 	'literal.string.text': TSKindId.StringFragment;
 	'literal.string.unicode': TSKindId.String;
 	pattern:
-		| TSKindId.Attribute
 		| TSKindId.CaseAsPattern
 		| TSKindId.CaseListPattern
 		| TSKindId.CasePatternList
@@ -523,7 +522,6 @@ export interface PortableIds {
 		| TSKindId.SplatPatternList
 		| TSKindId.String
 		| TSKindId.StringFragment
-		| TSKindId.Subscript
 		| TSKindId.True
 		| TSKindId.TuplePattern
 		| TSKindId.UnionPattern
@@ -569,7 +567,6 @@ export interface PortableIds {
 		| TSKindId.StringFragment
 		| TSKindId.True;
 	'pattern.map': TSKindId.DictPattern;
-	'pattern.member': TSKindId.Attribute;
 	'pattern.or': TSKindId.UnionPattern;
 	'pattern.rest':
 		| TSKindId.MapRestPattern
@@ -579,7 +576,6 @@ export interface PortableIds {
 	'pattern.rest.map': TSKindId.MapRestPattern | TSKindId.SplatPatternDictionary;
 	'pattern.struct': TSKindId.KeywordPattern;
 	'pattern.struct.field': TSKindId.KeywordPattern;
-	'pattern.subscript': TSKindId.Subscript;
 	'pattern.tuple':
 		| TSKindId.CasePatternList
 		| TSKindId.CaseTuplePattern
@@ -1036,13 +1032,11 @@ export interface PortableTexts {
 	'pattern.list': never;
 	'pattern.literal': never;
 	'pattern.map': never;
-	'pattern.member': never;
 	'pattern.or': never;
 	'pattern.rest': never;
 	'pattern.rest.map': never;
 	'pattern.struct': never;
 	'pattern.struct.field': never;
-	'pattern.subscript': never;
 	'pattern.tuple': never;
 	'pattern.tuple.bare': never;
 	'pattern.wildcard': '_';
@@ -1554,11 +1548,9 @@ export interface PortableKindsAt {
 		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
 		readonly map: PortableKindsAt['pattern.map'];
-		readonly member: PortableKindsAt['pattern.member'];
 		readonly or: PortableKindsAt['pattern.or'];
 		readonly rest: PortableKindsAt['pattern.rest'];
 		readonly struct: PortableKindsAt['pattern.struct'];
-		readonly subscript: PortableKindsAt['pattern.subscript'];
 		readonly tuple: PortableKindsAt['pattern.tuple'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
@@ -1583,13 +1575,11 @@ export interface PortableKindsAt {
 	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
 	'pattern.map': { readonly $path: 'pattern.map' };
-	'pattern.member': { readonly $namespace: 'pattern.member' };
 	'pattern.or': { readonly $path: 'pattern.or' };
 	'pattern.rest': { readonly $path: 'pattern.rest'; readonly map: PortableKindsAt['pattern.rest.map'] };
 	'pattern.rest.map': { readonly $path: 'pattern.rest.map' };
 	'pattern.struct': { readonly $path: 'pattern.struct'; readonly field: PortableKindsAt['pattern.struct.field'] };
 	'pattern.struct.field': { readonly $path: 'pattern.struct.field' };
-	'pattern.subscript': { readonly $namespace: 'pattern.subscript' };
 	'pattern.tuple': { readonly $path: 'pattern.tuple'; readonly bare: PortableKindsAt['pattern.tuple.bare'] };
 	'pattern.tuple.bare': { readonly $path: 'pattern.tuple.bare' };
 	'pattern.wildcard': { readonly $path: 'pattern.wildcard' };
@@ -2918,11 +2908,9 @@ export interface PortableIsAt {
 		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
 		readonly map: PortableIsAt['pattern.map'];
-		readonly member: PortableIsAt['pattern.member'];
 		readonly or: PortableIsAt['pattern.or'];
 		readonly rest: PortableIsAt['pattern.rest'];
 		readonly struct: PortableIsAt['pattern.struct'];
-		readonly subscript: PortableIsAt['pattern.subscript'];
 		readonly tuple: PortableIsAt['pattern.tuple'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
@@ -2980,12 +2968,6 @@ export interface PortableIsAt {
 		PortableTexts['pattern.literal']
 	> & {};
 	'pattern.map': PortableGuard<PortableIds['pattern.map'], PythonNode, TSKindId, PortableTexts['pattern.map']> & {};
-	'pattern.member': PortableGuard<
-		PortableIds['pattern.member'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.member']
-	> & {};
 	'pattern.or': PortableGuard<PortableIds['pattern.or'], PythonNode, TSKindId, PortableTexts['pattern.or']> & {};
 	'pattern.rest': PortableGuard<PortableIds['pattern.rest'], PythonNode, TSKindId, PortableTexts['pattern.rest']> & {
 		readonly map: PortableIsAt['pattern.rest.map'];
@@ -3007,12 +2989,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.struct.field']
-	> & {};
-	'pattern.subscript': PortableGuard<
-		PortableIds['pattern.subscript'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['pattern.subscript']
 	> & {};
 	'pattern.tuple': PortableGuard<PortableIds['pattern.tuple'], PythonNode, TSKindId, PortableTexts['pattern.tuple']> & {
 		readonly bare: PortableIsAt['pattern.tuple.bare'];
@@ -3838,7 +3814,6 @@ const table: PortableTable = {
 		'literal.string.unicode': { ids: [TSKindId.String], exact: false },
 		pattern: {
 			ids: [
-				TSKindId.Attribute,
 				TSKindId.CaseAsPattern,
 				TSKindId.CaseListPattern,
 				TSKindId.CasePatternList,
@@ -3885,14 +3860,13 @@ const table: PortableTable = {
 				TSKindId.SplatPatternList,
 				TSKindId.String,
 				TSKindId.StringFragment,
-				TSKindId.Subscript,
 				TSKindId.True,
 				TSKindId.TuplePattern,
 				TSKindId.UnionPattern,
 				TSKindId.WildcardPattern
 			],
 			exact: true,
-			targets: ['expression.member', 'expression.subscript', 'identifier', 'literal']
+			targets: ['identifier', 'literal']
 		},
 		'pattern.as': { ids: [TSKindId.CaseAsPattern], exact: true },
 		'pattern.complex': { ids: [TSKindId.ComplexPattern], exact: true },
@@ -3944,7 +3918,6 @@ const table: PortableTable = {
 			targets: ['literal']
 		},
 		'pattern.map': { ids: [TSKindId.DictPattern], exact: true },
-		'pattern.member': { ids: [TSKindId.Attribute], exact: true, targets: ['expression.member'] },
 		'pattern.or': { ids: [TSKindId.UnionPattern], exact: true },
 		'pattern.rest': {
 			ids: [TSKindId.MapRestPattern, TSKindId.RestPattern, TSKindId.SplatPatternDictionary, TSKindId.SplatPatternList],
@@ -3953,7 +3926,6 @@ const table: PortableTable = {
 		'pattern.rest.map': { ids: [TSKindId.MapRestPattern, TSKindId.SplatPatternDictionary], exact: true },
 		'pattern.struct': { ids: [TSKindId.KeywordPattern], exact: true },
 		'pattern.struct.field': { ids: [TSKindId.KeywordPattern], exact: true },
-		'pattern.subscript': { ids: [TSKindId.Subscript], exact: true, targets: ['expression.subscript'] },
 		'pattern.tuple': {
 			ids: [TSKindId.CasePatternList, TSKindId.CaseTuplePattern, TSKindId.BareTuplePattern, TSKindId.TuplePattern],
 			exact: true

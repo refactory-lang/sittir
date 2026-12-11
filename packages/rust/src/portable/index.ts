@@ -706,13 +706,11 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceUnicodeBraced
 		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.FalseKeyword
-		| TSKindId.FieldExpression
 		| TSKindId.FieldPatternNamed
 		| TSKindId.FieldPatternShorthand
 		| TSKindId.FloatLiteral
 		| TSKindId.GenericPattern
 		| TSKindId.Identifier
-		| TSKindId.IndexExpression
 		| TSKindId.IntegerLiteralBinary
 		| TSKindId.IntegerLiteralDecimal
 		| TSKindId.IntegerLiteralHex
@@ -790,7 +788,6 @@ export interface PortableIds {
 		| TSKindId.StringLiteral
 		| TSKindId.TrueKeyword;
 	'pattern.macro': TSKindId.MacroInvocation;
-	'pattern.member': TSKindId.FieldExpression;
 	'pattern.mutable': TSKindId.MutPattern;
 	'pattern.or': TSKindId.OrPatternBinary | TSKindId.OrPatternPrefix;
 	'pattern.range': TSKindId.RangePatternBounded | TSKindId.RangePatternLowerBounded | TSKindId.RangePatternUpperBounded;
@@ -805,7 +802,6 @@ export interface PortableIds {
 	'pattern.struct': TSKindId.FieldPatternNamed | TSKindId.FieldPatternShorthand | TSKindId.RemainingFieldPattern;
 	'pattern.struct.field': TSKindId.FieldPatternNamed | TSKindId.FieldPatternShorthand;
 	'pattern.struct.rest': TSKindId.RemainingFieldPattern;
-	'pattern.subscript': TSKindId.IndexExpression;
 	'pattern.tuple': TSKindId.TuplePattern;
 	'pattern.wildcard': TSKindId.WildcardPattern;
 	statement:
@@ -1538,7 +1534,6 @@ export interface PortableTexts {
 	'pattern.list': never;
 	'pattern.literal': never;
 	'pattern.macro': never;
-	'pattern.member': never;
 	'pattern.mutable': never;
 	'pattern.or': never;
 	'pattern.range': never;
@@ -1550,7 +1545,6 @@ export interface PortableTexts {
 	'pattern.struct': '..';
 	'pattern.struct.field': never;
 	'pattern.struct.rest': '..';
-	'pattern.subscript': never;
 	'pattern.tuple': never;
 	'pattern.wildcard': '_';
 	statement: '()' | ';' | 'crate' | 'self' | 'super';
@@ -2442,13 +2436,11 @@ export interface PortableKindsAt {
 		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
 		readonly macro: PortableKindsAt['pattern.macro'];
-		readonly member: PortableKindsAt['pattern.member'];
 		readonly mutable: PortableKindsAt['pattern.mutable'];
 		readonly or: PortableKindsAt['pattern.or'];
 		readonly range: PortableKindsAt['pattern.range'];
 		readonly reference: PortableKindsAt['pattern.reference'];
 		readonly struct: PortableKindsAt['pattern.struct'];
-		readonly subscript: PortableKindsAt['pattern.subscript'];
 		readonly tuple: PortableKindsAt['pattern.tuple'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
@@ -2468,7 +2460,6 @@ export interface PortableKindsAt {
 	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
 	'pattern.macro': { readonly $namespace: 'pattern.macro' };
-	'pattern.member': { readonly $namespace: 'pattern.member' };
 	'pattern.mutable': { readonly $path: 'pattern.mutable' };
 	'pattern.or': { readonly $path: 'pattern.or' };
 	'pattern.range': {
@@ -2494,7 +2485,6 @@ export interface PortableKindsAt {
 	};
 	'pattern.struct.field': { readonly $path: 'pattern.struct.field' };
 	'pattern.struct.rest': { readonly $path: 'pattern.struct.rest' };
-	'pattern.subscript': { readonly $namespace: 'pattern.subscript' };
 	'pattern.tuple': { readonly $path: 'pattern.tuple' };
 	'pattern.wildcard': { readonly $path: 'pattern.wildcard' };
 	statement: {
@@ -4628,13 +4618,11 @@ export interface PortableIsAt {
 		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
 		readonly macro: PortableIsAt['pattern.macro'];
-		readonly member: PortableIsAt['pattern.member'];
 		readonly mutable: PortableIsAt['pattern.mutable'];
 		readonly or: PortableIsAt['pattern.or'];
 		readonly range: PortableIsAt['pattern.range'];
 		readonly reference: PortableIsAt['pattern.reference'];
 		readonly struct: PortableIsAt['pattern.struct'];
-		readonly subscript: PortableIsAt['pattern.subscript'];
 		readonly tuple: PortableIsAt['pattern.tuple'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
@@ -4678,12 +4666,6 @@ export interface PortableIsAt {
 		PortableTexts['pattern.literal']
 	> & {};
 	'pattern.macro': PortableGuard<PortableIds['pattern.macro'], RustNode, TSKindId, PortableTexts['pattern.macro']> & {};
-	'pattern.member': PortableGuard<
-		PortableIds['pattern.member'],
-		RustNode,
-		TSKindId,
-		PortableTexts['pattern.member']
-	> & {};
 	'pattern.mutable': PortableGuard<
 		PortableIds['pattern.mutable'],
 		RustNode,
@@ -4742,12 +4724,6 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['pattern.struct.rest']
-	> & {};
-	'pattern.subscript': PortableGuard<
-		PortableIds['pattern.subscript'],
-		RustNode,
-		TSKindId,
-		PortableTexts['pattern.subscript']
 	> & {};
 	'pattern.tuple': PortableGuard<PortableIds['pattern.tuple'], RustNode, TSKindId, PortableTexts['pattern.tuple']> & {};
 	'pattern.wildcard': PortableGuard<
@@ -6085,13 +6061,11 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceUnicodeBraced,
 				TSKindId.EscapeSequenceUnicodeFixed,
 				TSKindId.FalseKeyword,
-				TSKindId.FieldExpression,
 				TSKindId.FieldPatternNamed,
 				TSKindId.FieldPatternShorthand,
 				TSKindId.FloatLiteral,
 				TSKindId.GenericPattern,
 				TSKindId.Identifier,
-				TSKindId.IndexExpression,
 				TSKindId.IntegerLiteralBinary,
 				TSKindId.IntegerLiteralDecimal,
 				TSKindId.IntegerLiteralHex,
@@ -6128,14 +6102,7 @@ const table: PortableTable = {
 				TSKindId.WildcardPattern
 			],
 			exact: true,
-			targets: [
-				'expression.call.macro',
-				'expression.member',
-				'expression.subscript',
-				'identifier',
-				'literal',
-				'statement.block.const'
-			]
+			targets: ['expression.call.macro', 'identifier', 'literal', 'statement.block.const']
 		},
 		'pattern.as': { ids: [TSKindId.CapturedPattern], exact: true },
 		'pattern.const': { ids: [TSKindId.ConstBlock], exact: true, targets: ['statement.block.const'] },
@@ -6190,7 +6157,6 @@ const table: PortableTable = {
 			targets: ['literal']
 		},
 		'pattern.macro': { ids: [TSKindId.MacroInvocation], exact: true, targets: ['expression.call.macro'] },
-		'pattern.member': { ids: [TSKindId.FieldExpression], exact: true, targets: ['expression.member'] },
 		'pattern.mutable': { ids: [TSKindId.MutPattern], exact: true },
 		'pattern.or': { ids: [TSKindId.OrPatternBinary, TSKindId.OrPatternPrefix], exact: true },
 		'pattern.range': {
@@ -6211,7 +6177,6 @@ const table: PortableTable = {
 		},
 		'pattern.struct.field': { ids: [TSKindId.FieldPatternNamed, TSKindId.FieldPatternShorthand], exact: true },
 		'pattern.struct.rest': { ids: [TSKindId.RemainingFieldPattern], exact: true },
-		'pattern.subscript': { ids: [TSKindId.IndexExpression], exact: true, targets: ['expression.subscript'] },
 		'pattern.tuple': { ids: [TSKindId.TuplePattern], exact: true },
 		'pattern.wildcard': { ids: [TSKindId.WildcardPattern], exact: true },
 		statement: {

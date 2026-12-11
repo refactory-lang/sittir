@@ -688,10 +688,8 @@ export interface PortableIds {
 		| TSKindId.False
 		| TSKindId.Identifier
 		| TSKindId.LiteralTypeNegativeNumber
-		| TSKindId.MemberExpression
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
-		| TSKindId.NonNullExpression
 		| TSKindId.Null
 		| TSKindId.NumberBigintBinary
 		| TSKindId.NumberBigintDecimal
@@ -715,7 +713,6 @@ export interface PortableIds {
 		| TSKindId.RestPattern
 		| TSKindId.StringDouble
 		| TSKindId.StringSingle
-		| TSKindId.SubscriptExpression
 		| TSKindId.Super
 		| TSKindId.TemplateString
 		| TSKindId.This
@@ -765,13 +762,10 @@ export interface PortableIds {
 		| TSKindId.Undefined
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
-	'pattern.member': TSKindId.MemberExpression;
-	'pattern.non_null': TSKindId.NonNullExpression;
 	'pattern.object': TSKindId.ObjectAssignmentPattern | TSKindId.ObjectPattern | TSKindId.PairPattern;
 	'pattern.object.assignment': TSKindId.ObjectAssignmentPattern;
 	'pattern.object.pair': TSKindId.PairPattern;
 	'pattern.rest': TSKindId.RestPattern;
-	'pattern.subscript': TSKindId.SubscriptExpression;
 	statement:
 		| TSKindId.TemplateChars
 		| TSKindId.AbstractClassDeclaration
@@ -1430,13 +1424,10 @@ export interface PortableTexts {
 	'pattern.identifier': 'default' | 'super' | 'this';
 	'pattern.list': never;
 	'pattern.literal': never;
-	'pattern.member': never;
-	'pattern.non_null': never;
 	'pattern.object': never;
 	'pattern.object.assignment': never;
 	'pattern.object.pair': never;
 	'pattern.rest': never;
-	'pattern.subscript': never;
 	statement: ';' | 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'statement.block': never;
 	'statement.break': never;
@@ -2184,18 +2175,13 @@ export interface PortableKindsAt {
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
-		readonly member: PortableKindsAt['pattern.member'];
-		readonly non_null: PortableKindsAt['pattern.non_null'];
 		readonly object: PortableKindsAt['pattern.object'];
 		readonly rest: PortableKindsAt['pattern.rest'];
-		readonly subscript: PortableKindsAt['pattern.subscript'];
 	};
 	'pattern.assignment': { readonly $path: 'pattern.assignment' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.member': { readonly $namespace: 'pattern.member' };
-	'pattern.non_null': { readonly $namespace: 'pattern.non_null' };
 	'pattern.object': {
 		readonly $path: 'pattern.object';
 		readonly assignment: PortableKindsAt['pattern.object.assignment'];
@@ -2204,7 +2190,6 @@ export interface PortableKindsAt {
 	'pattern.object.assignment': { readonly $path: 'pattern.object.assignment' };
 	'pattern.object.pair': { readonly $path: 'pattern.object.pair' };
 	'pattern.rest': { readonly $path: 'pattern.rest' };
-	'pattern.subscript': { readonly $namespace: 'pattern.subscript' };
 	statement: {
 		readonly $path: 'statement';
 		readonly block: PortableKindsAt['statement.block'];
@@ -4089,11 +4074,8 @@ export interface PortableIsAt {
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
-		readonly member: PortableIsAt['pattern.member'];
-		readonly non_null: PortableIsAt['pattern.non_null'];
 		readonly object: PortableIsAt['pattern.object'];
 		readonly rest: PortableIsAt['pattern.rest'];
-		readonly subscript: PortableIsAt['pattern.subscript'];
 	};
 	'pattern.assignment': PortableGuard<
 		PortableIds['pattern.assignment'],
@@ -4118,18 +4100,6 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['pattern.literal']
-	> & {};
-	'pattern.member': PortableGuard<
-		PortableIds['pattern.member'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.member']
-	> & {};
-	'pattern.non_null': PortableGuard<
-		PortableIds['pattern.non_null'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.non_null']
 	> & {};
 	'pattern.object': PortableGuard<
 		PortableIds['pattern.object'],
@@ -4157,12 +4127,6 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['pattern.rest']
-	> & {};
-	'pattern.subscript': PortableGuard<
-		PortableIds['pattern.subscript'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['pattern.subscript']
 	> & {};
 	statement: PortableGuard<PortableIds['statement'], TypescriptNode, TSKindId, PortableTexts['statement']> & {
 		readonly block: PortableIsAt['statement.block'];
@@ -5569,10 +5533,8 @@ const table: PortableTable = {
 				TSKindId.False,
 				TSKindId.Identifier,
 				TSKindId.LiteralTypeNegativeNumber,
-				TSKindId.MemberExpression,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
-				TSKindId.NonNullExpression,
 				TSKindId.Null,
 				TSKindId.NumberBigintBinary,
 				TSKindId.NumberBigintDecimal,
@@ -5596,7 +5558,6 @@ const table: PortableTable = {
 				TSKindId.RestPattern,
 				TSKindId.StringDouble,
 				TSKindId.StringSingle,
-				TSKindId.SubscriptExpression,
 				TSKindId.Super,
 				TSKindId.TemplateString,
 				TSKindId.This,
@@ -5608,7 +5569,7 @@ const table: PortableTable = {
 				TSKindId.UnescapedSingleStringFragment
 			],
 			exact: false,
-			targets: ['expression.cast.non_null', 'expression.member', 'expression.subscript', 'identifier', 'literal']
+			targets: ['identifier', 'literal']
 		},
 		'pattern.assignment': { ids: [TSKindId.AssignmentPattern], exact: true },
 		'pattern.identifier': {
@@ -5660,8 +5621,6 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.member': { ids: [TSKindId.MemberExpression], exact: true, targets: ['expression.member'] },
-		'pattern.non_null': { ids: [TSKindId.NonNullExpression], exact: true, targets: ['expression.cast.non_null'] },
 		'pattern.object': {
 			ids: [TSKindId.ObjectAssignmentPattern, TSKindId.ObjectPattern, TSKindId.PairPattern],
 			exact: true
@@ -5669,7 +5628,6 @@ const table: PortableTable = {
 		'pattern.object.assignment': { ids: [TSKindId.ObjectAssignmentPattern], exact: true },
 		'pattern.object.pair': { ids: [TSKindId.PairPattern], exact: true },
 		'pattern.rest': { ids: [TSKindId.RestPattern], exact: true },
-		'pattern.subscript': { ids: [TSKindId.SubscriptExpression], exact: true, targets: ['expression.subscript'] },
 		statement: {
 			ids: [
 				TSKindId.TemplateChars,
