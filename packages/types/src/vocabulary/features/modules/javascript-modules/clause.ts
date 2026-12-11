@@ -30,7 +30,7 @@ export namespace Clause {
 		export interface Attribute<G extends GrammarMap, K extends Under<'clause.import.attribute'> = 'clause.import.attribute'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by t
 			readonly $path: K;
-			readonly object: Slot<G, K, 'object', V.Expression.Collection.Object<G>>;
+			readonly elements?: Slot<G, K, 'elements', V.Element.Any<G>>[];
 		}
 		export namespace Attribute {
 			export interface Legacy<G extends GrammarMap, K extends Under<'clause.import.attribute.legacy'> = 'clause.import.attribute.legacy'> extends SubKindOf<V.Clause.Import.Attribute<G, K>> {
@@ -54,12 +54,6 @@ export namespace Clause {
 			// claimed by t
 			readonly $path: K;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		}
-		export interface Require<G extends GrammarMap, K extends Under<'clause.import.require'> = 'clause.import.require'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-			readonly source: Slot<G, K, 'source', V.Literal.String<G>>;
 		}
 		export interface Specifier<G extends GrammarMap, K extends Under<'clause.import.specifier'> = 'clause.import.specifier'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by t

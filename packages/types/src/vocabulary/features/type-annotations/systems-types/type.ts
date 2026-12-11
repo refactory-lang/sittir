@@ -21,19 +21,6 @@ export namespace Type {
 		readonly left: Slot<G, K, 'left', V.Type.AnyWithBounds<G>>;
 		readonly right: Slot<G, K, 'right', V.Type.AnyWithBounds<G>>;
 	}
-	export interface Bracketed<G extends GrammarMap, K extends Under<'type.bracketed'> = 'type.bracketed'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by r
-		readonly $path: K;
-		readonly type: Slot<
-			G,
-			K,
-			'type',
-			| V.Clause.Bounds.Removed<G>
-			| V.Expression.Call.Macro<G>
-			| V.Identifier.Any<G>
-			| V.Type.Any<G>
-		>;
-	}
 	export interface Dynamic<G extends GrammarMap, K extends Under<'type.dynamic'> = 'type.dynamic'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by r
 		readonly $path: K;
@@ -84,7 +71,7 @@ export namespace Type {
 	export interface Qualified<G extends GrammarMap, K extends Under<'type.qualified'> = 'type.qualified'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by r
 		readonly $path: K;
-		readonly trait: Slot<
+		readonly trait?: Slot<
 			G,
 			K,
 			'trait',

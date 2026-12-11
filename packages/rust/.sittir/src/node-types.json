@@ -5427,7 +5427,7 @@
     "type": "qualified_type",
     "named": true,
     "fields": {
-      "trait": {
+      "alias": {
         "multiple": false,
         "required": true,
         "types": [

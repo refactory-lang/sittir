@@ -306,7 +306,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	237: [['type', 0, undefined, '_type']],
 	238: [
 		['type', 0, undefined, '_type'],
-		['trait', 1, undefined, '_trait']
+		['alias', 1, undefined, '_alias']
 	],
 	239: [['name', 0, undefined, '_name']],
 	240: [
@@ -1732,21 +1732,21 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'qualified_type',
 		required: [
 			['_type', 'type'],
-			['_trait', 'trait']
+			['_alias', 'alias']
 		],
 		single: [
 			['_type', 'QualifiedType.type'],
-			['_trait', 'QualifiedType.trait']
+			['_alias', 'QualifiedType.alias']
 		],
 		nodeOnly: [
 			['_type', 'QualifiedType.type', 'a built Type', [236]],
-			['_trait', 'QualifiedType.trait', 'a built Type', [236]]
+			['_alias', 'QualifiedType.alias', 'a built Type', [236]]
 		],
 		folds: [
 			['_type', 'qualified_type.type', 263, ['scoped_type_identifier']],
-			['_trait', 'qualified_type.trait', 263, ['scoped_type_identifier']]
+			['_alias', 'qualified_type.alias', 263, ['scoped_type_identifier']]
 		],
-		config: ['type', 'trait']
+		config: ['type', 'alias']
 	},
 	239: {
 		kind: 'lifetime',

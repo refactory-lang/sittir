@@ -3515,7 +3515,7 @@ export const build: PortableBuildTable = {
 					},
 					when: [
 						{
-							absent: ['members'],
+							absent: ['implements', 'members'],
 							required: ['type']
 						}
 					]
@@ -3616,270 +3616,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [378, 'trait'],
-									kinds: [377]
-								}
-							],
-							reads: [377]
-						},
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'type'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [378, 'type'],
-									kinds: [
-										1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244,
-										246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 254,
-										'()': 244,
-										bool: 73,
-										char: 75,
-										f32: 71,
-										f64: 72,
-										i128: 68,
-										i16: 62,
-										i32: 64,
-										i64: 66,
-										i8: 60,
-										isize: 69,
-										str: 74,
-										u128: 67,
-										u16: 61,
-										u32: 63,
-										u64: 65,
-										u8: 59,
-										usize: 70
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'whereClause',
-							steps: [
-								{
-									key: 'whereClause',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [378, 'whereClause'],
-									kinds: [211]
-								}
-							]
-						},
-						{
-							name: 'members',
-							steps: [
-								{
-									key: 'body',
-									stored: '_body'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [378, 'body'],
-									kinds: []
-								},
-								{
-									at: [439, 'declarations'],
-									kinds: [
-										178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 209, 213, 214, 215, 223, 224, 259, 378, 379,
-										385, 386, 396, 397, 417, 418, 419, 423, 424, 425, 483
-									],
-									tokens: {
-										';': 178
-									},
-									within: [
-										{
-											builder: 'extensionDeclarationBody',
-											key: 'declarations',
-											optional: true
-										}
-									],
-									many: true
-								},
-								{
-									at: [190, 'attribute'],
-									kinds: [192],
-									within: [
-										{
-											builder: 'extensionDeclarationBody',
-											key: 'declarations',
-											optional: true
-										},
-										{
-											builder: 'attributeItem',
-											key: 'attribute'
-										}
-									]
-								},
-								{
-									at: [191, 'attribute'],
-									kinds: [192],
-									within: [
-										{
-											builder: 'extensionDeclarationBody',
-											key: 'declarations',
-											optional: true
-										},
-										{
-											builder: 'innerAttributeItem',
-											key: 'attribute',
-											sets: {
-												kind: 191,
-												flags: ['inner']
-											}
-										}
-									]
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {
-						unsafe: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'unsafe',
-											optional: true
-										}
-									],
-									kind: 367,
-									presence: true
-								}
-							]
-						}
-					},
-					when: [
-						{
-							absent: [],
-							required: ['members', 'type']
-						}
-					]
-				}
-			],
-			flags: ['unsafe']
-		},
-		'declaration.extension.conformance': {
-			root: true,
-			arms: [
-				{
-					kind: 378,
-					builder: 'implItemBody',
-					slots: [
-						{
-							name: 'typeParameters',
-							steps: [
-								{
-									key: 'typeParameters',
-									stored: '_type_parameters',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [378, 'typeParameters'],
-									kinds: []
-								},
-								{
-									at: [347, 'items'],
-									kinds: [],
-									within: [
-										{
-											builder: 'typeParameters',
-											key: 'elements'
-										},
-										{
-											builder: 'typeParametersElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [437, 'content'],
-									kinds: [220, 221, 222],
-									within: [
-										{
-											builder: 'typeParameters',
-											key: 'elements'
-										},
-										{
-											builder: 'typeParametersElements',
-											key: 'items'
-										},
-										{
-											key: 'content',
-											slots: [
-												{
-													name: 'attributes',
-													steps: [
-														{
-															key: 'attributeItems',
-															optional: true
-														}
-													],
-													multiple: true,
-													list: true,
-													seats: [
-														{
-															at: [437, 'attributeItems'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [190, 'attribute'],
-															kinds: [192],
-															within: [
-																{
-																	builder: 'attributeItem',
-																	key: 'attribute'
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
-								}
-							]
-						},
-						{
-							name: 'trait',
-							steps: [
-								{
-									key: 'trait'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [378, 'trait'],
-									kinds: [376]
+									kinds: [376, 377]
 								}
 							],
 							reads: [377]
@@ -4022,6 +3759,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'trait',
 									builder: 'implItemBody.positiveClause',
+									optional: true,
 									mounted: {
 										call: 'keyed',
 										key: 'trait',
@@ -4053,22 +3791,7 @@ export const build: PortableBuildTable = {
 						[0, 1, 2, 3, 4],
 						[0, 2, 3, 4, 5]
 					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'trait',
-									optional: true,
-									builder: 'implItemBody.positiveClause',
-									mounted: {
-										call: 'keyed',
-										key: 'trait',
-										seats: 'direct'
-									}
-								}
-							]
-						}
-					],
+					presets: [],
 					flags: {
 						unsafe: {
 							presets: [
@@ -4093,7 +3816,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['unsafe']
+			flags: ['negative', 'unsafe']
 		},
 		'declaration.function': {
 			root: true,
@@ -49993,7 +49716,7 @@ export const build: PortableBuildTable = {
 						[233, 'type'],
 						[237, 'type'],
 						[238, 'type'],
-						[238, 'trait'],
+						[238, 'alias'],
 						[240, 'element'],
 						[246, 'name'],
 						[248, 'left'],
@@ -56398,71 +56121,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.bracketed': {
-			root: true,
-			arms: [
-				{
-					kind: 237,
-					builder: 'bracketedType',
-					slots: [
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'type'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [237, 'type'],
-									kinds: [
-										1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 238, 240, 242, 243,
-										244, 246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 254,
-										'()': 244,
-										bool: 73,
-										char: 75,
-										f32: 71,
-										f64: 72,
-										i128: 68,
-										i16: 62,
-										i32: 64,
-										i64: 66,
-										i8: 60,
-										isize: 69,
-										str: 74,
-										u128: 67,
-										u16: 61,
-										u32: 63,
-										u64: 65,
-										u8: 59,
-										usize: 70
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['type']
-						}
-					]
-				}
-			]
-		},
 		'type.dynamic': {
 			root: true,
 			arms: [
@@ -57681,12 +57339,67 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 238,
-					builder: 'qualifiedType',
+					kind: 237,
+					builder: 'bracketedType',
 					slots: [
 						{
 							name: 'type',
 							steps: [
+								{
+									key: 'type'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [237, 'type'],
+									kinds: [
+										1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 238, 240, 242, 243,
+										244, 246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										bool: 73,
+										char: 75,
+										f32: 71,
+										f64: 72,
+										i128: 68,
+										i16: 62,
+										i32: 64,
+										i64: 66,
+										i8: 60,
+										isize: 69,
+										str: 74,
+										u128: 67,
+										u16: 61,
+										u32: 63,
+										u64: 65,
+										u8: 59,
+										usize: 70
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [
+								1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 240, 243, 244, 246, 248,
+								252, 254, 255, 256, 263, 383, 384, 389, 390, 482
+							]
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									builder: 'qualifiedType',
+									kinds: [238]
+								},
 								{
 									key: 'type'
 								}
@@ -57728,20 +57441,26 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							requires: [['trait']]
 						},
 						{
 							name: 'trait',
 							steps: [
 								{
-									key: 'trait'
+									key: 'type',
+									builder: 'qualifiedType',
+									kinds: [238]
+								},
+								{
+									key: 'alias'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [238, 'trait'],
+									at: [238, 'alias'],
 									kinds: [
 										1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244,
 										246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
@@ -57774,15 +57493,17 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							]
+							],
+							requires: [['type']]
 						}
 					],
+					owners: [[0], [1, 2]],
 					presets: [],
 					flags: {},
 					when: [
 						{
 							absent: [],
-							required: ['trait', 'type']
+							required: ['type']
 						}
 					]
 				}

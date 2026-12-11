@@ -3,15 +3,13 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "259fe99dd36eef420d350d28c830ae294b0f355977e35c4ad8e05f6bd7a45ffa";
+export const hash = "66b7a12e498a9c19850f0ae37f1f899c60e10d1f1a9dadc094d4273c0378f051";
 
 export const renames = {
 	module: "file",
 	function_definition: "function_declaration",
 	class_definition: "class_declaration",
-	typed_parameter: "typed_parameter_declaration",
-	default_parameter: "defaulted_parameter_declaration",
-	typed_default_parameter: "typed_default_parameter_declaration",
+	typed_parameter: "parameter_declaration",
 	type_param_type_var: "type_parameter_declaration",
 	type_param_type_var_tuple: "variadic_type_parameter_declaration",
 	type_param_param_spec: "parameters_type_parameter_declaration",

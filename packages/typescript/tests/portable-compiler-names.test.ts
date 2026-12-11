@@ -21,6 +21,7 @@ const readsAt = (value: unknown, path: string, found: Read[] = []): Read[] => {
 };
 
 const integer = { $path: 'literal.number.integer' };
+const mappedK = { $path: 'type.declaration.type_parameter', name: 'K', bounds: { $path: 'type.operator.keyof', type: 'T' } };
 
 const rows: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, gone: readonly string[]]> = [
 	['N16', 'type A = T extends string ? 1 : 2;\n', 'type.conditional', { checkType: 'T', extendsType: 'string' }, ['left', 'right']],
@@ -32,15 +33,26 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N21', 'export * as ns from "m";\n', 'clause.export.namespace', { name: 'ns' }, ['moduleExportName']],
 	['N22', 'let [a = 1] = x;\n', 'pattern.assignment', { name: 'a', default: integer }, ['left', 'right']],
 	['N22', 'let { a = 1 } = x;\n', 'pattern.object.assignment', { name: 'a', default: integer }, ['left', 'right']],
-	['N24', 'import j from "a" assert { type: "json" };\n', 'clause.import.attribute.legacy', { object: { $path: 'expression.collection.object' } }, ['attributeKind', 'operator']],
-	['N24', 'import j from "a" with { type: "json" };\n', 'clause.import.attribute', { object: { $path: 'expression.collection.object' } }, ['attributeKind', 'operator']],
+	['N24', 'import j from "a" assert { type: "json" };\n', 'clause.import.attribute.legacy', { elements: [{ $path: 'element.pair' }] }, ['attributeKind', 'operator']],
+	['N24', 'import j from "a" with { type: "json" };\n', 'clause.import.attribute', { elements: [{ $path: 'element.pair' }] }, ['attributeKind', 'operator']],
 	['N25', 'import j from "a" with { type: "json" };\n', 'statement.import', { attributes: { $path: 'clause.import.attribute' } }, ['importAttribute']],
 	['N29', 'class C {\n  accessor x = 1;\n}\n', 'declaration.member.property', { name: 'x', value: integer }, ['accessor']],
 	['N29', 'class C {\n  x = 1;\n}\n', 'declaration.member.field', { name: 'x', value: integer }, ['accessor']],
 	['U1', 'type A = string[];\n', 'type.array', { element: 'string' }, ['type']],
 	['U3', 'type A = [string, number];\n', 'type.tuple', { elements: ['string', 'number'] }, ['tupleTypeMembers']],
 	['U5', 'class C {\n  x?: number;\n}\n', 'declaration.member.field.optional', { name: 'x', type: 'number' }, ['optionality', '$flags']],
-	['U5', 'class C {\n  x!: number;\n}\n', 'declaration.member.field.definite', { name: 'x', type: 'number' }, ['optionality', '$flags']]
+	['U5', 'class C {\n  x!: number;\n}\n', 'declaration.member.field.definite', { name: 'x', type: 'number' }, ['optionality', '$flags']],
+	['C5', 'function f<T = {}>() {}\n', 'declaration.type_parameter', { name: 'T', default: { $path: 'type.object' } }, []],
+	['C6', 'type M = {\n  [K in keyof T]: T[K];\n};\n', 'type.mapped', { typeParameter: mappedK, type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', 'members', '$flags']],
+	['C6', 'type M = {\n  -readonly [K in keyof T as N]-?: T[K];\n};\n', 'type.mapped.mutable.required', { typeParameter: mappedK, nameType: 'N', type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', 'sign', '$flags']],
+	['C6', 'type M = {\n  readonly [K in keyof T]?: T[K];\n};\n', 'type.mapped.readonly.optional', { typeParameter: mappedK, type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', '$flags']],
+	['C8', 'import x = require("y");\n', 'statement.import.alias', { name: 'x', source: { $path: 'literal.string' } }, ['moduleSpecifier', 'value']],
+	['C8', 'import "y";\n', 'statement.import', { source: { $path: 'literal.string' } }, ['moduleSpecifier']],
+	['C9', 'import j from "a" with { type: "json" };\n', 'clause.import.attribute', { elements: [{ $path: 'element.pair', key: 'type' }] }, ['object']],
+	['C12', 'function f(x): asserts x is string {}\n', 'type.predicate', { name: 'x', type: 'string', $modifiers: ['asserts'] }, ['content', '$flags']],
+	['C12', 'function f(x): asserts x {}\n', 'type.predicate', { name: 'x', $modifiers: ['asserts'] }, ['content', 'type', '$flags']],
+	['C12', 'function f(x): x is string {}\n', 'type.predicate', { name: 'x', type: 'string' }, ['$modifiers', '$flags']],
+	['C13', 'declare function f(): void;\n', 'file', { statements: [{ $path: 'declaration.function.signature', name: 'f', $modifiers: ['ambient'] }] }, []]
 ];
 
 describe.each(Object.entries(engines))('typescript reads take the compiler names, and build back, in %s storage', (_, engine) => {

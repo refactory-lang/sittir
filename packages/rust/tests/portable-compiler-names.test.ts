@@ -26,7 +26,11 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N14', 'use a::{b, c};\n', 'clause.import.list', { items: ['b', 'c'] }, ['useClauses']],
 	['N15', 'union U {\n    a: u8,\n}\n', 'declaration.type.union', { fields: [{ $path: 'declaration.member.field', name: 'a', type: 'u8' }] }, ['body']],
 	['U2', 'type A = Vec<u8>;\n', 'type.generic', { name: 'Vec' }, ['type']],
-	['U3', 'type A = (u8, i32);\n', 'type.tuple', { elements: ['u8', 'i32'] }, ['types']]
+	['U3', 'type A = (u8, i32);\n', 'type.tuple', { elements: ['u8', 'i32'] }, ['types']],
+	['C11', 'fn g() {\n    <T>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T' } }, []],
+	['C11', 'fn g() {\n    <T as Tr>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T', trait: 'Tr' } }, []],
+	['C17', 'impl !Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send', $modifiers: ['negative'] }, ['trait', 'traitClause', '$flags']],
+	['C17', 'impl Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send' }, ['trait', '$modifiers']]
 ];
 
 describe.each(Object.entries(engines))('rust reads take the compiler names, and build back, in %s storage', (_, engine) => {

@@ -11446,10 +11446,12 @@ function withImplementsClause(node: object, setter: string, args: readonly unkno
 }
 
 export function buildAmbientDeclaration<
-	V extends Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	V extends Admit<
+		Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+	>
 >(value: V & RefuseUndeclared<V>): T.AmbientDeclaration.Bound;
 export function buildAmbientDeclaration(
-	value: Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
 ): T.AmbientDeclaration.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -11466,7 +11468,7 @@ export function buildAmbientDeclaration(
 
 function buildAmbientDeclaration$patch(
 	source: object,
-	value: Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
 ): T.AmbientDeclaration.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -11486,8 +11488,11 @@ function withAmbientDeclaration(node: object, setter: string, args: readonly unk
 		case 'content':
 			return applySetter(
 				args,
-				(value: Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>) =>
-					rebuilt(node, handle, () => buildAmbientDeclaration$patch(node, value))
+				(
+					value: Admit<
+						Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+					>
+				) => rebuilt(node, handle, () => buildAmbientDeclaration$patch(node, value))
 			);
 	}
 	throw new Error(`ambient_declaration has no $with.${setter}`);
@@ -14451,22 +14456,8 @@ function withAssertsAnnotation(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'asserts':
-			return hoistedWith(
-				node,
-				'asserts',
-				'_asserts',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.Asserts>>) =>
-						rebuilt(node, handle, () => _buildAssertsAnnotation$patch(node, value))
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildAsserts(v), TSKindId.Asserts)),
-				TSKindId.Asserts
+			return applySetter(args, (value: Admit<T.Asserts>) =>
+				rebuilt(node, handle, () => _buildAssertsAnnotation$patch(node, value))
 			);
 	}
 	throw new Error(`asserts_annotation has no $with.${setter}`);
@@ -17974,27 +17965,27 @@ function withTypeParameters(node: object, setter: string, args: readonly unknown
 export function buildTypeParameter<
 	NameSlot extends T.TypeParameter.Config['name'],
 	ConstraintSlot extends T.TypeParameter.Config['constraint'],
-	DefaultSlot extends T.TypeParameter.Config['default']
+	ValueSlot extends T.TypeParameter.Config['value']
 >(
-	config: RefusingConfig<T.TypeParameter.Config, { name: NameSlot; constraint: ConstraintSlot; default: DefaultSlot }>
+	config: RefusingConfig<T.TypeParameter.Config, { name: NameSlot; constraint: ConstraintSlot; value: ValueSlot }>
 ): T.TypeParameter.Bound;
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [config]);
 	const _const = strictBooleanStorage(config.const);
 	const _name = rejectReservedText(config.name, 'TypeParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _constraint = config.constraint;
-	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+	const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, default: _default });
+		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _default });
+	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameter as const);
 		if (_const) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _name);
 		storeCell(arena, record, 4, _constraint);
-		storeCell(arena, record, 5, _default);
+		storeCell(arena, record, 5, _value);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -18005,18 +17996,18 @@ function buildTypeParameter$patch(source: object, config: T.TypeParameter.Config
 	const _const = strictBooleanStorage(config.const);
 	const _name = rejectReservedText(config.name, 'TypeParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _constraint = config.constraint;
-	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+	const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, default: _default });
+		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _default });
+	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameter as const);
 		patchFlag(record, 2, 1, _const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'constraint', _constraint));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'default', _default));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -18027,7 +18018,7 @@ function buildTypeParameter$set(
 		| ['const', Partial<T.TypeParameter.Config>]
 		| ['name', Partial<T.TypeParameter.Config>]
 		| ['constraint', Partial<T.TypeParameter.Config>]
-		| ['default', Partial<T.TypeParameter.Config>]
+		| ['value', Partial<T.TypeParameter.Config>]
 ): T.TypeParameter.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -18035,7 +18026,7 @@ function buildTypeParameter$set(
 			case 'const':
 			case 'name':
 			case 'constraint':
-			case 'default':
+			case 'value':
 				return buildTypeParameter$patch(source, { ...(inputs.config as T.TypeParameter.Config), ...input });
 		}
 	}
@@ -18076,16 +18067,16 @@ function buildTypeParameter$set(
 				_constraint
 			) as unknown as T.TypeParameter.Bound;
 		}
-		case 'default': {
+		case 'value': {
 			const config = input;
-			const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+			const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 			return setSlot(
 				source,
 				TSKindId.TypeParameter as const,
 				'type_parameter',
 				3,
-				'default',
-				_default
+				'value',
+				_value
 			) as unknown as T.TypeParameter.Bound;
 		}
 	}
@@ -18105,19 +18096,19 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (value?: Admit<T.Constraint>) =>
 				rebuilt(node, handle, () => buildTypeParameter$set(node, 'constraint', { constraint: value }))
 			);
-		case 'default':
+		case 'value':
 			return hoistedWith(
 				node,
-				'default',
-				'_default',
+				'value',
+				'_value',
 				'type',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['default']>) =>
-						rebuilt(node, handle, () => buildTypeParameter$set(node, 'default', { default: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['value']>) =>
+						rebuilt(node, handle, () => buildTypeParameter$set(node, 'value', { value: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -26819,10 +26810,38 @@ function withExportStatementDefaultFromClauseFrom(node: object, setter: string, 
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw<
-	V extends Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	V extends Admit<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>
 >(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefaultKw.Bound;
 export function buildExportStatementDefaultDeclarationDefaultKw(
-	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -26840,7 +26859,21 @@ export function buildExportStatementDefaultDeclarationDefaultKw(
 
 function buildExportStatementDefaultDeclarationDefaultKw$patch(
 	source: object,
-	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -26866,7 +26899,21 @@ function withExportStatementDefaultDeclarationDefaultKw(
 			return applySetter(
 				args,
 				(
-					value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+					value: Admit<
+						| Exclude<
+								T.Declaration,
+								| T.AmbientDeclaration
+								| T.EnumDeclaration
+								| T.ImportAlias
+								| T.InternalModule
+								| T.LexicalDeclaration
+								| T.Module
+								| T.TypeAliasDeclaration
+								| T.UsingDeclaration
+								| T.VariableDeclaration
+						  >
+						| T.ExportStatementDefaultDeclarationDefaultKwValue
+					>
 				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw$patch(node, value))
 			);
 	}
@@ -33725,19 +33772,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: withHashBangLine,
 		101: withEscapeSequence,
 		108: withPrivatePropertyIdentifier,
-		136: withCommentLine,
-		137: withCommentBlock,
-		138: withNumberHex,
-		139: withNumberFloatPoint,
-		140: withNumberFloatLeadingPoint,
-		141: withNumberFloatScientific,
-		142: withNumberLegacyOctal,
-		144: withNumberBinary,
-		145: withNumberOctal,
-		146: withNumberBigintHex,
-		147: withNumberBigintBinary,
-		148: withNumberBigintOctal,
-		149: withNumberBigintDecimal,
+		135: withCommentLine,
+		136: withCommentBlock,
+		137: withNumberHex,
+		138: withNumberFloatPoint,
+		139: withNumberFloatLeadingPoint,
+		140: withNumberFloatScientific,
+		141: withNumberLegacyOctal,
+		143: withNumberBinary,
+		144: withNumberOctal,
+		145: withNumberBigintHex,
+		146: withNumberBigintBinary,
+		147: withNumberBigintOctal,
+		148: withNumberBigintDecimal,
 		189: withProgram,
 		191: withNamespaceExport,
 		192: withExportClause,
@@ -33940,40 +33987,40 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: withForInitializerUsingKind,
 		451: withSetterParameters,
 		452: withSetterParameter,
-		462: withMethodDefinitionPlain,
-		463: withMethodDefinitionGetter,
-		464: withMethodDefinitionSetter,
-		465: withMethodSignaturePlain,
-		466: withMethodSignatureGetter,
-		467: withMethodSignatureSetter,
-		468: withAbstractMethodSignaturePlain,
-		469: withAbstractMethodSignatureGetter,
-		470: withAbstractMethodSignatureSetter,
-		471: withPublicFieldDefinitionPlain,
-		472: withPublicFieldDefinitionAccessor,
-		477: withConstructorDeclaration,
-		481: withReceiverParameterDeclaration,
-		483: withFormalParametersElementsReceiver,
-		484: withFormalParametersElementsReceiverGroup,
-		511: withInterfaceBody
+		464: withMethodDefinitionPlain,
+		465: withMethodDefinitionGetter,
+		466: withMethodDefinitionSetter,
+		467: withMethodSignaturePlain,
+		468: withMethodSignatureGetter,
+		469: withMethodSignatureSetter,
+		470: withAbstractMethodSignaturePlain,
+		471: withAbstractMethodSignatureGetter,
+		472: withAbstractMethodSignatureSetter,
+		473: withPublicFieldDefinitionPlain,
+		474: withPublicFieldDefinitionAccessor,
+		479: withConstructorDeclaration,
+		483: withReceiverParameterDeclaration,
+		485: withFormalParametersElementsReceiver,
+		486: withFormalParametersElementsReceiverGroup,
+		513: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
 		101: 4,
 		108: 4,
+		135: 4,
 		136: 4,
-		137: 4,
-		138: 5,
-		139: 8,
+		137: 5,
+		138: 8,
+		139: 7,
 		140: 7,
-		141: 7,
-		142: 4,
+		141: 4,
+		143: 5,
 		144: 5,
-		145: 5,
+		145: 4,
 		146: 4,
 		147: 4,
 		148: 4,
-		149: 4,
 		189: 4,
 		191: 3,
 		192: 3,
@@ -34176,40 +34223,40 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: 4,
 		451: 4,
 		452: 7,
-		462: 9,
-		463: 7,
-		464: 7,
-		465: 8,
-		466: 6,
-		467: 6,
-		468: 8,
+		464: 9,
+		465: 7,
+		466: 7,
+		467: 8,
+		468: 6,
 		469: 6,
-		470: 6,
-		471: 9,
-		472: 8,
-		477: 5,
-		481: 7,
-		483: 4,
-		484: 3,
-		511: 5
+		470: 8,
+		471: 6,
+		472: 6,
+		473: 9,
+		474: 8,
+		479: 5,
+		483: 7,
+		485: 4,
+		486: 3,
+		513: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
 		101: 2,
 		108: 2,
+		135: 2,
 		136: 2,
 		137: 2,
 		138: 2,
 		139: 2,
 		140: 2,
 		141: 2,
-		142: 2,
+		143: 2,
 		144: 2,
 		145: 2,
 		146: 2,
 		147: 2,
 		148: 2,
-		149: 2,
 		189: 2,
 		191: 2,
 		192: 2,
@@ -34412,8 +34459,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: 3,
 		451: 2,
 		452: 3,
-		462: 3,
-		463: 3,
 		464: 3,
 		465: 3,
 		466: 3,
@@ -34423,54 +34468,56 @@ export const builtViews: BuiltViews = Object.freeze({
 		470: 3,
 		471: 3,
 		472: 3,
-		477: 2,
-		481: 3,
-		483: 2,
-		484: 2,
-		511: 2
+		473: 3,
+		474: 3,
+		479: 2,
+		483: 3,
+		485: 2,
+		486: 2,
+		513: 2
 	}),
 	places: Object.freeze({
 		2: [[2, 2, 2, 4, 0, '_content']],
 		101: [[2, 2, 2, 4, 0, '_content']],
 		108: [[2, 2, 2, 4, 0, '_content']],
+		135: [[2, 2, 2, 4, 0, '_content']],
 		136: [[2, 2, 2, 4, 0, '_content']],
-		137: [[2, 2, 2, 4, 0, '_content']],
-		138: [
+		137: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content']
 		],
-		139: [
+		138: [
 			[2, 2, 2, 4, 0, '_integer'],
 			[4, 3, 2, 4, 0, '_fraction'],
 			[6, 4, 2, 4, 0, '_marker'],
 			[8, 5, 2, 4, 0, '_exponent_sign'],
 			[10, 6, 2, 4, 0, '_exponent']
 		],
-		140: [
+		139: [
 			[2, 2, 2, 4, 0, '_fraction'],
 			[4, 3, 2, 4, 0, '_marker'],
 			[6, 4, 2, 4, 0, '_exponent_sign'],
 			[8, 5, 2, 4, 0, '_exponent']
 		],
-		141: [
+		140: [
 			[2, 2, 2, 4, 0, '_integer'],
 			[4, 3, 2, 4, 0, '_marker'],
 			[6, 4, 2, 4, 0, '_exponent_sign'],
 			[8, 5, 2, 4, 0, '_exponent']
 		],
-		142: [[2, 2, 2, 4, 0, '_content']],
+		141: [[2, 2, 2, 4, 0, '_content']],
+		143: [
+			[2, 2, 2, 4, 0, '_radix_prefix'],
+			[4, 3, 2, 4, 0, '_content']
+		],
 		144: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content']
 		],
-		145: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
-		],
+		145: [[2, 2, 2, 4, 0, '_content']],
 		146: [[2, 2, 2, 4, 0, '_content']],
 		147: [[2, 2, 2, 4, 0, '_content']],
 		148: [[2, 2, 2, 4, 0, '_content']],
-		149: [[2, 2, 2, 4, 0, '_content']],
 		189: [
 			[2, 2, 1, 1, 0, '_shebang'],
 			[3, 3, 1, 3, 1, '_statements']
@@ -34934,7 +34981,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_constraint'],
-			[5, 5, 1, 1, 0, '_default']
+			[5, 5, 1, 1, 0, '_value']
 		],
 		371: [[2, 2, 1, 3, 0, '_type']],
 		372: [
@@ -35169,7 +35216,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_pattern'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		462: [
+		464: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35183,7 +35230,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_return_type'],
 			[8, 8, 1, 1, 0, '_body']
 		],
-		463: [
+		465: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35191,7 +35238,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		464: [
+		466: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35199,7 +35246,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_parameter'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		465: [
+		467: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35212,21 +35259,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		466: [
+		468: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		467: [
+		469: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameter']
 		],
-		468: [
+		470: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35236,19 +35283,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		469: [
+		471: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		470: [
+		472: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameter']
 		],
-		471: [
+		473: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[2, 0],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
@@ -35261,7 +35308,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_type'],
 			[8, 8, 1, 3, 0, '_value']
 		],
-		472: [
+		474: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35271,12 +35318,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		477: [
+		479: [
 			[2, 2, 1, 2, 0, '_accessibility_modifier'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		481: [
+		483: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35284,12 +35331,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 3, 0, '_value']
 		],
-		483: [
+		485: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
 		],
-		484: [[2, 2, 1, 1, 0, '_elements']],
-		511: [
+		486: [[2, 2, 1, 1, 0, '_elements']],
+		513: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']
@@ -35301,7 +35348,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		100: leafUnescapedSingleStringFragment,
 		106: leafRegexPattern,
 		107: leafRegexFlags,
-		143: leafNumberDecimal,
+		142: leafNumberDecimal,
 		175: leafTemplateChars,
 		176: leafTernaryQmark,
 		177: leafHtmlComment,

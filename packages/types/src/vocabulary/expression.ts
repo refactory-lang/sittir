@@ -211,13 +211,10 @@ export namespace Expression {
 			| V.Identifier.Any<G>
 			| V.Pattern.Any<G>
 			| V.Declaration.Parameter<G>
-			| V.Declaration.Parameter.Defaulted<G>
 			| V.Declaration.Parameter.Private<G>
 			| V.Declaration.Parameter.Protected<G>
 			| V.Declaration.Parameter.Public<G>
 			| V.Declaration.Parameter.Receiver<G>
-			| V.Declaration.Parameter.Typed<G>
-			| V.Declaration.Parameter.TypedDefault<G>
 		> | Slot<
 			G,
 			K,
@@ -225,13 +222,10 @@ export namespace Expression {
 			| V.Identifier.Any<G>
 			| V.Pattern.Any<G>
 			| V.Declaration.Parameter<G>
-			| V.Declaration.Parameter.Defaulted<G>
 			| V.Declaration.Parameter.Private<G>
 			| V.Declaration.Parameter.Protected<G>
 			| V.Declaration.Parameter.Public<G>
 			| V.Declaration.Parameter.Receiver<G>
-			| V.Declaration.Parameter.Typed<G>
-			| V.Declaration.Parameter.TypedDefault<G>
 		>[];
 	}
 	export interface Member<G extends GrammarMap, K extends Under<'expression.member'> = 'expression.member'> extends SubKindOf<V.Expression<G, K>> {

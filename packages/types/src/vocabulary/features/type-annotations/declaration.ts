@@ -61,12 +61,6 @@ export namespace Declaration {
 			| V.Type.AnyWithExpression<G>
 		>;
 	}
-	export namespace Parameter {
-		export interface Typed<G extends GrammarMap, K extends Under<'declaration.parameter.typed'> = 'declaration.parameter.typed'> {
-		}
-		export interface TypedDefault<G extends GrammarMap, K extends Under<'declaration.parameter.typed_default'> = 'declaration.parameter.typed_default'> {
-		}
-	}
 	export namespace Member {
 		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {
 		}

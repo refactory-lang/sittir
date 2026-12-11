@@ -87,7 +87,6 @@ export interface PortableIds {
 		| TSKindId.TuplePattern
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
-	'declaration.parameter.defaulted': TSKindId.DefaultParameter;
 	'declaration.parameter.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'declaration.parameter.rest':
 		| TSKindId.MapRestPattern
@@ -99,8 +98,6 @@ export interface PortableIds {
 		| TSKindId.CaseTuplePattern
 		| TSKindId.BareTuplePattern
 		| TSKindId.TuplePattern;
-	'declaration.parameter.typed': TSKindId.TypedParameter;
-	'declaration.parameter.typed_default': TSKindId.TypedDefaultParameter;
 	'declaration.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.type.class': TSKindId.ClassDefinition;
 	'declaration.type.type_alias': TSKindId.TypeAliasStatement;
@@ -869,12 +866,9 @@ export interface PortableTexts {
 	'declaration.member.property.setter': never;
 	'declaration.member.type': never;
 	'declaration.parameter': never;
-	'declaration.parameter.defaulted': never;
 	'declaration.parameter.identifier': never;
 	'declaration.parameter.rest': never;
 	'declaration.parameter.tuple': never;
-	'declaration.parameter.typed': never;
-	'declaration.parameter.typed_default': never;
 	'declaration.type': never;
 	'declaration.type.class': never;
 	'declaration.type.type_alias': never;
@@ -1154,19 +1148,13 @@ export interface PortableKindsAt {
 	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
-		readonly defaulted: PortableKindsAt['declaration.parameter.defaulted'];
 		readonly identifier: PortableKindsAt['declaration.parameter.identifier'];
 		readonly rest: PortableKindsAt['declaration.parameter.rest'];
 		readonly tuple: PortableKindsAt['declaration.parameter.tuple'];
-		readonly typed: PortableKindsAt['declaration.parameter.typed'];
-		readonly typed_default: PortableKindsAt['declaration.parameter.typed_default'];
 	};
-	'declaration.parameter.defaulted': { readonly $path: 'declaration.parameter.defaulted' };
 	'declaration.parameter.identifier': { readonly $namespace: 'declaration.parameter.identifier' };
 	'declaration.parameter.rest': { readonly $namespace: 'declaration.parameter.rest' };
 	'declaration.parameter.tuple': { readonly $namespace: 'declaration.parameter.tuple' };
-	'declaration.parameter.typed': { readonly $path: 'declaration.parameter.typed' };
-	'declaration.parameter.typed_default': { readonly $path: 'declaration.parameter.typed_default' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
 		readonly class: PortableKindsAt['declaration.type.class'];
@@ -1838,19 +1826,10 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.parameter']
 	> & {
-		readonly defaulted: PortableIsAt['declaration.parameter.defaulted'];
 		readonly identifier: PortableIsAt['declaration.parameter.identifier'];
 		readonly rest: PortableIsAt['declaration.parameter.rest'];
 		readonly tuple: PortableIsAt['declaration.parameter.tuple'];
-		readonly typed: PortableIsAt['declaration.parameter.typed'];
-		readonly typed_default: PortableIsAt['declaration.parameter.typed_default'];
 	};
-	'declaration.parameter.defaulted': PortableGuard<
-		PortableIds['declaration.parameter.defaulted'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.parameter.defaulted']
-	> & {};
 	'declaration.parameter.identifier': PortableGuard<
 		PortableIds['declaration.parameter.identifier'],
 		PythonNode,
@@ -1868,18 +1847,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.parameter.tuple']
-	> & {};
-	'declaration.parameter.typed': PortableGuard<
-		PortableIds['declaration.parameter.typed'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.parameter.typed']
-	> & {};
-	'declaration.parameter.typed_default': PortableGuard<
-		PortableIds['declaration.parameter.typed_default'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.parameter.typed_default']
 	> & {};
 	'declaration.type': PortableGuard<
 		PortableIds['declaration.type'],
@@ -3406,7 +3373,6 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['identifier', 'pattern.rest', 'pattern.tuple']
 		},
-		'declaration.parameter.defaulted': { ids: [TSKindId.DefaultParameter], exact: true },
 		'declaration.parameter.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
@@ -3422,8 +3388,6 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['pattern.tuple']
 		},
-		'declaration.parameter.typed': { ids: [TSKindId.TypedParameter], exact: true },
-		'declaration.parameter.typed_default': { ids: [TSKindId.TypedDefaultParameter], exact: true },
 		'declaration.type': { ids: [TSKindId.ClassDefinition, TSKindId.TypeAliasStatement], exact: true },
 		'declaration.type.class': { ids: [TSKindId.ClassDefinition], exact: true },
 		'declaration.type.type_alias': { ids: [TSKindId.TypeAliasStatement], exact: true },
@@ -4679,7 +4643,7 @@ const table: PortableTable = {
 		[TSKindId.ConstrainedType]: [{ path: 'type.constrained', within: [], test: [] }],
 		[TSKindId.ConstructorDeclaration]: [{ path: 'declaration.member.constructor', within: [], test: [] }],
 		[TSKindId.ContinueStatement]: [{ path: 'statement.continue', within: [], test: [] }],
-		[TSKindId.DefaultParameter]: [{ path: 'declaration.parameter.defaulted', within: [], test: [] }],
+		[TSKindId.DefaultParameter]: [{ path: 'declaration.parameter', within: [], test: [] }],
 		[TSKindId.DeleteStatement]: [{ path: 'statement.delete', within: [], test: [] }],
 		[TSKindId.DictPattern]: [{ path: 'pattern.map', within: [], test: [] }],
 		[TSKindId.Dictionary]: [{ path: 'expression.collection.map', within: [], test: [] }],
@@ -4981,8 +4945,8 @@ const table: PortableTable = {
 		[TSKindId.TypeParamParamSpec]: [{ path: 'declaration.type_parameter.parameters', within: [], test: [] }],
 		[TSKindId.TypeParamTypeVar]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
 		[TSKindId.TypeParamTypeVarTuple]: [{ path: 'declaration.type_parameter.variadic', within: [], test: [] }],
-		[TSKindId.TypedDefaultParameter]: [{ path: 'declaration.parameter.typed_default', within: [], test: [] }],
-		[TSKindId.TypedParameter]: [{ path: 'declaration.parameter.typed', within: [], test: [] }],
+		[TSKindId.TypedDefaultParameter]: [{ path: 'declaration.parameter', within: [], test: [] }],
+		[TSKindId.TypedParameter]: [{ path: 'declaration.parameter', within: [], test: [] }],
 		[TSKindId.UnaryOperator]: [
 			{
 				path: 'expression.unary.negation',

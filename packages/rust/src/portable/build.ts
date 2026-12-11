@@ -4779,9 +4779,6 @@ type declaration_module$386_statements$item$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -5083,9 +5080,6 @@ const declaration_module$386_statements$item = (value: declaration_module$386_st
 			return unbuilt('declaration.module.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('declaration.module.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('declaration.module.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -5410,9 +5404,6 @@ type declaration_module_foreign$397_statements$item$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -5714,9 +5705,6 @@ const declaration_module_foreign$397_statements$item = (value: declaration_modul
 			return unbuilt('declaration.module.foreign.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('declaration.module.foreign.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('declaration.module.foreign.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -60209,9 +60197,6 @@ type expression_lambda$370_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -60787,9 +60772,6 @@ const expression_lambda$370_statements = (value: expression_lambda$370_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('expression.lambda.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('expression.lambda.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -62698,9 +62680,6 @@ type expression_lambda$371_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -63276,9 +63255,6 @@ const expression_lambda$371_statements = (value: expression_lambda$371_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('expression.lambda.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('expression.lambda.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -78658,17 +78634,15 @@ type identifier_qualified$263_qualifier$Item =
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
-	| BuildInput<RustMap, 'type.bracketed'>
-	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
-	| RustMap['nodes']['type.bracketed']
 	| BuildInput<RustMap, 'type.generic'>
 	| TailInput<RustMap, 'type.generic', 'generic'>
 	| RustMap['nodes']['type.generic']
 	| BuildInput<RustMap, 'type.generic.turbofish'>
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
+	| RustMap['nodes']['type.generic.turbofish']
+	| BuildInput<RustMap, 'type.qualified'>
+	| RustMap['nodes']['type.qualified'];
 const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78696,18 +78670,16 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qual
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$484(value);
 			return identifier$1(value);
-		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
-		case 'bracketed':
-		case 'type.bracketed':
-			return type_bracketed$237(value);
 		case 'generic':
 		case 'type.generic':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'turbofish':
 		case 'type.generic.turbofish':
 			return type_generic_turbofish$247(value);
+		case 'type.qualified':
+			return unbuilt('identifier.qualified.qualifier', value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -78744,17 +78716,15 @@ type identifier_qualified$264_qualifier$Item =
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
-	| BuildInput<RustMap, 'type.bracketed'>
-	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
-	| RustMap['nodes']['type.bracketed']
 	| BuildInput<RustMap, 'type.generic'>
 	| TailInput<RustMap, 'type.generic', 'generic'>
 	| RustMap['nodes']['type.generic']
 	| BuildInput<RustMap, 'type.generic.turbofish'>
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
+	| RustMap['nodes']['type.generic.turbofish']
+	| BuildInput<RustMap, 'type.qualified'>
+	| RustMap['nodes']['type.qualified'];
 const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78782,18 +78752,16 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qual
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$484(value);
 			return identifier$1(value);
-		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
-		case 'bracketed':
-		case 'type.bracketed':
-			return unbuilt('identifier.qualified.qualifier', value);
 		case 'generic':
 		case 'type.generic':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'turbofish':
 		case 'type.generic.turbofish':
 			return type_generic_turbofish$247(value);
+		case 'type.qualified':
+			return unbuilt('identifier.qualified.qualifier', value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -78830,17 +78798,15 @@ type identifier_qualified$265_qualifier$Item =
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
-	| BuildInput<RustMap, 'type.bracketed'>
-	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
-	| RustMap['nodes']['type.bracketed']
 	| BuildInput<RustMap, 'type.generic'>
 	| TailInput<RustMap, 'type.generic', 'generic'>
 	| RustMap['nodes']['type.generic']
 	| BuildInput<RustMap, 'type.generic.turbofish'>
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
+	| RustMap['nodes']['type.generic.turbofish']
+	| BuildInput<RustMap, 'type.qualified'>
+	| RustMap['nodes']['type.qualified'];
 const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78868,18 +78834,16 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qual
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$484(value);
 			return identifier$1(value);
-		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
-		case 'bracketed':
-		case 'type.bracketed':
-			return type_bracketed$237(value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$246(value);
 		case 'turbofish':
 		case 'type.generic.turbofish':
 			return type_generic_turbofish$247(value);
+		case 'type.qualified':
+			return unbuilt('identifier.qualified.qualifier', value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -83762,9 +83726,6 @@ type statement_block$313_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -84340,9 +84301,6 @@ const statement_block$313_statements = (value: statement_block$313_statements$It
 			return unbuilt('statement.block.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.block.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.block.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -85572,9 +85530,6 @@ type statement_block_async$310_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -86150,9 +86105,6 @@ const statement_block_async$310_statements = (value: statement_block_async$310_s
 			return unbuilt('statement.block.async.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.block.async.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.block.async.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -87382,9 +87334,6 @@ type statement_block_const$300_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -87960,9 +87909,6 @@ const statement_block_const$300_statements = (value: statement_block_const$300_s
 			return unbuilt('statement.block.const.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.block.const.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.block.const.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -89192,9 +89138,6 @@ type statement_block_generator$311_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -89770,9 +89713,6 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 			return unbuilt('statement.block.generator.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.block.generator.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.block.generator.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -91004,9 +90944,6 @@ type statement_block_try$312_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -91582,9 +91519,6 @@ const statement_block_try$312_statements = (value: statement_block_try$312_state
 			return unbuilt('statement.block.try.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.block.try.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.block.try.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -92814,9 +92748,6 @@ type statement_block_unsafe$309_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -93392,9 +93323,6 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$309
 			return unbuilt('statement.block.unsafe.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.block.unsafe.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.block.unsafe.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -95921,9 +95849,6 @@ type statement_if$287_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -96499,9 +96424,6 @@ const statement_if$287_statements = (value: statement_if$287_statements$Item) =>
 			return unbuilt('statement.if.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.if.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.if.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -97859,9 +97781,6 @@ type statement_loop$298_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -98437,9 +98356,6 @@ const statement_loop$298_statements = (value: statement_loop$298_statements$Item
 			return unbuilt('statement.loop.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.loop.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.loop.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -100296,9 +100212,6 @@ type statement_loop_for_each$299_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -100874,9 +100787,6 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$2
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.loop.for_each.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -103008,9 +102918,6 @@ type statement_loop_while$297_statements$Item =
 	| BuildInput<RustMap, 'declaration.extension'>
 	| TailInput<RustMap, 'declaration.extension', 'extension'>
 	| RustMap['nodes']['declaration.extension']
-	| BuildInput<RustMap, 'declaration.extension.conformance'>
-	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
-	| RustMap['nodes']['declaration.extension.conformance']
 	| BuildInput<RustMap, 'declaration.function'>
 	| TailInput<RustMap, 'declaration.function', 'function'>
 	| RustMap['nodes']['declaration.function']
@@ -103586,9 +103493,6 @@ const statement_loop_while$297_statements = (value: statement_loop_while$297_sta
 			return unbuilt('statement.loop.while.statements', value);
 		case 'extension':
 		case 'declaration.extension':
-			return unbuilt('statement.loop.while.statements', value);
-		case 'conformance':
-		case 'declaration.extension.conformance':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'function':
 		case 'declaration.function':
@@ -106545,181 +106449,6 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 			return unbuilt('type.bounded.right', value);
 	}
 };
-type type_bracketed$237_type$Item =
-	| '!'
-	| '()'
-	| 'bool'
-	| 'char'
-	| 'f32'
-	| 'f64'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'isize'
-	| 'str'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'usize'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.never'>
-	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
-	| BuildInput<RustMap, 'clause.bounds.removed'>
-	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
-	| RustMap['nodes']['clause.bounds.removed']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['narrowings']['type.bracketed']['type']['identifier.qualified']
-	| BuildInput<RustMap, 'type.abstract'>
-	| TailInput<RustMap, 'type.abstract', 'abstract'>
-	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
-	| BuildInput<RustMap, 'type.bounded'>
-	| TailInput<RustMap, 'type.bounded', 'bounded'>
-	| RustMap['nodes']['type.bounded']
-	| BuildInput<RustMap, 'type.dynamic'>
-	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
-	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.qualified'>
-	| RustMap['nodes']['type.qualified']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple']
-	| Unmapped<'rust:macro_type'>;
-const type_bracketed$237_type = (value: type_bracketed$237_type$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 73;
-			case 'char':
-				return 75;
-			case 'f32':
-				return 71;
-			case 'f64':
-				return 72;
-			case 'i128':
-				return 68;
-			case 'i16':
-				return 62;
-			case 'i32':
-				return 64;
-			case 'i64':
-				return 66;
-			case 'i8':
-				return 60;
-			case 'isize':
-				return 69;
-			case 'str':
-				return 74;
-			case 'u128':
-				return 67;
-			case 'u16':
-				return 61;
-			case 'u32':
-				return 63;
-			case 'u64':
-				return 65;
-			case 'u8':
-				return 59;
-			case 'usize':
-				return 70;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.bracketed.type', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 238, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
-				]
-			)
-		)
-			return value;
-		return unseated('type.bracketed.type', value);
-	}
-	switch (value.$path) {
-		case 'removed':
-		case 'clause.bounds.removed':
-			return clause_bounds_removed$218(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'abstract':
-		case 'type.abstract':
-			return unbuilt('type.bracketed.type', value);
-		case 'array':
-		case 'type.array':
-			return type_array$240(value);
-		case 'bounded':
-		case 'type.bounded':
-			return type_bounded$248(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.bracketed.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$246(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
-			return type_pointer$389(value);
-		case 'type.qualified':
-			return type_qualified$238(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$252(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$243(value);
-		default:
-			return unbuilt('type.bracketed.type', value);
-	}
-};
 type type_dynamic$256_trait$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
@@ -107209,352 +106938,6 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 			return type_tuple$243(value);
 		default:
 			return unbuilt('type.pointer.type', value);
-	}
-};
-type type_qualified$238_trait$Item =
-	| '!'
-	| '()'
-	| 'bool'
-	| 'char'
-	| 'f32'
-	| 'f64'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'isize'
-	| 'str'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'usize'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.never'>
-	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
-	| BuildInput<RustMap, 'clause.bounds.removed'>
-	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
-	| RustMap['nodes']['clause.bounds.removed']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.qualified']['trait']['identifier.qualified']
-	| BuildInput<RustMap, 'type.abstract'>
-	| TailInput<RustMap, 'type.abstract', 'abstract'>
-	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
-	| BuildInput<RustMap, 'type.bounded'>
-	| TailInput<RustMap, 'type.bounded', 'bounded'>
-	| RustMap['nodes']['type.bounded']
-	| BuildInput<RustMap, 'type.dynamic'>
-	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
-	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple']
-	| Unmapped<'rust:macro_type'>;
-const type_qualified$238_trait = (value: type_qualified$238_trait$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 73;
-			case 'char':
-				return 75;
-			case 'f32':
-				return 71;
-			case 'f64':
-				return 72;
-			case 'i128':
-				return 68;
-			case 'i16':
-				return 62;
-			case 'i32':
-				return 64;
-			case 'i64':
-				return 66;
-			case 'i8':
-				return 60;
-			case 'isize':
-				return 69;
-			case 'str':
-				return 74;
-			case 'u128':
-				return 67;
-			case 'u16':
-				return 61;
-			case 'u32':
-				return 63;
-			case 'u64':
-				return 65;
-			case 'u8':
-				return 59;
-			case 'usize':
-				return 70;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.qualified.trait', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
-				]
-			)
-		)
-			return value;
-		return unseated('type.qualified.trait', value);
-	}
-	switch (value.$path) {
-		case 'removed':
-		case 'clause.bounds.removed':
-			return clause_bounds_removed$218(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'abstract':
-		case 'type.abstract':
-			return unbuilt('type.qualified.trait', value);
-		case 'array':
-		case 'type.array':
-			return type_array$240(value);
-		case 'bounded':
-		case 'type.bounded':
-			return type_bounded$248(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.qualified.trait', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$246(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
-			return type_pointer$389(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$252(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$243(value);
-		default:
-			return unbuilt('type.qualified.trait', value);
-	}
-};
-type type_qualified$238_type$Item =
-	| '!'
-	| '()'
-	| 'bool'
-	| 'char'
-	| 'f32'
-	| 'f64'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'isize'
-	| 'str'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'usize'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.never'>
-	| Text<RustMap, 'type.primitive.string'>
-	| Text<RustMap, 'type.unit'>
-	| BuildInput<RustMap, 'clause.bounds.removed'>
-	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
-	| RustMap['nodes']['clause.bounds.removed']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.qualified']['type']['identifier.qualified']
-	| BuildInput<RustMap, 'type.abstract'>
-	| TailInput<RustMap, 'type.abstract', 'abstract'>
-	| RustMap['nodes']['type.abstract']
-	| BuildInput<RustMap, 'type.array'>
-	| TailInput<RustMap, 'type.array', 'array'>
-	| RustMap['nodes']['type.array']
-	| BuildInput<RustMap, 'type.bounded'>
-	| TailInput<RustMap, 'type.bounded', 'bounded'>
-	| RustMap['nodes']['type.bounded']
-	| BuildInput<RustMap, 'type.dynamic'>
-	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
-	| RustMap['nodes']['type.dynamic']
-	| BuildInput<RustMap, 'type.function'>
-	| TailInput<RustMap, 'type.function', 'function'>
-	| RustMap['nodes']['type.function']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.pointer'>
-	| TailInput<RustMap, 'type.pointer', 'pointer'>
-	| RustMap['nodes']['type.pointer']
-	| BuildInput<RustMap, 'type.reference'>
-	| TailInput<RustMap, 'type.reference', 'reference'>
-	| RustMap['nodes']['type.reference']
-	| BuildInput<RustMap, 'type.tuple'>
-	| TailInput<RustMap, 'type.tuple', 'tuple'>
-	| RustMap['nodes']['type.tuple']
-	| Unmapped<'rust:macro_type'>;
-const type_qualified$238_type = (value: type_qualified$238_type$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 73;
-			case 'char':
-				return 75;
-			case 'f32':
-				return 71;
-			case 'f64':
-				return 72;
-			case 'i128':
-				return 68;
-			case 'i16':
-				return 62;
-			case 'i32':
-				return 64;
-			case 'i64':
-				return 66;
-			case 'i8':
-				return 60;
-			case 'isize':
-				return 69;
-			case 'str':
-				return 74;
-			case 'u128':
-				return 67;
-			case 'u16':
-				return 61;
-			case 'u32':
-				return 63;
-			case 'u64':
-				return 65;
-			case 'u8':
-				return 59;
-			case 'usize':
-				return 70;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.qualified.type', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
-				]
-			)
-		)
-			return value;
-		return unseated('type.qualified.type', value);
-	}
-	switch (value.$path) {
-		case 'removed':
-		case 'clause.bounds.removed':
-			return clause_bounds_removed$218(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'abstract':
-		case 'type.abstract':
-			return unbuilt('type.qualified.type', value);
-		case 'array':
-		case 'type.array':
-			return type_array$240(value);
-		case 'bounded':
-		case 'type.bounded':
-			return type_bounded$248(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.qualified.type', value);
-		case 'generic':
-		case 'type.generic':
-			return type_generic$246(value);
-		case 'pointer':
-		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
-			return type_pointer$389(value);
-		case 'reference':
-		case 'type.reference':
-			return type_reference$252(value);
-		case 'tuple':
-		case 'type.tuple':
-			return type_tuple$243(value);
-		default:
-			return unbuilt('type.qualified.type', value);
 	}
 };
 type type_reference$252_lifetime$Item =
@@ -110208,13 +109591,6 @@ const type_bounded$248 = (input: PathInput<RustMap, 'type.bounded', 'bounded'>):
 	if (unroutedSlot !== undefined) return unrouted('type.bounded', unroutedSlot);
 	return b.boundedType({ left: type_bounded$248_left(input.left), right: type_bounded$248_right(input.right) });
 };
-const type_bracketed$237 = (
-	input: PathInput<RustMap, 'type.bracketed', 'bracketed'>
-): ReturnType<typeof b.bracketedType> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.bracketed', unroutedSlot);
-	return b.bracketedType(type_bracketed$237_type(input.type));
-};
 const type_dynamic$256 = (input: PathInput<RustMap, 'type.dynamic', 'dynamic'>): ReturnType<typeof b.dynamicType> => {
 	const unroutedSlot = unroutedIn(input, ['trait']);
 	if (unroutedSlot !== undefined) return unrouted('type.dynamic', unroutedSlot);
@@ -110447,11 +109823,6 @@ const type_primitive_string$74 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
 	return 74;
-};
-const type_qualified$238 = (input: PathInput<RustMap, 'type.qualified'>): ReturnType<typeof b.qualifiedType> => {
-	const unroutedSlot = unroutedIn(input, ['trait', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('type.qualified', unroutedSlot);
-	return b.qualifiedType({ type: type_qualified$238_type(input.type), trait: type_qualified$238_trait(input.trait) });
 };
 const type_reference$252 = (
 	input: PathInput<RustMap, 'type.reference', 'reference'>
@@ -111707,9 +111078,6 @@ const type_array = (input: PathInput<RustMap, 'type.array'>) => {
 const type_bounded = (input: PathInput<RustMap, 'type.bounded'>) => {
 	return type_bounded$248(input);
 };
-const type_bracketed = (input: PathInput<RustMap, 'type.bracketed'>) => {
-	return type_bracketed$237(input);
-};
 const type_dynamic = (input: PathInput<RustMap, 'type.dynamic'>) => {
 	return type_dynamic$256(input);
 };
@@ -111790,9 +111158,6 @@ const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>)
 };
 const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
 	return type_primitive_string$74(input);
-};
-const type_qualified = (input: PathInput<RustMap, 'type.qualified'>) => {
-	return type_qualified$238(input);
 };
 const type_reference = (input: PathInput<RustMap, 'type.reference'>) => {
 	return type_reference$252(input);
@@ -111977,7 +111342,6 @@ export const portableBuild = {
 	type: {
 		array: type_array,
 		bounded: type_bounded,
-		bracketed: type_bracketed,
 		dynamic: type_dynamic,
 		generic: Object.assign(type_generic, { turbofish: type_generic_turbofish }),
 		pointer: type_pointer,
@@ -111996,7 +111360,6 @@ export const portableBuild = {
 			never: type_primitive_never,
 			string: type_primitive_string
 		}),
-		qualified: type_qualified,
 		reference: type_reference,
 		tuple: type_tuple,
 		unit: type_unit

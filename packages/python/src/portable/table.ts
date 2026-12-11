@@ -4748,81 +4748,7 @@ export const build: PortableBuildTable = {
 			],
 			flags: ['override']
 		},
-		'declaration.parameter.defaulted': {
-			root: true,
-			arms: [
-				{
-					kind: 203,
-					builder: 'defaultParameter',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [203, 'name'],
-									kinds: [1, 201],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'default',
-							steps: [
-								{
-									key: 'default'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [203, 'default'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209,
-										210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-										251, 252, 259, 260, 261, 293, 294, 295, 296, 297
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['default', 'name']
-						}
-					]
-				}
-			]
-		},
-		'declaration.parameter.typed': {
+		'declaration.parameter': {
 			root: true,
 			arms: [
 				{
@@ -4900,16 +4826,80 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: [],
+							absent: ['default'],
 							required: ['name', 'type']
 						}
 					]
-				}
-			]
-		},
-		'declaration.parameter.typed_default': {
-			root: true,
-			arms: [
+				},
+				{
+					kind: 203,
+					builder: 'defaultParameter',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [203, 'name'],
+									kinds: [1, 201],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'default',
+							steps: [
+								{
+									key: 'default'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [203, 'default'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209,
+										210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+										251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+									],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: ['type'],
+							required: ['default', 'name']
+						}
+					]
+				},
 				{
 					kind: 204,
 					builder: 'typedDefaultParameter',
@@ -22443,7 +22433,6 @@ export const build: PortableBuildTable = {
 		'Coroutines',
 		'Decorators',
 		'DefaultArguments',
-		'DefaultParameterForms',
 		'Destructuring',
 		'EllipsisLiteral',
 		'Encapsulation',

@@ -16,10 +16,6 @@ export namespace Declaration {
 	}
 	export interface Extension<G extends GrammarMap, K extends Under<'declaration.extension'> = 'declaration.extension'> {
 	}
-	export namespace Extension {
-		export interface Conformance<G extends GrammarMap, K extends Under<'declaration.extension.conformance'> = 'declaration.extension.conformance'> {
-		}
-	}
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
 		readonly typeParameters?:
 			Slot<
@@ -104,7 +100,6 @@ export namespace Declaration {
 			G,
 			K,
 			'default',
-			| V.Clause.Any<G>
 			| V.Expression.Call.Macro<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>

@@ -5314,9 +5314,9 @@ export function resolveQualifiedType_type(value: T.QualifiedType.LooseConfig['ty
 	);
 }
 
-export function resolveQualifiedType_trait(
-	value: T.QualifiedType.LooseConfig['trait']
-): Admit<T.QualifiedType['_trait']> {
+export function resolveQualifiedType_alias(
+	value: T.QualifiedType.LooseConfig['alias']
+): Admit<T.QualifiedType['_alias']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K14, _K15)),
 		[]
@@ -5332,7 +5332,7 @@ export function coerceToQualifiedType(input: T.QualifiedType.Loose): ReturnType<
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [input]);
 	return F.buildQualifiedType({
 		type: resolveQualifiedType_type(input.type),
-		trait: resolveQualifiedType_trait(input.trait)
+		alias: resolveQualifiedType_alias(input.alias)
 	});
 }
 
@@ -13144,7 +13144,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		extern_modifier: ['abi'],
 		visibility_modifier: ['content'],
 		bracketed_type: ['type'],
-		qualified_type: ['type', 'trait'],
+		qualified_type: ['type', 'alias'],
 		lifetime: ['name'],
 		array_type: ['element', 'length'],
 		for_lifetimes: ['lifetimes'],

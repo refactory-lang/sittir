@@ -6310,22 +6310,22 @@ export function objectBracketedType$with$type(this: WithMembers, ...args: unknow
 
 export function buildQualifiedType<
 	TypeSlot extends T.QualifiedType.Config['type'],
-	TraitSlot extends T.QualifiedType.Config['trait']
->(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; trait: TraitSlot }>): T.QualifiedType.Bound;
+	AliasSlot extends T.QualifiedType.Config['alias']
+>(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; alias: AliasSlot }>): T.QualifiedType.Bound;
 export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
 	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
+	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, trait: _trait });
+	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
 	const node = {
 		$type: TSKindId.QualifiedType as const,
 		_type,
-		_trait,
+		_alias,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		type: objectQualifiedType$type,
-		trait: objectQualifiedType$trait,
+		alias: objectQualifiedType$alias,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -6338,7 +6338,7 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 		[WITH]: buildQualifiedType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: objectQualifiedType$with$type, trait: objectQualifiedType$with$trait, [RECEIVER]: node };
+	node.$with = { type: objectQualifiedType$with$type, alias: objectQualifiedType$with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedType.Bound;
 }
@@ -6351,9 +6351,9 @@ function buildQualifiedType$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['type']>) =>
 				rebuilt(node, handle, () => buildQualifiedType({ ...config, type: value }))
 			);
-		case 'trait':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['trait']>) =>
-				rebuilt(node, handle, () => buildQualifiedType({ ...config, trait: value }))
+		case 'alias':
+			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['alias']>) =>
+				rebuilt(node, handle, () => buildQualifiedType({ ...config, alias: value }))
 			);
 	}
 	throw new Error(`qualified_type has no $with.${setter}`);
@@ -6361,14 +6361,14 @@ function buildQualifiedType$with(node: Held, setter: string, args: readonly unkn
 export function objectQualifiedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
 }
-export function objectQualifiedType$trait(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_trait');
+export function objectQualifiedType$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_alias');
 }
 export function objectQualifiedType$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
 }
-export function objectQualifiedType$with$trait(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'trait', args);
+export function objectQualifiedType$with$alias(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'alias', args);
 }
 
 export function buildLifetime<V extends Admit<T.Identifier>>(value: V & RefuseUndeclared<V>): T.Lifetime.Bound;

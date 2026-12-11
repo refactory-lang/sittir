@@ -654,7 +654,7 @@ export const records = {
 		const_: { word: 2, bit: 0 },
 		name: { word: 3, width: 1, forms: 1, built: 3 },
 		constraint: { word: 4, width: 1, forms: 1, built: 4 },
-		default: { word: 5, width: 1, forms: 1, built: 5 }
+		value: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	DefaultTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	ConstraintNode: {

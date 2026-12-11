@@ -21,6 +21,7 @@
 (abstract_class_declaration (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
 (abstract_class_declaration (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (abstract_class_declaration (class_heritage (implements_clause type: (_) @implements)))
+(interface_declaration) @declaration.type.interface
 (interface_declaration (extends_type_clause type: (_) @extends)? body: (interface_body opening: "{" (object_type_content (_) @members)? closing: "}")) @declaration.type.interface
 (enum_declaration) @declaration.type.enum
 (enum_assignment) @declaration.member.enum_member
@@ -149,10 +150,12 @@
 (setter_parameter (accessibility_modifier "private")) @declaration.parameter.private
 (setter_parameter (accessibility_modifier "protected")) @declaration.parameter.protected
 (setter_parameter (accessibility_modifier "public")) @declaration.parameter.public
-(type_parameter value: (_)? @default) @declaration.type_parameter
+(type_parameter) @declaration.type_parameter
+(type_parameter value: (default_type (_) @default))
 (type_parameter constraint: (constraint type: (_) @bounds))
-(ambient_declaration) @declaration.ambient
-(ambient_declaration (_) @body)
+(ambient_declaration "declare" @ambient (_) @element)
+(ambient_declaration_global) @declaration.module.global
+(ambient_declaration_global body: (statement_block statements: (_) @statements))
 (ambient_declaration_module) @declaration.module_property
 (internal_module) @declaration.module
 (internal_module body: (statement_block statements: (_) @statements))
@@ -254,11 +257,13 @@
 (import_statement import_attribute: (_) @attributes)
 (import_statement module_specifier: (import_statement_clause_from source: (_) @source))
 (import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
+(import_statement module_specifier: (import_require_clause name: (_) @name source: (_) @source)) @statement.import.alias
+(import_statement module_specifier: (string) @source)
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
 (export_statement_default_from (export_statement_default_from_star_from)) @statement.export.all
 (export_statement_default_declaration (_declaration_without_using) @declaration)
-(export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_without_using) @declaration))
+(export_statement_default_declaration (export_statement_default_declaration_default_kw (_default_declaration) @declaration))
 (export_statement_default_declaration (export_statement_default_declaration_default_kw (export_statement_default_declaration_default_kw_value value: (_) @value)))
 (export_statement_equals_export expression: (_) @value)
 (export_statement_default_from type: _ @typeOnly)
@@ -301,13 +306,13 @@
 (import_clause [(namespace_import) (named_imports)] @specifiers)
 (import_clause (import_clause_default_import (identifier) @default))
 (import_clause (import_clause_default_import (import_clause_group (_) @specifiers)))
-(import_require_clause) @clause.import.require
 (namespace_import) @clause.import.namespace
 (import_specifier) @clause.import.specifier
 (import_specifier_name type_keyword: "type" @typeOnly)
 (import_specifier_as type_keyword: "type" @typeOnly)
 (import_attribute) @clause.import.attribute
 (import_attribute "assert") @clause.import.attribute.legacy
+(import_attribute object: (object (_) @elements))
 (import_alias) @statement.import.alias
 (namespace_export) @clause.export.namespace
 (namespace_export (_) @name)
@@ -316,7 +321,6 @@
 (mapped_type_clause) @clause.mapped_type
 ; type annotations are transparent wrappers: the annotated member takes the type
 ((constraint ["extends" ":"] @dropped) (#set! reason "the owning grammar rule determines the bounds introducer"))
-(default_type) @clause.default
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────
 ; none: every TypeScript argument is an expression or a spread element
@@ -496,7 +500,11 @@
 (parenthesized_type) @type.parenthesized
 (template_literal_type) @type.template
 (index_type_query) @type.operator.keyof
-(asserts) @type.predicate.asserts
+(asserts) @type.predicate
+(asserts "asserts" @asserts)
+(asserts (type_predicate name: (_) @name))
+(asserts (type_predicate type: (_) @type))
+(asserts [(identifier) (this)] @name)
 
 ; ── literal ────────────────────────────────────────────────────────────────────
 (string) @literal.string

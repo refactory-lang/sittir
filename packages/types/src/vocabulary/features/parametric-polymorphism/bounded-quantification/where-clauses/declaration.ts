@@ -11,11 +11,6 @@ export namespace Declaration {
 	export interface Extension<G extends GrammarMap, K extends Under<'declaration.extension'> = 'declaration.extension'> {
 		readonly whereClause?: Slot<G, K, 'whereClause', V.Clause.Where<G>>;
 	}
-	export namespace Extension {
-		export interface Conformance<G extends GrammarMap, K extends Under<'declaration.extension.conformance'> = 'declaration.extension.conformance'> {
-			readonly whereClause?: Slot<G, K, 'whereClause', V.Clause.Where<G>>;
-		}
-	}
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
 		readonly whereClause?: Slot<G, K, 'whereClause', V.Clause.Where<G>>;
 		// r only

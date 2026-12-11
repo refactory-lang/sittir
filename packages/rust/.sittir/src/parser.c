@@ -4380,7 +4380,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
   [188] =
     {field_parameters, 2},
   [189] =
-    {field_trait, 2},
+    {field_alias, 2},
     {field_type, 0},
   [191] =
     {field_parameters, 2},

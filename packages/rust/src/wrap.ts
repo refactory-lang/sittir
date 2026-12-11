@@ -4704,7 +4704,7 @@ export function wrapQualifiedType(data: T.QualifiedType, tree: TreeHandle): T.Qu
 		$type: TSKindId.QualifiedType as const,
 		$with: undefined as unknown as object,
 		type: O.objectQualifiedType$type,
-		trait: O.objectQualifiedType$trait,
+		alias: O.objectQualifiedType$alias,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4721,7 +4721,7 @@ export function wrapQualifiedType(data: T.QualifiedType, tree: TreeHandle): T.Qu
 		[WITH]: wrapQualifiedType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: O.objectQualifiedType$with$type, trait: O.objectQualifiedType$with$trait, [RECEIVER]: node };
+	node.$with = { type: O.objectQualifiedType$with$type, alias: O.objectQualifiedType$with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedType.Parsed;
 }
@@ -4736,10 +4736,10 @@ function wrapQualifiedType$with(node: Held, setter: string, args: readonly unkno
 					wrapQualifiedType({ ...$edited(data), _type: admitSlot(handle, TSKindId.QualifiedType, 'type', v) }, tree)
 				)
 			);
-		case 'trait':
-			return applySetter(args, (v: NonNullable<T.QualifiedType['_trait']>) =>
+		case 'alias':
+			return applySetter(args, (v: NonNullable<T.QualifiedType['_alias']>) =>
 				rebuilt(node, handle, () =>
-					wrapQualifiedType({ ...$edited(data), _trait: admitSlot(handle, TSKindId.QualifiedType, 'trait', v) }, tree)
+					wrapQualifiedType({ ...$edited(data), _alias: admitSlot(handle, TSKindId.QualifiedType, 'alias', v) }, tree)
 				)
 			);
 	}
@@ -21595,7 +21595,7 @@ function viewBracketedType(data: RecordPosition, tree: TreeHandle): T.BracketedT
 function viewQualifiedType$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2, 1, 3, 2);
 }
-function viewQualifiedType$trait(this: RecordHandle) {
+function viewQualifiedType$alias(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3, 1, 3, 3);
 }
 function viewQualifiedType(data: RecordPosition, tree: TreeHandle): T.QualifiedType.Parsed {
@@ -21607,7 +21607,7 @@ function viewQualifiedType(data: RecordPosition, tree: TreeHandle): T.QualifiedT
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		type: viewQualifiedType$type,
-		trait: viewQualifiedType$trait,
+		alias: viewQualifiedType$alias,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -21619,7 +21619,7 @@ function viewQualifiedType(data: RecordPosition, tree: TreeHandle): T.QualifiedT
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, trait: $with$trait, [RECEIVER]: node };
+	node.$with = { type: $with$type, alias: $with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedType.Parsed;
 }

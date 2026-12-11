@@ -5846,7 +5846,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "trait"
+			"name": "alias"
 		},
 		{
 			"kind": "seam",

@@ -9066,9 +9066,9 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "declaration",
+              "name": "_declaration_without_ambient",
               "annotations": {
-                "variant": "declaration",
+                "variant": "declaration_without_ambient",
                 "variantOf": "ambient_declaration",
                 "definedBy": "enrich"
               }
@@ -10038,8 +10038,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "asserts"
+          "type": "FIELD",
+          "name": "asserts",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_kw_asserts"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         },
         {
           "type": "CHOICE",
@@ -11804,7 +11811,7 @@
         },
         {
           "type": "FIELD",
-          "name": "default",
+          "name": "value",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -11816,9 +11823,6 @@
                 "type": "BLANK"
               }
             ]
-          },
-          "annotations": {
-            "fieldSource": "override"
           }
         }
       ]
@@ -16721,9 +16725,9 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_declaration_without_using",
+              "name": "_default_declaration",
               "annotations": {
-                "variant": "declaration_without_using",
+                "variant": "default_declaration",
                 "variantOf": "export_statement_default_declaration_default_kw",
                 "definedBy": "enrich"
               }
@@ -17786,6 +17790,210 @@
           "name": "ambient_declaration",
           "annotations": {
             "variant": "ambient",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        }
+      ]
+    },
+    "_declaration_without_ambient": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "function_declaration",
+              "annotations": {
+                "variant": "function",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "generator_function_declaration",
+              "annotations": {
+                "variant": "generator_function",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "class_declaration",
+              "annotations": {
+                "variant": "class",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "lexical_declaration",
+              "annotations": {
+                "variant": "lexical",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "variable_declaration",
+              "annotations": {
+                "variant": "variable",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "using_declaration",
+              "annotations": {
+                "variant": "using",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "function_signature",
+          "annotations": {
+            "variant": "function_signature",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "abstract_class_declaration",
+          "annotations": {
+            "variant": "abstract_class",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "module",
+          "annotations": {
+            "variant": "module",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "PREC",
+          "value": "declaration",
+          "content": {
+            "type": "SYMBOL",
+            "name": "internal_module",
+            "annotations": {
+              "variant": "internal_module",
+              "variantOf": "declaration",
+              "definedBy": "enrich"
+            }
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type_alias_declaration",
+          "annotations": {
+            "variant": "type_alias",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "enum_declaration",
+          "annotations": {
+            "variant": "enum",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "interface_declaration",
+          "annotations": {
+            "variant": "interface",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "import_alias",
+          "annotations": {
+            "variant": "import_alias",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        }
+      ]
+    },
+    "_default_declaration": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "function_declaration",
+              "annotations": {
+                "variant": "function",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "generator_function_declaration",
+              "annotations": {
+                "variant": "generator_function",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "class_declaration",
+              "annotations": {
+                "variant": "class",
+                "variantOf": "declaration",
+                "definedBy": "enrich"
+              }
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "function_signature",
+          "annotations": {
+            "variant": "function_signature",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "abstract_class_declaration",
+          "annotations": {
+            "variant": "abstract_class",
+            "variantOf": "declaration",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "interface_declaration",
+          "annotations": {
+            "variant": "interface",
             "variantOf": "declaration",
             "definedBy": "enrich"
           }
@@ -20070,6 +20278,10 @@
       "type": "STRING",
       "value": "*"
     },
+    "_kw_asserts": {
+      "type": "STRING",
+      "value": "asserts"
+    },
     "_kw_definite": {
       "type": "STRING",
       "value": "!"
@@ -22239,6 +22451,7 @@
     "_kw_type_keyword",
     "_kw_type",
     "_kw_disposable",
+    "_kw_asserts",
     "_kw_optional_chain",
     "_kw_generator",
     "_kw_definite"
@@ -22277,6 +22490,8 @@
     "_case_clause_statement",
     "_case_clause_declaration",
     "_declaration_without_using",
+    "_declaration_without_ambient",
+    "_default_declaration",
     "_single_statement",
     "_if_consequence",
     "_single_statement_declaration",

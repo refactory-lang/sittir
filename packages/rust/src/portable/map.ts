@@ -2630,163 +2630,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'scope' | 'type'>;
 		};
 		readonly 'declaration.extension': {
-			readonly members:
-				| V.Read<RustMap, 'attribute'>
-				| V.Read<RustMap, 'declaration.constant'>
-				| V.Read<RustMap, 'declaration.constant.private'>
-				| V.Read<RustMap, 'declaration.constant.public'>
-				| V.Read<RustMap, 'declaration.constant.public.internal'>
-				| V.Read<RustMap, 'declaration.constant.public.parent'>
-				| V.Read<RustMap, 'declaration.constant.public.restricted'>
-				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
-				| V.Read<RustMap, 'declaration.function.signature'>
-				| V.Read<RustMap, 'declaration.function.signature.private'>
-				| V.Read<RustMap, 'declaration.function.signature.public'>
-				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
-				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
-				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
-				| V.Read<RustMap, 'declaration.macro.brace'>
-				| V.Read<RustMap, 'declaration.macro.bracket'>
-				| V.Read<RustMap, 'declaration.macro.paren'>
-				| V.Read<RustMap, 'declaration.member.method'>
-				| V.Read<RustMap, 'declaration.member.method.private'>
-				| V.Read<RustMap, 'declaration.member.method.public'>
-				| V.Read<RustMap, 'declaration.member.method.public.internal'>
-				| V.Read<RustMap, 'declaration.member.method.public.parent'>
-				| V.Read<RustMap, 'declaration.member.method.public.restricted'>
-				| V.Read<RustMap, 'declaration.module'>
-				| V.Read<RustMap, 'declaration.module.foreign'>
-				| V.Read<RustMap, 'declaration.module.private'>
-				| V.Read<RustMap, 'declaration.module.public'>
-				| V.Read<RustMap, 'declaration.module.public.internal'>
-				| V.Read<RustMap, 'declaration.module.public.parent'>
-				| V.Read<RustMap, 'declaration.module.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.enum'>
-				| V.Read<RustMap, 'declaration.type.enum.private'>
-				| V.Read<RustMap, 'declaration.type.enum.public'>
-				| V.Read<RustMap, 'declaration.type.enum.public.internal'>
-				| V.Read<RustMap, 'declaration.type.enum.public.parent'>
-				| V.Read<RustMap, 'declaration.type.enum.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.interface.trait'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.private'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.internal'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.parent'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct'>
-				| V.Read<RustMap, 'declaration.type.struct.private'>
-				| V.Read<RustMap, 'declaration.type.struct.public'>
-				| V.Read<RustMap, 'declaration.type.struct.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.private'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct.unit'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.private'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.parent'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.union'>
-				| V.Read<RustMap, 'declaration.type.union.private'>
-				| V.Read<RustMap, 'declaration.type.union.public'>
-				| V.Read<RustMap, 'declaration.type.union.public.internal'>
-				| V.Read<RustMap, 'declaration.type.union.public.parent'>
-				| V.Read<RustMap, 'declaration.type.union.public.restricted'>
-				| V.Read<RustMap, 'declaration.variable'>
-				| V.Read<RustMap, 'declaration.variable.private'>
-				| V.Read<RustMap, 'declaration.variable.public'>
-				| V.Read<RustMap, 'declaration.variable.public.internal'>
-				| V.Read<RustMap, 'declaration.variable.public.parent'>
-				| V.Read<RustMap, 'declaration.variable.public.restricted'>
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
-				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
-				| V.Read<RustMap, 'statement.import.private'>
-				| V.Read<RustMap, 'statement.import.public'>
-				| V.Read<RustMap, 'statement.import.public.internal'>
-				| V.Read<RustMap, 'statement.import.public.parent'>
-				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| ';'
-				| T.ConstItem.Parsed
-				| T.LetDeclaration.Parsed
-				| T.MethodDeclaration.Parsed
-				| T.StaticItem.Parsed;
-			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.function'>
-				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.pointer'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| V.Read<RustMap, 'type.reference'>
-				| V.Read<RustMap, 'type.tuple'>
-				| V.Text<RustMap, 'type.unit'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize'
-				| V.Unmapped<'rust:macro_type'>
-				| T.ArrayType.Parsed;
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>
-				| T.ConstParameter.Parsed;
-			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'members' | 'type'>;
-		};
-		readonly 'declaration.extension.conformance': {
 			readonly implements:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -2801,7 +2644,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function.signature'>
 				| V.Read<RustMap, 'declaration.function.signature.private'>
 				| V.Read<RustMap, 'declaration.function.signature.public'>
@@ -3063,7 +2905,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -3534,7 +3375,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -4005,7 +3845,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -4476,7 +4315,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -4947,7 +4785,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -5425,7 +5262,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -9521,7 +9357,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -9992,7 +9827,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -10463,7 +10297,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -10934,7 +10767,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -11405,7 +11237,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -11883,7 +11714,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -12953,7 +12783,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -13057,7 +12886,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -13160,7 +12988,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -13263,7 +13090,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -13366,7 +13192,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -13469,7 +13294,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -13579,7 +13403,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -14148,7 +13971,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -14309,7 +14131,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -14470,7 +14291,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -14631,7 +14451,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -14792,7 +14611,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -14953,7 +14771,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -29748,7 +29565,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -32635,7 +32451,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -32872,9 +32687,9 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.bracketed'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.generic.turbofish'>
+				| V.Read<RustMap, 'type.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -32900,8 +32715,8 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'identifier'>
 								| V.Text<RustMap, 'identifier'>
 								| V.Read<RustMap, 'identifier.qualified'>
-								| V.Read<RustMap, 'type.bracketed'>
 								| V.Read<RustMap, 'type.generic.turbofish'>
+								| V.Read<RustMap, 'type.qualified'>
 								| 'crate'
 								| 'super';
 						}
@@ -32914,9 +32729,9 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'identifier'>
 								| V.Text<RustMap, 'identifier'>
 								| V.Read<RustMap, 'identifier.qualified'>
-								| V.Read<RustMap, 'type.bracketed'>
 								| V.Read<RustMap, 'type.generic'>
 								| V.Read<RustMap, 'type.generic.turbofish'>
+								| V.Read<RustMap, 'type.qualified'>
 								| 'crate'
 								| 'super';
 						}
@@ -33903,7 +33718,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -34263,7 +34077,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -34623,7 +34436,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -34983,7 +34795,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -35343,7 +35154,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -35703,7 +35513,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -36340,7 +36149,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -36835,7 +36643,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -37325,7 +37132,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -37879,7 +37685,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
 				| V.Read<RustMap, 'declaration.function'>
 				| V.Read<RustMap, 'declaration.function.private'>
 				| V.Read<RustMap, 'declaration.function.public'>
@@ -38796,58 +38601,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ArrayType.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
-		readonly 'type.bracketed': {
-			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.function'>
-				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.pointer'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| V.Read<RustMap, 'type.qualified'>
-				| V.Read<RustMap, 'type.reference'>
-				| V.Read<RustMap, 'type.tuple'>
-				| V.Text<RustMap, 'type.unit'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize'
-				| V.Unmapped<'rust:macro_type'>
-				| T.ArrayType.Parsed;
-			readonly $forms: V.Form<'type'>;
-		};
 		readonly 'type.dynamic': {
 			readonly trait:
 				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
@@ -39173,7 +38926,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| V.Unmapped<'rust:macro_type'>
 				| T.ArrayType.Parsed;
-			readonly $forms: V.Form<'trait' | 'type'>;
+			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.reference': {
 			readonly lifetime: V.Read<RustMap, 'identifier.lifetime'>;
@@ -39332,7 +39085,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.constant.public.parent': TSKindId.ConstItem;
 			readonly 'declaration.constant.public.restricted': TSKindId.ConstItem;
 			readonly 'declaration.extension': TSKindId.ImplItemBody | TSKindId.ImplItemSemi;
-			readonly 'declaration.extension.conformance': TSKindId.ImplItemBody;
 			readonly 'declaration.function': TSKindId.FunctionItem;
 			readonly 'declaration.function.private': TSKindId.FunctionItem;
 			readonly 'declaration.function.public': TSKindId.FunctionItem;
@@ -39637,7 +39389,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.abstract': TSKindId.AbstractType;
 			readonly 'type.array': TSKindId.ArrayType;
 			readonly 'type.bounded': TSKindId.BoundedType;
-			readonly 'type.bracketed': TSKindId.BracketedType;
 			readonly 'type.dynamic': TSKindId.DynamicType;
 			readonly 'type.function': TSKindId.FunctionTypeFnForm | TSKindId.FunctionTypeTraitForm;
 			readonly 'type.generic': TSKindId.GenericType;
@@ -39655,7 +39406,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.primitive.integral.size': TSKindId.IsizeKeyword | TSKindId.UsizeKeyword;
 			readonly 'type.primitive.never': TSKindId.NeverType;
 			readonly 'type.primitive.string': TSKindId.StrKeyword;
-			readonly 'type.qualified': TSKindId.QualifiedType;
+			readonly 'type.qualified': TSKindId.BracketedType;
 			readonly 'type.reference': TSKindId.ReferenceType;
 			readonly 'type.tuple': TSKindId.TupleType;
 			readonly 'type.unit': TSKindId.UnitType;
@@ -39693,7 +39444,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant.public.parent': never;
 		readonly 'declaration.constant.public.restricted': never;
 		readonly 'declaration.extension': 'unsafe';
-		readonly 'declaration.extension.conformance': 'unsafe';
 		readonly 'declaration.function': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.private': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.public': 'async' | 'const' | 'default' | 'unsafe';
@@ -39964,7 +39714,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.abstract': never;
 		readonly 'type.array': never;
 		readonly 'type.bounded': never;
-		readonly 'type.bracketed': never;
 		readonly 'type.dynamic': never;
 		readonly 'type.function': 'unsafe';
 		readonly 'type.generic': never;
@@ -40003,7 +39752,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'clause.where': { readonly wherePredicates: 'clause.where.predicate' };
 		readonly 'declaration.constant.public.restricted': { readonly scope: 'identifier.qualified' };
 		readonly 'declaration.extension': { readonly whereClause: 'clause.where' };
-		readonly 'declaration.extension.conformance': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.function': {
 			readonly extern: 'modifier.extern';
 			readonly receiver: 'declaration.parameter.receiver';
@@ -40515,14 +40263,6 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.extension': {
-			readonly type: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.extension.conformance': {
 			readonly implements: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
@@ -42813,14 +42553,6 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
 			};
 		};
-		readonly 'type.bracketed': {
-			readonly type: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
 		readonly 'type.dynamic': {
 			readonly trait: {
 				readonly 'identifier.qualified':
@@ -44389,134 +44121,6 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.extension': {
-			readonly members: {
-				readonly 'declaration.constant': 'constant';
-				readonly 'declaration.constant.private': 'constant.private';
-				readonly 'declaration.constant.public': 'constant.public';
-				readonly 'declaration.constant.public.internal': 'constant.public.internal';
-				readonly 'declaration.constant.public.parent': 'constant.public.parent';
-				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
-				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.private': 'signature.private';
-				readonly 'declaration.function.signature.public': 'signature.public';
-				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
-				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
-				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
-				readonly 'declaration.macro.brace': 'brace';
-				readonly 'declaration.macro.bracket': 'bracket';
-				readonly 'declaration.macro.paren': 'paren';
-				readonly 'declaration.member.method': 'method';
-				readonly 'declaration.member.method.private': 'method.private';
-				readonly 'declaration.member.method.public': 'method.public';
-				readonly 'declaration.member.method.public.internal': 'method.public.internal';
-				readonly 'declaration.member.method.public.parent': 'method.public.parent';
-				readonly 'declaration.member.method.public.restricted': 'method.public.restricted';
-				readonly 'declaration.module': 'module';
-				readonly 'declaration.module.foreign': 'foreign';
-				readonly 'declaration.module.private': 'module.private';
-				readonly 'declaration.module.public': 'module.public';
-				readonly 'declaration.module.public.internal': 'module.public.internal';
-				readonly 'declaration.module.public.parent': 'module.public.parent';
-				readonly 'declaration.module.public.restricted': 'module.public.restricted';
-				readonly 'declaration.type.enum': 'enum';
-				readonly 'declaration.type.enum.private': 'enum.private';
-				readonly 'declaration.type.enum.public': 'enum.public';
-				readonly 'declaration.type.enum.public.internal': 'enum.public.internal';
-				readonly 'declaration.type.enum.public.parent': 'enum.public.parent';
-				readonly 'declaration.type.enum.public.restricted': 'enum.public.restricted';
-				readonly 'declaration.type.interface.trait': 'trait';
-				readonly 'declaration.type.interface.trait.private': 'trait.private';
-				readonly 'declaration.type.interface.trait.public': 'trait.public';
-				readonly 'declaration.type.interface.trait.public.internal': 'trait.public.internal';
-				readonly 'declaration.type.interface.trait.public.parent': 'trait.public.parent';
-				readonly 'declaration.type.interface.trait.public.restricted': 'trait.public.restricted';
-				readonly 'declaration.type.struct': 'struct';
-				readonly 'declaration.type.struct.private': 'struct.private';
-				readonly 'declaration.type.struct.public': 'struct.public';
-				readonly 'declaration.type.struct.public.internal': 'struct.public.internal';
-				readonly 'declaration.type.struct.public.parent': 'struct.public.parent';
-				readonly 'declaration.type.struct.public.restricted': 'struct.public.restricted';
-				readonly 'declaration.type.struct.tuple': 'tuple';
-				readonly 'declaration.type.struct.tuple.private': 'tuple.private';
-				readonly 'declaration.type.struct.tuple.public': 'tuple.public';
-				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
-				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
-				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'unit';
-				readonly 'declaration.type.struct.unit.private': 'unit.private';
-				readonly 'declaration.type.struct.unit.public': 'unit.public';
-				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
-				readonly 'declaration.type.struct.unit.public.parent': 'unit.public.parent';
-				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.parent': 'type_alias.public.parent';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
-				readonly 'declaration.type.union': 'union';
-				readonly 'declaration.type.union.private': 'union.private';
-				readonly 'declaration.type.union.public': 'union.public';
-				readonly 'declaration.type.union.public.internal': 'union.public.internal';
-				readonly 'declaration.type.union.public.parent': 'union.public.parent';
-				readonly 'declaration.type.union.public.restricted': 'union.public.restricted';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.private': 'variable.private';
-				readonly 'declaration.variable.public': 'variable.public';
-				readonly 'declaration.variable.public.internal': 'variable.public.internal';
-				readonly 'declaration.variable.public.parent': 'variable.public.parent';
-				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
-				readonly 'expression.call.macro': 'macro';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
-				readonly 'statement.import.private': 'import.private';
-				readonly 'statement.import.public': 'import.public';
-				readonly 'statement.import.public.internal': 'import.public.internal';
-				readonly 'statement.import.public.parent': 'import.public.parent';
-				readonly 'statement.import.public.restricted': 'import.public.restricted';
-			};
-			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.reference': 'reference';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.unit': 'unit';
-			};
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
-		};
-		readonly 'declaration.extension.conformance': {
 			readonly implements: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic': 'generic' };
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -44526,7 +44130,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.function.signature.private': 'signature.private';
 				readonly 'declaration.function.signature.public': 'signature.public';
@@ -44709,7 +44312,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -45030,7 +44632,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -45351,7 +44952,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -45672,7 +45272,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -45993,7 +45592,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -46315,7 +45913,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -48873,7 +48470,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -49194,7 +48790,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -49515,7 +49110,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -49836,7 +49430,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -50157,7 +49750,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -50479,7 +50071,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -51118,7 +50709,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -51215,7 +50805,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -51312,7 +50901,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -51409,7 +50997,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -51506,7 +51093,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -51603,7 +51189,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -51701,7 +51286,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -52113,7 +51697,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -52243,7 +51826,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -52373,7 +51955,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -52503,7 +52084,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -52633,7 +52213,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -52763,7 +52342,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -61356,7 +60934,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -63247,7 +62824,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -63416,12 +62992,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'identifier.qualified': {
-			readonly qualifier: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.bracketed': 'bracketed';
-				readonly 'type.generic': 'generic';
-				readonly 'type.generic.turbofish': 'turbofish';
-			};
+			readonly qualifier: { readonly 'type.generic': 'generic'; readonly 'type.generic.turbofish': 'turbofish' };
 		};
 		readonly 'literal.number.negative': {
 			readonly value: {
@@ -63893,7 +63464,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -64154,7 +63724,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -64415,7 +63984,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -64676,7 +64244,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -64937,7 +64504,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -65198,7 +64764,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -65632,7 +65197,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -65951,7 +65515,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -66296,7 +65859,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -66676,7 +66238,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.private': 'function.private';
 				readonly 'declaration.function.public': 'function.public';
@@ -67261,33 +66822,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.use': 'use';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.reference': 'reference';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.unit': 'unit';
-			};
-		};
-		readonly 'type.bracketed': {
-			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
 				readonly 'type.bounded': 'bounded';

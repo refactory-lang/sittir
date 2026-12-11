@@ -8023,20 +8023,20 @@ function withBracketedType(node: object, setter: string, args: readonly unknown[
 
 export function buildQualifiedType<
 	TypeSlot extends T.QualifiedType.Config['type'],
-	TraitSlot extends T.QualifiedType.Config['trait']
->(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; trait: TraitSlot }>): T.QualifiedType.Bound;
+	AliasSlot extends T.QualifiedType.Config['alias']
+>(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; alias: AliasSlot }>): T.QualifiedType.Bound;
 export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
 	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
+	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, trait: _trait });
+	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _trait });
+	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.QualifiedType as const);
 		storeCell(arena, record, 2, _type);
-		storeCell(arena, record, 3, _trait);
+		storeCell(arena, record, 3, _alias);
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
@@ -8045,28 +8045,28 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 function buildQualifiedType$patch(source: object, config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
 	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
+	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, trait: _trait });
+	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _trait });
+	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.QualifiedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
 }
 function buildQualifiedType$set(
 	source: object,
-	...[slot, input]: ['type', Partial<T.QualifiedType.Config>] | ['trait', Partial<T.QualifiedType.Config>]
+	...[slot, input]: ['type', Partial<T.QualifiedType.Config>] | ['alias', Partial<T.QualifiedType.Config>]
 ): T.QualifiedType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'type':
-			case 'trait':
+			case 'alias':
 				return buildQualifiedType$patch(source, { ...(inputs.config as T.QualifiedType.Config), ...input });
 		}
 	}
@@ -8083,16 +8083,16 @@ function buildQualifiedType$set(
 				_type
 			) as unknown as T.QualifiedType.Bound;
 		}
-		case 'trait': {
+		case 'alias': {
 			const config = input;
-			const _trait = kindIdStorage<NonNullable<T.QualifiedType['_trait']>>(config.trait);
+			const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
 			return setSlot(
 				source,
 				TSKindId.QualifiedType as const,
 				'qualified_type',
 				1,
-				'trait',
-				_trait
+				'alias',
+				_alias
 			) as unknown as T.QualifiedType.Bound;
 		}
 	}
@@ -8104,9 +8104,9 @@ function withQualifiedType(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['type']>) =>
 				rebuilt(node, handle, () => buildQualifiedType$set(node, 'type', { type: value }))
 			);
-		case 'trait':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['trait']>) =>
-				rebuilt(node, handle, () => buildQualifiedType$set(node, 'trait', { trait: value }))
+		case 'alias':
+			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['alias']>) =>
+				rebuilt(node, handle, () => buildQualifiedType$set(node, 'alias', { alias: value }))
 			);
 	}
 	throw new Error(`qualified_type has no $with.${setter}`);
@@ -31327,7 +31327,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		237: [[2, 2, 1, 3, 0, '_type']],
 		238: [
 			[2, 2, 1, 3, 0, '_type'],
-			[3, 3, 1, 3, 0, '_trait']
+			[3, 3, 1, 3, 0, '_alias']
 		],
 		239: [[2, 2, 1, 1, 0, '_name']],
 		240: [

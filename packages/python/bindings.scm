@@ -33,9 +33,9 @@
 ((method_declaration name: (identifier) @name) @declaration.member.method.special (#match? @name "^__.*__$"))
 ((method_declaration name: (identifier) @name) @declaration.member.method.privateName (#match? @name "^__(?<name>.*[^_]_?)$"))
 (decorated_definition (decorator)* @decorators definition: (_) @element)
-(typed_parameter) @declaration.parameter.typed
-(default_parameter value: (_)? @default) @declaration.parameter.defaulted
-(typed_default_parameter value: (_)? @default) @declaration.parameter.typed_default
+(typed_parameter) @declaration.parameter
+(default_parameter value: (_)? @default) @declaration.parameter
+(typed_default_parameter value: (_)? @default) @declaration.parameter
 (type_param_type_var) @declaration.type_parameter
 (type_param_type_var (type) @bounds)
 (type_param_type_var_tuple) @declaration.type_parameter.variadic

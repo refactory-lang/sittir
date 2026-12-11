@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "558be160671e0149dad7905daa10249029764697ad58f42c5ed9d97e62ff2605",
-		"wasm": "96d8d817d58e116986da6d05cd1e2cf16c963de364b4a3ab062ce903eabdd1a3"
+		"source": "3726a30721ffe3ab2c93f8fdd9f3148c270382c4fddb32e1083f4a53eecb475a",
+		"wasm": "79e7b631fc918e37b7b691f7270ceb20bc367491efae8a1fa216eb40897b0945"
 	},
-	"inputs": "2d7815cb4962a7c6faaef002d1ed70038b806e5a81469c988e4b922aaa415727",
+	"inputs": "56876fb30e606d64f466c1a6ddc543cf313c2fbf566768d4afc853c742d99940",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -26,7 +26,7 @@
 		{"seam":"_parameter_name_set_accessor_signature:members.4","next":"proven"},
 		{"seam":"_parameter_name_set_accessor_signature:members.4/members.0","next":"proven"},
 		{"seam":"_type_query_instantiation_expression:members.1","next":"proven"},
-		{"seam":"abstract_class_declaration:members.6","next":"unproven"},
+		{"seam":"abstract_class_declaration:members.6","next":"proven"},
 		{"seam":"adding_type_annotation:members.1","next":"proven"},
 		{"seam":"ambient_declaration_module:members.4","next":"proven"},
 		{"seam":"arguments:members.1","next":"proven"},
@@ -108,8 +108,8 @@
 		{"seam":"binary_expression_in:members.2","next":"proven"},
 		{"seam":"call_expression_call:members.1","next":"proven"},
 		{"seam":"call_expression_call:members.1/members.0","next":"proven"},
-		{"seam":"class:members.5","next":"unproven"},
-		{"seam":"class_declaration:members.5","next":"unproven"},
+		{"seam":"class:members.5","next":"proven"},
+		{"seam":"class_declaration:members.5","next":"proven"},
 		{"seam":"computed_property_name:members.1","next":"proven"},
 		{"seam":"conditional_type:members.2","next":"proven"},
 		{"seam":"conditional_type:members.3","next":"proven"},
@@ -317,7 +317,6 @@
 		"export_statement",
 		"export_statement_default",
 		"export_statement_default_declaration",
-		"export_statement_default_declaration_default_kw",
 		"expression",
 		"extends_clause",
 		"extends_clause_single",
@@ -408,7 +407,7 @@
 		"|"
 	],
 	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,37,39,40,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,133,135,145,147,150,151,152,153,507,508,509,510],"reasons":["the tight text does not parse as built"]}
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,38,39,40,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,128,143,147,148,150,151,152,153,507,508,509,510],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

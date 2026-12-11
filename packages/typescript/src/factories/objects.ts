@@ -8596,10 +8596,12 @@ export function objectImplementsClause$with$types(this: WithMembers, ...args: un
 }
 
 export function buildAmbientDeclaration<
-	V extends Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	V extends Admit<
+		Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+	>
 >(value: V & RefuseUndeclared<V>): T.AmbientDeclaration.Bound;
 export function buildAmbientDeclaration(
-	value: Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
 ): T.AmbientDeclaration.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -8632,8 +8634,11 @@ function buildAmbientDeclaration$with(node: Held, setter: string, args: readonly
 		case 'content':
 			return applySetter(
 				args,
-				(value: Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>) =>
-					rebuilt(node, handle, () => buildAmbientDeclaration(value))
+				(
+					value: Admit<
+						Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+					>
+				) => rebuilt(node, handle, () => buildAmbientDeclaration(value))
 			);
 	}
 	throw new Error(`ambient_declaration has no $with.${setter}`);
@@ -10805,29 +10810,14 @@ function buildAssertsAnnotation$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'asserts':
-			return hoistedWith(
-				node,
-				'asserts',
-				'_asserts',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.Asserts>>) =>
-						rebuilt(node, handle, () => _buildAssertsAnnotation(value))
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildAsserts(v), TSKindId.Asserts)),
-				TSKindId.Asserts
+			return applySetter(args, (value: Admit<T.Asserts>) =>
+				rebuilt(node, handle, () => _buildAssertsAnnotation(value))
 			);
 	}
 	throw new Error(`asserts_annotation has no $with.${setter}`);
 }
-const objectAssertsAnnotation$asserts$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectAssertsAnnotation$asserts(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_asserts'), objectAssertsAnnotation$asserts$hops, false);
+	return objectSlot(this, '_asserts');
 }
 export function objectAssertsAnnotation$with$asserts(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'asserts', args);
@@ -13617,31 +13607,31 @@ export function objectTypeParameters$with$elements(this: WithMembers, ...args: u
 export function buildTypeParameter<
 	NameSlot extends T.TypeParameter.Config['name'],
 	ConstraintSlot extends T.TypeParameter.Config['constraint'],
-	DefaultSlot extends T.TypeParameter.Config['default']
+	ValueSlot extends T.TypeParameter.Config['value']
 >(
-	config: RefusingConfig<T.TypeParameter.Config, { name: NameSlot; constraint: ConstraintSlot; default: DefaultSlot }>
+	config: RefusingConfig<T.TypeParameter.Config, { name: NameSlot; constraint: ConstraintSlot; value: ValueSlot }>
 ): T.TypeParameter.Bound;
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [config]);
 	const _const = strictBooleanStorage(config.const);
 	const _name = rejectReservedText(config.name, 'TypeParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _constraint = config.constraint;
-	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+	const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, default: _default });
+		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, value: _value });
 	const node = {
 		$type: TSKindId.TypeParameter as const,
 		_const,
 		_name,
 		_constraint,
-		_default,
+		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		const: objectTypeParameter$const,
 		name: objectTypeParameter$name,
 		constraint: objectTypeParameter$constraint,
-		default: objectTypeParameter$default,
+		value: objectTypeParameter$value,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13658,7 +13648,7 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 		const: objectTypeParameter$with$const,
 		name: objectTypeParameter$with$name,
 		constraint: objectTypeParameter$with$constraint,
-		default: objectTypeParameter$with$default,
+		value: objectTypeParameter$with$value,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -13681,19 +13671,19 @@ function buildTypeParameter$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<T.Constraint>) =>
 				rebuilt(node, handle, () => buildTypeParameter({ ...config, constraint: value }))
 			);
-		case 'default':
+		case 'value':
 			return hoistedWith(
 				node,
-				'default',
-				'_default',
+				'value',
+				'_value',
 				'type',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['default']>) =>
-						rebuilt(node, handle, () => buildTypeParameter({ ...config, default: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['value']>) =>
+						rebuilt(node, handle, () => buildTypeParameter({ ...config, value: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -13712,9 +13702,9 @@ export function objectTypeParameter$name(this: Held & Readonly<Record<string, un
 export function objectTypeParameter$constraint(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_constraint');
 }
-const objectTypeParameter$default$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
-export function objectTypeParameter$default(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_default'), objectTypeParameter$default$hops, false);
+const objectTypeParameter$value$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
+export function objectTypeParameter$value(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_value'), objectTypeParameter$value$hops, false);
 }
 export function objectTypeParameter$with$const(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'const', args);
@@ -13725,8 +13715,8 @@ export function objectTypeParameter$with$name(this: WithMembers, ...args: unknow
 export function objectTypeParameter$with$constraint(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'constraint', args);
 }
-export function objectTypeParameter$with$default(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'default', args);
+export function objectTypeParameter$with$value(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'value', args);
 }
 
 export function buildDefaultType<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.DefaultType.Bound;
@@ -15288,7 +15278,7 @@ const buildTypeParametersElements$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
+		{ accessor: 'value', storage: '_value', many: false }
 	]
 };
 export function buildTypeParametersElements<A extends NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>>(
@@ -20270,10 +20260,38 @@ export function objectExportStatementDefaultFromClauseFrom$with$source(this: Wit
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw<
-	V extends Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	V extends Admit<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>
 >(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefaultKw.Bound;
 export function buildExportStatementDefaultDeclarationDefaultKw(
-	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -20312,7 +20330,21 @@ function buildExportStatementDefaultDeclarationDefaultKw$with(
 			return applySetter(
 				args,
 				(
-					value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+					value: Admit<
+						| Exclude<
+								T.Declaration,
+								| T.AmbientDeclaration
+								| T.EnumDeclaration
+								| T.ImportAlias
+								| T.InternalModule
+								| T.LexicalDeclaration
+								| T.Module
+								| T.TypeAliasDeclaration
+								| T.UsingDeclaration
+								| T.VariableDeclaration
+						  >
+						| T.ExportStatementDefaultDeclarationDefaultKwValue
+					>
 				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw(value))
 			);
 	}

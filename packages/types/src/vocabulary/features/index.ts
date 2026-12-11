@@ -57,7 +57,6 @@ export type { DeclarationPatterns } from './declaration-patterns/index.ts';
 export type { DeclaratorLists } from './declarator-lists/index.ts';
 export type { Decorators } from './decorators/index.ts';
 export type { DefaultArguments } from './default-arguments/index.ts';
-export type { DefaultParameterForms } from './default-arguments/default-parameter-forms/index.ts';
 export type { DeferredExecution } from './deferred-execution/index.ts';
 export type { Destructuring } from './destructuring/index.ts';
 export type { DisposableDeclarations } from './resource-management/disposable-declarations/index.ts';

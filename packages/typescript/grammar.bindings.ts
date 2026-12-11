@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "ed9a970ddc324c17a753fd6712b553f8d29cd17d9234f75b79c745af453d836d";
+export const hash = "1e28ef2326d807706f77243fb72e2c8327da10bc65fbccf781fba0e1e4d12d83";
 
 export const renames = {
 	program: "file",
@@ -23,6 +23,7 @@ export const renames = {
 	variable_declaration: "function_scoped_reassignable_variable_declaration",
 	required_parameter: "parameter_declaration",
 	type_parameter: "type_parameter_declaration",
+	ambient_declaration_global: "global_module_declaration",
 	ambient_declaration_module: "module_property_declaration",
 	internal_module: "module_declaration",
 	module: "external_module_declaration",
@@ -41,14 +42,12 @@ export const renames = {
 	switch_case: "switch_case_clause",
 	extends_type_clause: "type_extends_clause",
 	import_clause: "names_import_clause",
-	import_require_clause: "require_import_clause",
 	namespace_import: "namespace_import_clause",
 	import_specifier: "specifier_import_clause",
 	import_attribute: "attribute_import_clause",
 	import_alias: "alias_import_statement",
 	namespace_export: "namespace_export_clause",
 	export_specifier: "specifier_export_clause",
-	default_type: "default_clause",
 	pair: "pair_element",
 	tuple_parameter: "member_tuple_element",
 	optional_tuple_parameter: "optional_member_tuple_element",
@@ -83,7 +82,6 @@ export const renames = {
 	readonly_type: "readonly_operator_type",
 	template_literal_type: "template_type",
 	index_type_query: "keyof_operator_type",
-	asserts: "asserts_predicate_type",
 	string: "string_literal",
 	escape_sequence: "escape_string_literal",
 	template_string: "interpolated_string_literal",
@@ -129,6 +127,7 @@ export default grammar(
 			abstract_class_declaration: { "1": field("abstract") },
 			abstract_method_signature_plain: { "3/0": field("generator") },
 			as_expression: { "2": field("type") },
+			asserts: { "0": field("asserts") },
 			assignment_pattern: { "0": field("name"), "2": field("default") },
 			call_expression_member: { "1": field("optional_chain") },
 			conditional_type: { "0": field("check_type"), "2": field("extends_type") },
@@ -157,7 +156,6 @@ export default grammar(
 			switch_case: { "1": field("labels"), "3": field("statements") },
 			switch_default: { "2": field("statements") },
 			try_statement: { "2/0": field("handlers") },
-			type_parameter: { "3": field("default") },
 			using_declaration: { "0/0/0": field("async"), "0/1": field("disposable") },
 			variable_declarator_definite: { "1": field("definite") },
 			formal_parameters_elements: { ".": lead("formal_parameter", "receiver", match("required_parameter", { "pattern": [match("this")] }, "receiver_parameter_declaration")) },

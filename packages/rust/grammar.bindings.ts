@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "0c7d483e9c340d281d47df87eeb62ad43d23c4bb61255e0148da759485da124f";
+export const hash = "d5bac38a969c97b5e3a5ffdb9d4be701787a2cc0c999814007001d99b3be0817";
 
 export const renames = {
 	source_file: "file",
@@ -139,7 +139,6 @@ export default grammar(
 			match_arm_with_comma: { "3/0": field("body") },
 			match_expression: { "1": field("subject") },
 			pointer_type_mut: { "1": field("writable") },
-			qualified_type: { "2": field("trait") },
 			reference_expression_bare: { "1": field("argument") },
 			reference_expression_mut: { "1": field("exclusive"), "2": field("argument") },
 			reference_expression_raw_const: { "1/0": field("raw"), "2": field("argument") },

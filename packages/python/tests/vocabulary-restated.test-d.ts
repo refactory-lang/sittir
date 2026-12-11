@@ -20,34 +20,6 @@ export declare namespace Declaration.Member.Method.Special {
 	}
 }
 
-export declare namespace Declaration.Parameter.Defaulted {
-	type Child = V.Declaration.Parameter.Defaulted<PythonMap>;
-	type Parent = V.Declaration.Parameter<PythonMap, 'declaration.parameter.defaulted'>;
-	interface Restated {
-		readonly default: Fit<Child['default'], Parent['default']>;
-		readonly name: Fit<Child['name'], Parent['name']>;
-	}
-}
-
-export declare namespace Declaration.Parameter.Typed {
-	type Child = V.Declaration.Parameter.Typed<PythonMap>;
-	type Parent = V.Declaration.Parameter<PythonMap, 'declaration.parameter.typed'>;
-	interface Restated {
-		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
-	}
-}
-
-export declare namespace Declaration.Parameter.TypedDefault {
-	type Child = V.Declaration.Parameter.TypedDefault<PythonMap>;
-	type Parent = V.Declaration.Parameter<PythonMap, 'declaration.parameter.typed_default'>;
-	interface Restated {
-		readonly default: Fit<Child['default'], Parent['default']>;
-		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
-	}
-}
-
 export declare namespace Declaration.TypeParameter.Parameters {
 	type Child = V.Declaration.TypeParameter.Parameters<PythonMap>;
 	type Parent = V.Declaration.TypeParameter<PythonMap, 'declaration.type_parameter.parameters'>;

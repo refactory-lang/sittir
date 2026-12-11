@@ -27,7 +27,22 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N4', 'print a, b,\n', 'statement.print', { arguments: ['a', 'b'], $modifiers: ['suppressNewline'] }, ['trailingComma', '$flags']],
 	['N6', 'del a, b[1]\n', 'statement.delete', { targets: { $path: 'expression.collection.tuple.bare' } }, ['expressions']],
 	['N8', 'match x:\n    case -1 + 2j:\n        pass\n', 'pattern.complex.add', { $modifiers: ['negative'] }, ['$flags']],
-	['N26', 'class C:\n    def __init__(self):\n        "doc"\n', 'declaration.member.constructor', { doc: { $path: 'literal.string' } }, ['name']]
+	['N26', 'class C:\n    def __init__(self):\n        "doc"\n', 'declaration.member.constructor', { doc: { $path: 'literal.string' } }, ['name']],
+	[
+		'C14',
+		'def f(a, b: int, c=1, d: int = 2):\n    pass\n',
+		'declaration.function',
+		{
+			parameters: [
+				'a',
+				{ $path: 'declaration.parameter', name: 'b', type: 'int' },
+				{ $path: 'declaration.parameter', name: 'c', default: { $path: 'literal.number.integer' } },
+				{ $path: 'declaration.parameter', name: 'd', type: 'int', default: { $path: 'literal.number.integer' } }
+			]
+		},
+		[]
+	],
+	['C16', 'try:\n    pass\nexcept* E:\n    pass\n', 'clause.catch', { type: 'E', $modifiers: ['group'] }, ['$flags']]
 ];
 
 describe.each(Object.entries(engines))('python reads take the compiler names, and build back, in %s storage', (_, engine) => {

@@ -352,15 +352,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
+				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
@@ -466,6 +468,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.debugger'>
 				| V.Text<TypeScriptMap, 'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.if'>
+				| V.Read<TypeScriptMap, 'statement.import.alias'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -528,11 +531,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -749,57 +753,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 		};
-		readonly 'clause.default': {
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.array'>
-				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Read<TypeScriptMap, 'type.function'>
-				| V.Read<TypeScriptMap, 'type.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.generic'>
-				| V.Read<TypeScriptMap, 'type.import'>
-				| V.Read<TypeScriptMap, 'type.indexed_access'>
-				| V.Read<TypeScriptMap, 'type.infer'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.object'>
-				| V.Read<TypeScriptMap, 'type.operator.keyof'>
-				| V.Read<TypeScriptMap, 'type.operator.readonly'>
-				| V.Text<TypeScriptMap, 'type.operator.unique'>
-				| V.Read<TypeScriptMap, 'type.parenthesized'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Read<TypeScriptMap, 'type.query'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.tuple'>
-				| V.Read<TypeScriptMap, 'type.union'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'type'>;
-		};
 		readonly 'clause.export': {
 			readonly specifiers: V.Read<TypeScriptMap, 'clause.export.specifier'>;
 		};
@@ -896,12 +849,53 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attribute': {
-			readonly object: V.Read<TypeScriptMap, 'expression.collection.object'>;
-			readonly $forms: V.Form<'object' | 'operator'>;
+			readonly elements:
+				| V.Read<TypeScriptMap, 'declaration.member.method'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter.public'>
+				| V.Read<TypeScriptMap, 'element.pair'>
+				| V.Read<TypeScriptMap, 'element.spread'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| T.MethodDefinitionGetter.Parsed
+				| T.MethodDefinitionPlain.Parsed
+				| T.MethodDefinitionSetter.Parsed
+				| T.Pair.Parsed
+				| T.SpreadElement.Parsed;
+			readonly $forms: V.Form<'operator'>;
 		};
 		readonly 'clause.import.attribute.legacy': {
-			readonly object: V.Read<TypeScriptMap, 'expression.collection.object'>;
-			readonly $forms: V.Form<'object'>;
+			readonly elements:
+				| V.Read<TypeScriptMap, 'declaration.member.method'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.method.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.getter.public'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter.private'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter.protected'>
+				| V.Read<TypeScriptMap, 'declaration.member.property.setter.public'>
+				| V.Read<TypeScriptMap, 'element.pair'>
+				| V.Read<TypeScriptMap, 'element.spread'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| T.MethodDefinitionGetter.Parsed
+				| T.MethodDefinitionPlain.Parsed
+				| T.MethodDefinitionSetter.Parsed
+				| T.Pair.Parsed
+				| T.SpreadElement.Parsed;
 		};
 		readonly 'clause.import.names': {
 			readonly default: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -912,11 +906,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.import.namespace': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'clause.import.require': {
-			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
-			readonly $forms: V.Form<'name' | 'source'>;
 		};
 		readonly 'clause.import.specifier': {
 			readonly alias: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -1041,26 +1030,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'comment.line': {
 			readonly $forms: V.Form<'$value'>;
 		};
-		readonly 'declaration.ambient': {
-			readonly body:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
-				| V.Read<TypeScriptMap, 'declaration.function'>
-				| V.Read<TypeScriptMap, 'declaration.function.signature'>
-				| V.Read<TypeScriptMap, 'declaration.module'>
-				| V.Read<TypeScriptMap, 'declaration.module.external'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
-				| V.Read<TypeScriptMap, 'declaration.type.class'>
-				| V.Read<TypeScriptMap, 'declaration.type.enum'>
-				| V.Read<TypeScriptMap, 'declaration.type.interface'>
-				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
-				| V.Read<TypeScriptMap, 'statement.block'>
-				| V.Read<TypeScriptMap, 'statement.import.alias'>;
-			readonly $forms: V.Form<'body'>;
-		};
 		readonly 'declaration.function': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly parameters:
@@ -1094,7 +1063,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -1125,11 +1093,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -1333,7 +1302,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -1383,11 +1351,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.OptionalParameter.Parsed
 				| T.RequiredParameter.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -1572,11 +1541,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.OptionalParameter.Parsed
 				| T.RequiredParameter.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -1761,11 +1731,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.OptionalParameter.Parsed
 				| T.RequiredParameter.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -1950,11 +1921,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.OptionalParameter.Parsed
 				| T.RequiredParameter.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -5188,7 +5160,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -5219,11 +5190,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -5562,7 +5534,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -5593,11 +5564,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -5936,7 +5908,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -5967,11 +5938,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -6310,7 +6282,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -6341,11 +6312,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -6679,7 +6651,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -6876,7 +6847,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -7073,7 +7043,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -7270,7 +7239,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -7467,7 +7435,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -7664,7 +7631,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -7861,7 +7827,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -8058,7 +8023,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -8547,11 +8511,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -8739,7 +8704,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -8910,11 +8874,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -9102,7 +9067,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -9273,11 +9237,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -9465,7 +9430,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -9636,11 +9600,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -9828,7 +9793,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -10955,11 +10919,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -11274,11 +11239,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -11593,11 +11559,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -11912,11 +11879,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -12557,7 +12525,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -12742,7 +12709,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -12927,7 +12893,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -13112,7 +13077,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -13861,7 +13825,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -14046,7 +14009,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -14231,7 +14193,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -14416,7 +14377,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -15045,7 +15005,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -15294,11 +15253,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.static_block': {
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -15476,11 +15436,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.StringDouble.Parsed
 				| T.StringSingle.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -15659,11 +15620,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.StringDouble.Parsed
 				| T.StringSingle.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -15832,6 +15794,183 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
 			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.module.global': {
+			readonly name: never;
+			readonly statements:
+				| V.Read<TypeScriptMap, 'declaration.function'>
+				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.module'>
+				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
+				| V.Read<TypeScriptMap, 'declaration.type.class'>
+				| V.Read<TypeScriptMap, 'declaration.type.enum'>
+				| V.Read<TypeScriptMap, 'declaration.type.interface'>
+				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
+				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'expression.assignment'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+				| V.Read<TypeScriptMap, 'expression.await'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+				| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+				| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+				| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<TypeScriptMap, 'expression.call'>
+				| V.Read<TypeScriptMap, 'expression.call.construct'>
+				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+				| V.Read<TypeScriptMap, 'expression.call.member'>
+				| V.Read<TypeScriptMap, 'expression.call.template'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+				| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+				| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+				| V.Read<TypeScriptMap, 'expression.class'>
+				| V.Read<TypeScriptMap, 'expression.collection.list'>
+				| V.Read<TypeScriptMap, 'expression.collection.object'>
+				| V.Read<TypeScriptMap, 'expression.conditional'>
+				| V.Read<TypeScriptMap, 'expression.function'>
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.lambda'>
+				| V.Read<TypeScriptMap, 'expression.member'>
+				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Read<TypeScriptMap, 'expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'expression.sequence'>
+				| V.Read<TypeScriptMap, 'expression.subscript'>
+				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+				| V.Read<TypeScriptMap, 'expression.unary.delete'>
+				| V.Read<TypeScriptMap, 'expression.unary.negation'>
+				| V.Read<TypeScriptMap, 'expression.unary.not'>
+				| V.Read<TypeScriptMap, 'expression.unary.plus'>
+				| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+				| V.Read<TypeScriptMap, 'expression.unary.void'>
+				| V.Read<TypeScriptMap, 'expression.update.decrement'>
+				| V.Read<TypeScriptMap, 'expression.update.increment'>
+				| V.Read<TypeScriptMap, 'expression.yield'>
+				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.regex'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+				| V.Read<TypeScriptMap, 'statement.block'>
+				| V.Read<TypeScriptMap, 'statement.break'>
+				| V.Read<TypeScriptMap, 'statement.continue'>
+				| V.Read<TypeScriptMap, 'statement.debugger'>
+				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Read<TypeScriptMap, 'statement.export'>
+				| V.Read<TypeScriptMap, 'statement.export.all'>
+				| V.Read<TypeScriptMap, 'statement.export.default'>
+				| V.Read<TypeScriptMap, 'statement.if'>
+				| V.Read<TypeScriptMap, 'statement.import'>
+				| V.Read<TypeScriptMap, 'statement.import.alias'>
+				| V.Read<TypeScriptMap, 'statement.labeled'>
+				| V.Read<TypeScriptMap, 'statement.loop.counted'>
+				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each'>
+				| V.Read<TypeScriptMap, 'statement.loop.for_each.enumerate'>
+				| V.Read<TypeScriptMap, 'statement.loop.while'>
+				| V.Read<TypeScriptMap, 'statement.return'>
+				| V.Read<TypeScriptMap, 'statement.scope'>
+				| V.Read<TypeScriptMap, 'statement.switch'>
+				| V.Read<TypeScriptMap, 'statement.throw'>
+				| V.Read<TypeScriptMap, 'statement.try'>
+				| ';'
+				| 'import.meta'
+				| 'new.target'
+				| 'super'
+				| 'this'
+				| T.Array.Parsed
+				| T.ArrowFunction.Parsed
+				| T.AsExpression.Parsed
+				| T.AssignmentExpression.Parsed
+				| T.AugmentedAssignmentExpression.Parsed
+				| T.AwaitExpression.Parsed
+				| T.BinaryExpressionDefault.Parsed
+				| T.BinaryExpressionIn.Parsed
+				| T.CallExpressionCall.Parsed
+				| T.CallExpressionMember.Parsed
+				| T.CallExpressionTemplateCall.Parsed
+				| T.ExportStatementEqualsExport.Parsed
+				| T.ForInStatement.Parsed
+				| T.ForStatement.Parsed
+				| T.InstantiationExpression.Parsed
+				| T.MemberExpression.Parsed
+				| T.NewExpression.Parsed
+				| T.NonNullExpression.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed
+				| T.ParenthesizedExpressionTyped.Parsed
+				| T.ReturnStatement.Parsed
+				| T.SatisfiesExpression.Parsed
+				| T.SequenceExpression.Parsed
+				| T.StringDouble.Parsed
+				| T.StringSingle.Parsed
+				| T.SubscriptExpression.Parsed
+				| T.TemplateString.Parsed
+				| T.TernaryExpression.Parsed
+				| T.ThrowStatement.Parsed
+				| T.TypeAssertion.Parsed
+				| T.UnaryExpression.Parsed
+				| T.UpdateExpressionPostfix.Parsed
+				| T.UpdateExpressionPrefix.Parsed
+				| T.YieldExpression.Parsed;
 		};
 		readonly 'declaration.module_property': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -17155,7 +17294,54 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly default: V.Read<TypeScriptMap, 'clause.default'>;
+			readonly default:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'type.array'>
+				| V.Read<TypeScriptMap, 'type.conditional'>
+				| V.Read<TypeScriptMap, 'type.function'>
+				| V.Read<TypeScriptMap, 'type.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.generic'>
+				| V.Read<TypeScriptMap, 'type.import'>
+				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
+				| V.Read<TypeScriptMap, 'type.intersection'>
+				| V.Read<TypeScriptMap, 'type.literal'>
+				| V.Read<TypeScriptMap, 'type.object'>
+				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
+				| V.Text<TypeScriptMap, 'type.operator.unique'>
+				| V.Read<TypeScriptMap, 'type.parenthesized'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Read<TypeScriptMap, 'type.query'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| V.Read<TypeScriptMap, 'type.tuple'>
+				| V.Read<TypeScriptMap, 'type.union'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.LiteralType.Parsed
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
+				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -29917,7 +30103,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -29948,11 +30133,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -30602,7 +30788,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -30633,11 +30818,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -33396,11 +33582,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly file: {
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -34057,11 +34244,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.block': {
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -34241,15 +34429,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.export': {
 			readonly declaration:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
+				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
@@ -34410,19 +34600,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.export.default': {
 			readonly declaration:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
-				| V.Read<TypeScriptMap, 'declaration.module'>
-				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
-				| V.Read<TypeScriptMap, 'declaration.type.enum'>
-				| V.Read<TypeScriptMap, 'declaration.type.interface'>
-				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
-				| V.Read<TypeScriptMap, 'statement.import.alias'>;
+				| V.Read<TypeScriptMap, 'declaration.type.interface'>;
 			readonly decorators:
 				| V.Read<TypeScriptMap, 'attribute.call'>
 				| V.Read<TypeScriptMap, 'attribute.member'>
@@ -34565,11 +34746,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.if': {
 			readonly alternative:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -34739,11 +34921,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -34919,17 +35102,20 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'clause.import.attribute.legacy'>;
 			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
 			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
+			readonly $forms: V.Form<'source'>;
 		};
 		readonly 'statement.import.alias': {
-			readonly attributes: never;
-			readonly importClause: never;
+			readonly attributes:
+				| V.Read<TypeScriptMap, 'clause.import.attribute'>
+				| V.Read<TypeScriptMap, 'clause.import.attribute.legacy'>;
+			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly source: never;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>;
-			readonly $forms: V.Form<'name' | 'value'>;
+			readonly $forms: V.Form<'name' | 'value', 'attributes' | 'source'> | V.Form<'source', 'value'>;
 		};
 		readonly 'statement.labeled': {
 			readonly body:
@@ -35496,11 +35682,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -35674,11 +35861,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -35983,11 +36171,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -36310,11 +36499,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -36506,11 +36696,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -37119,11 +37310,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.try': {
 			readonly finalizer:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -37293,11 +37485,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly handlers: V.Read<TypeScriptMap, 'clause.catch'>;
 			readonly statements:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
+				| V.Read<TypeScriptMap, 'declaration.module.global'>
+				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -37737,7 +37930,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Read<TypeScriptMap, 'type.predicate.asserts'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
 				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
 				| V.Text<TypeScriptMap, 'type.primitive.never'>
@@ -38475,12 +38667,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'name' | 'type'>;
-		};
-		readonly 'type.predicate.asserts': {
-			readonly name: never;
-			readonly type: never;
-			readonly $forms: V.Form<'content'>;
+			readonly $forms: V.Form<'name'> | V.Form<'name' | 'type'>;
 		};
 		readonly 'type.primitive': {
 			readonly $text: PortableTexts['type.primitive'];
@@ -38767,7 +38954,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'clause.case.label.default': TSKindId.DefaultCaseLabel;
 			readonly 'clause.case.switch': TSKindId.SwitchCase | TSKindId.SwitchDefault;
 			readonly 'clause.catch': TSKindId.CatchClause;
-			readonly 'clause.default': TSKindId.DefaultType;
 			readonly 'clause.export': TSKindId.ExportClause;
 			readonly 'clause.export.namespace': TSKindId.NamespaceExport;
 			readonly 'clause.export.specifier': TSKindId.ExportSpecifier;
@@ -38778,14 +38964,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'clause.import.attribute.legacy': TSKindId.ImportAttribute;
 			readonly 'clause.import.names': TSKindId.ImportClause;
 			readonly 'clause.import.namespace': TSKindId.NamespaceImport;
-			readonly 'clause.import.require': TSKindId.ImportRequireClause;
 			readonly 'clause.import.specifier': TSKindId.ImportSpecifierAs | TSKindId.ImportSpecifierName;
 			readonly 'clause.mapped_type': TSKindId.MappedTypeClause;
 			readonly 'comment.block': TSKindId.CommentBlock;
 			readonly 'comment.block.doc': TSKindId.CommentBlock;
 			readonly 'comment.html': TSKindId.HtmlComment;
 			readonly 'comment.line': TSKindId.CommentLine;
-			readonly 'declaration.ambient': TSKindId.AmbientDeclaration;
 			readonly 'declaration.function': TSKindId.FunctionDeclaration | TSKindId.GeneratorFunctionDeclaration;
 			readonly 'declaration.function.signature': TSKindId.FunctionSignature;
 			readonly 'declaration.member.constructor': TSKindId.ConstructorDeclaration;
@@ -38851,6 +39035,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'declaration.member.static_block': TSKindId.ClassStaticBlock;
 			readonly 'declaration.module': TSKindId.InternalModule;
 			readonly 'declaration.module.external': TSKindId.Module;
+			readonly 'declaration.module.global': TSKindId.AmbientDeclarationGlobal;
 			readonly 'declaration.module_property': TSKindId.AmbientDeclarationModule;
 			readonly 'declaration.parameter':
 				| TSKindId.OptionalParameter
@@ -39035,7 +39220,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 			readonly 'statement.if': TSKindId.IfStatement;
 			readonly 'statement.import': TSKindId.ImportStatement;
-			readonly 'statement.import.alias': TSKindId.ImportAlias;
+			readonly 'statement.import.alias': TSKindId.ImportAlias | TSKindId.ImportStatement;
 			readonly 'statement.labeled': TSKindId.LabeledStatement;
 			readonly 'statement.loop.counted': TSKindId.ForStatement;
 			readonly 'statement.loop.do_while': TSKindId.DoStatement;
@@ -39063,8 +39248,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.operator.unique': TSKindId.Unique;
 			readonly 'type.optional': TSKindId.OptionalType;
 			readonly 'type.parenthesized': TSKindId.ParenthesizedType;
-			readonly 'type.predicate': TSKindId.TypePredicate;
-			readonly 'type.predicate.asserts': TSKindId.Asserts;
+			readonly 'type.predicate': TSKindId.Asserts | TSKindId.TypePredicate;
 			readonly 'type.primitive.boolean': TSKindId.BooleanKeyword;
 			readonly 'type.primitive.floating.float64': TSKindId.NumberKeyword;
 			readonly 'type.primitive.never': TSKindId.NeverKeyword;
@@ -39091,7 +39275,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.case.label.default': never;
 		readonly 'clause.case.switch': never;
 		readonly 'clause.catch': never;
-		readonly 'clause.default': never;
 		readonly 'clause.export': never;
 		readonly 'clause.export.namespace': never;
 		readonly 'clause.export.specifier': 'typeOnly';
@@ -39102,16 +39285,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.import.attribute.legacy': never;
 		readonly 'clause.import.names': never;
 		readonly 'clause.import.namespace': never;
-		readonly 'clause.import.require': never;
 		readonly 'clause.import.specifier': 'typeOnly';
 		readonly 'clause.mapped_type': never;
 		readonly 'comment.block': never;
 		readonly 'comment.block.doc': never;
 		readonly 'comment.html': never;
 		readonly 'comment.line': never;
-		readonly 'declaration.ambient': never;
-		readonly 'declaration.function': 'async' | 'generator';
-		readonly 'declaration.function.signature': 'async';
+		readonly 'declaration.function': 'ambient' | 'async' | 'generator';
+		readonly 'declaration.function.signature': 'ambient' | 'async';
 		readonly 'declaration.member.constructor': never;
 		readonly 'declaration.member.constructor.private': never;
 		readonly 'declaration.member.constructor.protected': never;
@@ -39331,24 +39512,25 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.signature.index': 'readonly';
 		readonly 'declaration.member.signature.index.mapped': 'readonly';
 		readonly 'declaration.member.static_block': never;
-		readonly 'declaration.module': never;
-		readonly 'declaration.module.external': never;
-		readonly 'declaration.module_property': never;
+		readonly 'declaration.module': 'ambient';
+		readonly 'declaration.module.external': 'ambient';
+		readonly 'declaration.module.global': 'ambient';
+		readonly 'declaration.module_property': 'ambient';
 		readonly 'declaration.parameter': 'optional' | 'override' | 'readonly';
 		readonly 'declaration.parameter.private': 'optional' | 'override' | 'readonly';
 		readonly 'declaration.parameter.protected': 'optional' | 'override' | 'readonly';
 		readonly 'declaration.parameter.public': 'optional' | 'override' | 'readonly';
 		readonly 'declaration.parameter.receiver': 'override' | 'readonly';
-		readonly 'declaration.type.class': 'abstract';
-		readonly 'declaration.type.enum': 'const';
-		readonly 'declaration.type.interface': never;
-		readonly 'declaration.type.type_alias': never;
+		readonly 'declaration.type.class': 'abstract' | 'ambient';
+		readonly 'declaration.type.enum': 'ambient' | 'const';
+		readonly 'declaration.type.interface': 'ambient';
+		readonly 'declaration.type.type_alias': 'ambient';
 		readonly 'declaration.type_parameter': 'const';
-		readonly 'declaration.variable': 'async' | 'definite' | 'disposable';
-		readonly 'declaration.variable.constant': never;
+		readonly 'declaration.variable': 'ambient' | 'async' | 'definite' | 'disposable';
+		readonly 'declaration.variable.constant': 'ambient';
 		readonly 'declaration.variable.pattern': never;
-		readonly 'declaration.variable.reassignable': never;
-		readonly 'declaration.variable.reassignable.function_scoped': never;
+		readonly 'declaration.variable.reassignable': 'ambient';
+		readonly 'declaration.variable.reassignable.function_scoped': 'ambient';
 		readonly 'element.pair': 'computed';
 		readonly 'element.spread': never;
 		readonly 'element.template.substitution': never;
@@ -39483,7 +39665,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.export.default': never;
 		readonly 'statement.if': never;
 		readonly 'statement.import': 'typeOnly';
-		readonly 'statement.import.alias': never;
+		readonly 'statement.import.alias': 'ambient' | 'typeOnly';
 		readonly 'statement.labeled': never;
 		readonly 'statement.loop.counted': never;
 		readonly 'statement.loop.do_while': never;
@@ -39511,8 +39693,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.operator.unique': never;
 		readonly 'type.optional': never;
 		readonly 'type.parenthesized': never;
-		readonly 'type.predicate': never;
-		readonly 'type.predicate.asserts': never;
+		readonly 'type.predicate': 'asserts';
 		readonly 'type.primitive': never;
 		readonly 'type.primitive.boolean': never;
 		readonly 'type.primitive.floating.float64': never;
@@ -39537,9 +39718,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.export': { readonly specifiers: 'clause.export.specifier' };
 		readonly 'clause.export.namespace': { readonly name: 'literal.string' };
 		readonly 'clause.export.specifier': { readonly alias: 'literal.string'; readonly name: 'literal.string' };
-		readonly 'clause.import.attribute': { readonly object: 'expression.collection.object' };
-		readonly 'clause.import.attribute.legacy': { readonly object: 'expression.collection.object' };
-		readonly 'clause.import.require': { readonly source: 'literal.string' };
 		readonly 'clause.import.specifier': { readonly name: 'literal.string' };
 		readonly 'declaration.function': {
 			readonly receiver: 'declaration.parameter.receiver';
@@ -39610,7 +39788,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type.enum': { readonly members: 'declaration.member.enum_member' };
 		readonly 'declaration.type.interface': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias': { readonly typeParameters: 'declaration.type_parameter' };
-		readonly 'declaration.type_parameter': { readonly default: 'clause.default' };
 		readonly 'element.tuple.member': { readonly name: 'pattern.rest' };
 		readonly 'expression.call.member': { readonly function: 'expression.member' };
 		readonly 'expression.call.template': { readonly arguments: 'literal.string.interpolated' };
@@ -39628,7 +39805,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.export.all': { readonly source: 'literal.string' };
 		readonly 'statement.if': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.import': { readonly importClause: 'clause.import.names'; readonly source: 'literal.string' };
-		readonly 'statement.import.alias': { readonly value: 'identifier.qualified' };
+		readonly 'statement.import.alias': {
+			readonly importClause: 'clause.import.names';
+			readonly source: 'literal.string';
+			readonly value: 'identifier.qualified';
+		};
 		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.scope': { readonly object: 'expression.parenthesized' };
@@ -39881,14 +40062,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
 				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
@@ -39989,6 +40172,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.debugger': 'debugger';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
+				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -40005,10 +40189,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.catch': {
 			readonly name: { readonly 'pattern.list': 'list'; readonly 'pattern.object': 'object' };
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40163,39 +40348,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 		};
-		readonly 'clause.default': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.conditional': 'conditional';
-				readonly 'type.function': 'function';
-				readonly 'type.function.constructor': 'constructor';
-				readonly 'type.generic': 'generic';
-				readonly 'type.import': 'import';
-				readonly 'type.indexed_access': 'indexed_access';
-				readonly 'type.infer': 'infer';
-				readonly 'type.intersection': 'intersection';
-				readonly 'type.literal': 'literal';
-				readonly 'type.operator.keyof': 'keyof';
-				readonly 'type.operator.readonly': 'readonly';
-				readonly 'type.operator.unique': 'unique';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.query': 'query';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.union': 'union';
-			};
-		};
 		readonly 'clause.export.namespace': { readonly name: { readonly 'literal.string': 'string' } };
 		readonly 'clause.export.specifier': {
 			readonly alias: { readonly 'literal.string': 'string' };
@@ -40235,6 +40387,42 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.template': 'template';
 				readonly 'type.tuple': 'tuple';
 				readonly 'type.union': 'union';
+			};
+		};
+		readonly 'clause.import.attribute': {
+			readonly elements: {
+				readonly 'declaration.member.method': 'method';
+				readonly 'declaration.member.method.private': 'method.private';
+				readonly 'declaration.member.method.protected': 'method.protected';
+				readonly 'declaration.member.method.public': 'method.public';
+				readonly 'declaration.member.property.getter': 'getter';
+				readonly 'declaration.member.property.getter.private': 'getter.private';
+				readonly 'declaration.member.property.getter.protected': 'getter.protected';
+				readonly 'declaration.member.property.getter.public': 'getter.public';
+				readonly 'declaration.member.property.setter': 'setter';
+				readonly 'declaration.member.property.setter.private': 'setter.private';
+				readonly 'declaration.member.property.setter.protected': 'setter.protected';
+				readonly 'declaration.member.property.setter.public': 'setter.public';
+				readonly 'element.pair': 'pair';
+				readonly 'element.spread': 'spread';
+			};
+		};
+		readonly 'clause.import.attribute.legacy': {
+			readonly elements: {
+				readonly 'declaration.member.method': 'method';
+				readonly 'declaration.member.method.private': 'method.private';
+				readonly 'declaration.member.method.protected': 'method.protected';
+				readonly 'declaration.member.method.public': 'method.public';
+				readonly 'declaration.member.property.getter': 'getter';
+				readonly 'declaration.member.property.getter.private': 'getter.private';
+				readonly 'declaration.member.property.getter.protected': 'getter.protected';
+				readonly 'declaration.member.property.getter.public': 'getter.public';
+				readonly 'declaration.member.property.setter': 'setter';
+				readonly 'declaration.member.property.setter.private': 'setter.private';
+				readonly 'declaration.member.property.setter.protected': 'setter.protected';
+				readonly 'declaration.member.property.setter.public': 'setter.public';
+				readonly 'element.pair': 'pair';
+				readonly 'element.spread': 'spread';
 			};
 		};
 		readonly 'clause.import.names': {
@@ -40308,26 +40496,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 		};
-		readonly 'declaration.ambient': {
-			readonly body: {
-				readonly 'declaration.ambient': 'ambient';
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.module': 'module';
-				readonly 'declaration.module.external': 'external';
-				readonly 'declaration.module_property': 'module_property';
-				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.enum': 'enum';
-				readonly 'declaration.type.interface': 'interface';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'declaration.variable.reassignable': 'reassignable';
-				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
-				readonly 'statement.block': 'block';
-				readonly 'statement.import.alias': 'alias';
-			};
-		};
 		readonly 'declaration.function': {
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
@@ -40353,7 +40521,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -40370,10 +40537,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40522,7 +40690,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -40553,10 +40720,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40694,10 +40862,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40835,10 +41004,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40976,10 +41146,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -43281,7 +43452,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -43298,10 +43468,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -43549,7 +43720,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -43566,10 +43736,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -43817,7 +43988,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -43834,10 +44004,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -44085,7 +44256,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -44102,10 +44272,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -44348,7 +44519,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -44484,7 +44654,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -44620,7 +44789,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -44756,7 +44924,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -44892,7 +45059,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -45028,7 +45194,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -45164,7 +45329,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -45300,7 +45464,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -45644,10 +45807,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -45787,7 +45951,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -45905,10 +46068,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -46048,7 +46212,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -46166,10 +46329,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -46309,7 +46473,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -46427,10 +46590,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -46570,7 +46734,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -47372,10 +47535,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.public': 'public';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -47606,10 +47770,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.public': 'public';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -47840,10 +48005,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.public': 'public';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -48074,10 +48240,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.public': 'public';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -48539,7 +48706,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -48668,7 +48834,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -48797,7 +48962,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -48926,7 +49090,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -49463,7 +49626,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -49592,7 +49754,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -49721,7 +49882,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -49850,7 +50010,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -50300,7 +50459,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -50456,10 +50614,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.static_block': {
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -50586,10 +50745,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.module': {
 			readonly name: { readonly 'identifier.qualified': 'qualified'; readonly 'literal.string': 'string' };
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -50716,10 +50876,141 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.module.external': {
 			readonly name: { readonly 'identifier.qualified': 'qualified'; readonly 'literal.string': 'string' };
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
+				readonly 'declaration.type.class': 'type.class';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'declaration.variable.reassignable': 'reassignable';
+				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.and': 'compound.and';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.or': 'compound.or';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.loose_equal': 'loose_equal';
+				readonly 'expression.binary.comparison.loose_not_equal': 'loose_not_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.bare': 'bare';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast.assertion': 'assertion';
+				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.meta': 'meta';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.sequence': 'sequence';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.delete': 'delete';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.typeof': 'typeof';
+				readonly 'expression.unary.void': 'void';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.regex': 'regex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.debugger': 'debugger';
+				readonly 'statement.empty': 'empty';
+				readonly 'statement.export': 'export';
+				readonly 'statement.export.all': 'all';
+				readonly 'statement.export.default': 'default';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.alias': 'alias';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.for_each.enumerate': 'enumerate';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.return': 'return';
+				readonly 'statement.scope': 'scope';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+		};
+		readonly 'declaration.module.global': {
+			readonly statements: {
+				readonly 'declaration.function.signature': 'signature';
+				readonly 'declaration.module': 'module';
+				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -51733,6 +52024,37 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type_parameter': {
 			readonly bounds: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.conditional': 'conditional';
+				readonly 'type.function': 'function';
+				readonly 'type.function.constructor': 'constructor';
+				readonly 'type.generic': 'generic';
+				readonly 'type.import': 'import';
+				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
+				readonly 'type.intersection': 'intersection';
+				readonly 'type.literal': 'literal';
+				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'readonly';
+				readonly 'type.operator.unique': 'unique';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.query': 'query';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.union': 'union';
+			};
+			readonly default: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
@@ -60809,7 +61131,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -60826,10 +61147,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -61297,7 +61619,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
@@ -61314,10 +61635,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -63203,10 +63525,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly file: {
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -63604,10 +63927,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.block': {
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -63733,15 +64057,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.export': {
 			readonly declaration: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
 				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
@@ -63853,19 +64179,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.export.default': {
 			readonly declaration: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.module': 'module';
-				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'declaration.variable.reassignable': 'reassignable';
-				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
-				readonly 'statement.import.alias': 'alias';
 			};
 			readonly decorators: {
 				readonly 'attribute.call': 'call';
@@ -63969,10 +64286,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.if': {
 			readonly alternative: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -64096,10 +64414,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -64229,7 +64548,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'clause.import.attribute.legacy': 'legacy';
 			};
 		};
-		readonly 'statement.import.alias': { readonly value: { readonly 'identifier.qualified': 'qualified' } };
+		readonly 'statement.import.alias': {
+			readonly attributes: {
+				readonly 'clause.import.attribute': 'attribute';
+				readonly 'clause.import.attribute.legacy': 'legacy';
+			};
+			readonly value: { readonly 'identifier.qualified': 'qualified' };
+		};
 		readonly 'statement.labeled': {
 			readonly body: {
 				readonly 'expression.assignment': 'assignment';
@@ -64637,10 +64962,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -64766,10 +65092,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.loop.do_while': {
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -64990,10 +65317,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -65227,10 +65555,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -65369,10 +65698,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.loop.while': {
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -65808,10 +66138,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.try': {
 			readonly finalizer: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -65935,10 +66266,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 			readonly statements: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
+				readonly 'declaration.module.global': 'global';
+				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -66241,7 +66573,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
-				readonly 'type.predicate.asserts': 'asserts';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';

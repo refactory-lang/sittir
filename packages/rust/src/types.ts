@@ -5775,10 +5775,10 @@ export interface BracketedType {
 export interface QualifiedType {
 	readonly $type: TSKindId.QualifiedType;
 	readonly _type: Type;
-	readonly _trait: Type;
+	readonly _alias: Type;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
-		readonly _trait: 'trait';
+		readonly _alias: 'alias';
 	};
 	readonly __inputHints__?: {
 		readonly type:
@@ -5821,7 +5821,7 @@ export interface QualifiedType {
 					| TSKindId.CharKeyword
 			  >
 			| Type;
-		readonly trait:
+		readonly alias:
 			| KindEnum<
 					| '!'
 					| 'u8'
@@ -5864,10 +5864,10 @@ export interface QualifiedType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.QualifiedType.Config>['type']>;
-		readonly trait: SlotHint<NonNullable<T.QualifiedType.Config>['trait']>;
+		readonly alias: SlotHint<NonNullable<T.QualifiedType.Config>['alias']>;
 	};
 	readonly type: () => Type;
-	readonly trait: () => Type;
+	readonly alias: () => Type;
 }
 
 export interface Lifetime {

@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot, Text } from '../../../map.ts';
-import type { SubKindOf, Under } from '../../../utils.ts';
+import type { Flag, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Type {
 	export interface Conditional<G extends GrammarMap, K extends Under<'type.conditional'> = 'type.conditional'> extends SubKindOf<V.Type<G, K>> {
@@ -92,14 +92,8 @@ export namespace Type {
 		// claimed by t
 		readonly $path: K;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | V.Type.Primitive<G>>;
+		readonly asserts?: Flag;
 		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-	}
-	export namespace Predicate {
-		export interface Asserts<G extends GrammarMap, K extends Under<'type.predicate.asserts'> = 'type.predicate.asserts'> extends SubKindOf<V.Type.Predicate<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly value: Slot<G, K, 'value', V.Identifier.Any<G> | V.Type.Predicate<G>>;
-		}
 	}
 	export namespace Primitive {
 		// claimed by t

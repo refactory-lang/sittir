@@ -21,20 +21,6 @@ export declare namespace Comment.Text {
 	}
 }
 
-export declare namespace Declaration.Extension.Conformance {
-	type Child = V.Declaration.Extension.Conformance<RustMap>;
-	type Parent = V.Declaration.Extension<RustMap, 'declaration.extension.conformance'>;
-	interface Restated {
-		readonly implements: Fit<Child['implements'], Parent['implements']>;
-		readonly members: Fit<Child['members'], Parent['members']>;
-		readonly traitClause: Fit<Child['traitClause'], Parent['traitClause']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
-		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly unsafe: Fit<Child['unsafe'], Parent['unsafe']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
-	}
-}
-
 export declare namespace Declaration.Function.Signature {
 	type Child = V.Declaration.Function.Signature<RustMap>;
 	type Parent = V.Declaration.Function<RustMap, 'declaration.function.signature'>;

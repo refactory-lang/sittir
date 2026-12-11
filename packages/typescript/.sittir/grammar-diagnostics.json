@@ -2812,22 +2812,6 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.moduleSpecifier: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.predicate.asserts.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
@@ -4223,7 +4207,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 462 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4231,7 +4215,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 462 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4239,7 +4223,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.protected: arm 462 builds parameters through more than one form"
+    "message": "declaration.member.method.protected: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4247,7 +4231,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 462 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4255,7 +4239,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 465 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4263,7 +4247,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract: arm 468 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4271,7 +4255,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.private: arm 468 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract.private: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4279,7 +4263,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.protected: arm 468 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract.protected: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4287,7 +4271,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.public: arm 468 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract.public: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4295,7 +4279,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 465 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4303,7 +4287,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.protected: arm 465 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.protected: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4311,7 +4295,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 465 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4679,7 +4663,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import: moduleSpecifier has no exact set"
+    "message": "statement.import: arm 197 builds source through more than one form"
   },
   {
     "scope": "grammar",
@@ -4696,13 +4680,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.function.constructor: arm 344 builds parameters through more than one form"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.predicate.asserts: content has no exact set"
   }
 ]

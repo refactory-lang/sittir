@@ -8223,36 +8223,16 @@ function wrapAssertsAnnotation$with(node: Held, setter: string, args: readonly u
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'asserts':
-			return hoistedWith(
-				node,
-				'asserts',
-				'_asserts',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.AssertsAnnotation['_asserts']>) =>
-						rebuilt(node, handle, () =>
-							wrapAssertsAnnotation(
-								{ ...$edited(data), _asserts: admitSlot(handle, TSKindId.AssertsAnnotation, 'asserts', v) },
-								tree
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildAsserts(v), TSKindId.Asserts)),
-				TSKindId.Asserts
+			return applySetter(args, (v: NonNullable<T.AssertsAnnotation['_asserts']>) =>
+				rebuilt(node, handle, () =>
+					wrapAssertsAnnotation(
+						{ ...$edited(data), _asserts: admitSlot(handle, TSKindId.AssertsAnnotation, 'asserts', v) },
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`asserts_annotation has no $with.${setter}`);
-}
-
-function wrapAssertsAnnotation$asserts$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Asserts>(this, '_asserts', tree);
 }
 
 export function wrapTupleParameter(data: T.TupleParameter, tree: TreeHandle): T.TupleParameter.Parsed {
@@ -10160,7 +10140,7 @@ const wrapTypeParameters$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
+		{ accessor: 'value', storage: '_value', many: false }
 	]
 };
 function wrapTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -10291,7 +10271,7 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 		const: O.objectTypeParameter$const,
 		name: O.objectTypeParameter$name,
 		constraint: O.objectTypeParameter$constraint,
-		default: O.objectTypeParameter$default,
+		value: O.objectTypeParameter$value,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10312,7 +10292,7 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 		const: O.objectTypeParameter$with$const,
 		name: O.objectTypeParameter$with$name,
 		constraint: O.objectTypeParameter$with$constraint,
-		default: O.objectTypeParameter$with$default,
+		value: O.objectTypeParameter$with$value,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10344,21 +10324,21 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 					)
 				)
 			);
-		case 'default':
+		case 'value':
 			return hoistedWith(
 				node,
-				'default',
-				'_default',
+				'value',
+				'_value',
 				'type',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.TypeParameter['_default']>) =>
+					applySetter(args, (v: NonNullable<T.TypeParameter['_value']>) =>
 						rebuilt(node, handle, () =>
 							wrapTypeParameter(
-								{ ...$edited(data), _default: admitSlot(handle, TSKindId.TypeParameter, 'default', v) },
+								{ ...$edited(data), _value: admitSlot(handle, TSKindId.TypeParameter, 'value', v) },
 								tree
 							)
 						)
@@ -10372,9 +10352,9 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 	throw new Error(`type_parameter has no $with.${setter}`);
 }
 
-function wrapTypeParameter$default$native(this: object) {
+function wrapTypeParameter$value$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.DefaultType | undefined>(this, '_default', tree);
+	return hydrateSlot<T.DefaultType | undefined>(this, '_value', tree);
 }
 
 export function wrapDefaultType(data: T.DefaultType, tree: TreeHandle): T.DefaultType.Parsed {
@@ -11638,7 +11618,7 @@ const wrapTypeParametersElements$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
+		{ accessor: 'value', storage: '_value', many: false }
 	]
 };
 function wrapTypeParametersElements$listRead(this: object): readonly unknown[] {
@@ -22387,7 +22367,9 @@ function viewImplementsClause(data: RecordPosition, tree: TreeHandle): T.Impleme
 }
 
 function viewAmbientDeclaration$content(this: RecordHandle) {
-	return viewSlot<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>(this, 2, 1, 1, 2);
+	return viewSlot<
+		Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+	>(this, 2, 1, 1, 2);
 }
 function viewAmbientDeclaration(data: RecordPosition, tree: TreeHandle): T.AmbientDeclaration.Parsed {
 	const node = {
@@ -23297,17 +23279,6 @@ function viewAsserts(data: RecordPosition, tree: TreeHandle): T.Asserts.Parsed {
 }
 
 function viewAssertsAnnotation$asserts(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.Asserts>(this, 2, 1, 1, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.TypePredicate | T.Identifier | TSKindId.This>(this, 2, 1, 3, 2);
-			}
-		],
-		false
-	);
-}
-function viewAssertsAnnotation$asserts$native(this: RecordHandle) {
 	return viewSlot<T.Asserts>(this, 2, 1, 1, 2);
 }
 function viewAssertsAnnotation(data: RecordPosition, tree: TreeHandle): T.AssertsAnnotation.Parsed {
@@ -24423,7 +24394,7 @@ const viewTypeParameters$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
+		{ accessor: 'value', storage: '_value', many: false }
 	]
 };
 function viewTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -24499,7 +24470,7 @@ function viewTypeParameter$name(this: RecordHandle) {
 function viewTypeParameter$constraint(this: RecordHandle) {
 	return viewSlot<T.Constraint | undefined>(this, 4, 1, 1, 4);
 }
-function viewTypeParameter$default(this: RecordHandle) {
+function viewTypeParameter$value(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.DefaultType | undefined>(this, 5, 1, 1, 5),
 		[
@@ -24510,7 +24481,7 @@ function viewTypeParameter$default(this: RecordHandle) {
 		false
 	);
 }
-function viewTypeParameter$default$native(this: RecordHandle) {
+function viewTypeParameter$value$native(this: RecordHandle) {
 	return viewSlot<T.DefaultType | undefined>(this, 5, 1, 1, 5);
 }
 function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParameter.Parsed {
@@ -24524,7 +24495,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		const: viewTypeParameter$const,
 		name: viewTypeParameter$name,
 		constraint: viewTypeParameter$constraint,
-		default: viewTypeParameter$default,
+		value: viewTypeParameter$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -24540,7 +24511,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		const: $with$const,
 		name: $with$name,
 		constraint: $with$constraint,
-		default: $with$default,
+		value: $with$value,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -25316,7 +25287,7 @@ const viewTypeParametersElements$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
+		{ accessor: 'value', storage: '_value', many: false }
 	]
 };
 function viewTypeParametersElements$listRead(this: object): readonly unknown[] {
@@ -27400,13 +27371,21 @@ function viewExportStatementDefaultFromClauseFrom(
 }
 
 function viewExportStatementDefaultDeclarationDefaultKw$content(this: RecordHandle) {
-	return viewSlot<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>(
-		this,
-		2,
-		1,
-		1,
-		2
-	);
+	return viewSlot<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>(this, 2, 1, 1, 2);
 }
 function viewExportStatementDefaultDeclarationDefaultKw(
 	data: RecordPosition,
@@ -30323,13 +30302,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapTypeQueryCallExpressionInTypeAnnotation$arguments$native.call(this);
 		}
 	}),
-	[TSKindId.AssertsAnnotation]: Object.freeze({
-		asserts(this: object) {
-			return isRecordPosition(this)
-				? viewAssertsAnnotation$asserts$native.call(this as unknown as RecordHandle)
-				: wrapAssertsAnnotation$asserts$native.call(this);
-		}
-	}),
 	[TSKindId.TupleParameter]: Object.freeze({
 		type(this: object) {
 			return isRecordPosition(this)
@@ -30418,10 +30390,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.TypeParameter]: Object.freeze({
-		default(this: object) {
+		value(this: object) {
 			return isRecordPosition(this)
-				? viewTypeParameter$default$native.call(this as unknown as RecordHandle)
-				: wrapTypeParameter$default$native.call(this);
+				? viewTypeParameter$value$native.call(this as unknown as RecordHandle)
+				: wrapTypeParameter$value$native.call(this);
 		}
 	}),
 	[TSKindId.ConstructSignature]: Object.freeze({

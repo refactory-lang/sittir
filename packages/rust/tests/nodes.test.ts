@@ -1132,12 +1132,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('qualified_type', () => {
 		it('factory produces correct type', () => {
-			const node = ir.qualifiedType({ type: TSKindId.UnitType as never, trait: TSKindId.UnitType as never });
+			const node = ir.qualifiedType({ type: TSKindId.UnitType as never, alias: TSKindId.UnitType as never });
 			expect(node.$type).toBe(TSKindId.QualifiedType);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.qualifiedType({ type: TSKindId.UnitType as never, trait: TSKindId.UnitType as never });
+			const node = ir.qualifiedType({ type: TSKindId.UnitType as never, alias: TSKindId.UnitType as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

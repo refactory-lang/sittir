@@ -7,7 +7,6 @@ export namespace Declaration {
 		readonly $path: K;
 		readonly members: Slot<G, K, 'members', V.Statement.Any<G>>[];
 		readonly implements?: Slot<G, K, 'implements', unknown>;
-		readonly traitClause?: Slot<G, K, 'traitClause', unknown>;
 		readonly type: Slot<
 			G,
 			K,

@@ -788,7 +788,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "asserts_keyword_after"
+			"field": "asserts_after"
 		},
 		{
 			"kind": "slot",
@@ -9292,11 +9292,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "default",
+					"test": "value",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "default"
+							"name": "value"
 						}
 					]
 				}

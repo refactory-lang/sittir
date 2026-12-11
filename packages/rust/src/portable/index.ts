@@ -106,7 +106,6 @@ export interface PortableIds {
 	'declaration.constant.public.parent': TSKindId.ConstItem;
 	'declaration.constant.public.restricted': TSKindId.ConstItem;
 	'declaration.extension': TSKindId.ImplItemBody | TSKindId.ImplItemSemi;
-	'declaration.extension.conformance': TSKindId.ImplItemBody;
 	'declaration.function': TSKindId.FunctionItem | TSKindId.FunctionSignatureItem;
 	'declaration.function.private': TSKindId.FunctionItem | TSKindId.FunctionSignatureItem;
 	'declaration.function.public': TSKindId.FunctionItem | TSKindId.FunctionSignatureItem;
@@ -1103,7 +1102,6 @@ export interface PortableIds {
 		| TSKindId.NeverType
 		| TSKindId.PointerTypeConst
 		| TSKindId.PointerTypeMut
-		| TSKindId.QualifiedType
 		| TSKindId.ReferenceType
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -1123,7 +1121,6 @@ export interface PortableIds {
 	'type.abstract': TSKindId.AbstractType;
 	'type.array': TSKindId.ArrayType;
 	'type.bounded': TSKindId.BoundedType;
-	'type.bracketed': TSKindId.BracketedType;
 	'type.dynamic': TSKindId.DynamicType;
 	'type.function': TSKindId.FunctionTypeFnForm | TSKindId.FunctionTypeTraitForm;
 	'type.generic': TSKindId.GenericType | TSKindId.GenericTypeWithTurbofish;
@@ -1187,7 +1184,7 @@ export interface PortableIds {
 	'type.primitive.integral.size': TSKindId.IsizeKeyword | TSKindId.UsizeKeyword;
 	'type.primitive.never': TSKindId.NeverType;
 	'type.primitive.string': TSKindId.StrKeyword;
-	'type.qualified': TSKindId.QualifiedType;
+	'type.qualified': TSKindId.BracketedType;
 	'type.reference': TSKindId.ReferenceType;
 	'type.tuple': TSKindId.TupleType;
 	'type.unit': TSKindId.UnitType;
@@ -1230,7 +1227,6 @@ export interface PortableTexts {
 	'declaration.constant.public.parent': never;
 	'declaration.constant.public.restricted': never;
 	'declaration.extension': never;
-	'declaration.extension.conformance': never;
 	'declaration.function': never;
 	'declaration.function.private': never;
 	'declaration.function.public': never;
@@ -1614,7 +1610,6 @@ export interface PortableTexts {
 	'type.abstract': never;
 	'type.array': never;
 	'type.bounded': never;
-	'type.bracketed': never;
 	'type.dynamic': never;
 	'type.function': never;
 	'type.generic': never;
@@ -1759,11 +1754,7 @@ export interface PortableKindsAt {
 	'declaration.constant.public.internal': { readonly $path: 'declaration.constant.public.internal' };
 	'declaration.constant.public.parent': { readonly $path: 'declaration.constant.public.parent' };
 	'declaration.constant.public.restricted': { readonly $path: 'declaration.constant.public.restricted' };
-	'declaration.extension': {
-		readonly $path: 'declaration.extension';
-		readonly conformance: PortableKindsAt['declaration.extension.conformance'];
-	};
-	'declaration.extension.conformance': { readonly $path: 'declaration.extension.conformance' };
+	'declaration.extension': { readonly $path: 'declaration.extension' };
 	'declaration.function': {
 		readonly $path: 'declaration.function';
 		readonly private: PortableKindsAt['declaration.function.private'];
@@ -2586,7 +2577,6 @@ export interface PortableKindsAt {
 		readonly abstract: PortableKindsAt['type.abstract'];
 		readonly array: PortableKindsAt['type.array'];
 		readonly bounded: PortableKindsAt['type.bounded'];
-		readonly bracketed: PortableKindsAt['type.bracketed'];
 		readonly dynamic: PortableKindsAt['type.dynamic'];
 		readonly function: PortableKindsAt['type.function'];
 		readonly generic: PortableKindsAt['type.generic'];
@@ -2602,7 +2592,6 @@ export interface PortableKindsAt {
 	'type.abstract': { readonly $path: 'type.abstract' };
 	'type.array': { readonly $path: 'type.array' };
 	'type.bounded': { readonly $path: 'type.bounded' };
-	'type.bracketed': { readonly $path: 'type.bracketed' };
 	'type.dynamic': { readonly $path: 'type.dynamic' };
 	'type.function': { readonly $path: 'type.function' };
 	'type.generic': { readonly $path: 'type.generic'; readonly turbofish: PortableKindsAt['type.generic.turbofish'] };
@@ -2846,12 +2835,6 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['declaration.extension']
-	> & { readonly conformance: PortableIsAt['declaration.extension.conformance'] };
-	'declaration.extension.conformance': PortableGuard<
-		PortableIds['declaration.extension.conformance'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.extension.conformance']
 	> & {};
 	'declaration.function': PortableGuard<
 		PortableIds['declaration.function'],
@@ -4990,7 +4973,6 @@ export interface PortableIsAt {
 		readonly abstract: PortableIsAt['type.abstract'];
 		readonly array: PortableIsAt['type.array'];
 		readonly bounded: PortableIsAt['type.bounded'];
-		readonly bracketed: PortableIsAt['type.bracketed'];
 		readonly dynamic: PortableIsAt['type.dynamic'];
 		readonly function: PortableIsAt['type.function'];
 		readonly generic: PortableIsAt['type.generic'];
@@ -5006,12 +4988,6 @@ export interface PortableIsAt {
 	'type.abstract': PortableGuard<PortableIds['type.abstract'], RustNode, TSKindId, PortableTexts['type.abstract']> & {};
 	'type.array': PortableGuard<PortableIds['type.array'], RustNode, TSKindId, PortableTexts['type.array']> & {};
 	'type.bounded': PortableGuard<PortableIds['type.bounded'], RustNode, TSKindId, PortableTexts['type.bounded']> & {};
-	'type.bracketed': PortableGuard<
-		PortableIds['type.bracketed'],
-		RustNode,
-		TSKindId,
-		PortableTexts['type.bracketed']
-	> & {};
 	'type.dynamic': PortableGuard<PortableIds['type.dynamic'], RustNode, TSKindId, PortableTexts['type.dynamic']> & {};
 	'type.function': PortableGuard<PortableIds['type.function'], RustNode, TSKindId, PortableTexts['type.function']> & {};
 	'type.generic': PortableGuard<PortableIds['type.generic'], RustNode, TSKindId, PortableTexts['type.generic']> & {
@@ -5319,7 +5295,6 @@ const table: PortableTable = {
 		'declaration.constant.public.parent': { ids: [TSKindId.ConstItem], exact: false },
 		'declaration.constant.public.restricted': { ids: [TSKindId.ConstItem], exact: false },
 		'declaration.extension': { ids: [TSKindId.ImplItemBody, TSKindId.ImplItemSemi], exact: true },
-		'declaration.extension.conformance': { ids: [TSKindId.ImplItemBody], exact: false },
 		'declaration.function': { ids: [TSKindId.FunctionItem, TSKindId.FunctionSignatureItem], exact: true },
 		'declaration.function.private': { ids: [TSKindId.FunctionItem, TSKindId.FunctionSignatureItem], exact: false },
 		'declaration.function.public': { ids: [TSKindId.FunctionItem, TSKindId.FunctionSignatureItem], exact: false },
@@ -6592,7 +6567,6 @@ const table: PortableTable = {
 				TSKindId.NeverType,
 				TSKindId.PointerTypeConst,
 				TSKindId.PointerTypeMut,
-				TSKindId.QualifiedType,
 				TSKindId.ReferenceType,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
@@ -6616,7 +6590,6 @@ const table: PortableTable = {
 		'type.abstract': { ids: [TSKindId.AbstractType], exact: true },
 		'type.array': { ids: [TSKindId.ArrayType], exact: true },
 		'type.bounded': { ids: [TSKindId.BoundedType], exact: true },
-		'type.bracketed': { ids: [TSKindId.BracketedType], exact: true },
 		'type.dynamic': { ids: [TSKindId.DynamicType], exact: true },
 		'type.function': { ids: [TSKindId.FunctionTypeFnForm, TSKindId.FunctionTypeTraitForm], exact: true },
 		'type.generic': { ids: [TSKindId.GenericType, TSKindId.GenericTypeWithTurbofish], exact: true },
@@ -6693,7 +6666,7 @@ const table: PortableTable = {
 		'type.primitive.integral.size': { ids: [TSKindId.IsizeKeyword, TSKindId.UsizeKeyword], exact: true },
 		'type.primitive.never': { ids: [TSKindId.NeverType], exact: true },
 		'type.primitive.string': { ids: [TSKindId.StrKeyword], exact: true },
-		'type.qualified': { ids: [TSKindId.QualifiedType], exact: true },
+		'type.qualified': { ids: [TSKindId.BracketedType], exact: true },
 		'type.reference': { ids: [TSKindId.ReferenceType], exact: true },
 		'type.tuple': { ids: [TSKindId.TupleType], exact: true },
 		'type.unit': { ids: [TSKindId.UnitType], exact: true }
@@ -6927,7 +6900,7 @@ const table: PortableTable = {
 			{ path: 'type.primitive', within: [], test: [] }
 		],
 		[TSKindId.BoundedType]: [{ path: 'type.bounded', within: [], test: [] }],
-		[TSKindId.BracketedType]: [{ path: 'type.bracketed', within: [], test: [] }],
+		[TSKindId.BracketedType]: [{ path: 'type.qualified', within: [], test: [] }],
 		[TSKindId.BreakExpression]: [{ path: 'statement.break', within: [], test: [] }],
 		[TSKindId.CallExpression]: [
 			{ path: 'expression.call', within: [], test: [] },
@@ -7938,14 +7911,7 @@ const table: PortableTable = {
 		[TSKindId.IdentKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.Identifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.IfExpression]: [{ path: 'statement.if', within: [], test: [] }],
-		[TSKindId.ImplItemBody]: [
-			{
-				path: 'declaration.extension.conformance',
-				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [376], slots: { '378': 2 } } }]
-			},
-			{ path: 'declaration.extension', within: [], test: [] }
-		],
+		[TSKindId.ImplItemBody]: [{ path: 'declaration.extension', within: [], test: [] }],
 		[TSKindId.ImplItemSemi]: [{ path: 'declaration.extension', within: [], test: [] }],
 		[TSKindId.IndexExpression]: [{ path: 'expression.subscript', within: [], test: [] }],
 		[TSKindId.IntegerLiteralBinary]: [{ path: 'literal.number.integer.binary', within: [], test: [] }],
@@ -8315,7 +8281,6 @@ const table: PortableTable = {
 		[TSKindId.PathKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.PointerTypeConst]: [{ path: 'type.pointer', within: [], test: [] }],
 		[TSKindId.PointerTypeMut]: [{ path: 'type.pointer', within: [], test: [] }],
-		[TSKindId.QualifiedType]: [{ path: 'type.qualified', within: [], test: [] }],
 		[TSKindId.RangeExpressionBounded]: [
 			{
 				path: 'expression.range.inclusive',
@@ -9856,7 +9821,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [390], kinds: [] }
 		},
-		trait: {
+		alias: {
 			exclusive: { types: [], kinds: [252] },
 			unsafe: { types: [], kinds: [384] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
@@ -10800,7 +10765,7 @@ declare module '../types.js' {
 	interface QualifiedType {
 		readonly __slotFlags__?: {
 			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
-			readonly trait: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly alias: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface ArrayType {

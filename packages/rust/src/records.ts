@@ -257,7 +257,7 @@ export const records = {
 		words: 4,
 		builtWords: 4,
 		type_: { word: 2, width: 1, forms: 3, built: 2 },
-		trait_: { word: 3, width: 1, forms: 3, built: 3 }
+		alias: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	LifetimeNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, forms: 1, built: 2 } },
 	ArrayTypeNode: {

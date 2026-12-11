@@ -128,6 +128,8 @@ const SINGLE_STATEMENT_BODY = 'ECMAScript IfStatement and IterationStatement: th
 const WITH_BODY = 'ECMAScript WithStatement: the body is a Statement, as an if or loop body is; tsc refuses every `with` (TS1101 in strict code, TS2410)';
 const LABELLED_ITEM = 'ECMAScript LabelledItem: a label takes a Statement, or outside strict code a function declaration; TypeScript takes no declaration after a label, `var` and functions included (tsc TS1344)';
 const EXPORTED_USING = 'TypeScript ExportDeclaration: neither `export` nor `export default` takes a `using` or `await using` declaration (tsc TS1491, TS1495, TS1005)';
+const EXPORTED_DEFAULT_DECLARATION = 'ECMAScript ExportDeclaration: `export default` takes a hoistable or class declaration, or an expression; TypeScript adds an interface, and takes no variable, enum, type alias, namespace, module, import-alias or ambient declaration there (tsc TS1109, TS1005)';
+const DOUBLED_DECLARE = 'TypeScript modifiers: a declaration takes `declare` once (tsc TS1030)';
 const EMPTY_IF_BODY = 'TypeScript IfStatement: the consequence is never the empty statement, which ECMA-262 accepts there (tsc TS1313)';
 const ifBody = (text: string, declared: string, production = SINGLE_STATEMENT_BODY) => ({ text, form: ['if', { symbol: 'parenthesized_expression' }, { symbol: declared }], kind: 'if_statement', production });
 const labelled = (text: string, declared: string) => ({ text, form: [{ symbol: 'identifier' }, ':', { symbol: declared }], kind: 'labeled_statement', production: LABELLED_ITEM });
@@ -159,6 +161,18 @@ const EXPORTED_USING_WITNESSES = [
 	{ text: 'export using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
 	{ text: 'export await using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
 	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
+] as const;
+const DOUBLED_DECLARE_WITNESSES = [{ text: 'declare declare const x: number;\n', form: ['declare', { symbol: 'ambient_declaration' }], kind: 'ambient_declaration', production: DOUBLED_DECLARE }] as const;
+const exportedDefault = (text: string, declared: string) => ({ text, form: ['export', 'default', { symbol: declared }], kind: 'export_statement', production: EXPORTED_DEFAULT_DECLARATION });
+const EXPORTED_DEFAULT_DECLARATION_WITNESSES = [
+	exportedDefault('export default const x = 1;\n', 'lexical_declaration'),
+	exportedDefault('export default var x = 1;\n', 'variable_declaration'),
+	exportedDefault('export default enum E {}\n', 'enum_declaration'),
+	exportedDefault('export default type T = number;\n', 'type_alias_declaration'),
+	exportedDefault('export default namespace N {}\n', 'internal_module'),
+	exportedDefault("export default module 'm' {}\n", 'module'),
+	exportedDefault('export default import A = B;\n', 'import_alias'),
+	exportedDefault('export default declare const y: number;\n', 'ambient_declaration')
 ] as const;
 const singleStatement = ($: Readonly<Record<string, SymbolRule<string>>>, name: string, ...refused: ReturnType<typeof match>[]) =>
 	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
@@ -731,7 +745,7 @@ export default grammar(enrich(base), wire({
 			1: variant('declaration'),
 			'1/2/0': { type: 'SYMBOL', name: '_declaration_without_using' },
 			'1/2/1': variant('default_kw'),
-			'1/2/1/1/0': { type: 'SYMBOL', name: '_declaration_without_using' },
+			'1/2/1/1/0': { type: 'SYMBOL', name: '_default_declaration' },
 			'1/2/1/1/1': variant('value')
 		},
 
@@ -812,7 +826,14 @@ export default grammar(enrich(base), wire({
 		_case_clause_declaration: vocabulary(() =>
 			edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration'), match('import_alias')) })
 		),
+		ambient_declaration: reauthored('accepts-invalid-syntax', DOUBLED_DECLARE_WITNESSES, ($, original) => edit(original, { '1/0': $._declaration_without_ambient })),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
+		_declaration_without_ambient: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_ambient' }), { '.': narrow.except(match('ambient_declaration')) })),
+		_default_declaration: vocabulary(() =>
+			edit(copy('declaration', { name: '_default_declaration' }), {
+				'.': narrow.except(match('lexical_declaration'), match('variable_declaration'), match('using_declaration'), match('enum_declaration'), match('type_alias_declaration'), match('internal_module'), match('module'), match('import_alias'), match('ambient_declaration'))
+			})
+		),
 		if_statement: reauthored('accepts-invalid-syntax', IF_BODY_WITNESSES, ($, original) => edit(original, { '2/consequence:': $._if_consequence })),
 		else_clause: reauthored('accepts-invalid-syntax', ELSE_BODY_WITNESSES, ($, original) => edit(original, { 1: field('body', $._single_statement) })),
 		for_in_statement: reauthored('accepts-invalid-syntax', FOR_IN_BODY_WITNESSES, ($, original) => edit(original, { '3/body:': $._single_statement })),
@@ -968,7 +989,7 @@ export default grammar(enrich(base), wire({
 						}
 					]
 				],
-				['accepts-invalid-syntax', EXPORTED_USING_WITNESSES]
+				['accepts-invalid-syntax', [...EXPORTED_USING_WITNESSES, ...EXPORTED_DEFAULT_DECLARATION_WITNESSES]]
 			],
 			($) =>
 				choice(
@@ -990,7 +1011,7 @@ export default grammar(enrich(base), wire({
 								field('declaration', $._declaration_without_using),
 								seq(
 									'default',
-									choice(field('declaration', $._declaration_without_using), seq(field('value', $.expression), $._semicolon))
+									choice(field('declaration', $._default_declaration), seq(field('value', $.expression), $._semicolon))
 								)
 							)
 						)

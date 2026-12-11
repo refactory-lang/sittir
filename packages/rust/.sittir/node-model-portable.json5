@@ -2121,10 +2121,10 @@
       ]
     },
     "bracketed_type": {
-      "vocab": "type.bracketed",
+      "vocab": "type.qualified",
       "read": [
         {
-          "vocab": "type.bracketed",
+          "vocab": "type.qualified",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2136,10 +2136,63 @@
           "name": "type",
           "route": "slot",
           "slot": "type",
+          "except": [
+            "qualified_type"
+          ],
           "path": [
             {
               "owner": "bracketed_type",
               "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "route": "nested",
+          "via": [
+            {
+              "field": "type",
+              "kind": "qualified_type",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "qualified_type",
+          "slot": "type",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "bracketed_type",
+              "slot": "type"
+            },
+            {
+              "owner": "qualified_type",
+              "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "trait",
+          "route": "nested",
+          "via": [
+            {
+              "field": "type",
+              "kind": "qualified_type",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "qualified_type",
+          "slot": "alias",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "bracketed_type",
+              "slot": "type"
+            },
+            {
+              "owner": "qualified_type",
+              "slot": "alias"
             }
           ]
         }
@@ -10722,27 +10775,6 @@
       "vocab": "declaration.extension",
       "read": [
         {
-          "vocab": "declaration.extension.conformance",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  376
-                ],
-                "slots": {
-                  "378": 2
-                }
-              }
-            }
-          ]
-        },
-        {
           "vocab": "declaration.extension",
           "toplevel": true,
           "within": [],
@@ -14532,42 +14564,6 @@
         "terminals": [],
         "list": false
       }
-    },
-    "qualified_type": {
-      "vocab": "type.qualified",
-      "read": [
-        {
-          "vocab": "type.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "type",
-          "route": "slot",
-          "slot": "type",
-          "path": [
-            {
-              "owner": "qualified_type",
-              "slot": "type"
-            }
-          ]
-        },
-        {
-          "name": "trait",
-          "route": "slot",
-          "slot": "trait",
-          "path": [
-            {
-              "owner": "qualified_type",
-              "slot": "trait"
-            }
-          ]
-        }
-      ]
     },
     "range_expression_bounded": {
       "vocab": "expression.range",
@@ -23443,15 +23439,15 @@
       },
       {
         "depth": 2,
-        "paths": 85,
-        "kinds": 118,
+        "paths": 84,
+        "kinds": 117,
         "refinements": 5
       },
       {
         "depth": 3,
-        "paths": 97,
-        "kinds": 113,
-        "refinements": 63
+        "paths": 96,
+        "kinds": 112,
+        "refinements": 62
       },
       {
         "depth": 4,

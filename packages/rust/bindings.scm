@@ -52,7 +52,7 @@
 ((signature_method_declaration (parameters (_)? @_list)) @declaration.member.method.signature.static (#not-kind-eq? @_list "parameters_elements_receiver"))
 (impl_item_body) @declaration.impl
 (impl_item_semi) @declaration.impl
-(impl_item_body trait: (impl_item_positive_clause trait: (_) @implements)) @declaration.impl.conformance
+(impl_item_body trait: (impl_item_positive_clause trait: (_) @implements))
 (trait_item) @declaration.type.interface.trait
 (trait_item bounds: (trait_bounds bounds: (_) @extends))
 (trait_item (declaration_list (function_item) @declaration.member.method))
@@ -480,9 +480,10 @@
 (abstract_type) @type.abstract
 (dynamic_type) @type.dynamic
 (bounded_type) @type.bounded
-(qualified_type) @type.qualified
-(qualified_type alias: (_) @trait)
-(bracketed_type) @type.bracketed
+(bracketed_type) @type.qualified
+(bracketed_type type: (qualified_type type: (_) @type))
+(bracketed_type type: (qualified_type alias: (_) @trait))
+(bracketed_type type: (_) @type)
 (scoped_type_identifier) @identifier.scoped
 (scoped_type_identifier path: (_) @qualifier)
 (scoped_type_identifier_in_expression_position) @identifier.scoped
