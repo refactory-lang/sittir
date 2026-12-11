@@ -5,7 +5,7 @@ import { assemblePredicted, assembleUnsurfaced, predictedRawGrammarOf } from '..
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { slotModelOf } from '../../bindings/input.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import { bareAcceptClosure } from '../../emitters/from.ts';
+import { bareAcceptClosure } from '../model/from.ts';
 import { buildNodeModel } from '../../emitters/node-model.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { RenderRule } from '../../types/rule.ts';

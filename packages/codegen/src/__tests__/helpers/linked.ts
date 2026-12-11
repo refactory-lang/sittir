@@ -2,7 +2,7 @@ import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 import { link, type LinkOptions } from '../../compiler/link.ts';
 import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx, type AssembledNodeMap } from '../../compiler/assemble.ts';
-import { deriveSurface } from '../../emitters/surface/surface.ts';
+import { deriveSurface } from '../../compiler/model/surface.ts';
 import { collectGrammarDiagnosticsForGrammar } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { collectGeneratedKindEntries, predictedIdTablesOf, predictedKindsOf, type GeneratedIdEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { registerOptions } from '../../compiler/model/site-preferences.ts';

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { renderAsEntryRecords } from '../../emitters/surface/diagnostics.ts';
-import { deriveSurface } from '../../emitters/surface/surface.ts';
 import type { RawGrammar } from '../types.ts';
 
 const UPSTREAM = {
@@ -15,7 +14,6 @@ const UPSTREAM = {
 const surfaced = (raw: RawGrammar) => {
 	const collected = diagnosePredicted(raw);
 	completeNodeMap(collected, raw.name);
-	deriveSurface({ nodeMap: collected.nodeMap, generatedIdTables: collected.linked.generatedIdTables });
 	return [...collected.diagnostics, ...renderAsEntryRecords(collected.nodeMap, collected.linked, raw)];
 };
 

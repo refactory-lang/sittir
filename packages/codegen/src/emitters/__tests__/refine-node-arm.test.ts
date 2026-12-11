@@ -7,7 +7,7 @@ import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
 import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../../compiler/assemble.ts';
-import { deriveSurface } from '../surface/surface.ts';
+import { deriveSurface } from '../../compiler/model/surface.ts';
 import { emitTypes } from '../types.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 

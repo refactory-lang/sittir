@@ -6,7 +6,7 @@ import { AssembledBranch, AssembledPattern, AssembledPunctuation, AssembledSuper
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type { SeqRule } from '../../types/rule.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 const entries: KindEnumEntry[] = [
 	{ id: 1, lexicalRank: 1, kind: 'name', member: 'Name' },

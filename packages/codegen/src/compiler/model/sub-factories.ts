@@ -1,6 +1,6 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { PortableMountCall } from '@sittir/types';
-import type { NodeMap } from '../../compiler/types.ts';
+import type { NodeMap } from '../types.ts';
 import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
 import {
 	storageNodeOf,
@@ -17,18 +17,11 @@ import {
 	type NodeOrTerminal,
 	type TextValueStorage,
 	isTextStorage
-} from '../../compiler/model/node-map.ts';
-import {
-	forwardedTargetKind,
-	isSlotBearingCompound,
-	isTextLeaf,
-	classifyFactoryEmission,
-	classifyFactoryShape,
-	resolveDirectFactorySlot
-} from '../shared.ts';
-import { lowerCamelCase } from '../../compiler/model/casing.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
-import { valueStorageOf } from '../../compiler/model/field-storage.ts';
+} from './node-map.ts';
+import { forwardedTargetKind, isSlotBearingCompound, isTextLeaf, classifyFactoryEmission, classifyFactoryShape, resolveDirectFactorySlot } from './shared.ts';
+import { lowerCamelCase } from './casing.ts';
+import type { KindEnumEntry } from './kind-discriminant.ts';
+import { valueStorageOf } from './field-storage.ts';
 import { exportedIrKeyOf } from './surface.ts';
 
 export interface ValueArm {
@@ -462,7 +455,7 @@ export function tupleSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly Fla
 		const group = nodeMap.nodes.get(storageKindOfRef(value.node));
 		if (group === undefined || !group.seated) continue;
 		if (group.rawFactoryName === undefined) continue;
-		if (parentShape === 'forwarded' && exportedIrKeyOf(group, nodeMap) !== undefined) continue;
+		if (parentShape === 'forwarded' && exportedIrKeyOf(group) !== undefined) continue;
 		const shape = classifyFactoryShape(group, nodeMap);
 		if (shape !== 'spread' && shape !== 'elements' && !(shape === 'forwarded' && forwardsToSpreadTarget(group, nodeMap, true))) continue;
 		seats.push({ slot, group });

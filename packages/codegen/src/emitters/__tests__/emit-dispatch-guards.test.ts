@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dispatchNodeMapByTaxonomy, type NodeDispatchEmitters } from '../emit.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { EmitCollector, emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';

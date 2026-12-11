@@ -1,6 +1,5 @@
 import type { SeamOrigin } from '../types/rule.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
@@ -9,8 +8,6 @@ import { Delimiter } from '@sittir/common/delimiter';
 import { AssembledLeaf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {
-	BLANK_ARM,
-	type PreferenceArm,
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
 import type { DisplayUnions, DisplayUnionMember, NodeMap } from '../compiler/types.ts';
@@ -26,6 +23,7 @@ import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, typ
 import { lineBreakTerminatedKinds, lineTerminatedKinds } from '../compiler/model/trivia.ts';
 import { PREFERRED_NEWLINE, indentChars, indentUnitOf, newlineArms } from '../compiler/model/layout-kinds.ts';
 import type { JoinFacts } from '../compiler/model/join-seams/index.ts';
+import { armIdOf, idOf, type IdEntry } from '../compiler/model/render-options-rs.ts';
 
 export type SeamStrength = 'Fallback' | 'Cascade' | 'Declared';
 
@@ -130,24 +128,12 @@ const DELIMITER_BITS: Readonly<Record<string, number>> = Object.fromEntries(
 	Object.entries(Delimiter).map(([member, bits]) => [`Delimiter.${member}`, bits])
 );
 
-type IdEntry = KindEntryLike & { readonly id?: number };
-
 function byTuple(a: readonly string[], b: readonly string[]): number {
 	for (let i = 0; i < a.length; i++) {
 		if (a[i]! < b[i]!) return -1;
 		if (a[i]! > b[i]!) return 1;
 	}
 	return 0;
-}
-
-function idOf(kindEntries: readonly IdEntry[], kind: string, at: string): number {
-	const entry = findEntryForKindName(kindEntries, kind);
-	if (entry?.id === undefined) throw new Error(`options.rs: ${at} names kind '${kind}', which has no kind id`);
-	return entry.id;
-}
-
-export function armIdOf(kindEntries: readonly IdEntry[], arm: PreferenceArm, at: string): number {
-	return arm.kind === undefined && arm.value === BLANK_ARM ? BLANK_KIND_ID : idOf(kindEntries, arm.kind ?? arm.value, at);
 }
 
 function screaming(s: string): string {

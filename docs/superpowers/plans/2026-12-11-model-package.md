@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; not started. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open.
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; not started. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2").
 
 ## Global Constraints
 
@@ -278,11 +278,12 @@ It also proposes the shapes' names, and the name of the mapped type that writes 
 - Modify: `bindings/facts.ts`. `ModelNode` and `ModelSlot` keep only the facts they add over the record's types.
 - Modify: `tools/src/validate/common.ts`. `parseNodeModel` reads the record's facts instead of rebuilding them, and `ParsedNodeModel` and `ParsedModelNode` keep only what they add over the record's types.
 - Modify: `emitters/node-model-read.ts`. A helper goes when the record now holds its fact.
+- Create: `packages/model/src/node-model-portable.ts`, declaring `PortableNodeModel` (Task 1 notes, ruling 2), with its slot typed as the record's slot; and `packages/model/src/effects.ts`, with `LeadMatch` and `LeadWithin` moved from `dsl/verbs/effects.ts`. Both are workspace-only exports. `emitPortableNodeModel` is typed with `PortableNodeModel`, and the copies go: `PortableModel` and `ModelKind` in the tools tests, and `PortableNodeModel` in `portable-read-entries-unique.test.ts`. If the writer writes slot facts beyond the record's slot (`ModelSlot`'s own), that's a stop for review.
 - Test: the tools suite. Every `LoadedNodeModel` table is unchanged, for every grammar with a record.
 
 - [ ] **Step 1: Write the comparison.** Before the change, dump every `LoadedNodeModel` table, for every grammar with a record, to a scratch file.
-- [ ] **Step 2: Move the readers.**
-- [ ] **Step 3: Compare.** Expected: every table is equal. A difference is a stop for review.
+- [ ] **Step 2: Move the readers, and declare the portable node model's type.**
+- [ ] **Step 3: Compare.** Expected: every table is equal, and `node-model-portable.json5` is byte-identical. A difference is a stop for review.
 - [ ] **Step 4: Run the type check and the suite.**
   Run: `pnpm run type-check && pnpm test`
   Expected: the base's failures only.
@@ -399,7 +400,8 @@ The census, which goes in the PR body:
 
 The census, by sittir-implement at 443817deb, reviewed by brainstorm on 2026-12-11. Readers were found through import resolution, re-exports included, and a text search for the file names. Its three open rows are ruled by the spec's rules:
 1. **`ConflictResolutionsFile`** (`dsl/conflict-resolutions.ts`, with the four declarations it names there): tooling, Part 1. `resolutions.json` is read outside codegen: a tools test imports the type, and each grammar file imports the JSON to hand to `wire`. It moves to `packages/model/src/conflict-resolutions.ts`, and the DSL model's census finds it there.
-2. **The portable node model** (`node-model-portable.json5`): tooling, Part 1. Its writer, `emitPortableNodeModel`, declares no type, and its readers keep copies of their own: `PortableModel` and `ModelKind` in two tools tests, and `PortableNodeModel` in codegen's `portable-read-entries-unique.test.ts`. Part 1 declares the file's type once, as `PortableNodeModel`, and types the writer with it; every copy goes. Its module is named after the file it types, `node-model-portable.ts`, since `node-model.ts` is the record's. Task 4 traces its closure first. A declaration it names that isn't plain data and isn't already the model's stops for review.
+2. **The portable node model** (`node-model-portable.json5`): tooling, declared new. Its writer, `emitPortableNodeModel`, declares no type, and its readers keep copies of their own: `PortableModel` and `ModelKind` in two tools tests, and `PortableNodeModel` in codegen's `portable-read-entries-unique.test.ts`. The file's type is declared once, as `PortableNodeModel`, and the writer is typed with it; every copy goes. Its module is named after the file it types, `node-model-portable.ts`, since `node-model.ts` is the record's.
+   - **Moved to Part 2** (brainstorm, 2026-12-11, on implement's trace of its closure). The closure is plain data: `Pin`, `SlotStep`, `SlotSelector`, `NamespaceLevel`, the written read, covered and slot records, and `@sittir/types`' `PortableCondition`. It also names two declarations that aren't the model's yet. `container.slots[].slot` is the bindings' `ModelSlot`, the bindings' view of the record's slot, which Part 2 reduces to what it adds over the record's slot type. And `read.within` is `LeadMatch`, from `dsl/verbs/effects.ts`. So `PortableNodeModel` is declared in Task 9, once the record's slot type exists, with its slot typed as the record's slot. `LeadMatch` and `LeadWithin` move with it, to `packages/model/src/effects.ts`, because the model can't import them from codegen; the DSL model's census finds them there.
 3. **`arenaRefOf`, `indexOf`, `writeTrivia`, `writeUnitSides`, `sharedEngine`:** they stay in common. Tools uses them as a consumer of the runtime, and codegen uses none of them, so they aren't shared facts. Input 4 now says so.
 
 | sort | declarations |
@@ -407,7 +409,8 @@ The census, by sittir-implement at 443817deb, reviewed by brainstorm on 2026-12-
 | shared, Part 1 | `ERROR_KIND_ID`, `ERROR_KIND_NAME`, `Delimiter`, `BLANK_KIND_ID`, `armsDiffer`, `armsRequireSlot` |
 | stays in common | `blankArmStored` and `blankArmRead`, so `blank-arm.ts` splits; the five of ruling 3 |
 | shared, Part 4 | `Multiplicity`, still in codegen's `types/rule.ts` |
-| tooling, Part 1 | `Body`, with its 13 node types and `JoinArm` (`render-bodies.json`); `ConflictResolutionsFile`, with the four it names (`resolutions.json`); `PortableNodeModel`, declared new (`node-model-portable.json5`) |
+| tooling, Part 1 | `Body`, with its 13 node types and `JoinArm` (`render-bodies.json`); `ConflictResolutionsFile`, with the four it names (`resolutions.json`) |
+| tooling, Part 2 | `PortableNodeModel`, declared new (`node-model-portable.json5`), with `LeadMatch` and `LeadWithin` (ruling 2) |
 | tooling, Part 4 | `GrammarDiagnostic`, which names 50 declarations, nearly all rule types; its readers' copies, `GrammarDiagnosticEntry` and `DiagnosticEntryBase` (`validation-report.ts`) and `UnionSlotRoutedDiagnostic` (`template-coverage.ts`), keep only what they add |
 | node model, Part 2 | `NodeMap`, `AssembledNode`, `PolymorphVariantDescriptor`, `PolymorphVariantMap`, `FactoryShape`, `FactorySlotMeta`, `DelimiterFacetRole`, `SerializedNodeModel`, `SpelledTriviaForm`, `SpelledTriviaTable` (the record's `spelledTrivia`) |
 | rule model, Part 4 | `RenderRule`, `SimplifiedRule` |
