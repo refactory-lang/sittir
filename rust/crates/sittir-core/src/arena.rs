@@ -567,8 +567,13 @@ pub struct ArenaChunks {
     /// The `TextRef` chunk native writers append to, and the string chunks
     /// its `TextRefs` name so far, each of which it counted once.
     text_refs: Option<(u32, Vec<u32>)>,
-    /// The pool's entries, by their text (`intern`).
-    pool: HashMap<Box<str>, Address>,
+    /// The pool's entries, each found by a hash of its text (`pool_hasher`)
+    /// and compared against its own bytes, so the table holds addresses
+    /// alone (`intern`).
+    pool: hashbrown::HashTable<Address>,
+    /// The hash the pool finds an entry by: keyed per arena, since the text
+    /// is any caller's.
+    pool_hasher: std::hash::RandomState,
     /// The built `TextRef`s, by their kind and pool entry (`built_text_ref`).
     built_text_refs: HashMap<(KindId, Address), Address>,
     /// The bytes the chunks take, their counts included: what `put` adds,
@@ -584,7 +589,7 @@ impl ArenaChunks {
     /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: HashMap::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false }
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), pool_hasher: std::hash::RandomState::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders

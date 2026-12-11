@@ -9,6 +9,7 @@
 
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, ChunkMem, TextRef, STRING_CHUNK_BYTES};
 use crate::types::KindId;
+use std::hash::BuildHasher;
 
 /// The bytes of an entry's head, its text's length, before its text.
 pub const HEAD_BYTES: u32 = 4;
@@ -84,7 +85,8 @@ impl ArenaChunks {
     /// The pool entry of `text`, written when the pool holds none, with no
     /// count taken.
     fn pool_entry(&mut self, text: &str) -> Result<Address, ArenaError> {
-        if let Some(&at) = self.pool.get(text) {
+        let hash = self.pool_hasher.hash_one(text.as_bytes());
+        if let Some(&at) = self.pool.find(hash, |&at| self.entry_text(at).is_ok_and(|entry| entry == text.as_bytes())) {
             return Ok(at);
         }
         let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
@@ -108,14 +110,21 @@ impl ArenaChunks {
         let out = unsafe { &mut mem.slice_mut()[byte as usize..(byte + size) as usize] };
         out[..HEAD_BYTES as usize].copy_from_slice(&len.to_le_bytes());
         out[HEAD_BYTES as usize..(HEAD_BYTES + len) as usize].copy_from_slice(text.as_bytes());
-        self.pool.insert(text.into(), at);
+        let mut pool = std::mem::take(&mut self.pool);
+        pool.insert_unique(hash, at, |&at| self.pool_hash(at));
+        self.pool = pool;
         Ok(at)
+    }
+
+    /// The hash the pool finds the entry at `at` by: its text's.
+    fn pool_hash(&self, at: Address) -> u64 {
+        self.pool_hasher.hash_one(self.entry_text(at).unwrap_or_default())
     }
 
     /// Forgets each pool entry and built `TextRef` that chunk `chunk`, now
     /// freed, held, and each built `TextRef` naming an entry there.
     pub(super) fn forget_pool(&mut self, chunk: u32) {
-        self.pool.retain(|_, at| at.chunk() != chunk);
+        self.pool.retain(|at| at.chunk() != chunk);
         self.built_text_refs.retain(|&(_, entry), at| at.chunk() != chunk && entry.chunk() != chunk);
     }
 
