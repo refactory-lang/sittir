@@ -1,6 +1,6 @@
 # The model package
 
-**Status:** draft for the user's approval, revised 2026-12-11. Written by sittir-brainstorm from the user's answers that day:
+**Status:** approved by the user, 2026-12-11 ("Approve"), with the calls listed for review. Written by sittir-brainstorm from the user's answers that day:
 - the why: "You're right about the reasoning behind the model package" (below);
 - the rule types: "Move them too";
 - the scope: asked to approve the first draft, the user asked "Model shouldn't be runtime - it should be rule model/node model/tooling model right?". They then picked, on that basis, "(a) Declared shapes" for the node model, and "Yes, that's it" for the tooling model as the types of what codegen writes and tools reads.
