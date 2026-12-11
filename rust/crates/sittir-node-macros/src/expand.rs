@@ -1052,7 +1052,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
         .zip(&keys)
         .map(|((_, _, slot), key)| match (slot.cell.bit, slot.cell.count) {
             (Some(_), false) => quote! {
-                if let ::core::option::Option::Some(__sides) = __rt::flag_sides(&routes, __PRESENCES, i, #key, __child, ctx) {
+                if let ::core::option::Option::Some(__sides) = __rt::flag_sides(&routes, #key, __child, ctx) {
                     __flags.push(__sides);
                 }
             },

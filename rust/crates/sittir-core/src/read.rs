@@ -1289,23 +1289,20 @@ pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx
         })
         .chain(routed.routes.iter().enumerate().filter_map(|(at, &route)| {
             let (Route::Slot { slot, .. }, Some(Presence::Flag { .. })) = (route, route.presence(routed.presences)) else { return None };
-            flag_sides(&routed.routes, routed.presences, at, routed.keys[slot.index()], routed.children[at].index, ctx)
+            flag_sides(&routed.routes, routed.keys[slot.index()], routed.children[at].index, ctx)
         }))
         .collect()
 }
 
 /// The sides of the keyword of the flag keyed `key`, the child at `index`,
-/// at `at` among `routes`, at the slot's item 0, as `ctx` seats them
-/// (`ReadCtx::child_sides`): none unless a trivia route lies beside it past
-/// the flags beside it (`presences`), the only place an entry of its sides
-/// lies. A record's flags, which keep no row, are listed together before
-/// the trivia between them.
+/// at the slot's item 0, as `ctx` seats them (`ReadCtx::child_sides`):
+/// none unless its holder's `routes` hold an extra, the only place an entry
+/// of a flag's sides comes from. A record lists its flags and its rowless
+/// units before the trivia between its cells, so the extra need not be
+/// listed beside the flag it sits beside.
 #[must_use]
-pub fn flag_sides<T: crate::trivia::FromTriviaText + 'static>(routes: &[Route], presences: &[Option<Presence>], at: usize, key: &'static str, index: NodeIndex, ctx: &ReadCtx<'_>) -> Option<crate::layout::UnitSides<T>> {
-    fn trivia_past_flags<'r>(mut around: impl Iterator<Item = &'r Route>, presences: &[Option<Presence>]) -> bool {
-        around.find(|route| !matches!(route.presence(presences), Some(Presence::Flag { .. }))).is_some_and(|route| matches!(route, Route::Trivia))
-    }
-    if !trivia_past_flags(routes[..at].iter().rev(), presences) && !trivia_past_flags(routes[at + 1..].iter(), presences) {
+pub fn flag_sides<T: crate::trivia::FromTriviaText + 'static>(routes: &[Route], key: &'static str, index: NodeIndex, ctx: &ReadCtx<'_>) -> Option<crate::layout::UnitSides<T>> {
+    if !routes.iter().any(|route| matches!(route, Route::Trivia)) {
         return None;
     }
     Some(crate::layout::UnitSides { slot: key.to_owned(), item: ItemIndex(0), trivia: ctx.child_sides(index)? })

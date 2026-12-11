@@ -13,6 +13,8 @@ const CASES: readonly (readonly [Grammar, string, string, string, string])[] = [
 	['rust', 'impl S {\n    default /* c */ fn f() {}\n}\n', 'defaultness', 'default /* c */ fn f() {}', 'fn f() {}'],
 	['rust', 'static /*d*/ mut X: i32 = 1;\n', 'mutable', 'static /*d*/ mut X: i32 = 1;', 'static X: i32 = 1;'],
 	['rust', 'fn g() {\n    let mut /*c*/ x = 1;\n}\n', 'mutable', 'let mut /*c*/ x = 1;', 'let x = 1;'],
+	['rust', 'fn g() {\n    let mut /* c */ _ = 1;\n}\n', 'mutable', 'let mut /* c */ _ = 1;', 'let _ = 1;'],
+	['rust', 'fn g() {\n    let &mut /* c */ _ = y;\n}\n', 'exclusive', '&mut /* c */ _', '&_'],
 	['typescript', 'async /* c */ function f() {}\n', 'async', 'async /* c */ function f() {}\n', 'function f() {}\n'],
 	['typescript', 'class C {\n  static /* c */ async m() {}\n}\n', 'static', 'static /* c */ async m() {}', 'async m() {}'],
 	['python', 'async \\\ndef f(): pass\n', 'async', 'async \\\ndef f(): pass', 'def f(): pass'],
