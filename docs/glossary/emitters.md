@@ -3751,35 +3751,6 @@ Both templates a body becomes use the `write!` vocabulary: the kind template
 (`View::new(&node.return_type, "->{}")`), with `{{` and `}}` for literal
 braces in either.
 
-### `packages/codegen/src/emitters/render-body.ts::Body`
-
-`text` is literal token text; adjacent texts merge in `concat`. `indent`
-and `dedent` are a NEWLINE-carrying depth move — an INDENT/DEDENT rule, or
-the fixed text of a hidden kind that is exactly the depth arms' stamped
-identity (`isDepthText`) — printed as `w.indent()`/`w.dedent()` sink calls,
-never as text; `printStatements`'s payload rule folds a following literal's
-leading whitespace into the call. `tokenSeam` is the fixed text of a
-hidden kind that is nothing but whitespace and not depth text (the newline
-external): printed as `w.token_seam(...)`, which coalesces like a seam but
-is never dropped, since it is a token the source holds. None of the three
-merge with `text`, and all read as an expression at a seam.
-`slot` references a slot by storage name. `space` is a statically resolved
-spaced seam. `adjacent` prints as `w.adjacent()` before the next sink call,
-which reads it as "no seam space here". `seam` names a token seam site
-(`lparen_before`) whose whitespace is a node field resolved at render
-time; it prints directly as `w.site(node.<field>.unwrap_or(0))` — no local
-is bound for it — and, like `slot`, reads as an expression at a seam. `if`
-tests its arms for presence in order and takes the literal `fallback` when
-none holds.
-
-### `packages/codegen/src/emitters/render-body.ts::SeamNode`
-
-A token seam site in a body, named by its node field
-(`lparen_before`); `seam()` builds one. It carries no text of its own:
-`printStatements` prints it directly as `w.site(node.<field>.unwrap_or(0))`,
-resolved from the node field at render time — no local is ever bound
-for it.
-
 ### `packages/codegen/src/emitters/render-body.ts::isWhitespaceOnly`
 
 Whether a fixed text is nothing but whitespace: the one predicate behind
@@ -3908,12 +3879,6 @@ Removes from a presence gate the seams that the slot's own arms write.
 `seamFieldsOf` names, per slot, the seam fields owned by its arms; a gate arm
 that tests that slot loses them from its body, recursively through nested
 gates and fallbacks. A gate with a kinds test is left whole.
-
-### `packages/codegen/src/emitters/render-body.ts::WordSeamNode`
-
-A seam whose payload is one space, written as a plain (non-token) seam: it
-coalesces with its neighbours like a site's space arm and drops at the render's
-edges, so a keyword that opens a standalone render gets no leading space.
 
 ### `packages/codegen/src/emitters/render-body.ts::WORD_SEAM`
 
@@ -12368,18 +12333,6 @@ Whether a slot may be absent at render time (its node field is not required). A 
 
 Every slot whose presence opens an `if` arm: its `test`, then the slots of its `or`. The readers that ask which slots an arm tests (`references`, `mentions`, `weight`, seam ownership in `dropSlotSeams`, the Rust printer) go through it.
 
-### `packages/codegen/src/emitters/render-body.ts::IfArm::or`
-
-Further slots whose presence also opens the arm, for a test on a choice of slots: the arm is taken when its `test` or any of these is present, printed as one `||` of `is_present()` calls. Absent unless set, and never set with `kinds`. An arm with `or` is not a bare slot gate, so the readers that fold or lift a single-slot gate (`isBareSlotGate`, `liftGates`, `selfGatedBody`, `selfGatedSlotUnits`) leave it as it is.
-
-### `packages/codegen/src/emitters/render-body.ts::IfArm::requires`
-
-The slots the arm's own form requires that the node holds only optionally, named where a choice's partition chain lowers it (`ChoicePartition`'s `required`, less the slots the node requires anyway). The arm writes them ungated, and the boundary walk takes them as present on the arm's path, so a coordinate at the node's edge reads the arm as the grammar derives it. Absent unless the chain names one; a built node that omits such a slot is malformed text and renders without it.
-
-### `packages/codegen/src/emitters/render-body.ts::IfNode::fallbackRequires`
-
-`IfArm::requires` for the arm a chain leaves as its fallback, which has no test of its own.
-
 ### `packages/codegen/src/emitters/render-body.ts::alternativesOf`
 
 The bodies an `if` node chooses among: each arm's, then its fallback's when it has one.
@@ -12399,10 +12352,6 @@ One thing a body can write at an edge, before its ids are resolved: a `token` by
 ### `packages/codegen/src/emitters/render-body.ts::bodyEdgeParts`
 
 What a body can write first (`before`) or last (`after`), nearest the edge first, so a reader finds the edge token of a record without a row for it. The walk passes seams, spacing and whitespace-only text, which is no fixed token, stops at an unconditional token or a required slot, and reads past a slot `optional` names and past an `if` unless every alternative ends the walk. A slot inside the arm that tests it counts as required there. Under an arm the body picks by its slot's kind, each part carries the kinds the body stamps on that arm, so a reader takes the arm the cell's kind picks and goes on to the next part for a cell of another kind. That slot is the only one a part under the arm can name: any other slot written there throws, as does a fallback that writes at the edge beside an arm that writes nothing there.
-
-### `packages/codegen/src/emitters/render-body.ts::RepeatNode`
-
-A render body node that writes `body` once for each occurrence the count slot `test` holds: a counted keyword with the seams around it (`gateOptionalSlotSeams` folds the slot's before and after seams into the body). The native render module prints it as a `for` loop over the slot's value. A boundary walk reads it as a gate on the slot, since zero occurrences write nothing.
 
 ### `packages/codegen/src/emitters/render-body.ts::repeat`
 

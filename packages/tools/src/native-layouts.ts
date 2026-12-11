@@ -76,7 +76,7 @@ export function packLayouts(bindings: string, out: string): LayoutPacks {
 		for (const grammar of LAYOUT_GRAMMARS) declareNativePackages(grammarNapiPackage(grammar));
 		const platforms = packPlatforms(shipped, join(out, SHIP));
 		const packages = Object.fromEntries(
-			['types', 'common', ...LAYOUT_GRAMMARS].map((name) => [`@sittir/${name}`, relative(out, packWorkspacePackage(join(PACKAGES_DIR, name), join(out, SHIP)))])
+			['types', 'model', 'common', ...LAYOUT_GRAMMARS].map((name) => [`@sittir/${name}`, relative(out, packWorkspacePackage(join(PACKAGES_DIR, name), join(out, SHIP)))])
 		);
 		const skewed = packPlatforms(assembleNativePackages(grammarNapiPackage(SECOND), join(bindings, SKEW)), join(out, SKEW));
 		const packs: LayoutPacks = { packages, platforms, skewed, stamps };

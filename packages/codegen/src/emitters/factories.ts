@@ -3,7 +3,7 @@ import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
-import { armsRequireSlot } from '@sittir/common/arms';
+import { armsRequireSlot } from '@sittir/model/arms';
 import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
@@ -12,7 +12,7 @@ import { findOwnKindEntry, reservedWordsAdmittedIn } from '../dsl/symbol-table.t
 import type { AssembledAlias, AuthoredCompound, ModelType, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, isUnresolvedRef, isNamelessCopy, isFoldedCopy } from '../compiler/model/node-map.ts';
-import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';

@@ -4,6 +4,12 @@
 		"module": "nodenext",
 		"moduleResolution": "nodenext",
 		"paths": {
+			"@sittir/model/arms": ["./packages/model/src/arms.ts"],
+			"@sittir/model/blank-arm": ["./packages/model/src/blank-arm.ts"],
+			"@sittir/model/conflict-resolutions": ["./packages/model/src/conflict-resolutions.ts"],
+			"@sittir/model/delimiter": ["./packages/model/src/delimiter.ts"],
+			"@sittir/model/error-kind": ["./packages/model/src/error-kind.ts"],
+			"@sittir/model/render-body": ["./packages/model/src/render-body.ts"],
 			"@sittir/types": ["./packages/types/src/index.ts"],
 			"@sittir/types/vocabulary": ["./packages/types/src/vocabulary/index.ts"],
 			"@sittir/common": ["./packages/common/src/index.ts"],
@@ -54,6 +60,7 @@
 	"files": [],
 	"references": [
 		{ "path": "./packages/types/tsconfig.build.json" },
+		{ "path": "./packages/model/tsconfig.build.json" },
 		{ "path": "./packages/common/tsconfig.build.json" },
 		{ "path": "./packages/codegen/tsconfig.build.json" },
 		{ "path": "./packages/rust/tsconfig.build.json" },

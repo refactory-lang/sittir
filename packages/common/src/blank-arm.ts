@@ -1,4 +1,6 @@
-export const BLANK_KIND_ID = 0;
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+
+export { BLANK_KIND_ID };
 
 export function blankArmStored<T>(value: T | null): T | typeof BLANK_KIND_ID {
 	return value === null ? BLANK_KIND_ID : value;

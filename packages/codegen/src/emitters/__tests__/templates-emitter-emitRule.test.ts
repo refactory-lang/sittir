@@ -29,7 +29,7 @@ import { emitRule, type EmitCtx } from '../templates.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { showBody } from './support/show-body.ts';
 import type { RenderRule } from '../../types/rule.ts';
-import type { Body } from '../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 
 const shown = (rule: RenderRule, ctx: EmitCtx): string => showBody(emitRule(rule, ctx));
 const ownedBy = (slots: Record<string, AssembledNonterminal>) =>

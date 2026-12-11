@@ -47,39 +47,8 @@ import {
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
-import {
-	ADJACENT,
-	adjacentInto,
-	DEDENT as DEDENT_BODY,
-	DYNAMIC_EDGE,
-	EMPTY,
-	INDENT as INDENT_BODY,
-	MARKER_EDGE,
-	SPACE,
-	branches,
-	concat,
-	edgeChar,
-	equalBodies,
-	gate,
-	repeat,
-	gateOptionalSlotSeams,
-	gateKeywordSlotSeams,
-	isExpression,
-	mentions,
-	dropSlotSeams,
-	duplicateSlots,
-	literalBody,
-	seam,
-	slot as slotRef,
-	text,
-	weight,
-	writesTokenSeam,
-	withJoinArm,
-	armTests,
-	type Body,
-	type BodyNode,
-	type IfArm
-} from './render-body.ts';
+import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, EMPTY, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, concat, edgeChar, equalBodies, gate, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, slot as slotRef, text, weight, writesTokenSeam, withJoinArm, armTests } from './render-body.ts';
+import { type Body, type BodyNode, type IfArm } from '@sittir/model/render-body';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../types/rule.ts';
 

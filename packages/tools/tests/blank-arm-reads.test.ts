@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { BLANK_KIND_ID, snapshotOf } from '@sittir/common/utils';
+import { snapshotOf } from '@sittir/common/utils';
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { NODE_MODEL_FILE, nodeModelPath } from '@sittir/codegen/grammars';
 import type { QuerySlots } from '@sittir/types';
 import { languageByName } from '../src/languages.ts';

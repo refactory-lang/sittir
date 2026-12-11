@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { EMPTY_CONFLICT_RESOLUTIONS, type ConflictResolutionsFile } from '../../dsl/conflict-resolutions.ts';
+import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
+import { type ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
 import { REPO_ROOT, allGrammars, grammarPackage } from '../../grammars.ts';
 import { generatedRootsFor, worktreeSource } from '../../scripts/generated-manifest.ts';
 import {

@@ -5,6 +5,7 @@ import ts from 'typescript6';
 export const GLOSSARY_TREES: readonly string[] = [
 	'packages/codegen/src/',
 	'packages/common/src/',
+	'packages/model/src/',
 	'packages/tools/src/',
 	'packages/types/src/'
 ];

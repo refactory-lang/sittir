@@ -1,10 +1,10 @@
 import type { SeamOrigin } from '../types/rule.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
 import { findEntryForKindName, modelKindOfEntry } from '../dsl/symbol-table.ts';
-import { Delimiter } from '@sittir/common/delimiter';
+import { Delimiter } from '@sittir/model/delimiter';
 import { AssembledLeaf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {

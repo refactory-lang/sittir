@@ -77,6 +77,30 @@ describe('the bootstrap build', () => {
 		]);
 		expect(steps.slice(1).every((s) => s.cwd === '/cache/x')).toBe(true);
 	});
+
+	it('builds the model before common when the pinned checkout holds it', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'sittir-pin-model-'));
+		mkdirSync(join(dir, 'packages', 'model'), { recursive: true });
+		writeFileSync(join(dir, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@sittir/model' }));
+		const built = bootstrapSteps(SHA, dir).map((s) => s.args.join(' '));
+		expect(built.slice(2, 5)).toEqual(['-C packages/types run build', '-C packages/model run build', '-C packages/common run build']);
+	});
+
+	it('lists the build steps only once the checkout is there to read', () => {
+		const root = checkout();
+		const cache = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pin-cache-')));
+		process.env.SITTIR_BOOTSTRAP_DIR = cache;
+		const ran: string[] = [];
+		bootstrap(root, ({ command, args }) => {
+			ran.push([command, ...args].join(' '));
+			if (command === 'git') {
+				pinnedPackages(join(cache, SHA));
+				mkdirSync(join(cache, SHA, 'packages', 'model'), { recursive: true });
+				writeFileSync(join(cache, SHA, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@sittir/model' }));
+			}
+		});
+		expect(ran).toContain('pnpm -C packages/model run build');
+	});
 });
 
 describe('a finished build', () => {
@@ -111,6 +135,7 @@ function pinnedPackages(dir: string = realpathSync(mkdtempSync(join(tmpdir(), 's
 	manifest('rust', { name: '@sittir/rust', exports: { '.': { types: './dist/index.d.ts' } } });
 	manifest('vendored', { name: 'not-sittir', exports: { '.': { types: './index.d.ts' } } });
 	manifest('untyped', { name: '@sittir/untyped', exports: { '.': './index.js' } });
+	manifest('model', { name: '@sittir/model', exports: { './arms': { types: './src/arms.ts' } } }, ['src/arms.ts']);
 	mkdirSync(join(dir, 'packages', 'no-manifest'), { recursive: true });
 	return dir;
 }

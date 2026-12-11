@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import type { Body, BodyNode, IfNode } from '../../emitters/render-body.ts';
+import type { Body, BodyNode, IfNode } from '@sittir/model/render-body';
 import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
 import type { RenderRule } from '../../types/rule.ts';

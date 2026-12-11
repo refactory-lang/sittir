@@ -34,7 +34,7 @@ import { doubledFlanks,
 	withJoinArm,
 	writesDepth
 } from '../render-body.ts';
-import type { Body, IfNode } from '../render-body.ts';
+import type { Body, IfNode } from '@sittir/model/render-body';
 import { DEDENT_TEXT, INDENT_TEXT } from '../../dsl/primitives/spacing.ts';
 
 const bodyOf = (grammar: string, kind: string): Body => {

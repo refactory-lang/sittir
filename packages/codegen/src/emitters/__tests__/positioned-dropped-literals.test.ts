@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { branches, type Body } from '../render-body.ts';
+import { branches } from '../render-body.ts';
+import { type Body } from '@sittir/model/render-body';
 import { positionedDroppedLiterals } from '../templates.ts';
 import type { RenderRule } from '../../types/rule.ts';
 
