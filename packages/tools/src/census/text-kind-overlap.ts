@@ -35,7 +35,7 @@ async function corpusTextsByKind(grammar: string): Promise<Map<string, Set<strin
 export async function textKindOverlapCensus(grammar: string): Promise<TextKindOverlapCensus> {
 	const nodeMap = await buildNodeMap(grammar);
 	const tables = await invoke('generatedMetadata', 'loadGeneratedIdTables', grammar);
-	const { collectKindEntries } = await load('kindDiscriminant');
+	const { collectKindEntries } = await load('modelKindDiscriminant');
 	const { leafTextChecks, slotResolverKinds, textCheckAccepts } = await load('from');
 	const kindEntries = collectKindEntries(nodeMap, tables);
 	const checks = leafTextChecks(nodeMap, kindEntries);

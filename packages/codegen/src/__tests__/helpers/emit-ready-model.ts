@@ -3,7 +3,7 @@ import { computeNodeSCC } from '../../compiler/scc.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
-import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampStaticSpacing } from '../../emitters/templates.ts';
 import { grammarPackage } from '../../grammars.ts';
 

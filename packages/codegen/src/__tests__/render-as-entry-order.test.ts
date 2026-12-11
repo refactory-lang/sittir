@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { completeNodeMap, diagnoseGrammar, type Compilation } from '../compiler/compile.ts';
 import { surfaceCompilation, surfaceDiagnosis } from '../emitters/surface/diagnostics.ts';
-import { deriveSurface } from '../emitters/surface/surface.ts';
+import { deriveSurface } from '../compiler/model/surface.ts';
 import { evaluateTempGrammar } from './helpers/temp-grammar.ts';
 import { grammarPackage } from '../grammars.ts';
 import { predictedIdTablesOf } from '../dsl/symbol-table.ts';

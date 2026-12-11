@@ -23,17 +23,12 @@ import { emitIs } from './is.ts';
 import { emitTests } from './test.ts';
 import { TemplateEmitter, stampStaticSpacing } from './templates.ts';
 import { emitClientUtils } from './client-utils.ts';
-import { collectKindEntries, type KindEnumEntry } from './kind-discriminant.ts';
+import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { grammarRenderInputs, RenderModuleEmitter } from './render-module.ts';
 import { collectingEmitDiagnostics, emitShapeFailures, type EmitCollector } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { isGrammar } from '../grammars.ts';
-import {
-	classifyFactoryEmission,
-	classifyFromEmission,
-	classifyTemplateEmission,
-	classifyWrapEmission,
-	reportSkippedParserSymbol
-} from './shared.ts';
+import { classifyTemplateEmission, classifyWrapEmission, reportSkippedParserSymbol } from './shared.ts';
+import { classifyFactoryEmission, classifyFromEmission } from '../compiler/model/shared.ts';
 import { builderNamespaceFiles } from './overlays/builder-namespace.ts';
 import { collectPolymorphWires } from './overlays/polymorphs.ts';
 import { joinsOutsideLists, unreachedJoinSeams, type JoinFacts } from '../compiler/model/join-seams/index.ts';

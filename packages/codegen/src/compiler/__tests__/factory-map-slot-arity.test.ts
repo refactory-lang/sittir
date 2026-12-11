@@ -1,4 +1,4 @@
-import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';

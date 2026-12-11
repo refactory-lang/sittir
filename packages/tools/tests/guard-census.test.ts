@@ -5,10 +5,10 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { generate } from '../../codegen/src/generate.ts';
 import { AssembledEnum, isDeclaredSupertype } from '../../codegen/src/compiler/model/node-map.ts';
-import { armIsForm, armRoutesOf, buildsHost, flattenedVariantParents, formRoutesOf, seatedFormKinds, type FormRoute } from '../../codegen/src/emitters/surface/ir-surface.ts';
+import { armIsForm, armRoutesOf, buildsHost, flattenedVariantParents, formRoutesOf, seatedFormKinds, type FormRoute } from '../../codegen/src/compiler/model/ir-surface.ts';
 import { findOwnKindEntry } from '../../codegen/src/dsl/symbol-table.ts';
-import { irSurfaceOf, surfaceOf } from '../../codegen/src/emitters/surface/surface.ts';
-import { collectKindEntries } from '../../codegen/src/emitters/kind-discriminant.ts';
+import { irSurfaceOf, surfaceOf } from '../../codegen/src/compiler/model/surface.ts';
+import { collectKindEntries } from '../../codegen/src/compiler/model/kind-discriminant.ts';
 
 type Guard = (node: unknown) => boolean;
 type Tree = Record<string, unknown>;

@@ -1,8 +1,8 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
-import type { NodeMap } from '../../compiler/types.ts';
-import type { AssembledNode, AssembledNonterminal } from '../../compiler/model/node-map.ts';
-import type { OpaqueFacts } from '../../compiler/opaque-facts.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import type { NodeMap } from '../types.ts';
+import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
+import type { OpaqueFacts } from '../opaque-facts.ts';
+import { collectKindEntries } from './kind-discriminant.ts';
 import type {
 	ArmRoutes,
 	FlattenedVariantParent,

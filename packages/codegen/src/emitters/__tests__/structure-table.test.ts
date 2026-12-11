@@ -6,7 +6,7 @@ import type { NodeMap } from '../../compiler/types.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { emitClientUtils } from '../client-utils.ts';
 import { compoundStructureRow, listStructureRow } from '../factories.ts';
-import { collectKindEntries, type KindEnumEntry } from '../kind-discriminant.ts';
+import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 
 describe('the structure table: what a built node of each kind must hold', () => {

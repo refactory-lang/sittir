@@ -5,21 +5,8 @@ import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isAuthoredCompound, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledAlias } from '../../compiler/model/node-map.ts';
-import {
-	classifyFactoryShape,
-	classifyFromEmission,
-	leadingOptionsOf,
-	ownTextLeaf,
-	resolveDirectFactorySlot,
-	functionTypeOf,
-	plainParams,
-	refusingParam,
-	seatDeclaration,
-	withTrailingParam,
-	type LeadingOptions,
-	type LooseRefusal,
-	type RefusingParams
-} from '../shared.ts';
+import { leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type RefusingParams } from '../shared.ts';
+import { classifyFactoryShape, classifyFromEmission, ownTextLeaf, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
 import {
 	coOptionalBranchOfNode,
@@ -32,7 +19,8 @@ import {
 	valueStorageExpr,
 	type BuiltTypeSurface
 } from '../factories.ts';
-import { kindDiscriminantExpr, type KindEnumEntry } from '../kind-discriminant.ts';
+import { kindDiscriminantExpr } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import {
 	armConfigKeys,
 	mountCallOf,
@@ -44,10 +32,10 @@ import {
 	type FlattenSeat,
 	type FlattenedSeat,
 	type SubFactory
-} from '../surface/sub-factories.ts';
+} from '../../compiler/model/sub-factories.ts';
 import { localRef, memberAt, moduleRef, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
 import type { RefinedEntry } from './refines.ts';
-import { armRoutesOf, bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, type AliasWire, type FlattenedVariantParent } from '../surface/ir-surface.ts';
+import { armRoutesOf, bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, type AliasWire, type FlattenedVariantParent } from '../../compiler/model/ir-surface.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 

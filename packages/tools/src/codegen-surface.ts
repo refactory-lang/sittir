@@ -48,13 +48,14 @@ const MODULES = {
 	surfaceDiagnostics: '../../codegen/src/emitters/surface/diagnostics.ts',
 	patchSites: '../../codegen/src/compiler/diagnostics/patch-sites.ts',
 	opaqueFacts: '../../codegen/src/compiler/opaque-facts.ts',
-	surface: '../../codegen/src/emitters/surface/surface.ts',
+	surface: '../../codegen/src/compiler/model/surface.ts',
 	nodeTypesLoader: '../../codegen/src/validate/node-types-loader.ts',
 	nativeBinaryFreshness: '../../codegen/src/scripts/native-binary-freshness.ts',
 	renderModulePaths: '../../codegen/src/emitters/render-module-paths.ts',
 	engineLoader: '../../codegen/src/engine-loader.ts',
 	modelNodeMap: '../../codegen/src/compiler/model/node-map.ts',
 	emittersShared: '../../codegen/src/emitters/shared.ts',
+	modelShared: '../../codegen/src/compiler/model/shared.ts',
 	emittersRefine: '../../codegen/src/emitters/refine-emit.ts',
 	generatedManifest: '../../codegen/src/scripts/generated-manifest.ts',
 	moduleClosure: '../../codegen/src/scripts/module-closure.ts',
@@ -69,6 +70,7 @@ const MODULES = {
 	preferencePath: '../../codegen/src/dsl/primitives/preference-path.ts',
 	optionsBlock: '../../codegen/src/dsl/wire/options-block.ts',
 	kindDiscriminant: '../../codegen/src/emitters/kind-discriminant.ts',
+	modelKindDiscriminant: '../../codegen/src/compiler/model/kind-discriminant.ts',
 	annotations: '../../codegen/src/dsl/annotations.ts',
 	rulePatterns: '../../codegen/src/dsl/rule-patterns.ts',
 	types: '../../codegen/src/emitters/types.ts',
@@ -87,7 +89,7 @@ const MODULES = {
 	writeFileAtomic: '../../codegen/src/util/write-file-atomic.ts',
 	vocabularyPaths: '../../codegen/src/bindings/vocabulary-paths.ts',
 	runtimeShapes: '../../codegen/src/types/runtime-shapes.ts',
-	wrapperChain: '../../codegen/src/emitters/surface/wrapper-chain.ts'
+	wrapperChain: '../../codegen/src/compiler/model/wrapper-chain.ts'
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -109,13 +111,14 @@ export interface CodegenSurface {
 	surfaceDiagnostics: typeof import('../../codegen/src/emitters/surface/diagnostics.ts');
 	patchSites: typeof import('../../codegen/src/compiler/diagnostics/patch-sites.ts');
 	opaqueFacts: typeof import('../../codegen/src/compiler/opaque-facts.ts');
-	surface: typeof import('../../codegen/src/emitters/surface/surface.ts');
+	surface: typeof import('../../codegen/src/compiler/model/surface.ts');
 	nodeTypesLoader: typeof import('../../codegen/src/validate/node-types-loader.ts');
 	nativeBinaryFreshness: typeof import('../../codegen/src/scripts/native-binary-freshness.ts');
 	renderModulePaths: typeof import('../../codegen/src/emitters/render-module-paths.ts');
 	engineLoader: typeof import('../../codegen/src/engine-loader.ts');
 	modelNodeMap: typeof import('../../codegen/src/compiler/model/node-map.ts');
 	emittersShared: typeof import('../../codegen/src/emitters/shared.ts');
+	modelShared: typeof import('../../codegen/src/compiler/model/shared.ts');
 	emittersRefine: typeof import('../../codegen/src/emitters/refine-emit.ts');
 	generatedManifest: typeof import('../../codegen/src/scripts/generated-manifest.ts');
 	moduleClosure: typeof import('../../codegen/src/scripts/module-closure.ts');
@@ -130,6 +133,7 @@ export interface CodegenSurface {
 	preferencePath: typeof import('../../codegen/src/dsl/primitives/preference-path.ts');
 	optionsBlock: typeof import('../../codegen/src/dsl/wire/options-block.ts');
 	kindDiscriminant: typeof import('../../codegen/src/emitters/kind-discriminant.ts');
+	modelKindDiscriminant: typeof import('../../codegen/src/compiler/model/kind-discriminant.ts');
 	annotations: typeof import('../../codegen/src/dsl/annotations.ts');
 	rulePatterns: typeof import('../../codegen/src/dsl/rule-patterns.ts');
 	types: typeof import('../../codegen/src/emitters/types.ts');
@@ -139,7 +143,7 @@ export interface CodegenSurface {
 	sitePreferences: typeof import('../../codegen/src/compiler/model/site-preferences.ts');
 	bind: typeof import('../../codegen/src/dsl/bind.ts');
 	runtimeShapes: typeof import('../../codegen/src/types/runtime-shapes.ts');
-	wrapperChain: typeof import('../../codegen/src/emitters/surface/wrapper-chain.ts');
+	wrapperChain: typeof import('../../codegen/src/compiler/model/wrapper-chain.ts');
 	nodeModel: typeof import('../../codegen/src/emitters/node-model.ts');
 	sourceParser: typeof import('../../codegen/src/transpile/source-parser.ts');
 	evaluateForDerivation: typeof import('../../codegen/src/transpile/evaluate-for-derivation.ts');
@@ -230,8 +234,8 @@ export type DelimiterFacetRole = import('../../codegen/src/compiler/model/node-m
 export type SerializedNodeModel = import('../../codegen/src/emitters/node-model.ts').SerializedNodeModel;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
 export type OpaqueFacts = import('../../codegen/src/compiler/opaque-facts.ts').OpaqueFacts;
-export type SpelledTriviaForm = import('../../codegen/src/emitters/surface/trivia.ts').SpelledTriviaForm;
-export type SpelledTriviaTable = import('../../codegen/src/emitters/surface/trivia.ts').SpelledTriviaTable;
+export type SpelledTriviaForm = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaForm;
+export type SpelledTriviaTable = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaTable;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;
 
 // ---------------------------------------------------------------------------

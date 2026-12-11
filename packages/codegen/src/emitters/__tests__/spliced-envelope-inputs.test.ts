@@ -3,7 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { widenSlotInputs } from '../factories.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
-import { irSurfaceOf } from '../surface/surface.ts';
+import { irSurfaceOf } from '../../compiler/model/surface.ts';
 
 const upstream = {
 	extras: '/\\s/',

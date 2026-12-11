@@ -10,31 +10,14 @@ import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCa
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { bareInteriorText, kindNumberShape, numberInputType, numericLeafInputTypes, numericLeafShape } from './interior.ts';
-import {
-	collectKindEntries,
-	collectCatalogKinds,
-	kindDiscriminantExpr,
-	kindIdMemberName,
-	errorKindEntry,
-	findKindEntry,
-	findKindEntryForLiteral,
-	fixedTextKinds,
-	hasKindId,
-	kindIdRef,
-	isUncarriedCopyEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+import { collectCatalogKinds, kindDiscriminantExpr, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef } from './kind-discriminant.ts';
+import { collectKindEntries, kindIdMemberName, findKindEntry, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { grammarNodeTypeName } from '../grammars.ts';
 import { grammarTypeMapName } from './engine.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
-export {
-	collectKindEntries,
-	collectCatalogKinds,
-	kindDiscriminantExpr,
-	kindIdMemberName,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
+export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 
 function stampedDiscriminant(
 	kind: string,
@@ -66,37 +49,9 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import {
-	DELIMITER_IMPORT,
-	isRequired,
-	isMultiple,
-	slotListTypeOf,
-	finalSeatOf,
-	slotLiteralValues,
-	referencedKinds,
-	fieldTypeComponents,
-	nodeTypeText,
-	subtypesThroughCopies,
-	isSlotBearingCompound,
-	isListStorage,
-	emitsBuildArgsAlias,
-	emitsPlainBuiltAlias,
-	isWrapChildrenKind,
-	stringConstructibleTexts,
-	classifyFromEmission,
-	fromBareInput,
-	bareValueSlot,
-	scalarLeafKinds,
-	canonicalSeparatedListField,
-	enumMemberDiscriminant,
-	pruneUnusedImports,
-	importLocalName,
-	needsNonEmptyHoist,
-	quoteKey,
-	spelledReadType,
-	parenthesizeUnion
-} from './shared.ts';
-import { wrapperChainFor, type WrapperChain } from './surface/wrapper-chain.ts';
+import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, fromBareInput, bareValueSlot, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
+import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import {
 	armClearsOfNode,
 	coOptionalBranchOfNode,

@@ -1,4 +1,4 @@
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { describe, expect, it } from 'vitest';
 import type { RenderRule } from '../../types/rule.ts';
 import { AssembledBranch, AssembledNonterminal, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';

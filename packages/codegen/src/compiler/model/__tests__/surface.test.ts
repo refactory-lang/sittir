@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compileGrammar } from '../../../compiler/compile.ts';
+import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import { emitReadyModel } from '../../../__tests__/helpers/emit-ready-model.ts';
 import { deriveSurface, exportedIrKeyOf, irSurfaceOf, surfaceOf } from '../surface.ts';

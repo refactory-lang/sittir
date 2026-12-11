@@ -10,7 +10,7 @@ import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts'
 import { computeNodeSCC } from '../../scc.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../render-rules.ts';
 import { NO_JOINS } from '../join-seams/index.ts';
-import { collectKindEntries } from '../../../emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../kind-discriminant.ts';
 import { stampStaticSpacing } from '../../../emitters/templates.ts';
 
 const rule = { type: 'SEQ', members: [] } as unknown as RenderRule;

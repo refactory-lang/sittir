@@ -1,6 +1,6 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
-import type { NodeMap } from '../../compiler/types.ts';
-import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
+import type { NodeMap } from '../types.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { splicedEnvelopesOf } from './spliced-envelopes.ts';
 import { irSurfaceOf, surfaceOf, type IrSurface, type SurfaceFacts } from './surface.ts';
 import { findOwnKindEntry } from '../../dsl/symbol-table.ts';
@@ -26,11 +26,11 @@ import {
 	type TextValueStorage,
 	isAuthoredSupertype,
 	isNamelessCopy
-} from '../../compiler/model/node-map.ts';
-import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../kind-discriminant.ts';
-import { lowerCamelCase } from '../../compiler/model/casing.ts';
+} from './node-map.ts';
+import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from './kind-discriminant.ts';
+import { lowerCamelCase } from './casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
-import { classifyFactoryEmission, classifyFromEmission, ownTextLeaf } from '../shared.ts';
+import { classifyFactoryEmission, classifyFromEmission, ownTextLeaf } from './shared.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
 import { isValidIdent } from '../../util/identifier-shape.ts';
 

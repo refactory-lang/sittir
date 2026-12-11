@@ -15,7 +15,8 @@ import {
 	type InteriorMember
 } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { lexedContentSlot, ownTextLeaf, resolveSingleFieldFactorySlot, slotLiteralValues, type LooseRefusal } from './shared.ts';
+import type { LooseRefusal } from './shared.ts';
+import { lexedContentSlot, ownTextLeaf, resolveSingleFieldFactorySlot, slotLiteralValues } from '../compiler/model/shared.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { includesNonEmpty, patternDfa, patternsMeet } from '../compiler/model/pattern-automaton.ts';
 import { integerSpelling } from '@sittir/common/portable/utils';

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { makeAnnotations } from '../../../dsl/annotations.ts';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
-import { seatedFormKinds } from '../../../emitters/surface/ir-surface.ts';
-import { surfaceOf } from '../../../emitters/surface/surface.ts';
+import { seatedFormKinds } from '../ir-surface.ts';
+import { surfaceOf } from '../surface.ts';
 import { buildNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
 
 const spliced = () =>

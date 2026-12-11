@@ -34,7 +34,7 @@ import { nodeSlotShapeOf } from '../../render-module.ts';
 import type { ModelMount, ModelSlot, SlotModel, TemplateFact } from '../../../bindings/facts.ts';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
-import { forwardedTargetKind } from '../../shared.ts';
+import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
 import { CHOICE, SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
 import {
 	AbstractAssembledCompound,
@@ -61,17 +61,19 @@ import {
 	type AssembledNonterminal,
 	type NodeRef
 } from '../../../compiler/model/node-map.ts';
-import { wrapperChainFor } from '../../surface/wrapper-chain.ts';
+import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { buildFactoryMap } from '../../factory-map.ts';
 import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
 import { slotResolverKinds, transparentEnvelopeTextLeaves } from '../../from.ts';
 import { DECIMAL_PARTS, interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, kindNumberShape, numberSlotsSpellValue, numberSpelling, numericSlotShape, readsEveryInteger, slotPattern, wholeTextPattern, wholeTextShape, type NumberShape } from '../../interior.ts';
 import { leafReDeclaration } from '../../factories.ts';
-import { findKindEntry, fixedTextKinds, type KindEnumEntry } from '../../kind-discriminant.ts';
+import { fixedTextKinds } from '../../kind-discriminant.ts';
+import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
-import { finalSeatOf, lexedContentSlot, registeredSlots } from '../../shared.ts';
+import { finalSeatOf, registeredSlots } from '../../shared.ts';
+import { lexedContentSlot } from '../../../compiler/model/shared.ts';
 import type { PickDiagnosticCode } from '../../../types/diagnostics.ts';
-import { irSurfaceOf, surfaceOf } from '../../surface/surface.ts';
+import { irSurfaceOf, surfaceOf } from '../../../compiler/model/surface.ts';
 import { resolveFieldStorageInfo } from '../../../compiler/model/field-storage.ts';
 
 const CARRIES_NODE_FLAGS: Readonly<Record<string, readonly string[]>> = { 'expression.interpolation': ['debug'] };

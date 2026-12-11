@@ -10,7 +10,7 @@ import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts'
 import type { NodeMap } from '../../types.ts';
 import type { RenderRule, RuleId } from '../../../types/rule.ts';
 import type { AdmitsOnlyTightCtx } from '../node-map.ts';
-import { defaultTriviaForm } from '../../../emitters/surface/trivia.ts';
+import { defaultTriviaForm } from '../spelled-trivia.ts';
 
 const nodeMaps = new Map<string, Promise<NodeMap>>();
 

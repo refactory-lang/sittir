@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { renderAsEntryRecords } from '../../emitters/surface/diagnostics.ts';
-import { deriveSurface } from '../../emitters/surface/surface.ts';
+import { deriveSurface } from '../model/surface.ts';
 import type { RawGrammar } from '../types.ts';
 
 const UPSTREAM = {

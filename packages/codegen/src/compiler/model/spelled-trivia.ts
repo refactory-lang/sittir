@@ -1,6 +1,6 @@
 import { asciiJson } from '../../util/generated-source.ts';
-import type { NodeMap } from '../../compiler/types.ts';
-import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
+import type { NodeMap } from '../types.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,
@@ -10,8 +10,8 @@ import {
 	storageKindOfRef,
 	type AssembledNode,
 	type FullFormAffix
-} from '../../compiler/model/node-map.ts';
-import { leadingRegex } from '../../compiler/model/leaf-pattern.ts';
+} from './node-map.ts';
+import { leadingRegex } from './leaf-pattern.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { exportedIrKeyOf, surfaceOf } from './surface.ts';
 

@@ -5,10 +5,11 @@ import type { NodeMap } from '../compiler/types.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLeaf, storageNodeOf, type AssembledNode, isAuthoredSupertype, isDeclaredSupertype } from '../compiler/model/node-map.ts';
 import { membershipKindsOf } from './membership.ts';
-import { collectKindEntries, findKindEntry, kindDiscriminantExpr, kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
-import { wrapperChainFor, wrapperChainsOf } from './surface/wrapper-chain.ts';
-import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from './surface/ir-surface.ts';
-import { surfaceOf } from './surface/surface.ts';
+import { kindDiscriminantExpr, kindIdRef } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { wrapperChainFor, wrapperChainsOf } from '../compiler/model/wrapper-chain.ts';
+import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from '../compiler/model/ir-surface.ts';
+import { surfaceOf } from '../compiler/model/surface.ts';
 
 export interface EmitIsConfig {
 	grammar: string;

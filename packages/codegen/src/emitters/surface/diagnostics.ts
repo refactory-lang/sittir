@@ -7,8 +7,8 @@ import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { textlessLeafKinds } from '../built-from-text.ts';
 import { collectInteriors } from '../interior.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
-import { deriveSurface, surfaceDerived } from './surface.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
+import { deriveSurface, surfaceDerived } from '../../compiler/model/surface.ts';
 
 function externalsReadAsOf(raw: RawGrammar): (kind: string) => readonly string[] {
 	const externals = new Set(ruleListParts(raw.externals ?? []).names);

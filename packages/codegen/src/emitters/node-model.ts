@@ -1,7 +1,7 @@
 import type { AssembledAlias, AssembledEnum, AuthoredCompound, FullForm, StorageNode } from '../compiler/model/node-map.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 
-import { seatOf, type Seat } from './surface/sub-factories.ts';
+import { seatOf, type Seat } from '../compiler/model/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
 import { parsesUnderOwnName, reservedWordset, type GeneratedIdTables, type KindEntryLike } from '../dsl/symbol-table.ts';
 import type { DisplayUnionMember, NodeMap } from '../compiler/types.ts';
@@ -30,20 +30,20 @@ import { printRecordLines } from '../util/record-lines.ts';
 
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
-import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry } from '../compiler/model/kind-discriminant.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { interiorOf } from './interior.ts';
 import { declaredDelimiterDefault } from './factories.ts';
 import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
-import { chainReadsAsList, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
+import { chainReadsAsList, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import type { ModelSlot } from '../bindings/facts.ts';
 import type { FactoryShape, FactorySlotMeta } from './factory-map.ts';
 import type { PolymorphVariantMap } from '../polymorph-variant.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
-import { spelledTriviaTable } from './surface/trivia.ts';
-import type { SpelledTriviaTable } from './surface/trivia.ts';
-import { exportedIrKeyOf, surfaceOf } from './surface/surface.ts';
+import { spelledTriviaTable } from '../compiler/model/spelled-trivia.ts';
+import type { SpelledTriviaTable } from '../compiler/model/spelled-trivia.ts';
+import { exportedIrKeyOf, surfaceOf } from '../compiler/model/surface.ts';
 
 export interface EmitNodeModelConfig {
 	grammar: string;

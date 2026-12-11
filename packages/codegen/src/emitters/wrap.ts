@@ -10,30 +10,13 @@ import type { AssembledNode } from '../compiler/model/node-map.ts';
 import { storedTextKinds } from './built-from-text.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaInnerImports, triviaPositionsOf, listReadLines, listReadPostlude, listSelfViewParts, nodeMemberParts, ownerViewParts, receivedMembers, seatedSetters, triviaSides, type HeldLocal, type SetterEntry, type TriviaPositions } from './node-members.ts';
-import {
-	DELIMITER_IMPORT,
-	collectAliasTargetToSourceMap,
-	isMultiple,
-	finalSeatOf,
-	slotListTypeOf,
-	isRequired,
-	classifyWrapEmission,
-	isSlotBearingCompound,
-	canonicalSeparatedListField,
-	reportSkippedParserSymbol,
-	aliasEnvelopesOf,
-	aliasEnvelopeIds,
-	pruneUnusedImports,
-	blankFromInput,
-	blankArmImports,
-	blankForRead,
-	spelledReadExpr,
-	spelledReadImports
-} from './shared.ts';
+import { DELIMITER_IMPORT, collectAliasTargetToSourceMap, isMultiple, finalSeatOf, slotListTypeOf, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, spelledReadExpr, spelledReadImports } from './shared.ts';
+import { isSlotBearingCompound } from '../compiler/model/shared.ts';
 import { formDefinedProperties } from './refine-emit.ts';
-import { chainReadsAsList, wrapperChainFor } from './surface/wrapper-chain.ts';
+import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
-import { collectKindEntries, errorKindEntry, kindEnumEntryOf, kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
+import { errorKindEntry, kindEnumEntryOf, kindIdRef } from './kind-discriminant.ts';
+import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';

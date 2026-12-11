@@ -2,10 +2,11 @@ import type { NodeMap } from '../compiler/types.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { isBuilderTextLeaf, isDelimiterToken, isPatternLeaf, storageNodeOf, type AssembledAlias, type AssembledKeyword, type AssembledNode, type AssembledPattern, type AssembledPunctuation } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex } from '../compiler/model/leaf-pattern.ts';
-import { classifyFactoryEmission, isAffixedLeaf, referencedKinds } from './shared.ts';
+import { isAffixedLeaf, referencedKinds } from './shared.ts';
+import { classifyFactoryEmission } from '../compiler/model/shared.ts';
 import { interiorOf, type NodeInterior } from './interior.ts';
 import { leafReDeclaration } from './factories.ts';
-import type { KindEnumEntry } from './kind-discriminant.ts';
+import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 
 type LeafGuard = NonNullable<ReturnType<typeof leafReDeclaration>>;

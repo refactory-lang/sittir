@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { opaqueFacts } from '../opaque-facts.ts';
-import { readFacts } from '../../emitters/surface/surface.ts';
+import { readFacts } from '../model/surface.ts';
 
 describe('opaque-facts', () => {
 	it('round-trips facts through the write → read seams', () => {

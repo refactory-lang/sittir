@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../codegen/src/compiler/generated-metadata.ts';
-import { deriveSurface, irSurfaceOf } from '../../codegen/src/emitters/surface/surface.ts';
+import { deriveSurface, irSurfaceOf } from '../../codegen/src/compiler/model/surface.ts';
 import { grammarPackage, type GrammarName } from '../../codegen/src/grammars.ts';
 import { loadNodeModel, disposeNativeEngines } from '../src/validate/common.ts';
 import python from '../../python/src/index.ts';

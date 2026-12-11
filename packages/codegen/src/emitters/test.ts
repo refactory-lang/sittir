@@ -5,7 +5,7 @@ import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.t
 import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
 import type { Multiplicity, RenderRule } from '../types/rule.ts';
 import { isSeamChoice } from '../compiler/model/render-rules.ts';
-import { wrapperChainOfSlot } from './surface/wrapper-chain.ts';
+import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isBuilderTextLeaf, slotWrittenAt, type OwnedSlotsCtx } from '../compiler/model/node-map.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
@@ -19,34 +19,22 @@ import {
 } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { declaresWhitespace, layoutSymbolsOf } from '../compiler/model/layout-kinds.ts';
-import {
-	collectKindEntries,
-	kindDiscriminantExpr,
-	kindDiscriminantExprForId,
-	hasCatalogEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
-import {
-	resolveDirectFactorySlot,
-	testConstructsWithChildren,
-	isRequired,
-	isMultiple,
-	kindEnumTextIdPairs,
-	soleSlotFacts,
-	type SoleSlotFacts,
-	escForSource
-} from './shared.ts';
+import { kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
+import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { testConstructsWithChildren, isRequired, isMultiple, kindEnumTextIdPairs, soleSlotFacts, type SoleSlotFacts, escForSource } from './shared.ts';
+import { resolveDirectFactorySlot } from '../compiler/model/shared.ts';
 import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refersTo, writesText, type Body } from './render-body.ts';
 import { builtFromText } from './built-from-text.ts';
 import { exclusiveArmsOfNode, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
-import { classifyFactoryEmission, isListStorage, leadingOptionsOf, registeredSlots } from './shared.ts';
-import { seatsConfigChild, subFactoriesOf, type SubFactory } from './surface/sub-factories.ts';
+import { leadingOptionsOf, registeredSlots } from './shared.ts';
+import { classifyFactoryEmission, isListStorage } from '../compiler/model/shared.ts';
+import { seatsConfigChild, subFactoriesOf, type SubFactory } from '../compiler/model/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
 import { isValidIdent } from '../util/identifier-shape.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
-import { exportedIrKeyOf, surfaceOf } from './surface/surface.ts';
+import { exportedIrKeyOf, surfaceOf } from '../compiler/model/surface.ts';
 
 export interface EmitTestsConfig {
 	grammar: string;

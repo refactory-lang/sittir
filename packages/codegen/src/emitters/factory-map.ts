@@ -1,20 +1,13 @@
 import type { NodeMap } from '../compiler/types.ts';
 import type { AssembledNode, AssembledNonterminal, DelimiterFacetRole } from '../compiler/model/node-map.ts';
-import type { KindEnumEntry } from './kind-discriminant.ts';
+import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { armIdOf } from './render-options-rs.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { numberSlotsOf } from './interior.ts';
 import { AssembledList, deriveSlotCardinality, resolveSlotAliasPairs, storageNodeOf } from '../compiler/model/node-map.ts';
-import { hoistedCardinality, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
-import {
-	classifyFactoryShape,
-	collectAliasSourceKinds,
-	forwardedTargetKind,
-	forwardsTargetArguments,
-	resolveFactoryFieldNames,
-	isAuthoredCompound,
-	registeredSlots
-} from './shared.ts';
+import { hoistedCardinality, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { collectAliasSourceKinds, forwardsTargetArguments, resolveFactoryFieldNames, isAuthoredCompound, registeredSlots } from './shared.ts';
+import { classifyFactoryShape, forwardedTargetKind } from '../compiler/model/shared.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import type { FactoryShape } from './shared.ts';
 import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '../polymorph-variant.ts';

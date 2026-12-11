@@ -1,7 +1,7 @@
 import { GENERATED_HEADER } from '../../util/generated-source.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
-import { flattenedVariantParents, type IrMember } from '../surface/ir-surface.ts';
+import { flattenedVariantParents, type IrMember } from '../../compiler/model/ir-surface.ts';
 import { irModulePath, emitIrModule, builderNamespaceOf } from '../ir.ts';
 import {
 	ANY_BUILDERS_TYPE,

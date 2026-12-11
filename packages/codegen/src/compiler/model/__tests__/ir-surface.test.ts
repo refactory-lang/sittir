@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bundleKeyedNodes, flattenedVariantParents, irPlanOf, resolveBuilderPaths, type OwnerRoute } from '../../../emitters/surface/ir-surface.ts';
-import { irSurfaceOf } from '../../../emitters/surface/surface.ts';
+import { bundleKeyedNodes, flattenedVariantParents, irPlanOf, resolveBuilderPaths, type OwnerRoute } from '../ir-surface.ts';
+import { irSurfaceOf } from '../surface.ts';
 import { makeMinimalNodeMap, withGeneratedIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
 
 const fixture = withGeneratedIdTables(makeMinimalNodeMap);

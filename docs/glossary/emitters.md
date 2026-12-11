@@ -388,15 +388,6 @@ descends into its content slot finds an arm for whichever reaches.
  *  actually-emitted aliases drift. */
 ```
 
-### `packages/codegen/src/emitters/shared.ts::classifyFactoryEmission`
-
-Whether a kind gets a top-level factory, and the skip reason when it does not. A copy that gets no generated name (`isNamelessCopy`) is skipped as `skip-nameless-copy`, before the parser-symbol check. A presence marker (`isHiddenPresenceMarker`) is skipped as a hidden keyword literal; `buildFactoryMapEntries` skips the same kinds, and both read that one model predicate.
-
-Hidden punctuation with an explicitly assigned builder, including layout arms
-stamped by assemble, passes the surface gate. Ordinary punctuation without a
-builder remains omitted. IR and factory emission therefore honor the same
-model-level builder decision.
-
 ### `packages/codegen/src/emitters/factories.ts::buildFactoryMapEntries`
 
 ```text
@@ -2066,39 +2057,6 @@ would. A `'direct'` kind still takes `children[0]` into its strict factory.
 into a direct kind's list target and otherwise hands the array to
 `_wrapWithChildren`. One element resolver per kind, in its coercer.
 
-### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdMemberName`
-
-```text
-/**
- * Map a kind name to its `TSKindId.X` member name. Prefers the
- * AssembledNode's `typeName` when available (so `_function_item`
- * becomes `FunctionItem`), falls back to PascalCase of the raw kind.
- *
- * For catalog kinds NOT in `nodeMap.nodes` (children-only named kinds
- * like `empty_statement`, anonymous tokens like `PLUS`), the PascalCase
- * fallback applied to the catalog `parserName` produces a valid TS
- * identifier — `EmptyStatement`, `PLUS` (already-uppercase
- * passes-through). This is exactly what we want.
- */
-```
-
-The rule is one fact, whether the model has a node for the kind: a kind
-with a node names its member by the node's `typeName`, so `TSKindId.X` and
-type `X` agree; a nodeless row keeps its grammar spelling, leading
-underscore included (`_ImportListRepeat1`). Nothing reads the row's `anon`
-flag, so a literal rule gains the underscore-free name exactly when
-assemble mints a node for it.
-
-#### body
-
-```text
-/* toPascal strips leading underscores (`_literal` → `Literal`). For
-	   hidden kinds this creates member-name collisions with visible kinds
-	   that have the same base name (`literal` → `Literal`). Preserve the
-	   leading underscore so hidden kinds get a distinct member: `_literal` →
-	   `_Literal`, `_primitive_type` → `_PrimitiveType`. */
-```
-
 ### `packages/codegen/src/emitters/kind-discriminant.ts::collectCatalogKinds`
 
 ```text
@@ -2111,49 +2069,6 @@ assemble mints a node for it.
  * `TSKindId` / `kindIdFromName` / `kind_ids.rs` / `AnyNode`
  * dispatch — they MUST share the same kind universe.
  */
-```
-
-### `packages/codegen/src/emitters/kind-discriminant.ts::collectKindEntries`
-
-The `TSKindId` rows of the id tables' kind catalog: every catalog row with an id, in catalog order, sorted by id at the end. It is the one derivation every emitter and the `ir` surface read their kind entries through, given the tables they are handed; no emitter takes the entries in as a separate input.
-
-A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error. A row no node carries (`isUncarriedCopyEntry`) and a copy `node-map.ts::isNamelessCopy` names are marked `nameless`.
-
-#### body
-
-```text
-A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error.
-```
-
-### `packages/codegen/src/emitters/kind-discriminant.ts::findKindEntry`
-
-```text
-/**
- * Find the catalog entry for a given kind name, matching on either
- * `entry.kind` (the catalog key, e.g. `_expression_statement_tuple`) or
- * `entry.symbolName` (the symbol name, e.g. `expression_statement_tuple`).
- *
- * Some grammar kinds appear in node-types.json under their symbol name
- * (no leading underscore) while the parser.c symbol has a hidden prefix
- * (`sym__expression_statement_tuple` → catalog key `_expression_statement_tuple`,
- * symbol name `expression_statement_tuple`). Anonymous tokens are similar:
- * catalog key `rparen`, symbol name `)`. Both spellings must resolve to the
- * same catalog entry so emission-point guards can match the nodeMap kind name.
- *
- * @param kindEntries - The catalog entries from `collectKindEntries`.
- * @param kind - The nodeMap kind name to look up.
- * @returns The matching entry, or `undefined` if the kind has no parser symbol.
- */
-```
-
-#### body
-
-```text
-/* Delegates to the shared kind-name chain — see KindEntryLike in
-	   compiler/generated-metadata.ts for the full step documentation,
-	   including why step 3 is anon-scoped: the `_as_pattern` shadowing bug.
-	   A step 4 (named-symbolName fallback for hidden compound tokens like
-	   `_is_not` ← `"is not"`) is reachable only when steps 1-3 all miss. */
 ```
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::errorKindEntry`
@@ -2183,23 +2098,6 @@ The catalog's row for the parser's error kind, found by its id (`ERROR_KIND_ID`)
  * when the caller is known to hold literal text. Reordering
  * {@link findKindEntry} itself would reintroduce the `_as_pattern`
  * shadowing bug its step-3 comment records.
- */
-```
-
-### `packages/codegen/src/emitters/kind-discriminant.ts::hasCatalogEntry`
-
-```text
-/**
- * Return true when a kind has a parser symbol in the catalog — matches on
- * the catalog key (`entry.kind`) only, NOT on `entry.symbolName`.
- *
- * Using `entry.kind` only prevents phantom kinds (TSGrammar-only inlined
- * rules) from being treated as real kinds via a coincidental symbolName
- * match. Node alternative lists must only include kinds that have a
- * parser symbol so `kindIdFromName` is always safe to call at runtime.
- *
- * @param kindEntries - The catalog entries from `collectKindEntries`.
- * @param kind - The nodeMap kind name to check.
  */
 ```
 
@@ -3539,23 +3437,6 @@ sides use. An arm missing either side is left out.
 // --- impl Display ---
 ```
 
-### `packages/codegen/src/emitters/shared.ts::isSlotBearingCompound`
-
-```text
-/**
- * `node instanceof AbstractAssembledCompound` — true for `AssembledBranch`,
- * `AssembledEnvelope`, `AssembledPolymorph`, AND `AssembledList` alike,
- * since all four extend that base directly and genuinely share its
- * `.slots` surface (not a widened special case: `AssembledList`
- * is a real subclass, not a byte-identity workaround pretending to be one).
- * `AssembledSupertype` is NOT included — despite also being
- * `modelType: 'polymorph'`, it has no slots of its own and does not extend
- * `AbstractAssembledCompound`. Centralizes the check so the several call
- * sites that need "does this node have a generic slot surface" stay in
- * sync on one predicate rather than each re-deriving it from `modelType`.
- */
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::canonicalSeparatedListField`
 
 ```text
@@ -3626,14 +3507,6 @@ sides use. An arm missing either side is left out.
 ```text
 // A parse name that IS a real independent kind is not a remap —
 // leave its own wrap dispatch in charge.
-```
-
-### `packages/codegen/src/emitters/shared.ts::slotLiteralValues`
-
-```text
-/**
- * Extract the terminal literal values from a slot's `values` array.
- */
 ```
 
 ### `packages/codegen/src/emitters/shared.ts::fieldTypeComponents`
@@ -3799,17 +3672,6 @@ native node.
 
 ```text
 // The arms come from enumArmsOf — the same walk classifyFieldStorageInfo reads.
-```
-
-### `packages/codegen/src/emitters/shared.ts::resolveSingleFieldFactorySlot`
-
-```text
-/** The slot a kind's factory takes as its one positional value: the
- *  compound's structural sole slot (`AbstractAssembledCompound.soleSlot`)
- *  when it is singular; never for a hidden, non-user-facing kind, and
- *  never for a keyword-presence slot (a boolean or bitflag marker), which
- *  is a flag in the config object (`{ lazy: true }`), not a value. The
- *  class is the surface — no derived "user slot" filtering. */
 ```
 
 ### `packages/codegen/src/emitters/shared.ts::resolveFactoryFieldNames`
@@ -4325,37 +4187,6 @@ The slots of a node that take their value from the options argument instead of t
 ### `packages/codegen/src/emitters/shared.ts::optionKeysOf`
 
 The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the option keys each coercer reads by name from its own config, the coercer's `_slotKeys` row (the slot keys and these) and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the coercer are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every row's `options` inside its coercer's `_slotKeys` entry in all five grammars.
-
-### `packages/codegen/src/emitters/shared.ts::classifyFactoryShape`
-
-```text
-/**
- * The factory surface, read from the model's class. A kind with no content
- * to supply (`suppliesNoContent`) takes its shape from what it stores: a
- * fixed-text leaf with a builder is `constant` (its build entry is its kind
- * id, not a call), and a compound with no slots is `nullary` (a call that
- * takes nothing and builds the node). Other leaves are `text`, a
- * list is `elements`, a compound with a sole repeated slot is `spread`,
- * with a sole singular slot `direct` (or `forwarded` when that slot names
- * one kind with its own factory), anything else — two-plus slots, a hidden
- * non-user-facing kind — is `config`. A hoisted form is
- * `direct`/`forwarded`/`config`/`nullary` by the same test.
- */
-```
-
-Hoisting does not enter the shape: a hoisted compound with a multiple sole
-slot is `spread` like any other (rust's token trees, typescript's string
-forms, python's `_except_clause_list` and `_match_block_block`). The seat the
-overlay derives from that shape is the kind's own builder passed through
-the parent's.
-
-"Repeated" means the slot stores a list (`isListStorage`): a sole slot whose encoding collapses the repeat into one value, as a count does (python's `import_prefix`, C#'s `type_argument_list_unbound`), builds from a config.
-
-Registered slots do not enter the shape either: a sole repeated slot is
-`spread` whether or not the node has registered slots. Since a rest
-parameter must come last, those slots' options argument leads the children
-(`leadingOptionsOf`), as a list's options do, so there is one rule for where
-options go: after a direct value or a config, before spread items.
 
 ### `packages/codegen/src/emitters/shared.ts::LeadingOptions`
 
@@ -6021,10 +5852,6 @@ enrich-stamped (`VariantChild.definedBy`); one hand-declared arm (a
 	 */
 ```
 
-### `packages/codegen/src/emitters/kind-discriminant.ts::KindEnumEntry::member`
-
-The kind's generated enum member name, as `kindIdMemberName` derives it: the node map's `typeName` when set, else the kind's type name with its leading underscores kept as a prefix. Discriminant expressions name it as `TSKindId.<member>`.
-
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindDiscriminantExprForId`
 
 ```text
@@ -7154,15 +6981,6 @@ The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like 
 // ---------------------------------------------------------------------------
 ```
 
-### `packages/codegen/src/emitters/shared.ts::isTextLeaf`
-
-```text
-/** The three model types whose factory is a text leaf (`factory.leaf`): a
- *  fixed-text keyword, a free-text pattern, a literal-union enum. Together
- *  with `isSlotBearingCompound` this is every kind that has a factory of its
- *  own — a supertype does not. */
-```
-
 ### `packages/codegen/src/emitters/shared.ts::resolveHiddenKeywordLeaf`
 
 ```text
@@ -7249,34 +7067,6 @@ The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like 
  */
 ```
 
-### `packages/codegen/src/emitters/shared.ts::resolveDirectFactorySlot`
-
-```text
-/** Same as `resolveSingleFieldFactorySlot`: with the class read from the
- *  model a sole slot is by definition the only slot. Kept as the name the
- *  factory/from/ir emitters ask by. */
-```
-
-### `packages/codegen/src/emitters/shared.ts::forwardedTargetKind`
-
-```text
-/** The kind a direct factory forwards to: the sole singular slot names
- *  exactly one kind (no literal values, no optional delimiter on any slot)
- *  that has a factory of its own. `null` for a refine-form kind. */
-```
-
-#### body
-
-```text
-An envelope's content can reference an AssembledEnum kind; its rawFactoryName
-builds a scalar kind-enum value, not a node, so it is never a forwarding
-target — the kind-enum value path (kindEnumTextIdPairs) builds that slot.
-
-An AssembledAlias never forwards: its input surface is its single content
-value (`direct`), so a parent can take the content bare and the envelope's
-own builder wraps it.
-```
-
 ### `packages/codegen/src/emitters/shared.ts::soleSlotFacts`
 
 ```text
@@ -7285,10 +7075,6 @@ own builder wraps it.
 ```
 
 `multiple` is whether the sole slot stores a list (`isListStorage`), so a sole count slot is not multiple.
-
-### `packages/codegen/src/emitters/shared.ts::classifyFromEmission`
-
-The single gate for the coerce surface: which kinds get a `coerceTo*` and, through it, a bundle entry, an `ir` key, and coerce flavors on overlay wires. The from-surface is a strict subset of the factory-surface — a coercer wraps a raw builder, so `classifyFactoryEmission !== 'emit'` is `skip-no-raw-factory` (this is what keeps a name-only `rawFactoryName` getter from minting references to builders that were never emitted). A hidden kind passes only when `userFacing` (the stamped model attribute — alias-faced, variant-adopted, or slot-reachable), which is how aliased-hidden kinds join the surface under their visible identity. Hoisted forms are NOT withheld: a form is an arm a caller can name, so it gets its own coercer, its `_fromMap` row and the `coerce` half of its overlay wire; `bundleEntries` is what keeps it off the top-level bundle. Every consumer (from.ts dispatch, `bundleEntries`, the overlay's `coerceEmitted`, the test emitter through the wire SSOT) reads this one classification; none re-derives it.
 
 ### `packages/codegen/src/emitters/shared.ts::emitsBuildArgsAlias`
 
@@ -10176,12 +9962,6 @@ The flat namespace holds each builder once, under its own `irKey`; a supertype-s
 
 A supertype gets an ir namespace if and only if the grammar declares it (`AssembledSupertype.declared`). An undeclared hidden choice gets no ir namespace however it would be emitted, neither a supertype group here nor flattened-parent routes (`flattenedVariantParents`); each of its arms keeps its own flat builder. Declare it in `grammar.sittir.ts` (`supertypes`) to give it one. The kind's type union is unaffected.
 
-### `packages/codegen/src/emitters/shared.ts::ownTextLeaf`
-
-The facts of a lexed kind that is nothing but its own text between two fixed affixes, or `undefined` for any other kind: the content slot, the opening and closing text, and the template-literal type of the text spelled in full (`\`<open>${string}<close>\``). The kind qualifies when it has a lexed content slot, that slot is its only slot, and it has a full form. A kind whose affix is a spelled slot or a choice of texts has no single spelled type and is a compile-time error here, so the classification cannot drift from what the builder can type.
-
-Such a kind is a leaf. Its builder takes text only and has one surface. It never reads the text to decide whether the affixes are present: detection lives only on a coercion surface, and a leaf has none. The caller says which it gave, with the `affix` argument. A slot that holds the kind keeps its coercer, which still detects either form (`spelledInterior`); a kind with a second slot, and a polymorph parent, keep their coercing entry and its detection.
-
 ### `packages/codegen/src/emitters/factories.ts::ownTextArgs`
 
 The argument row of an own-text leaf, as both its `BuildArgs` and its `LooseArgs`: `[content: T, affix?: true] | [text: <spelled type>, affix: false]`. `T` is `ownTextContentType`, the content slot's storage type widened by what its storage coercion accepts (a numeric content also takes `number | bigint`). With `affix` true or absent the first argument is the content, and the builder adds the affixes; with `affix: false` it is the token spelled in full, typed by the kind's affixes, and the builder refuses a non-string with its slot's type refusal (`textTypeMismatchThrow`, labelled `<kind>.<slot>` as the slot guard is), then removes the affixes (`unaffixed`), refusing text that lacks either. A non-string so gets the one refusal in both modes. Text that carries the affixes passed without `affix: false` is content like any other: it is refused when the content pattern excludes it, and renders with the affixes doubled when the pattern admits it.
@@ -12883,10 +12663,6 @@ The runtime helper one slot value is stored through, by the slot's storage encod
 
 The call that stores one value: for a list, `listStorage` over it with the coercion as the item function (the helper itself when it takes no table, otherwise a closure passing the table), with `holes` passed on for a slot whose element admits a hole (`hasOptionalElements`), so that list keeps its absent positions; otherwise the coercion applied to the value, or the value as given. `storedSlotValueExpr` and the loose resolvers' `storedFieldCall` both emit through it, so a list is stored one way whichever surface builds it.
 
-### `packages/codegen/src/emitters/shared.ts::isListStorage`
-
-Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean`, `count` and `bitflag` do.
-
 ### `packages/codegen/src/emitters/factories.ts::leafReDeclaration`
 
 The anchored pattern constant a text leaf's factory declares: its `_leafRe_<factory>` name and its regex literal, or nothing for a fixed-text hidden leaf or a kind with no derivable pattern. The guard constants, the hidden-leaf admission table and the coercer's leaf registry read it, so all three name the same constant.
@@ -13008,12 +12784,6 @@ the node's elements: the argument is resolved as the slot's value, and the call 
 (`await(awaitNode)` is `await await x`, `array(arr)` is `[[…]]`). A list that cannot contain itself
 (`arguments`) is not selected and keeps taking its own node as its elements. A kind with several
 config slots is not selected either: its argument is a config object, which a node is not.
-```
-
-### `packages/codegen/src/emitters/shared.ts::lexedContentSlot`
-
-```text
-The sole required text slot of a lexed kind, or undefined. It is the slot a bare loose value stands for.
 ```
 
 ### `packages/codegen/src/emitters/shared.ts::isAffixedLeaf`
@@ -14028,10 +13798,6 @@ claims.
 
 The `#[node(…)]` argument naming the function a native node stamps a kind with from its grammar and display ids: each grammar's `kind_ids.rs` `decided_kind` (`kind-id-rust.ts::decidedKindOf`). A choice picks its variant by it, and a struct that carries it admits only a node that stamps as the struct's kind (`node-projection.ts::nodeArgs`).
 
-### `packages/codegen/src/emitters/shared.ts::FactoryDispatchContext`
-
-The context a factory dispatch runs in.
-
 ### `packages/codegen/src/emitters/shared.ts::forwardsTargetArguments`
 
 Whether a node's factory forwards its arguments to its target.
@@ -14040,21 +13806,9 @@ Whether a node's factory forwards its arguments to its target.
 
 The target a forwarding builder takes its options from: the immediate target of a kind whose factory forwards its arguments, when the target has registered slots and is neither a list nor a spread kind. The strict surface and the loose coercer both read it, so the options a forwarder admits are the target's options, passed on as received.
 
-### `packages/codegen/src/emitters/shared.ts::FromDispatchContext`
-
-The context a from-dispatch runs in.
-
 ### `packages/codegen/src/emitters/shared.ts::KindEnumTextEntry`
 
 One entry of a kind enum's text table: a kind and its text.
-
-### `packages/codegen/src/emitters/shared.ts::OwnTextLeaf`
-
-A node's own text leaf: the text it carries as its own content.
-
-### `packages/codegen/src/emitters/shared.ts::ParserSymbolDispatchContext`
-
-The context for dispatching on a parser symbol.
 
 ### `packages/codegen/src/emitters/shared.ts::ScalarLeafKinds`
 
@@ -14092,25 +13846,13 @@ Whether a kind has no builder of its own: a surface-hidden kind no alias shows, 
 
 The options the is-guard emitter takes.
 
-### `packages/codegen/src/emitters/kind-discriminant.ts::KindEnumEntry`
-
-One entry of the kind discriminant enum. `member` names it in `TSKindId` and in the Rust kind constants. `nameless` is set on a copy that gets no generated TypeScript name: a row no node carries (`isUncarriedCopyEntry`), or a copy `node-map.ts::isNamelessCopy` names. Such an entry has no `TSKindId` member, and `kindIdRef` spells its id as a bare number; the Rust constants still take `member`.
-
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindEnumEntryOf`
 
 The `TSKindId` row of a catalog row a node carries as its stamp (`AssembledNodeBase.kindEntry`): the row with the same id and catalog key, which adds the member name the enum spells it with. An emitter that holds a node reads its kind id this way rather than re-resolving the node's name (`findKindEntry`). A stamp with no member throws, since every catalog row is a member.
 
-### `packages/codegen/src/emitters/kind-discriminant.ts::isHiddenCopyEntry`
-
-Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. No parse carries its id, so it is one of the rows `isUncarriedCopyEntry` names: its entry is `nameless`, and the lookup rows leave it out. A copy shown under its source's name or another visible name is not hidden: unless it folds into its source, nodes carry its id, and it keeps its lookup rows, a nameless one under its bare id.
-
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdRef`
 
 How the generated TypeScript spells a kind's id: `TSKindId.<member>`, or the bare number when the entry is `nameless` (`KindEnumEntry`). Every emitter that writes a kind id writes it through this function, so a copy that gets no generated name (`node-map.ts::isNamelessCopy`) is keyed by its id wherever a table or a type names it.
-
-### `packages/codegen/src/emitters/kind-discriminant.ts::isUncarriedCopyEntry`
-
-Whether a kind row names a copy no node carries: a hidden copy (`isHiddenCopyEntry`), or a copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`), whose id the read decides as the source's. Its entry is `nameless` (`collectKindEntries`), and `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave the row out.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::EmitKindIdRustConfig`
 

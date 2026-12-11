@@ -7,18 +7,11 @@ import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
 import { foldedKindOf, hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
-import { configKeysOf } from './surface/sub-factories.ts';
+import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareInteriorText, bareNumberShape, interiorSlotGuards, kindNumberShape, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts, numericLeafShape, numericSlotShape, type NumberShape } from './interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import {
-	collectKindEntries,
-	kindIdRef,
-	kindDiscriminantExpr,
-	kindDiscriminantExprForId,
-	hasCatalogEntry,
-	findKindEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+import { kindIdRef, kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
+import { collectKindEntries, hasCatalogEntry, findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type {
 	AssembledNode,
 	AssembledNonterminal,
@@ -28,50 +21,9 @@ import type {
 type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
-import { endsAChain, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
-import {
-	finalSeatOf,
-	DELIMITER_IMPORT,
-	classifyFactoryShape,
-	withEmptyOverload,
-	declaredOverload,
-	refuseUndeclared,
-	refusingParam,
-	seatFunction,
-	isRequired,
-	isMultiple,
-	slotLiteralValues,
-	resolveSingleFieldFactorySlot,
-	bareValueSlot,
-	holdsOwnKind,
-	lexedContentSlot,
-	fieldResolverName,
-	needsNonEmptyHoist,
-	fromEmitsChildrenCoercer,
-	fromBareInput,
-	emptyDefaultOf,
-	scalarLeafKinds,
-	classifyFromEmission,
-	isWrapChildrenKind,
-	soleSlotFacts,
-	type SoleSlotFacts,
-	canonicalSeparatedListField,
-	stringConstructibleTexts,
-	wordConstructibleText,
-	isAuthoredCompound,
-	transparentContentKindNames,
-	transparentWrapperContentSlot,
-	registeredSlots,
-	pruneUnusedImports,
-	classifyKindsForResolver,
-	resolvesLooseInput,
-	looseElementType,
-	forwardedOptionsTarget,
-	leadingOptionsOf,
-	keywordAliasContent,
-	fixedTextEntryOf,
-	type LeadingOptions
-} from './shared.ts';
+import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, bareValueSlot, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, fromBareInput, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, soleSlotFacts, type SoleSlotFacts, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, transparentContentKindNames, transparentWrapperContentSlot, registeredSlots, pruneUnusedImports, classifyKindsForResolver, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { classifyFactoryShape, slotLiteralValues, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import {
 	admitStatement,
 	fieldElementType,
@@ -113,8 +65,8 @@ import type { CodegenEmitter } from './emitter.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
-import { siblingLeads } from './surface/trivia.ts';
-import type { TriviaSibling } from './surface/trivia.ts';
+import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
+import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 
 export interface EmitFromConfig extends InnerSideCtx {
 	grammar: string;

@@ -30,15 +30,8 @@ import {
 	numericSlotInputs
 } from './interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import {
-	collectKindEntries,
-	kindIdRef,
-	kindDiscriminantExpr,
-	findKindEntry,
-	findKindEntryForLiteral,
-	hasCatalogEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+import { kindIdRef, kindDiscriminantExpr, findKindEntryForLiteral } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import {
 	type AssembledNode,
 	type AssembledNonterminal,
@@ -63,71 +56,8 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import {
-	arrayTypeOf,
-	DELIMITER_IMPORT,
-	finalSeatOf,
-	parenthesizeUnion,
-	slotListTypeOf,
-	isRequired,
-	isMultiple,
-	isNonEmpty,
-	slotLiteralValues,
-	narrowedTypeText,
-	nodeTypeText,
-	classifyFactoryShape,
-	factoryTakesSpreadChildren,
-	isSlotBearingCompound,
-	classifyFactoryEmission,
-	forwardedTargetKind,
-	forwardedOptionsTarget,
-	forwardsTargetArguments,
-	ownTextLeaf,
-	type OwnTextLeaf,
-	resolveDirectFactorySlot,
-	reportSkippedParserSymbol,
-	soleSlotFacts,
-	type SoleSlotFacts,
-	needsNonEmptyHoist,
-	emptyDefaultOf,
-	assertOmittedSlotsFilled,
-	kindEnumTextEntries,
-	kindEnumSpelledEntries,
-	type KindEnumTextEntry,
-	canonicalSeparatedListField,
-	escForSource,
-	emitsPlainBuiltAlias,
-	transparentWrapperContentSlot,
-	isAuthoredCompound,
-	enumMemberDiscriminant,
-	registeredSlots,
-	optionKeysOf,
-	withEmptyOverload,
-	listOptionsParam,
-	listRestParamType,
-	resolvesLooseInput,
-	looseElementType,
-	pruneUnusedImports,
-	transparentContentKindNames,
-	blankFromInput,
-	blankArmImports,
-	blankForRead,
-	leadingOptionsOf,
-	slotAliases,
-	type LeadingOptions,
-	declaredOverload,
-	optionalRefusing,
-	plainParams,
-	quoteKey,
-	refuseUndeclared,
-	refusingParam,
-	refusingTypeParam,
-	appendParam,
-	withTrailingParam,
-	type RefusingParams,
-	spelledReadImports,
-	isListStorage
-} from './shared.ts';
+import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, parenthesizeUnion, slotListTypeOf, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, factoryTakesSpreadChildren, forwardedOptionsTarget, forwardsTargetArguments, reportSkippedParserSymbol, soleSlotFacts, type SoleSlotFacts, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, transparentWrapperContentSlot, isAuthoredCompound, enumMemberDiscriminant, registeredSlots, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, transparentContentKindNames, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, resolveDirectFactorySlot, isListStorage } from '../compiler/model/shared.ts';
 import {
 	collectRefineKindInfos,
 	narrowedLiteralsOf,
@@ -143,9 +73,9 @@ import {
 import { buildSeparatedListContentSlot } from './wrap.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { membershipKindsOf } from './membership.ts';
-import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from './surface/sub-factories.ts';
-import { chainReadsAsList, chainWrapExpr, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from './surface/wrapper-chain.ts';
-import { splicedEnvelopeOf } from './surface/spliced-envelopes.ts';
+import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
+import { chainReadsAsList, chainWrapExpr, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { splicedEnvelopeOf } from '../compiler/model/spliced-envelopes.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/slot-kinds.ts';
 import { countLeastOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
