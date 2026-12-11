@@ -36,7 +36,7 @@ describe('a TextRef held across holders', () => {
 	type Name = ReturnType<typeof identifierOf> | ReturnType<Engine['build']['identifier']>;
 	const holder = (rs: Engine, name: Name) => rs.build.functionItem({ name, parameters: rs.build.parameters(), body: rs.build.block() });
 
-	const recordOf = (node: object): number => (coordinateOf(node) as { readonly $node: number }).$node;
+	const recordOf = (node: object): number => (coordinateOf(node) as unknown as { readonly $node: number }).$node;
 
 	it("resolves a read's leaf with no side placed under a built holder after the read's root's release, which frees the read's holder", async () => {
 		using rs = await arena();

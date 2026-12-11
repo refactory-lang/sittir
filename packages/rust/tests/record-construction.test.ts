@@ -290,7 +290,7 @@ describe('record construction', () => {
 		expect(recordOf(fn)).toBeTypeOf('number');
 		expect(asNode(fn.body()).$equals(body)).toBe(true);
 		expect(asNode(fn.name()).$equals(name)).toBe(false);
-		expect([asNode(fn.name()).$type, asNode(fn.name()).$text?.()]).toEqual([name.$type, 'f']);
+		expect([fn.name().$type, String(records.render(fn.name()))]).toEqual([name.$type, 'f']);
 	});
 
 	it('holds a parsed leaf with a side by link, returning a node $equals the parsed one', () => {

@@ -214,7 +214,7 @@ pub fn coordinate_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, coord
     let changed = coord.changed();
     match coord.name() {
         Some(name) if name.site().is_some() => {
-            let cell = match leaf_text_ref(sink, kind, name)? {
+            let cell = match leaf_text_ref(sink, kind, name, coord.span)? {
                 Some(text) => text,
                 None => sink.writer.link(kind, name, coord.span)?,
             };
@@ -240,8 +240,9 @@ pub fn coordinate_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, coord
 /// # Errors
 ///
 /// What reading the holder's cell, its side record or the leaf's sides
-/// refuses.
-fn leaf_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: crate::types::NodeId) -> Result<Option<Address>, ArenaError> {
+/// refuses, and, under `read-debug-checks`, `ArenaError::Unwritable` for a
+/// `span` the holder's cell does not give, as a link refuses one.
+fn leaf_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: crate::types::NodeId, span: crate::types::Span) -> Result<Option<Address>, ArenaError> {
     let chunks: &ArenaChunks = sink.writer.chunks_mut();
     let holder = Address(name.address());
     if !super::ArenaRead::read_entry(chunks, holder) {
@@ -249,8 +250,12 @@ fn leaf_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: cra
     }
     let Some(text) = super::cell::site_text_ref(chunks, name)? else { return Ok(None) };
     let own = super::side::SideFacts::at_site_at(chunks, super::borrowed::side_of(chunks, holder)?)?;
-    if super::ArenaRead::text_ref_at(chunks, text)?.kind() != kind || own.is_some_and(|site| name.site() == Some([site.word, site.item])) || sink.store.holds_sides(Place::Node(name), chunks)? {
+    let held = super::ArenaRead::text_ref_at(chunks, text)?;
+    if held.kind() != kind || own.is_some_and(|site| name.site() == Some([site.word, site.item])) || sink.store.holds_sides(Place::Node(name), chunks)? {
         return Ok(None);
+    }
+    if crate::read::DEBUG_READ_CHECKS && super::cell::text_span(held) != Some(span) {
+        return Err(ArenaError::Unwritable("a placed leaf whose span is not its holder's cell's"));
     }
     sink.writer.chunks_mut().hold_text(text)?;
     Ok(Some(text))
@@ -709,7 +714,7 @@ mod tests {
 
     #[test]
     #[cfg(feature = "read-debug-checks")]
-    fn a_link_whose_span_is_not_its_holder_s_is_refused_under_read_debug_checks() {
+    fn a_placed_leaf_whose_span_is_not_its_holder_s_is_refused_under_read_debug_checks() {
         let (mut chunks, store) = (chunks(), TriviaStore::default());
         let name = read_pair(&mut chunks);
         let held = pair(None, SlotValue::Coord(at(7, 8).named(Some(name))), Vec::new());
