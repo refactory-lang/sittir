@@ -3030,6 +3030,10 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly terminatedSeparator: boolean;
 	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
+
+	get defaultDelimiter(): string {
+		return this.resolvedDelimiterArm ?? 'Delimiter.None';
+	}
 	resolvedSeparatorArm?: string;
 
 	constructor(

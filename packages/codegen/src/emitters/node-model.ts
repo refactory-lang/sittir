@@ -32,7 +32,6 @@ import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
 import { collectKindEntries, findKindEntry } from '../compiler/model/kind-discriminant.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
-import { declaredDelimiterDefault } from './factories.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import type { ModelSlot } from '../bindings/facts.ts';
 import type { FactoryShape, FactorySlotMeta } from '../compiler/model/factory-map.ts';
@@ -355,7 +354,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				leadingDelimiter: node.leadingDelimiter,
 				trailingDelimiter: node.trailingDelimiter,
 				...(node.singleElementNeedsTrailing ? { singleElementNeedsTrailing: true as const } : {}),
-				defaultDelimiter: declaredDelimiterDefault(node),
+				defaultDelimiter: node.defaultDelimiter,
 				...(node.separator === undefined ? {} : { separator: node.separator }),
 				...(node.separatorCandidateKindNames.length === 0 ? {} : { separatorCandidates: [...node.separatorCandidateKindNames] }),
 				elementKinds: [...valueParseKindsOf({ values: node.elements })],

@@ -7938,3 +7938,13 @@ What a bare argument to a kind's `from` is: the one value, or the elements of th
 ### `packages/codegen/src/compiler/model/shared.ts::bareValueSlot`
 
 The slot a bare value fills: the direct factory slot, or a lexed kind's content slot.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::defaultDelimiter`
+
+The grammar's declared default for a separated list's `<slot>_delimiter`
+site, else `Delimiter.None`, as a `Delimiter` member. It is the same fact the
+render table's default is made from. A list factory does not stamp it: a list
+built without a delimiter leaves `_delimiter` unset, and the render takes the
+default from the options table, the one channel for preference defaults. The
+node model records it for tools that compare a list's delimiter with its
+default.

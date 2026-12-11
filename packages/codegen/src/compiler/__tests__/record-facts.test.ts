@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compileGrammar, type Compilation } from '../compile.ts';
 import { grammarPackage } from '../../grammars.ts';
+import type { AssembledList } from '../model/node-map.ts';
 
 describe("the record's facts, on the compiled python model", () => {
 	let python: Compilation;
@@ -19,5 +20,10 @@ describe("the record's facts, on the compiled python model", () => {
 		const through = [...python.nodeMap.nodes.values()].filter((node) => node.textLeavesThrough.length > 0);
 		expect(accepts.length).toBeGreaterThan(0);
 		expect(through.length).toBeGreaterThan(0);
+	});
+
+	it('holds a list\'s default delimiter on the list', () => {
+		const lists = [...python.nodeMap.nodes.values()].filter((node): node is AssembledList => node.modelType === 'list');
+		expect(lists.map((list) => list.defaultDelimiter)).toContain('Delimiter.None');
 	});
 });

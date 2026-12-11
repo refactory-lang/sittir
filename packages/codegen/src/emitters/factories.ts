@@ -3578,9 +3578,6 @@ export function declaredSeparatorDefault(
 	return declared === undefined ? undefined : kindDiscriminantExpr(declared, nodeMap, kindEntries);
 }
 
-export function declaredDelimiterDefault(node: AssembledList): string {
-	return node.resolvedDelimiterArm ?? 'Delimiter.None';
-}
 
 export function withLeadingOptions(optionsType: string, params: string): string {
 	return `options: ${listOptionsParam(optionsType)}, ${params}`;
