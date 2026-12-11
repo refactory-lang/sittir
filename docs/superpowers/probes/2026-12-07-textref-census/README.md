@@ -253,9 +253,9 @@ That is 3 chunk lookups and 9 to 12 word loads before the bytes, from the code r
 
 ## Limits
 
-The instrument's figures are estimates in three ways, which the rerun after the implementation repairs (the plan's storage-parity task):
+The figures above were taken by an instrument that estimated in three ways. The plan's storage-parity task repaired it for the rerun:
 
-- Written words are read from a chunk's last nonzero word, so a final zero word a writer wrote (a row's `inner` of 0) is counted as unwritten, and a hole before a later allocation as written.
-- The per-read dump omits side-row records and their list runs, read-level sides and link records, and does not say whether the read has a root.
-- A run is counted as removable when its only exceptional row is a slot row holding a missing node or an error, which the design keeps; the removal estimate is high by those runs.
+- Written words were read from a chunk's last nonzero word, so a final zero word a writer wrote (a row's `inner` of 0) counted as unwritten, and a hole before a later allocation as written. The instrument now reads each read chunk's entries from its allocator (`ArenaChunks::entry_starts`), each entry as long as the walk finds it, and reports live words (entries whose count is live), used words (to the last entry's end) and capacity apart. An entry the walk does not reach is counted in `entries_unwalked`.
+- The per-read dump omitted side-row records and their list runs, read-level sides and link records, and did not say whether the read has a root. It now carries each of them, and `root`.
+- A run was counted as removable when its only exceptional row was a slot row holding a missing node or an error, which the design keeps, so the removal estimate was high by those runs. A run now counts as kept when it holds an error, a missing node, a trivia row or an unnamed row.
 

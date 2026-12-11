@@ -677,6 +677,17 @@ impl ArenaChunks {
         matches!(self.chunks.get(chunk as usize), Some(Some(ArenaChunk::Bytes { parsed: true, .. }))).then(|| self.strings_chunk(chunk)).flatten()
     }
 
+    /// The words of word chunk `chunk` an entry starts at, in order: one for
+    /// each entry placed in it, its count live or not. Empty for any other
+    /// chunk.
+    #[must_use]
+    pub fn entry_starts(&self, chunk: u32) -> Vec<u32> {
+        match self.chunks.get(chunk as usize) {
+            Some(Some(ArenaChunk::Words { mem, counts, .. })) => counts.starts(0..crate::types::narrow(mem.len())),
+            _ => Vec::new(),
+        }
+    }
+
     /// The `TextRef` chunk `chunk`: its memory and its meta, shared as
     /// `parsed_mem` shares a words chunk; none for any other chunk.
     pub(crate) fn text_refs_mem(&self, chunk: u32) -> Option<NewChunk<u32>> {

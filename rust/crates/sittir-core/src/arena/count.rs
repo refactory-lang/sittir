@@ -202,7 +202,7 @@ impl CountTable {
     }
 
     /// The words in `words` an entry starts at, in order.
-    fn starts(&self, words: std::ops::Range<u32>) -> Vec<u32> {
+    pub(super) fn starts(&self, words: std::ops::Range<u32>) -> Vec<u32> {
         let bytes = self.read();
         words
             .filter(|&word| {
@@ -1068,6 +1068,17 @@ mod tests {
         assert_eq!(built.arena.count_of(leaf), Ok(SATURATED));
         built.release(leaf, false).expect("the byte");
         assert_eq!(built.arena.count_of(leaf), Ok(SATURATED - 1));
+    }
+
+    #[test]
+    fn a_word_chunk_lists_the_start_of_every_entry_placed_in_it_live_or_released() {
+        let mut built = Builder::new();
+        let leaf = built.leaf();
+        let other = built.leaf();
+        let run = built.run(&[other]);
+        built.release(leaf, true).expect("released");
+        assert_eq!(built.arena.entry_starts(built.chunk), vec![leaf.word(), other.word(), run.word()]);
+        assert!(built.arena.entry_starts(0).is_empty(), "chunk 0 is no word chunk");
     }
 
     #[test]

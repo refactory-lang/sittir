@@ -54,7 +54,17 @@ struct Tally {
     source_bytes: u64,
     parse_errors: u64,
     read_chunks: u64,
-    chunk_words: u64,
+    /// The words of the reads' entries whose count is live, each entry as
+    /// long as the walk found it.
+    live_words: u64,
+    /// The words from each read chunk's start to its last entry's end.
+    used_words: u64,
+    /// Entries the walk did not reach, each taken to run to the next entry's
+    /// start, or for a chunk's last entry to its last nonzero word.
+    entries_unwalked: u64,
+    /// Each entry the walk reached, by its address: its words.
+    #[serde(skip)]
+    extents: HashMap<u32, u64>,
     records: Count,
     records_header_only: u64,
     records_error: u64,
@@ -160,7 +170,7 @@ struct TextRefCensus {
 }
 
 /// A read's words by what holds them, the difference of the tally across
-/// the read's walk: its chunks' written words and capacity, its records,
+/// the read's walk: its chunks' live words, used extent and capacity, its records,
 /// side records and list runs, its side-row records and their list runs,
 /// its read-level sides and link records, each side-record field's words,
 /// the run's record entries and rows by role, its extra and error records,
@@ -168,7 +178,8 @@ struct TextRefCensus {
 #[derive(Default, serde::Serialize)]
 struct ReadWords {
     source: usize,
-    chunk_words: u64,
+    live_words: u64,
+    used_words: u64,
     capacity: u64,
     records: u64,
     side: u64,
@@ -200,7 +211,8 @@ impl ReadWords {
         }
         Self {
             source: tally.textref.source_index,
-            chunk_words: tally.chunk_words,
+            live_words: tally.live_words,
+            used_words: tally.used_words,
             capacity: tally.textref.chunk_capacity_words,
             records: tally.records.words,
             side: tally.side_encoded_words,
@@ -232,7 +244,8 @@ impl ReadWords {
             }
             after.retain(|_, words| *words > 0);
         };
-        self.chunk_words -= before.chunk_words;
+        self.live_words -= before.live_words;
+        self.used_words -= before.used_words;
         self.capacity -= before.capacity;
         self.records -= before.records;
         self.side -= before.side;
@@ -257,8 +270,10 @@ impl ReadWords {
     }
 }
 
-/// Notes an allocation of `words` words that takes a chunk of its own.
-fn note_allocation(tally: &mut Tally, words: u64) {
+/// Notes the entry at `at`, `words` words long, and whether it takes a
+/// chunk of its own.
+fn allocated(tally: &mut Tally, at: Address, words: u64) {
+    tally.extents.insert(at.0, words);
     if words > u64::from(sittir_core::arena::CHUNK_WORDS) {
         tally.textref.own_chunks += 1;
         tally.textref.own_chunk_words += words;
@@ -373,23 +388,24 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         }
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
-        for n in (1..MAX_CHUNKS).filter(|&n| arena.parsed_chunk(n)) {
-            if let Some(chunk) = arena.chunk(n) {
-                tally.read_chunks += 1;
-                tally.chunk_words += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;
-                tally.textref.chunk_capacity_words += chunk.len() as u64;
-            }
-        }
+        tally.extents.clear();
         if let Some(root) = parsed.root {
             let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
-            let text_refs = SideRecord::read(arena, read).expect("the read's own side record").spans_and_starts.map_or_else(Vec::new, |at| SideRecord::read(arena, at).expect("the read's spans and starts").text_refs);
+            let own_spans = SideRecord::read(arena, read).expect("the read's own side record").spans_and_starts;
+            let text_refs = own_spans.map_or_else(Vec::new, |at| SideRecord::read(arena, at).expect("the read's spans and starts").text_refs);
             let spans_and_starts = SideRecord {
                 spans: sittir_core::arena::read_spans(arena, read).expect("the read's spans"),
                 starts: sittir_core::arena::read_entry_starts(arena, read).expect("the read's starts").map(<[u32]>::to_vec),
                 text_refs,
                 ..SideRecord::default()
             };
-            tally.read_sides.add((encoded(&SideRecord::of_read(parsed.source, sittir_core::arena::read_breaks_lf(arena, parsed.read).expect("the read's line breaks"))).len() + encoded(&spans_and_starts).len()) as u64);
+            let own = encoded(&SideRecord::of_read(parsed.source, sittir_core::arena::read_breaks_lf(arena, parsed.read).expect("the read's line breaks"))).len() as u64;
+            let spans = encoded(&spans_and_starts).len() as u64;
+            tally.read_sides.add(own + spans);
+            allocated(&mut tally, read, own);
+            if let Some(at) = own_spans {
+                allocated(&mut tally, at, spans);
+            }
             let mut seen = HashSet::new();
             let mut pending = vec![root];
             tally.textref.named_reads.clear();
@@ -400,6 +416,13 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             }
             if tally.textref.named_reads.len() > 1 {
                 tally.textref.reads_with_several_sources += 1;
+            }
+        }
+        for n in (1..MAX_CHUNKS).filter(|&n| arena.parsed_chunk(n)) {
+            if let Some(chunk) = arena.chunk(n) {
+                tally.read_chunks += 1;
+                tally.textref.chunk_capacity_words += chunk.len() as u64;
+                extents_in(&mut tally, arena, n, chunk, &built.entry_starts(n));
             }
         }
         if tally.textref.reads.is_some() {
@@ -413,6 +436,38 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         dump.flush().expect("a dump flushes");
     }
     tally
+}
+
+/// Adds read chunk `n`'s entries, which start at `starts`, to the live
+/// words and the used extent: each entry as long as the walk found it, or
+/// to the next entry's start, or, for an unwalked last entry, to `chunk`'s
+/// last nonzero word.
+fn extents_in(tally: &mut Tally, arena: &dyn ArenaRead, n: u32, chunk: &[u32], starts: &[u32]) {
+    for (index, &start) in starts.iter().enumerate() {
+        let at = Address::new(n, start).expect("an entry's address");
+        let words = if let Some(&words) = tally.extents.get(&at.0) {
+            words
+        } else {
+            tally.entries_unwalked += 1;
+            u64::from(starts.get(index + 1).map_or_else(|| chunk[start as usize..].iter().rposition(|&word| word != 0).map_or(1, |last| narrow(last + 1)), |&next| next - start))
+        };
+        if !arena.released(at) {
+            tally.live_words += words;
+        }
+        if index + 1 == starts.len() {
+            tally.used_words += u64::from(start) + words;
+        }
+    }
+}
+
+/// The entry a list's run is: its length word, one word before the first
+/// item `ListCell::run` names.
+fn run_entry(list: ListCell) -> Address {
+    Address::new(list.run.chunk(), list.run.word() - 1).expect("a run's length word")
+}
+
+fn narrow(n: usize) -> u32 {
+    u32::try_from(n).expect("a chunk's words fit 32 bits")
 }
 
 fn kind_name<G: EngineGrammar>(_: &G, kind: KindId) -> String {
@@ -432,13 +487,14 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
     let (kind, flags) = header_of(header[0]);
     if flags != 0 {
         tally.link_records.add(u64::from(sittir_core::arena::LINK_WORDS));
+        allocated(tally, at, u64::from(sittir_core::arena::LINK_WORDS));
         return;
     }
     let side_at = Address(header[1]);
     let record_shape = if kind == KindId::ERROR { None } else { SHAPES.with(|shapes| (shapes.borrow().as_ref().expect("shapes"))(kind)) };
     let header_only = record_shape.is_none_or(|shape| shape.cells.is_empty());
     tally.records.add(u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
-    note_allocation(tally, u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
+    allocated(tally, at, u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
     if header_only {
         tally.records_header_only += 1;
     }
@@ -453,8 +509,11 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
         let at = Address(header[1]);
         assert_eq!(arena.words(at, u32::try_from(written.len()).expect("within a chunk")).expect("its words"), written.as_slice(), "the side record of rows at {at:?} reads back as its encoder writes it");
         tally.side_rows.add(written.len() as u64);
+        allocated(tally, at, written.len() as u64);
         for cell in rows.cells().filter(|cell| cell.0 != 0) {
-            tally.side_row_runs.add(1 + u64::from(ListCell::of_word(cell, arena).expect("a row").len));
+            let row = ListCell::of_word(cell, arena).expect("a row");
+            tally.side_row_runs.add(1 + u64::from(row.len));
+            allocated(tally, run_entry(row), 1 + u64::from(row.len));
         }
     }
     tally.textref.named_reads.extend(side.read.map(|read| read.0));
@@ -467,7 +526,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
         let len = u32::try_from(written.len()).expect("a side record within a chunk");
         assert_eq!(arena.words(side_at, len).expect("the side record's words"), written.as_slice(), "the side record at {side_at:?} reads back as its encoder writes it");
         tally.side_encoded_words += u64::from(len);
-        note_allocation(tally, u64::from(len));
+        allocated(tally, side_at, u64::from(len));
         side_words(&side, header_only, extra, kind == KindId::ERROR, tally);
     }
     let word_of: Vec<usize> = std::iter::once(0).chain(side.run.iter().scan(0, |word, run_entry| {
@@ -494,7 +553,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
             let list = ListCell::of_word(word, arena).expect("a list cell");
             if list.len > 0 {
                 tally.list_runs.add(1 + u64::from(list.len));
-                note_allocation(tally, 1 + u64::from(list.len));
+                allocated(tally, run_entry(list), 1 + u64::from(list.len));
             }
             let mut items = Vec::new();
             for (n, item) in (0..).zip(list.cells(arena).expect("list items")) {
@@ -1023,7 +1082,8 @@ fn the_side_words_a_census_attributes_are_the_words_their_encoder_writes() {
     let tally = census::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "rust", "guard", &[("guard".to_string(), source.to_string())]);
     assert!(tally.side_records.n > 0, "the source's records keep side records");
     let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.link_records.words + tally.read_sides.words;
-    assert_eq!(attributed, tally.chunk_words, "every word of a one-chunk read is a record's, a side record's, a side record of rows' or one of its rows', a list run's or the read's own side record's");
+    assert_eq!(attributed, tally.live_words, "every word of a one-chunk read is a record's, a side record's, a side record of rows' or one of its rows', a list run's or the read's own side record's");
+    assert_eq!((tally.used_words, tally.entries_unwalked), (tally.live_words, 0), "the walk reaches every entry, and the entries leave no hole");
     assert!(tally.side_rows.n > 0, "the source's comments are rows of its records");
     assert_eq!(tally.side_records.words, tally.side_encoded_words, "words attributed to side record fields, flags word included, against the words their encoder writes");
     let run = &tally.side_fields["run"];
@@ -1037,7 +1097,8 @@ fn a_read_writes_the_sides_it_placed_on_a_record_once_leaving_no_word_unattribut
     let tally = census::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "rust", "guard", &[("guard".to_string(), source.to_string())]);
     let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.link_records.words + tally.read_sides.words;
     assert_eq!(tally.side_rows.n, 2, "each statement's two comments are rows of one side record of rows");
-    assert_eq!(attributed, tally.chunk_words, "every word the read wrote is a live entry's");
+    assert_eq!(attributed, tally.live_words, "every word the read wrote is a live entry's");
+    assert_eq!((tally.used_words, tally.entries_unwalked), (tally.live_words, 0), "the walk reaches every entry, and the entries leave no hole");
 }
 
 /// The chunks one engine holds once every source of a corpus is read into it

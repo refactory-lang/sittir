@@ -112,7 +112,7 @@ for (const t of tallies) {
 		cellWordsToday += words;
 		cellWordsOneWord += n * (forms & TEXT ? 2 : 1);
 	}
-	const total = t.chunk_words;
+	const total = t.live_words;
 	const template = Object.entries(roles).filter(([k]) => k.startsWith('template token')).reduce((a, [, v]) => a + v.words, 0);
 	const options = {
 		today: 0,
