@@ -131,8 +131,9 @@ struct TextRefCensus {
     span_bits: BTreeMap<String, u64>,
     /// The words the reads' word chunks hold, written or not.
     chunk_capacity_words: u64,
-    /// Records whose run holds a trivia or unnamed row: a run that stays when
-    /// a leaf's row and the record entries leave it.
+    /// Records whose run holds an error, a missing node, a trivia row or an
+    /// unnamed row: a run that stays when a leaf's row and the record entries
+    /// leave it.
     runs_kept: u64,
     /// Allocations longer than a chunk, each of which takes a chunk of its
     /// own sized to it, leaving the chunk reads share open: their count and
@@ -160,9 +161,10 @@ struct TextRefCensus {
 
 /// A read's words by what holds them, the difference of the tally across
 /// the read's walk: its chunks' written words and capacity, its records,
-/// side records and list runs, each side-record field's words, the run's
-/// record entries and rows by role, its extra and error records, and its
-/// leaf and captured-text cells.
+/// side records and list runs, its side-row records and their list runs,
+/// its read-level sides and link records, each side-record field's words,
+/// the run's record entries and rows by role, its extra and error records,
+/// its leaf and captured-text cells, and whether the read has a root.
 #[derive(Default, serde::Serialize)]
 struct ReadWords {
     source: usize,
@@ -172,6 +174,10 @@ struct ReadWords {
     side: u64,
     list_runs: u64,
     side_records: u64,
+    side_rows: u64,
+    side_row_runs: u64,
+    read_sides: u64,
+    link_records: u64,
     side_fields: BTreeMap<String, u64>,
     node_records: u64,
     run_records: u64,
@@ -183,6 +189,7 @@ struct ReadWords {
     text_cells: u64,
     own_chunks: u64,
     own_chunk_words: u64,
+    root: bool,
 }
 
 impl ReadWords {
@@ -199,6 +206,10 @@ impl ReadWords {
             side: tally.side_encoded_words,
             list_runs: tally.list_runs.words,
             side_records: tally.side_records.n,
+            side_rows: tally.side_rows.words,
+            side_row_runs: tally.side_row_runs.words,
+            read_sides: tally.read_sides.words,
+            link_records: tally.link_records.words,
             side_fields: tally.side_fields.iter().map(|(field, count)| (field.clone(), count.words)).collect(),
             node_records: tally.side_fields.get("node").map_or(0, |count| count.n),
             run_records: tally.run_records.words,
@@ -210,6 +221,7 @@ impl ReadWords {
             text_cells: tally.textref.text_lengths.values().sum(),
             own_chunks: tally.textref.own_chunks,
             own_chunk_words: tally.textref.own_chunk_words,
+            root: false,
         }
     }
 
@@ -226,6 +238,10 @@ impl ReadWords {
         self.side -= before.side;
         self.list_runs -= before.list_runs;
         self.side_records -= before.side_records;
+        self.side_rows -= before.side_rows;
+        self.side_row_runs -= before.side_row_runs;
+        self.read_sides -= before.read_sides;
+        self.link_records -= before.link_records;
         minus(&mut self.side_fields, &before.side_fields);
         self.node_records -= before.node_records;
         self.run_records -= before.run_records;
@@ -387,7 +403,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             }
         }
         if tally.textref.reads.is_some() {
-            let line = serde_json::to_string(&ReadWords::of(&tally).since(&before)).expect("a read's words serialize");
+            let line = serde_json::to_string(&ReadWords { root: parsed.root.is_some(), ..ReadWords::of(&tally).since(&before) }).expect("a read's words serialize");
             if let Some(reads) = tally.textref.reads.as_mut() {
                 writeln!(reads, "{line}").expect("the read dump writes");
             }
@@ -582,7 +598,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
                 } else {
                     "unnamed"
                 };
-                keeps_run |= role != "slot";
+                keeps_run |= role != "slot" || facts.missing || facts.holds_error || facts.kind == KindId::ERROR;
                 let held = [
                     ("rows", true),
                     ("extra", facts.extra),
