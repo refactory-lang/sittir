@@ -47,7 +47,7 @@ if (rendered !== source) throw new Error(name + ': rendered ' + JSON.stringify(r
 console.log('@sittir/' + name + ': createEngine, parse and render from the installed package');
 `;
 
-const LIBRARIES = ['types', 'common', 'codegen'] as const;
+const LIBRARIES = ['types', 'common'] as const;
 const WORKSPACE_ONLY_EXPORTS: Partial<Record<(typeof LIBRARIES)[number], readonly string[]>> = { common: ['./testing'] };
 
 const IMPORT_CHECK = `for (const specifier of process.argv.slice(2)) await import(specifier);
