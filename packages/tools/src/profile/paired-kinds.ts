@@ -9,10 +9,14 @@ export type WorkerKind =
 	| 'held-read'
 	| 'held-unread'
 	| 'held-dropped'
+	| 'rebuilt-flat'
+	| 'rebuilt-nested'
 	| 'validation'
 	| 'library';
 
 export type HeldMode = 'read' | 'unread' | 'dropped';
+
+export type RebuiltShape = 'flat' | 'nested';
 
 export interface KindTraits {
 	readonly grammar?: 'rust';
@@ -20,6 +24,7 @@ export interface KindTraits {
 	readonly forcedGc: boolean;
 	readonly unit: 'ms' | 'bytes';
 	readonly held?: HeldMode;
+	readonly rebuilt?: RebuiltShape;
 	readonly onlyNamed?: true;
 	readonly steps?: true;
 	readonly rows?: readonly string[];
@@ -28,6 +33,7 @@ export interface KindTraits {
 
 const timed = { calibrated: true, forcedGc: false, unit: 'ms' } as const;
 const held = (mode: HeldMode): KindTraits => ({ calibrated: false, forcedGc: true, unit: 'bytes', held: mode });
+const rebuilt = (shape: RebuiltShape): KindTraits => ({ calibrated: false, forcedGc: true, unit: 'bytes', grammar: 'rust', rebuilt: shape });
 
 export const KINDS: Readonly<Record<WorkerKind, KindTraits>> = {
 	corpus: timed,
@@ -40,6 +46,8 @@ export const KINDS: Readonly<Record<WorkerKind, KindTraits>> = {
 	'held-read': held('read'),
 	'held-unread': held('unread'),
 	'held-dropped': held('dropped'),
+	'rebuilt-flat': rebuilt('flat'),
+	'rebuilt-nested': rebuilt('nested'),
 	validation: { ...timed, forcedGc: true, onlyNamed: true, steps: true, ownSampler: "version's own validator" },
 	library: { calibrated: false, forcedGc: true, unit: 'bytes', onlyNamed: true, rows: ['oneGrammarRssBytes', 'allGrammarsRssBytes'] }
 };
