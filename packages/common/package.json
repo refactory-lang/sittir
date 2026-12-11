@@ -95,6 +95,7 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
+		"@sittir/model": "workspace:*",
 		"@sittir/types": "workspace:*"
 	},
 	"devDependencies": {

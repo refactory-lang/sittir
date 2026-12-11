@@ -35,7 +35,7 @@ import {
 } from './rule-patterns.ts';
 import type { KindParserMetadata, ReservedWordsets } from '../compiler/types.ts';
 import { grammarRootNames } from '../util/reachable-rules.ts';
-import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import { compareOrdinal } from '../util/ordinal.ts';
 
 export interface ParserSymbolTable {

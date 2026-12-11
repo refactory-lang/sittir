@@ -4,7 +4,7 @@ import { parserTablesHeader } from '../util/generated-source.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { collectKindEntries, errorKindEntry, findKindEntryForLiteral, type KindEnumEntry } from './kind-discriminant.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
-import { ERROR_KIND_ID } from '@sittir/common/error-kind';
+import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import { findEntryForKindName, treeNameOf } from '../dsl/symbol-table.ts';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, unitKindIds } from './wrap.ts';

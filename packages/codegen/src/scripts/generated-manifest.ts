@@ -129,6 +129,8 @@ const LOCKFILE = 'pnpm-lock.yaml';
 
 const COMMON_PACKAGE_DIR = 'packages/common';
 
+const MODEL_PACKAGE_DIR = 'packages/model';
+
 const VOCABULARY_SOURCE_DIR = relative(REPO_ROOT, VOCABULARY_DIR);
 
 const isVocabularyInput = (rel: string): boolean => rel.startsWith(`${VOCABULARY_SOURCE_DIR}/`) && isVocabularySource(rel.slice(VOCABULARY_SOURCE_DIR.length + 1));
@@ -147,7 +149,7 @@ function grammarSourceInputs(grammar: GrammarName, src: ManifestSource): string[
 }
 
 export function stagedInputPathspecs(): string[] {
-	return [CODEGEN_SOURCE_DIR, COMMON_PACKAGE_DIR, PIN_FILE, LOCKFILE, VOCABULARY_SOURCE_DIR, ...allGrammars().flatMap((grammar) => [`packages/${grammar}`, nativeCrateRelDir(grammar)])];
+	return [CODEGEN_SOURCE_DIR, COMMON_PACKAGE_DIR, MODEL_PACKAGE_DIR, PIN_FILE, LOCKFILE, VOCABULARY_SOURCE_DIR, ...allGrammars().flatMap((grammar) => [`packages/${grammar}`, nativeCrateRelDir(grammar)])];
 }
 
 function isCodegenSourceInput(relPath: string): boolean {

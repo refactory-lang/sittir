@@ -118,7 +118,7 @@ import {
 	type BuiltTypeSurface
 } from './factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { resolveBitflagConstName } from './consts.ts';
 import { refineFormTypeName, collectRefineKindInfos, refineDefaultOf, omittableWithDefault } from './refine-emit.ts';
 import type { RefineKindInfo } from './refine-emit.ts';

@@ -1,5 +1,5 @@
 import { stableGrammars } from '@sittir/codegen/grammars';
-import { ERROR_KIND_ID } from '@sittir/common/error-kind';
+import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import type { BackerParity } from '@sittir/common/engine';
 import { backerParityOf } from './backer-parity.ts';
 import {

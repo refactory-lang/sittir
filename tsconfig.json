@@ -4,6 +4,7 @@
 		"module": "nodenext",
 		"moduleResolution": "nodenext",
 		"paths": {
+			"@sittir/model/*": ["./packages/model/src/*.ts"],
 			"@sittir/types": ["./packages/types/src/index.ts"],
 			"@sittir/types/vocabulary": ["./packages/types/src/vocabulary/index.ts"],
 			"@sittir/common": ["./packages/common/src/index.ts"],
@@ -53,6 +54,7 @@
 	"files": [],
 	"references": [
 		{ "path": "./packages/types/tsconfig.build.json" },
+		{ "path": "./packages/model/tsconfig.build.json" },
 		{ "path": "./packages/common/tsconfig.build.json" },
 		{ "path": "./packages/codegen/tsconfig.build.json" },
 		{ "path": "./packages/rust/tsconfig.build.json" },

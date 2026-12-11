@@ -1,8 +1,20 @@
 import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
+import ts from 'typescript6';
 import { NATIVE_NAPI_CONFIG, REPO_ROOT, grammarPackageDir, nativeBinaryName, nativeBindingDir, nativeCrateDir, type GrammarName } from '@sittir/codegen/grammars';
 import { addonFileName, engineLibraryName, engineStampOf, hostPlatform, platformSuffix, stdLibrariesLinkedBy } from '@sittir/common/engine';
 import { packageBin, run } from './spawn.ts';
+
+export function forwardedSubpaths(pkg: string, sourceDir: string): string[] {
+	const specifiers = readdirSync(sourceDir, { recursive: true, encoding: 'utf8' })
+		.filter((file) => file.endsWith('.ts'))
+		.flatMap((file) => ts.preProcessFile(readFileSync(join(sourceDir, file), 'utf8')).importedFiles.map((imported) => imported.fileName));
+	return [...new Set(specifiers.filter((specifier) => specifier.startsWith(`${pkg}/`)).map((specifier) => `.${specifier.slice(pkg.length)}`))].sort();
+}
+
+export function unforwardedExportGaps(published: readonly string[], forwarded: readonly string[]): string[] {
+	return published.filter((subpath) => !forwarded.includes(subpath)).map((subpath) => `${subpath}: published but forwarded by nothing`);
+}
 
 export interface PlatformPackageManifest {
 	readonly name: string;

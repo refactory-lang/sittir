@@ -18,6 +18,8 @@ import {
 	assembleNativePackages,
 	changesetFixedGroups,
 	exportGaps,
+	forwardedSubpaths,
+	unforwardedExportGaps,
 	grammarNapiPackage,
 	grammarPackageName,
 	nativePackGaps,
@@ -47,8 +49,12 @@ if (rendered !== source) throw new Error(name + ': rendered ' + JSON.stringify(r
 console.log('@sittir/' + name + ': createEngine, parse and render from the installed package');
 `;
 
-const LIBRARIES = ['types', 'common'] as const;
-const WORKSPACE_ONLY_EXPORTS: Partial<Record<(typeof LIBRARIES)[number], readonly string[]>> = { common: ['./testing'] };
+const LIBRARIES = ['types', 'model', 'common'] as const;
+const MODEL_FORWARDS = forwardedSubpaths('@sittir/model', join(PACKAGES_DIR, 'common', 'src'));
+const WORKSPACE_ONLY_EXPORTS: Partial<Record<(typeof LIBRARIES)[number], readonly string[]>> = {
+	common: ['./testing'],
+	model: Object.keys(readManifest<{ exports: ExportMap }>(join(PACKAGES_DIR, 'model')).exports).filter((subpath) => !MODEL_FORWARDS.includes(subpath))
+};
 
 const IMPORT_CHECK = `for (const specifier of process.argv.slice(2)) await import(specifier);
 console.log('every exported subpath imports from the installed packages');
@@ -102,6 +108,7 @@ try {
 		const packed = readManifest<{ exports: ExportMap }>(unpack(tarball, root)).exports;
 		const workspace = readManifest<{ exports: ExportMap }>(dir).exports;
 		gaps.push(...exportGaps(workspace, packed, entries, WORKSPACE_ONLY_EXPORTS[name] ?? []).map((gap) => `${label}: ${gap}`));
+		if (name === 'model') gaps.push(...unforwardedExportGaps(Object.keys(packed), MODEL_FORWARDS).map((gap) => `${label}: ${gap}`));
 		specifiers.push(...Object.keys(packed).map((subpath) => label + subpath.slice(1)));
 		dependencies[label] = `file:${tarball}`;
 	}

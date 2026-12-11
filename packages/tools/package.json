@@ -28,6 +28,7 @@
 		"type-check": "tsrs --noEmit"
 	},
 	"dependencies": {
+		"@sittir/model": "workspace:*",
 		"@ast-grep/wasm": "^0.42.1",
 		"@sittir/codegen": "workspace:*",
 		"@sittir/common": "workspace:*",

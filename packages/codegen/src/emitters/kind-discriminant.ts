@@ -4,7 +4,7 @@ import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.
 import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry, orderKindEntries } from '../dsl/symbol-table.ts';
 import { kindIdText, isFoldedCopy, isNamelessCopy } from '../compiler/model/node-map.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
-import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 
 export interface KindEnumEntry extends GeneratedKindEntry {
 	readonly member: string;
