@@ -106,11 +106,15 @@ peak built MiB:
   rebuilt items that live on keep them; that these are what still grows is likely, not measured here.
 - **No step cost shows at 256.** Its time at 256 against 4096, where the 1000-item lists take no chunk
   of their own: edit, 333 µs against 345; nested, 373 against 373. These are single runs, not paired.
-- **The paired runner's build and edit rows cannot see the threshold.** Its construction cases build
-  2000 and 8000 function roots, each with an empty body, and rename each one, so they write no run.
-  Over two runs each against master, row by row, 256 came out at 0.72–1.19 of no threshold, though both
-  ran the same code, and master against itself at 0.58–1.41; every pair was marked contaminated (idle
-  61–80%).
+- **The paired runner's construction rows cannot see the threshold; its parsed long-list row times it.**
+  The construction cases build 2000 and 8000 function roots, each with an empty body, and rename each
+  one, so they write no run. Over two runs each against master, row by row, 256 came out at 0.72–1.19
+  of no threshold, though both ran the same code, and master against itself at 0.58–1.41; every pair
+  was marked contaminated (idle 61–80%). The parsed long-list row (the `list` worker) edits a
+  49,153-item list once, writing a run of 49,155 words: at 256 it takes a chunk sized to it and the
+  open chunk stays open, where master opens a shared chunk at least its size that the records written
+  after it share. That row records no memory, and its one edit supersedes no run, so it cannot show
+  the settled level; it was not in these runs.
 
 The threshold kept is 256 words.
 
