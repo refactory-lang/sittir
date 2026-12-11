@@ -7,7 +7,7 @@
 
 The first draft followed the user's earlier pick "B: record derived", which derived the record's type from the classes in codegen. (a) replaces that for the node model. The record is now derived from the node model's declared shapes, in the package.
 
-The plan is `docs/superpowers/plans/2026-12-11-model-package.md`. Writing it corrected three sentences here, listed under "Calls made with the plan".
+The plan is `docs/superpowers/plans/2026-12-11-model-package.md`, approved by the user with its executor on 2026-12-11. Writing it corrected three sentences here, listed under "Calls made with the plan".
 
 ## Why
 
@@ -154,9 +154,9 @@ Three parts, each its own PR, each gated as the coding standards require:
 5. The record's written-out types keep today's `NodeModel*` names, and the serializer writes only declared members, with no exclusions list.
 6. Three PRs, in the order above.
 
-## Calls made with the plan, for review
+## Calls made with the plan
 
-Brainstorm, 2026-12-11, while writing the plan:
+Brainstorm, 2026-12-11, while writing the plan; the user approved them with the plan the same day ("Approve"):
 1. **The tooling model's files.** "What codegen writes" is read as the files codegen writes under a grammar's `.sittir/`, and "tools reads" as any package other than codegen reading one. The census takes its tooling rows from those files.
 2. **The generated id tables stay in codegen.** The first draft listed them as tooling model, but they are a loader's result that holds the built parser, and no file holds that type.
 3. **The grammar diagnostics move with the rule model.** `GrammarDiagnostic` names `Rule` and `RuleId`, and the package can't import codegen. So it moves in the rule model's part, the third, and that part's schedule stays as it was.

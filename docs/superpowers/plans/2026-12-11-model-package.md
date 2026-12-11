@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11).
 
-**Status:** not started. Each part is one PR, in order; the executors are named in `.claude/peers.md`. Part 1 starts once `@sittir/codegen` and `@sittir/cli` are private on master. Part 3 starts once `Multiplicity` is declared in `@sittir/common` on master, at a time brainstorm names, when few codegen branches are open.
+**Status:** approved by the user, 2026-12-11 ("Approve"); not started. Executor: `sittir-implement`, all three parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three"). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 3 starts once `Multiplicity` is declared in `@sittir/common` on master, at a time brainstorm names, when few codegen branches are open.
 
 ## Global Constraints
 
