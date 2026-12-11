@@ -699,7 +699,7 @@ export interface PortableIds {
 		| TSKindId.CharLiteralEscapedUnicodeBraced
 		| TSKindId.CharLiteralEscapedUnicodeFixed
 		| TSKindId.CharLiteralPlain
-		| TSKindId.ConstBlock
+		| TSKindId.ConstPattern
 		| TSKindId.Crate
 		| TSKindId.EscapeSequenceHex
 		| TSKindId.EscapeSequenceSimple
@@ -717,7 +717,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralOctal
 		| TSKindId.Label
 		| TSKindId.Lifetime
-		| TSKindId.MacroInvocation
+		| TSKindId.MacroPattern
 		| TSKindId.Metavariable
 		| TSKindId.MutPattern
 		| TSKindId.NegativeLiteral
@@ -746,7 +746,7 @@ export interface PortableIds {
 		| TSKindId.TupleStructPattern
 		| TSKindId.WildcardPattern;
 	'pattern.as': TSKindId.CapturedPattern;
-	'pattern.const': TSKindId.ConstBlock;
+	'pattern.const': TSKindId.ConstPattern;
 	'pattern.expression': TSKindId.StructPattern | TSKindId.TupleStructPattern;
 	'pattern.expression.call': TSKindId.StructPattern | TSKindId.TupleStructPattern;
 	'pattern.expression.call.construct': TSKindId.StructPattern | TSKindId.TupleStructPattern;
@@ -787,7 +787,7 @@ export interface PortableIds {
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.TrueKeyword;
-	'pattern.macro': TSKindId.MacroInvocation;
+	'pattern.macro': TSKindId.MacroPattern;
 	'pattern.mutable': TSKindId.MutPattern;
 	'pattern.or': TSKindId.OrPatternBinary | TSKindId.OrPatternPrefix;
 	'pattern.range': TSKindId.RangePatternBounded | TSKindId.RangePatternLowerBounded | TSKindId.RangePatternUpperBounded;
@@ -1093,7 +1093,7 @@ export interface PortableIds {
 		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
-		| TSKindId.MacroInvocation
+		| TSKindId.MacroType
 		| TSKindId.Metavariable
 		| TSKindId.NeverType
 		| TSKindId.PointerTypeConst
@@ -1133,7 +1133,7 @@ export interface PortableIds {
 		| TSKindId.Self
 		| TSKindId.SelfModule
 		| TSKindId.Super;
-	'type.macro': TSKindId.MacroInvocation;
+	'type.macro': TSKindId.MacroType;
 	'type.pointer': TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 	'type.primitive':
 		| TSKindId.BoolKeyword
@@ -2445,7 +2445,7 @@ export interface PortableKindsAt {
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
 	'pattern.as': { readonly $path: 'pattern.as' };
-	'pattern.const': { readonly $namespace: 'pattern.const' };
+	'pattern.const': { readonly $path: 'pattern.const' };
 	'pattern.expression': {
 		readonly $namespace: 'pattern.expression';
 		readonly call: PortableKindsAt['pattern.expression.call'];
@@ -2459,7 +2459,7 @@ export interface PortableKindsAt {
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
-	'pattern.macro': { readonly $namespace: 'pattern.macro' };
+	'pattern.macro': { readonly $path: 'pattern.macro' };
 	'pattern.mutable': { readonly $path: 'pattern.mutable' };
 	'pattern.or': { readonly $path: 'pattern.or' };
 	'pattern.range': {
@@ -2587,7 +2587,7 @@ export interface PortableKindsAt {
 	'type.generic': { readonly $path: 'type.generic'; readonly turbofish: PortableKindsAt['type.generic.turbofish'] };
 	'type.generic.turbofish': { readonly $path: 'type.generic.turbofish' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
-	'type.macro': { readonly $namespace: 'type.macro' };
+	'type.macro': { readonly $path: 'type.macro' };
 	'type.pointer': { readonly $path: 'type.pointer' };
 	'type.primitive': {
 		readonly $path: 'type.primitive';
@@ -6054,7 +6054,7 @@ const table: PortableTable = {
 				TSKindId.CharLiteralEscapedUnicodeBraced,
 				TSKindId.CharLiteralEscapedUnicodeFixed,
 				TSKindId.CharLiteralPlain,
-				TSKindId.ConstBlock,
+				TSKindId.ConstPattern,
 				TSKindId.Crate,
 				TSKindId.EscapeSequenceHex,
 				TSKindId.EscapeSequenceSimple,
@@ -6072,7 +6072,7 @@ const table: PortableTable = {
 				TSKindId.IntegerLiteralOctal,
 				TSKindId.Label,
 				TSKindId.Lifetime,
-				TSKindId.MacroInvocation,
+				TSKindId.MacroPattern,
 				TSKindId.Metavariable,
 				TSKindId.MutPattern,
 				TSKindId.NegativeLiteral,
@@ -6102,10 +6102,10 @@ const table: PortableTable = {
 				TSKindId.WildcardPattern
 			],
 			exact: true,
-			targets: ['expression.call.macro', 'identifier', 'literal', 'statement.block.const']
+			targets: ['identifier', 'literal']
 		},
 		'pattern.as': { ids: [TSKindId.CapturedPattern], exact: true },
-		'pattern.const': { ids: [TSKindId.ConstBlock], exact: true, targets: ['statement.block.const'] },
+		'pattern.const': { ids: [TSKindId.ConstPattern], exact: true },
 		'pattern.expression': { ids: [TSKindId.StructPattern, TSKindId.TupleStructPattern], exact: true },
 		'pattern.expression.call': { ids: [TSKindId.StructPattern, TSKindId.TupleStructPattern], exact: true },
 		'pattern.expression.call.construct': { ids: [TSKindId.StructPattern, TSKindId.TupleStructPattern], exact: true },
@@ -6156,7 +6156,7 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.macro': { ids: [TSKindId.MacroInvocation], exact: true, targets: ['expression.call.macro'] },
+		'pattern.macro': { ids: [TSKindId.MacroPattern], exact: true },
 		'pattern.mutable': { ids: [TSKindId.MutPattern], exact: true },
 		'pattern.or': { ids: [TSKindId.OrPatternBinary, TSKindId.OrPatternPrefix], exact: true },
 		'pattern.range': {
@@ -6527,7 +6527,7 @@ const table: PortableTable = {
 				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
-				TSKindId.MacroInvocation,
+				TSKindId.MacroType,
 				TSKindId.Metavariable,
 				TSKindId.NeverType,
 				TSKindId.PointerTypeConst,
@@ -6550,7 +6550,7 @@ const table: PortableTable = {
 				TSKindId.UsizeKeyword
 			],
 			exact: true,
-			targets: ['expression.call.macro', 'identifier']
+			targets: ['identifier']
 		},
 		'type.abstract': { ids: [TSKindId.AbstractType], exact: true },
 		'type.array': { ids: [TSKindId.ArrayType], exact: true },
@@ -6576,7 +6576,7 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['identifier']
 		},
-		'type.macro': { ids: [TSKindId.MacroInvocation], exact: true, targets: ['expression.call.macro'] },
+		'type.macro': { ids: [TSKindId.MacroType], exact: true },
 		'type.pointer': { ids: [TSKindId.PointerTypeConst, TSKindId.PointerTypeMut], exact: true },
 		'type.primitive': {
 			ids: [
@@ -7056,6 +7056,7 @@ const table: PortableTable = {
 			{ path: 'declaration.constant', within: [], test: [] }
 		],
 		[TSKindId.ConstParameter]: [{ path: 'declaration.type_parameter.value', within: [], test: [] }],
+		[TSKindId.ConstPattern]: [{ path: 'pattern.const', within: [], test: [] }],
 		[TSKindId.ContinueExpression]: [{ path: 'statement.continue', within: [], test: [] }],
 		[TSKindId.Crate]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.CrateVisibilityModifier]: [{ path: 'modifier.visibility.public.internal', within: [], test: [] }],
@@ -7925,7 +7926,9 @@ const table: PortableTable = {
 			{ path: 'declaration.macro', within: [], test: [] }
 		],
 		[TSKindId.MacroInvocation]: [{ path: 'expression.call.macro', within: [], test: [] }],
+		[TSKindId.MacroPattern]: [{ path: 'pattern.macro', within: [], test: [] }],
 		[TSKindId.MacroRule]: [{ path: 'clause.macro.rule', within: [], test: [] }],
+		[TSKindId.MacroType]: [{ path: 'type.macro', within: [], test: [] }],
 		[TSKindId.MatchArmBlockEnding]: [{ path: 'clause.case.match', within: [], test: [] }],
 		[TSKindId.MatchArmWithComma]: [{ path: 'clause.case.match', within: [], test: [] }],
 		[TSKindId.MatchExpression]: [{ path: 'statement.match', within: [], test: [] }],

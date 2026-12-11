@@ -434,6 +434,10 @@
 (captured_pattern) @pattern.as
 (generic_pattern) @pattern.generic
 (wildcard_pattern) @pattern.wildcard
+(macro_pattern) @pattern.macro
+(const_pattern) @pattern.const
+(const_pattern body: (block statements: (_) @statements))
+(const_pattern body: (block trailing_expression: (_) @trailingExpression))
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (primitive_type) @type.primitive
@@ -480,6 +484,7 @@
 (abstract_type) @type.abstract
 (dynamic_type) @type.dynamic
 (bounded_type) @type.bounded
+(macro_type) @type.macro
 (bracketed_type) @type.qualified
 (bracketed_type type: (qualified_type type: (_) @type))
 (bracketed_type type: (qualified_type alias: (_) @trait))

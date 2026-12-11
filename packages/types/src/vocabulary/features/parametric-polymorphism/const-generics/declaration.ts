@@ -16,15 +16,7 @@ export namespace Declaration {
 				| V.Statement.Block<G>
 			>;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-			readonly type: Slot<
-				G,
-				K,
-				'type',
-				| V.Clause.Bounds.Removed<G>
-				| V.Expression.Call.Macro<G>
-				| V.Identifier.Any<G>
-				| V.Type.Any<G>
-			>;
+			readonly type: Slot<G, K, 'type', V.Clause.Bounds.Removed<G> | V.Identifier.Any<G> | V.Type.Any<G>>;
 		}
 	}
 }

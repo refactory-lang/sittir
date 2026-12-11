@@ -96,16 +96,7 @@ export namespace Declaration {
 		readonly $path: K;
 		readonly const?: Flag;
 		// t only
-		readonly default?: Slot<
-			G,
-			K,
-			'default',
-			| V.Expression.Call.Macro<G>
-			| V.Identifier.Any<G>
-			| V.Literal.Any<G>
-			| V.Statement.Block<G>
-			| V.Type.Any<G>
-		>;
+		readonly default?: Slot<G, K, 'default', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.Any<G>>;
 		// rt only
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
 	}

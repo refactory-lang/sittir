@@ -773,6 +773,14 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.variable.name: pattern.const is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.variable.name: pattern.expression.call.construct is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
@@ -790,6 +798,14 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.variable.name: pattern.list is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.variable.name: pattern.macro is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -854,14 +870,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.variable.name: pattern.tuple is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: statement.block is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",

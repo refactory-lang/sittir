@@ -30,7 +30,11 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C11', 'fn g() {\n    <T>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T' } }, []],
 	['C11', 'fn g() {\n    <T as Tr>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T', trait: 'Tr' } }, []],
 	['C17', 'impl !Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send', $modifiers: ['negative'] }, ['trait', 'traitClause', '$flags']],
-	['C17', 'impl Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send' }, ['trait', '$modifiers']]
+	['C17', 'impl Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send' }, ['trait', '$modifiers']],
+	['X1', 'type T = m!();\n', 'type.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
+	['X2', 'fn f() {\n    let m!() = x;\n}\n', 'pattern.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
+	['X3', 'fn f() {\n    match x {\n        const {\n            N\n        } => {}\n    }\n}\n', 'pattern.const', { trailingExpression: 'N' }, []],
+	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.macro', function: 'm' }] }, []]
 ];
 
 describe.each(Object.entries(engines))('rust reads take the compiler names, and build back, in %s storage', (_, engine) => {

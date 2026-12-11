@@ -5,15 +5,7 @@ export namespace Type {
 	export interface Array<G extends GrammarMap, K extends Under<'type.array'> = 'type.array'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by rt
 		readonly $path: K;
-		readonly element?: Slot<
-			G,
-			K,
-			'element',
-			| V.Clause.Bounds.Removed<G>
-			| V.Expression.Call.Macro<G>
-			| V.Identifier.Any<G>
-			| V.Type.Any<G>
-		>;
+		readonly element?: Slot<G, K, 'element', V.Clause.Bounds.Removed<G> | V.Identifier.Any<G> | V.Type.Any<G>>;
 		readonly length?: Slot<G, K, 'length', V.Expression.Any<G>>;
 		// r only
 	}
@@ -23,15 +15,7 @@ export namespace Type {
 		readonly extern?: Slot<G, K, 'extern', V.Modifier.Extern<G>>;
 		// r only
 		readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithType<G> | V.Clause.Bounds.Removed<G> | string>[];
-		readonly returnType?: Slot<
-			G,
-			K,
-			'returnType',
-			| V.Clause.Bounds.Removed<G>
-			| V.Expression.Call.Macro<G>
-			| V.Identifier.Any<G>
-			| V.Type.Any<G>
-		>;
+		readonly returnType?: Slot<G, K, 'returnType', V.Clause.Bounds.Removed<G> | V.Identifier.Any<G> | V.Type.Any<G>>;
 		readonly trait?: Slot<G, K, 'trait', V.Identifier<G> | V.Identifier.Qualified<G> | V.Identifier.Any<G>>;
 		// r only
 	}
@@ -53,15 +37,6 @@ export namespace Type {
 	export interface Tuple<G extends GrammarMap, K extends Under<'type.tuple'> = 'type.tuple'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by rt
 		readonly $path: K;
-		readonly elements?: Slot<
-			G,
-			K,
-			'elements',
-			| V.Clause.Bounds.Removed<G>
-			| V.Element.Tuple.Member.Any<G>
-			| V.Expression.Call.Macro<G>
-			| V.Identifier.Any<G>
-			| V.Type.Any<G>
-		>[];
+		readonly elements?: Slot<G, K, 'elements', V.Clause.Bounds.Removed<G> | V.Element.Tuple.Member.Any<G> | V.Identifier.Any<G> | V.Type.Any<G>>[];
 	}
 }

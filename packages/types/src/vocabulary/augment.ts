@@ -4827,7 +4827,10 @@ declare module './pattern.ts' {
 			> extends complexNumbers.Pattern.Complex.Subtract<G, K> {}
 			type Any<G extends GrammarMap> = V.Pattern.Complex<G> | V.Pattern.Complex.Add<G> | V.Pattern.Complex.Subtract<G>;
 		}
-		type Const<G extends GrammarMap> = gate.In<G, features.CompileTimeEvaluation, V.Statement.Block.Const<G>>;
+		interface Const<
+			G extends GrammarMap,
+			K extends gate.Under<'pattern.const'> = 'pattern.const'
+		> extends compileTimeEvaluation.Pattern.Const<G, K> {}
 		namespace Declaration {
 			interface Variable<
 				G extends GrammarMap,
@@ -4858,7 +4861,10 @@ declare module './pattern.ts' {
 		> extends genericItems.Pattern.Generic<G, K> {}
 		interface List<G extends GrammarMap, K extends gate.Under<'pattern.list'> = 'pattern.list'> extends destructuring
 			.Pattern.List<G, K> {}
-		type Macro<G extends GrammarMap> = gate.In<G, features.SyntacticMetaprogramming, V.Expression.Call.Macro<G>>;
+		interface Macro<
+			G extends GrammarMap,
+			K extends gate.Under<'pattern.macro'> = 'pattern.macro'
+		> extends syntacticMetaprogramming.Pattern.Macro<G, K> {}
 		interface Map<G extends GrammarMap, K extends gate.Under<'pattern.map'> = 'pattern.map'> extends mappingPatterns
 			.Pattern.Map<G, K> {}
 		interface Mutable<
@@ -5564,7 +5570,10 @@ declare module './type.ts' {
 		> extends typeAlgebra.Type.Intersection<G, K> {}
 		interface Literal<G extends GrammarMap, K extends gate.Under<'type.literal'> = 'type.literal'> extends typeAlgebra
 			.Type.Literal<G, K> {}
-		type Macro<G extends GrammarMap> = gate.In<G, features.SyntacticMetaprogramming, V.Expression.Call.Macro<G>>;
+		interface Macro<
+			G extends GrammarMap,
+			K extends gate.Under<'type.macro'> = 'type.macro'
+		> extends syntacticMetaprogramming.Type.Macro<G, K> {}
 		interface Mapped<G extends GrammarMap, K extends gate.Under<'type.mapped'> = 'type.mapped'> extends typeAlgebra.Type
 			.Mapped<G, K> {}
 		namespace Mapped {
@@ -7236,6 +7245,7 @@ declare module './map.ts' {
 		readonly 'pattern.complex': gate.In<G, features.ComplexNumbers, V.Pattern.Complex<G>>;
 		readonly 'pattern.complex.add': gate.In<G, features.ComplexNumbers, V.Pattern.Complex.Add<G>>;
 		readonly 'pattern.complex.subtract': gate.In<G, features.ComplexNumbers, V.Pattern.Complex.Subtract<G>>;
+		readonly 'pattern.const': gate.In<G, features.CompileTimeEvaluation, V.Pattern.Const<G>>;
 		readonly 'pattern.declaration.variable': gate.In<
 			G,
 			features.DeclarationPatterns,
@@ -7253,6 +7263,7 @@ declare module './map.ts' {
 		>;
 		readonly 'pattern.generic': gate.In<G, features.GenericItems, V.Pattern.Generic<G>>;
 		readonly 'pattern.list': gate.In<G, features.Destructuring, V.Pattern.List<G>>;
+		readonly 'pattern.macro': gate.In<G, features.SyntacticMetaprogramming, V.Pattern.Macro<G>>;
 		readonly 'pattern.map': gate.In<G, features.MappingPatterns, V.Pattern.Map<G>>;
 		readonly 'pattern.mutable': gate.In<G, features.RustDeclarations, V.Pattern.Mutable<G>>;
 		readonly 'pattern.object': gate.In<G, features.ObjectPatterns, V.Pattern.Object<G>>;
@@ -7397,6 +7408,7 @@ declare module './map.ts' {
 		readonly 'type.infer': gate.In<G, features.TypeAlgebra, V.Type.Infer<G>>;
 		readonly 'type.intersection': gate.In<G, features.TypeAlgebra, V.Type.Intersection<G>>;
 		readonly 'type.literal': gate.In<G, features.TypeAlgebra, V.Type.Literal<G>>;
+		readonly 'type.macro': gate.In<G, features.SyntacticMetaprogramming, V.Type.Macro<G>>;
 		readonly 'type.mapped': gate.In<G, features.TypeAlgebra, V.Type.Mapped<G>>;
 		readonly 'type.mapped.mutable': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable<G>>;
 		readonly 'type.mapped.mutable.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Optional<G>>;

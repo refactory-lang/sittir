@@ -15,15 +15,7 @@ export namespace Declaration {
 	}
 	export namespace Member {
 		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> {
-			readonly type: Slot<
-				G,
-				K,
-				'type',
-				| V.Clause.Bounds.Removed<G>
-				| V.Expression.Call.Macro<G>
-				| V.Identifier.Any<G>
-				| V.Type.Any<G>
-			>;
+			readonly type: Slot<G, K, 'type', V.Clause.Bounds.Removed<G> | V.Identifier.Any<G> | V.Type.Any<G>>;
 		}
 	}
 }

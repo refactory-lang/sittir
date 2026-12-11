@@ -6,24 +6,8 @@ export namespace Pattern {
 		export namespace Call {
 			export interface Construct<G extends GrammarMap, K extends Under<'pattern.expression.call.construct'> = 'pattern.expression.call.construct'> extends SubKindOf<V.Pattern<G, K>> {
 				readonly $path: K;
-				readonly arguments?: Slot<
-					G,
-					K,
-					'arguments',
-					| V.Pattern.Any<G>
-					| V.Expression.Any<G>
-					| V.Identifier.Any<G>
-					| V.Literal.Any<G>
-				>[];
-				readonly fields?: Slot<
-					G,
-					K,
-					'fields',
-					| V.Pattern.Any<G>
-					| V.Expression.Any<G>
-					| V.Identifier.Any<G>
-					| V.Literal.Any<G>
-				>[];
+				readonly arguments?: Slot<G, K, 'arguments', V.Pattern.Any<G>>[];
+				readonly fields?: Slot<G, K, 'fields', V.Pattern.Any<G>>[];
 				readonly type?: Slot<
 					G,
 					K,
@@ -47,16 +31,7 @@ export namespace Pattern {
 			readonly byReference?: Flag;
 			readonly mutable?: Flag;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-			readonly pattern?: Slot<
-				G,
-				K,
-				'pattern',
-				| V.Expression.Any<G>
-				| V.Identifier.Any<G>
-				| V.Literal.Any<G>
-				| V.Pattern.Any<G>
-				| V.Type.Primitive<G>
-			>;
+			readonly pattern?: Slot<G, K, 'pattern', V.Pattern.Any<G>>;
 		}
 	}
 }
