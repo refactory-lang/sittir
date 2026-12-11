@@ -449,7 +449,7 @@ The executor's rulings:
 
 The spec's "Reads with parse errors" row. The paired corpora hold at most two parse errors per grammar, so the record-deduplication branch's row naming, a walk from a run's first entry for each row, showed only at its census: django cut in half took 367 s on the branch against master's 106 s.
 
-- [ ] **Step 1:** The input: a small fixed set of each grammar's corpus files, each cut at half its length, held with the corpus and covered by its input digests, so every version reads the same bytes. State the files and the added time per run in the pull request.
+- [ ] **Step 1:** The input: a few real files per paired grammar, taken from the repos `corpora.json` already pins, each cut at half its length, committed into `scripts/ci/paired-refs` with their licence notices and covered by the corpus's input digests, so every version reads the same bytes (the user, 2026-12-11: "Commit real files", because the paired corpus's snippets, about 100 characters and at most 1,017, are too small to show a cost that grows with an error region). State the files and the added time per run in the pull request.
 - [ ] **Step 2:** The row: the corpus pipeline over that input, one row per grammar, in the default set and both storages, named as the corpus rows are.
 - [ ] **Step 3:** Red first: the row, run on the deduplication branch's last commit before its row-naming fix against master, reads slower beyond its band; on the fixed head, the same row reads equal. Then its A/A floor from the first CI run.
 - [ ] **Step 4:** Commit by pathspec, as its own pull request from `master`.
