@@ -244,6 +244,31 @@ What acquiring a parsed leaf's kind and span reads today, in TypeScript's `decod
 
 That is 3 chunk lookups and 9 to 12 word loads before the bytes, from the code rather than counted at run time. A text reference that names its bytes directly would replace steps 2–8.
 
+## After deduplication: the branch head against master
+
+The census, repaired as Limits says, run on the deduplication branch at `6c1ea8f63` and on master `aaf76d583` with the census's commits applied: the five paired corpora; django, next.js, tokio and nvim-treesitter at the commits `fetch-corpora.mts` pins; and django, next.js and tokio cut to half their lines. Each source is read in an engine of its own, in the debug profile. Words written are the read chunks' entry extents (`ArenaChunks::entry_starts`), exact on both; the allocated bytes are each read's engine's chunks, their counts included, divided by the corpus's sources; the largest read's chunks are the most one read's engine took.
+
+| grammar, corpus | words written, master | head | head ÷ master | allocated a read, KiB, master | head | largest read's chunks, MiB, master | head | peak resident, MiB, master (two runs) | head | census time, s, master | head |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| python, paired | 69,178 | 47,812 | 0.69 | 90.5 | 25.4 | 0.09 | 0.03 | 47.0, 46.8 | 46.8 | 0.5 | 0.4 |
+| regex, paired | 7,712 | 5,333 | 0.69 | 90.5 | 24.5 | 0.09 | 0.02 | 46.7, 47.0 | 46.7 | 0.1 | 0.1 |
+| rust, paired | 56,999 | 39,165 | 0.69 | 90.5 | 24.8 | 0.09 | 0.03 | 47.0, 46.9 | 47.0 | 0.6 | 0.5 |
+| scm, paired | 7,781 | 5,197 | 0.67 | 90.5 | 25.2 | 0.09 | 0.03 | 46.8, 46.5 | 46.6 | 0.1 | 0.1 |
+| typescript, paired | 41,294 | 28,466 | 0.69 | 90.5 | 24.9 | 0.09 | 0.03 | 47.0, 47.0 | 46.5 | 0.5 | 0.4 |
+| python, django-halved | 21,373,407 | 14,409,304 | 0.67 | 110.3 | 55.1 | 2.38 | 1.89 | 63.2, 64.5 | 70.0 | 59.0 | 46.6 |
+| python, django | 45,559,646 | 29,886,643 | 0.66 | 145.1 | 89.1 | 4.90 | 3.86 | 98.8, 127.7 | 124.8 | 112.2 | 94.2 |
+| typescript, next.js-halved | 13,111,299 | 11,926,608 | 0.91 | 93.7 | 38.7 | 3.68 | 3.61 | 91.5, 114.9 | 125.0 | 60.4 | 77.8 |
+| typescript, next.js | 34,737,042 | 22,817,760 | 0.66 | 105.7 | 50.5 | 11.74 | 8.77 | 135.2, 167.3 | 173.3 | 107.8 | 119.3 |
+| scm, nvim-treesitter | 2,385,569 | 1,557,008 | 0.65 | 92.1 | 32.0 | 0.49 | 0.40 | 46.8, 46.8 | 46.5 | 7.4 | 5.9 |
+| rust, tokio-halved | 4,332,861 | 3,668,142 | 0.85 | 98.2 | 58.9 | 0.39 | 0.34 | 46.7, 46.5 | 46.6 | 17.0 | 13.9 |
+| rust, tokio | 11,534,914 | 8,037,833 | 0.70 | 130.3 | 89.0 | 0.84 | 0.68 | 50.4, 47.8 | 51.3 | 34.1 | 29.2 |
+
+- Words written fall to 0.65–0.70 of master's on the whole corpora, and to 0.85–0.91 on the halved ones, whose records that hold an error keep their runs.
+- Each read allocates less than master's on every corpus. A read's word chunks and its `TextRef` chunks start at a first chunk's words and double, as builder and string chunks do; master's read took a whole 64 KiB word chunk, and the branch before that rule a whole `TextRef` chunk as well.
+- The largest read's chunks shrink on every corpus.
+- Peak resident set is no stable measure here: master's two runs of the same code differ by up to 32 MiB (next.js 135.2 and 167.3, django 98.8 and 127.7), and the head's lies within that spread. The paired runner's memory rows measure resident memory.
+- Census time moves by a fifth between runs of the same code. The halved corpora found a read that named each row of a record by walking its run from the first entry: django halved took 367 s and next.js halved 4,368 s before the fix (`8b5081ce0`), and now run at master's pace.
+
 ## Not measured yet
 
 - Link records under edits: a read writes none, and the edit workload is the paired runner's (`paired-workloads.ts`), not yet on master. Phase 1 measures them there.
