@@ -1,3 +1,4 @@
+import { foldOf } from '../../dsl/annotations.ts';
 import { describe, expect, it } from 'vitest';
 import * as ruleTypes from '../../types/rule-types.ts'; // @rule-type-consts
 import { AssembledNodeBase, type AssembledList, type AssembledNode } from '../model/node-map.ts';
@@ -38,7 +39,9 @@ export function deletedMembers(node: AssembledNodeBase, list: AssembledList): un
 		// @ts-expect-error a node holds no rule
 		node.rule,
 		// @ts-expect-error a list holds its separator's kind names, not its rule
-		list.separatorRule
+		list.separatorRule,
+		// @ts-expect-error a node is no rule, so no annotation helper reads it
+		foldOf(node)
 	];
 }
 
