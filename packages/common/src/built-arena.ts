@@ -71,7 +71,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	readonly format: CellFormat;
 	readonly owner: object;
 	readonly kinds: KindView;
-	words(length: number): ArenaChunk<WritableWords>;
+	words(length: number, own: boolean): ArenaChunk<WritableWords>;
 	textRefs(least: number): ArenaChunk<WritableWords>;
 	bump(at: number): void;
 	release(at: number, held: number): void;
@@ -108,7 +108,6 @@ export interface ParsedRecords {
 	readonly errors: readonly unknown[];
 }
 
-const FIRST_CHUNK_WORDS = 1 << 10;
 const STRINGS_WRITTEN_WORD = 1;
 const SHORTEST_SLICED_STRING = 13;
 const DEFERRED_PRUNE = 256;
@@ -166,7 +165,7 @@ function ownMarks(): Marks {
 }
 
 class Chunks<A extends WritableWords | Uint8Array> {
-	readonly #make: (length: number) => ArenaChunk<A>;
+	readonly #make: (length: number, own: boolean) => ArenaChunk<A>;
 	readonly #opened: (chunk: number, data: A, meta: Uint8Array) => void;
 	readonly #freed: (chunks: readonly number[]) => void;
 	readonly #sealed: ((chunk: number, meta: Uint8Array) => void) | undefined;
@@ -178,7 +177,7 @@ class Chunks<A extends WritableWords | Uint8Array> {
 	#open = -1;
 
 	constructor(
-		make: (length: number) => ArenaChunk<A>,
+		make: (length: number, own: boolean) => ArenaChunk<A>,
 		opened: (chunk: number, data: A, meta: Uint8Array) => void,
 		freed: (chunks: readonly number[]) => void,
 		empty: A,
@@ -211,13 +210,13 @@ class Chunks<A extends WritableWords | Uint8Array> {
 		return this.#claim(this.#open, size);
 	}
 
-	alloc(size: number): { readonly chunk: number; readonly word: number; readonly data: A } {
+	alloc(size: number, own = false): { readonly chunk: number; readonly word: number; readonly data: A } {
 		units(size, 0);
-		if (size > this.#limit) return this.#claim(this.#push(size), size);
+		if (own || size > this.#limit) return this.#claim(this.#push(size, true), size);
 		const open = this.#open;
 		if (open < 0 || this.#marks.at(open) + size > this.chunks[open]!.length) {
 			const first = this.#first;
-			this.#open = this.#push(first === undefined ? size : Math.max(size, open < 0 ? first : Math.min(this.#limit, this.chunks[open]!.length * 2)));
+			this.#open = this.#push(first === undefined ? size : Math.max(size, open < 0 ? first : Math.min(this.#limit, this.chunks[open]!.length * 2)), false);
 		}
 		return this.#claim(this.#open, size);
 	}
@@ -230,8 +229,8 @@ class Chunks<A extends WritableWords | Uint8Array> {
 		return { chunk, word, data };
 	}
 
-	#push(length: number): number {
-		const { chunk, data, meta, freed, sealed } = this.#make(length);
+	#push(length: number, own: boolean): number {
+		const { chunk, data, meta, freed, sealed } = this.#make(length, own);
 		if (freed.length !== 0) this.#freed(freed);
 		if (sealed !== undefined) this.#sealed?.(sealed.chunk, sealed.meta);
 		if (chunk === 0 || this.has(chunk)) throw new Error(`a built arena's new chunk came back as chunk ${chunk}, which it already holds or names none`);
@@ -430,7 +429,7 @@ export class Arena {
 			(chunk, data, meta) => (this.#tables[chunk] = { ...countViews(meta, data.length), ranked: 0 }),
 			freed,
 			RELEASED_WORDS,
-			{ first: FIRST_CHUNK_WORDS },
+			{ first: format.firstChunkWords },
 			format,
 			(chunk, meta) => Object.assign(this.#tables[chunk]!, countViews(meta, this.#words.chunks[chunk]!.length))
 		);
@@ -545,8 +544,8 @@ export class Arena {
 		return this.#handle.current;
 	}
 
-	#place(size: number, count: number): BuiltPlace {
-		const { chunk, word, data } = this.#words.alloc(size);
+	#place(size: number, count: number, own = false): BuiltPlace {
+		const { chunk, word, data } = this.#words.alloc(size, own);
 		const table = this.#tables[chunk]!;
 		const ordinal = table.head[1]!;
 		if (ordinal >= table.counts.length) throw new Error(`a built chunk holds ${table.counts.length} entries, so it has no count for entry ${ordinal}`);
@@ -1001,7 +1000,7 @@ export class Arena {
 
 	/** The words of a run of `length` one-word cells after its length word, which it holds. */
 	run(length: number): BuiltPlace {
-		const run = this.#place(length + 1, 1);
+		const run = this.#place(length + 1, 1, length + 1 >= this.format.longRunWords);
 		run.data[run.base] = length;
 		return run;
 	}

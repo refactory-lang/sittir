@@ -197,8 +197,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	 * @throws when the tree is not live, or `span` is not a span of its source: past its end, reversed, or splitting a character.
 	 */
 	text(treeId: number, span: ByteSpan): string;
-	/** A new zeroed chunk of `length` words of the engine's built arena, over its native memory, its number, and its meta, where its entries' counts are kept, with the chunk it sealed and that chunk's meta, now sized for its entries. Present when the addon carries the record codec. */
-	arenaWords?(length: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } };
+	/** A new zeroed chunk of `length` words of the engine's built arena, over its native memory, its number, and its meta, where its entries' counts are kept, with the chunk it sealed and that chunk's meta, now sized for its entries. `own`, a chunk one entry takes whole, which seals none and leaves the open one open. Present when the addon carries the record codec. */
+	arenaWords?(length: number, own: boolean): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } };
 	/** The chunk of the engine's built arena that builders append their leaves' whole TextRefs to, with at least `least` words of room, over its native memory, its number, and its meta, its count then the words written. Present when the addon carries the record codec. */
 	arenaTextRefs?(least: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[] };
 	/** `more` counts more of the built entry at `address`, whose count saturated. Present when the addon carries the record codec. */
@@ -851,7 +851,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			format,
 			owner: engine.handle,
 			kinds,
-			words: (length) => arenaWords.call(engine, length),
+			words: (length, own) => arenaWords.call(engine, length, own),
 			textRefs: (least) => arenaTextRefs.call(engine, least),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),

@@ -848,6 +848,14 @@ macro_rules! napi_engine {
             /// chunk (`arena::CHUNK_SHIFT`).
             #[::napi_derive::napi]
             pub const ARENA_CHUNK_SHIFT: u32 = $crate::arena::CHUNK_SHIFT;
+            /// The words of an arena's first shared chunk
+            /// (`arena::FIRST_CHUNK_WORDS`).
+            #[::napi_derive::napi]
+            pub const ARENA_FIRST_CHUNK_WORDS: u32 = $crate::arena::FIRST_CHUNK_WORDS;
+            /// The words at and past which a built run takes a chunk of its
+            /// own (`arena::LONG_RUN_WORDS`).
+            #[::napi_derive::napi]
+            pub const ARENA_LONG_RUN_WORDS: u32 = $crate::arena::LONG_RUN_WORDS;
             /// The bits of a node's key that hold its holder's address, its
             /// item and its slot word (`types::NodeId::HOLDER_BITS`,
             /// `ITEM_BITS`, `WORD_BITS`).
@@ -1298,15 +1306,18 @@ macro_rules! napi_engine {
             /// `Uint8Array` over its counts' meta (`count`), the chunks
             /// freed since the last chunk was made, and the chunk this one
             /// sealed with a `Uint8Array` over its meta, now sized for the
-            /// entries it holds, the old one detached. A trivia entry this
+            /// entries it holds, the old one detached. `own`, a chunk one
+            /// entry takes whole, which seals none and leaves the open one
+            /// open (`ArenaChunks::alloc_own_words`). A trivia entry this
             /// engine's store answers renders from it. Refuses an empty
-            /// chunk, an engine already disposed, and a runtime that does
-            /// not allow external array buffers.
+            /// chunk, a shared one past a chunk's words, an engine already
+            /// disposed, and a runtime that does not allow external array
+            /// buffers.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }")]
-            pub fn arena_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, length: f64) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, length: f64, own: bool) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let length: u32 = $crate::napi_engine::checked_whole(length, "length")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Words, length)
+                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Words, length, own)
             }
 
             /// The chunk of the built arena's strings that builders append
@@ -1319,7 +1330,7 @@ macro_rules! napi_engine {
             pub fn arena_bytes(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Strings, least)
+                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Strings, least, false)
             }
 
             /// The `TextRef` chunk builders append their leaves' whole
@@ -1332,7 +1343,7 @@ macro_rules! napi_engine {
             pub fn arena_text_refs(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::TextRefs, least)
+                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::TextRefs, least, false)
             }
 
             /// Takes `more` counts more of the built entry at `address`,
@@ -1893,7 +1904,8 @@ impl napi::bindgen_prelude::TypeName for Made {
 /// builders append text to with at least `length` bytes of room
 /// (`ArenaChunks::open_strings`), the `TextRef` chunk they append to with
 /// at least `length` words of room (`ArenaChunks::open_text_refs`), or a new
-/// chunk of `length` words.
+/// chunk of `length` words: shared (`ArenaChunks::alloc_words`), or, `own`,
+/// one entry takes whole (`ArenaChunks::alloc_own_words`).
 /// Answers `{ chunk, data, meta, freed, sealed }`: its number, the typed
 /// arrays over it and its meta, held weakly in the store's buffers and
 /// reported to V8, the chunks freed since JavaScript was last told, and the
@@ -1904,7 +1916,7 @@ impl napi::bindgen_prelude::TypeName for Made {
 /// What `ArenaChunks` refuses, a chunk of units, which no builder opens,
 /// and what `Buffers::view` does.
 #[cfg(feature = "arena")]
-pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, kind: crate::arena::ChunkKind, length: u32) -> napi::Result<Made> {
+pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, kind: crate::arena::ChunkKind, length: u32, own: bool) -> napi::Result<Made> {
     use crate::arena::ChunkKind;
     use napi::JsValue;
     let refused = |e: crate::arena::ArenaError| napi::Error::from_reason(e.to_string());
@@ -1919,7 +1931,7 @@ pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<
             (made.chunk, buffers.view::<u32>(env, false, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
         }
         ChunkKind::Words => {
-            let made = store.built_mut().alloc_words(length).map_err(refused)?;
+            let made = if own { store.built_mut().alloc_own_words(length) } else { store.built_mut().alloc_words(length) }.map_err(refused)?;
             (made.chunk, buffers.view::<u32>(env, false, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
         }
         ChunkKind::Units => return Err(napi::Error::from_reason("no builder opens chunk 0, which holds no memory")),

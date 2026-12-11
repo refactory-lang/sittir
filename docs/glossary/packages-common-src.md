@@ -1519,6 +1519,18 @@ The whole text of the entry at `entry`, a read's or a builder's, as one string n
 
 Whether a chunk a read wrote is a TextRef chunk, as a type guard. A chunk of a read's sources answers its meta alone, a type every other form of `ParsedChunk` extends, so a union of them reduces to it wherever TypeScript reduces a union (a conditional's result, for one), and an `in` test on the reduced type cannot narrow to `TextRefChunk`; the guard narrows either way.
 
+### `packages/common/src/built-arena.ts::ArenaRecords::words`
+
+Opens a words chunk of `length` words for the arena's builders (`NativeEngineLike.arenaWords`). A shared chunk, `own` unset, replaces the open one, which native seals, so the arena takes its new count views from the answer's `sealed`. A chunk with `own` set is one entry's whole: a run of `longRunWords` words or more, or an entry past a shared chunk's words. It seals nothing and leaves the open chunk open, so the arena goes on writing there. Native refuses a shared chunk past `CHUNK_WORDS` words, since a record there would start past the words an address names.
+
+### `packages/common/src/built-arena.ts::Chunks::alloc`
+
+Claims `size` units for one entry. A shared entry goes in the open chunk while it has the room. Otherwise it goes in a new one, double the last from the first chunk's size (`CellFormat.firstChunkWords` for words) up to the chunk limit, and never smaller than `size`. With `own`, or past the limit, the entry gets a chunk sized exactly to it, at its start, and the open chunk stays open. A chunk is freed only when nothing in it is live, so an entry that is superseded whole while its neighbours live on (a long run) is given a chunk of its own, which it frees alone.
+
+### `packages/common/src/built-arena.ts::Arena::run`
+
+Places a list's run: its length word, then one cell per item, held by the one list cell that names it. A run of `CellFormat.longRunWords` words or more takes a chunk of its own (`Chunks.alloc` with `own`). Rebuilding a list writes a whole new run while the items it names live on, so a long run sharing a chunk with them would keep that chunk, and every superseded run in it, until each of them was rebuilt. Native's writer applies the same rule to the runs it builds (`BuiltWriter::run`). A read's runs stay in its read chunks.
+
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
 The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's, with the table, where a fold stored at a narrowed slot finds the fold's row (`checkRow`). Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).

@@ -3,8 +3,8 @@
 // root released unless the shape says it is kept. Reads arenaMemory() only.
 //
 // Usage, from the repository root, with the rust and python packages built:
-//   pnpm exec tsx docs/superpowers/probes/2026-12-10-list-rebuild-growth/probe.mts [<change>:<items>...]
-// With shapes named (edit:1000 nested:3000), only those run.
+//   pnpm exec tsx docs/superpowers/probes/2026-12-10-list-rebuild-growth/probe.mts [<grammar>...] [<change>:<items>...]
+// With grammars named (rust), only those run; with shapes named (edit:1000 nested:3000), only those.
 
 import python from '../../../../packages/python/dist/index.js';
 import rust from '../../../../packages/rust/dist/index.js';
@@ -55,6 +55,8 @@ const SHAPES: readonly Shape[] = [
 ];
 
 const ONLY = process.argv.slice(2);
+const ONLY_GRAMMARS = ONLY.filter((arg) => arg in GRAMMARS);
+const ONLY_SHAPES = ONLY.filter((arg) => !(arg in GRAMMARS));
 
 const DENSE_COPIES = 50;
 const SAMPLES = 10;
@@ -152,5 +154,6 @@ async function measure(grammar: keyof typeof GRAMMARS, shape: Shape): Promise<vo
 }
 
 for (const grammar of Object.keys(GRAMMARS) as (keyof typeof GRAMMARS)[]) {
-	for (const shape of SHAPES) if (ONLY.length === 0 || ONLY.includes(`${shape.change}:${shape.items}`)) await measure(grammar, shape);
+	if (ONLY_GRAMMARS.length !== 0 && !ONLY_GRAMMARS.includes(grammar)) continue;
+	for (const shape of SHAPES) if (ONLY_SHAPES.length === 0 || ONLY_SHAPES.includes(`${shape.change}:${shape.items}`)) await measure(grammar, shape);
 }

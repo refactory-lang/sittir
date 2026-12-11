@@ -7,7 +7,7 @@ use std::sync::Arc;
 use super::cell::{flag, header, CellWord, ListCell, LINK_WORDS};
 use super::count::OWNED;
 use super::memory::{ChunkMem, ChunkUnit};
-use super::{Address, ArenaError, ArenaChunks, CHUNK_WORDS};
+use super::{Address, ArenaError, ArenaChunks, CHUNK_WORDS, FIRST_CHUNK_WORDS, LONG_RUN_WORDS};
 use crate::types::{KindId, Span};
 
 /// The chunk entries of one form are appended to.
@@ -352,20 +352,40 @@ impl<'a> BuiltWriter<'a> {
     ///
     /// What the store refuses a new chunk for.
     pub fn place(&mut self, words: &[u32], count: u8) -> Result<Address, ArenaError> {
+        self.place_in(words, count, false)
+    }
+
+    /// `words` placed at a fresh address holding `count`: in the open chunk
+    /// while it has the room, else in a new one, double the last from
+    /// `FIRST_CHUNK_WORDS` up to `CHUNK_WORDS` (`next_limit`); and, `own` or
+    /// past a shared chunk's words, at the start of a chunk sized to them,
+    /// which leaves the open one open.
+    fn place_in(&mut self, words: &[u32], count: u8, own: bool) -> Result<Address, ArenaError> {
         let len = u32::try_from(words.len()).map_err(|_| ArenaError::Full)?;
-        if !self.words.as_ref().is_some_and(|open| open.fits(len)) {
+        let at = if own || len > CHUNK_WORDS {
             self.chunks.refuse_native_open()?;
-            let made = self.chunks.alloc_words(len.max(CHUNK_WORDS))?;
-            self.words = Some(Open { chunk: made.chunk, mem: made.mem, used: 0 });
+            let made = self.chunks.alloc_own_words(len)?;
+            // SAFETY: the writer holds the store's mutable borrow, so no
+            // slice of the chunk is live, and a native call runs no
+            // JavaScript.
+            unsafe { made.mem.slice_mut() }.copy_from_slice(words);
+            Address::new(made.chunk, 0)
+        } else {
+            if !self.words.as_ref().is_some_and(|open| open.fits(len)) {
+                self.chunks.refuse_native_open()?;
+                let last = self.words.as_ref().and_then(|open| u32::try_from(open.mem.len()).ok());
+                let made = self.chunks.alloc_words(super::next_limit(last, FIRST_CHUNK_WORDS, CHUNK_WORDS, len))?;
+                self.words = Some(Open { chunk: made.chunk, mem: made.mem, used: 0 });
+            }
+            let open = self.words.as_mut().ok_or(ArenaError::Full)?;
+            let word = open.used;
+            open.used += len;
+            // SAFETY: as above.
+            let chunk = unsafe { open.mem.slice_mut() };
+            chunk[word as usize..open.used as usize].copy_from_slice(words);
+            Address::new(open.chunk, word)
         }
-        let open = self.words.as_mut().ok_or(ArenaError::Full)?;
-        let word = open.used;
-        open.used += len;
-        // SAFETY: the writer holds the store's mutable borrow, so no slice of
-        // the chunk is live, and a native call runs no JavaScript.
-        let chunk = unsafe { open.mem.slice_mut() };
-        chunk[word as usize..open.used as usize].copy_from_slice(words);
-        let at = Address::new(open.chunk, word).ok_or(ArenaError::Full)?;
+        .ok_or(ArenaError::Full)?;
         self.chunks.place(at, count)?;
         Ok(at)
     }
@@ -381,7 +401,8 @@ impl<'a> BuiltWriter<'a> {
     }
 
     /// The list cell of the run `[len, cells]`, held by the cell naming it;
-    /// 0 for no items.
+    /// 0 for no items. A run of `LONG_RUN_WORDS` words or more takes a chunk
+    /// of its own, which it frees when it is released.
     ///
     /// # Errors
     ///
@@ -393,7 +414,8 @@ impl<'a> BuiltWriter<'a> {
         let mut words = Vec::with_capacity(cells.len() + 1);
         words.push(u32::try_from(cells.len()).map_err(|_| ArenaError::Full)?);
         words.extend_from_slice(cells);
-        ListCell::word(self.place(&words, 1)?)
+        let own = words.len() >= LONG_RUN_WORDS as usize;
+        ListCell::word(self.place_in(&words, 1, own)?)
     }
 
     /// Holds the record at `at` once more, for a cell that names it, when a
@@ -544,6 +566,42 @@ mod tests {
 
     fn past(at: Address, words: u32) -> Address {
         Address(at.0 + words)
+    }
+
+    fn words_len(chunks: &ArenaChunks, chunk: u32) -> usize {
+        chunks.words_mem(chunk).expect("a words chunk").len()
+    }
+
+    #[test]
+    fn the_writer_s_shared_chunks_start_at_the_first_chunk_s_words_and_each_next_one_doubles() {
+        let mut chunks = store();
+        let mut writer = BuiltWriter::new(&mut chunks);
+        let placed: Vec<Address> = (0..10_000).map(|_| writer.place(&[1, 2, 3], 1).expect("a record")).collect();
+        let mut opened: Vec<u32> = Vec::new();
+        for at in placed {
+            if opened.last() != Some(&at.chunk()) {
+                opened.push(at.chunk());
+            }
+        }
+        let lens: Vec<usize> = opened.iter().map(|&chunk| words_len(&chunks, chunk)).collect();
+        let doubling: Vec<usize> = (0..5).map(|n| (FIRST_CHUNK_WORDS << n).min(CHUNK_WORDS) as usize).collect();
+        assert_eq!(lens, doubling);
+    }
+
+    #[test]
+    fn a_run_of_long_run_words_or_more_takes_a_chunk_sized_to_it_and_leaves_the_open_one_open() {
+        let mut chunks = store();
+        let mut writer = BuiltWriter::new(&mut chunks);
+        writer.place(&vec![0; CHUNK_WORDS as usize / 2], 1).expect("a record filling a chunk");
+        let record = writer.place(&[1, 2], 1).expect("a record opening a full-size chunk");
+        let short = writer.run(&vec![0; LONG_RUN_WORDS as usize - 2]).expect("a short run");
+        let long = writer.run(&vec![0; LONG_RUN_WORDS as usize - 1]).expect("a long run");
+        let after = writer.place(&[3, 4], 1).expect("a record after the runs");
+        let short = ListCell::of_word(short, &chunks).expect("the short run").run;
+        let long = ListCell::of_word(long, &chunks).expect("the long run").run;
+        assert_eq!(short, past(record, 3), "a short run follows the record in the open chunk");
+        assert_eq!((long.word(), words_len(&chunks, long.chunk())), (1, LONG_RUN_WORDS as usize), "a long run starts a chunk sized to it");
+        assert_eq!(after, past(short, LONG_RUN_WORDS - 2), "the open chunk stays open past the long run");
     }
 
     #[test]

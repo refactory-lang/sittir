@@ -102,7 +102,11 @@ pub const CHUNK_WORDS: u32 = 1 << CHUNK_SHIFT;
 pub const MAX_CHUNKS: u32 = 1 << (32 - CHUNK_SHIFT);
 /// The words of an arena's first chunk; each later shared chunk doubles it,
 /// up to `CHUNK_WORDS`.
-const FIRST_CHUNK_WORDS: u32 = 1 << 10;
+pub const FIRST_CHUNK_WORDS: u32 = 1 << 10;
+/// The words at and past which a built run takes a chunk sized to it, so a
+/// superseded run frees its chunk whatever else lives on. A read's runs stay
+/// in its read chunks.
+pub const LONG_RUN_WORDS: u32 = 1 << 8;
 /// The bytes a shared string chunk holds at most; a longer string gets its
 /// own.
 pub const STRING_CHUNK_BYTES: u32 = 1 << CHUNK_SHIFT;
@@ -583,21 +587,42 @@ impl ArenaChunks {
         Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: HashMap::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false }
     }
 
-    /// A new words chunk of `len` words, zeroed: its number, its memory and
-    /// its meta (`count`).
+    /// A new shared words chunk of `len` words, zeroed, which builders
+    /// append to: it replaces the open one, which it seals. Its number, its
+    /// memory and its meta (`count`).
+    ///
+    /// # Errors
+    ///
+    /// `ARENA_RELEASED` once released, and `ArenaError::Full` for an empty
+    /// chunk, one past `CHUNK_WORDS` words, or a chunk past every number a
+    /// built cell names.
+    pub fn alloc_words(&mut self, len: u32) -> Result<NewChunk<u32>, ArenaError> {
+        if len > CHUNK_WORDS {
+            return Err(ArenaError::Full);
+        }
+        self.new_words(len, true)
+    }
+
+    /// A new words chunk of `len` words, zeroed, that one entry takes whole:
+    /// a long run (`LONG_RUN_WORDS`), or an entry past a shared chunk's
+    /// words. The open chunk stays open, and nothing is sealed.
     ///
     /// # Errors
     ///
     /// `ARENA_RELEASED` once released, and `ArenaError::Full` for an empty
     /// chunk, one past `MOST_CHUNK_UNITS` words, or a chunk past every
     /// number a built cell names.
-    pub fn alloc_words(&mut self, len: u32) -> Result<NewChunk<u32>, ArenaError> {
+    pub fn alloc_own_words(&mut self, len: u32) -> Result<NewChunk<u32>, ArenaError> {
+        self.new_words(len, false)
+    }
+
+    fn new_words(&mut self, len: u32, shared: bool) -> Result<NewChunk<u32>, ArenaError> {
         let chunk = self.number(len)?;
         let mem = ChunkMem::zeroed(len as usize);
         let counts = count::CountTable::new(len);
         let meta = Arc::clone(counts.meta());
         self.put(chunk, ArenaChunk::Words { mem: Arc::clone(&mem), counts, parsed: false });
-        let sealed = self.opened(0, chunk, len <= CHUNK_WORDS)?.and_then(|sealed| {
+        let sealed = self.opened(0, chunk, shared)?.and_then(|sealed| {
             let Some(Some(ArenaChunk::Words { counts, .. })) = self.chunks.get_mut(sealed as usize) else { return None };
             let unsealed = counts.byte_len();
             let meta = counts.seal()?;

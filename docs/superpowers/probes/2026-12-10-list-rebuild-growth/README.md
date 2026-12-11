@@ -83,8 +83,40 @@ rebuilt once before the first step, 1000 items settle at 14 MiB instead of 27. T
 a first rebuild writes entries that later rebuilds of the item share, so they never die; this probe does
 not show which entries those are.
 
+## A long run in a chunk of its own
+
+A run of `ARENA_LONG_RUN_WORDS` words or more is written to a chunk sized exactly to it, so a superseded
+run frees its chunk whatever else lives on. The edit and nested shapes on rust with that threshold at
+256, 1024 and 4096 words ([`outputs/long-run-256.md`](outputs/long-run-256.md),
+[`-1024`](outputs/long-run-1024.md), [`-4096`](outputs/long-run-4096.md); darwin arm64, one run each),
+peak built MiB:
+
+| shape | items | master | 256 | 1024 | 4096 |
+|---|---|---|---|---|---|
+| edit | 1000 | 28 | 1.4 | 28 | 28 |
+| edit | 3000 | 178 | 3.3 | 3.3 | 178 |
+| nested | 1000 | 116 | 8.9 | 116 | 116 |
+| nested | 3000 | 713 | 20.5 | 20.5 | 713 |
+
+- **A root's run is one word an item, and its length.** 1000 items make a 1001-word run, which only the
+  256-word threshold reaches; at 4096 neither list's run does, and every figure matches master's.
+- **The levels no longer settle near the square of the length, but they have not settled.** They rise
+  slowly to the last step: the edit shape at 3000 items reads 2.84, 3.11 and 3.25 MiB over its last
+  8,000 steps. Each step still writes the rebuilt item and the root's record into shared chunks, where
+  rebuilt items that live on keep them; that these are what still grows is likely, not measured here.
+- **No step cost shows at 256.** Its time at 256 against 4096, where the 1000-item lists take no chunk
+  of their own: edit, 333 µs against 345; nested, 373 against 373. These are single runs, not paired.
+- **The paired runner's build and edit rows cannot see the threshold.** Its construction cases build
+  2000 and 8000 function roots, each with an empty body, and rename each one, so they write no run.
+  Over two runs each against master, row by row, 256 came out at 0.72–1.19 of no threshold, though both
+  ran the same code, and master against itself at 0.58–1.41; every pair was marked contaminated (idle
+  61–80%).
+
+The threshold kept is 256 words.
+
 ## Not measured
 
 - An edit that changes an item's children rather than rebuilding it with the same name.
 - Process memory, and the JavaScript heap.
-- Any fix.
+- Python's levels with a chunk of its own for a long run.
+- A paired timing of a list rebuild, which writes a long run each step.

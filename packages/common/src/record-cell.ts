@@ -37,6 +37,8 @@ export interface RecordCodecConstants {
 	readonly HELD_REPLACED: number;
 	readonly HELD_DROPPED: number;
 	readonly ARENA_CHUNK_SHIFT: number;
+	readonly ARENA_FIRST_CHUNK_WORDS: number;
+	readonly ARENA_LONG_RUN_WORDS: number;
 	readonly SIDE_FIELD_AT: number;
 	readonly SIDE_FIELD_EDGES: number;
 	readonly SIDE_WORDS_EDGES: number;
@@ -169,6 +171,8 @@ export interface CellFormat {
 	readonly countSaturated: number;
 	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number; readonly replaced: number; readonly dropped: number };
 	readonly chunkShift: number;
+	readonly firstChunkWords: number;
+	readonly longRunWords: number;
 	/** The side record's `at`, its first field: a parsed node's coordinate kind and its byte span. */
 	readonly sideAt: number;
 	/** The fields a side record holds before a list's delimiters setting, in its order. */
@@ -258,6 +262,8 @@ const CODEC_KEYS = [
 	'HELD_REPLACED',
 	'HELD_DROPPED',
 	'ARENA_CHUNK_SHIFT',
+	'ARENA_FIRST_CHUNK_WORDS',
+	'ARENA_LONG_RUN_WORDS',
 	'SIDE_FIELD_AT',
 	'SIDE_FIELD_EDGES',
 	'SIDE_WORDS_EDGES',
@@ -344,6 +350,8 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		countSaturated: codec.COUNT_SATURATED,
 		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, replaced: codec.HELD_REPLACED, dropped: codec.HELD_DROPPED },
 		chunkShift: codec.ARENA_CHUNK_SHIFT,
+		firstChunkWords: codec.ARENA_FIRST_CHUNK_WORDS,
+		longRunWords: codec.ARENA_LONG_RUN_WORDS,
 		sideAt: codec.SIDE_FIELD_AT,
 		sideBeforeDelimiter,
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,

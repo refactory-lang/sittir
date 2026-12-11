@@ -108,6 +108,18 @@ export declare class SittirEngine {
 export declare const ARENA_CHUNK_SHIFT: number
 
 /**
+ * r" The words of an arena's first shared chunk
+ * r" (`arena::FIRST_CHUNK_WORDS`).
+ */
+export declare const ARENA_FIRST_CHUNK_WORDS: number
+
+/**
+ * r" The words at and past which a built run takes a chunk of its
+ * r" own (`arena::LONG_RUN_WORDS`).
+ */
+export declare const ARENA_LONG_RUN_WORDS: number
+
+/**
  * r" Takes `more` counts more of the built entry at `address`,
  * r" whose count saturated. Refuses an address no entry starts at
  * r" and a count that has not saturated.
@@ -240,12 +252,15 @@ export declare function arenaTextRefs(engine: object, least: number): { chunk: n
  * r" `Uint8Array` over its counts' meta (`count`), the chunks
  * r" freed since the last chunk was made, and the chunk this one
  * r" sealed with a `Uint8Array` over its meta, now sized for the
- * r" entries it holds, the old one detached. A trivia entry this
+ * r" entries it holds, the old one detached. `own`, a chunk one
+ * r" entry takes whole, which seals none and leaves the open one
+ * r" open (`ArenaChunks::alloc_own_words`). A trivia entry this
  * r" engine's store answers renders from it. Refuses an empty
- * r" chunk, an engine already disposed, and a runtime that does
- * r" not allow external array buffers.
+ * r" chunk, a shared one past a chunk's words, an engine already
+ * r" disposed, and a runtime that does not allow external array
+ * r" buffers.
  */
-export declare function arenaWords(engine: object, length: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+export declare function arenaWords(engine: object, length: number, own: boolean): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
 
 /**
  * r" Whether the records a read of `source` leaves answer its nodes
