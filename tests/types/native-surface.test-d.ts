@@ -97,7 +97,7 @@ type DeclaredShapes = {
 	readonly treeMemory: ReturnType<Declared['treeMemory']>;
 	readonly engineStamp: ReturnType<Declared['engineStamp']>;
 	readonly arenaWords: ReturnType<NonNullable<NativeEngineLike['arenaWords']>>;
-	readonly arenaBytes: ReturnType<NonNullable<NativeEngineLike['arenaBytes']>>;
+	readonly arenaBytes: ReturnType<NonNullable<Declared['arenaBytes']>>;
 	readonly arenaTextRefs: ReturnType<NonNullable<NativeEngineLike['arenaTextRefs']>>;
 	readonly arenaMemory: ReturnType<NonNullable<NativeEngineLike['arenaMemory']>>;
 	readonly span: ByteSpan;

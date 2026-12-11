@@ -20,14 +20,14 @@ describe.each(engines)('a walk over a list whose last member ends in a newline (
 		const root = engine.parse(source);
 		const [arm, ...others] = [...root.$query().$descendants.ofType(engine.kinds.ImportSpecListArm)];
 		expect(others).toEqual([]);
-		expect([...arm!.$query().$descendants]).toEqual([]);
+		expect([...engine.query(arm!).$descendants]).toEqual([]);
 		expect([...root.$query().$descendants.ofType(engine.kinds.SourceFileText)]).toHaveLength(2);
 	});
 });
 
 describe('a walk over a list whose last member ends in a newline', () => {
 	it.each(TERMINATED)('meets the same nodes in %s in both storages', (_, source) => {
-		const [object, arena] = engines.map(([, engine]) => [...engine.parse(source).$query().$descendants].map((node) => node.$type));
+		const [object, arena] = engines.map(([, engine]) => [...engine.parse(source).$query().$descendants].map((node) => (typeof node === 'number' ? node : node.$type)));
 		expect(arena).toEqual(object);
 	});
 });

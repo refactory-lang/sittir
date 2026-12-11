@@ -388,7 +388,7 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 	/** Releases each entry `batch` names, as pairs of its address and its form, the form carrying the format's `dropped` tag for an entry whose count the caller already dropped to zero. Every entry is released and the first refusal is thrown. Answers the chunks freed since JavaScript was last told, null when there are none; a refused batch leaves them to be told next. Present when the addon carries the record codec. */
 	readonly arenaRelease?: (handle: EngineHandle, batch: Float64Array) => number[] | null;
 	/** The chunk of the built arena's strings that builders append text to, with at least `least` bytes of room, writable over its native memory, its number, and its meta, its cell count then the bytes written. Lent to the engine's arena alone, whose writes are the only ones. Present when the addon carries the record codec. */
-	readonly arenaBytes?: (handle: EngineHandle, least: number) => ArenaChunk<Uint8Array>;
+	readonly arenaBytes?: (handle: EngineHandle, least: number) => Omit<ArenaChunk<Uint8Array>, 'sealed'>;
 };
 
 const builderBytes = new WeakMap<object, (least: number) => ArenaChunk<Uint8Array>>();
