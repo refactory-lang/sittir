@@ -7,6 +7,8 @@
 
 The first draft followed the user's earlier pick "B: record derived", which derived the record's type from the classes in codegen. (a) replaces that for the node model. The record is now derived from the node model's declared shapes, in the package.
 
+The plan is `docs/superpowers/plans/2026-12-11-model-package.md`. Writing it corrected three sentences here, listed under "Calls made with the plan".
+
 ## Why
 
 The user, 2026-12-11: "I think it should go in types, or maybe we need a 'model' package, move all model related types from @sittir/codegen and @sittir/types and @sittir/common?"
@@ -17,7 +19,7 @@ Asked what that would fix, the user agreed with this reading. The model's facts 
 
 - **The rule model:** the rule types the compiler reads and rewrites.
 - **The node model:** the node map, its nodes, slots and values: what assembly builds and the model's last pass completes (metadata spec §4).
-- **The tooling model:** the types of what codegen writes and tools reads. That is the record (`node-model.json5`), the render bodies, the grammar diagnostics, the generated id tables, and the other output types tools reaches into codegen for.
+- **The tooling model:** the types of what codegen writes and tools reads: each file codegen writes under a grammar's `.sittir/` that another package reads. That is the record (`node-model.json5`), the render bodies (`render-bodies.json`), the grammar diagnostics (`grammar-diagnostics.json`), and the other files the census finds. The generated id tables are not among them: they are a loader's result, which holds the built parser, and they stay with codegen's loaders.
 
 What the runtime uses is not the model. `Multiplicity`, `Delimiter`, the blank arm, the arm rows and the ERROR kind stay in `@sittir/common`, and the public types stay in `@sittir/types`. The model imports what it needs from both.
 
@@ -28,7 +30,7 @@ What the runtime uses is not the model. `Multiplicity`, `Delimiter`, the blank a
 | rule | codegen's `src/types/rule.ts`, with the three files it imports (`rule-types.ts`, `spacing.ts`, `rule-annotations-brand.ts`) | the DSL, the compiler, the emitters and the bindings, through about 425 import lines; tools, through `codegen-surface.ts`; tree-sitter's CLI when it runs a grammar, since the DSL imports `sym` from `rule.ts` |
 | node | the classes (`AssembledNonterminal` and the rest) in `compiler/model/node-map.ts`; the `NodeMap` interface in `compiler/types.ts` | the compiler and the emitters; tools, by relative path into codegen's source |
 | tooling: the record | by hand, four times: the writer's `SerializedNodeModel` (`emitters/node-model.ts`); `NodeModelRecord` with its node, slot and value types (`bindings/input.ts`); `ModelNode` and `ModelSlot` (`bindings/facts.ts`, partly the bindings' own view); `ParsedNodeModel` (`tools/src/validate/common.ts`) | the bindings, the validators, the tests |
-| tooling: the other outputs | beside their producers in codegen: `Body` (`emitters/render-body.ts`), `GrammarDiagnostic`, `GeneratedIdTables` and `GeneratedKindEntry`, and the rest | tools, by relative path: `codegen-surface.ts` re-exports 25 codegen types that way |
+| tooling: the other outputs | beside their producers in codegen: `Body` (`emitters/render-body.ts`), `GrammarDiagnostic` (`types/diagnostics.ts`), and the rest; some readers keep a copy of their own | tools, by relative path: `codegen-surface.ts` re-exports 25 codegen types that way, among them codegen's phase and loader types |
 
 What bears on the design:
 - **The node model's classes can't leave the compiler.** At run time `node-map.ts` loads 113 files, including 50 of the DSL's 68 and 45 of the compiler's 75 (measured with `scripts/module-closure.ts::moduleClosure`).
@@ -95,7 +97,7 @@ graph LR
 
 - `rule.ts`, `rule-types.ts`, `spacing.ts` and `rule-annotations-brand.ts` move from codegen's `src/types/`, under the same file names.
 - The functions in `rule.ts` that walk or rewrite a tree of rules don't move: `transitiveParseKinds`, `collectFieldNames` and `replaceAtPath`, with their private helpers. They stay in codegen, in `src/types/rule-trees.ts`.
-- `diagnostics.ts`, `ir.ts`, `parsekind-collisions.ts` and `runtime-shapes.ts` stay in codegen.
+- `diagnostics.ts`, `ir.ts`, `parsekind-collisions.ts` and `runtime-shapes.ts` stay in codegen. The exception is the grammar diagnostics' types in `diagnostics.ts` (`GrammarDiagnostic`, with `Diagnostic` and `Severity`), which are the tooling model's (below).
 - `Multiplicity` stays a runtime fact in `@sittir/common`, and the rule model imports it from there. Codegen's `rule.ts` re-export of it goes.
 - Each import of the rule-type constants keeps its `// @rule-type-consts` tag, and whatever checks the tag follows the new path.
 
@@ -109,8 +111,9 @@ graph LR
 
 ### The tooling model's other types
 
-- The types of codegen's other outputs that tools reads move into the package: the render bodies, the grammar diagnostics, the generated id tables, and the rest the census sorts in. Their producers in codegen import them from the package.
-- The census sorts `codegen-surface.ts`'s 25 type re-exports into the tooling model and codegen's own phase and loader types. The phase and loader types stay with `codegen-surface.ts`'s other entries.
+- The types of codegen's other outputs that tools reads move into the package: the render bodies, the grammar diagnostics, and the rest the census sorts in. Their producers in codegen import them from the package, and a reader's own copy goes.
+- A tooling type moves with every codegen type it names. A tooling type that names a rule type moves with the rule model: `GrammarDiagnostic` names `Rule` and `RuleId`.
+- The census sorts `codegen-surface.ts`'s 25 type re-exports into the tooling model and codegen's own phase and loader types. The phase and loader types stay with `codegen-surface.ts`'s other entries. So does a type that a codegen function returns but no file holds, such as the generated id tables.
 
 ### The rest of the repo
 
@@ -127,9 +130,9 @@ These are for the user's approval, with this spec:
 ## Order
 
 Three parts, each its own PR, each gated as the coding standards require:
-1. **The package, with the tooling model's types other than the record.** This is the smallest sweep, and it sets up the package, its paths, the pinned check's rule and the glossary.
+1. **The package, with the tooling model's types other than the record and other than those that name a rule type.** This is the smallest sweep, and it sets up the package, its paths, the pinned check's rule and the glossary.
 2. **The node model's shapes and the record.** It replaces the metadata plan's serializer and reader tasks, and comes after the rule model part if a shape needs a rule type (the census says which).
-3. **The rule model.** The import sweep touches about 425 lines across codegen, so brainstorm schedules it for a time when few codegen branches are open. Each branch still open afterwards merges master, resolving import lines only.
+3. **The rule model, with the tooling types that name a rule type.** The import sweep touches about 425 lines across codegen, so brainstorm schedules it for a time when few codegen branches are open. Each branch still open afterwards merges master, resolving import lines only.
 
 ## Verification
 
@@ -151,9 +154,16 @@ Three parts, each its own PR, each gated as the coding standards require:
 5. The record's written-out types keep today's `NodeModel*` names, and the serializer writes only declared members, with no exclusions list.
 6. Three PRs, in the order above.
 
+## Calls made with the plan, for review
+
+Brainstorm, 2026-12-11, while writing the plan:
+1. **The tooling model's files.** "What codegen writes" is read as the files codegen writes under a grammar's `.sittir/`, and "tools reads" as any package other than codegen reading one. The census takes its tooling rows from those files.
+2. **The generated id tables stay in codegen.** The first draft listed them as tooling model, but they are a loader's result that holds the built parser, and no file holds that type.
+3. **The grammar diagnostics move with the rule model.** `GrammarDiagnostic` names `Rule` and `RuleId`, and the package can't import codegen. So it moves in the rule model's part, the third, and that part's schedule stays as it was.
+
 ## Left to the builder
 
-- **The census** lists every declaration in scope, its readers and its destination under the rules above. It also lists each shape's members from the record's readers, and it sorts the 25 types of `codegen-surface.ts`. Its counts replace this spec's "about".
+- **The census** lists every declaration in scope, its readers and its destination under the rules above. It also lists each shape's members from the record's readers, and it sorts the 25 types of `codegen-surface.ts`. Its counts replace this spec's "about". Its inputs and sorts are in the model package plan's Task 1 and Task 6.
 - **The shapes' names.** They come from words the node model already uses. A name that would need a new word comes back to the user.
 - **How the serializer learns a shape's members at run time.** For example, a key list beside each shape, checked against the shape's keys at compile time.
 - **The package's configuration,** following common's workspace setup without its published one.

@@ -29,7 +29,7 @@
 **Emit inputs**
 - Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
 - They never hold the source text of a construct: a type, an expression or a statement.
-- Their modules import nothing from `@sittir/*`. Shared types come in by relative path, as `bindings/portable-emit-input.ts` does today.
+- Their modules import nothing from `@sittir/*` but `@sittir/model`, which the pinned type check reads from the workspace, as it reads codegen's own files (model package spec, "The end state"). Other shared types come in by relative path, as `bindings/portable-emit-input.ts` does today.
 
 **Gaps**
 - A construct the pinned builders can't express, or a Rust layout the pinned renderer can't reproduce, is `emit-pinned-gap`. It halts generation.
