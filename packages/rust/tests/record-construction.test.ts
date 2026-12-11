@@ -5,7 +5,7 @@ import { recordOf } from '@sittir/common/utils';
 import type { TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
-import { builtLeafOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
@@ -153,6 +153,24 @@ describe('record construction', () => {
 		engine.release(again.root);
 		engine.release(open.root);
 		expect(engine.diagnostics.arenaMemory!()!.live).toBe(before);
+	});
+
+	it('writes a TextRef whose entry lies in a string chunk that only the full TextRef chunk it opens past holds', async () => {
+		using engine = await rust.createEngine({ nodeStorage: 'arena' });
+		type Texts = { textRef(kind: number, text: string): { readonly at: number; readonly data: ArrayLike<number> }; textOf(at: number): string };
+		const b = engine.build;
+		const seed = b.functionItem({ name: b.identifier('seed'), parameters: b.parameters(), body: b.block() });
+		const arena = arenaRefOf(seed)!.arena as unknown as Texts;
+		engine.release(seed);
+		const name = (index: number) => `n${String(index).padStart(59, '0')}`;
+		const full = arena.textRef(TSKindId.Identifier, name(0)).data;
+		for (let index = 1; index < full.length / 2 - 1; index++) expect(arena.textRef(TSKindId.Identifier, name(index)).data).toBe(full);
+		const other = arena.textRef(TSKindId.PrimitiveType, name(0));
+		expect(other.data === full).toBe(false);
+		expect(arena.textOf(other.at)).toBe(name(0));
+		let index = 0;
+		while (arena.textRef(TSKindId.Identifier, `m${index}`).data === other.data) index++;
+		expect(arena.textOf(arena.textRef(TSKindId.Identifier, 'after').at)).toBe('after');
 	});
 
 	it('takes how it stores built nodes from its storage alone, ignoring a construction key as it ignores any key it does not know', async () => {

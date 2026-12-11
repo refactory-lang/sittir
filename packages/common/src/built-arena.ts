@@ -1037,11 +1037,12 @@ export class Arena {
 		const most = 2 ** (32 - lengthBits) - 1;
 		if (checkedKindId(kind) > most) throw new RangeError(`a TextRef's head holds a kind up to ${most}, not ${kind}`);
 		this.#crossReleases();
-		const entry = this.entry(text);
+		let entry = this.entry(text);
 		const texts = (this.#builtTexts[kind] ??= new Map());
 		const known = texts.get(entry);
 		if (known !== undefined && this.#live(known)) return known;
 		const target = this.#refs.alloc(2);
+		if (!this.#bytes.has(chunkOf(entry, this.format))) entry = this.entry(text);
 		target.data[target.word] = (kind * 2 ** lengthBits + whole) >>> 0;
 		target.data[target.word + 1] = entry;
 		const strings = chunkOf(entry, this.format);
