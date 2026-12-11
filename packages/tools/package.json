@@ -28,13 +28,13 @@
 		"type-check": "tsrs --noEmit"
 	},
 	"dependencies": {
-		"@sittir/model": "workspace:*",
 		"@ast-grep/wasm": "^0.42.1",
 		"@sittir/codegen": "workspace:*",
 		"@sittir/common": "workspace:*",
 		"@sittir/csharp": "workspace:*",
 		"@sittir/go": "workspace:*",
 		"@sittir/java": "workspace:*",
+		"@sittir/model": "workspace:*",
 		"@sittir/python": "workspace:*",
 		"@sittir/regex": "workspace:*",
 		"@sittir/rust": "workspace:*",

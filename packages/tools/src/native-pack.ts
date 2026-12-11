@@ -5,10 +5,22 @@ import { NATIVE_NAPI_CONFIG, REPO_ROOT, grammarPackageDir, nativeBinaryName, nat
 import { addonFileName, engineLibraryName, engineStampOf, hostPlatform, platformSuffix, stdLibrariesLinkedBy } from '@sittir/common/engine';
 import { packageBin, run } from './spawn.ts';
 
+export function moduleSpecifiersOf(text: string): string[] {
+	const found: string[] = [];
+	const visit = (node: ts.Node): void => {
+		if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier !== undefined && ts.isStringLiteral(node.moduleSpecifier)) found.push(node.moduleSpecifier.text);
+		if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument) && ts.isStringLiteral(node.argument.literal)) found.push(node.argument.literal.text);
+		if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments[0] !== undefined && ts.isStringLiteral(node.arguments[0])) found.push(node.arguments[0].text);
+		ts.forEachChild(node, visit);
+	};
+	visit(ts.createSourceFile('module.ts', text, ts.ScriptTarget.Latest, true));
+	return found;
+}
+
 export function forwardedSubpaths(pkg: string, sourceDir: string): string[] {
 	const specifiers = readdirSync(sourceDir, { recursive: true, encoding: 'utf8' })
 		.filter((file) => file.endsWith('.ts'))
-		.flatMap((file) => ts.preProcessFile(readFileSync(join(sourceDir, file), 'utf8')).importedFiles.map((imported) => imported.fileName));
+		.flatMap((file) => moduleSpecifiersOf(readFileSync(join(sourceDir, file), 'utf8')));
 	return [...new Set(specifiers.filter((specifier) => specifier.startsWith(`${pkg}/`)).map((specifier) => `.${specifier.slice(pkg.length)}`))].sort();
 }
 

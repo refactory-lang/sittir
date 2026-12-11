@@ -3,7 +3,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript6';
 import { describe, expect, it } from 'vitest';
-import { forwardedSubpaths, unforwardedExportGaps } from '../src/native-pack.ts';
+import { forwardedSubpaths, moduleSpecifiersOf, unforwardedExportGaps } from '../src/native-pack.ts';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const MODEL = '@sittir/model';
@@ -135,5 +135,18 @@ describe('@sittir/model', () => {
 		const forwarded = forwardedSubpaths(MODEL, join(PACKAGES, 'common', 'src'));
 		expect(Object.keys(manifest().publishConfig?.exports ?? {}).sort()).toEqual(forwarded);
 		expect(unforwardedExportGaps(['./arms', './render-body'], forwarded)).toEqual(['./render-body: published but forwarded by nothing']);
+	});
+
+	it('reads a forward however it is written', () => {
+		const text = [
+			"export { a } from '@sittir/model/a';",
+			"export * from '@sittir/model/b';",
+			"export * as C from '@sittir/model/c';",
+			"export type * as D from '@sittir/model/d';",
+			"import { e } from '@sittir/model/e';",
+			"export type F = import('@sittir/model/f').F;",
+			"const g = await import('@sittir/model/g');"
+		].join('\n');
+		expect(moduleSpecifiersOf(text)).toEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((name) => `@sittir/model/${name}`));
 	});
 });
