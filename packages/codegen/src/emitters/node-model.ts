@@ -31,7 +31,6 @@ import { printRecordLines } from '../util/record-lines.ts';
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
 import { collectKindEntries, findKindEntry } from '../compiler/model/kind-discriminant.ts';
-import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
 import { declaredDelimiterDefault } from './factories.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
@@ -203,7 +202,6 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const factoryData = buildFactoryMap(nodeMap, kindEntries);
 	const wires = collectPolymorphWires(nodeMap, { silent: true });
-	const bareAccepts = bareAcceptClosure(nodeMap, kindEntries);
 	const displayUnions = Object.fromEntries([...(nodeMap.displayUnions ?? [])].sort(([a], [b]) => compareOrdinal(a, b)));
 	const shownAs = shownAsOf(displayUnions, factoryData.fieldAliasMap, kindEntries);
 	const unshown = [...shownAs.keys()].filter((storage) => !nodeMap.nodes.has(storage));
@@ -231,10 +229,9 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		if (factoryData.forwardsArguments.has(kind)) serialized.forwardsArguments = true;
 		const factoryFields = factoryData.factoryFields[kind];
 		if (factoryFields !== undefined) serialized.factoryFields = [...factoryFields];
-		const accepts = bareAccepts.get(kind);
+		const accepts = node.bareAccepts;
 		if (accepts !== undefined && accepts.size > 0) serialized.bareAccepts = [...accepts].sort(compareOrdinal);
-		const textLeavesThrough = transparentEnvelopeTextLeaves(node, nodeMap);
-		if (textLeavesThrough.length > 0) serialized.textLeavesThrough = [...textLeavesThrough];
+		if (node.textLeavesThrough.length > 0) serialized.textLeavesThrough = [...node.textLeavesThrough];
 		const shown = shownAs.get(kind);
 		if (shown !== undefined) serialized.shownAs = shown;
 		if (findKindEntry(kindEntries, kind)?.anon === true) serialized.anon = true;

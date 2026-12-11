@@ -49,7 +49,8 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, fromBareInput, bareValueSlot, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, referencedKinds, fieldTypeComponents, nodeTypeText, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, stringConstructibleTexts, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminant, pruneUnusedImports, importLocalName, needsNonEmptyHoist, quoteKey, spelledReadType, parenthesizeUnion } from './shared.ts';
+import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import {

@@ -4,6 +4,7 @@ import type { AssembledNode, AssembledNonterminal, PassFacts } from './node-map.
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
+import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { collectKindEntries } from './kind-discriminant.ts';
 import type {
 	ArmRoutes,
@@ -54,4 +55,6 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		spelledTrivia: spelledTriviaTable(nodeMap),
 		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words]))
 	});
+	const bareAccepts = bareAcceptClosure(nodeMap, kindEntries);
+	for (const [kind, node] of nodeMap.nodes) node.stampRecordFacts({ bareAccepts: bareAccepts.get(kind), textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap) });
 }

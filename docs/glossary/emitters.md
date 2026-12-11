@@ -1591,47 +1591,6 @@ elements: the leading options object is split off before it is called.
 
 `_listElements` dispatches a tagged bag on its tag first, whether or not the element slot is resolvable: the tag names the kind, so it needs no slot knowledge. It reads the tag against `tagKinds` (the wrapper and the element slot's leaf and branch kinds). A list that seats a wrapper also passes `bagKinds`, the wrapper and the element slot's branch kinds: an untagged bag with several of them throws naming them, and an untagged bag with one is that kind's.
 
-### `packages/codegen/src/emitters/shared.ts::classifyKindsForResolver`
-
-```text
-/**
- * Classifies a list of concrete kind strings into leaf kinds and branch kinds
- * for resolver dispatch.
- *
- * @remarks
- * Anonymous tokens have no factory binding and are skipped. Unknown kinds
- * (not in the node map) are treated as branch kinds so they go through
- * `_resolveByKind`.
- *
- * @param expanded - Concrete kind strings (already deduplicated / supertype-expanded).
- * @param nodeMap - The assembled node map.
- * @returns Object with `leafKinds` and `branchKinds` arrays.
- */
-```
-
-#### body
-
-```text
-// Unknown kind — treat as branch so it goes through _resolveByKind
-```
-
-#### body
-
-```text
-// Anonymous tokens have no factory binding — no resolver
-// dispatch, but they are still VALID union members: report
-// them so the single-kind fast path can pass an already-built
-// token UntypedNode through instead of auto-wrapping it into the
-// primary branch's container.
-```
-
-#### body
-
-```text
-// 'list' shares 'branch'/'envelope'/'polymorph's from()
-// dispatch — see isSlotBearingCompound's doc comment (shared.ts).
-```
-
 ### `packages/codegen/src/emitters/from.ts::buildSingleKindFastPath`
 
 ```text
@@ -1803,10 +1762,6 @@ them; `_resolveOne` throws when a choice consists only of affixed leaves. An una
 keeps its whole-text pattern row, and a visible external scanner token authors its shape in `renderAs` so every
 factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an emitter error, never a last resort.
 ```
-
-### `packages/codegen/src/emitters/from.ts::bareSlotKinds`
-
-The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value.
 
 ### `packages/codegen/src/emitters/from.ts::forwardsBareString`
 
@@ -3719,30 +3674,6 @@ directly; it is not a compound child to construct.
 /** May this target's factory be forwarded to? Delegates to the module-private `classifyChildFactorySurface`;
  *  named separately so this consumer's answer can change without
  *  re-shaping the other five. */
-```
-
-### `packages/codegen/src/emitters/shared.ts::fromBareInput`
-
-```text
-/** What a kind's from() coercer accepts as its one BARE argument, beyond
- *  the kind itself and its config bag: `'value'` for a thin wrapper whose
- *  factory takes its sole slot directly (the 'direct' / 'forwarded'
- *  shapes), `'elements'` for a separated list, `null` for a config-bag
- *  builder. A slot's resolver calls the coercer with the slot's value as
- *  that single argument, so this is also what a slot referencing the kind
- *  admits — the types emitter stamps that slot's key on the kind's `NodeNs`
- *  row (its `Bare` argument) and `emitBranchFrom` gates its direct-call body on it, so
- *  the two surfaces cannot disagree about which kinds take a bare value.
- *  A sole MANY slot ('spread') is deliberately not here: its coercer hands
- *  the input to the strict factory unresolved. */
-```
-
-#### token interior
-
-```text
-A lexed kind with exactly one required text slot accepts a bare value for that slot, as a direct kind does:
-`ir.charLiteral('a')` is content `a`. Whole-token text reaches a lexed kind only through the leaf registry, which
-projects it through the token interior.
 ```
 
 ### `packages/codegen/src/emitters/shared.ts::scalarLeafKinds`
@@ -6760,33 +6691,6 @@ route those literals by kind ids the parser never issues there.
 ### `packages/codegen/src/emitters/shared.ts::keywordAliasContent`
 
 The keyword an alias envelope displays, as its content reference and text: the alias has exactly one slot, holding exactly one reference to a fixed-text keyword leaf. `wordConstructibleText` falls back to it, so a leaf alias over a keyword (rust's `crate_visibility_modifier` over `crate`) claims the keyword's bare-string route in `_KEYWORD_BRANCH_BY_TEXT` the way an authored compound that opens with the keyword does. `emitResolverHelpers` builds that alias from the keyword's kind id (`fixedTextEntryOf` on the content reference) and registers the same id in `_KEYWORD_BRANCH_BY_KIND_ID`, so a bare keyword kind id picks the alias arm that displays it directly over an arm that only reaches the keyword through nested structure (`pub(crate)`).
-
-### `packages/codegen/src/emitters/shared.ts::transparentWrapperContentSlot`
-
-```text
-/**
- * A wrapper kind is TRANSPARENT when exactly ONE of its slots is required
- * (a singular content payload beside only-optional decoration — e.g.
- * parameters' `attributed_parameter`: optional attribute + required
- * content). Callers may hand the content directly; the consuming factory
- * wraps it. A single-slot kind IS the element — its factory may take a
- * direct value (text form), never qualifying. Returns the content slot,
- * or undefined when the shape doesn't qualify.
- */
-```
-
-```text
-// ≥2 slots required: a single-slot kind IS the element — its factory may
-// take a direct text value. See glossary.
-```
-
-#### body
-
-```text
-// A REAL wrapper decorates its content (≥2 slots, one required). A
-// single-slot kind IS the element — its factory may take a direct
-// value (text form), not a config object, so it never qualifies.
-```
 
 ### `packages/codegen/src/emitters/factories.ts::chainParamOptional`
 
@@ -10102,33 +10006,6 @@ A slot's resolver expression without keyword extraction: the single-kind fast pa
  *  unresolved. */
 ```
 
-### `packages/codegen/src/emitters/from.ts::bareSlotOf`
-
-The slot a kind's bare input fills: the sole slot for a direct/forwarded
-compound, the element slot for a list, nothing for anything else.
-
-### `packages/codegen/src/emitters/from.ts::bareAcceptClosure`
-
-For every from-emitted kind that takes a bare input, the kind NAMES that input
-admits, transitively — a wrapper admits its slot's kinds, a list its elements',
-and a wrapper over a list that list's elements. One closure feeds both tables
-that need it: `_BARE_ACCEPTS` derives ids from these names, and
-`_STRING_CAPABLE_BRANCHES` adds the kinds whose closure reaches a leaf-registry
-kind. Names rather than ids because only one of the two consumers wants ids,
-and a name is what the model actually carries.
-
-An admitted enum contributes its member kinds as well as itself: a wrapper
-whose slot reaches `predefined_type` accepts a bare `string_keyword` id, so
-a member id given at a parent slot that admits only the wrapper is hoisted
-through it (rule 5) exactly as a node would be, instead of reaching the
-node unwrapped.
-
-A slot that holds a kind under a fold is walked through the kind it holds (`compiler/model/node-map.ts::foldedKindOf`), not the fold's display: go's embedded field holds `pointer_type` by its copy, whose `type` admits only a type name, so a bare input reaches `identifier`, `qualified_type` and `generic_type` through it, not every type a `pointer_type` takes, and a bare `[]int` is not wrapped into a pointer the field doesn't take.
-
-#### list elements through a transparent wrapper
-
-A list's admitted kinds are its content slot's kinds plus, when that slot holds exactly one kind that is a transparent wrapper (`transparentContentKindNames`), the wrapper's own required slot's kinds. A list of `_attributed_field_declaration` therefore accepts a bare `field_declaration`, and a slot that holds the list (or a forwarding envelope over it) takes one element on its own, the same as an array of one.
-
 ### `packages/codegen/src/emitters/from.ts::isLeafRegistryKind`
 
 Whether a kind can take a bare string by itself — an enum, a visible fixed-text leaf or a pattern leaf with a raw factory, hidden or not. `forwardsBareString` reads it to decide whether a single-kind chain ends at a leaf.
@@ -10148,14 +10025,6 @@ Whether a `TextKindCheck` accepts a text: membership in `values`, else a test of
 ### `packages/codegen/src/emitters/from.ts::rankTextKinds`
 
 Orders text-kind checks by the catalog's `lexicalRank` (`findKindEntry`, so an alias display finds its row). A text kind with no rank is an error: every factory-bearing text kind has a parser row, so a missing rank means the catalog and the registry disagree. Without a catalog the order is left as it is.
-
-### `packages/codegen/src/emitters/from.ts::slotResolverKinds`
-
-A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `resolveFieldCall` emits the `_resolveOne` call from it, and the overlap tool reads a slot's text candidates from it.
-
-### `packages/codegen/src/emitters/from.ts::transparentEnvelopeTextLeaves`
-
-The text leaf kinds a bare string reaches through an envelope that adds no text of its own: an alias envelope, or a surface-hidden envelope (hidden storage the parser shows under an alias, such as typescript `_lhs_expression`), with a coercer and one slot, whose leaves are that slot's `slotResolverKinds` leaf kinds. Any other node reaches none: an envelope with fixed text (`array`, `await_expression`) would wrap a bare string in text the author never wrote. The coercer's `_ENVELOPE_TEXT_LEAVES` table and the node model's `textLeavesThrough` both read it.
 
 ### `packages/codegen/src/emitters/from.ts::defaultArmKindOf`
 
@@ -12563,10 +12432,6 @@ A slot input's admissions in order: a list slot with optional elements refuses a
 ### `packages/codegen/src/emitters/factories.ts::constructionFieldElementType`
 
 `fieldElementType` for a construction parameter or setter: the read-side element union, widened by the slot's alias content types (`withAliasContentTypes`) and by `number` on a numeric slot (`numericSlotShape`).
-
-### `packages/codegen/src/emitters/shared.ts::transparentContentKindNames`
-
-The kinds a list admits at its content slot: the slot's own kinds and, when there is exactly one and it is a transparent wrapper, the kinds of the wrapper's required slot. The bare-accept closure reads it so a list takes an element the wrapper would have built.
 
 ### `packages/codegen/src/emitters/factories.ts::listHasOptions`
 

@@ -6,7 +6,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
-import { foldedKindOf, hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
+import { hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
 import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
@@ -23,7 +23,8 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, bareValueSlot, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, fromBareInput, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, soleSlotFacts, type SoleSlotFacts, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, transparentContentKindNames, transparentWrapperContentSlot, pruneUnusedImports, classifyKindsForResolver, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, soleSlotFacts, type SoleSlotFacts, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, slotLiteralValues, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import {
@@ -51,24 +52,23 @@ import {
 	AbstractAssembledCompound,
 	AssembledList,
 	AssembledSupertype,
-	AssembledEnvelope,
 	AssembledPattern,
 	AssembledEnum,
 	AssembledKeyword,
 	AssembledPunctuation,
 	isKindIdStored,
 	isNodeRef,
-	storageKindIdByNameOf,
 	storageKindOfRef,
 	storageNodeOf
 } from '../compiler/model/node-map.ts';
 import type { NodeOrTerminal } from '../compiler/model/node-map.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
-import { expandAndDedupeContentTypes, slotKindNames } from '../compiler/model/slot-kinds.ts';
+import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
+import { bareSlotKinds, slotResolverKinds } from '../compiler/model/from.ts';
 
 export interface EmitFromConfig extends InnerSideCtx {
 	grammar: string;
@@ -1028,17 +1028,6 @@ function emitKeywordFrom(node: LeafFromNode): string {
 
 type KindInterner = (kinds: readonly string[]) => string;
 
-export function transparentEnvelopeTextLeaves(node: AssembledNode, nodeMap: NodeMap): readonly string[] {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledEnvelope) || !(node.modelType === 'supertypeEnvelope' || (storageNodeOf(node).modelType === 'envelope' && node.surfaceHidden))) return [];
-	if (node.fromFunctionName === undefined || nodeStorage.slots.length !== 1) return [];
-	return slotResolverKinds(nodeStorage.slots[0]!, nodeMap).leafKinds;
-}
-
-export function slotResolverKinds(field: { values: readonly NodeOrTerminal[] }, nodeMap: NodeMap): ReturnType<typeof classifyKindsForResolver> {
-	return classifyKindsForResolver(expandAndDedupeContentTypes(slotKindNames(field), nodeMap, storageKindIdByNameOf(field)), nodeMap);
-}
-
 function stringLeafTypesOf(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
 	const leaves = slotResolverKinds(slot, nodeMap).leafKinds.flatMap((kind) => {
 		const leaf = nodeMap.nodes.get(kind);
@@ -1408,26 +1397,6 @@ function scalarResolutionOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntr
 	};
 }
 
-function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	switch (fromBareInput(node, nodeMap)) {
-		case 'value':
-			return bareValueSlot(node, nodeMap);
-		case 'elements':
-			return canonicalSeparatedListField(storageNodeOf(node) as AssembledList);
-		case null:
-			return undefined;
-	}
-}
-
-function bareSlotKinds(kind: string, nodeMap: NodeMap): readonly string[] | undefined {
-	const node = nodeMap.nodes.get(kind);
-	const slot = node === undefined ? undefined : bareSlotOf(node, nodeMap);
-	if (slot === undefined) return undefined;
-	const slotKinds =
-		node !== undefined && storageNodeOf(node) instanceof AssembledList ? transparentContentKindNames(slotKindNames(slot), nodeMap) : slotKindNames(slot);
-	return expandAndDedupeContentTypes(slotKinds, nodeMap);
-}
-
 function forwardsBareString(kind: string, nodeMap: NodeMap, seen: ReadonlySet<string> = new Set()): boolean {
 	if (seen.has(kind)) return false;
 	const admitted = bareSlotKinds(kind, nodeMap);
@@ -1436,36 +1405,6 @@ function forwardsBareString(kind: string, nodeMap: NodeMap, seen: ReadonlySet<st
 	const node = nodeMap.nodes.get(only);
 	if (node !== undefined && isLeafRegistryKind(only, node)) return true;
 	return forwardsBareString(only, nodeMap, new Set([...seen, kind]));
-}
-
-export function bareAcceptClosure(
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): Map<string, ReadonlySet<string>> {
-	const acceptedBy = (kind: string, seen: Set<string>): Set<string> => {
-		const names = new Set<string>();
-		if (seen.has(kind)) return names;
-		seen.add(kind);
-		const node = nodeMap.nodes.get(kind);
-		const slot = node === undefined ? undefined : bareSlotOf(node, nodeMap);
-		for (const admitted of bareSlotKinds(kind, nodeMap) ?? []) {
-			names.add(admitted);
-			const admittedNode = nodeMap.nodes.get(admitted);
-			const admittedStorage = admittedNode === undefined ? undefined : storageNodeOf(admittedNode);
-			if (admittedStorage instanceof AssembledEnum) for (const member of admittedStorage.resolvedKinds) names.add(member);
-			if (storageNodeOf(admittedNode)?.foldsFixedWord === true) continue;
-			const held = (slot?.values ?? []).flatMap((value) => (isNodeRef(value) && storageKindOfRef(value.node) === admitted ? [foldedKindOf(value)?.kind ?? admitted] : []));
-			for (const member of held.length === 0 ? [admitted] : new Set(held)) for (const inner of acceptedBy(member, seen)) names.add(inner);
-		}
-		return names;
-	};
-	const out = new Map<string, ReadonlySet<string>>();
-	for (const [kind, node] of nodeMap.nodes) {
-		if (classifyFromEmission(kind, node, { nodeMap, kindEntries }) !== 'emit') continue;
-		if (fromBareInput(node, nodeMap) === null) continue;
-		out.set(kind, acceptedBy(kind, new Set()));
-	}
-	return out;
 }
 
 function isLeafRegistryKind(kind: string, node: AssembledNode): boolean {
@@ -1492,7 +1431,9 @@ function emitBareRoutingTables(
 		for (const id of nodeStorage.resolvedKindIds) enumsOfMember.set(id, [...(enumsOfMember.get(id) ?? []), kind]);
 	}
 	const accepts: [string, number[]][] = [];
-	for (const [kind, names] of bareAcceptClosure(nodeMap, kindEntries)) {
+	for (const [kind, node] of nodeMap.nodes) {
+		const names = node.bareAccepts;
+		if (names === undefined) continue;
 		const ids = [...names].flatMap((name) => {
 			const id = idOf(name);
 			return id === undefined ? [] : [id];
@@ -1807,7 +1748,7 @@ function emitResolverHelpers(
 	lines.push(`const _TEXT_KINDS_BY_RANK: readonly string[] = ${asciiJson(textChecks.map((check) => check.kind))};`);
 	lines.push('');
 	const envelopeTextLeaves = [...nodeMap.nodes]
-		.map(([kind, node]) => [kind, transparentEnvelopeTextLeaves(node, nodeMap)] as const)
+		.map(([kind, node]) => [kind, node.textLeavesThrough] as const)
 		.filter(([, leaves]) => leaves.length > 0);
 	lines.push('const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {');
 	for (const [kind, leaves] of envelopeTextLeaves) lines.push(`  ${asciiJson(kind)}: ${asciiJson(leaves)},`);
@@ -1903,7 +1844,8 @@ function emitResolverHelpers(
 			stringCapable.push(kind);
 		}
 	}
-	for (const kind of bareAcceptClosure(nodeMap, kindEntries).keys()) {
+	for (const [kind, node] of nodeMap.nodes) {
+		if (node.bareAccepts === undefined) continue;
 		if (!stringCapable.includes(kind) && forwardsBareString(kind, nodeMap)) stringCapable.push(kind);
 	}
 	const branchByText = new Map<string, string>();

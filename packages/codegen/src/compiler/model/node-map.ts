@@ -1278,18 +1278,43 @@ export interface NodeSurface extends SurfaceFacts {
 	readonly exported: boolean;
 }
 
+export interface RecordFacts {
+	readonly bareAccepts: ReadonlySet<string> | undefined;
+	readonly textLeavesThrough: readonly string[];
+}
+
 export abstract class SurfacedNode {
 	abstract readonly kind: string;
-	#surface: NodeSurface | undefined;
+	private surface: NodeSurface | undefined;
 
 	stampSurface(surface: NodeSurface): void {
-		if (this.#surface !== undefined) throw new Error(`surface: '${this.kind}' already has its surface; the surface is derived once`);
-		this.#surface = surface;
+		if (this.surface !== undefined) throw new Error(`surface: '${this.kind}' already has its surface; the surface is derived once`);
+		this.surface = surface;
 	}
 
 	private surfaced(): NodeSurface {
-		if (this.#surface === undefined) throw new Error(`surface: '${this.kind}' has no surface yet (compile derives it last)`);
-		return this.#surface;
+		if (this.surface === undefined) throw new Error(`surface: '${this.kind}' has no surface yet (compile derives it last)`);
+		return this.surface;
+	}
+
+	private recordFacts: RecordFacts | undefined;
+
+	stampRecordFacts(facts: RecordFacts): void {
+		if (this.recordFacts !== undefined) throw new Error(`surface: '${this.kind}' already has its record facts; the surface is derived once`);
+		this.recordFacts = facts;
+	}
+
+	private recorded(): RecordFacts {
+		if (this.recordFacts === undefined) throw new Error(`surface: '${this.kind}' has no record facts yet (compile derives them last)`);
+		return this.recordFacts;
+	}
+
+	get bareAccepts(): ReadonlySet<string> | undefined {
+		return this.recorded().bareAccepts;
+	}
+
+	get textLeavesThrough(): readonly string[] {
+		return this.recorded().textLeavesThrough;
 	}
 
 	get builderPath(): readonly string[] | undefined {

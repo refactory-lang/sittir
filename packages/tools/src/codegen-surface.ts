@@ -76,6 +76,7 @@ const MODULES = {
 	templates: '../../codegen/src/emitters/templates.ts',
 	joinSeams: '../../codegen/src/compiler/model/join-seams/index.ts',
 	from: '../../codegen/src/emitters/from.ts',
+	modelFrom: '../../codegen/src/compiler/model/from.ts',
 	sitePreferences: '../../codegen/src/compiler/model/site-preferences.ts',
 	bind: '../../codegen/src/dsl/bind.ts',
 	nodeModel: '../../codegen/src/emitters/node-model.ts',
@@ -138,6 +139,7 @@ export interface CodegenSurface {
 	templates: typeof import('../../codegen/src/emitters/templates.ts');
 	joinSeams: typeof import('../../codegen/src/compiler/model/join-seams/index.ts');
 	from: typeof import('../../codegen/src/emitters/from.ts');
+	modelFrom: typeof import('../../codegen/src/compiler/model/from.ts');
 	sitePreferences: typeof import('../../codegen/src/compiler/model/site-preferences.ts');
 	bind: typeof import('../../codegen/src/dsl/bind.ts');
 	runtimeShapes: typeof import('../../codegen/src/types/runtime-shapes.ts');

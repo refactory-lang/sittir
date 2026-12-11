@@ -13,4 +13,11 @@ describe("the record's facts, on the compiled python model", () => {
 		expect(python.nodeMap.spelledTrivia).toEqual({ reason: "ir.comment is one kind, 'comment'" });
 		expect(python.nodeMap.reservedWordsets.global).toContain('def');
 	});
+
+	it('holds what a kind accepts bare, and the leaves its text goes through, on the node', () => {
+		const accepts = [...python.nodeMap.nodes.values()].filter((node) => node.bareAccepts !== undefined && node.bareAccepts.size > 0);
+		const through = [...python.nodeMap.nodes.values()].filter((node) => node.textLeavesThrough.length > 0);
+		expect(accepts.length).toBeGreaterThan(0);
+		expect(through.length).toBeGreaterThan(0);
+	});
 });

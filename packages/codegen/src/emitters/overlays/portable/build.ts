@@ -64,7 +64,7 @@ import {
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { buildFactoryMap } from '../../../compiler/model/factory-map.ts';
 import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
-import { slotResolverKinds, transparentEnvelopeTextLeaves } from '../../from.ts';
+import { slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
 import { leafReDeclaration } from '../../factories.ts';
@@ -414,7 +414,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const textLeaf = (kind: string): boolean => {
 		const node = nodeOf(kind);
 		const storage = node === undefined ? undefined : storageNodeOf(node);
-		return storage instanceof AssembledPattern || storage instanceof AssembledLexedPattern || (node !== undefined && transparentEnvelopeTextLeaves(node, nodeMap).length > 0);
+		return storage instanceof AssembledPattern || storage instanceof AssembledLexedPattern || (node !== undefined && node.textLeavesThrough.length > 0);
 	};
 	const requiredSlot = (owner: string, slot: string): boolean => modelSlot(owner, slot)?.required === true;
 	const optional = (owner: string, slot: AssembledNonterminal): { readonly optional?: true } => (requiredSlot(owner, slot.name) ? {} : { optional: true });
@@ -581,7 +581,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const textLeavesOf = (kind: string): readonly string[] => {
 			const node = nodeOf(kind);
 			const storage = node === undefined ? undefined : storageNodeOf(node);
-			return node === undefined || storage instanceof AssembledPattern ? [kind] : transparentEnvelopeTextLeaves(node, nodeMap);
+			return node === undefined || storage instanceof AssembledPattern ? [kind] : node.textLeavesThrough;
 		};
 		const reached = [...leafKinds, ...branchKinds].filter((kind) => nodeOf(kind)?.kindId === undefined || admitted.has(kind));
 		const leaves = [...new Set(reached.flatMap(textLeavesOf))].filter((kind) => {

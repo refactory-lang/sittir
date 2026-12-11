@@ -7,7 +7,6 @@ import {
 	AssembledSupertypeEnvelope,
 	storageNodeOf,
 	concreteKindsOf,
-	isBuilderTextLeaf,
 	isBuilderlessPunctuationLeaf,
 	spelledReadOf,
 	storageKindIdByNameOf
@@ -40,9 +39,9 @@ import {
 	storageKindOfRef,
 	storageTargetOf,
 	isSurfaceHiddenIn,
-	AbstractAssembledCompound, AssembledLexedPattern,
+	AbstractAssembledCompound,
+	AssembledLexedPattern,
 	AssembledLeaf,
-	AssembledPattern,
 	AssembledList,
 	canonicalSeparatedListField,
 	isFixedTextLeaf,
@@ -96,6 +95,7 @@ import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discrimin
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, isListStorage, isSlotBearingCompound, lexedContentSlot, resolveDirectFactorySlot, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
+import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -330,15 +330,6 @@ export function wordConstructibleText(node: AssembledNode, nodeMap: NodeMap): st
 	return text !== undefined && matchesWordShape(text, nodeMap.wordMatcher) ? text : undefined;
 }
 
-export function transparentWrapperContentSlot(kind: string, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !isSlotBearingCompound(node) || node.rawFactoryName === undefined) return undefined;
-	if (storageNodeOf(node).slots.length < 2) return undefined;
-	const required = storageNodeOf(node).slots.filter((f) => isRequired(f));
-	if (required.length !== 1 || isMultiple(required[0]!)) return undefined;
-	return required[0];
-}
-
 export function listOptionsParam(optionsType: string): string {
 	return `ListOptions<${optionsType}>`;
 }
@@ -387,12 +378,6 @@ export function listRestParamType(
 	return optionsRequired ? withOptions : `[${elements}] | ${withOptions}`;
 }
 
-export function transparentContentKindNames(kinds: readonly string[], nodeMap: NodeMap): string[] {
-	if (kinds.length !== 1) return [...kinds];
-	const content = transparentWrapperContentSlot(kinds[0]!, nodeMap);
-	return content === undefined ? [...kinds] : [...kinds, ...slotKindNames(content)];
-}
-
 export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
 	if (!forwardsTargetArguments(node, nodeMap)) return undefined;
 	const target = nodeMap.nodes.get(forwardedTargetKind(node, nodeMap)!)!;
@@ -422,8 +407,6 @@ function classifyChildFactorySurface(node: AssembledNode, nodeMap: NodeMap): Chi
 export function factoryTakesSpreadChildren(node: AssembledNode, nodeMap: NodeMap): boolean {
 	return classifyChildFactorySurface(node, nodeMap) === 'spread';
 }
-
-export type FromBareInput = 'value' | 'elements';
 
 export interface BooleanLeafKinds {
 	readonly trueKind: string;
@@ -464,17 +447,6 @@ export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
 	if (node === undefined || lexedContentSlot(node) === undefined) return false;
 	const tree = (storageNodeOf(node) as AssembledLexedPattern).interiorTree;
 	return !('rootType' in tree) && tree.some((member) => 'lit' in member);
-}
-
-export function bareValueSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	return resolveDirectFactorySlot(node, nodeMap) ?? lexedContentSlot(node);
-}
-
-export function fromBareInput(node: AssembledNode, nodeMap: NodeMap): FromBareInput | null {
-	if (storageNodeOf(node) instanceof AssembledList) return 'elements';
-	const shape = classifyFactoryShape(node, nodeMap);
-	if (shape === 'direct' || shape === 'forwarded') return 'value';
-	return lexedContentSlot(node) === undefined ? null : 'value';
 }
 
 export function fromEmitsChildrenCoercer(node: AssembledNode, nodeMap: NodeMap): boolean {
@@ -1063,31 +1035,6 @@ export function seatDeclaration(ctx: InnerSideCtx, kind: string, name: string, t
 	return empty === undefined
 		? `export const ${name}: ${type} = ${expr};`
 		: `export const ${name}: EmptyForm<T.${empty.typeName}, ${type}> = withEmptyForm(${expr});`;
-}
-
-export function classifyKindsForResolver(
-	expanded: string[],
-	nodeMap: NodeMap
-): { leafKinds: string[]; branchKinds: string[]; tokenKinds: string[] } {
-	const leafKinds: string[] = [];
-	const branchKinds: string[] = [];
-	const tokenKinds: string[] = [];
-	for (const t of expanded) {
-		const n = nodeMap.nodes.get(t);
-		if (!n) {
-			branchKinds.push(t);
-			continue;
-		}
-		const nStorage = storageNodeOf(n);
-		if (nStorage instanceof AssembledPattern || nStorage instanceof AssembledEnum || isBuilderTextLeaf(n)) {
-			leafKinds.push(t);
-		} else if (isBuilderlessPunctuationLeaf(n)) {
-			tokenKinds.push(t);
-		} else {
-			branchKinds.push(t);
-		}
-	}
-	return { leafKinds, branchKinds, tokenKinds };
 }
 
 export function resolvesLooseInput(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {

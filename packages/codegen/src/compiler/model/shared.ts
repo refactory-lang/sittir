@@ -234,3 +234,56 @@ export function registeredSlots(node: {
 	const config = new Set(node.configSlots);
 	return node.slots.filter((slot) => !config.has(slot));
 }
+
+export function transparentWrapperContentSlot(kind: string, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	const node = nodeMap.nodes.get(kind);
+	if (node === undefined || !isSlotBearingCompound(node) || node.rawFactoryName === undefined) return undefined;
+	if (storageNodeOf(node).slots.length < 2) return undefined;
+	const required = storageNodeOf(node).slots.filter((f) => isRequired(f));
+	if (required.length !== 1 || isMultiple(required[0]!)) return undefined;
+	return required[0];
+}
+
+export function transparentContentKindNames(kinds: readonly string[], nodeMap: NodeMap): string[] {
+	if (kinds.length !== 1) return [...kinds];
+	const content = transparentWrapperContentSlot(kinds[0]!, nodeMap);
+	return content === undefined ? [...kinds] : [...kinds, ...slotKindNames(content)];
+}
+
+export type FromBareInput = 'value' | 'elements';
+
+export function bareValueSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	return resolveDirectFactorySlot(node, nodeMap) ?? lexedContentSlot(node);
+}
+
+export function fromBareInput(node: AssembledNode, nodeMap: NodeMap): FromBareInput | null {
+	if (storageNodeOf(node) instanceof AssembledList) return 'elements';
+	const shape = classifyFactoryShape(node, nodeMap);
+	if (shape === 'direct' || shape === 'forwarded') return 'value';
+	return lexedContentSlot(node) === undefined ? null : 'value';
+}
+
+export function classifyKindsForResolver(
+	expanded: string[],
+	nodeMap: NodeMap
+): { leafKinds: string[]; branchKinds: string[]; tokenKinds: string[] } {
+	const leafKinds: string[] = [];
+	const branchKinds: string[] = [];
+	const tokenKinds: string[] = [];
+	for (const t of expanded) {
+		const n = nodeMap.nodes.get(t);
+		if (!n) {
+			branchKinds.push(t);
+			continue;
+		}
+		const nStorage = storageNodeOf(n);
+		if (nStorage instanceof AssembledPattern || nStorage instanceof AssembledEnum || isBuilderTextLeaf(n)) {
+			leafKinds.push(t);
+		} else if (isBuilderlessPunctuationLeaf(n)) {
+			tokenKinds.push(t);
+		} else {
+			branchKinds.push(t);
+		}
+	}
+	return { leafKinds, branchKinds, tokenKinds };
+}
