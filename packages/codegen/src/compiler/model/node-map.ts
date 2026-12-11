@@ -43,6 +43,7 @@ import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
 import type { SurfaceFacts } from './surface.ts';
+import type { FactoryShape } from './shared.ts';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -1282,6 +1283,10 @@ export interface RecordFacts {
 	readonly bareAccepts: ReadonlySet<string> | undefined;
 	readonly textLeavesThrough: readonly string[];
 	readonly interiorPart: string | undefined;
+	readonly factoryShape: FactoryShape | undefined;
+	readonly forwardsTo: string | undefined;
+	readonly forwardsArguments: boolean;
+	readonly factoryFields: readonly string[] | undefined;
 }
 
 export abstract class SurfacedNode {
@@ -1322,6 +1327,22 @@ export abstract class SurfacedNode {
 		return this.recorded().interiorPart;
 	}
 
+	get factoryShape(): FactoryShape | undefined {
+		return this.recorded().factoryShape;
+	}
+
+	get forwardsTo(): string | undefined {
+		return this.recorded().forwardsTo;
+	}
+
+	get forwardsArguments(): boolean {
+		return this.recorded().forwardsArguments;
+	}
+
+	get factoryFields(): readonly string[] | undefined {
+		return this.recorded().factoryFields;
+	}
+
 	get builderPath(): readonly string[] | undefined {
 		return this.surfaced().builderPath;
 	}
@@ -1335,7 +1356,7 @@ export abstract class SurfacedNode {
 	}
 }
 
-export const PASS_FACTS = ['irSurface', 'layout', 'spelledTrivia', 'reservedWordsets'] as const satisfies readonly (keyof NodeMap)[];
+export const PASS_FACTS = ['irSurface', 'layout', 'spelledTrivia', 'reservedWordsets', 'polymorphVariants', 'fieldAliasMap'] as const satisfies readonly (keyof NodeMap)[];
 
 export type PassFacts = Pick<NodeMap, (typeof PASS_FACTS)[number]>;
 
@@ -1527,7 +1548,32 @@ export interface SlotChain {
 	readonly list?: true;
 }
 
+export interface SlotFactoryFacts {
+	readonly valueSource: boolean;
+	readonly blank: boolean;
+}
+
 export class AssembledNonterminal {
+	private factoryFacts: SlotFactoryFacts | undefined;
+
+	stampFactoryFacts(facts: SlotFactoryFacts): void {
+		if (this.factoryFacts !== undefined) throw new Error(`surface: slot '${this.name}' already has its factory facts; the surface is derived once`);
+		this.factoryFacts = facts;
+	}
+
+	private factoryFacted(): SlotFactoryFacts {
+		if (this.factoryFacts === undefined) throw new Error(`surface: slot '${this.name}' has no factory facts yet (compile derives them last)`);
+		return this.factoryFacts;
+	}
+
+	get valueSource(): boolean {
+		return this.factoryFacted().valueSource;
+	}
+
+	get blank(): boolean {
+		return this.factoryFacted().blank;
+	}
+
 	private chainFact: { readonly chain: SlotChain | undefined } | undefined;
 
 	stampChain(chain: SlotChain | undefined): void {

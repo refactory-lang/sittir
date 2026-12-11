@@ -35,4 +35,12 @@ describe("the record's facts, on the compiled python model", () => {
 		const slots = [...python.nodeMap.nodes.values()].flatMap((node) => (node.modelType === 'alias' ? [] : node.slots));
 		expect(slots.some((slot) => slot.chain !== undefined)).toBe(true);
 	});
+
+	it('holds the factory map as map, node and slot fields', () => {
+		const nodes = [...python.nodeMap.nodes.values()];
+		expect(Object.keys(python.nodeMap.fieldAliasMap).length).toBeGreaterThan(0);
+		expect(python.nodeMap.polymorphVariants).toBeDefined();
+		expect(nodes.some((node) => node.factoryShape !== undefined)).toBe(true);
+		expect(nodes.flatMap((node) => (node.modelType === 'alias' ? [] : node.slots)).some((slot) => slot.valueSource)).toBe(true);
+	});
 });

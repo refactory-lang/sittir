@@ -1,6 +1,7 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
-import { isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts } from './node-map.ts';
+import { isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts } from './node-map.ts';
+import { buildFactoryMap, type FactoryMapData } from './factory-map.ts';
 import { interiorOf } from './interior.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
@@ -45,6 +46,22 @@ function writeOnce(nodeMap: NodeMap, facts: Partial<PassFacts>): void {
 	}
 }
 
+function stampSlotFactoryFacts(nodeMap: NodeMap, { factoryShapes, factorySlots }: FactoryMapData): void {
+	const facts = new Map<AssembledNonterminal, SlotFactoryFacts>();
+	for (const [kind, node] of nodeMap.nodes) {
+		const metas = factorySlots[kind];
+		if (metas !== undefined && factoryShapes[kind] === undefined) {
+			throw new Error(`surface: '${kind}' has factory slots but no factory shape, so its readers cannot tell it has a factory`);
+		}
+		for (const slot of storageNodeOf(node).slots) {
+			const own = { valueSource: metas?.[slot.name]?.valueSource === true, blank: metas?.[slot.name]?.blank === true };
+			const held = facts.get(slot);
+			facts.set(slot, { valueSource: own.valueSource || held?.valueSource === true, blank: own.blank || held?.blank === true });
+		}
+	}
+	for (const [slot, own] of facts) slot.stampFactoryFacts(own);
+}
+
 export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap: NodeMap; readonly generatedIdTables: GeneratedIdTables }): void {
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const surface = deriveIrSurface(nodeMap, kindEntries);
@@ -57,15 +74,22 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		spelledTrivia: spelledTriviaTable(nodeMap),
 		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words]))
 	});
+	const factory = buildFactoryMap(nodeMap, kindEntries);
+	writeOnce(nodeMap, { polymorphVariants: factory.polymorphVariants, fieldAliasMap: factory.fieldAliasMap });
 	const bareAccepts = bareAcceptClosure(nodeMap, kindEntries);
 	for (const [kind, node] of nodeMap.nodes) {
 		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
 		node.stampRecordFacts({
 			bareAccepts: bareAccepts.get(kind),
 			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
-			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined
+			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined,
+			factoryShape: factory.factoryShapes[kind],
+			forwardsTo: factory.forwardsTo[kind],
+			forwardsArguments: factory.forwardsArguments.has(kind),
+			factoryFields: factory.factoryFields[kind]
 		});
 	}
+	stampSlotFactoryFacts(nodeMap, factory);
 	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
 		const chain = wrapperChainOfSlot(nodeMap, slot);
 		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });

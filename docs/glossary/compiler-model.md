@@ -7988,3 +7988,47 @@ The slot's wrapper chain, undefined when the slot is not hoisted through one. Th
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampChain`
 
 Writes a slot's chain once. A second write throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SlotFactoryFacts`
+
+The factory facts a slot holds. `valueSource`: the slot's value spells the number its kind's factory takes. `blank`: a registered choice slot that may be left empty.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampFactoryFacts`
+
+Writes a slot's factory facts once. A second write throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::valueSource`
+
+Whether the slot supplies its factory's value. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::blank`
+
+Whether the registered slot may be left empty. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::factoryShape`
+
+How the kind's factory takes its input, undefined when the kind has no factory. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::forwardsTo`
+
+The kind a forwarded factory builds through. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::forwardsArguments`
+
+Whether a forwarded factory passes its target's arguments through. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::factoryFields`
+
+The factory's field names, when it has them. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/factory-map.ts::optionDefaultOf`
+
+A registered slot's default as the factory takes it: the spelling text for a spelling option, otherwise the arm's kind id. A delimiter slot has none.
+
+### `packages/codegen/src/compiler/model/surface.ts::stampSlotFactoryFacts`
+
+Writes each slot's factory facts from the factory map. A slot held by two kinds is written once, holding a fact when either kind's factory reads it. A kind with factory slots and no factory shape is an error.
+
+### `packages/codegen/src/emitters/node-model.ts::separatorDefaultOf`
+
+The record's `separator` of a list's item slot: the declared separator arm as a kind id, an empty object when none is declared, undefined for every other slot.

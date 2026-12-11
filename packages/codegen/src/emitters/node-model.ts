@@ -25,14 +25,18 @@ import {
 	AssembledList,
 	AssembledPunctuation
 } from '../compiler/model/node-map.ts';
-import { buildFactoryMap } from '../compiler/model/factory-map.ts';
+import { optionDefaultOf } from '../compiler/model/factory-map.ts';
+import { armIdOf } from '../compiler/model/render-options-rs.ts';
+import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { deriveSlotCardinality } from '../compiler/model/node-map.ts';
+import { registeredSlots } from '../compiler/model/shared.ts';
 import { printRecordLines } from '../util/record-lines.ts';
 
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
 import { collectKindEntries, findKindEntry } from '../compiler/model/kind-discriminant.ts';
 import type { ModelSlot } from '../bindings/facts.ts';
-import type { FactoryShape, FactorySlotMeta } from '../compiler/model/factory-map.ts';
+import type { FactoryShape } from '../compiler/model/factory-map.ts';
 import type { PolymorphVariantMap } from '../polymorph-variant.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
@@ -197,10 +201,9 @@ export function printNodeModel(data: SerializedNodeModel): string {
 
 export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdTables): SerializedNodeModel {
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
-	const factoryData = buildFactoryMap(nodeMap, kindEntries);
 	const wires = collectPolymorphWires(nodeMap, { silent: true });
 	const displayUnions = Object.fromEntries([...(nodeMap.displayUnions ?? [])].sort(([a], [b]) => compareOrdinal(a, b)));
-	const shownAs = shownAsOf(displayUnions, factoryData.fieldAliasMap, kindEntries);
+	const shownAs = shownAsOf(displayUnions, nodeMap.fieldAliasMap, kindEntries);
 	const unshown = [...shownAs.keys()].filter((storage) => !nodeMap.nodes.has(storage));
 	if (unshown.length > 0)
 		throw new Error(`node model: ${unshown.join(', ')} show as a display but have no node to carry it`);
@@ -210,22 +213,15 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 	for (const kind of kinds) {
 		const node = nodeMap.nodes.get(kind);
 		if (!node) continue;
-		const factorySlots = factoryData.factorySlots[kind];
-		if (factorySlots !== undefined && factoryData.factoryShapes[kind] === undefined) {
-			throw new Error(`node model: '${kind}' has factory slots but no factory shape, so its readers cannot tell it has a factory`);
-		}
-		const serialized = serializeNode(node, nodeMap, wires, factorySlots, nodeMap.layout);
+		const serialized = serializeNode(node, nodeMap, wires, kindEntries, nodeMap.layout);
 		if (serialized.modelType === 'alias') {
 			nodes.push(serialized);
 			continue;
 		}
-		const factoryShape = factoryData.factoryShapes[kind];
-		if (factoryShape !== undefined) serialized.factoryShape = factoryShape;
-		const forwardsTo = factoryData.forwardsTo[kind];
-		if (forwardsTo !== undefined) serialized.forwardsTo = forwardsTo;
-		if (factoryData.forwardsArguments.has(kind)) serialized.forwardsArguments = true;
-		const factoryFields = factoryData.factoryFields[kind];
-		if (factoryFields !== undefined) serialized.factoryFields = [...factoryFields];
+		if (node.factoryShape !== undefined) serialized.factoryShape = node.factoryShape;
+		if (node.forwardsTo !== undefined) serialized.forwardsTo = node.forwardsTo;
+		if (node.forwardsArguments) serialized.forwardsArguments = true;
+		if (node.factoryFields !== undefined) serialized.factoryFields = [...node.factoryFields];
 		const accepts = node.bareAccepts;
 		if (accepts !== undefined && accepts.size > 0) serialized.bareAccepts = [...accepts].sort(compareOrdinal);
 		if (node.textLeavesThrough.length > 0) serialized.textLeavesThrough = [...node.textLeavesThrough];
@@ -238,8 +234,8 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 	return {
 		name: nodeMap.name,
 		root: nodeMap.root ?? null,
-		polymorphVariants: factoryData.polymorphVariants,
-		fieldAliasMap: factoryData.fieldAliasMap,
+		polymorphVariants: nodeMap.polymorphVariants,
+		fieldAliasMap: nodeMap.fieldAliasMap,
 		displayUnions,
 		spelledTrivia: nodeMap.spelledTrivia ?? null,
 		fixedNameLiterals: nodeMap.fixedNameLiterals ?? {},
@@ -273,8 +269,6 @@ function enumMembersOf(node: AssembledEnum): { kind: string; text: string }[] {
 	return members;
 }
 
-type FactorySlots = Readonly<Record<string, FactorySlotMeta>> | undefined;
-
 function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode): SerializedAlias {
 	return {
 		kind: node.kind,
@@ -291,7 +285,7 @@ function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode)
 	};
 }
 
-function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWires, factorySlots: FactorySlots, layoutKinds: ReadonlySet<string>): SerializedNode {
+function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWires, kindEntries: readonly KindEnumEntry[], layoutKinds: ReadonlySet<string>): SerializedNode {
 	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode);
 	const nodeStorage = storageNodeOf(node);
 	const base: SerializedNodeBase = {
@@ -318,7 +312,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		case 'envelope':
 		case 'polymorph':
 		case 'supertypeEnvelope':
-			return serializeCompoundNode(node, base, nodeMap, wires, factorySlots);
+			return serializeCompoundNode(node, base, nodeMap, wires, kindEntries);
 		case 'supertype':
 			return {
 				...base,
@@ -357,7 +351,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				...(node.separatorCandidateKindNames.length === 0 ? {} : { separatorCandidates: [...node.separatorCandidateKindNames] }),
 				elementKinds: [...valueParseKindsOf({ values: node.elements })],
 				...seatsOfList(node, nodeMap, wires),
-				slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, wires, factorySlots))
+				slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, wires, kindEntries))
 			};
 	}
 }
@@ -389,12 +383,12 @@ function serializeCompoundNode(
 	base: SerializedNodeBase,
 	nodeMap: NodeMap,
 	wires: PolymorphWires,
-	factorySlots: FactorySlots
+	kindEntries: readonly KindEnumEntry[]
 ): SerializedCompoundNode {
 	const out: SerializedCompoundNode = {
 		...base,
 		modelType: node.modelType,
-		slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, wires, factorySlots))
+		slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, wires, kindEntries))
 	};
 	if (node.fullForm !== undefined) out.fullForm = node.fullForm;
 	if (node.delimiterOf !== undefined) out.delimiterOf = node.delimiterOf;
@@ -405,14 +399,25 @@ function serializeCompoundNode(
 	return out;
 }
 
+function separatorDefaultOf(parent: AssembledNode, slot: AssembledNonterminal, kindEntries: readonly KindEnumEntry[]): { default?: number } | undefined {
+	const list = storageNodeOf(parent);
+	if (!(list instanceof AssembledList) || list.separatorCandidateKindNames.length === 0) return undefined;
+	if (list.slots.find((item) => deriveSlotCardinality(item).multiple) !== slot) return undefined;
+	const declared = list.resolvedSeparatorArm;
+	return declared === undefined ? {} : { default: armIdOf(kindEntries, { value: declared }, `${parent.kind}.${slot.name}`) };
+}
+
 function serializeSlot(
 	parent: AssembledNode,
 	slot: AssembledNonterminal,
 	nodeMap: NodeMap,
 	wires: PolymorphWires,
-	factorySlots: FactorySlots
+	kindEntries: readonly KindEnumEntry[]
 ): SerializedSlot {
-	const meta = factorySlots?.[slot.name];
+	const built = parent.factoryShape !== undefined;
+	const registered = built && registeredSlots(storageNodeOf(parent)).includes(slot);
+	const optionDefault = registered ? optionDefaultOf(slot, kindEntries, `${parent.kind}.${slot.name}`).optionDefault : undefined;
+	const separator = built ? separatorDefaultOf(parent, slot, kindEntries) : undefined;
 	const chain = slot.chain;
 	const out: SerializedSlot = {
 		name: slot.name,
@@ -421,11 +426,11 @@ function serializeSlot(
 		multiple: isMultiple(slot),
 		nonEmpty: isNonEmpty(slot),
 		storage: resolveFieldStorageInfo(slot, nodeMap).kind,
-		...(meta?.registered === true ? { registered: true } : {}),
-		...(meta?.valueSource === true ? { valueSource: true } : {}),
-		...(meta?.blank === true ? { blank: true } : {}),
-		...(meta?.optionDefault === undefined ? {} : { optionDefault: meta.optionDefault }),
-		...(meta?.separator === undefined ? {} : { separator: meta.separator }),
+		...(registered ? { registered: true } : {}),
+		...(built && slot.valueSource ? { valueSource: true } : {}),
+		...(built && slot.blank ? { blank: true } : {}),
+		...(optionDefault === undefined ? {} : { optionDefault }),
+		...(separator === undefined ? {} : { separator }),
 		...(slot.delimiterRole === undefined ? {} : { delimiterRole: slot.delimiterRole }),
 		values: slot.values.map((v) =>
 			serializeValue(v, spelledSeat(parent.kind, seatOf(parent, slot, v, nodeMap, wires.byKind.get(parent.kind)), wires))

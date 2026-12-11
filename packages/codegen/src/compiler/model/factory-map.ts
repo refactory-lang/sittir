@@ -149,7 +149,7 @@ function createFactorySlotMeta(
 	return { propertyName, ...cardinality, ...registration };
 }
 
-function optionDefaultOf(
+export function optionDefaultOf(
 	slot: AssembledNonterminal,
 	kindEntries: readonly KindEnumEntry[],
 	at: string

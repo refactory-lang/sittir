@@ -25,6 +25,8 @@ function makeNodeMap(nodes: [string, any][]): NodeMap {
 		layout: new Set(),
 		spelledTrivia: undefined,
 		reservedWordsets: {},
+		polymorphVariants: {},
+		fieldAliasMap: {},
 		nodes: new Map(nodes),
 		nodeByRuleId: new Map(),
 		nodeByKindId: new Map(),

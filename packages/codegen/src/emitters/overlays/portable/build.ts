@@ -62,7 +62,6 @@ import {
 	type NodeRef
 } from '../../../compiler/model/node-map.ts';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
-import { buildFactoryMap } from '../../../compiler/model/factory-map.ts';
 import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
 import { slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
@@ -284,7 +283,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
-	const shapes = buildFactoryMap(nodeMap, kindEntries).factoryShapes;
+	const factoryShapeOf = (kind: string): PortableCallShape | undefined => nodeMap.nodes.get(kind)?.factoryShape;
 	const fixedText = new Map(fixedTextKinds(nodeMap, kindEntries));
 	const builders = new Map<string, PortableCallShape>();
 	const optionKeys = new Map<string, readonly string[]>();
@@ -338,12 +337,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		return key;
 	};
 	const builtNodeOf = (kind: string): AssembledNode | undefined => surfaceNodeOf(nodeOf(kind));
-	const shapeOf = (kind: string): PortableCallShape => shapes[builtNodeOf(kind)?.kind ?? kind] ?? 'constant';
+	const shapeOf = (kind: string): PortableCallShape => factoryShapeOf(builtNodeOf(kind)?.kind ?? kind) ?? 'constant';
 	const plainBuilderOf = (kind: string): string | undefined => {
 		const node = builtNodeOf(kind);
 		const path = node === undefined ? undefined : node.builderPath;
 		if (node === undefined || path === undefined || fixedText.has(node.kind)) return undefined;
-		const shape = shapes[node.kind];
+		const shape = node.factoryShape;
 		if (shape === undefined) throw new Error(`portable build: ${kind} has a builder path but no call shape`);
 		const key = register(path.join('.'), shape);
 		const storage = storageNodeOf(node);
@@ -1172,7 +1171,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const builder = mount?.builder ?? builderOf(kind);
 		const builds = storageName(kind);
 		const builtId = id;
-		const seated = builder === undefined && !fixedText.has(node.kind) ? shapes[node.kind] : undefined;
+		const seated = builder === undefined && !fixedText.has(node.kind) ? node.factoryShape : undefined;
 		const shape = kindNumberShape(node.kind, node);
 		const combos = product(bareFormSlotsOf(kind, claimed).map(({ slot, forms, bare }) => [...bare, null].map((choice) => ({ slot, forms, bare, choice }))));
 		if (combos.length > FORM_PRODUCT_LIMIT) formDiagnostics.push({ code: 'portable-form-product', path: entry.vocab, kinds: [kind], arms: combos.length });
@@ -1374,7 +1373,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 						kind: builtId,
 						...(builder === undefined || unfilled ? {} : { builder }),
 						...(mount === undefined ? {} : { mounted: mount.mounted }),
-						...(unfilled ? { seated: shapes[node.kind] } : seated === undefined ? {} : { seated }),
+						...(unfilled ? { seated: node.factoryShape } : seated === undefined ? {} : { seated }),
 						...(numeric === undefined ? {} : { numeric }),
 						...(scientific ? { scientific } : {}),
 						...(digits === undefined ? {} : { digits }),
