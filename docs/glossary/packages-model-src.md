@@ -84,3 +84,25 @@ When present, the arm also asks that the slot's value be one of these kinds (a s
 ### `packages/model/src/render-body.ts::IfNode::padded`
 
 The gate holds a padding seam beside its slot, so it also stays open for inner trivia at the slot's gap.
+
+### `packages/model/src/conflict-resolutions.ts::PolicyStep`
+
+Whether a derived conflict is one upstream declared: `upstream-declared` when the conflict's rules, each mapped to its upstream source and deduplicated, are exactly a set upstream listed in its own `conflicts`; otherwise `default`. Every conflict is resolved with AddConflict either way; the step is a record, not a choice between resolutions.
+
+### `packages/model/src/conflict-resolutions.ts::ConflictResolutionRecord`
+
+One entry of `resolutions.json` as the JSON reads: `DerivedResolution` with the resolution kind and the policy step widened to strings, the type a grammar's import infers. The diagnostics read these.
+
+### `packages/model/src/conflict-resolutions.ts::DerivedResolution`
+
+One entry of `resolutions.json` as the derivation writes it: the AddConflict set, the policy step, the conflict it resolved (symbol sequence, lookahead, and the rules of each interpretation), and `sourceChains`, for each rule of the set the chain from its name to its upstream source (`dsl/conflict-resolutions.ts::sourceChain`), so a reviewer can see why a set counted as declared upstream.
+
+### `packages/model/src/conflict-resolutions.ts::ConflictResolutionsFile`
+
+The shape of `.sittir/resolutions.json`: two `ResolutionSection`s. The top-level one holds the base sets, derived against the grammar without its bindings and named in base names. `bound` holds the sets only the bound grammar needs, derived against the bound grammar and named in bound names. One store keeps both, so a grammar imports one file and the driver writes through one writer.
+
+### `packages/model/src/conflict-resolutions.ts::ResolutionSection`
+
+One derived resolution list and its stamp. `grammarHash` is the hash of the evaluated grammar the list was derived for, as tree-sitter sees it and without its conflicts (`transpile/evaluate-for-derivation.ts::grammarHash`): the base grammar's for the base section, the bound grammar's for `bound`. It is the verified stamp: written only once the list has generated cleanly, so a section with a matching hash always held a list that built.
+
+`withdrawn`, in a section above the first, lists the inherited sets that the section's own clean run reported unnecessary; the file holds them sorted (`transpile/conflict-resolutions-file.ts::sortedSection`). The key is absent when there are none (`resolutionSection`).

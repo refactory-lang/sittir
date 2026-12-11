@@ -23,6 +23,11 @@
 			"import": "./src/blank-arm.ts",
 			"default": "./src/blank-arm.ts"
 		},
+		"./conflict-resolutions": {
+			"types": "./src/conflict-resolutions.ts",
+			"import": "./src/conflict-resolutions.ts",
+			"default": "./src/conflict-resolutions.ts"
+		},
 		"./delimiter": {
 			"types": "./src/delimiter.ts",
 			"import": "./src/delimiter.ts",
