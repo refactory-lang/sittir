@@ -131,25 +131,8 @@ import {
 	whitespaceTextOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import {
-	escapeBraces,
-	doubledFlanks,
-	liftGates,
-	mentions,
-	printRustBody,
-	references,
-	isWhitespaceOnly,
-	joinArmConst,
-	templateOf,
-	bodyEdgeParts,
-	bodySlotOrder,
-	writesDepth,
-	type ArmSeams,
-	type Body,
-	type EdgePartSpec,
-	type Flanks,
-	type ViewKind
-} from './render-body.ts';
+import { escapeBraces, doubledFlanks, liftGates, mentions, printRustBody, references, isWhitespaceOnly, joinArmConst, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type ViewKind } from './render-body.ts';
+import { type Body } from '@sittir/model/render-body';
 import { findEntryForLiteralText, generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { joinArmOf, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import type { CodegenEmitter } from './emitter.ts';

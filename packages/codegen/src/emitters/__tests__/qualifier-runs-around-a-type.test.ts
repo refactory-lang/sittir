@@ -7,7 +7,7 @@ import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
-import type { Body } from '../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
 
 const upstream = {

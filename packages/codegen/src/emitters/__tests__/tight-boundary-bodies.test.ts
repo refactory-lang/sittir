@@ -7,7 +7,7 @@ import { NO_JOINS, type JoinFacts } from '../../compiler/model/join-seams/index.
 import type { RuleId } from '../../types/rule.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
-import type { Body } from '../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 
 function shape(body: Body): string {
 	return body

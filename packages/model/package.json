@@ -32,6 +32,11 @@
 			"types": "./src/error-kind.ts",
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
+		},
+		"./render-body": {
+			"types": "./src/render-body.ts",
+			"import": "./src/render-body.ts",
+			"default": "./src/render-body.ts"
 		}
 	},
 	"engines": {

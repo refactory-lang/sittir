@@ -37,7 +37,8 @@ import {
 	escForSource
 } from './shared.ts';
 import { buildSeparatedListContentSlot } from './wrap.ts';
-import { refersTo, writesText, type Body } from './render-body.ts';
+import { refersTo, writesText } from './render-body.ts';
+import { type Body } from '@sittir/model/render-body';
 import { builtFromText } from './built-from-text.ts';
 import { exclusiveArmsOfNode, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
 import { classifyFactoryEmission, isListStorage, leadingOptionsOf, registeredSlots } from './shared.ts';
