@@ -7,12 +7,13 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
 use sittir_core::arena::side::{run_entries_decoded, RunEntry, SideRecord};
-use sittir_core::arena::{coordinate_cell, header, prepare_root, text_span, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, CellWord, RecordCells, RecordShape, RecordSink};
-use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
+use sittir_core::arena::{prepare_root, Address, ArenaRead, ArenaChunks, Cell, CellAt, RecordCells, RecordShape};
+use sittir_parity_tests::{coordinate_of, PlacedCell, Rebuilt as RebuiltRecord};
+use sittir_core::engine::{Engine, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::render::ThroughTemplates;
-use sittir_core::slot::{ChangedEdges, NodeCoordinate};
-use sittir_core::types::{KindId, NodeId, NodeIndex, Span, TreeId};
+use sittir_core::slot::ChangedEdges;
+use sittir_core::types::{KindId, NodeId};
 
 struct Peak;
 
@@ -298,58 +299,9 @@ fn a_calls_records_read_the_engines_options_through_a_borrow() {
 }
 
 type RustNode = sittir_rust::render::AnyNode;
-type RustStore = sittir_core::trivia_store::TriviaStore<<sittir_rust::RustGrammar as EngineGrammar>::Trivia>;
 
 fn shape_of(built: &ArenaChunks, at: Address) -> RecordShape {
     <RustNode as RecordCells>::shape(built.header_kind(at).expect("a kind")).expect("a shape")
-}
-
-fn coordinate(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
-    let mut coordinate = NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span).named(Some(name));
-    coordinate.kind = Some(kind);
-    coordinate
-}
-
-/// The parsed node `value`, item `item` of the cell `word` of the record at
-/// `holder`, as a built record links it.
-fn held(built: &ArenaChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
-    match value {
-        Cell::Leaf { kind, text, .. } => coordinate(kind, text_span(built.text_ref_at(text).expect("a TextRef")).expect("a read's slice"), NodeId::leaf(holder.0, word, item)),
-        Cell::Child { kind, at, .. } => {
-            let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
-            coordinate(kind, side.at.and_then(text_span).expect("a parsed record's span"), NodeId::record(at.0))
-        }
-        other => panic!("a cell holding {other:?}"),
-    }
-}
-
-fn linked(chunks: &mut ArenaChunks, store: &RustStore, coordinate: &NodeCoordinate) -> u32 {
-    let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
-    coordinate_cell(&mut RecordSink::built(chunks, store, &mut unlinked), coordinate).expect("a link").0
-}
-
-/// A built record of the kind of the parsed record at `at`, linking what
-/// each of its single cells holds, its list cells replaced by `list`.
-fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list: Option<&[u32]>) -> Address {
-    let shape = shape_of(chunks, at);
-    let mut words = vec![0; shape.words as usize];
-    let kind = chunks_kind(chunks, at);
-    words[0] = header(kind, 0);
-    for &cell in shape.cells {
-        if cell.run {
-            if let Some(list) = list {
-                words[cell.word as usize] = BuiltWriter::new(chunks).run(list).expect("a run").0;
-            }
-            continue;
-        }
-        let arena: &ArenaChunks = chunks;
-        let parsed = Cell::decode(CellWord(arena.words(at, shape.words).expect("a record")[cell.word as usize]), arena).expect("a cell");
-        if !matches!(parsed, Cell::Absent) {
-            let linked_at = held(chunks, at, cell.word, 0, parsed);
-            words[cell.word as usize] = linked(chunks, store, &linked_at);
-        }
-    }
-    BuiltWriter::new(chunks).record(&words, true).expect("a built record")
 }
 
 fn chunks_kind(built: &ArenaChunks, at: Address) -> KindId {
@@ -404,42 +356,24 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
         let lists = lists_of(&chunks, root, items);
         let (first, first_items) = lists.first().expect("a list").clone();
         let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run).expect("a list cell").word;
-        let link = |chunks: &mut ArenaChunks, holder: Address, item: usize, value: Cell| {
-            let coordinate = held(chunks, holder, list_word, u32::try_from(item).expect("an item"), value);
-            linked(chunks, &store, &coordinate)
-        };
-        let mut cells = Vec::with_capacity(items * 2);
-        match shape {
-            Rebuilt::Reversed => {
-                for (item, &value) in first_items.iter().enumerate().rev() {
-                    cells.push(link(&mut chunks, first, item, value));
-                }
-            }
-            Rebuilt::CommentOnEveryItem => {
-                for (item, &value) in first_items.iter().enumerate() {
-                    cells.push(link(&mut chunks, first, item, value));
-                }
-            }
+        let placed = |chunks: &ArenaChunks, holder: Address, item: usize, value: Cell| PlacedCell::Node(coordinate_of(chunks, holder, list_word, u32::try_from(item).expect("an item"), value));
+        let cells: Vec<PlacedCell> = match shape {
+            Rebuilt::Reversed => first_items.iter().enumerate().rev().map(|(item, &value)| placed(&chunks, first, item, value)).collect(),
+            Rebuilt::CommentOnEveryItem => first_items.iter().enumerate().map(|(item, &value)| placed(&chunks, first, item, value)).collect(),
             Rebuilt::Interleaved => {
                 let (second, second_items) = lists[1].clone();
-                for (item, (&one, &other)) in first_items.iter().zip(&second_items).enumerate() {
-                    cells.push(link(&mut chunks, first, item, one));
-                    cells.push(link(&mut chunks, second, item, other));
-                }
+                first_items.iter().zip(&second_items).enumerate().flat_map(|(item, (&one, &other))| [placed(&chunks, first, item, one), placed(&chunks, second, item, other)]).collect()
             }
-            Rebuilt::AlternatingWithCalls => {
-                for (item, &value) in first_items.iter().enumerate() {
-                    cells.push(match value {
-                        Cell::Child { at, .. } => {
-                            let call = rebuilt_record(&mut chunks, &store, at, None);
-                            sittir_core::arena::CellWord::of(call, ChangedEdges::default()).expect("a cell").0
-                        }
-                        value => link(&mut chunks, first, item, value),
-                    });
-                }
-            }
-        }
-        rebuilt_record(&mut chunks, &store, first, Some(&cells))
+            Rebuilt::AlternatingWithCalls => first_items
+                .iter()
+                .enumerate()
+                .map(|(item, &value)| match value {
+                    Cell::Child { at, .. } => PlacedCell::Rebuilt(RebuiltRecord::of(&*chunks, at, RustNode::shape, None)),
+                    value => placed(&chunks, first, item, value),
+                })
+                .collect(),
+        };
+        RebuiltRecord::of(&*chunks, first, RustNode::shape, Some(cells)).written(&mut chunks, &store)
     };
     (engine, at)
 }

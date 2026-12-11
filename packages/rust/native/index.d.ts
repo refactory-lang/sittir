@@ -430,9 +430,6 @@ export declare function layoutWork(treeId: TreeId): LayoutWork
  */
 export declare function lineStartsInsideTokens(treeId: TreeId, index?: NodeIndex | undefined | null): Array<number>
 
-/** r" The words of a link record (`arena::cell::LINK_WORDS`). */
-export declare const LINK_RECORD_WORDS: number
-
 /**
  * Number of trees still held on this thread. Diagnostics only — the
  * boundary's disposal is driven by GC, so this is the way a test can
@@ -539,13 +536,10 @@ export declare function readUnitSpan(engine: object, node: number): import('@sit
 export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | { meta: Uint8Array } | null
 
 /**
- * r" The bits a record header's flags take above its kind field;
- * r" its layout codes lie above them (`arena::cell::flag::BITS`).
+ * r" The bits above a record header's kind field that no writer
+ * r" sets; its layout codes lie above them (`arena::cell::flag::BITS`).
  */
 export declare const RECORD_FLAG_BITS: number
-
-/** r" The flag above a link record's kind field (`arena::cell::flag`). */
-export declare const RECORD_FLAG_LINK: number
 
 /**
  * r" The words of a record header (`record::HEADER_WORDS`), the

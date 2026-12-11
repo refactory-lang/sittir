@@ -380,7 +380,7 @@ mod tests {
         let mut rows = super::super::side::HolderRows::new(&image, holder);
         let before = super::super::side::run_entries_decoded();
         for (n, &site) in (0..6).zip(&sites) {
-            assert_eq!(rows.site(site).map(|found| found.map(|(row, ..)| row)), Ok(Some(crate::types::NodeIndex(4 * n + 2))));
+            assert_eq!(rows.site_index(site), Ok(Some(crate::types::NodeIndex(4 * n + 2))));
         }
         assert_eq!(super::super::side::run_entries_decoded() - before, 6, "each run entry read once");
     }

@@ -3,10 +3,10 @@
 //! link records in word chunks, `TextRef`s in `TextRef` chunks, pool
 //! entries in string chunks.
 
-use super::cell::{flag, header, CellWord, ListCell, LINK_WORDS};
+use super::cell::{header, CellWord, ListCell};
 use super::{Address, ArenaRead, ChunkKind, TextRef, CHUNK_WORDS};
 use crate::slot::ChangedEdges;
-use crate::types::{KindId, Span};
+use crate::types::KindId;
 
 enum ImageChunk {
     Words(Vec<u32>),
@@ -102,14 +102,6 @@ impl BuiltImage {
             image[word as usize] = cell;
         }
         image
-    }
-
-    /// The link record of the node `name` names, a node a read left with
-    /// no record of its own: its holder, then its packed site there, 0 for
-    /// its holder's own node, and its byte span.
-    pub(crate) fn link(&mut self, kind: KindId, name: crate::types::NodeId, span: Span) -> Address {
-        let words: [u32; LINK_WORDS as usize] = [header(kind, flag::LINK), name.address(), name.packed_site(), span.start, span.end];
-        self.words(&words)
     }
 
     /// The list cell of a run holding `items`, in a chunk of its own when it

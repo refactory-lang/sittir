@@ -35,6 +35,7 @@ use crate::types::KindId;
 #[cfg(feature = "arena")]
 const NO_INSIDE: &str = "an inner side on a node with no record, which has no inside";
 #[cfg(feature = "arena")]
+const ROOT_LEAF_SIDE: &str = "a written side of the leaf a render roots at, which has no record";
 const READ_SIDE: &str = "a side of a read's node, which its read's list of replaced ranges holds (`write_read_kept`)";
 
 /// Where a node's sides are kept.
@@ -931,85 +932,91 @@ impl<T: Clone> TriviaStore<T> {
         named.sort_by_key(|&(name, side, _)| (name, side_index(side)));
         let mut named = named.into_iter().peekable();
         while let Some(&(first, _, _)) = named.peek() {
-            let holder = Address(first.address());
-            let (_, at, old) = crate::arena::RowFields::of_record(&*writer, holder)?;
-            let mut rows = old.clone().unwrap_or_default();
+            let mut rows = Vec::new();
             while let Some((name, side, kept)) = named.next_if(|&(name, _, _)| name.address() == first.address()) {
                 Self::hold_kept_in(writer.chunks_mut(), &kept)?;
-                let cell = self.header_split(writer.chunks_mut(), Place::Node(name), side, kept)?.map(|row| Self::place_row_over(writer, None, &row)).transpose()?;
-                Self::set_row_of(&mut rows, name, side, cell);
+                rows.push((name, side, self.header_split(writer.chunks_mut(), Place::Node(name), side, kept)?));
             }
-            crate::arena::RowFields::write_over(writer, holder, at, old.as_ref(), rows)?;
+            Self::set_rows(writer, Address(first.address()), rows)?;
         }
         Ok(())
     }
 
     /// `side` of the built node at `place` holds `kept`, entries already
-    /// kept as this store keeps them: for a record, whose words `chunks`
-    /// hold, the gap members at the side's head that its header keeps for
-    /// the side as its codes (`header_split`), and the rest as its row
-    /// (`set_row`). A side of a read's node is marked as one a write gave
-    /// (`written`). What the side's row held is released.
+    /// kept as this store keeps them (`write_kept_sides_in`).
     ///
     /// # Errors
     ///
-    /// `ArenaError::Unwritable` for a non-empty inner side of a node with no
-    /// inside, and what reading or writing the node's records refuses.
+    /// As `write_kept_sides_in`, and `ArenaError::Unwritable` for a side of
+    /// the leaf a render roots at, which has no record.
     #[cfg(feature = "arena")]
     pub fn write_kept_in(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
-        if !Self::keeps(place, side) {
-            return if kept.is_empty() { Ok(()) } else { Err(ArenaError::Unwritable(NO_INSIDE)) };
+        match place {
+            Place::Node(name) => self.write_kept_sides_in(chunks, Address(name.address()), vec![(place, side, kept)]),
+            Place::RootLeaf if !Self::keeps(place, side) && kept.is_empty() => Ok(()),
+            Place::RootLeaf if !Self::keeps(place, side) => Err(ArenaError::Unwritable(NO_INSIDE)),
+            Place::RootLeaf => Err(ArenaError::Unwritable(ROOT_LEAF_SIDE)),
         }
-        if matches!(place, Place::Node(name) if chunks.read_record(Address(name.address()))) {
+    }
+
+    /// The sides `sides` of the built record at `holder`, its own and those
+    /// of the units and leaves at its sites, hold their entries, each
+    /// already kept as this store keeps them: for the record, whose words
+    /// `chunks` hold, the gap members at a side's head that its header
+    /// keeps for the side as its codes (`header_split`), and the rest as
+    /// its rows, written once (`set_rows`). A side of a read's node is
+    /// marked as one a write gave (`written`). What a side's row held is
+    /// released.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Unwritable` for a side of a read's record, of a node
+    /// other than the record and those at its sites, and a non-empty inner
+    /// side of a node with no inside; and what reading or writing the
+    /// record refuses.
+    #[cfg(feature = "arena")]
+    pub fn write_kept_sides_in(&self, chunks: &mut crate::arena::ArenaChunks, holder: Address, sides: Vec<(Place, TriviaSide, Vec<CompactEntry>)>) -> Result<(), ArenaError> {
+        if chunks.read_record(holder) {
             return Err(ArenaError::Unwritable(READ_SIDE));
         }
-        self.keep_kept(chunks, place, side, kept)
+        let mut rows = Vec::with_capacity(sides.len());
+        for (place, side, kept) in sides {
+            if !Self::keeps(place, side) {
+                if kept.is_empty() {
+                    continue;
+                }
+                return Err(ArenaError::Unwritable(NO_INSIDE));
+            }
+            let name = match place {
+                Place::Node(name) if name.address() == holder.0 => name,
+                _ => return Err(ArenaError::Unwritable("a side of a node neither the record written nor at one of its sites")),
+            };
+            rows.push((name, side, self.header_split(chunks, place, side, kept)?));
+        }
+        Self::set_rows(&mut crate::arena::ParsedWriter::new(chunks), holder, rows)
     }
 
-    /// `side` of the built node at `place` holds `kept`, the entries a side
-    /// of another node holds as this store keeps them (`kept_sides`), each
-    /// record and `TextRef` they name held once more (`write_kept_in`).
+    /// The record at `holder` holds `rows`, each the row of a side of the
+    /// node it names, the record's own or a unit or leaf's at its site
+    /// (`set_row_of`), or none: its rows read and written over once
+    /// (`RowFields::write_over`), each row's entries placed as a run that
+    /// holds the count each of them holds, over the run it replaces when
+    /// the record alone holds its side record (`place_row_over`).
     ///
     /// # Errors
     ///
-    /// As `write_kept_in`, and what holding an entry refuses.
+    /// What placing a row or reading or writing the record's rows refuses.
     #[cfg(feature = "arena")]
-    pub fn write_copied_in(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
-        Self::hold_kept_in(chunks, &kept)?;
-        self.write_kept_in(chunks, place, side, kept)
-    }
-
-    /// `side` of the node at `place`, which this store keeps, holds `kept`:
-    /// its header's codes and its row (`header_split`, `set_row`).
-    #[cfg(feature = "arena")]
-    fn keep_kept(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
-        let row = self.header_split(chunks, place, side, kept)?;
-        Self::set_row(chunks, place, side, row)
-    }
-
-    /// `side` of the node at `place` holds the row `row`, or none, in
-    /// `chunks`: the row of the record's own side, or of the unit or leaf's
-    /// site in its holder's record (`RowFields::write_over`), its entries
-    /// placed as a run that holds the count each of them holds.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Unwritable` for the root leaf, which has no record, and
-    /// what placing the row or writing the record's rows refuses.
-    #[cfg(feature = "arena")]
-    fn set_row(chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, row: Option<Vec<CompactEntry>>) -> Result<(), ArenaError> {
-        let Place::Node(name) = place else { return Err(ArenaError::Unwritable("a written side of the leaf a render roots at, which has no record")) };
-        let mut writer = crate::arena::ParsedWriter::new(chunks);
-        let holder = Address(name.address());
-        let (_, at, old) = crate::arena::RowFields::of_record(&writer, holder)?;
-        let was = match &old {
-            Some(rows) if writer.chunks_mut().count_of(at)? == 1 => Self::row_of(rows, name, side),
-            _ => None,
-        };
-        let cell = row.map(|row| Self::place_row_over(&mut writer, was, &row)).transpose()?;
-        let mut rows = old.clone().unwrap_or_default();
-        Self::set_row_of(&mut rows, name, side, cell);
-        crate::arena::RowFields::write_over(&mut writer, holder, at, old.as_ref(), rows)
+    fn set_rows(writer: &mut crate::arena::ParsedWriter<'_>, holder: Address, rows: Vec<(crate::types::NodeId, TriviaSide, Option<Vec<CompactEntry>>)>) -> Result<(), ArenaError> {
+        let (_, at, old) = crate::arena::RowFields::of_record(&*writer, holder)?;
+        let sole = old.is_some() && writer.chunks_mut().count_of(at)? == 1;
+        let mut written = old.clone().unwrap_or_default();
+        for (name, side, row) in rows {
+            let was = old.as_ref().filter(|_| sole).and_then(|old| Self::row_of(old, name, side));
+            let cell = row.map(|row| Self::place_row_over(writer, was, &row)).transpose()?;
+            Self::set_row_of(&mut written, name, side, cell);
+        }
+        crate::arena::RowFields::write_over(writer, holder, at, old.as_ref(), written)
     }
 
     /// `row` as a run of its entries' cells, written over the run `old` or
@@ -1142,7 +1149,7 @@ impl<T: Clone> TriviaStore<T> {
     /// Takes one more count in `chunks` of each record and `TextRef`
     /// `kept` names.
     #[cfg(feature = "arena")]
-    fn hold_kept_in(chunks: &mut crate::arena::ArenaChunks, kept: &[CompactEntry]) -> Result<(), ArenaError> {
+    pub(crate) fn hold_kept_in(chunks: &mut crate::arena::ArenaChunks, kept: &[CompactEntry]) -> Result<(), ArenaError> {
         kept.iter().try_for_each(|&entry| match entry {
             CompactEntry::Record { at, .. } => chunks.hold(at),
             CompactEntry::Text { at, .. } => chunks.hold_text(at),

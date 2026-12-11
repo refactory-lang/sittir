@@ -5,7 +5,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::SideRecord;
-use sittir_core::arena::{coordinate_cell, header, text_span, Address, ArenaChunks, ArenaError, ArenaRead, BuiltWriter, Cell, CellWord, RecordCells, RecordShape, RecordSink};
+use sittir_core::arena::{text_span, Address, ArenaChunks, ArenaRead, Cell, CellWord, RecordCells, RecordShape};
 use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::slot::{ChangedEdges, NodeCoordinate};
@@ -14,6 +14,7 @@ use sittir_core::SlotValue;
 use sittir_python::render::node::AnyNode;
 use sittir_python::render::{render_node_parts, EXEC_STATEMENT, IDENTIFIER, STRING, STRING_END, STRING_START};
 use sittir_python::PythonGrammar;
+use sittir_parity_tests::{coordinate_of, PlacedCell, Rebuilt};
 
 type Store = sittir_core::trivia_store::TriviaStore<<PythonGrammar as EngineGrammar>::Trivia>;
 
@@ -39,17 +40,6 @@ fn records_of(built: &ArenaChunks, root: Address, kind: KindId) -> Vec<Address> 
     records_under(built, root).into_iter().filter(|&at| built.header_kind(at).expect("a kind") == kind).collect()
 }
 
-/// The node `value`, item `item` of the cell at `word` of the record at
-/// `holder`, as a coordinate named by its id.
-fn held(built: &ArenaChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
-    let (kind, span, name) = match value {
-        Cell::Leaf { kind, text, .. } => (kind, text_span(built.text_ref_at(text).expect("a TextRef")).expect("a read's slice"), NodeId::leaf(holder.0, word, item)),
-        Cell::Child { kind, at, .. } => (kind, record_span(built, at), NodeId::record(at.0)),
-        other => panic!("a cell holding {other:?}"),
-    };
-    named(kind, span, name)
-}
-
 fn named(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
     NodeCoordinate { kind: Some(kind), ..NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span) }.named(Some(name))
 }
@@ -67,7 +57,7 @@ fn leaf_of(built: &ArenaChunks, root: Address, kind: KindId) -> NodeCoordinate {
             let shape = shape_of(built, holder);
             let words = built.words(holder, shape.words).expect("a record");
             shape.cells.iter().filter(|cell| !cell.run).find_map(|&cell| match Cell::decode(CellWord(words[cell.word as usize]), built).expect("a cell") {
-                leaf @ Cell::Leaf { kind: found, .. } if found == kind => Some(held(built, holder, cell.word, 0, leaf)),
+                leaf @ Cell::Leaf { kind: found, .. } if found == kind => Some(coordinate_of(built, holder, cell.word, 0, leaf)),
                 _ => None,
             })
         })
@@ -81,33 +71,19 @@ fn record_of(built: &ArenaChunks, root: Address, kind: KindId) -> NodeCoordinate
     named(kind, record_span(built, at), NodeId::record(at.0))
 }
 
-fn linked(chunks: &mut ArenaChunks, store: &Store, coordinate: &NodeCoordinate) -> u32 {
-    let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
-    coordinate_cell(&mut RecordSink::built(chunks, store, &mut unlinked), coordinate).expect("a link").0
-}
-
-/// A built string whose delimiters link the parsed delimiters of the string
-/// at `delimiters` and whose contents link the parsed contents of the
-/// string at `contents`.
+/// A built string whose delimiters place the parsed delimiters of the
+/// string at `delimiters` and whose contents place the parsed contents of
+/// the string at `contents`.
 fn spliced_string(chunks: &mut ArenaChunks, store: &Store, delimiters: Address, contents: Address) -> Address {
-    let shape = shape_of(chunks, delimiters);
-    let mut words = vec![0; shape.words as usize];
-    words[0] = header(STRING, 0);
-    for &cell in shape.cells {
-        if cell.run {
-            let arena: &ArenaChunks = chunks;
-            let items: Vec<Cell> = sittir_parity_tests::slot_cells(arena, arena.words(contents, shape.words).expect("a record"), cell).into_iter().map(|item| Cell::decode(item, arena).expect("an item")).collect();
-            let cells: Vec<u32> = items.into_iter().enumerate().map(|(item, value)| linked(chunks, store, &held(chunks, contents, cell.word, u32::try_from(item).expect("an item"), value))).collect();
-            words[cell.word as usize] = BuiltWriter::new(chunks).run(&cells).expect("a run").0;
-            continue;
-        }
-        let arena: &ArenaChunks = chunks;
-        let parsed = Cell::decode(CellWord(arena.words(delimiters, shape.words).expect("a record")[cell.word as usize]), arena).expect("a cell");
-        if !matches!(parsed, Cell::Absent) {
-            words[cell.word as usize] = linked(chunks, store, &held(chunks, delimiters, cell.word, 0, parsed));
-        }
-    }
-    BuiltWriter::new(chunks).record(&words, true).expect("a built record")
+    let shape = shape_of(chunks, contents);
+    let cell = *shape.cells.iter().find(|cell| cell.run).expect("a list cell");
+    let arena: &ArenaChunks = chunks;
+    let items = sittir_parity_tests::slot_cells(arena, arena.words(contents, shape.words).expect("a record"), cell)
+        .into_iter()
+        .enumerate()
+        .map(|(item, value)| PlacedCell::Node(coordinate_of(arena, contents, cell.word, u32::try_from(item).expect("an item"), Cell::decode(value, arena).expect("an item"))))
+        .collect();
+    Rebuilt::of(arena, delimiters, AnyNode::shape, Some(items)).written(chunks, store)
 }
 
 /// `coordinate` rendered as the root of the object render, through a table

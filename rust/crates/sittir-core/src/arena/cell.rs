@@ -4,8 +4,6 @@
 //! decode bounds-checks every word and refuses any word no writer writes,
 //! so a malformed cell is an error, never a read outside its record.
 
-use super::side::HolderRows;
-use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, CellShape, ChunkKind, RecordShape};
 use crate::layout_kinds::LayoutKinds;
 use crate::record::HEADER_WORDS;
@@ -14,10 +12,9 @@ use crate::types::{KindId, Span};
 
 /// The flags a record header holds above its kind field.
 pub mod flag {
-    /// A link record: it names a parsed node of another tree.
-    pub const LINK: u32 = 1;
-    /// The bits the flags take above the kind field. The record's layout
-    /// codes take the bits above them (`HeaderLayout`).
+    /// The bits above the kind field that no writer sets, so a header holding
+    /// one is refused. The record's layout codes take the bits above them
+    /// (`HeaderLayout`).
     pub const BITS: u32 = 1;
 }
 
@@ -110,12 +107,6 @@ impl HeaderLayout {
     }
 }
 
-/// A link record's words: its header, then the address of the read's
-/// record that holds the node it names, that node's site there
-/// (`NodeId::packed_site`), 0 for the content that shares the record's own
-/// row, and the node's byte span.
-pub const LINK_WORDS: u32 = 5;
-
 /// The chunk-0 offset a built blank arm names: all ones, so the arm is apart
 /// from word 0, an unset slot, and from every unit's kind.
 pub const BLANK_UNIT: u32 = super::CHUNK_WORDS - 1;
@@ -168,11 +159,6 @@ pub enum Cell {
     NamedLeaf { kind: KindId, text: Address, id: crate::types::NodeId },
     /// A parsed unit as a render names it, by `id` as `NamedLeaf` is.
     NamedUnit { kind: KindId, id: crate::types::NodeId },
-    /// A node a read left with no record of its own, which a built record
-    /// holds through the link record at `at`: `name`, its holder and its
-    /// site there, its byte span, whose text is its source's, and the edges
-    /// whose neighbour this holder changed. Its sides are its row's.
-    ReadLeaf { kind: KindId, at: Address, name: crate::types::NodeId, span: Span, changed: ChangedEdges },
 }
 
 fn malformed(what: &'static str, word: u32) -> ArenaError {
@@ -187,10 +173,6 @@ fn kind(word: u32) -> Result<KindId, ArenaError> {
 /// marks a captured string or a blank arm.
 fn named_kind(word: u32) -> Result<KindId, ArenaError> {
     kind(word).and_then(|kind| if kind == KindId::BLANK { Err(malformed("cell kind", word)) } else { Ok(kind) })
-}
-
-fn span(start: u32, end: u32) -> Result<Span, ArenaError> {
-    if start <= end { Ok(Span { start, end }) } else { Err(malformed("cell span end", end)) }
 }
 
 /// A site's changed edges as one word: leading 1 and trailing 2.
@@ -267,17 +249,16 @@ impl Cell {
         match self {
             Cell::Absent => None,
             Cell::Text { .. } => Some(KindId::BLANK),
-            Cell::Leaf { kind, .. } | Cell::Child { kind, .. } | Cell::Unit { kind } | Cell::NamedLeaf { kind, .. } | Cell::NamedUnit { kind, .. } | Cell::ReadLeaf { kind, .. } => Some(kind),
+            Cell::Leaf { kind, .. } | Cell::Child { kind, .. } | Cell::Unit { kind } | Cell::NamedLeaf { kind, .. } | Cell::NamedUnit { kind, .. } => Some(kind),
         }
     }
 
     /// The cell `cell` names in `arena`, a record header's kind field taking
     /// `bits` bits: absent for word 0, an unset slot; a unit for an address
     /// in chunk 0, whose word is the unit's kind, the blank arm at
-    /// `BLANK_UNIT`; in a word chunk, a record, or a link record naming a
-    /// read's node's record (`Child`) or, with none, the node itself
-    /// (`ReadLeaf`); in a `TextRef` chunk, a leaf of the `TextRef`'s kind, or
-    /// captured text for the blank kind.
+    /// `BLANK_UNIT`; in a word chunk, a record, built or a read's (`Child`);
+    /// in a `TextRef` chunk, a leaf of the `TextRef`'s kind, or captured text
+    /// for the blank kind.
     ///
     /// # Errors
     ///
@@ -306,7 +287,6 @@ impl Cell {
                 match header_of(header[0]) {
                     (KindId::BLANK, _) => Err(malformed("cell kind", header[0])),
                     (kind, 0) => Ok(Cell::Child { kind, at, changed }),
-                    (kind, flag::LINK) => linked(arena, at, kind, changed),
                     (_, flags) => Err(malformed("record flags", flags)),
                 }
             }
@@ -314,35 +294,6 @@ impl Cell {
             None => Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 }),
         }
     }
-}
-
-/// The cell the link record at `at` of `kind` names, with the edges its
-/// holder's cell marks.
-fn linked(arena: &dyn ArenaRead, at: Address, kind: KindId, changed: ChangedEdges) -> Result<Cell, ArenaError> {
-    let words = arena.words(at, LINK_WORDS)?;
-    let holder = record(words[1])?.0;
-    let name = crate::types::NodeId::of_packed(holder, words[2]).ok_or(malformed("link site", words[2]))?;
-    Ok(Cell::ReadLeaf { kind, at, name, span: span(words[3], words[4])?, changed })
-}
-
-/// The kind and byte span of the node `name` names, as its holder gives
-/// them: its holder's own row for no site; else the `TextRef` of the leaf
-/// its holder's cell at its site names, or the row describing the cell, a
-/// unit's that keeps one.
-///
-/// # Errors
-///
-/// `ArenaError::Malformed` for a site naming no leaf and no kept row, and
-/// what reading the holder's cell or rows refuses.
-pub(super) fn held_node(arena: &dyn ArenaRead, name: crate::types::NodeId) -> Result<(KindId, Span), ArenaError> {
-    let holder = record(name.address())?;
-    let mut rows = HolderRows::new(arena, holder);
-    let Some([word, item]) = name.site() else { return rows.row(crate::types::NodeIndex(1)) };
-    if let Some(text) = site_text_ref(arena, name)? {
-        let text = arena.text_ref_at(text)?;
-        return Ok((text.kind(), text_span(text).ok_or(malformed("a link site naming a whole string", word))?));
-    }
-    rows.site(CellSite { word, item })?.map(|(_, kind, span)| (kind, span)).ok_or(malformed("a link site naming no row", word))
 }
 
 /// The address of the `TextRef` the cell at the site of `name` names in
@@ -641,8 +592,7 @@ mod tests {
         ChangedEdges { leading: entry["leading"].as_bool().expect("leading"), trailing: entry["trailing"].as_bool().expect("trailing") }
     }
 
-    /// An entry of the fixture's cells or links: its cell, as its fields
-    /// name it.
+    /// An entry of the fixture's cells: its cell, as its fields name it.
     fn fixture_cell(entry: &serde_json::Value) -> Cell {
         let n = |key: &str| fixture_number(entry, key);
         let kind = || KindId(u16::try_from(n("kind")).expect("a kind"));
@@ -652,16 +602,6 @@ mod tests {
             "child" => Cell::Child { kind: kind(), at: Address(n("at")), changed: fixture_changed(entry) },
             "leaf" => Cell::Leaf { kind: kind(), text: Address(n("text")), changed: fixture_changed(entry) },
             "text" => Cell::Text { text: Address(n("text")) },
-            "linkedLeaf" => Cell::ReadLeaf {
-                kind: kind(),
-                at: Address(n("at")),
-                name: match entry["site"].as_array().map(|site| [0, 1].map(|at| u32::try_from(site[at].as_u64().expect("a site number")).expect("a site number"))) {
-                    Some([word, item]) => crate::types::NodeId::leaf(n("holder"), word, item),
-                    None => crate::types::NodeId::record(n("holder")),
-                },
-                span: Span { start: n("start"), end: n("spanEnd") },
-                changed: fixture_changed(entry),
-            },
             other => panic!("no cell form {other}"),
         }
     }
@@ -675,9 +615,8 @@ mod tests {
     /// captured text's whole, a read's leaves' and captured text's slices of
     /// its source, a missing leaf's of no bytes; then a built record naming
     /// a whole leaf, the run of a built list, the run of a read's list of two
-    /// leaves, the read's record holding a leaf, that list and captured
-    /// text, and the links naming that record's nodes. Its chunks are the
-    /// fixture's.
+    /// leaves, and the read's record holding a leaf, that list and captured
+    /// text. Its chunks are the fixture's.
     fn fixture_arena() -> (serde_json::Value, BuiltImage) {
         let fixture = fixture();
         let mut image = BuiltImage::new();
@@ -696,13 +635,7 @@ mod tests {
         let child = image.record(KindId(14), 3, &[(2, built_cell(name, ChangedEdges { leading: true, trailing: false }))]);
         image.run(&[cell_of(child), cell_of(ab)]);
         let list = image.run(&[cell_of(param), cell_of(missing)]);
-        let holder = image.record(KindId(20), HEADER_WORDS + 3, &[(2, cell_of(fn_name)), (3, list), (4, cell_of(keyword))]);
-        for entry in fixture_entries(&fixture, "links") {
-            let Cell::ReadLeaf { kind, at, name, span, .. } = fixture_cell(entry) else { panic!("{entry} is no link") };
-            assert_eq!(name.address(), holder.0, "{entry}");
-            assert_eq!(image.link(kind, name, span), at, "{entry}");
-            assert_eq!(ArenaRead::words(&image, at, LINK_WORDS).map(<[u32]>::to_vec), Ok(fixture_numbers(entry, "words")), "{entry}");
-        }
+        image.record(KindId(20), HEADER_WORDS + 3, &[(2, cell_of(fn_name)), (3, list), (4, cell_of(keyword))]);
         for chunk in fixture_entries(&fixture, "chunks") {
             let n = fixture_number(chunk, "chunk");
             if chunk.get("words").is_some() {
@@ -719,11 +652,9 @@ mod tests {
     #[test]
     fn every_cell_form_is_decoded_as_the_shared_fixture_holds_it() {
         let (fixture, image) = fixture_arena();
-        assert_eq!(fixture["linkFlag"].as_u64(), Some(u64::from(flag::LINK)));
-        assert_eq!(fixture["linkWords"].as_u64(), Some(u64::from(LINK_WORDS)));
         assert_eq!(fixture["kindBits"].as_u64(), Some(u64::from(KindId::BITS)));
         let cells = fixture_entries(&fixture, "cells");
-        for entry in cells.iter().chain(fixture_entries(&fixture, "links")) {
+        for entry in cells {
             assert_eq!(Cell::decode(CellWord(fixture_number(entry, "word")), &image), Ok(fixture_cell(entry)), "{entry}");
         }
         for entry in cells.iter().filter(|entry| entry.get("textRef").is_some()) {
@@ -762,7 +693,8 @@ mod tests {
         let blank = image.record(KindId::BLANK, HEADER_WORDS, &[]);
         let past = Address(blank.0 + HEADER_WORDS);
         let blank_unit_edges = CellWord::unit(KindId::BLANK).expect("a blank arm").0 | 2;
-        for word in [cell_of(blank), cell_of(past), blank_unit_edges] {
+        let flagged = BuiltImage::words(&mut image, &[header(KindId(7), 1), 0]);
+        for word in [cell_of(blank), cell_of(past), blank_unit_edges, cell_of(flagged)] {
             let decoded = Cell::decode(CellWord(word), &image);
             assert!(decoded.is_err(), "{word}: {decoded:?}");
         }
@@ -784,33 +716,19 @@ mod tests {
         }
     }
 
-    fn link_limits(key: &str) -> Vec<serde_json::Value> {
-        fixture()["linkLimits"][key].as_array().expect("link limits").clone()
-    }
-
     #[test]
-    fn a_link_at_the_limits_of_a_node_s_id_is_read() {
-        let (_, mut image) = fixture_arena();
-        for entry in link_limits("read") {
-            let at = BuiltImage::words(&mut image, &fixture_numbers(&entry, "words"));
-            let decoded = Cell::decode(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image);
-            let Ok(Cell::ReadLeaf { name, span, .. }) = decoded else { panic!("{entry}: {decoded:?}") };
-            let site = entry["site"].as_array().map(|_| {
-                let site = fixture_numbers(&entry, "site");
-                [site[0], site[1]]
-            });
-            assert_eq!((name.address(), name.site()), (fixture_number(&entry, "holder"), site), "{entry}");
-            assert_eq!(span, Span { start: fixture_number(&entry, "start"), end: fixture_number(&entry, "spanEnd") }, "{entry}");
-        }
-    }
-
-    #[test]
-    fn a_malformed_link_is_refused() {
-        let (_, mut image) = fixture_arena();
-        for entry in link_limits("refused") {
-            let at = BuiltImage::words(&mut image, &fixture_numbers(&entry, "words"));
-            let decoded = Cell::decode(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image);
-            assert!(matches!(decoded, Err(ArenaError::Malformed { .. })), "{entry}: {decoded:?}");
+    fn a_site_at_the_limits_of_a_node_s_id_packs_as_the_shared_fixture_holds_it() {
+        for entry in fixture_entries(&fixture(), "packedSites") {
+            let holder = fixture_number(entry, "holder");
+            let name = match entry["site"].as_array() {
+                Some(_) => {
+                    let site = fixture_numbers::<u32>(entry, "site");
+                    crate::types::NodeId::leaf(holder, site[0], site[1])
+                }
+                None => crate::types::NodeId::record(holder),
+            };
+            assert_eq!(name.packed_site(), fixture_number(entry, "packed"), "{entry}");
+            assert_eq!(crate::types::NodeId::of_packed(holder, name.packed_site()), Some(name), "{entry}");
         }
     }
 

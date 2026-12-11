@@ -6,7 +6,7 @@ import type { TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
-import { decodeCell, decodeListCell, wordOf } from '../../common/src/record-cell.ts';
+import { coordinateOf } from '../../common/src/node-data.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
@@ -301,7 +301,7 @@ describe('record construction', () => {
 		expect(String(records.render(fn))).toBe('fn /* n */ f() {}');
 	});
 
-	it('names a parsed leaf placed past the leaf items a list slot holds by a link, which names it at its own site', async () => {
+	it('refuses a parsed leaf placed past the leaf items a list slot holds, before it writes the list', async () => {
 		using rs = await rust.createEngine();
 		const name = functionItemOf(rs, 'fn f() {}').name();
 		const { arena } = arenaRefOf(rs.build.block())!;
@@ -310,14 +310,36 @@ describe('record construction', () => {
 		items[limit - 1] = name;
 		items[limit] = name;
 		const record = arena.draft(TSKindId.Arguments, 3);
-		storeList(arena, record, 2, items);
-		const { run } = decodeListCell(arena, record.data[record.base + 2]!);
-		const cells = arena.words(run, limit + 1);
-		const start = wordOf(run, arena.format);
-		expect([decodeCell(arena, cells[start + limit - 1]!).form, decodeCell(arena, cells[start + limit]!).form]).toEqual(['leaf', 'linkedLeaf']);
+		expect(() => storeList(arena, record, 2, items)).toThrow(`at item ${limit}, past the`);
+		expect(record.data[record.base + 2]).toBe(0);
 	});
 
-	it('keeps the $type of a type name it holds by link, as object storage does', () => {
+	it("names a parsed leaf placed at another kind by a TextRef of that kind over the read's slice", async () => {
+		using rs = await rust.createEngine();
+		const name = functionItemOf(rs, 'fn f() {}').name();
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder, $site: site } = coordinateOf(name as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
+		const record = arena.draft(TSKindId.Arguments, 3);
+		const own = arena.leafTextRef(record, 2, 0, holder, site, name.$type);
+		const other = arena.leafTextRef(record, 2, 1, holder, site, TSKindId.Metavariable);
+		expect(other).not.toBe(own);
+		expect(arena.textRefSlice(other)).toEqual({ ...arena.textRefSlice(own), kind: TSKindId.Metavariable });
+		expect(arena.textOf(other)).toBe('f');
+	});
+
+	it("keeps the read's source a TextRef of another kind names alive after the read's release", async () => {
+		using rs = await rust.createEngine();
+		const root = rs.parse('fn f() {}\n');
+		const name = (root.statements()[0] as unknown as { name(): { readonly $type: number } & Disposable }).name();
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder, $site: site } = coordinateOf(name as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
+		const other = arena.leafTextRef(arena.draft(TSKindId.Arguments, 3), 2, 0, holder, site, TSKindId.Metavariable);
+		name[Symbol.dispose]();
+		rs.release(root);
+		expect(arena.textOf(other)).toBe('f');
+	});
+
+	it('keeps the $type of a type name it places, as object storage does', () => {
 		const types = (engine: typeof objects): number[] => {
 			const content = typeNameOf(engine, 'type A = Foo;\n');
 			const call = engine.build.callExpression({ function: content, arguments: engine.build.arguments() });
@@ -325,8 +347,8 @@ describe('record construction', () => {
 			if (typeof held !== 'object') throw new Error('the call holds its function as a node');
 			return [content.$type, held.$type];
 		};
-		const [parsed, linked] = types(records);
-		expect(linked).toBe(parsed);
+		const [parsed, placed] = types(records);
+		expect(placed).toBe(parsed);
 		expect(types(records)).toEqual(types(objects));
 	});
 
@@ -334,7 +356,7 @@ describe('record construction', () => {
 		expect(records.render(build(records)).toString()).toBe(objects.render(build(objects)).toString());
 	});
 
-	it('renders a built record holding a parsed child by link, through the parsed tree', () => {
+	it('renders a built record holding a parsed child, through the parsed tree', () => {
 		const withParsedBody = (engine: typeof objects) => {
 			const parsed = functionItemOf(engine, 'fn f() {\n    g(); // kept\n}\n');
 			const b = engine.build;

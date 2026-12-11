@@ -49,13 +49,13 @@ pub(crate) use borrowed::{header_side_mask, header_word, record_words, rewrite_l
 pub use built::{render_entry_at, render_record_entry, RecordRoot};
 pub(crate) use built::{named_root, render_named_at};
 pub use built_write::{BuiltWriter, ParsedWriter};
-pub use cell::{flag, header, header_of, kind_field, text_span, Cell, CellWord, ListCell, LINK_WORDS};
+pub use cell::{flag, header, header_of, kind_field, text_span, Cell, CellWord, ListCell};
 pub use hydrate::{hydrate_error, hydrate_whole, hydrate_wrapped, parsed_side, span_of as hydrated_span, Draft, HydrateError, HydrateInto, HydrateNode, HydrateSlot, Hydrated, Hydration, Placed};
 pub use memory::{ChunkMem, ChunkUnit};
 pub use parsed::{aligned_kids, runs_agree, AlignedKids, BackerParity, RecordGrammar};
 pub use prep::{own_seat, prepare_root, record_snapshot_edge, seat_through, view_kind_in, CellAt, LayoutAt, PrepareRecord, RecordAt, RecordPrep, SettingAt, SettingOf, SlotAt};
 pub use prepared::{PrepPlace, Prepared, PreparedNode, PreparedSlot};
-pub use view::{built_leaf_place, checked_record, linked_leaf_place, held_changed, leaf_place, place_of, record_of, row_of, source_root, ParsedRow, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
+pub use view::{built_leaf_place, checked_record, held_changed, leaf_place, place_of, record_of, row_of, source_root, ParsedRow, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
 pub use write::{LayoutField, Link, Linked, RecordSink, WriteCell, captured_cell, coordinate_cell, leaf_cell, write_list, write_record, write_slot};
 pub use run_nodes::{NodeSite, RunNodes, RunTable};
 pub use text_ref::TextRef;

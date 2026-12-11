@@ -96,7 +96,6 @@ struct Tally {
     units_row_less: Count,
     list_cells: Count,
     list_runs: Count,
-    link_records: Count,
     cell_rows_named: u64,
     cell_rows_kind_mismatch: u64,
     cell_rows_not_a_row: u64,
@@ -195,7 +194,6 @@ struct ReadWords {
     side_rows: u64,
     side_row_runs: u64,
     read_sides: u64,
-    link_records: u64,
     side_fields: BTreeMap<String, u64>,
     node_records: u64,
     run_records: u64,
@@ -229,7 +227,6 @@ impl ReadWords {
             side_rows: tally.side_rows.words,
             side_row_runs: tally.side_row_runs.words,
             read_sides: tally.read_sides.words,
-            link_records: tally.link_records.words,
             side_fields: tally.side_fields.iter().map(|(field, count)| (field.clone(), count.words)).collect(),
             node_records: tally.side_fields.get("node").map_or(0, |count| count.n),
             run_records: tally.run_records.words,
@@ -263,7 +260,6 @@ impl ReadWords {
         self.side_rows -= before.side_rows;
         self.side_row_runs -= before.side_row_runs;
         self.read_sides -= before.read_sides;
-        self.link_records -= before.link_records;
         minus(&mut self.side_fields, &before.side_fields);
         self.node_records -= before.node_records;
         self.run_records -= before.run_records;
@@ -496,11 +492,7 @@ fn kind_id<G: EngineGrammar>(grammar: &G, kind: KindId) -> String {
 fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, (label, text): (&str, &str)) {
     let header = arena.words(at, 2).expect("a header");
     let (kind, flags) = header_of(header[0]);
-    if flags != 0 {
-        tally.link_records.add(u64::from(sittir_core::arena::LINK_WORDS));
-        allocated(tally, at, u64::from(sittir_core::arena::LINK_WORDS));
-        return;
-    }
+    assert_eq!(flags, 0, "{label} {text:?}: the record at {} holds header flags no writer sets", at.0);
     let side_at = Address(header[1]);
     let record_shape = if kind == KindId::ERROR { None } else { SHAPES.with(|shapes| (shapes.borrow().as_ref().expect("shapes"))(kind)) };
     let header_only = record_shape.is_none_or(|shape| shape.cells.is_empty());
@@ -1092,7 +1084,7 @@ fn the_side_words_a_census_attributes_are_the_words_their_encoder_writes() {
     let source = "// lead\nfn f<T>(a: u8, b: T,) -> Vec<u8> {\n    let x = [1, 2,];\n    x.len(); /* t */\n}\n\nstruct S { a: u8, }\n";
     let tally = census::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "rust", "guard", &[("guard".to_string(), source.to_string())]);
     assert!(tally.side_records.n > 0, "the source's records keep side records");
-    let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.link_records.words + tally.read_sides.words;
+    let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.read_sides.words;
     assert_eq!(attributed, tally.live_words, "every word of a one-chunk read is a record's, a side record's, a side record of rows' or one of its rows', a list run's or the read's own side record's");
     assert_eq!((tally.used_words, tally.entries_unwalked), (tally.live_words, 0), "the walk reaches every entry, and the entries leave no hole");
     assert!(tally.side_rows.n > 0, "the source's comments are rows of its records");
@@ -1106,7 +1098,7 @@ fn the_side_words_a_census_attributes_are_the_words_their_encoder_writes() {
 fn a_read_writes_the_sides_it_placed_on_a_record_once_leaving_no_word_unattributed() {
     let source = "fn f() {\n    /* l */ g(); /* t */\n    // before\n    let x = 1; // after\n}\n";
     let tally = census::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "rust", "guard", &[("guard".to_string(), source.to_string())]);
-    let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.link_records.words + tally.read_sides.words;
+    let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.read_sides.words;
     assert_eq!(tally.side_rows.n, 2, "each statement's two comments are rows of one side record of rows");
     assert_eq!(attributed, tally.live_words, "every word the read wrote is a live entry's");
     assert_eq!((tally.used_words, tally.entries_unwalked), (tally.live_words, 0), "the walk reaches every entry, and the entries leave no hole");

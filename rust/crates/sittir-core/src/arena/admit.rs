@@ -198,7 +198,6 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
             match Cell::decode(word, arena)? {
                 Cell::Child { at: child, .. } if arena.read_record(child) => linked.push(NodeId::record(child.0)),
                 Cell::Child { kind, at: child, .. } => pending.push(Step::Enter(child, kind)),
-                Cell::ReadLeaf { name, .. } => linked.push(name),
                 Cell::Leaf { kind, text, .. } => {
                     shape(kind).ok_or(malformed("built leaf kind", u32::from(kind.0)))?;
                     arena.resolve_text(text)?;

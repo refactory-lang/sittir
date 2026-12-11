@@ -190,8 +190,6 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 			return arena.node(cell.at);
 		case 'unit':
 			return cell.kind;
-		case 'linkedLeaf':
-			return arena.linkedLeaf(cell);
 	}
 }
 

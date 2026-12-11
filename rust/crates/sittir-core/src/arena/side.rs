@@ -340,7 +340,9 @@ impl RowFields {
             writer.words_mut(side, u32::try_from(words.len()).map_err(|_| ArenaError::Full)?)?.copy_from_slice(&words);
             return writer.chunks_mut().release_batch(dropped.into_iter().map(|run| (Held::Run(run.address()), false)));
         }
-        for kept in rows.cells().filter(|&cell| cell.0 != 0 && old.cells().any(|was| was == cell)) {
+        let mut was: Vec<CellWord> = old.cells().collect();
+        was.sort_unstable_by_key(|cell| cell.0);
+        for kept in rows.cells().filter(|&cell| cell.0 != 0 && was.binary_search_by_key(&cell.0, |was| was.0).is_ok()) {
             writer.chunks_mut().hold(kept.address())?;
         }
         if let Some(next) = rows.next {
@@ -1389,33 +1391,6 @@ impl SideFacts {
         entries.at_word(word).and_then(|mut entries| entries.next()).transpose()
     }
 
-    /// The kind and byte span of the row `row` of this side record's
-    /// record names, as a parsed cell names it: row 1 is the record's own
-    /// node, the kind `own` reads from its header and its span (`at`); any
-    /// other row the row entry starting two words before it in its run, its
-    /// stamped kind.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Malformed` for a row its record's run does not start,
-    /// and what reading the run and `own` refuse. Under
-    /// `read-debug-checks`, a row naming a word inside an entry is refused
-    /// too, by walking the run from its first entry.
-    pub(super) fn cell_row(&self, arena: &dyn ArenaRead, row: NodeIndex, own: impl FnOnce() -> Result<KindId, ArenaError>) -> Result<(KindId, Span), ArenaError> {
-        let outside = || malformed("a cell row its holder's run does not start", row.0);
-        match row.0 {
-            0 => Err(outside()),
-            1 => {
-                let span = self.at.and_then(super::text_span).ok_or_else(outside)?;
-                Ok((own()?, span))
-            }
-            word => match self.run_entry(arena, word - 2)? {
-                Some(RunEntry::Row { facts, span, .. }) => Ok((facts.stamped_kind(), span)),
-                _ => Err(outside()),
-            },
-        }
-    }
-
     /// The row of this side record's record that describes the cell at
     /// `site`, with its stamped kind and byte span: row 1, its own node's,
     /// the kind `own` reads from its header and its span (`at`), when
@@ -1521,9 +1496,8 @@ enum Found {
     Listed(Option<NodeIndex>),
 }
 
-/// The rows of the parsed record at `holder`, by their number
-/// (`SideFacts::cell_row`) or by the site of the cell each describes,
-/// searched from where the last search stood (`RowSearch`): sites asked in
+/// The rows of the parsed record at `holder`, by the site of the cell each
+/// describes, searched from where the last search stood (`RowSearch`): sites asked in
 /// the order the run holds their rows read each entry once, and sites asked
 /// in any other order read them once more.
 pub(super) struct HolderRows<'a> {
@@ -1551,29 +1525,6 @@ impl<'a> HolderRows<'a> {
         match self.search.facts {
             Some(facts) => Ok(facts),
             None => Ok(*self.search.facts.insert(SideFacts::read(self.arena, super::side_of(self.arena, self.holder)?)?)),
-        }
-    }
-
-    /// The kind and byte span of the row `row` names.
-    ///
-    /// # Errors
-    ///
-    /// What reading the holder's side record and `SideFacts::cell_row`
-    /// refuse.
-    pub(super) fn row(&mut self, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
-        let (arena, holder) = (self.arena, self.holder);
-        self.facts()?.cell_row(arena, row, || arena.header_kind(holder))
-    }
-
-    /// The row describing the cell at `site`, with its kind and byte span.
-    ///
-    /// # Errors
-    ///
-    /// What `site_index` and `row` refuse.
-    pub(super) fn site(&mut self, site: CellSite) -> Result<Option<SiteRow>, ArenaError> {
-        match self.find(site)? {
-            Found::Searched(found) => Ok(found),
-            Found::Listed(row) => row.map(|row| self.row(row).map(|(kind, span)| (row, kind, span))).transpose(),
         }
     }
 

@@ -6,7 +6,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::{read_breaks_lf, source, HydrateNode, RunNodes, RunTable, LINK_WORDS};
+use sittir_core::arena::{read_breaks_lf, source, HydrateNode, RunNodes, RunTable};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::{Nodes, Step, Visit};
 use sittir_core::options::ResolvedOptions;
@@ -100,11 +100,6 @@ fn a_deeply_nested_source_is_read_whole_at_parse() {
     for (name, nodes) in [("rust", rust), ("typescript", typescript), ("python", python)] {
         assert!(nodes as usize > NESTED, "{name}: {nodes} nodes for {NESTED} levels");
     }
-}
-
-#[test]
-fn a_link_record_takes_five_words() {
-    assert_eq!(LINK_WORDS, 5);
 }
 
 /// `text` with the id each `NodeIndex(…)` and `TreeId(…)` in it holds

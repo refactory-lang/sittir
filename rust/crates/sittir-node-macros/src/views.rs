@@ -334,15 +334,6 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                             #(#inits)*
                         })
                     }
-                    ::sittir_core::arena::Cell::ReadLeaf { kind, at: record, name, span, changed } if #accepts => {
-                        let leaf = ::sittir_core::arena::Sides::named(name, span);
-                        let place = ::sittir_core::arena::linked_leaf_place(ctx, record, name, site)?;
-                        ::core::result::Result::Ok(Self {
-                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), changed, ::core::option::Option::Some(leaf)),
-                            #text: ctx.linked(name)?.source_text(span)?,
-                            #(#inits)*
-                        })
-                    }
                     ::sittir_core::arena::Cell::Child { kind, at, changed } if #accepts => {
                         let ctx = ctx.child(at)?;
                         let (_, side) = ::sittir_core::arena::record_of(ctx, at, ::sittir_core::record::HEADER_WORDS, kind)?;
@@ -943,8 +934,6 @@ mod tests {
         assert!(has(&out, "let place = ::sittir_core::arena::leaf_place(ctx, id, site)?;"));
         assert!(has(&out, "::sittir_core::arena::Cell::Leaf { kind, text, changed } if (kind == kind::IDENTIFIER) =>"));
         assert!(has(&out, "let place = ::sittir_core::arena::built_leaf_place(site)?;"));
-        assert!(has(&out, "::sittir_core::arena::Cell::ReadLeaf { kind, at: record, name, span, changed } if (kind == kind::IDENTIFIER) =>"));
-        assert!(has(&out, "text: ctx.linked(name)?.source_text(span)?,"));
         assert!(has(&out, "text: ctx.text(text)?,"));
         assert!(has(&out, "fn text(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.text) }"));
     }

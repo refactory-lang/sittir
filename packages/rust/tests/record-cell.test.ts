@@ -5,7 +5,6 @@ import {
 	cellFormatOf,
 	chunkOf,
 	decodeCell,
-	decodeLinkedLeaf,
 	decodeListCell,
 	decodeSideAtSite,
 	decodeSideDelimiter,
@@ -25,19 +24,6 @@ type Entry = Record<string, unknown> & {
 };
 
 type Chunk = { readonly chunk: number; readonly words?: readonly number[]; readonly textRefs?: readonly number[]; readonly bytes?: readonly number[] };
-
-type Link = {
-	readonly kind: number;
-	readonly at: number;
-	readonly holder: number;
-	readonly site: readonly [number, number] | null;
-	readonly start: number;
-	readonly spanEnd: number;
-	readonly leading: boolean;
-	readonly trailing: boolean;
-	readonly word: number;
-	readonly words: readonly number[];
-};
 
 const fixture = JSON.parse(
 	readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/cell-forms.json', import.meta.url), 'utf8')
@@ -59,20 +45,9 @@ const fixture = JSON.parse(
 		readonly words: readonly number[];
 	}[];
 	readonly addresses: readonly { readonly chunk: number; readonly word: number; readonly address: number }[];
-	readonly links: readonly Link[];
-	readonly linkLimits: {
-		readonly read: readonly {
-			readonly holder: number;
-			readonly site: readonly [number, number] | null;
-			readonly start: number;
-			readonly spanEnd: number;
-			readonly words: readonly number[];
-		}[];
-		readonly refused: readonly { readonly why: string; readonly words: readonly number[] }[];
-	};
 };
 
-const changedOf = (entry: Entry | Link) => ({ leading: entry.leading as boolean, trailing: entry.trailing as boolean });
+const changedOf = (entry: Entry) => ({ leading: entry.leading as boolean, trailing: entry.trailing as boolean });
 
 function expected(entry: Entry): RecordCell {
 	switch (entry.form) {
@@ -120,26 +95,15 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
-	it("decodes each link's holder, site and span as the native codec writes them", () => {
-		const records = recordsOf(fixture.chunks);
-		for (const link of fixture.links) {
-			const changed = changedOf(link);
-			expect(decodeCell(records, link.word)).toEqual({ form: 'linkedLeaf', kind: link.kind, at: link.at, holder: link.holder, site: link.site ?? undefined, span: { start: link.start, end: link.spanEnd }, changed });
-		}
-	});
-
 	it.each(fixture.refused.map(({ why, word }) => [why, word] as const))('refuses %s', (_, word) => {
 		expect(() => decodeCell(recordsOf(fixture.chunks), word)).toThrow();
 	});
 
-	it("reads a link at the limits of a node's id and refuses one past them, or naming no holder, or a span ending before it starts", () => {
+	it('refuses a record whose header holds a flag, which no writer sets', () => {
 		const at = addressOf(1, 1, format!);
-		const changed = { leading: false, trailing: false };
-		const decode = (words: readonly number[]) => () => decodeLinkedLeaf(recordsOf([{ chunk: 1, words: [0, ...words] }]), at, 12, changed);
-		for (const link of fixture.linkLimits.read) {
-			expect(decode(link.words)()).toEqual({ form: 'linkedLeaf', kind: 12, at, holder: link.holder, site: link.site ?? undefined, span: { start: link.start, end: link.spanEnd }, changed });
-		}
-		for (const link of fixture.linkLimits.refused) expect(decode(link.words), link.why).toThrow(link.why);
+		const records = recordsOf([{ chunk: 1, words: [0, (7 + 2 ** format!.kindBits) >>> 0, 0] }]);
+		expect(decodeCell(recordsOf([{ chunk: 1, words: [0, 7, 0] }]), at * 4)).toEqual({ form: 'child', kind: 7, at, changed: { leading: false, trailing: false } });
+		expect(() => decodeCell(records, at * 4)).toThrow('which no writer writes');
 	});
 
 	it('decodes every list cell, and packs and splits every address', () => {

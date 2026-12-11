@@ -275,6 +275,123 @@ pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core:
     children
 }
 
+/// The node `value`, item `item` of the cell at `word` of the record a read
+/// left at `holder`, as a coordinate named by its id: a leaf by its site, a
+/// record by its address.
+///
+/// # Panics
+///
+/// On a cell holding neither, or a `TextRef` or side record the arena
+/// refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn coordinate_of(arena: &dyn sittir_core::arena::ArenaRead, holder: sittir_core::arena::Address, word: u32, item: u32, value: sittir_core::arena::Cell) -> sittir_core::slot::NodeCoordinate {
+    use sittir_core::arena::side::SideRecord;
+    use sittir_core::arena::{text_span, Address, Cell};
+    use sittir_core::slot::NodeCoordinate;
+    use sittir_core::types::{NodeId, NodeIndex, TreeId};
+    let (kind, span, name) = match value {
+        Cell::Leaf { kind, text, .. } => (kind, text_span(arena.text_ref_at(text).expect("a TextRef")).expect("a read's slice"), NodeId::leaf(holder.0, word, item)),
+        Cell::Child { kind, at, .. } => {
+            let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
+            (kind, side.at.and_then(text_span).expect("a parsed record's span"), NodeId::record(at.0))
+        }
+        other => panic!("a cell holding {other:?}"),
+    };
+    NodeCoordinate { kind: Some(kind), ..NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span) }.named(Some(name))
+}
+
+/// A cell of a record built from the nodes of a read: a node placed by its
+/// coordinate, or a record rebuilt.
+#[cfg(feature = "arena")]
+pub enum PlacedCell {
+    Node(sittir_core::slot::NodeCoordinate),
+    Rebuilt(Rebuilt),
+}
+
+#[cfg(feature = "arena")]
+impl<T: Clone + sittir_core::heap::HeapBytes> sittir_core::arena::WriteCell<T> for PlacedCell {
+    fn write_cell(&self, sink: &mut sittir_core::arena::RecordSink<'_, T>) -> Result<sittir_core::arena::CellWord, sittir_core::arena::ArenaError> {
+        match self {
+            Self::Node(coordinate) => sittir_core::arena::coordinate_cell(sink, coordinate),
+            Self::Rebuilt(record) => record.write(sink),
+        }
+    }
+}
+
+/// A built record of `kind`, `words` wide, holding at each word of `singles`
+/// the node placed there and at the word of `list` the run of its items,
+/// written through the record writer with each slot named by its word, so
+/// a read's leaf's sides move to its site as a placement moves them.
+#[cfg(feature = "arena")]
+pub struct Rebuilt {
+    pub kind: sittir_core::types::KindId,
+    pub words: u32,
+    pub singles: Vec<(u32, sittir_core::slot::NodeCoordinate)>,
+    pub list: Option<(u32, Vec<PlacedCell>)>,
+}
+
+#[cfg(feature = "arena")]
+impl Rebuilt {
+    /// The record of the kind of the record a read left at `at`, placing
+    /// what each of its single cells holds, its list cell holding `list`'s
+    /// items, or nothing for none.
+    ///
+    /// # Panics
+    ///
+    /// On a kind with no shape, or a record or cell the arena refuses.
+    #[must_use]
+    pub fn of(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>, list: Option<Vec<PlacedCell>>) -> Self {
+        use sittir_core::arena::{header_of, Cell, CellWord};
+        let kind = header_of(arena.words(at, 1).expect("a header")[0]).0;
+        let shape = shape(kind).expect("a shape");
+        let words = arena.words(at, shape.words).expect("a record");
+        let singles = shape
+            .cells
+            .iter()
+            .filter(|cell| !cell.run)
+            .filter_map(|cell| match Cell::decode(CellWord(words[cell.word as usize]), arena).expect("a cell") {
+                Cell::Absent => None,
+                value => Some((cell.word, coordinate_of(arena, at, cell.word, 0, value))),
+            })
+            .collect();
+        let list = list.map(|items| (shape.cells.iter().find(|cell| cell.run).expect("a list cell").word, items));
+        Self { kind, words: shape.words, singles, list }
+    }
+
+    /// Writes the record into `sink` and answers its holder's cell.
+    ///
+    /// # Errors
+    ///
+    /// What the record writer refuses.
+    pub fn write<T: Clone + sittir_core::heap::HeapBytes>(&self, sink: &mut sittir_core::arena::RecordSink<'_, T>) -> Result<sittir_core::arena::CellWord, sittir_core::arena::ArenaError> {
+        use sittir_core::arena::{write_list, write_record, write_slot};
+        write_record(sink, self.kind, self.words, None, |slot| slot.parse().ok(), |sink, words, _| {
+            for (word, coordinate) in &self.singles {
+                words[*word as usize] = write_slot(sink, &PlacedCell::Node(coordinate.clone()), &word.to_string())?.0;
+            }
+            if let Some((word, items)) = &self.list {
+                words[*word as usize] = write_list(sink, items, &word.to_string())?.0;
+            }
+            Ok(())
+        })
+    }
+
+    /// Writes the record as a root into `chunks`, its sides kept in `store`,
+    /// and answers its address.
+    ///
+    /// # Panics
+    ///
+    /// On a node the record writer refuses.
+    pub fn written<T: Clone + sittir_core::heap::HeapBytes + sittir_core::arena::WriteCell<T>>(&self, chunks: &mut sittir_core::arena::ArenaChunks, store: &sittir_core::trivia_store::TriviaStore<T>) -> sittir_core::arena::Address {
+        use sittir_core::arena::{ArenaError, Cell, RecordSink};
+        let mut unlinked = |_: &sittir_core::slot::NodeCoordinate| Err(ArenaError::Unwritable("a node no read left"));
+        let cell = self.write(&mut RecordSink::built(chunks, store, &mut unlinked)).expect("a built record");
+        let Cell::Child { at, .. } = Cell::decode(cell, &*chunks).expect("a cell") else { panic!("a built record") };
+        at
+    }
+}
+
 /// Each record a read left under the parsed record at `root`, `root` first:
 /// the children each record's cells name (`cell_children`) and those its run
 /// names, the children no cell names.

@@ -1,7 +1,5 @@
 {
 	"kindBits": 16,
-	"linkFlag": 1,
-	"linkWords": 5,
 	"entries": [
 		{ "text": "fn name(ab) {}", "entry": 16384 },
 		{ "text": "name", "entry": 16404 },
@@ -11,7 +9,7 @@
 	"chunks": [
 		{ "chunk": 1, "bytes": [14, 0, 0, 0, 102, 110, 32, 110, 97, 109, 101, 40, 97, 98, 41, 32, 123, 125, 0, 0, 4, 0, 0, 0, 110, 97, 109, 101, 2, 0, 0, 0, 97, 98, 0, 0, 1, 0, 0, 0, 63, 0, 0, 0] },
 		{ "chunk": 2, "textRefs": [1114111, 16404, 65535, 16412, 4294967295, 16420, 786436, 16384, 3, 1048578, 16384, 8, 1114112, 16384, 13, 2, 16384, 0] },
-		{ "chunk": 3, "words": [14, 0, 131073, 2, 196608, 131080, 2, 131108, 131120, 20, 0, 131096, 196632, 131132, 65548, 49161, 2, 3, 7, 65552, 49161, 3, 8, 10, 65553, 49161, 35, 13, 13, 65555, 49161, 0, 0, 14] }
+		{ "chunk": 3, "words": [14, 0, 131073, 2, 196608, 131080, 2, 131108, 131120, 20, 0, 131096, 196632, 131132] }
 	],
 	"cells": [
 		{ "name": "absent", "form": "absent", "word": 0 },
@@ -37,25 +35,10 @@
 		{ "word": 196632, "run": 49159, "len": 2 },
 		{ "word": 0, "run": 0, "len": 0 }
 	],
-	"links": [
-		{ "form": "linkedLeaf", "kind": 12, "at": 49166, "holder": 49161, "site": [2, 0], "start": 3, "spanEnd": 7, "leading": true, "trailing": false, "word": 196665, "words": [65548, 49161, 2, 3, 7] },
-		{ "form": "linkedLeaf", "kind": 16, "at": 49171, "holder": 49161, "site": [3, 0], "start": 8, "spanEnd": 10, "leading": false, "trailing": false, "word": 196684, "words": [65552, 49161, 3, 8, 10] },
-		{ "form": "linkedLeaf", "kind": 17, "at": 49176, "holder": 49161, "site": [3, 1], "start": 13, "spanEnd": 13, "leading": false, "trailing": false, "word": 196704, "words": [65553, 49161, 35, 13, 13] },
-		{ "form": "linkedLeaf", "kind": 19, "at": 49181, "holder": 49161, "site": null, "start": 0, "spanEnd": 14, "leading": false, "trailing": true, "word": 196726, "words": [65555, 49161, 0, 0, 14] }
+	"packedSites": [
+		{ "holder": 1073741824, "site": null, "packed": 0 },
+		{ "holder": 1073741823, "site": [31, 262143], "packed": 8388607 }
 	],
-	"linkLimits": {
-		"read": [
-			{ "holder": 1073741824, "site": null, "start": 0, "spanEnd": 30, "words": [65548, 1073741824, 0, 0, 30] },
-			{ "holder": 1073741823, "site": [31, 262143], "start": 3, "spanEnd": 7, "words": [65548, 1073741823, 8388607, 3, 7] }
-		],
-		"refused": [
-			{ "why": "names no holder", "words": [65548, 0, 2, 3, 7] },
-			{ "why": "a holder past what a node's id holds", "words": [65548, 1073741824, 2, 3, 7] },
-			{ "why": "a site at word 0", "words": [65548, 16415, 32, 3, 7] },
-			{ "why": "an item past what a node's id holds", "words": [65548, 16415, 8388610, 3, 7] },
-			{ "why": "ending before it starts", "words": [65548, 16415, 2, 7, 3] }
-		]
-	},
 	"sides": [
 		{
 			"span": { "entry": 12, "start": 3, "endByte": 8 },

@@ -13,7 +13,6 @@ export interface RecordCodecConstants {
 	readonly TEXT_REF_WHOLE: number;
 	readonly TEXT_REF_EXTENDED: number;
 	readonly KIND_BITS: number;
-	readonly RECORD_FLAG_LINK: number;
 	readonly RECORD_FLAG_BITS: number;
 	readonly RECORD_RELEASED: number;
 	readonly LAYOUT_CODE_BITS: number;
@@ -26,7 +25,6 @@ export interface RecordCodecConstants {
 	readonly LAYOUT_GAP_NEWLINE: number;
 	readonly LAYOUT_GAP_BLANKLINE: number;
 	readonly LAYOUT_GAP_DOUBLE_BLANKLINE: number;
-	readonly LINK_RECORD_WORDS: number;
 	readonly RECORD_HEADER_WORDS: number;
 	readonly COUNT_OWNED: number;
 	readonly COUNT_SATURATED: number;
@@ -159,13 +157,10 @@ export interface CellFormat {
 	readonly textRef: TextRefFormat;
 	/** The bits a kind field takes, packed with its word's neighbours, in either arena. */
 	readonly kindBits: number;
-	/** The flag above a link record's kind field. */
-	readonly linkFlag: number;
 	/** The bits a record header's flags take above its kind field. */
 	readonly flagBits: number;
 	readonly released: number;
 	readonly layout: HeaderLayoutFormat;
-	readonly linkWords: number;
 	readonly headerWords: number;
 	readonly countOwned: number;
 	readonly countSaturated: number;
@@ -215,16 +210,7 @@ export type RecordCell =
 			readonly at: number;
 			readonly changed: { readonly leading: boolean; readonly trailing: boolean };
 	  }
-	| { readonly form: 'unit'; readonly kind: number }
-	| {
-			readonly form: 'linkedLeaf';
-			readonly kind: number;
-			readonly at: number;
-			readonly holder: number;
-			readonly site: CellSite | undefined;
-			readonly span: ByteSpan;
-			readonly changed: { readonly leading: boolean; readonly trailing: boolean };
-	  };
+	| { readonly form: 'unit'; readonly kind: number };
 
 /** A list slot's cell: the address of its run's first item and the items in it. */
 export interface RecordListCell {
@@ -238,7 +224,6 @@ const CODEC_KEYS = [
 	'TEXT_REF_WHOLE',
 	'TEXT_REF_EXTENDED',
 	'KIND_BITS',
-	'RECORD_FLAG_LINK',
 	'RECORD_FLAG_BITS',
 	'RECORD_RELEASED',
 	'LAYOUT_CODE_BITS',
@@ -251,7 +236,6 @@ const CODEC_KEYS = [
 	'LAYOUT_GAP_NEWLINE',
 	'LAYOUT_GAP_BLANKLINE',
 	'LAYOUT_GAP_DOUBLE_BLANKLINE',
-	'LINK_RECORD_WORDS',
 	'RECORD_HEADER_WORDS',
 	'COUNT_OWNED',
 	'COUNT_SATURATED',
@@ -334,7 +318,6 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		blankUnit: codec.CELL_BLANK_UNIT,
 		textRef: { lengthBits: codec.TEXT_REF_LENGTH_BITS, whole: codec.TEXT_REF_WHOLE, extended: codec.TEXT_REF_EXTENDED },
 		kindBits: codec.KIND_BITS,
-		linkFlag: codec.RECORD_FLAG_LINK,
 		flagBits: codec.RECORD_FLAG_BITS,
 		released: codec.RECORD_RELEASED,
 		layout: {
@@ -344,7 +327,6 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 			gapKinds: [codec.LAYOUT_GAP_NONE, codec.LAYOUT_GAP_TIGHT, codec.LAYOUT_GAP_SPACE, codec.LAYOUT_GAP_TAB, codec.LAYOUT_GAP_NEWLINE, codec.LAYOUT_GAP_BLANKLINE, codec.LAYOUT_GAP_DOUBLE_BLANKLINE],
 			none: codec.LAYOUT_GAP_NONE
 		},
-		linkWords: codec.LINK_RECORD_WORDS,
 		headerWords: codec.RECORD_HEADER_WORDS,
 		countOwned: codec.COUNT_OWNED,
 		countSaturated: codec.COUNT_SATURATED,
@@ -436,9 +418,9 @@ export function builtUnitCell(address: number, format: CellFormat): Extract<Reco
 }
 
 /**
- * The cell `word` names in `records`, a read's record's or a builder's: absent for 0; a unit for an address in chunk 0, the blank arm at the reserved offset; in a TextRef chunk, a leaf of its TextRef's kind, or captured text for the blank kind; in a word chunk, a record, or through a link record a read's node's record or, with none, the node itself.
+ * The cell `word` names in `records`, a read's record's or a builder's: absent for 0; a unit for an address in chunk 0, the blank arm at the reserved offset; in a TextRef chunk, a leaf of its TextRef's kind, or captured text for the blank kind; in a word chunk, a record.
  *
- * @throws For a word no writer writes: a unit or captured text marking changed edges, a record of the blank kind or with flags past a link's, and a cell naming a pool entry or no chunk.
+ * @throws For a word no writer writes: a unit or captured text marking changed edges, a record of the blank kind or whose header holds flags, and a cell naming a pool entry or no chunk.
  */
 export function decodeCell(records: RecordWords, word: number): RecordCell {
 	if (word === 0) return { form: 'absent' };
@@ -461,9 +443,8 @@ export function decodeCell(records: RecordWords, word: number): RecordCell {
 	if (header === undefined) throw new Error(`a cell ${word} names no record a writer wrote`);
 	const { kind, flags } = headerOf(header, format);
 	if (kind === BLANK_KIND_ID) throw new Error(`a cell ${word} names a record of the blank kind, which no writer writes`);
-	if (flags === 0) return { form: 'child', kind, at, changed };
-	if (flags !== format.linkFlag) throw new Error(`a record header holds flags ${flags}, which no writer writes`);
-	return decodeLinkedLeaf(records, at, kind, changed);
+	if (flags !== 0) throw new Error(`a record header holds flags ${flags}, which no writer writes`);
+	return { form: 'child', kind, at, changed };
 }
 
 /** The site of the cell that names its record's own node, as the side record at `at` in `words` holds it, read past the fields before it; `undefined` when no cell names it. */
@@ -497,25 +478,6 @@ export function packedSite(site: CellSite | undefined, format: NodeIdFormat): nu
 
 export function unpackedSite(site: number, format: NodeIdFormat): readonly [word: number, item: number] {
 	return [site & ((1 << format.wordBits) - 1), site >>> format.wordBits];
-}
-
-export function decodeLinkedLeaf(records: RecordWords, at: number, kind: number, changed: { readonly leading: boolean; readonly trailing: boolean }): RecordCell {
-	const { format } = records;
-	const start = wordOf(at, format);
-	const link = records.words(at, format.linkWords);
-	const holder = link[start + 1]!;
-	if (holder === 0) throw new Error(`the link record at ${at} names no holder`);
-	const packed = link[start + 2]!;
-	if (packed !== 0) {
-		const { holderBits, itemBits, wordBits } = format.nodeId;
-		if (holder >>> holderBits !== 0) throw new Error(`the link record at ${at} names ${holder}, a holder past what a node's id holds`);
-		if ((packed & ((1 << wordBits) - 1)) === 0) throw new Error(`the link record at ${at} names a site at word 0, its holder's header`);
-		if (packed >>> (wordBits + itemBits) !== 0) throw new Error(`the link record at ${at} names item ${packed >>> wordBits}, an item past what a node's id holds`);
-	}
-	const site = packed === 0 ? undefined : unpackedSite(packed, format.nodeId);
-	const span = { start: link[start + 3]!, end: link[start + 4]! };
-	if (span.start > span.end) throw new Error(`the link record at ${at} spans ${span.start} to ${span.end}, ending before it starts`);
-	return { form: 'linkedLeaf', kind, at, holder, site, span, changed };
 }
 
 /**
@@ -570,6 +532,32 @@ export interface SideRows {
 
 /** The rows the side record at `side` holds, `undefined` for none or a side record that holds no rows. */
 export function decodeSideRows(records: RecordWords, side: number): SideRows | undefined {
+	const head = sideRowsHead(records, side);
+	if (head === undefined) return undefined;
+	const { siteWords } = records.format.sideRows;
+	const { table, at } = head;
+	const sites = Array.from({ length: head.count }, (_, n) => [table[at + n * siteWords]!, table[at + n * siteWords + 1]!] as const);
+	return { next: head.next, leading: head.leading, trailing: head.trailing, inner: head.inner, sites };
+}
+
+/** The row the side record at `side` holds for the site whose key is `key` (`siteKey`), found by key among its sites, which it keeps in key order; `undefined` for none. */
+export function sideSiteRow(records: RecordWords, side: number, key: number): number | undefined {
+	const head = sideRowsHead(records, side);
+	if (head === undefined) return undefined;
+	const { siteWords } = records.format.sideRows;
+	const { table, at } = head;
+	let low = 0;
+	let high = head.count;
+	while (low < high) {
+		const middle = (low + high) >>> 1;
+		if (table[at + middle * siteWords]! < key) low = middle + 1;
+		else high = middle;
+	}
+	return low < head.count && table[at + low * siteWords] === key ? table[at + low * siteWords + 1] : undefined;
+}
+
+/** The fields of the side record of rows at `side` before its sites, and its `count` sites from word `at` of `table`; `undefined` for none or a side record that holds no rows. */
+function sideRowsHead(records: RecordWords, side: number): (Omit<SideRows, 'sites'> & { readonly count: number; readonly table: ArrayLike<number>; readonly at: number }) | undefined {
 	if (side === 0) return undefined;
 	const rows = records.format.sideRows;
 	const start = wordOf(side, records.format);
@@ -585,8 +573,7 @@ export function decodeSideRows(records: RecordWords, side: number): SideRows | u
 	const inner = field(rows.inner);
 	const count = field(rows.sites) ?? 0;
 	const table = count === 0 ? head : records.words(side, at - start + count * rows.siteWords);
-	const sites = Array.from({ length: count }, (_, n) => [table[at + n * rows.siteWords]!, table[at + n * rows.siteWords + 1]!] as const);
-	return { next, leading, trailing, inner, sites };
+	return { next, leading, trailing, inner, count, table, at };
 }
 
 /** The key of `side` of the unit or leaf at item `item` of the slot whose stamped word is `word`, as native's `RowFields::site_key` makes it; `undefined` for an inner side, which a site has none of. */
@@ -603,7 +590,7 @@ export function siteOfKey(key: number, format: CellFormat): { readonly word: num
 }
 
 export function sideUnderRows(records: RecordWords, side: number): number {
-	return decodeSideRows(records, side)?.next ?? side;
+	return sideRowsHead(records, side)?.next ?? side;
 }
 
 export function decodeSideDelimiter(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {

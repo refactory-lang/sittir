@@ -229,9 +229,6 @@ impl RecordKey {
                 Ok(Self { node: view.node(), at: Some(record), side_at, header: super::header_word(words), place })
             }
             Cell::Leaf { kind, .. } if claims(kind) => Ok(Self { node: None, at: None, side_at: Address::NONE, header: 0, place: super::built_leaf_place(at.site)? }),
-            Cell::ReadLeaf { kind, at: record, name, .. } if claims(kind) => {
-                Ok(Self { node: None, at: Some(record), side_at: Address::NONE, header: 0, place: super::linked_leaf_place(view, record, name, at.site)? })
-            }
             Cell::NamedLeaf { kind, id, .. } if claims(kind) => {
                 let place = super::leaf_place(view, id, at.site)?;
                 Ok(Self { node: view.node(), at: None, side_at: Address::NONE, header: 0, place })
@@ -261,7 +258,7 @@ impl RecordKey {
 /// fill at its site starts from; none for a unit or a parsed node.
 fn stored_edges<T>(prep: &RecordPrep<'_, T>, at: CellAt) -> Edges {
     let record = match at.cell {
-        Cell::Child { kind, .. } | Cell::ReadLeaf { kind, .. } => RecordKey::of(prep, at, |named| named == kind).ok(),
+        Cell::Child { kind, .. } => RecordKey::of(prep, at, |named| named == kind).ok(),
         _ => None,
     };
     record.and_then(|key| key.side(prep).ok()).and_then(|side| side.edges).unwrap_or_default()

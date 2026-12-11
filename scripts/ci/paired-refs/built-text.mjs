@@ -20,14 +20,14 @@
 // steps: getting the leaves (acquire), their first `$text` (first text) and
 // REREADS more (text again). The kinds: an unplaced literal (a leaf builder's
 // result), a placed built leaf (a rebuilt tree's leaf slot), a parsed leaf (a
-// read tree's leaf slot) and a linked leaf (the leaf slot of the record a
-// same-value edit of that slot made, which holds the read's leaf). A leaf slot
+// read tree's leaf slot) and an edited leaf (the leaf slot of the record a
+// same-value edit of that slot made, which places the read's leaf). A leaf slot
 // is an accessor of a kind that returned a leaf, and only a leaf, over the
 // trees `classify` was given; the split never calls one before its timed
 // acquire, and finds a tree's leaf slots through the records' other accessors.
-// The kinds a read gave, parsed and linked leaves, are also each asked for a
-// query facet ($query), which resolves the leaf by its coordinate, as a
-// query's where step does for every item it visits. Each kind's loops are
+// Parsed leaves are also each asked for a query facet ($query), which resolves
+// the leaf by its coordinate, as a query's where step does for every item it
+// visits. Each kind's loops are
 // compiled on their own (`kindLoops`), so a loop's call sites see that kind's
 // leaves alone; each kind's source ends in its name, as V8 compiles an
 // identical `new Function` source once and its functions share one feedback
@@ -233,7 +233,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     return { parsed: parsedSlots.size, built: builtSlots.size };
   }
 
-  const loops = Object.fromEntries(['literal', 'placed', 'parsed', 'linked'].map((kind) => [kind, kindLoops(kind)]));
+  const loops = Object.fromEntries(['literal', 'placed', 'parsed', 'edited'].map((kind) => [kind, kindLoops(kind)]));
   /** One kind's steps: `acquire` gets the values of the slots (an absent optional slot's is nothing), then the leaves' first text and REREADS more, and with `coordinates` a query facet of each, each timed; the values, and the row with the leaf count and the text length read. */
   function steps(loop, acquire, coordinates = false) {
     let start = performance.now();
@@ -256,7 +256,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     return { values, leaves, row: { acquireMs, firstMs, againMs, queryMs, count: leaves.length, length } };
   }
 
-  /** The leaf split over the read trees `roots`, whose leaf slots no read has called: their parsed leaves, the linked leaves of a same-value edit of each slot, then the placed leaves of their rebuilds and each one's text built again as a literal. */
+  /** The leaf split over the read trees `roots`, whose leaf slots no read has called: their parsed leaves, the leaves a same-value edit of each slot places, then the placed leaves of their rebuilds and each one's text built again as a literal. */
   function leafSplit(roots) {
     if (parsedSlots === undefined) throw new Error('built text: the leaf split runs only after classify');
     const parsedPairs = leafPairs(roots, parsedSlots);
@@ -269,10 +269,10 @@ export async function builtText(root, grammar, engine, nodeStorage) {
       try {
         edits.push([setter.call(node.$with, leaf), accessor]);
       } catch {
-        // a slot whose same-value edit is refused gives no linked leaf
+        // a slot whose same-value edit is refused gives no edited leaf
       }
     });
-    const linked = steps(loops.linked, () => loops.linked.acquire(edits), true);
+    const edited = steps(loops.edited, () => loops.edited.acquire(edits));
     release(edits.map(([edit]) => edit));
     const trees = roots.flatMap((node) => rebuilt(node, [])).map(({ built }) => built);
     const placedPairs = leafPairs(trees, builtSlots);
@@ -292,7 +292,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     const texts = sources.map(([, text]) => text);
     const literal = steps(loops.literal, () => loops.literal.build(builders, texts));
     release([...literal.leaves, ...trees]);
-    return { literal: literal.row, placed: placed.row, parsed: parsed.row, linked: linked.row };
+    return { literal: literal.row, placed: placed.row, parsed: parsed.row, edited: edited.row };
   }
 
   return { phase, check, classify, leafSplit, shallow: () => Object.fromEntries([...shallow].sort()) };

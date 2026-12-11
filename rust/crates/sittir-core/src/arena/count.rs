@@ -22,7 +22,7 @@
 
 use std::sync::Arc;
 
-use super::cell::{flag, header_of, parsed_cell_walk, record_cells, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
+use super::cell::{header_of, parsed_cell_walk, record_cells, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
 use super::memory::ChunkMem;
 use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, NewChunk, RecordShape, ARENA_RELEASED};
@@ -651,10 +651,6 @@ impl ArenaChunks {
             Held::Record(at) => {
                 let header = self.word(at)?;
                 match header_of(header) {
-                    (_, flag::LINK) => {
-                        let holder = self.word(at.offset(1).ok_or(malformed("link record", at.0))?)?;
-                        self.drop_cell(Address(holder), walk)?;
-                    }
                     (kind, 0) if self.parsed_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
                     (kind, 0) => self.release_record(at, kind, walk)?,
                     (_, flags) => return Err(malformed("record flags", flags)),
@@ -1126,17 +1122,6 @@ mod tests {
         assert_eq!(built.arena.allocated_bytes(), 0);
     }
 
-    #[test]
-    fn a_released_link_record_drops_its_count_of_its_holder_s_record() {
-        use crate::arena::{ParsedWriter, RecordSpace};
-        let mut built = Builder::new();
-        let holder = ParsedWriter::new(&mut built.arena).push(&[header(LEAF, 0), 0]).expect("a read's record");
-        built.arena.adopt(holder).expect("the link holds it");
-        let link = built.place(&[header(LEAF, flag::LINK), holder.0, crate::types::NodeId::leaf(holder.0, 2, 0).packed_site(), 0, 3], 1);
-        built.release(link, false).expect("released");
-        assert_eq!(built.arena.count_of(holder), Ok(1), "the read still holds it");
-    }
-
     fn slice(entry: Address, offset: u32) -> crate::arena::text_ref::TextRef {
         crate::arena::text_ref::TextRef::Slice { kind: LEAF, entry, offset, len: 1 }
     }
@@ -1257,7 +1242,7 @@ mod tests {
     }
 
     #[test]
-    fn a_retained_holder_keeps_its_reads_text_ref_chunk_after_the_roots_release() {
+    fn a_built_cell_holding_a_read_s_root_keeps_its_text_ref_chunk_after_the_root_s_release() {
         use crate::arena::{BuiltWriter, ParsedWriter, RecordSpace, SideRecord};
         let mut arena = ArenaChunks::new(shape);
         let source = arena.intern("alpha").expect("a source");
@@ -1268,10 +1253,10 @@ mod tests {
         writer.names_read();
         let root = writer.push(&[header(LEAF, 0), side.0]).expect("the root's record");
         writer.finish(source, Some(root)).expect("the read's end");
-        let link = BuiltWriter::new(&mut arena).link(LEAF, crate::types::NodeId::record(root.0), crate::types::Span { start: 0, end: 5 }).expect("a link retaining the root");
+        assert!(BuiltWriter::new(&mut arena).hold_read(root).expect("a held read"), "a built cell holds the root");
         arena.release(Held::Record(root), true).expect("the root's handle");
-        assert!(!arena.freed(written.chunk()), "the link retains the root, whose side record counts its read");
-        arena.release(Held::Record(link), false).expect("the link's release");
+        assert!(!arena.freed(written.chunk()), "the built cell retains the root, whose side record counts its read");
+        arena.release(Held::Record(root), false).expect("the built cell's release");
         assert!(arena.freed(written.chunk()) && arena.freed(source.chunk()), "the read was the only one counting the chunk");
     }
 

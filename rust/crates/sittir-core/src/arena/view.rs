@@ -142,13 +142,12 @@ impl<'a, T> RecordCtx<'a, T> {
         }
     }
 
-    /// The context of the source `node` lies in, which a link from this one
-    /// names.
+    /// The context of the source `node` lies in.
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of `node`.
-    pub fn linked(self, node: NodeId) -> Result<Self, ArenaError> {
+    pub fn of_source(self, node: NodeId) -> Result<Self, ArenaError> {
         Self::parsed(node, self.reads, self.sources, self.store, self.prepared)
     }
 
@@ -162,7 +161,7 @@ impl<'a, T> RecordCtx<'a, T> {
     /// record.
     pub fn child(self, at: Address) -> Result<Self, ArenaError> {
         if self.node.is_none() && self.arena.read_record(at) {
-            return self.linked(NodeId::record(at.0));
+            return self.of_source(NodeId::record(at.0));
         }
         Ok(self)
     }
@@ -258,14 +257,13 @@ impl<'a, T> RecordCtx<'a, T> {
     pub fn cell_text(self, cell: Cell) -> Result<&'a [u8], ArenaError> {
         match cell {
             Cell::Leaf { text, .. } | Cell::NamedLeaf { text, .. } | Cell::Text { text } => self.text(text),
-            Cell::ReadLeaf { name, span, .. } => self.linked(name)?.source_text(span),
             _ => Err(malformed("text cell", 0)),
         }
     }
 
     /// The parsed node `cell` names, whatever cell names it: a parsed leaf
-    /// or unit, a link to a node a read left, or a parsed record, with the
-    /// edges a child cell marks changed; `None` for a built value.
+    /// or unit, or a parsed record, with the edges a child cell marks
+    /// changed; `None` for a built value.
     ///
     /// # Errors
     ///
@@ -273,7 +271,6 @@ impl<'a, T> RecordCtx<'a, T> {
     pub fn cell_row(self, cell: Cell) -> Result<Option<ParsedRow>, ArenaError> {
         Ok(match cell {
             Cell::NamedLeaf { kind, id, .. } | Cell::NamedUnit { kind, id } => Some(ParsedRow { id, kind, changed: ChangedEdges::default() }),
-            Cell::ReadLeaf { kind, name, changed, .. } => Some(ParsedRow { id: name, kind, changed }),
             Cell::Child { kind, at, changed } => {
                 let Some(ctx) = self.parsed_child(at, kind)? else { return Ok(None) };
                 row_of(ctx, at)?.map(|id| ParsedRow { id, kind, changed })
@@ -562,26 +559,6 @@ pub fn leaf_place<T>(ctx: RecordCtx<'_, T>, id: NodeId, site: Option<Site<PrepPl
         Some(Site { holder: PrepPlace::Stored(holder), word, item }) if holder == Place::Node(id) => Ok(PrepPlace::Content(Site { holder, word, item })),
         _ => Ok(Place::Node(id).into()),
     }
-}
-
-/// The place of the linked leaf whose link record is `record`, naming the
-/// parsed node `leaf`, held at `site`: its holder's content when the holder
-/// was rebuilt from the node the leaf names, since an envelope and its
-/// content share one node and that node's sides are the envelope's; else its
-/// link record.
-///
-/// # Errors
-///
-/// What reading the holder's header and side record refuses.
-pub fn linked_leaf_place<T>(ctx: RecordCtx<'_, T>, record: Address, leaf: NodeId, site: Option<Site<PrepPlace>>) -> Result<PrepPlace, ArenaError> {
-    let own: PrepPlace = Place::record(record).into();
-    let Some(Site { holder: PrepPlace::Stored(holder), word, item }) = site else { return Ok(own) };
-    let Some(at) = holder.as_record() else { return Ok(own) };
-    let rebuilt_from = ctx.side(super::side_of(ctx.arena, at)?)?.sides.and_then(Sides::name);
-    Ok(match rebuilt_from {
-        Some(from) if ctx.sources.same_node(from, leaf) => PrepPlace::Content(Site { holder, word, item }),
-        _ => own,
-    })
 }
 
 /// The edges whose neighbour changed for a record a cell holds: the ones

@@ -93,6 +93,15 @@ describe.each(constructions)("a read leaf's sides through a placement (%s)", (st
 		name.$trivia.leading(comment(' late '));
 		expect([rendered(carried), rendered(read.$with.body(rs.build.block()))]).toEqual([shared ? 'fn /* late */ f() {}' : 'fn /* n */ f() {}', 'fn /* late */ f() {}']);
 	});
+
+	it('carries each leaf of a wide list its own sides, placed in another order', () => {
+		const count = 300;
+		const items = Array.from({ length: count }, (_, at) => `/* c${at} */ a${at}`);
+		const root = rs.parse(`const A: [u8; ${count}] = [${items.join(', ')}];\n`);
+		const elements = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<unknown> } }).value().elements()];
+		const reversed = rs.build.arrayExpressionList({ elements: elements.reverse() as never });
+		expect(rendered(reversed).match(/\bc\d+\b/g)).toEqual(items.map((_, at) => `c${count - 1 - at}`));
+	});
 });
 
 describe("a rebuild's carried unit sides once its parsed source is gone", () => {

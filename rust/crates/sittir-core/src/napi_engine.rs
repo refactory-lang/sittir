@@ -775,11 +775,8 @@ macro_rules! napi_engine {
             /// the same in every grammar (`KindId::BITS`).
             #[::napi_derive::napi]
             pub const KIND_BITS: u32 = $crate::types::KindId::BITS;
-            /// The flag above a link record's kind field (`arena::cell::flag`).
-            #[::napi_derive::napi]
-            pub const RECORD_FLAG_LINK: u32 = $crate::arena::cell::flag::LINK;
-            /// The bits a record header's flags take above its kind field;
-            /// its layout codes lie above them (`arena::cell::flag::BITS`).
+            /// The bits above a record header's kind field that no writer
+            /// sets; its layout codes lie above them (`arena::cell::flag::BITS`).
             #[::napi_derive::napi]
             pub const RECORD_FLAG_BITS: u32 = $crate::arena::cell::flag::BITS;
             /// The bit a record header holds once the record is released
@@ -812,9 +809,6 @@ macro_rules! napi_engine {
             pub const LAYOUT_GAP_BLANKLINE: u32 = $crate::napi_engine::gap_kind_word::<$grammar>($crate::layout_kinds::LayoutKinds::BLANKLINE);
             #[::napi_derive::napi]
             pub const LAYOUT_GAP_DOUBLE_BLANKLINE: u32 = $crate::napi_engine::gap_kind_word::<$grammar>($crate::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE);
-            /// The words of a link record (`arena::cell::LINK_WORDS`).
-            #[::napi_derive::napi]
-            pub const LINK_RECORD_WORDS: u32 = $crate::arena::cell::LINK_WORDS;
             /// The words of a record header (`record::HEADER_WORDS`), the
             /// least an embedded record takes.
             #[::napi_derive::napi]

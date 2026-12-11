@@ -45,10 +45,6 @@ pub struct RecordSink<'a, T> {
     /// Whether a record's cells are being written, so a record written now
     /// is a child, whose changed edges are its holder's cell's.
     nested: bool,
-    /// Whether the cell being written is an item of a list past the items a
-    /// node's name gives (`NodeId::SITE_ITEMS`), where a leaf has no site
-    /// for its holder to keep its sides at (`write_list`).
-    past_names: bool,
     /// The sides of the leaf whose cell was written last, which its holder
     /// keeps at the leaf's site (`keep_leaf_site`).
     leaf: Option<LeafSides<T>>,
@@ -63,7 +59,7 @@ enum LeafSides<T> {
     /// (`RecordSink::kept`).
     Written(NodeTrivia<T>),
     /// A read's leaf's sides, as the store keeps them (`kept_sides`),
-    /// copied to the site (`write_copied_in`).
+    /// held once more for the site (`keep_sides`).
     Copied(Vec<(TriviaSide, Vec<CompactEntry>)>),
 }
 
@@ -73,7 +69,7 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
     where
         T: WriteCell<T>,
     {
-        Self { writer: BuiltWriter::new(chunks), store, link, trivia: <T as WriteCell<T>>::write_cell, nested: false, past_names: false, leaf: None, leaves: Vec::new() }
+        Self { writer: BuiltWriter::new(chunks), store, link, trivia: <T as WriteCell<T>>::write_cell, nested: false, leaf: None, leaves: Vec::new() }
     }
 
     /// `entries` as the engine's store keeps them (`CompactEntry`): a built
@@ -125,33 +121,40 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
     /// Moves a built record's trivia, its units' and its leaves' into the
     /// store, at the record's place and at each unit's and leaf's site, by
     /// the slot's stamped word, each side kept as the store keeps it
-    /// (`kept`), a read's leaf's copied there (`write_copied_in`).
+    /// (`kept`), a read's leaf's held once more, and the record's rows
+    /// written once (`write_kept_sides_in`).
     fn keep_sides(&mut self, at: Address, trivia: Option<&NodeTrivia<T>>, units: &[(u32, &UnitSides<T>)], leaves: Vec<(u32, ItemIndex, LeafSides<T>)>) -> Result<(), ArenaError> {
+        let mut sides = Vec::new();
         if let Some(trivia) = trivia {
-            self.keep(Place::record(at), trivia)?;
+            self.kept_sides(Place::record(at), trivia, &mut sides)?;
         }
         for &(word, unit) in units {
-            self.keep(Place::site(Site { holder: at, word, item: unit.item }), &unit.trivia)?;
+            self.kept_sides(Place::site(Site { holder: at, word, item: unit.item }), &unit.trivia, &mut sides)?;
         }
-        for (word, item, sides) in leaves {
+        for (word, item, leaf) in leaves {
             let place = Place::site(Site { holder: at, word, item });
-            match sides {
-                LeafSides::Written(trivia) => self.keep(place, &trivia)?,
-                LeafSides::Copied(sides) => {
-                    for (side, kept) in sides {
-                        self.store.write_copied_in(self.writer.chunks_mut(), place, side, kept)?;
+            match leaf {
+                LeafSides::Written(trivia) => self.kept_sides(place, &trivia, &mut sides)?,
+                LeafSides::Copied(copied) => {
+                    for (side, kept) in copied {
+                        TriviaStore::<T>::hold_kept_in(self.writer.chunks_mut(), &kept)?;
+                        sides.push((place, side, kept));
                     }
                 }
             }
         }
-        Ok(())
+        if sides.is_empty() {
+            return Ok(());
+        }
+        self.store.write_kept_sides_in(self.writer.chunks_mut(), at, sides)
     }
 
-    fn keep(&mut self, place: Place, trivia: &NodeTrivia<T>) -> Result<(), ArenaError> {
+    /// Each side `trivia` gives the node at `place`, kept as the store
+    /// keeps it (`kept`), added to `sides`.
+    fn kept_sides(&mut self, place: Place, trivia: &NodeTrivia<T>, sides: &mut Vec<(Place, TriviaSide, Vec<CompactEntry>)>) -> Result<(), ArenaError> {
         for (side, entries) in [(TriviaSide::Leading, &trivia.leading), (TriviaSide::Trailing, &trivia.trailing), (TriviaSide::Inner, &trivia.inner)] {
             if let Some(entries) = entries {
-                let kept = self.kept(entries)?;
-                self.store.write_kept_in(self.writer.chunks_mut(), place, side, kept)?;
+                sides.push((place, side, self.kept(entries)?));
             }
         }
         Ok(())
@@ -222,67 +225,71 @@ impl<T: Clone + HeapBytes> WriteCell<T> for TriviaText {
 
 /// The cell of an untouched node a coordinate names, with the edges whose
 /// neighbour the holder changed: its record itself when a read left it in
-/// the arena the sink writes; for a node with no record of its own that the
-/// coordinate names past the call, its leaf's `TextRef`, its sides copied
-/// to its site in its holder (`leaf_text_ref`), else a link record naming
-/// it.
+/// the arena the sink writes, of its record's kind; else, for a node with no
+/// record of its own that the coordinate names past the call, the `TextRef`
+/// of its cell, its sides copied to its site in its holder (`read_text_ref`).
 ///
 /// # Errors
 ///
-/// `ArenaError::Unwritable` for a coordinate with no stamped kind or naming
-/// a parsed leaf, which only a builder links; else what the link refuses.
+/// `ArenaError::Unwritable` for a coordinate with no stamped kind, one
+/// naming a node of a tree, and a parsed leaf the link resolves, which only
+/// a builder places; else what `read_text_ref` refuses.
 pub fn coordinate_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, coord: &NodeCoordinate) -> Result<CellWord, ArenaError> {
     let kind = coord.kind.ok_or(ArenaError::Unwritable("a coordinate with no stamped kind"))?;
     let changed = coord.changed();
-    match coord.name() {
-        Some(name) if name.site().is_some() => {
-            let cell = match leaf_text_ref(sink, kind, name, coord.span)? {
-                Some(text) => text,
-                None => sink.writer.link(kind, name, coord.span)?,
-            };
-            return CellWord::of(cell, changed);
+    if let Some(name) = coord.name() {
+        let holder = Address(name.address());
+        let read = super::ArenaRead::read_entry(sink.writer.chunks_mut(), holder);
+        if read && (name.site().is_some() || super::ArenaRead::header_kind(sink.writer.chunks_mut(), holder)? != kind) {
+            return CellWord::of(read_text_ref(sink, kind, name, coord.span)?, changed);
         }
-        Some(name) if sink.writer.hold_read(Address(name.address()))? => return CellWord::of(Address(name.address()), changed),
-        _ => {}
+        if sink.writer.hold_read(holder)? {
+            return CellWord::of(holder, changed);
+        }
+        if name.site().is_some() {
+            return Err(ArenaError::Unwritable("a site of a record no read left"));
+        }
     }
     match (sink.link)(coord)? {
         Linked::Record(record) if sink.writer.hold_read(record)? => CellWord::of(record, changed),
         Linked::Record(_) => Err(ArenaError::Unwritable("a node of a tree in a built record: a built record names only nodes whose records outlive their tree")),
-        Linked::Leaf(_) => Err(ArenaError::Unwritable("a parsed leaf in a built record, which a link record names and only a builder writes")),
+        Linked::Leaf(_) => Err(ArenaError::Unwritable("a parsed leaf in a built record, which only a builder places")),
     }
 }
 
-/// The `TextRef` the cell at the site `name` names in the record a read
-/// left, held once more for the built cell that names it in place of a
-/// link, the sides its leaf holds kept for its holder to copy to its site
-/// (`keep_leaf_site`): a `TextRef` of `kind`, at a site that is not the
-/// record's own node's, placed where a node's name gives its item; `None`
-/// otherwise, a holder no read left among them.
+/// The `TextRef` of the leaf `name` names in the record a read left, held
+/// once more for the built cell that names it: the leaf at `name`'s site,
+/// or, for a name with none, the record's own node at the site its side
+/// record gives it; of `kind`, the `TextRef` of the holder's cell, or one of
+/// `kind` over the same text when the cell's is another. The sides the leaf
+/// holds, its record's own for its record's own node, are kept for its
+/// holder to copy to its site (`keep_leaf_site`).
 ///
 /// # Errors
 ///
-/// What reading the holder's cell, its side record or the leaf's sides
-/// refuses, and, under `read-debug-checks`, `ArenaError::Unwritable` for a
-/// `span` the holder's cell does not give, as a link refuses one.
-fn leaf_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: crate::types::NodeId, span: crate::types::Span) -> Result<Option<Address>, ArenaError> {
+/// `ArenaError::Unwritable` for a name with no site whose record names no
+/// own node at one, and for a site whose cell names no `TextRef`; under
+/// `read-debug-checks`, for a `span` the holder's cell does not give; else
+/// what reading the holder's cell, its side record or the leaf's sides, or
+/// writing a `TextRef`, refuses.
+fn read_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: crate::types::NodeId, span: crate::types::Span) -> Result<Address, ArenaError> {
     let chunks: &ArenaChunks = sink.writer.chunks_mut();
     let holder = Address(name.address());
-    if sink.past_names || !super::ArenaRead::read_entry(chunks, holder) {
-        return Ok(None);
-    }
-    let Some(text) = super::cell::site_text_ref(chunks, name)? else { return Ok(None) };
-    let own = super::side::SideFacts::at_site_at(chunks, super::borrowed::side_of(chunks, holder)?)?;
+    let own = super::side::SideFacts::at_site_at(chunks, super::borrowed::side_of(chunks, holder)?)?.map(|site| [site.word, site.item]);
+    let [word, item] = name.site().or(own).ok_or(ArenaError::Unwritable("a read's record named at a kind not its own, which names no own node at a site"))?;
+    let site = crate::types::NodeId::leaf(holder.0, word, item);
+    let text = super::cell::site_text_ref(chunks, site)?.ok_or(ArenaError::Unwritable("a read's node at a site whose cell names no text"))?;
     let held = super::ArenaRead::text_ref_at(chunks, text)?;
-    if held.kind() != kind || own.is_some_and(|site| name.site() == Some([site.word, site.item])) {
-        return Ok(None);
-    }
     if crate::read::DEBUG_READ_CHECKS && super::cell::text_span(held) != Some(span) {
         return Err(ArenaError::Unwritable("a placed leaf whose span is not its holder's cell's"));
     }
-    let copied = sink.store.kept_sides(Place::Node(name), chunks)?;
-    sink.writer.chunks_mut().hold_text(text)?;
+    let place = if own == Some([word, item]) { Place::record(holder) } else { Place::Node(site) };
+    let copied = sink.store.kept_sides(place, chunks)?;
+    let chunks = sink.writer.chunks_mut();
+    let text = if held.kind() == kind { text } else { chunks.write_text_ref(&held.with_kind(kind))? };
+    chunks.hold_text(text)?;
     sink.leaf = (!copied.is_empty()).then_some(LeafSides::Copied(copied));
-    Ok(Some(text))
+    Ok(text)
 }
 
 /// Whether a built leaf's layout holds nothing its cell and its site cannot
@@ -359,12 +366,10 @@ pub fn write_record<T: Clone + HeapBytes>(
     let mut record = vec![0; words as usize];
     record[0] = super::header(kind, 0);
     let nested = std::mem::replace(&mut sink.nested, true);
-    let past_names = std::mem::replace(&mut sink.past_names, false);
     let outer_leaves = std::mem::take(&mut sink.leaves);
     let written = cells(sink, &mut record, &mut side);
     let leaves = std::mem::replace(&mut sink.leaves, outer_leaves);
     sink.nested = nested;
-    sink.past_names = past_names;
     written?;
     let leaves = leaves
         .into_iter()
@@ -391,29 +396,23 @@ pub fn write_slot<T: Clone + HeapBytes, C: WriteCell<T>>(sink: &mut RecordSink<'
 }
 
 /// Writes the list slot `slot`'s items as a run of one-word cells, after the
-/// entries they need, and answers the list's cell (`keep_leaf_site`). A
-/// read's leaf past the items a node's name gives is named by a link
-/// (`leaf_text_ref`).
+/// entries they need, and answers the list's cell (`keep_leaf_site`).
 ///
 /// # Errors
 ///
-/// `ArenaError::LeafItemPastNames` for a built leaf past the items a node's
-/// name gives; else what an item's `write_cell` or the arena refuses.
+/// `ArenaError::LeafItemPastNames` for a leaf, built or a read's, past the
+/// items a node's name gives, where it has no site; else what an item's
+/// `write_cell` or the arena refuses.
 pub fn write_list<'i, T: Clone + HeapBytes, C: WriteCell<T> + 'i>(sink: &mut RecordSink<'_, T>, items: impl IntoIterator<Item = &'i C>, slot: &str) -> Result<CellWord, ArenaError> {
-    let past_names = sink.past_names;
     let cells = items
         .into_iter()
         .enumerate()
         .map(|(item, value)| {
-            let item = ItemIndex(u32::try_from(item).map_err(|_| ArenaError::Full)?);
-            sink.past_names = item.0 >= crate::types::NodeId::SITE_ITEMS;
             let cell = value.write_cell(sink)?;
-            keep_leaf_site(sink, slot, item);
+            keep_leaf_site(sink, slot, ItemIndex(u32::try_from(item).map_err(|_| ArenaError::Full)?));
             Ok(cell.0)
         })
-        .collect::<Result<Vec<_>, ArenaError>>();
-    sink.past_names = past_names;
-    let cells = cells?;
+        .collect::<Result<Vec<_>, ArenaError>>()?;
     for (item, &cell) in (crate::types::NodeId::SITE_ITEMS..).zip(cells.get(crate::types::NodeId::SITE_ITEMS as usize..).unwrap_or_default()) {
         if matches!(Cell::decode(CellWord(cell), &sink.writer)?, Cell::Leaf { .. }) {
             return Err(ArenaError::LeafItemPastNames { item });
@@ -814,14 +813,60 @@ mod tests {
     }
 
     #[test]
-    fn a_read_s_leaf_past_the_items_a_node_name_gives_is_named_by_a_link() {
+    fn a_read_s_leaf_past_the_items_a_node_name_gives_is_refused() {
         let (mut chunks, store) = (chunks(), TriviaStore::<TriviaText>::new());
         let limit = crate::types::NodeId::SITE_ITEMS;
         let name = read_pair(&mut chunks);
-        let items: Vec<SlotValue<Name>> = (0..=limit).map(|_| SlotValue::Coord(at(7, 8).named(Some(name)))).collect();
-        let list = write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &items, "_items").expect("a read's leaf past the names is linked");
-        let last: Vec<Cell> = ListCell::of_word(list, &chunks).expect("a list").cells(&chunks).expect("its run").skip(limit as usize - 1).map(|cell| decode(&chunks, cell)).collect();
-        assert!(matches!(last[..], [Cell::Leaf { kind: NAME, .. }, Cell::ReadLeaf { kind: NAME, .. }]), "{last:?}");
+        let mut items: Vec<SlotValue<Name>> = (0..limit).map(|_| SlotValue::Coord(at(7, 8).named(Some(name)))).collect();
+        assert!(write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &items, "_items").is_ok(), "its last item is named");
+        items.push(SlotValue::Coord(at(7, 8).named(Some(name))));
+        assert_eq!(write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &items, "_items"), Err(ArenaError::LeafItemPastNames { item: limit }));
+    }
+
+    #[test]
+    fn a_read_s_leaf_placed_at_another_kind_is_a_text_ref_of_that_kind_over_its_slice() {
+        const OTHER: KindId = KindId(9);
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
+        let name = read_pair(&mut chunks);
+        let retyped = NodeCoordinate { kind: Some(OTHER), ..at(7, 8) }.named(Some(name));
+        let cell = pair(None, SlotValue::Coord(retyped), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).expect("written");
+        let (_, _, _, left, _) = pair_record(&chunks, cell);
+        let Cell::Leaf { kind: OTHER, text, .. } = left else { panic!("a leaf of the placed kind, not {left:?}") };
+        let own = crate::arena::cell::site_text_ref(&chunks, name).expect("the read's cell").expect("a leaf's TextRef");
+        let (placed, read) = (chunks.text_ref_at(text).expect("its TextRef"), chunks.text_ref_at(own).expect("the read's TextRef"));
+        assert_eq!(placed, read.with_kind(OTHER), "the same slice of the same entry");
+    }
+
+    /// A read's record of `PAIR` whose own node is the leaf of `NAME` its
+    /// cell at word 3 names, over bytes 70 to 73 of its source, whose
+    /// leading side holds `// own`; answers the record.
+    fn read_own_leaf(chunks: &mut ArenaChunks, store: &TriviaStore<TriviaText>) -> Address {
+        use crate::arena::RecordSpace;
+        let source = chunks.intern(&format!("{}abc{}", " ".repeat(70), " ".repeat(17))).expect("a source");
+        let mut read = crate::arena::ParsedWriter::new(chunks);
+        read.open_read(source, true).expect("a read");
+        let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
+        let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 70, end: 73 }).expect("its span")), at_site: Some(crate::arena::site::CellSite { word: 3, item: 0 }), ..SideRecord::default() }
+            .write(&mut |words| read.push(words))
+            .expect("a side record");
+        let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;
+        let holder = read.push(&[crate::arena::header(PAIR, 0), side.0, 0, cell]).expect("a read's record");
+        let kept = RecordSink::built(read.chunks_mut(), store, &mut unlinked).kept(&[entry("// own")]).expect("kept");
+        store.write_read_sides(&mut read, vec![(crate::arena::NodeSite::Record(holder), TriviaSide::Leading, kept)]).expect("its own side");
+        holder
+    }
+
+    #[test]
+    fn a_record_s_own_leaf_named_by_the_record_at_its_kind_is_its_text_ref_with_the_record_s_sides() {
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
+        let holder = read_own_leaf(&mut chunks, &store);
+        let own = NodeCoordinate { kind: Some(NAME), ..at(7, 8) }.named(Some(crate::types::NodeId::record(holder.0)));
+        let cell = pair(None, SlotValue::Coord(own), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).expect("written");
+        let (_, _, _, left, _) = pair_record(&chunks, cell);
+        let content = crate::arena::cell::site_text_ref(&chunks, crate::types::NodeId::leaf(holder.0, 3, 0)).expect("the read's cell").expect("a leaf's TextRef");
+        assert!(matches!(left, Cell::Leaf { kind: NAME, text, .. } if text == content), "{left:?}");
+        let Cell::Child { at: built, .. } = decode(&chunks, cell) else { panic!("a record") };
+        assert_eq!(store.side(Place::site(Site { holder: built, word: 3, item: ItemIndex(0) }), TriviaSide::Leading, &chunks).expect("read"), Some(vec![entry("// own")]));
     }
 
     #[test]

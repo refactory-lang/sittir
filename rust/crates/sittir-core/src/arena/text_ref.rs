@@ -43,6 +43,16 @@ impl TextRef {
         }
     }
 
+    /// This `TextRef`'s text as a `TextRef` of `kind`: the same entry, and
+    /// the same span of it for a slice.
+    #[must_use]
+    pub const fn with_kind(self, kind: KindId) -> TextRef {
+        match self {
+            TextRef::Whole { entry, .. } => TextRef::Whole { kind, entry },
+            TextRef::Slice { entry, offset, len, .. } => TextRef::Slice { kind, entry, offset, len },
+        }
+    }
+
     /// The pool entry this `TextRef` names.
     #[must_use]
     pub const fn entry(&self) -> Address {
