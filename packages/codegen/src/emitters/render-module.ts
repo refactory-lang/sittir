@@ -71,22 +71,14 @@ import {
 	type NodeProjection
 } from './node-projection.ts';
 import { listViewOwners, wrappedItemLists } from './factories.ts';
-import { interiorOf } from './interior.ts';
+import { interiorOf } from '../compiler/model/interior.ts';
 import { ENVELOPE_PINS, assertEnvelopeExtrasPinned, type EnvelopeClaims, type EnvelopePin } from './envelope-claims.ts';
 import { boxedPayloadsOf, nodeSizesOf, PAYLOAD_CEILING_BYTES } from './boxed-payloads.ts';
 import { getNodeProjection } from './node-projection-cache.ts';
 import { RECORD_HEADER_WORDS, STORED, recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { acceptedNodeKinds } from './node-common.ts';
-import {
-	slotLiteralValues,
-	isSlotBearingCompound,
-	classifyPrimitiveField,
-	fieldTypeComponents,
-	kindEnumAltIdPairs,
-	isTextLeaf,
-	listDelimitersOf,
-	type ListDelimiters
-} from './shared.ts';
+import { classifyPrimitiveField, fieldTypeComponents, kindEnumAltIdPairs, listDelimitersOf, type ListDelimiters } from './shared.ts';
+import { slotLiteralValues, isSlotBearingCompound, isTextLeaf } from '../compiler/model/shared.ts';
 import type { EmittedTemplates } from './templates.ts';
 import {
 	boundaryTableOf,
@@ -99,13 +91,8 @@ import {
 	type BoundaryTemplate
 } from './boundary-arms.ts';
 import { queryRoutesOf } from './client-utils.ts';
-import {
-	collectKindEntries,
-	findKindEntry,
-	findKindEntryForLiteral,
-	hasCatalogEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+import { findKindEntryForLiteral } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { distinctNamer, pascalCase } from '../compiler/model/casing.ts';
 import {
 	carriesPerNodeValue,

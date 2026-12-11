@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { explainFiles, pinnedTypeEscapes } from '../pinned-types.ts';
 
-function project(admitted = 'export type Table = { readonly paths: number };\n'): { readonly checkout: string; readonly sibling: string; readonly pinned: string } {
+function project(admitted = 'export type Table = { readonly paths: number };\n', pinnedSource = 'export declare const pinned: number;\n'): { readonly checkout: string; readonly sibling: string; readonly pinned: string } {
 	const top = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pinned-types-')));
 	const checkout = join(top, 'checkout');
 	const sibling = join(top, 'sibling');
@@ -14,7 +14,7 @@ function project(admitted = 'export type Table = { readonly paths: number };\n')
 		writeFileSync(path, text);
 	};
 	file(join(pinned, 'packages', 'pinned', 'package.json'), JSON.stringify({ name: '@sittir/pinned' }));
-	file(join(pinned, 'packages', 'pinned', 'index.d.ts'), 'export declare const pinned: number;\n');
+	file(join(pinned, 'packages', 'pinned', 'index.d.ts'), pinnedSource);
 	file(join(sibling, 'packages', 'common', 'package.json'), JSON.stringify({ name: '@sittir/common', types: './index.d.ts' }));
 	file(join(sibling, 'packages', 'common', 'index.d.ts'), 'export declare const common: number;\n');
 	mkdirSync(join(sibling, 'node_modules', '@sittir'), { recursive: true });
@@ -106,6 +106,16 @@ describe('the pinned build\'s type boundary', () => {
 		const files = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned }).map(({ file }) => file);
 		expect(files.filter((file) => file.startsWith(join(checkout, 'packages', 'model')))).toEqual([]);
 		expect(files).toContain(join(checkout, 'packages', 'live', 'index.d.ts'));
+	});
+
+	it('treats a workspace model file a pinned file imports as an escape', () => {
+		const { checkout, pinned } = project(undefined, "import type { body } from '@sittir/model/render-body';\nexport declare const pinned: typeof body;\n");
+		mkdirSync(join(pinned, 'node_modules', '@sittir'), { recursive: true });
+		symlinkSync(join(checkout, 'packages', 'model'), join(pinned, 'node_modules', '@sittir', 'model'));
+		const cwd = process.cwd();
+		const escapes = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned });
+		const model = escapes.find(({ file }) => file === join(checkout, 'packages', 'model', 'src', 'render-body.ts'));
+		expect(model?.reason).toMatch(/from file .*pinned/);
 	});
 
 	it('admits the workspace build table declarations the emitter reads, by a relative import', () => {

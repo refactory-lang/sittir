@@ -80,7 +80,7 @@ Imports the pinned build's packages (`PinnedBuild`) from the bootstrap directory
 
 ### `packages/codegen/src/bootstrap/pinned-types.ts::MODEL_PACKAGE`
 
-The one `@sittir` package codegen reads from the workspace while it reads the others from the pinned build. The pinned build's declarations leave it out, and its files are admitted when an import of its specifier, or a relative import, brought them into the program.
+The one `@sittir` package codegen reads from the workspace while it reads the others from the pinned build. The pinned build's declarations leave it out, and its files are admitted when an import of its specifier, or a relative import, brought them into the program. A model file a file inside the pin imports is not admitted: the program names the workspace copy as the target of that import (a pinned copy at the same version redirected to it), so the pinned common would read the workspace model, not its own.
 
 ### `packages/codegen/src/bootstrap/pinned-types.ts::PINNED_TYPES_TSCONFIG`
 

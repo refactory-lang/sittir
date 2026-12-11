@@ -14,7 +14,7 @@ import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { layoutNodes, makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { fieldTypeComponents, kindEnumSpelledEntries, kindEnumTextEntries } from '../shared.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { classifyValueStorage, enumArmsOf, resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 
 const kindEntries = [

@@ -1,4 +1,4 @@
-import type { FactorySlotMeta } from './factory-map.ts';
+import type { FactorySlotMeta } from '../compiler/model/factory-map.ts';
 import { storageCollapsesMultiplicity, type DelimiterFacetRole } from '../compiler/model/node-map.ts';
 
 export interface WrittenValue {

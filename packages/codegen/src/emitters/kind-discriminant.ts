@@ -1,52 +1,13 @@
 import type { KindParserMetadata, NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry, orderKindEntries } from '../dsl/symbol-table.ts';
-import { kindIdText, isFoldedCopy, isNamelessCopy } from '../compiler/model/node-map.ts';
-import { kindTypeName } from '../compiler/model/casing.ts';
+import { findEntryForLiteralText, findOwnKindEntry } from '../dsl/symbol-table.ts';
+import { kindIdText } from '../compiler/model/node-map.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
-
-export interface KindEnumEntry extends GeneratedKindEntry {
-	readonly member: string;
-	readonly nameless?: true;
-}
-
-export function kindIdMemberName(nodeMap: NodeMap, kind: string): string {
-	const typeName = nodeMap.nodes.get(kind)?.typeName;
-	if (typeName) return typeName;
-	const prefix = kind.match(/^_+/)?.[0] ?? '';
-	return `${prefix}${kindTypeName(kind)}`;
-}
+import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 
 export function collectCatalogKinds(generatedIdTables: GeneratedIdTables): readonly string[] {
 	return [...toIdMap(generatedIdTables.kindIds).keys()];
-}
-
-export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: GeneratedIdTables): KindEnumEntry[] {
-	const rows = collectGeneratedKindEntries(generatedIdTables);
-	const entries: KindEnumEntry[] = [];
-	const seenMembers = new Map<string, string>();
-	for (const catalogRow of rows) {
-		const fold = nodeMap.nodes.get(catalogRow.kind)?.foldedInto;
-		const row = fold !== undefined && fold.kindId === catalogRow.id ? { ...catalogRow, kind: fold.kind, symbolName: fold.kind, foldedKinds: (fold.foldedKinds ?? []).map((kind) => kind.kind) } : catalogRow;
-		const modelKind = modelKindOfEntry(row, rows);
-		const member = kindIdMemberName(nodeMap, modelKind);
-		const existing = seenMembers.get(member);
-		if (existing !== undefined && existing !== row.kind) {
-			throw new Error(`TSKindId: kinds '${existing}' and '${row.kind}' both name member '${member}'`);
-		}
-		seenMembers.set(member, row.kind);
-		entries.push(isUncarriedCopyEntry(row, nodeMap) || (row.copy === true && isNamelessCopy(nodeMap.nodes.get(modelKind))) ? { ...row, member, nameless: true } : { ...row, member });
-	}
-	return orderKindEntries(entries);
-}
-
-export function isHiddenCopyEntry(entry: GeneratedKindEntry): boolean {
-	return entry.copy === true && entry.hidden === true;
-}
-
-export function isUncarriedCopyEntry(entry: GeneratedKindEntry, nodeMap: NodeMap): boolean {
-	return isHiddenCopyEntry(entry) || isFoldedCopy(nodeMap.nodes.get(entry.kind));
 }
 
 export function kindIdRef(entry: KindEnumEntry): string {
@@ -57,10 +18,6 @@ export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly
 	const found = kindEntries.find((candidate) => candidate.id === entry.id && (candidate.kind === entry.kind || candidate.foldedKinds?.includes(entry.kind) === true));
 	if (found === undefined) throw new Error(`TSKindId: the catalog row '${entry.kind}' (${entry.id}) has no member`);
 	return found;
-}
-
-export function findKindEntry(kindEntries: readonly KindEnumEntry[], kind: string): KindEnumEntry | undefined {
-	return findEntryForKindName(kindEntries, kind);
 }
 
 export function errorKindEntry(kindEntries: readonly KindEnumEntry[], where: string): KindEnumEntry {
@@ -74,10 +31,6 @@ export function findKindEntryForLiteral(
 	literalText: string
 ): KindEnumEntry | undefined {
 	return findEntryForLiteralText(kindEntries, literalText);
-}
-
-export function hasCatalogEntry(kindEntries: readonly KindEnumEntry[], kind: string): boolean {
-	return findKindEntry(kindEntries, kind) !== undefined;
 }
 
 export function hasKindId(kind: string, kindEntries: readonly KindEnumEntry[]): boolean {

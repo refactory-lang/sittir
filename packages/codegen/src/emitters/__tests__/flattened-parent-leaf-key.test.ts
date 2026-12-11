@@ -5,7 +5,7 @@ import { AssembledPattern, AssembledSupertype } from '../../compiler/model/node-
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { SupertypeRule } from '../../types/rule.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { flattenedVariantParents } from '../surface/ir-surface.ts';
+import { flattenedVariantParents } from '../../compiler/model/ir-surface.ts';
 
 function leaf(kind: string, kindEntries: readonly GeneratedKindEntry[]): AssembledPattern {
 	const node = new AssembledPattern(kind, { type: PATTERN, value: '[a-z]+' }, { kindEntries });

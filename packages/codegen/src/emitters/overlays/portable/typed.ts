@@ -7,9 +7,10 @@ import { PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS } from '../../../grammars.ts';
 import { capturedKinds, concreteKinds, exceptOf, guaranteedBy, modelNode, portableClaims, readsList, spelledMemberText, type ContainerUnwrap, type GrammarInput, type GrammarRoutes, type Guaranteed, type SlotRoute, type ReadEntry, type SlotStep } from '../../../bindings/routes.ts';
 import type { PortableBuildTable, PortableCondition } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
-import { wrapperChainFor } from '../../surface/wrapper-chain.ts';
+import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { storageKeyOf, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
-import { hasCatalogEntry, kindDiscriminantExpr, kindIdMemberName, type KindEnumEntry } from '../../kind-discriminant.ts';
+import { kindDiscriminantExpr } from '../../kind-discriminant.ts';
+import { hasCatalogEntry, kindIdMemberName, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { exactReadsOf, exactSlotsOf, refinedBy, type ExactReads, type ExactSet, type ExactSlots, type ValueRead } from './exact.ts';
 import { emitGrammarMap, grammarMapName, mapNeverOf, unmappedKindsBlock, unmappedName, type MapDecided, type MapTails, type UnformedTest } from './grammar-map.ts';
 

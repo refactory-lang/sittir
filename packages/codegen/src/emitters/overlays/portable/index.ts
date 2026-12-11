@@ -1,11 +1,12 @@
 import { resolveRoutes, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
 import { byCodepoint, compositionOf, declaredFlags, textKind } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
-import { findKindEntry, fixedTextKinds, kindDiscriminantExpr, type KindEnumEntry } from '../../kind-discriminant.ts';
+import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
+import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import type { QueryPlan } from '@sittir/types';
 import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, grammarNodeTypeName, moduleSpecifier } from '../../../grammars.ts';
 import { surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
-import { isSlotBearingCompound } from '../../shared.ts';
+import { isSlotBearingCompound } from '../../../compiler/model/shared.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { emitPortableBuild, type PickDiagnostic } from './build.ts';
 import { flagPlansOf, slotFlagsOf } from './flags.ts';

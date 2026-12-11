@@ -5,7 +5,7 @@ import { computeNodeSCC } from '../../compiler/scc.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { NO_JOINS, type JoinFacts } from '../../compiler/model/join-seams/index.ts';
 import type { RuleId } from '../../types/rule.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
 import type { Body } from '@sittir/model/render-body';
 

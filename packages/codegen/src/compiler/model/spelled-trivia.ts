@@ -1,6 +1,6 @@
 import { asciiJson } from '../../util/generated-source.ts';
-import type { NodeMap } from '../../compiler/types.ts';
-import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
+import type { NodeMap } from '../types.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,
@@ -10,10 +10,10 @@ import {
 	storageKindOfRef,
 	type AssembledNode,
 	type FullFormAffix
-} from '../../compiler/model/node-map.ts';
-import { leadingRegex } from '../../compiler/model/leaf-pattern.ts';
+} from './node-map.ts';
+import { leadingRegex } from './leaf-pattern.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
-import { exportedIrKeyOf, surfaceOf } from './surface.ts';
+import { exportedIrKeyOf } from './surface.ts';
 
 export const COMMENT_IR_KEY = 'comment';
 
@@ -34,7 +34,7 @@ export interface TriviaForm {
 }
 
 export function defaultTriviaForm(nodeMap: NodeMap): TriviaForm | undefined {
-	const comment = [...nodeMap.nodes.values()].find((node) => exportedIrKeyOf(node, nodeMap) === COMMENT_IR_KEY);
+	const comment = [...nodeMap.nodes.values()].find((node) => exportedIrKeyOf(node) === COMMENT_IR_KEY);
 	if (comment === undefined) return undefined;
 	const commentStorage = storageNodeOf(comment);
 	const defaultRef =
@@ -73,7 +73,7 @@ export interface SpelledTriviaForm {
 export type SpelledTriviaTable = { readonly forms: readonly SpelledTriviaForm[] } | { readonly reason: string };
 
 export function spelledTriviaTable(nodeMap: NodeMap): SpelledTriviaTable | undefined {
-	const comment = [...nodeMap.nodes.values()].find((node) => exportedIrKeyOf(node, nodeMap) === COMMENT_IR_KEY);
+	const comment = [...nodeMap.nodes.values()].find((node) => exportedIrKeyOf(node) === COMMENT_IR_KEY);
 	if (comment === undefined) return undefined;
 	const commentStorage = storageNodeOf(comment);
 	if (!(commentStorage instanceof AssembledSupertype)) return { reason: `ir.${COMMENT_IR_KEY} is one kind, '${comment.kind}'` };
@@ -111,7 +111,7 @@ export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibli
 	return nodeStorage.arms.flatMap((name) => {
 		if (nodeStorage.defaultArms.has(name)) return [];
 		const arm = nodeMap.nodes.get(name);
-		const builderPath = arm === undefined ? undefined : surfaceOf(arm).builderPath;
+		const builderPath = arm === undefined ? undefined : arm.builderPath;
 		if (arm === undefined || builderPath === undefined) throw emitShapeFailure({ code: 'trivia-arm-without-builder', message: `trivia: '${node.kind}' arm '${name}' has no builder` });
 		const leads = leadSources(nodeMap, name, new Set());
 		const sources = leads.map((lead) => ('literal' in lead ? escapeRegexLiteral(lead.literal) : `(?:${lead.pattern})`));
