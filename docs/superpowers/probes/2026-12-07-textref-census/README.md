@@ -271,10 +271,8 @@ The census, repaired as Limits says, run on the deduplication branch at `6c1ea8f
 
 ## Not measured yet
 
-- Link records under edits: a read writes none, and the edit workload is the paired runner's (`paired-workloads.ts`), not yet on master. Phase 1 measures them there.
 - Lookups per acquisition counted at run time rather than read from the code (`RUN_ENTRIES_DECODED` counts run-entry decodes natively); Phase 1 counts them for each candidate.
 - Native source storage: the bytes a read's source chunk takes and when it frees, beside the JavaScript retention above.
-- Malformed python and rust sources; the halved corpus is typescript only.
 
 ## Limits
 
