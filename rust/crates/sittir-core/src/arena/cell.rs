@@ -443,8 +443,17 @@ pub(super) enum Lists {
 /// What reading the record or a run refuses, and `ArenaError::Malformed`
 /// for a cell word past the record or a list cell `ListCell::of_word`
 /// refuses; and what `visit` refuses.
-pub(super) fn record_cells(arena: &dyn ArenaRead, at: Address, record: RecordShape, lists: Lists, mut visit: impl FnMut(CellShape, u32, CellWord) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
-    let words = arena.words(at, record.words.max(HEADER_WORDS))?;
+pub(super) fn record_cells(arena: &dyn ArenaRead, at: Address, record: RecordShape, lists: Lists, visit: impl FnMut(CellShape, u32, CellWord) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
+    cells_in(arena, arena.words(at, record.words.max(HEADER_WORDS))?, record, lists, visit)
+}
+
+/// Visits each cell of `words`, a record's words of shape `record`, as
+/// `record_cells` visits a record's: words no entry of the arena need hold.
+///
+/// # Errors
+///
+/// As `record_cells`.
+pub(super) fn cells_in(arena: &dyn ArenaRead, words: &[u32], record: RecordShape, lists: Lists, mut visit: impl FnMut(CellShape, u32, CellWord) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
     for &shape in record.cells {
         let word = CellWord(*words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?);
         if !shape.run {

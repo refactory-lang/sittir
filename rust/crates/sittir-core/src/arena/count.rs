@@ -1,8 +1,8 @@
 //! The counts of a built arena's entries. Every allocation in a word chunk
-//! is an entry with a count: a record, a run, a side record or a link
-//! record. The counts are kept beside the chunk, never in its words, in
-//! native memory JavaScript's builders write when they place an entry and
-//! native code decrements when it releases one.
+//! is an entry with a count: a record, a run, a side record or a read's
+//! list of replaced ranges. The counts are kept beside the chunk, never in
+//! its words, in native memory JavaScript's builders write when they place
+//! an entry and native code decrements when it releases one.
 //!
 //! A word chunk's meta holds its live entries, its placed entries, a bitmap
 //! with a bit set at each entry's first word, a rank directory, one `u16`
@@ -22,7 +22,7 @@
 
 use std::sync::Arc;
 
-use super::cell::{header_of, parsed_cell_walk, record_cells, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
+use super::cell::{cells_in, header_of, parsed_cell_walk, record_cells, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
 use super::memory::ChunkMem;
 use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, NewChunk, RecordShape, ARENA_RELEASED};
@@ -497,10 +497,7 @@ impl ArenaChunks {
         } else {
             self.drop_count(held, walk)?;
         }
-        while let Some(dead) = walk.stack.pop() {
-            self.release_held(dead, walk)?;
-        }
-        Ok(())
+        self.release_dead(walk)
     }
 
     fn drop_count(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
@@ -628,8 +625,53 @@ impl ArenaChunks {
         }
         let mut walk = Releasing::default();
         self.drop_items(at, &mut walk)?;
+        self.release_dead(&mut walk)
+    }
+
+    /// Gives back the count each of `cells` holds, as a run's items give
+    /// theirs back (`drop_items`): cells no run holds, a list's a write
+    /// refused before it wrote the run.
+    ///
+    /// # Errors
+    ///
+    /// As `release`.
+    pub(crate) fn release_cells(&mut self, cells: &[u32]) -> Result<(), ArenaError> {
+        if self.released {
+            return Err(ARENA_RELEASED);
+        }
+        let mut walk = Releasing::default();
+        self.drop_cells(cells.iter().map(|&cell| CellWord(cell)), &mut walk)?;
+        self.release_dead(&mut walk)
+    }
+
+    /// Gives back what `words`, the words of a record of `kind`, hold, as
+    /// a released record gives back its side record and cells
+    /// (`release_record`): words no entry holds, a record's a write refused
+    /// before it placed the record.
+    ///
+    /// # Errors
+    ///
+    /// As `release`.
+    pub(crate) fn release_cells_of(&mut self, kind: KindId, words: &[u32]) -> Result<(), ArenaError> {
+        if self.released {
+            return Err(ARENA_RELEASED);
+        }
+        let shape: RecordShape = (self.shape)(kind).ok_or(malformed("released record kind", u32::from(kind.0)))?;
+        let mut cells = Vec::with_capacity(shape.cells.len());
+        cells_in(self, words, shape, Lists::Runs, |cell, _, word| {
+            cells.push((cell.run, word));
+            Ok(())
+        })?;
+        let mut walk = Releasing::default();
+        self.drop_record_cells(super::borrowed::side_in(words), &cells, &mut walk)?;
+        self.release_dead(&mut walk)
+    }
+
+    /// Releases what each entry on the release stack, whose count reached
+    /// zero, holds, until none is left.
+    fn release_dead(&mut self, walk: &mut Releasing) -> Result<(), ArenaError> {
         while let Some(dead) = walk.stack.pop() {
-            self.release_held(dead, &mut walk)?;
+            self.release_held(dead, walk)?;
         }
         Ok(())
     }
@@ -638,11 +680,13 @@ impl ArenaChunks {
         let mut items = std::mem::take(&mut walk.items);
         items.clear();
         items.extend(ListCell::of_run(at, self)?.cells(self)?);
-        for &item in &items {
-            self.drop_cell(item.address(), walk)?;
-        }
+        let dropped = self.drop_cells(items.iter().copied(), walk);
         walk.items = items;
-        Ok(())
+        dropped
+    }
+
+    fn drop_cells(&mut self, cells: impl IntoIterator<Item = CellWord>, walk: &mut Releasing) -> Result<(), ArenaError> {
+        cells.into_iter().try_for_each(|cell| self.drop_cell(cell.address(), walk))
     }
 
     fn release_held(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
@@ -722,17 +766,25 @@ impl ArenaChunks {
             Ok(())
         })?;
         let side = super::borrowed::side_of(self, at)?;
+        let dropped = self.drop_record_cells(side, &cells, walk);
+        walk.cells = cells;
+        dropped
+    }
+
+    /// Drops a record's count of its side record `side` and of what each of
+    /// its `cells` names, a list cell its run, each cell with whether its
+    /// slot is a list.
+    fn drop_record_cells(&mut self, side: Address, cells: &[(bool, CellWord)], walk: &mut Releasing) -> Result<(), ArenaError> {
         if side != Address::NONE {
             self.drop_count(Held::Side(side), walk)?;
         }
-        for &(list, word) in &cells {
+        for &(list, word) in cells {
             match (list, word) {
                 (true, CellWord(0)) => {}
                 (true, run) => self.drop_count(Held::Run(run.address()), walk)?,
                 (false, cell) => self.drop_cell(cell.address(), walk)?,
             }
         }
-        walk.cells = cells;
         Ok(())
     }
 

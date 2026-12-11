@@ -251,7 +251,7 @@ pub(crate) fn header_word(header: &[u32]) -> u32 {
 }
 
 /// The address of the side record the record header `header` names.
-fn side_in(header: &[u32]) -> Address {
+pub(super) fn side_in(header: &[u32]) -> Address {
     Address(header[1])
 }
 
