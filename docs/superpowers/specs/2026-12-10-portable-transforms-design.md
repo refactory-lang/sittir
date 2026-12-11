@@ -1,6 +1,6 @@
 # Portable transforms: the foundation and the everyday codemods
 
-**Status:** draft, 2026-12-10. A fork of sittir-brainstorm wrote it at the user's request ("can we parallelize and fork another agent to start on the other specs?"), and brainstorm reviewed it. The user ruled its calls the same day, and the four more that design's review of what touches the portable API raised (§ Calls). It's the second spec of the shipped portable transforms (the user, 2026-12-09: "shipped portable api transforms/codemods/lowerings"). It depends on the first, the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`), which is in review.
+**Status:** approved, 2026-12-10 (the user: "Approve (Recommended)"). A fork of sittir-brainstorm wrote it at the user's request ("can we parallelize and fork another agent to start on the other specs?"), and brainstorm reviewed it. The user ruled its calls the same day, and the four more that design's review of what touches the portable API raised (§ Calls). It's the second spec of the shipped portable transforms (the user, 2026-12-09: "shipped portable api transforms/codemods/lowerings"). It depends on the first, the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`), which is in review.
 
 ## Why
 
@@ -168,7 +168,7 @@ flowchart LR
 
 - **One resolution per run.** Every edit of a run is planned from one resolution, before any is applied. A second transform in the same transaction runs on the first's result, after a reparse and a new resolution, and the two save together.
 - **The render writes the source as the template,** with only the set ranges filled by their new values (the set-in-place spec's render, extended from sides to slots).
-- **The check.** Each changed file is reparsed, and its projection must equal the projection of the tree the transform built. A node a projection keeps as itself (an error node, an unclaimed kind) compares by `$type` and source text. The written bytes outside the replaced ranges must equal the source, which catches a lost or doubled comment that no projection shows. An edited list's replaced range is its owner's whole range, the file for a top-level statement, so inside it nothing compares comments (open, § Calls). A file that differs is not written. The report names the file and the first path that differs. This is where a missing parenthesis or a form the grammar can't take is caught.
+- **The check.** Each changed file is reparsed, and its projection must equal the projection of the tree the transform built. A node a projection keeps as itself (an error node, an unclaimed kind) compares by `$type` and source text. The written bytes outside the replaced ranges must equal the source, which catches a lost or doubled comment that no projection shows. An edited list's replaced range is its owner's whole range, the file for a top-level statement, so the comments inside each replaced range are compared too: in order, they must equal those of the tree the transform built (the user, 2026-12-10: "Compare comments too"). It costs one pass over the comments in the replaced ranges of both trees, paid on write only. A file that differs is not written. The report names the file and the first path that differs. This is where a missing parenthesis or a form the grammar can't take is caught.
 - **The transaction.** Each changed file is a staged change in its transaction: `diff()` shows it, and `save()` writes every file of the transaction or none. A refused edit or a failed check aborts its own transaction only.
 - **Text edits for editors.** A run can also return each file's replaced ranges as text edits (an original offset, a length and the new text), read from the same list. They aren't a second source. An edited list's text edit spans its owner.
 
@@ -367,7 +367,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 
 - **Fixtures.** Each codemod has before-and-after pairs in each language the resolver covers, and a refusal fixture for each reason, the captures included.
 - **Bytes.** Over each corpus project, a rename of sampled resolved declarations writes a diff that touches only identifier bytes. Outside the replaced ranges, the written text equals the source.
-- **The check.** Every write is reparsed and compared, and a fixture with a missing parenthesis shows the refusal.
+- **The check.** Every write is reparsed and compared. A fixture with a missing parenthesis shows the refusal, and one whose rebuilt list drops a comment shows the comment comparison's.
 - **The oracle.** After a corpus rename, the language server's references for the new name are the old name's references. This runs in the corpus workflow, beside the resolver's, with a floor per grammar that only rises. Not checked: the run time.
 - **Cost.** A paired benchmark row times a rename over a corpus file: resolution, projection, sets, render and reparse. The parse, render and query rows don't move.
 
@@ -385,7 +385,11 @@ Design's review the same day raised four more, which the user ruled:
 - `$edit`'s list verbs keep their rebuild ("Keep the rebuild"), so call 10 is withdrawn ("Yes, withdraw call 10 (Recommended)");
 - `$set` and `$with` both stay ("Keep both (Recommended)"): `$with` returns a new node and leaves the original as it was, and `$set` changes the node itself. Layout stays as the 2026-11-15 ruling has it (the user: "i'm not worried about layout").
 
-Open: whether the check also compares the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn.
+Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" (§ Writing back), and then approved the spec ("Approve (Recommended)").
+
+From an arena audit the same day, the user queued a probe of arena memory under repeated list rebuilds, run before this spec's plan ("List-rebuild growth probe"). The arena only appends, so a transform that rebuilds lists grows memory until a whole chunk dies. The arena spec measured a plateau near 43–50× the live words for `$with` edits, but list rebuilds were never measured.
+
+The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one long list's memory settling near the square of its length when its items are rebuilt one per step, while many short lists settle as the arena spec found. The fix is the record-deduplication plan's Task 15: a long run takes a chunk of its own (the user, 2026-12-10: "Long runs, own chunks", replacing "Go with 1 as is", under which an inner list's run would still pin the root's). It lands as its own PR ahead of this spec's list tasks.
 
 
 

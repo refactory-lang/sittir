@@ -326,6 +326,26 @@ Task 1c keeps the rules.
   - Step 1's probe again: `extern "C"` lands after `unsafe`.
   - Three-way verification (Global Constraints). No pass count falls, and a moved rust row is named with its cause. Rust's `portable-emit-unfit-slot` count doesn't change, since its function and method paths stop first at "builds parameters through more than one form". A message that changes on one of those rows is recorded, not a stop.
 - [ ] **Step 5: Commit** the change with its witnesses, bindings and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
+- [ ] **Step 6: A comment beside a flag is the flag's side** (the user, 2026-12-10: "Fix at the root here"). The rule is the arena-trees spec's bullet of that name. Task 1c made rust's function qualifiers flags, so a comment after one moved past the next fixed token: `const /* c */ fn f() {}` rendered from its structure as `const fn /* c */ f() {}`. Typescript and python already did the same. The fix lands as new commits on this branch, and the full gate runs once at the final head.
+  - **Scope first, to brainstorm before code.** Name each site with its file and line:
+    - `owner` and both seating paths: the placer's `owned`, and the parse's seating during hydration;
+    - where a unit's site key is made, and where a flag's would be (its stamped word and its bit);
+    - where a render body writes a flag's keyword, and where it writes a unit's sides. Say whether the flag's write is generated, so an emitter change regenerated for every grammar, or generic;
+    - where `$with`, `$set` and the portable round trip carry a unit's sides, and object storage's unit sides.
+  - **Red first, in both storages.** Each case renders as its source, both from its structure (a snapshot) and after a `$with` that keeps the flag:
+    - rust: `const /* c */ fn f() {}`, `unsafe /* c */ fn f() {}`, `impl S { default /* c */ fn f() {} }`, `static /*d*/ mut X: i32 = 1;`, `let mut /*c*/ x = 1;`;
+    - typescript: `async /* c */ function f() {}`, `class C { static /* c */ async m() {} }`;
+    - python: `async \` then a newline and `def f(): pass`.
+    A `$with` that turns the flag off drops the comment. `let @ mut x = 1;` and `static @ mut X: i32 = 1;` build back exactly in a portable round trip, so their rows in `read-keeps-error.test.ts` move to the exact table and the arena plan's Task 6f Step 4 loses its flag half. Typescript's `abstract /* c */ class C {}` and rust's `& @ mut x` are fixed-token cases, not flag cases (`abstract` and `reference_expression_mut`'s `mut` are fixed text of their kinds), so they stay as they are.
+  - **Replaced test:** `owner_passes_an_entry_forward_over_a_flag_and_never_gives_a_flag_a_side` becomes a test that `owner` gives the entry to the flag: trailing on the flag's row, leading before it.
+  - **The parity test's expected placements:** list every placement that moves from a slot onto a flag, per case: node, side, kind and span, before and after.
+  - **The census:** the upstream "Impls with default functions" row should go back to `whitespace` once the `ERROR` at `default` trails `const`. Not checked.
+  - **Cost, stated in the scope and confirmed at the final gate:**
+    - A flag with no sides adds nothing measurable. A present flag on a node with no unit sides costs one constant-time check (a find over an empty slice), with no search and no allocation, in the render and in arena preparation alike; an absent flag costs nothing.
+    - No node holds an entry for a flag with no sides: the typed read pushes a flag's unit-side entry only when an extra sits beside it.
+    - No flag path reaches the unit-span reparse (`Engine::unit_span` through `readUnitSpan`, which `Arena.#siteSpan` calls for a unit's cell). A flag's sides are found by its site, never by its keyword's span. A path that needs the keyword's span is a stop, reported before it is built.
+    - The paired build, edit and render rows move by no more than the A/A floor, in both storages.
+  - **Not in this step:** writing a flag's side through the API, and a fixed token's sides, which stay as they are.
 
 ### Task 1d: What the word displays carried, after the merge with alias identity
 
