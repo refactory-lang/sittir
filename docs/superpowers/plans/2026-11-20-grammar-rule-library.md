@@ -252,6 +252,8 @@ The seed report needs every grammar's node model and binding facts, so the gener
 
 **Status:** done, in #1383 (opened 2026-12-10 at d852f00a7): the two generator defects, Steps 1 to 5, and Step 6 with its review fix. The merge sha goes here when it lands.
 
+**Cost, accepted** (the user, 2026-12-11, "Accept the cost"). Each of the five slots gives every built node a reader and a `$with` setter, 8 B each, in both storages, and object storage one field per slot. Measured against master on the paired runs: heap ×1.107 in object storage and ×1.175 in arena; object construction ×1.10–1.35; arena construction not decidedly slower. All of it is this task's; Step 6 moves no row. Node members stay in the builder's literal: no prototype, no per-kind map.
+
 The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design's census at `e559e1920` found two flag lists whose built text follows the caller's `$flags` order. One is rust's `function_modifiers`, this task. The other is java's `modifiers`, which the permutation-phrase spec (`docs/superpowers/specs/2026-12-05-permutation-phrase-design.md`) moves onto each declaration in its own PR. Until then, java's four field paths are built by the interpreter only, in `$flags` order (the ruling above the Global Constraints). Go, python and typescript have none, and C# has no build table yet.
 
 **Rust today.** `function_modifiers` is a kind, `repeat1(choice(async, default, const, unsafe, extern_modifier))`, held by `function_item`, `function_signature_item` and `function_type_fn_form`.
