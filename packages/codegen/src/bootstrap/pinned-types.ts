@@ -6,6 +6,8 @@ export const PINNED_TYPES_TSCONFIG = join('packages', 'codegen', 'tsconfig.pinne
 
 const EMITTER_PACKAGE = join('packages', 'codegen');
 
+export const MODEL_PACKAGE = '@sittir/model';
+
 const EMITTER_INPUTS = [join('packages', 'types', 'src', 'portable-build.ts'), join('packages', 'common', 'src', 'arms.ts')];
 
 const MODULE_REFERENCE = /^\s*(?:import\b|export\b[^\n;]*\bfrom\b|\/\/\/\s*<reference\b)/m;
@@ -21,7 +23,11 @@ export interface PinnedTypeScope {
 	readonly pinned: string;
 }
 
-const LOCAL_REASONS = [/^Matched by include pattern /, /^Imported via (['"])\.\.?\//];
+const RELATIVE_IMPORT = /^Imported via (['"])\.\.?\//;
+
+const LOCAL_REASONS = [/^Matched by include pattern /, RELATIVE_IMPORT];
+
+const MODEL_REASONS = [RELATIVE_IMPORT, new RegExp(`^Imported via (['"])${MODEL_PACKAGE}/`)];
 
 const real = (path: string): string => (existsSync(path) ? realpathSync(path) : path);
 
@@ -54,7 +60,12 @@ export function pinnedTypeEscapes(explained: string, { cwd, checkout, pinned }: 
 	const standsAlone = (file: string): boolean => existsSync(file) && !MODULE_REFERENCE.test(readFileSync(file, 'utf8'));
 	const ownerOf = packageOwner();
 	const unpinned = (file: string): boolean => (ownerOf(file)?.name.startsWith('@sittir/') ?? false) && !within(pin, file);
-	const local = (file: string, reason: string): boolean => (inputs.has(file) && standsAlone(file)) || (ownerOf(file)?.dir === emitter && LOCAL_REASONS.some((pattern) => pattern.test(reason)));
+	const matches = (patterns: readonly RegExp[], reason: string): boolean => patterns.some((pattern) => pattern.test(reason));
+	const local = (file: string, reason: string): boolean => {
+		if (inputs.has(file) && standsAlone(file)) return true;
+		const owner = ownerOf(file);
+		return (owner?.dir === emitter && matches(LOCAL_REASONS, reason)) || (owner?.name === MODEL_PACKAGE && matches(MODEL_REASONS, reason));
+	};
 	const escapes = new Map<string, PinnedTypeEscape>();
 	let file: string | undefined;
 	for (const line of explained.split('\n')) {

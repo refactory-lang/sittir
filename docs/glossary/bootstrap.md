@@ -40,11 +40,12 @@ Writes a finished build's marker: the pinned commit and the packages built into 
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::bootstrapSteps`
 
-The build, in order: a detached worktree of the pinned commit, added with the repository's hooks off (`core.hooksPath=/dev/null`) so the post-checkout hook's setup does not run there whatever the installed hook's version, an install, then `@sittir/types`, `@sittir/common`, each bootstrap package and last each package's native crate. Every step after the checkout runs in the build directory.
+The build, in order: a detached worktree of the pinned commit, added with the repository's hooks off (`core.hooksPath=/dev/null`) so the post-checkout hook's setup does not run there whatever the installed hook's version, an install, then `@sittir/types`, `@sittir/model` when the checkout holds it (common forwards from it), `@sittir/common`, each bootstrap package and last each package's native crate. Every step after the checkout runs in the build directory. Whether the checkout holds the model is read from the build directory, so the steps after the checkout are listed once the checkout exists.
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::bootstrap`
 
-Builds the pin unless it is already built, and returns its directory. A directory left by an interrupted build is kept and the steps after the checkout run again; the marker is written last.
+Builds the pin unless it is already built, and returns its directory. It runs the checkout step first and lists the rest afterwards. A directory left by an interrupted build is kept and the steps after the checkout run again; the marker is written last. `run` executes one step.
+
 ### `packages/codegen/src/bootstrap/bootstrap.ts::BootstrapPackage`
 
 A workspace package the bootstrap builds at the pinned commit.
@@ -76,6 +77,10 @@ The pinned build's modules, imported once and shared.
 ### `packages/codegen/src/bootstrap/pinned.ts::importPinned`
 
 Imports the pinned build's packages (`PinnedBuild`) from the bootstrap directory. A directory the bootstrap did not finish is an error that names the command to build it.
+
+### `packages/codegen/src/bootstrap/pinned-types.ts::MODEL_PACKAGE`
+
+The one `@sittir` package codegen reads from the workspace while it reads the others from the pinned build. The pinned build's declarations leave it out, and its files are admitted when an import of its specifier, or a relative import, brought them into the program.
 
 ### `packages/codegen/src/bootstrap/pinned-types.ts::PINNED_TYPES_TSCONFIG`
 
