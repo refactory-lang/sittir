@@ -106,7 +106,7 @@ graph LR
 - A declaration that both codegen and the runtime use moves to the model, under its module's file name (`error-kind.ts`, `delimiter.ts`, `blank-arm.ts`, `arms.ts`, `multiplicity.ts`). A module that also holds code only the runtime runs splits: the shared declarations move, and the runtime's code stays in common's module, beside the forward.
 - `@sittir/common` forwards each moved declaration from the subpath that exports it today. Common's published exports don't change, and neither do generated code's imports.
 - Codegen and tools import a shared fact from the model.
-- `Multiplicity` moves with the shared facts if the rule-library change has declared it in `@sittir/common` by then, and otherwise with the rule model.
+- `Multiplicity` moves with the shared facts if the rule-library change has declared it in `@sittir/common` by then. Otherwise it moves with the node model's part, if the rule-library change is on master when that part starts, since the value shape names it; failing both, it moves with the rule model, and the value shape types it as a string until then. It never has two declarations.
 
 ### The rule model
 
@@ -125,8 +125,8 @@ graph LR
 
 - **The shapes.** The package declares the shapes of the node map, a node, a slot and a value. A shape declares today's record keys, under the classes' member names (the metadata spec's rename). It also declares every fact a reader of the record reads or works out again today, such as `parseNodeModel`'s rebuilt `flagTokens`, `delimiterFacets`, `slotDefaults`, `relaxes`, `factorySlots` and `isLeafKind`. The record's readers are the bindings, the validators, the tests, the Rust parity test and CI's `built-text.mjs`. A shape names a shared fact from the model.
 - **The classes implement the shapes.** Codegen's node-model classes implement them, and its `NodeMap` interface extends the map's shape, so a class that drifts from its shape fails to type-check. A class keeps every other member to itself.
-- **The record.** One mapped type turns each shape into its written-out form, which keeps today's names: `NodeModelRecord`, `NodeModelNode`, `NodeModelSlot`, `NodeModelValue`, `NodeModelAlias`, `NodeModelEntry`. A reference to another node is written as its kind name, a `Set` as an array, a `Map` as an object, and a `RegExp` as its source.
-- **The serializer** writes each shape's members from the class instance, and nothing else. This replaces the metadata spec's sentences on the record (§4, "The record"): there is no exclusions list, because a member the shape doesn't declare isn't written. Rule trees stay out by §1.
+- **The record.** One mapped type turns each shape into its written-out form, which keeps today's names: `NodeModelRecord`, `NodeModelNode`, `NodeModelSlot`, `NodeModelValue`, `NodeModelAlias`, `NodeModelEntry`. A reference to another node is written as its kind name, a `Set` as an array, a `Map` as an object, or as an array of its values sorted by key when each value carries its own key (a node carries its kind), and a `RegExp` as its source. A member whose value is false, undefined or empty isn't written, and its shape types it as optional. A union of value forms writes its tag, as a value's `kind` does.
+- **The serializer** writes each shape's members from the class instance, and nothing else. Sorting and filtering are the class getters' work, so the serializer only writes. This replaces the metadata spec's sentences on the record (§4, "The record"): there is no exclusions list, because a member the shape doesn't declare isn't written. Rule trees stay out by §1.
 - **The readers.** The bindings, the validators and the tests import the record's types from `@sittir/model`. The writer's `SerializedNodeModel` and every hand-written copy go. `bindings/facts.ts`' `ModelNode` and `ModelSlot`, and the validators' loaded model, keep only the facts they add on top of the record's types.
 
 ### The DSL model

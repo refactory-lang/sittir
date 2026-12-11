@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d; Part 2 next, Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", and Task 7 is next; Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
 
 ## Global Constraints
 
@@ -213,8 +213,8 @@ This part replaces the metadata plan's Tasks 18–19. It starts once Part 1 has 
 
 It also proposes the shapes' names, and the name of the mapped type that writes a shape out, from the node model's existing words. `NodeModelRecord`, `NodeModelNode`, `NodeModelSlot`, `NodeModelValue`, `NodeModelAlias` and `NodeModelEntry` keep their names.
 
-- [ ] **Step 1: Write the census.**
-- [ ] **Step 2: Send it to `sittir-brainstorm` and stop.** A name that needs a new word goes to the user.
+- [x] **Step 1: Write the census.**
+- [x] **Step 2: Send it to `sittir-brainstorm` and stop.** A name that needs a new word goes to the user.
 
 ### Task 7: The shapes, which the classes implement
 
@@ -422,7 +422,21 @@ The census, by sittir-implement at 443817deb, reviewed by brainstorm on 2026-12-
 
 ## Task 6 notes
 
-Brainstorm records the shapes' census here.
+The census, by sittir-implement from 039f4ce49, reviewed by brainstorm on 2026-12-11. The record has 82 members across the python, rust and typescript records: the classes hold 59 under the same name and type, 8 under another name and 5 under the same name with another meaning, and 10 have no class member. The hand-written copies of the record's types number five, not four: `WrittenSlot` and `WrittenValue` in `emitters/node-model-read.ts` are the fifth. Three tools files cast `JSON.parse` to types of their own, and they read the record's types too. No member names a rule type, so Part 2 waits for nothing. Its nine open rows, ruled by the spec's rules unless marked:
+1. **Same name, other meaning.**
+   - `irKey` is the class's naming value, written on every node, beside `exported`. A reader that wants the exported key checks `exported`.
+   - `kindId` is written on every node. A reader that wants folded ids reads `foldedKinds` and `foldedInto`.
+   - `separatorCandidates` becomes the class's `separatorCandidateKindNames`.
+   - Slot `required` keeps the record's meaning, the derived `isRequired(slot)` every reader uses. The class's input `required?: true` gives up the name and takes another from the node model's words, which Task 7 proposes; a name that needs a new word goes to the user.
+   - Slot `separator` goes, by the earlier ruling. Its one reader uses the list's `resolvedSeparatorArm`.
+2. **No class member.** `layout`, `anon`, `leafPattern`, `elementKinds`, slot `multiple` and `nonEmpty`, and value `name` each become a getter or a stamped fact on their class or on `NodeRef`. Value `kind`, `'node-ref'` or `'terminal'`, is the written form's tag for the value union, stated once in that form. `admitsOnlyWhitespace` and `unresolved`, never written and read by no code, leave the record.
+3. **The eight renames** take the class's names, as the spec's "under the classes' member names" says: `accessor` → `propertyName`, `storage` → `storageInfo` (written as its `kind`), `registered` → `registeredOption`, `optionDefault` → `optionDefaultArm`, `defaultSubtype` → `defaultVariantSubtype`, `aliasStorage` → `storageNode`, `preference` → `delimiterPreference`, and a pattern's `text` → `fixedLiteralText`. They reach the bindings, `node-model-read.ts`, `parseNodeModel` and the Rust parity test.
+4. **The written form** (spec amended). A member whose value is false, undefined or empty isn't written, and its shape types it as optional. Sorting and filtering are the class getters' work: `subtypes` and `bareAccepts` hold the sorted form, and `subtypes` holds node references only. A member written as `null` or `{}` when unset is typed so in its shape.
+5. **`nodes` stays an array** (brainstorm's call; spec amended). A `Map` whose values each carry their key, as a node carries its kind, is written as an array of its values sorted by key, so no record changes form.
+6. **`layout` and `anon`** stay on the node, stamped by its class (row 2). The record's structure doesn't change.
+7. **No reader works a fact out again.** The bindings read the record's `elementKinds` rather than rebuilding it from the slots. Each fact a reader rebuilds today is declared by a shape and written, as the spec says.
+8. **`Multiplicity` keeps one declaration** (brainstorm's call; spec amended). If the rule-library change is on master when Task 7 starts, `Multiplicity` moves into the model in this part, with common forwarding it as it does the other shared facts. Otherwise the value shape types `multiplicity` as `string` until it moves in Part 4. A second declaration is never written.
+9. **Shapes per `modelType`:** `CompoundShape`, `PatternShape`, `KeywordShape`, `PunctuationShape`, `EnumShape`, `SupertypeShape` and `ListShape`, each extending `NodeShape`, beside `AliasShape`, `SlotShape`, `ValueShape` and `NodeMapShape`. `Written<Shape>` writes each out, and `NodeModelNode` is their union, told apart by `modelType`, so a node's type knows its kind (the user, 2026-12-02, on typed narrowing). No new word.
 
 ## Task 11 notes
 
