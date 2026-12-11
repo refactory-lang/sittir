@@ -14,7 +14,7 @@ import {
 	type DelimiterEnd,
 	type FreeText
 } from './node-map.ts';
-import { CharSet, admitsInside, dfaAccepts, includesNonEmpty, leadingChars, patternDfa } from './pattern-automaton.ts';
+import { CharSet, admitsInside, dfaAccepts, includesNonEmpty, leadingChars, patternDfa, shortestAccepted } from './pattern-automaton.ts';
 import { delimiterOwners } from './delimiter-facets.ts';
 
 function firstChars(text: string): CharSet {
@@ -36,12 +36,21 @@ interface TextLeaf {
 	readonly pattern: string | undefined;
 }
 
+export type RenderTable = Readonly<Record<string, RenderRule>>;
+
+export interface ModelTrees {
+	readonly nodes: ReadonlyMap<string, AssembledNode>;
+	readonly rules: RenderTable;
+}
+
 class DelimitedFacts {
 	private readonly nodes: ReadonlyMap<string, AssembledNode>;
 	private readonly leaders = new Map<string, CharSet>();
+	readonly rules: RenderTable;
 
-	constructor(nodes: ReadonlyMap<string, AssembledNode>) {
+	constructor(nodes: ReadonlyMap<string, AssembledNode>, rules: RenderTable) {
 		this.nodes = nodes;
+		this.rules = rules;
 	}
 
 	leadersOfKind(kind: string): CharSet {
@@ -53,7 +62,7 @@ class DelimitedFacts {
 		const nodeStorage = storageNodeOf(node);
 		if (nodeStorage instanceof AssembledPattern) result = patternLeaders(nodeStorage.textPattern);
 		else if (nodeStorage !== undefined && isFixedTextLeaf(nodeStorage)) result = firstChars(nodeStorage.text);
-		else if (nodeStorage instanceof AbstractAssembledCompound) result = this.leadersOfRule(nodeStorage.renderRule);
+		else if (nodeStorage instanceof AbstractAssembledCompound) result = this.leadersOfRule(this.rules[nodeStorage.kind]!);
 		this.leaders.set(kind, result);
 		return result;
 	}
@@ -79,9 +88,9 @@ class DelimitedFacts {
 		if (rule.type === SYMBOL) {
 			const node = this.nodes.get(rule.name);
 			const nodeStorage = storageNodeOf(node);
-			if (nodeStorage instanceof AbstractAssembledCompound && nodeStorage.renderRule.type === CHOICE && !seen.has(rule.name)) {
+			if (nodeStorage instanceof AbstractAssembledCompound && this.rules[nodeStorage.kind]!.type === CHOICE && !seen.has(rule.name)) {
 				seen.add(rule.name);
-				return this.alternatives(nodeStorage.renderRule, seen);
+				return this.alternatives(this.rules[nodeStorage.kind]!, seen);
 			}
 			return [rule];
 		}
@@ -98,7 +107,7 @@ class DelimitedFacts {
 			if (nodeStorage instanceof AssembledPattern) return 1;
 			if (!(nodeStorage instanceof AbstractAssembledCompound) || seen.has(rule.name)) return 0;
 			seen.add(rule.name);
-			return this.variableLeaves(nodeStorage.renderRule, seen);
+			return this.variableLeaves(this.rules[nodeStorage.kind]!, seen);
 		}
 		return rule.type === CHOICE
 			? Math.max(0, ...rule.members.map((member) => this.variableLeaves(member, new Set(seen))))
@@ -114,7 +123,7 @@ class DelimitedFacts {
 			if (nodeStorage instanceof AssembledPattern) return [{ name: rule.name, pattern: nodeStorage.textPattern }];
 			if (!(nodeStorage instanceof AbstractAssembledCompound) || seen.has(rule.name)) return [];
 			seen.add(rule.name);
-			return this.textLeaves(nodeStorage.renderRule, seen);
+			return this.textLeaves(this.rules[nodeStorage.kind]!, seen);
 		}
 		return childRules(rule).flatMap((child) => this.textLeaves(child, new Set(seen)));
 	}
@@ -127,7 +136,7 @@ class DelimitedFacts {
 			if (nodeStorage instanceof AssembledPattern || (node !== undefined && isFixedTextLeaf(node))) return true;
 			if (!(nodeStorage instanceof AbstractAssembledCompound) || seen.has(rule.name)) return false;
 			seen.add(rule.name);
-			return this.isText(nodeStorage.renderRule, seen);
+			return this.isText(this.rules[nodeStorage.kind]!, seen);
 		}
 		return childRules(rule).every((child) => this.isText(child, seen));
 	}
@@ -178,7 +187,7 @@ interface ContentArms {
 }
 
 function contentArmsOf(node: AbstractAssembledCompound, facts: DelimitedFacts, nodes: ReadonlyMap<string, AssembledNode>): ContentArms | undefined {
-	const rule = node.renderRule;
+	const rule = facts.rules[node.kind]!;
 	if (rule.type !== SEQ || rule.members.length < 3) return undefined;
 	const open = endOf(rule.members[0]!, nodes);
 	const close = endOf(rule.members.at(-1)!, nodes);
@@ -222,8 +231,8 @@ function acceptsAlone(pattern: string | undefined, chars: CharSet): boolean {
 	});
 }
 
-export function freeTextOf(node: AbstractAssembledCompound, nodes: ReadonlyMap<string, AssembledNode>, escape: string | undefined): FreeText | undefined {
-	const facts = new DelimitedFacts(nodes);
+export function freeTextOf(node: AbstractAssembledCompound, { nodes, rules }: ModelTrees, escape: string | undefined): FreeText | undefined {
+	const facts = new DelimitedFacts(nodes, rules);
 	const content = contentArmsOf(node, facts, nodes);
 	if (content === undefined) return undefined;
 	const { hazardous, otherLeaders: leaders } = hazardousArms(content, facts);
@@ -245,8 +254,8 @@ export function freeTextOf(node: AbstractAssembledCompound, nodes: ReadonlyMap<s
 	return { leaves, excluded: otherLeaders.ranges, opened };
 }
 
-export function contentLeavesOf(node: AbstractAssembledCompound, nodes: ReadonlyMap<string, AssembledNode>, pattern: string): readonly string[] {
-	const facts = new DelimitedFacts(nodes);
+export function contentLeavesOf(node: AbstractAssembledCompound, { nodes, rules }: ModelTrees, pattern: string): readonly string[] {
+	const facts = new DelimitedFacts(nodes, rules);
 	const content = contentArmsOf(node, facts, nodes);
 	const facet = patternDfa(pattern);
 	if (content === undefined || facet === undefined) return [];
@@ -289,23 +298,37 @@ function leafSafety(
 	return leaf.name !== undefined && grammar.externals.has(leaf.name) ? 'unguarded' : 'regular-token';
 }
 
-export function stampDelimited(nodes: ReadonlyMap<string, AssembledNode>, wordMatcher: RegExp | undefined, lineBreaks: CharSet): void {
-	const facts = new DelimitedFacts(nodes);
+export function stampDelimited({ nodes, rules }: ModelTrees, wordMatcher: RegExp | undefined, lineBreaks: CharSet): void {
+	const facts = new DelimitedFacts(nodes, rules);
 	const isWordChar = wordCharPredicate(wordMatcher);
 	const derived = delimiterOwners(nodes);
 	for (const node of nodes.values()) {
 		if (node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound) || derived.has(node.kind)) continue;
 		const delimited = delimitedVerdictOf(node, facts, nodes, isWordChar)?.delimited;
 		node.delimited = delimited && { ...delimited, excluded: CharSet.of(delimited.excluded).union(lineBreaks).ranges };
+		if (delimited !== undefined) node.delimiterSamples = delimiterSamplesOf(facts.rules[node.kind]!, nodes);
 	}
 }
 
+function delimiterSamplesOf(rule: RenderRule, nodes: ReadonlyMap<string, AssembledNode>): ReadonlyMap<string, string> {
+	const samples = new Map<string, string>();
+	if (rule.type !== SEQ) return samples;
+	for (const member of [rule.members[0]!, rule.members.at(-1)!]) {
+		if (member.type !== SYMBOL) continue;
+		const leaf = storageNodeOf(nodes.get(member.name));
+		const dfa = leaf instanceof AssembledPattern && leaf.textPattern !== undefined ? patternDfa(leaf.textPattern) : undefined;
+		const sample = dfa === undefined ? undefined : shortestAccepted(dfa);
+		if (sample !== undefined) samples.set(member.name, sample);
+	}
+	return samples;
+}
+
 export function delimitedLeafVerdicts(
-	nodes: ReadonlyMap<string, AssembledNode>,
+	{ nodes, rules }: ModelTrees,
 	wordMatcher: RegExp | undefined,
 	grammar: DelimitedGrammarFacts
 ): readonly DelimitedLeafVerdict[] {
-	const facts = new DelimitedFacts(nodes);
+	const facts = new DelimitedFacts(nodes, rules);
 	const isWordChar = wordCharPredicate(wordMatcher);
 	const reserved = reservedTexts(grammar.reserved, nodes);
 	const derived = delimiterOwners(nodes);

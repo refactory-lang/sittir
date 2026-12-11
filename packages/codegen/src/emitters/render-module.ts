@@ -869,7 +869,7 @@ function buildTypedTemplateBody(
 			const fallback =
 				separatorSite?.defaultText === undefined ? fieldSepLiteral : rustStringLiteral(separatorSite.defaultText);
 			const separatorText =
-				separatedList?.separatorRule !== undefined
+				separatedList !== undefined && separatedList.separatorCandidateKindNames.length > 0
 					? separatorTextFn(separatorCandidateTexts(separatedList, nodeMap), fallback, kindIdByKind)
 					: undefined;
 			const wireKey = rustStringLiteral(slotWireKey(f.storageName));
@@ -954,7 +954,7 @@ function buildTypedTemplateBody(
 				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 				return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
 			},
-			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite(joins)?.key === name
+			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
 		})
 	);
 	return lines;
@@ -1285,7 +1285,7 @@ function boundarySlotOf(
 		const delimiters = listDelimitersOf(listSlot, nodeStorage);
 		const sites = listSitesOf(facts.plan, node, f.name);
 		const fallback = (list === undefined ? undefined : separatorSiteOf(facts.plan, list)?.defaultText) ?? delimiters.separator;
-		const candidates = list?.separatorRule === undefined ? [] : separatorCandidateTexts(list, facts.nodeMap);
+		const candidates = list === undefined || list.separatorCandidateKindNames.length === 0 ? [] : separatorCandidateTexts(list, facts.nodeMap);
 		const separators = [...candidates.map(({ name, text }) => ({ text, id: facts.idByKind.get(name) })), { text: fallback, id: facts.tokenIdOf(fallback) }];
 		const trailing = delimitingOf(delimiters.trailingDelimiter);
 		return {
@@ -1498,7 +1498,7 @@ function renderNodeSupport(
 
 	const perSlotEnums = collectPerSlotChildEnums(owned, nodeMap);
 	const choices = shareIdenticalChoices(perSlotEnums, (entry) =>
-		emitPerSlotChildEnum(entry, kidByKind, nodeMap, fixed, kindEntries, plan, read, { nodes: nodeMap.nodes, rules: nodeMap.normalizedRules ?? {}, tight: joins.tight, slotByRuleId: nodeMap.slotByRuleId })
+		emitPerSlotChildEnum(entry, kidByKind, nodeMap, fixed, kindEntries, plan, read, { nodes: nodeMap.nodes, rules: nodeMap.normalizedRules, tight: joins.tight, slotByRuleId: nodeMap.slotByRuleId })
 	);
 	for (const name of choices.folded) read.nodes.delete(name);
 	const perSlotEnumLines: string[] = choices.emitted.flatMap(({ lines }) => lines);
@@ -3755,7 +3755,7 @@ function renderNodeDataStruct(
 			if (nodeStorage.leadingDelimiter === 'optional' || nodeStorage.trailingDelimiter === 'optional') {
 				lines.push(wireKeyAttr('_delimiter'), `    #[flank(${flankArgs(nodeStorage)})]`, '    pub delimiter: Option<::sittir_core::types::Delimiter>,');
 			}
-			if (nodeStorage.separatorRule !== undefined) {
+			if (nodeStorage.separatorCandidateKindNames.length > 0) {
 				lines.push(wireKeyAttr('_separator'), `    #[separator_kind(${separatorKindArgs(nodeStorage, read.ctx)})]`, '    pub separator_kind: Option<KindId>,');
 			}
 		}

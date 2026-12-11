@@ -99,7 +99,7 @@ export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnum
 				...(valueSources.has(field) ? { valueSource: true as const } : {})
 			};
 		}
-		const itemSlot = nodeStorage instanceof AssembledList && nodeStorage.separatorRule !== undefined ? nodeStorage.slots.find((slot) => deriveSlotCardinality(slot).multiple) : undefined;
+		const itemSlot = nodeStorage instanceof AssembledList && nodeStorage.separatorCandidateKindNames.length > 0 ? nodeStorage.slots.find((slot) => deriveSlotCardinality(slot).multiple) : undefined;
 		if (itemSlot !== undefined) {
 			const declared = (storageNodeOf(node) as AssembledList).resolvedSeparatorArm;
 			slots[itemSlot.name] = {

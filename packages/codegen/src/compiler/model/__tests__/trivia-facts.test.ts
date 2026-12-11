@@ -30,7 +30,7 @@ beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm'].map(nodeMapO
 function innerGapsOf(nodeMap: NodeMap, kind: string, ctx: AdmitsOnlyTightCtx = {}): unknown {
 	const node = nodeMap.nodes.get(kind);
 	const storage = node === undefined ? undefined : storageNodeOf(node);
-	return storage instanceof AbstractAssembledCompound ? storage.innerGaps(ctx) : undefined;
+	return storage instanceof AbstractAssembledCompound ? storage.innerGaps({ ...ctx, rules: nodeMap.normalizedRules }) : undefined;
 }
 
 function idOfText(rule: RenderRule | undefined, text: string): RuleId | undefined {

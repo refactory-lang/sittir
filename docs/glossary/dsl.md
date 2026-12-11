@@ -9384,3 +9384,7 @@ The rule without the provenance of its label, on the rule or on an alias's conte
 ### `packages/codegen/src/dsl/annotations.ts::withoutSelfVariant`
 
 A rule writer: returns the rule without a label naming `kind` as its own variant (`variantOf: kind` and the `definedBy` that goes with it), because a kind is not a variant of itself. Other annotations, such as `hoisted`, stay. Simplify's `flattenRules` calls it on each seq root, where the label arrives when arms labelled as that kind's variants factor into one seq. A SYMBOL or ALIAS root keeps its label, because `variantChildrenOf` reads it as a real variant child. It reads the bag inside the DSL layer and returns a rule, so the layering gate lists it with the writers, and the rule pass that calls it reads no bag.
+
+### `packages/codegen/src/dsl/annotations.ts::AnnotatedRule`
+
+What the annotation readers take: any view of a rule, by its `type` and `annotations`. A model node has neither, so passing one fails to type-check where a parameter typed `unknown` would answer `undefined`.

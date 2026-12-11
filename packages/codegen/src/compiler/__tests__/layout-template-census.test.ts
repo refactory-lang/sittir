@@ -46,7 +46,7 @@ const fixedFieldsOf = (node: AbstractAssembledCompound, nodeMap: NodeMap): Reado
 		if (text !== undefined && !node.slots.some((slot) => slot.name === rule.fieldName)) fixed.set(rule.fieldName!, text);
 		else walker.childrenOf(rule).forEach(visit);
 	};
-	visit(node.renderRule);
+	visit(nodeMap.normalizedRules[node.kind]!);
 	return fixed;
 };
 

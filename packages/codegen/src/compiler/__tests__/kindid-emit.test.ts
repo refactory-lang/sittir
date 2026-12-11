@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../model/node-map.ts';
 import { PATTERN } from '../../types/rule-types.ts'; // @rule-type-consts
 import { ERROR_KIND_NAME } from '@sittir/common/error-kind';
 import { deriveSurface } from '../../emitters/surface/surface.ts';
@@ -76,6 +77,7 @@ describe('KindId emission', () => {
 		const linked = linkPredicted(raw);
 		const normalized = normalizeGrammar(linked);
 		const nodeMap = assemble(AssembleCtx.from(normalized));
+		stampConfigFacts(nodeMap.nodes.values());
 		deriveSurface({ nodeMap, generatedIdTables });
 		const { types: contents, kinds } = emitTypesModules({
 			grammar: 'synth',

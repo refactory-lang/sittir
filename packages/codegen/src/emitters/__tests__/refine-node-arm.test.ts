@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 import { describe, expect, it } from 'vitest';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type { Rule } from '../../types/rule.ts';
@@ -43,6 +44,7 @@ function chainRaw(forms: RefineForm[], armRule: Rule<'evaluate'> = { type: STRIN
 function emit(raw: RawGrammar) {
 	const normalized = normalizeGrammar(linkPredicted(raw));
 	const nodeMap = assemble(AssembleCtx.from(normalized));
+	stampConfigFacts(nodeMap.nodes.values());
 	deriveSurface({ nodeMap: nodeMap, generatedIdTables: normalized.generatedIdTables });
 	return {
 		typesSrc: emitTypes({ grammar: 'synth', nodeMap, generatedIdTables: normalized.generatedIdTables }),

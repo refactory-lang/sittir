@@ -271,3 +271,13 @@ export async function compileGrammarOf(grammar: string, options: { readonly unbo
 }
 
 export const { storageNodeOf } = await load('modelNodeMap');
+
+const FROM_RENDER_RULE: ReadonlySet<AssembledNode['modelType']> = new Set(['branch', 'envelope', 'polymorph', 'lexedPattern', 'supertypeEnvelope']);
+
+export function assembledRuleOf(compilation: Compilation, node: AssembledNode): Compilation['normalized']['rules'][string] | undefined {
+	const storage = storageNodeOf(node);
+	if (FROM_RENDER_RULE.has(storage.modelType)) return compilation.nodeMap.normalizedRules[storage.kind];
+	const rule = compilation.normalized.rules[storage.kind];
+	if (rule !== undefined || (storage.modelType !== 'keyword' && storage.modelType !== 'punctuation')) return rule;
+	return { type: 'STRING', value: storage.text };
+}

@@ -20,7 +20,7 @@ import { collectPolymorphWires, seatedRowsOf } from '../overlays/polymorphs.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { listRestParamType } from '../shared.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
-import { storageNodeOf } from '../../compiler/model/node-map.ts';
+import { stampConfigFacts, storageNodeOf } from '../../compiler/model/node-map.ts';
 
 // ---------------------------------------------------------------------------
 // Synthetic grammar covering the sub-factory shapes exercised here:
@@ -579,6 +579,7 @@ function positionalOptionNodeMap(withKind: boolean): NodeMapWithIdTables {
 		slot.registeredOption = 'choice';
 		slot.storageInfo = undefined;
 	}
+	stampConfigFacts(assembled.nodeMap.nodes.values());
 	return assembled;
 }
 

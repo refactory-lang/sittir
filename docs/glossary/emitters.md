@@ -12972,11 +12972,11 @@ The anchored regex literal of each pattern and enum slot in a lexed kind's inter
 
 ### `packages/codegen/src/emitters/interior.ts::walkInterior`
 
-Turns the members of a lexed kind's render rule into interior nodes: an entry for a literal, flag, enum or slot, and a group node for a nested sequence, walked recursively.
+Resolves a lexed kind's `interiorTree` against its slots: an entry for a literal, flag, enum or slot, and a group node for a nested sequence, walked recursively. A member that is none of these, or names no slot, is refused here, when the interior is asked for, not when the node is built.
 
-### `packages/codegen/src/emitters/interior.ts::groupMembers`
+### `packages/codegen/src/emitters/interior.ts::interiorNodesOf`
 
-The members of a nested sequence member, which is an optional group of interior members. The render rule carries no optional marker here: the token-interior pass splices every nested sequence that names a part or holds no pattern and composes the rest into slots (`compiler/token-interior.ts::flattenSeqs`), so a nested sequence that survives to the render rule is, by construction, the arm of an optional group and the regex wraps it as one.
+The resolved interior of a lexed kind, or `undefined` for any other node.
 
 ### `packages/codegen/src/emitters/interior.ts::interiorNodePattern`
 
@@ -13378,10 +13378,6 @@ The Rust constant a parser field has in `field_ids.rs`: the field name in upper 
 ### `packages/codegen/src/emitters/field-id-rust.ts::emitFieldIdRust`
 
 The source of `render/field_ids.rs`: one `FieldId` constant per entry of the parser's field table, in id order. The ids are `parser.c`'s own, so a generated attribute names a field by constant and the native reader compares ids without looking a name up.
-
-### `packages/codegen/src/emitters/shared.ts::fieldTaggedLiterals`
-
-The literals a compound's render rule places directly under each field, keyed by field name: a `STRING` reached through `CHOICE`/`SEQ` inside `field(name, …)`, each with its text and its stamped kind id (the aliased id when the site aliases it). Tree-sitter tags such a token with the field (the `,` in python's `for_in_clause.right`, the `;` in typescript's `for_statement.condition`), so the reader puts it in the field's storage beside the field's real content. The token is punctuation the render template already emits, so `slotDropKindIds` adds these literals' kind ids to the slot's drop set, and the generated reader leaves them out of the field's storage, for singular slots as well as `many` ones. Lexed-interior compounds are skipped: their interior is one token, not fields.
 
 ### `packages/codegen/src/emitters/shared.ts::slotDropKindIds`
 
@@ -14068,10 +14064,6 @@ The kinds that are scalar leaves.
 ### `packages/codegen/src/emitters/shared.ts::SoleSlotFacts`
 
 The facts of a node with one sole slot.
-
-### `packages/codegen/src/emitters/shared.ts::TaggedLiteral`
-
-A literal carrying a tag that names its kind.
 
 ### `packages/codegen/src/emitters/factory-map.ts::FactorySlotMeta::separator`
 

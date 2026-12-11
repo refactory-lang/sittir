@@ -18,8 +18,8 @@
  *   separated-lists [--grammar <g>] [--all-grammars] [--format table|json]
  */
 
-import { buildNodeMap, storageNodeOf } from '../codegen-surface.ts';
-import type { AssembledNode, AssembledNodeMap as NodeMap } from '../codegen-surface.ts';
+import { assembledRuleOf, compileGrammarOf } from '../codegen-surface.ts';
+import type { AssembledNode, Compilation } from '../codegen-surface.ts';
 import { stableGrammars } from '@sittir/codegen/grammars';
 import { isRepeatedMultiplicity, type Multiplicity } from '@sittir/common/multiplicity';
 
@@ -169,7 +169,8 @@ function fallbackNameOf(listKind: string, pluralField: string): string {
 	return `${base}_${pluralField}`;
 }
 
-export function computeSeparatedListsCensus(grammar: string, nm: NodeMap): SeparatedListsCensus {
+export function computeSeparatedListsCensus(grammar: string, compilation: Compilation): SeparatedListsCensus {
+	const nm = compilation.nodeMap;
 	const allKinds = new Set(nm.nodes.keys());
 
 	// Reverse index: list kind -> referencing parents (for the forwarded-factory
@@ -192,7 +193,7 @@ export function computeSeparatedListsCensus(grammar: string, nm: NodeMap): Separ
 	const inline: InlineSlotEntry[] = [];
 
 	for (const [kind, node] of nm.nodes) {
-		const rule = storageNodeOf(node).diagnosticRule as AnyRule;
+		const rule = assembledRuleOf(compilation, node) as AnyRule;
 		const modelType = String((node as { modelType?: string }).modelType ?? '?');
 
 		if (isRepeatedMultiplicity(rule?.multiplicity) && rule?.separator) {
@@ -365,14 +366,14 @@ export async function run(opts: SeparatedListsOptions): Promise<number> {
 	const grammars = opts.allGrammars ? stableGrammars() : [opts.grammar];
 	const results: SeparatedListsCensus[] = [];
 	for (const grammar of grammars) {
-		let nm: NodeMap;
+		let compilation: Compilation;
 		try {
-			nm = await buildNodeMap(grammar);
+			compilation = await compileGrammarOf(grammar);
 		} catch (e) {
 			process.stderr.write(`${grammar}: ERROR building nodeMap -- ${(e as Error).message}\n`);
 			return 1;
 		}
-		results.push(computeSeparatedListsCensus(grammar, nm));
+		results.push(computeSeparatedListsCensus(grammar, compilation));
 	}
 
 	if (opts.format === 'json') {
