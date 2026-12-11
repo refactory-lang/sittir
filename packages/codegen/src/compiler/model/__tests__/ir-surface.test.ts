@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { bundleKeyedNodes, flattenedVariantParents, irPlanOf, resolveBuilderPaths, type OwnerRoute } from '../ir-surface.ts';
-import { irSurfaceOf } from '../surface.ts';
 import { makeMinimalNodeMap, withGeneratedIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
 
 const fixture = withGeneratedIdTables(makeMinimalNodeMap);
@@ -15,7 +14,7 @@ describe('ir surface', () => {
 
 	it('reads what the derivation stored', () => {
 		const { nodeMap } = fixture;
-		expect(irPlanOf(nodeMap)).toBe(irSurfaceOf(nodeMap).plan);
+		expect(irPlanOf(nodeMap)).toBe(nodeMap.irSurface.plan);
 		expect(bundleKeyedNodes(nodeMap).map((entry) => entry.key)).toEqual(['callExpression']);
 	});
 

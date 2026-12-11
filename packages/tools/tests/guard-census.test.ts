@@ -7,7 +7,6 @@ import { generate } from '../../codegen/src/generate.ts';
 import { AssembledEnum, isDeclaredSupertype } from '../../codegen/src/compiler/model/node-map.ts';
 import { armIsForm, armRoutesOf, buildsHost, flattenedVariantParents, formRoutesOf, seatedFormKinds, type FormRoute } from '../../codegen/src/compiler/model/ir-surface.ts';
 import { findOwnKindEntry } from '../../codegen/src/dsl/symbol-table.ts';
-import { irSurfaceOf, surfaceOf } from '../../codegen/src/compiler/model/surface.ts';
 import { collectKindEntries } from '../../codegen/src/compiler/model/kind-discriminant.ts';
 
 type Guard = (node: unknown) => boolean;
@@ -68,7 +67,7 @@ async function censusOf(grammar: string): Promise<Census> {
 		(n: any) => !n.hidden && n.modelType !== 'supertype' && findOwnKindEntry(entries, n.kind) !== undefined && findOwnKindEntry(entries, n.kind)!.nameless !== true
 	) as any[];
 	const selfPath = (n: any): string[] => {
-		const path = surfaceOf(n).builderPath;
+		const path = n.builderPath;
 		return path !== undefined && !seated.has(n.kind) ? [...path] : [n.typeKey];
 	};
 	const ownId = (n: any): number => findOwnKindEntry(entries, n.kind)!.id;
@@ -96,9 +95,9 @@ async function censusOf(grammar: string): Promise<Census> {
 
 	const tokenGuards: string[] = [];
 	const armKindEntries = armRoutesOf(nodeMap).kindEntries;
-	for (const set of irSurfaceOf(nodeMap).armRoutes.byKind.values()) {
+	for (const set of nodeMap.irSurface.armRoutes.byKind.values()) {
 		const host = set.node;
-		const hostPath = surfaceOf(host).builderPath;
+		const hostPath = host.builderPath;
 		if (hostPath === undefined) continue;
 		for (const sub of set.subs as any[]) {
 			if (sub.arm.via !== 'value' || sub.depth !== 0 || sub.arm.variantOf !== host.kind || armIsForm(host, sub, armKindEntries)) continue;
@@ -140,7 +139,7 @@ async function censusOf(grammar: string): Promise<Census> {
 	const starts = new Map<string, string>();
 	for (const p of flat) starts.set(p.key, p.node.kind);
 	for (const kind of forms.keys()) {
-		const bp = surfaceOf(nodeMap.nodes.get(kind)).builderPath as string[] | undefined;
+		const bp = nodeMap.nodes.get(kind).builderPath as string[] | undefined;
 		if (bp !== undefined) starts.set(bp.join('.'), kind);
 	}
 	const closure = new Set<string>();

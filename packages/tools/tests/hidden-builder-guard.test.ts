@@ -2,7 +2,6 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../codegen/src/compiler/generated-metadata.ts';
-import { deriveSurface, irSurfaceOf } from '../../codegen/src/compiler/model/surface.ts';
 import { grammarPackage, type GrammarName } from '../../codegen/src/grammars.ts';
 import { loadNodeModel, disposeNativeEngines } from '../src/validate/common.ts';
 import python from '../../python/src/index.ts';
@@ -36,7 +35,6 @@ async function compileOf(grammar: keyof typeof ENGINES): Promise<Compilation> {
 		package: grammarPackage(grammar as GrammarName),
 		generatedIdTables: await loadGeneratedIdTables(grammar)
 	});
-	deriveSurface(compilation);
 	return compilation;
 }
 
@@ -59,7 +57,7 @@ async function neverNodeBuilders(grammar: keyof typeof ENGINES): Promise<string[
 
 // Every planned route the emitters build from must build a kind the parser shows as a node.
 function routeOffences(compilation: Compilation): string[] {
-	const surface = irSurfaceOf(compilation.nodeMap);
+	const surface = compilation.nodeMap.irSurface;
 	const neverNode = neverNodeOf(compilation);
 	const offences: string[] = [];
 	const see = (route: string, node: { readonly kind: string } | undefined): void => {

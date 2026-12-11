@@ -13,7 +13,6 @@ import {
 	AssembledNonterminal,
 	type AssembledNode
 } from '../../compiler/model/node-map.ts';
-import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
 const BODY: RenderRule = { type: SYMBOL, name: 'x' };
 
@@ -21,13 +20,13 @@ function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 	return {
 		name: 'test',
 		fileTypes: [],
+		irSurface: undefined!,
 		nodes: new Map(nodes),
 		nodeByRuleId: new Map(),
 		nodeByKindId: new Map(),
 		normalizedRules: Object.fromEntries(nodes.map(([kind]) => [kind, BODY])),
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
-		metadata: opaqueFacts({})
 	};
 }
 

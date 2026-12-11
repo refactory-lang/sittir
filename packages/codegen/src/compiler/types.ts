@@ -11,7 +11,7 @@ import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
 import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { AliasStorage } from './alias-envelopes.ts';
-import type { OpaqueFacts } from './opaque-facts.ts';
+import type { IrSurface } from './model/surface.ts';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
@@ -365,7 +365,7 @@ export interface NodeMap {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
-	readonly metadata: OpaqueFacts;
+	readonly irSurface: IrSurface;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;
 }

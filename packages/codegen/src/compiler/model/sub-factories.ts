@@ -455,7 +455,7 @@ export function tupleSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly Fla
 		const group = nodeMap.nodes.get(storageKindOfRef(value.node));
 		if (group === undefined || !group.seated) continue;
 		if (group.rawFactoryName === undefined) continue;
-		if (parentShape === 'forwarded' && exportedIrKeyOf(group, nodeMap) !== undefined) continue;
+		if (parentShape === 'forwarded' && exportedIrKeyOf(group) !== undefined) continue;
 		const shape = classifyFactoryShape(group, nodeMap);
 		if (shape !== 'spread' && shape !== 'elements' && !(shape === 'forwarded' && forwardsToSpreadTarget(group, nodeMap, true))) continue;
 		seats.push({ slot, group });

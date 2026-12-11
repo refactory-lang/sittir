@@ -1644,7 +1644,7 @@ vocabularies stay separate: a grammar diagnostic blocks through `canProceed: fal
 Evaluates the grammar package through `evaluatePackage`
 and gates it through `diagnoseGrammar`, throwing `GrammarDiagnosticError` with the blocked
 records and every record the gate saw when it does not pass. The config names the package, not the grammar, so the
-caller resolves it once. The node map is then finished (`completeNodeMap`); the `ir` surface is derived from it at emit (`emitters/surface/surface.ts::deriveSurface`).
+caller resolves it once. The node map is then finished (`completeNodeMap`), which ends with the surface pass (`compiler/model/surface.ts::deriveSurface`).
 It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
@@ -2945,12 +2945,6 @@ A rule in `preserveKinds` is never inlined. `normalizeGrammar` fills it with the
 ### `packages/codegen/src/compiler/normalize.ts::blanksDropped`
 
 The first normalization pass: every `EOF` becomes blank, and a `SEQ` drops every blank member (`dsl/rule-patterns.ts::withoutBlankMembers`). The compile boundary already dropped the blanks the DSL built (`canonical-rules.ts::canonicalRule`); this pass drops the ones made after it: an `EOF` it lowers, an empty choice link leaves for a symbol stamped blank, and a sequence that emptied below. So `seq(a, eof())` normalizes as `seq(a)`, and a sequence of nothing but blanks is itself blank to its parent. A blank takes no slot, has no child and renders no text, so the model sees exactly what the sequence without it gives: a rule whose body is only `eof()` assembles as one whose body is `blank()`. It runs before any pass that reads a sequence's members as structure; distributing a sequence over its one choice member (`fanOutSeqChoices`) would otherwise read an empty choice as zero arms and leave the rule nothing. Everything before the compile boundary (the evaluated grammar, grammar.json, the symbol-table prediction) keeps `EOF` and `BLANK` as tree-sitter does.
-
-### `packages/codegen/src/compiler/opaque-facts.ts::opaqueFacts`
-
-```text
-/** Construct opaque facts from a plain record — the single write seam. */
-```
 
 ### `packages/codegen/src/compiler/upstream-file-types.ts::NO_FILE_TYPES`
 
@@ -5103,30 +5097,6 @@ author-declared variant without re-deriving it.
 Assembly reads the derivation once, over the link-time rules
 (`variantChildrenOfGrammar`), so the answer is computed from the rule tree
 rather than carried through a side channel.
-
-### `packages/codegen/src/compiler/opaque-facts.ts::OPAQUE_FACTS`
-
-```text
-/**
- * Opaque provenance/diagnostic facts attached to a model object.
- *
- * The compiler must NEVER read these facts to drive logic or emission
- * (feedback_metadata_not_behavior). This type enforces that AT THE TYPE LEVEL:
- * `OpaqueFacts` exposes no readable keys, so any compiler attempt to read a fact
- * (`slot.metadata.origin`) is a compile error ("Property 'origin' does not exist
- * on type 'OpaqueFacts'").
- *
- * There are exactly two seams:
- * - `opaqueFacts(record)` — the ONLY way to construct facts (write seam).
- * - `readFacts<T>(facts)` — the ONLY way to read them back, and it must be called
- *   ONLY from the validator / diagnostics, never from compiler logic or an
- *   emitter's branching path. The explicit generic + named call make every read
- *   site greppable.
- *
- * Behavior derives from STRUCTURAL facts (fieldName / kinds / multiplicity /
- * arity), not from anything in here.
- */
-```
 
 ### `packages/codegen/src/compiler/supertype-closure.ts::module`
 
@@ -7501,7 +7471,7 @@ One pattern with flags in the evaluated grammar: the rule that holds it (`ownerK
 
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
-The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) and its reserved wordsets are stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) its reserved wordsets and config facts are stamped (`stampReservedWordsets`, `stampConfigFacts`), and the surface is derived (`deriveSurface`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
 
 ### `packages/codegen/src/compiler/fold-displays.ts::KindDisplay`
 

@@ -16,7 +16,8 @@ import {
 	AssembledPunctuation,
 	AssembledSupertype,
 	isFixedTextLeaf,
-	storageNodeOf
+	storageNodeOf,
+	unwrittenIrSurface
 } from '../../compiler/model/node-map.ts';
 import { stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
@@ -28,7 +29,6 @@ import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '..
 import { flatten } from '../../compiler/flatten.ts';
 import { queryRoutesOf } from '../../emitters/client-utils.ts';
 import { admittedLineEndings } from '../../compiler/model/line-endings.ts';
-import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
 export const FIXTURE_LINE_ENDINGS = admittedLineEndings({ name: 'fixture', rules: {} }, null);
 
@@ -39,7 +39,7 @@ export function withParseName(fieldName: string, values: readonly NodeOrTerminal
 const EMPTY_TEMPLATE: RenderRule = { type: SEQ, members: [] };
 
 export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
-	const nodeMap: NodeMap = {
+	const nodeMap: NodeMap = unwrittenIrSurface({
 		name: 'rust',
 		fileTypes: [],
 		nodes,
@@ -51,8 +51,7 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		externals: [],
 		word: undefined,
 		lineEndings: FIXTURE_LINE_ENDINGS,
-		metadata: opaqueFacts({})
-	};
+	});
 	stampConfigFacts(nodes.values());
 	return nodeMap;
 }
@@ -288,5 +287,5 @@ export function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): 
 		'_expression',
 		new AssembledSupertype('_expression', expressionRule, [{ name: 'identifier' }, { name: 'call_expression' }], { kindEntries })
 	);
-	return { ...makeNodeMapWith(nodes), normalizedRules: { call_expression: callRuleRender } };
+	return Object.assign(makeNodeMapWith(nodes), { normalizedRules: { call_expression: callRuleRender } });
 }

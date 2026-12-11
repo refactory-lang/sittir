@@ -8,7 +8,6 @@ import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { textlessLeafKinds } from '../built-from-text.ts';
 import { collectInteriors } from '../interior.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
-import { deriveSurface, surfaceDerived } from '../../compiler/model/surface.ts';
 
 function externalsReadAsOf(raw: RawGrammar): (kind: string) => readonly string[] {
 	const externals = new Set(ruleListParts(raw.externals ?? []).names);
@@ -59,7 +58,6 @@ const RECORDS = new WeakMap<object, readonly GrammarDiagnostic[]>();
 function surfacedRecordsOf(nodeMap: NodeMap, linked: LinkedGrammar, evaluated: RawGrammar): readonly GrammarDiagnostic[] {
 	const known = RECORDS.get(nodeMap);
 	if (known !== undefined) return known;
-	if (!surfaceDerived(nodeMap)) deriveSurface({ nodeMap, generatedIdTables: linked.generatedIdTables });
 	const records = [...renderAsEntryRecords(nodeMap, linked, evaluated), ...interiorBacktrackingRecords(nodeMap, evaluated.name)];
 	RECORDS.set(nodeMap, records);
 	return records;

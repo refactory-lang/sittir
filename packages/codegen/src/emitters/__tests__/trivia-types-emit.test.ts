@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
+import { compileGrammar } from '../../compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../compiler/generated-metadata.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../../compiler/model/node-map.ts';
@@ -9,12 +9,12 @@ import type { NodeMap } from '../../compiler/types.ts';
 import { emitTypes } from '../types.ts';
 
 describe('empty forms in the emitted types', () => {
-	let nodeMap: Awaited<ReturnType<typeof compileSurfaced>>['nodeMap'];
+	let nodeMap: Awaited<ReturnType<typeof compileGrammar>>['nodeMap'];
 	let generatedIdTables: Awaited<ReturnType<typeof loadGeneratedIdTables>>;
 
 	beforeAll(async () => {
 		generatedIdTables = await loadGeneratedIdTables('rust');
-		({ nodeMap } = await compileSurfaced({ package: grammarPackage('rust'), generatedIdTables }));
+		({ nodeMap } = await compileGrammar({ package: grammarPackage('rust'), generatedIdTables }));
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it('gives a kind that realizes empty its Empty form and type-map entry, and a kind that cannot none', () => {

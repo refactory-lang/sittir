@@ -43,7 +43,7 @@ import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 import { spelledTriviaTable } from '../compiler/model/spelled-trivia.ts';
 import type { SpelledTriviaTable } from '../compiler/model/spelled-trivia.ts';
-import { exportedIrKeyOf, surfaceOf } from '../compiler/model/surface.ts';
+import { exportedIrKeyOf } from '../compiler/model/surface.ts';
 
 export interface EmitNodeModelConfig {
 	grammar: string;
@@ -284,15 +284,15 @@ function enumMembersOf(node: AssembledEnum): { kind: string; text: string }[] {
 
 type FactorySlots = Readonly<Record<string, FactorySlotMeta>> | undefined;
 
-function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode, nodeMap: NodeMap): SerializedAlias {
+function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode): SerializedAlias {
 	return {
 		kind: node.kind,
 		modelType: 'alias',
 		aliasStorage: storage.kind,
 		typeName: node.typeName,
-		irKey: exportedIrKeyOf(node, nodeMap),
-		...(surfaceOf(node).builderPath === undefined ? {} : { builderPath: surfaceOf(node).builderPath }),
-		...(surfaceOf(node).builderPathAlternates === undefined ? {} : { builderPathAlternates: surfaceOf(node).builderPathAlternates }),
+		irKey: exportedIrKeyOf(node),
+		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
+		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
 		...(node.seated ? { seated: true as const } : {}),
 		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
 		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),
@@ -301,15 +301,15 @@ function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode,
 }
 
 function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWires, factorySlots: FactorySlots, layoutKinds: ReadonlySet<string>): SerializedNode {
-	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode, nodeMap);
+	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode);
 	const nodeStorage = storageNodeOf(node);
 	const base: SerializedNodeBase = {
 		kind: node.kind,
 		modelType: node.modelType,
 		typeName: node.typeName,
-		irKey: exportedIrKeyOf(node, nodeMap),
-		...(surfaceOf(node).builderPath === undefined ? {} : { builderPath: surfaceOf(node).builderPath }),
-		...(surfaceOf(node).builderPathAlternates === undefined ? {} : { builderPathAlternates: surfaceOf(node).builderPathAlternates }),
+		irKey: exportedIrKeyOf(node),
+		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
+		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
 		...(node.seated ? { seated: true } : {}),
 		...(nodeStorage instanceof AssembledPunctuation && nodeStorage.unbuildable ? { unbuildable: true } : {}),
 		...(nodeStorage.unit ? { unit: true } : {}),

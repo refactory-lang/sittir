@@ -47,7 +47,6 @@ const MODULES = {
 	compile: '../../codegen/src/compiler/compile.ts',
 	surfaceDiagnostics: '../../codegen/src/emitters/surface/diagnostics.ts',
 	patchSites: '../../codegen/src/compiler/diagnostics/patch-sites.ts',
-	opaqueFacts: '../../codegen/src/compiler/opaque-facts.ts',
 	surface: '../../codegen/src/compiler/model/surface.ts',
 	nodeTypesLoader: '../../codegen/src/validate/node-types-loader.ts',
 	nativeBinaryFreshness: '../../codegen/src/scripts/native-binary-freshness.ts',
@@ -110,7 +109,6 @@ export interface CodegenSurface {
 	compile: typeof import('../../codegen/src/compiler/compile.ts');
 	surfaceDiagnostics: typeof import('../../codegen/src/emitters/surface/diagnostics.ts');
 	patchSites: typeof import('../../codegen/src/compiler/diagnostics/patch-sites.ts');
-	opaqueFacts: typeof import('../../codegen/src/compiler/opaque-facts.ts');
 	surface: typeof import('../../codegen/src/compiler/model/surface.ts');
 	nodeTypesLoader: typeof import('../../codegen/src/validate/node-types-loader.ts');
 	nativeBinaryFreshness: typeof import('../../codegen/src/scripts/native-binary-freshness.ts');
@@ -197,7 +195,7 @@ export async function invoke<M extends keyof CodegenSurface, F extends FunctionK
 /**
  * Load a whole codegen module, fully typed. Use when a consumer needs SEVERAL
  * exports from one module — destructure once and call synchronously — where a
- * per-call `invoke` would force gratuitous `await`s (e.g. `opaqueFacts`/`readFacts`
+ * per-call `invoke` would force gratuitous `await`s (e.g. `storageKeyOf`
  * called inline throughout `nodeToConfig`). `invoke` is for one-offs; `load` is
  * for "give me this module". Same lazy dynamic import (the allowed `tools→codegen`
  * direction), and the result is the module's REAL type — no cast at the call site.
@@ -233,7 +231,6 @@ export type FactorySlotMeta = import('../../codegen/src/emitters/factory-map.ts'
 export type DelimiterFacetRole = import('../../codegen/src/compiler/model/node-map.ts').DelimiterFacetRole;
 export type SerializedNodeModel = import('../../codegen/src/emitters/node-model.ts').SerializedNodeModel;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
-export type OpaqueFacts = import('../../codegen/src/compiler/opaque-facts.ts').OpaqueFacts;
 export type SpelledTriviaForm = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaForm;
 export type SpelledTriviaTable = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaTable;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;
@@ -264,14 +261,12 @@ export async function compileNodeMap(grammar: string, options: { readonly unboun
 	return (await compileGrammarOf(grammar, options)).nodeMap;
 }
 
-/** Compile one grammar, unbound when asked, with the id tables its evaluation reads, and derive its surface. */
+/** Compile one grammar, unbound when asked, with the id tables its evaluation reads. */
 export async function compileGrammarOf(grammar: string, options: { readonly unbound?: boolean } = {}): Promise<Compilation> {
-	const compilation = await invoke('compile', 'compileGrammar', {
+	return invoke('compile', 'compileGrammar', {
 		package: await invoke('grammars', 'grammarPackage', grammar),
 		evaluation: { unbound: options.unbound }
 	});
-	await invoke('surface', 'deriveSurface', compilation);
-	return compilation;
 }
 
 export const { storageNodeOf } = await load('modelNodeMap');

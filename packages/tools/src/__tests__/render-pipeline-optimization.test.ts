@@ -17,7 +17,6 @@ import { concat, gate, slot, text } from '../../../codegen/src/emitters/render-b
 import { fixturesOutputPath } from '../validate/parity-fixtures.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
 import { nativeCrateRelDir, stableGrammars } from '../../../codegen/src/grammars.ts';
-import { opaqueFacts } from '../../../codegen/src/compiler/opaque-facts.ts';
 
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url)).replace(/\/$/, '');
 
@@ -46,8 +45,7 @@ function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap
 		nodes,
 		normalizedRules: { function_item: nameRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -69,8 +67,7 @@ function makeRequiredChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { required_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -97,8 +94,7 @@ function makeOptionalChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { optional_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -125,8 +121,7 @@ function makeRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -156,8 +151,7 @@ function makeOptionalRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKind
 		nodes,
 		normalizedRules: { optional_repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -176,8 +170,7 @@ function makeTokenOnlyChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[]
 		nodes,
 		normalizedRules: { token_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 

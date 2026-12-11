@@ -34,7 +34,7 @@ import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './ov
 import { isValidIdent } from '../util/identifier-shape.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
-import { exportedIrKeyOf, surfaceOf } from '../compiler/model/surface.ts';
+import { exportedIrKeyOf } from '../compiler/model/surface.ts';
 
 export interface EmitTestsConfig {
 	grammar: string;
@@ -125,7 +125,7 @@ export function emitTests(config: EmitTestsConfig): string {
 		if (node.surfaceHidden) continue;
 		if (!node.factoryName) continue;
 		if (!hasCatalogEntry(kindEntries, kind)) continue;
-		const key = exportedIrKeyOf(node, nodeMap);
+		const key = exportedIrKeyOf(node);
 		if (!key) continue;
 		if (!isValidIdent(key)) continue;
 
@@ -547,7 +547,7 @@ function subFactoryCallArgs(
 
 function subFactoryBase(node: AssembledNode, key: string, polymorphWires: PolymorphWires): string | undefined {
 	if (polymorphWires.bundledKinds.has(node.kind)) return key;
-	const route = surfaceOf(node).builderPath;
+	const route = node.builderPath;
 	return route === undefined || route.length < 2 ? undefined : route.join('.');
 }
 
@@ -951,7 +951,7 @@ function childInput(
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
 	if (storage instanceof AssembledList) {
 		const item = dummyValueForField(buildSeparatedListContentSlot(storage), nodeMap, kindEntries, at.depth, at.visiting, inner);
-		const path = surfaceOf(node).builderPath;
+		const path = node.builderPath;
 		return path?.length === 1 ? `ir.${path[0]}(${item})` : `[${item}]`;
 	}
 	const populateOptional = depth === 0 && options?.populateOptional === true;

@@ -1256,13 +1256,6 @@ literals are lexeme fragments and take no kind.
 	 */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::metadata`
-
-```text
-/** Validator-only facts. OPAQUE to the compiler (see {@link OpaqueFacts}) —
-	 *  never read here to drive logic or emission; defaults to empty. */
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal`
 
 ```text
@@ -1275,6 +1268,18 @@ literals are lexeme fragments and take no kind.
  * — use `.with(overrides)` to create a modified copy.
  */
 ```
+
+### `packages/codegen/src/compiler/model/node-map.ts::NodeSurface`
+
+What the surface pass writes on a node: its builder routes (`SurfaceFacts`) and `exported`, whether the `ir` plan exports the kind.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode`
+
+The base of every node class, an alias included. `builderPath`, `builderPathAlternates` and `exported` read what the surface pass wrote and throw before it: an undefined `builderPath` means no builder exists, so it cannot also mean not derived yet. `stampSurface` writes once.
+
+### `packages/codegen/src/compiler/model/node-map.ts::unwrittenIrSurface`
+
+Gives a node map an `irSurface` that throws until the surface pass writes it. The throwing property is not enumerable, so a spread or a key walk over an unsurfaced map does not read it; a spread of one also drops it, so a caller overriding a field before the pass assigns onto the map instead.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotNamingInputs`
 
@@ -1948,13 +1953,6 @@ Whether the node has entries of its own on the generated surface: a bundle entry
 	 * (hand-constructed test fixtures that bypass `buildRuleCatalog`). See
 	 * feedback_ruleid_backpointer / FOLD-1.
 	 */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::metadata`
-
-```text
-/** Validator-only facts. OPAQUE to the compiler (see {@link OpaqueFacts}) —
-	 *  never read here to drive logic or emission. */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotAliasPairsCtx`
@@ -7453,15 +7451,10 @@ Whether `rule` is an optional trailing separator: an optional member that writes
 
 ### `packages/codegen/src/compiler/model/surface.ts::SurfaceFacts`
 
-What the surface holds of a node.
-
-`builderPath`: the path from `ir` to the builder for this kind (`ir.lineComment.docOuter` is `['lineComment', 'docOuter']`), undefined when no builder exists. `deriveSurface` writes it once the plan is known (`resolveBuilderPaths`); consumers read it through `surfaceOf` rather than resolving a path from names.
-
+The builder routes of a node, as `resolveBuilderPaths` computes them.
+`builderPath`: the path from `ir` to the builder for this kind (`ir.lineComment.docOuter` is `['lineComment', 'docOuter']`), undefined when no builder exists.
 `builderPathAlternates`: every other `ir` path that builds this kind, present only when there is one: each owner route composed through each of the owner's own paths, and every supertype group the kind is a member of. A kind two owners declare (python `parenthesized_import_list`, under `futureImportStatement` and `importFromStatement`) lists both, and through each of them the `simpleStatement` group path to that owner. Paths under `strict`, `coerce` and the `synonym` role map are not routes.
-
-### `packages/codegen/src/compiler/model/surface.ts::surfaceOf`
-
-The surface facts of a node. A node whose surface was not derived throws rather than reading as having no builder.
+A reader takes both from the node (`SurfacedNode`) rather than resolving a path from names.
 
 ### `packages/codegen/src/compiler/model/surface.ts::exportedIrKeyOf`
 
@@ -7469,24 +7462,11 @@ The node's `irKey` when the `ir` plan exports the node, undefined otherwise. The
 
 ### `packages/codegen/src/compiler/model/surface.ts::deriveSurface`
 
-Derives the surface once, after compile: the `ir` surface goes on the node map's bag and each node's builder paths on its own. A second call on the same node map throws.
-
-### `packages/codegen/src/compiler/model/surface.ts::readFacts`
-
-```text
-/**
- * Read opaque facts back as a typed record. VALIDATOR / DIAGNOSTICS ONLY —
- * never call from compiler logic or an emitter's branching path.
- */
-```
+The model's last pass: it writes each node's surface (`SurfacedNode::stampSurface`) and the node map's `irSurface`, once, as an enumerable, read-only property. `completeNodeMap` ends with it, so a compiled node map always carries its surface. A second call on the same node map throws.
 
 ### `packages/codegen/src/compiler/model/surface.ts::IrSurface`
 
 What the model decided about `ir`: the keyed kinds (bundled and own-text), the flattened variant parents, the arm routes, the form routes, the plan, the kinds the plan exports and the spliced envelopes each slot takes.
-
-### `packages/codegen/src/compiler/model/surface.ts::irSurfaceOf`
-
-The derived `ir` surface; a node map whose surface was not derived throws rather than deriving one on the spot, so every emitter reads the one surface the compilation decided.
 
 ### `packages/codegen/src/compiler/model/ir-surface.ts::deriveIrSurface`
 

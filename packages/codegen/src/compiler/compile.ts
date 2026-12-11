@@ -3,6 +3,7 @@ import { loadPackageIdTables } from './generated-metadata.ts';
 import type { GrammarPackage } from '../grammars.ts';
 import { stampReservedWordsets } from './model/reserved-wordsets.ts';
 import { stampConfigFacts } from './model/node-map.ts';
+import { deriveSurface } from './model/surface.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
@@ -56,8 +57,8 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 	const { surfacedCompilerAt } = diagnosis.assembled;
 	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 
-	completeNodeMap(diagnosis.assembled.collected, grammar);
 	if (!bound) nodeMap.unbound = true;
+	completeNodeMap(diagnosis.assembled.collected, grammar);
 
 	return {
 		grammar,
@@ -86,6 +87,7 @@ export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof coll
 	});
 	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
 	stampConfigFacts(nodeMap.nodes.values());
+	deriveSurface({ nodeMap, generatedIdTables: linked.generatedIdTables });
 }
 
 export async function evaluationIdTables(

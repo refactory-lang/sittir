@@ -73,7 +73,6 @@ import { membershipKindsOf } from '../../membership.ts';
 import { finalSeatOf, registeredSlots } from '../../shared.ts';
 import { lexedContentSlot } from '../../../compiler/model/shared.ts';
 import type { PickDiagnosticCode } from '../../../types/diagnostics.ts';
-import { irSurfaceOf, surfaceOf } from '../../../compiler/model/surface.ts';
 import { resolveFieldStorageInfo } from '../../../compiler/model/field-storage.ts';
 
 const CARRIES_NODE_FLAGS: Readonly<Record<string, readonly string[]>> = { 'expression.interpolation': ['debug'] };
@@ -340,7 +339,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const shapeOf = (kind: string): PortableCallShape => shapes[builtNodeOf(kind)?.kind ?? kind] ?? 'constant';
 	const plainBuilderOf = (kind: string): string | undefined => {
 		const node = builtNodeOf(kind);
-		const path = node === undefined ? undefined : surfaceOf(node).builderPath;
+		const path = node === undefined ? undefined : node.builderPath;
 		if (node === undefined || path === undefined || fixedText.has(node.kind)) return undefined;
 		const shape = shapes[node.kind];
 		if (shape === undefined) throw new Error(`portable build: ${kind} has a builder path but no call shape`);
@@ -1638,7 +1637,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const holderKind = holderSlots.find(({ holder }) => holder.kindId === holderId)?.holder.kind;
 			return holderSlots.flatMap(({ holder, slot, kinds }) => {
 				const at = `${holder.kindId} ${slot.propertyName}`;
-				return holderKind !== undefined && irSurfaceOf(nodeMap).splicedEnvelopes.get(slot) === holderKind && kinds.has(arm.builds) && !sites.has(at) && seated.has(`${at} ${arm.arm.kind}`) ? [[holder.kindId!, slot.propertyName] as const] : [];
+				return holderKind !== undefined && nodeMap.irSurface.splicedEnvelopes.get(slot) === holderKind && kinds.has(arm.builds) && !sites.has(at) && seated.has(`${at} ${arm.arm.kind}`) ? [[holder.kindId!, slot.propertyName] as const] : [];
 			});
 		};
 		const admittedAt = (arm: Arm): readonly (readonly [number, string])[] =>
