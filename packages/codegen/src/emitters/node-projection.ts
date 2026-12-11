@@ -26,7 +26,6 @@ import { affixedInterior, interiorOf } from './interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
 import { rustStringLiteral } from '../util/string-literal.ts';
 import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
-import type { RenderRule } from '../types/rule.ts';
 
 import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
@@ -240,47 +239,30 @@ export function layoutTokens(node: AbstractAssembledCompound, ctx: ReadFactsCtx,
 	const add = (id: number, text: string | undefined): void => {
 		if (!tokens.some((token) => token.id === id && token.text === text)) tokens.push({ id, text });
 	};
-	const layoutString = (rule: { readonly value: string; readonly resolvedKindId?: number }): number => {
-		const stamped = rule.resolvedKindId;
-		if (stamped === undefined) throw new Error(`node.rs: '${node.kind}' layout token ${JSON.stringify(rule.value)} has no stamped kind id`);
-		return stamped;
-	};
 	const externals = new Set((ctx.nodeMap.externals ?? []).flatMap((entry) => (entry.type === SYMBOL ? [entry.name] : [])));
-	const walk = (rule: RenderRule): void => {
-		const field = (rule as { fieldName?: string }).fieldName;
-		if (field !== undefined && slotFields.has(field)) return;
-		switch (rule.type) {
-			case STRING:
-				if (RENDER_MARKERS.has(rule.value)) return;
-				add(layoutString(rule), rule.value);
-				return;
-			case SYMBOL: {
-				if (rule.nonterminal !== false) return;
-				const referenced = ctx.nodeMap.nodes.get(rule.name);
-				const fixedLeaf = referenced !== undefined && isFixedTextLeaf(referenced);
-				const fixed = field === undefined ? rule.literal !== undefined || externals.has(rule.name) || (fixedLeaf && !slotKinds.has(rule.name)) : fixedLeaf;
-				if (fixed) {
-					const id = rule.kindId;
-					if (id === undefined) throw new Error(`node.rs: '${node.kind}' layout symbol '${rule.name}' has no stamped kind id`);
-					add(id, rule.literal ?? fixedTextOfKind(referenced));
-				}
-				return;
-			}
-			default: {
-				const inner = rule as { members?: readonly RenderRule[]; content?: RenderRule };
-				for (const member of inner.members ?? []) walk(member);
-				if (inner.content !== undefined) walk(inner.content);
-			}
+	if (node instanceof AssembledLexedPattern) return tokens;
+	for (const token of node.templateTokens) {
+		if (token.within.some((field) => slotFields.has(field))) continue;
+		if (token.type === STRING) {
+			if (RENDER_MARKERS.has(token.value)) continue;
+			if (token.resolvedKindId === undefined) throw new Error(`node.rs: '${node.kind}' layout token ${JSON.stringify(token.value)} has no stamped kind id`);
+			add(token.resolvedKindId, token.value);
+			continue;
 		}
-	};
-	if (!(node instanceof AssembledLexedPattern)) walk(node.renderRule);
+		const referenced = ctx.nodeMap.nodes.get(token.name);
+		const fixedLeaf = referenced !== undefined && isFixedTextLeaf(referenced);
+		const fixed = token.field === undefined ? token.literal !== undefined || externals.has(token.name) || (fixedLeaf && !slotKinds.has(token.name)) : fixedLeaf;
+		if (!fixed) continue;
+		if (token.kindId === undefined) throw new Error(`node.rs: '${node.kind}' layout symbol '${token.name}' has no stamped kind id`);
+		add(token.kindId, token.literal ?? fixedTextOfKind(referenced));
+	}
 	return tokens;
 }
 
 export function listItemSlot(node: AssembledNode): AssembledNonterminal | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledList)) return undefined;
-	const flagged = flankArgs(nodeStorage) !== undefined || nodeStorage.separatorRule !== undefined;
+	const flagged = flankArgs(nodeStorage) !== undefined || nodeStorage.separatorCandidateKindNames.length > 0;
 	return flagged ? canonicalSeparatedListField(nodeStorage) : undefined;
 }
 
@@ -553,7 +535,7 @@ function separatorCandidateIds(list: AssembledList, ctx: ReadFactsCtx): number[]
 }
 
 export function separatorKindArgs(list: AssembledList, ctx: ReadFactsCtx): string | undefined {
-	if (list.separatorRule === undefined) return undefined;
+	if (list.separatorCandidateKindNames.length === 0) return undefined;
 	const candidates = separatorCandidateIds(list, ctx).map((id) => tokenGroup(id, ctx));
 	return `candidates = [${candidates.join(', ')}]`;
 }

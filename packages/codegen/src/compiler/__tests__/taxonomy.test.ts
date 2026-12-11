@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../model/node-map.ts';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
@@ -15,6 +16,7 @@ beforeAll(async () => {
 	const linked = linkPredicted(raw);
 	const normalized = normalizeGrammar(linked);
 	nodeMap = assemble(AssembleCtx.from(normalized));
+	stampConfigFacts(nodeMap.nodes.values());
 	// Mirror the generate() pipeline: determined slots leave the record
 	// before any classification runs.
 }, FULL_PIPELINE_TIMEOUT);

@@ -29,7 +29,7 @@ describe('a choice in the render rules', () => {
 			`${grammar}: carries a rule id, so a fact stamped by the choice's id reaches it`,
 			async () => {
 				const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });
-				expect(choicesWithoutId((nodeMap.normalizedRules ?? {}) as Record<string, Node>)).toEqual([]);
+				expect(choicesWithoutId(nodeMap.normalizedRules as Record<string, Node>)).toEqual([]);
 			},
 			FULL_PIPELINE_TIMEOUT
 		);

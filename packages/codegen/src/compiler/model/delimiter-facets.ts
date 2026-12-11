@@ -1,7 +1,7 @@
 import { SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { RenderRule } from '../../types/rule.ts';
-import { contentLeavesOf, freeTextOf } from './delimited.ts';
+import { contentLeavesOf, freeTextOf, type ModelTrees, type RenderTable } from './delimited.ts';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,
@@ -101,8 +101,8 @@ function membersOf(rule: RenderRule): readonly RenderRule[] {
 	return 'content' in rule && rule.content !== undefined ? membersOf(rule.content as RenderRule) : [rule];
 }
 
-function leadOf(token: AssembledLexedPattern, facet: AssembledNonterminal): string {
-	const members = membersOf(token.renderRule);
+function leadOf(token: AssembledLexedPattern, facet: AssembledNonterminal, rules: RenderTable): string {
+	const members = membersOf(rules[token.kind]!);
 	const at = members.findIndex((member) => member.fieldName === facet.fieldName);
 	return members
 		.slice(0, at)
@@ -142,17 +142,17 @@ function gateOf(open: AssembledLexedPattern): FreeTextGate | undefined {
 			};
 }
 
-function stampContentLeaves(node: AbstractAssembledCompound, close: AssembledLexedPattern, nodes: Nodes): void {
+function stampContentLeaves(node: AbstractAssembledCompound, close: AssembledLexedPattern, trees: ModelTrees): void {
 	for (const facet of close.slots.filter((slot) => slot.delimiterRole === 'content')) {
 		const pattern = facet.values.find(isPatternValue)?.pattern;
-		const leaves = pattern === undefined ? [] : contentLeavesOf(node, nodes, pattern);
+		const leaves = pattern === undefined ? [] : contentLeavesOf(node, trees, pattern);
 		if (leaves.length !== 1)
 			throw emitShapeFailure({ code: 'delimiter-content-unreadable', message: `delimiters: '${node.kind}''s closer '${close.kind}' holds content in '${facet.name}', which ${leaves.length === 0 ? 'no content leaf' : `${leaves.length} content leaves (${leaves.join(', ')})`} reads, where one reads it` });
 		facet.contentLeaf = leaves[0]!;
 	}
 }
 
-function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, close: AssembledLexedPattern): DelimiterFacets {
+function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, close: AssembledLexedPattern, rules: RenderTable): DelimiterFacets {
 	const [openSlot, closeSlot] = slotsOf(node, open, close);
 	const facet = derivedFacetOf(node.kind, open);
 	const mirror = derivedFacetOf(node.kind, close);
@@ -164,16 +164,18 @@ function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, c
 		arms: armsOf(node.kind, facet),
 		...(run === undefined ? {} : { run: run.char }),
 		...(run?.max === undefined ? {} : { maxRun: run.max }),
-		closeLead: leadOf(close, mirror),
+		closeLead: leadOf(close, mirror, rules),
 		...(escape === undefined ? {} : { escape })
 	};
 }
 
-function* delimitedPairs(nodes: Nodes): Generator<readonly [AbstractAssembledCompound, AssembledLexedPattern, AssembledLexedPattern]> {
+function* delimitedPairs({ nodes, rules }: ModelTrees): Generator<readonly [AbstractAssembledCompound, AssembledLexedPattern, AssembledLexedPattern]> {
 	for (const node of nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.renderRule.type !== SEQ) continue;
-		const members = nodeStorage.renderRule.members;
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
+		const rule = rules[nodeStorage.kind]!;
+		if (rule.type !== SEQ) continue;
+		const members = rule.members;
 		const open = delimiterTokenOf(members[0], nodes);
 		const close = delimiterTokenOf(members.at(-1), nodes);
 		if (open !== undefined && close !== undefined && open !== close) yield [nodeStorage, open, close];
@@ -189,23 +191,24 @@ export function delimiterOwners(nodes: Nodes): ReadonlySet<string> {
 	);
 }
 
-export function stampDelimiterTokens(nodes: Nodes): void {
-	for (const [node, open, close] of delimitedPairs(nodes)) {
+export function stampDelimiterTokens(trees: ModelTrees): void {
+	for (const [node, open, close] of delimitedPairs(trees)) {
 		claim(node.kind, open);
 		claim(node.kind, close);
 	}
 }
 
 export function stampDelimiterFacets(nodeMap: NodeMap): void {
-	for (const [node, open, close] of delimitedPairs(nodeMap.nodes)) {
+	const trees: ModelTrees = { nodes: nodeMap.nodes, rules: nodeMap.normalizedRules };
+	for (const [node, open, close] of delimitedPairs(trees)) {
 		claim(node.kind, open);
 		claim(node.kind, close);
 		stampRoles(node.kind, open, (slot) => openRole(slot, close));
 		stampRoles(node.kind, close, (slot) => closeRole(slot, open));
-		node.delimiterFacets = factsOf(node, open, close);
+		node.delimiterFacets = factsOf(node, open, close, trees.rules);
 		node.delimiterPreference = preferenceOf(slotsOf(node, open, close)[0], open);
-		stampContentLeaves(node, close, nodeMap.nodes);
-		const freeText = freeTextOf(node, nodeMap.nodes, node.delimiterFacets.escape);
+		stampContentLeaves(node, close, trees);
+		const freeText = freeTextOf(node, trees, node.delimiterFacets.escape);
 		const gate = gateOf(open);
 		node.freeText = freeText === undefined || gate === undefined ? freeText : { ...freeText, gate };
 		for (const leaf of node.freeText?.leaves ?? []) {

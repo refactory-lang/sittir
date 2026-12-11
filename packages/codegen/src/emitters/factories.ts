@@ -3079,7 +3079,7 @@ export function listOptionDefaults(
 
 export function listHasOptions(node: AssembledList): boolean {
 	return (
-		node.separatorRule !== undefined || node.leadingDelimiter === 'optional' || node.trailingDelimiter === 'optional'
+		node.separatorCandidateKindNames.length > 0 || node.leadingDelimiter === 'optional' || node.trailingDelimiter === 'optional'
 	);
 }
 
@@ -3088,7 +3088,7 @@ function listOptionParts(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ) {
-	const hasSeparatorKindOption = node.separatorRule !== undefined;
+	const hasSeparatorKindOption = node.separatorCandidateKindNames.length > 0;
 	const candidateKindNames = hasSeparatorKindOption
 		? node.separatorCandidateKindNames.filter((k) => hasCatalogEntry(kindEntries, k))
 		: [];

@@ -35,8 +35,7 @@ import type { ModelMount, ModelSlot, SlotModel, TemplateFact } from '../../../bi
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../shared.ts';
-import { SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
-import type { RenderRule } from '../../../types/rule.ts';
+import { CHOICE, SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
 import {
 	AbstractAssembledCompound,
 	AssembledLexedPattern,
@@ -1005,16 +1004,18 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		return reaching.every(fills) ? only.name : undefined;
 	};
 	const tokenText = (token: AbstractAssembledCompound, input: string | null, preferred: string | null): string => {
-		const part = (rule: RenderRule): string => {
-			if (rule.type === SEQ) return rule.members.map(part).join('');
-			const slot = rule.fieldName === undefined ? undefined : token.slots.find((candidate) => candidate.fieldName === rule.fieldName);
-			if (slot?.delimiterRole === 'input') return input ?? '';
-			if (slot?.delimiterRole === 'preferred') return preferred ?? '';
-			if (slot !== undefined) return '';
-			if (rule.type === STRING) return rule.value;
-			return 'content' in rule && rule.content !== undefined ? part(rule.content as RenderRule) : '';
+		const part = (layout: unknown): string => {
+			const node = layout as { readonly slot?: string } & Readonly<Record<string, unknown>>;
+			if (node.slot !== undefined) {
+				const role = token.slots.find((candidate) => candidate.fieldName === node.slot)?.delimiterRole;
+				return role === 'input' ? (input ?? '') : role === 'preferred' ? (preferred ?? '') : '';
+			}
+			const [type, held] = Object.entries(node).find(([key]) => key !== 'multiplicity' && key !== 'separator')!;
+			if (type === SEQ) return (held as readonly unknown[]).map(part).join('');
+			if (type === STRING) return held as string;
+			return type !== CHOICE && Array.isArray(held) && held.length === 1 ? part(held[0]) : '';
 		};
-		return part(token.renderRule);
+		return part(token.templateLayout);
 	};
 	const spelledReadsOf = (kind: string) => {
 		const node = nodeOf(kind);

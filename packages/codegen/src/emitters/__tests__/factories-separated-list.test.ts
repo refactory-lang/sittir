@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 /**
  * factories.ts — 'separatedList' construct/factory emission (separator-as-slot
  * Task 6).
@@ -243,6 +244,8 @@ describe('factories emitter — separatedList', () => {
 				slots: [forwardingSlot]
 			})
 		);
+		nodeMap.normalizedRules['wrapper'] = MEMBER_ELEMENT_RENDER_RULE;
+		stampConfigFacts(nodeMap.nodes.values());
 		const emitted = emitFactories({ grammar: 'test', nodeMap, generatedIdTables });
 
 		const wrapperOverloads = [...emitted.matchAll(/^export function buildWrapper(<[^\n]*>)?\(([^\n]*)\): ReturnType<typeof _buildWrapper>;$/gm)].map(

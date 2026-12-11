@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../model/node-map.ts';
 import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import type { Rule } from '../../types/rule.ts';
@@ -25,7 +26,9 @@ function buildNodeMap(rules: Record<string, Rule<'evaluate'>>) {
 		word: null,
 		references: []
 	};
-	return assemble(AssembleCtx.from(normalizeGrammar(linkPredicted(raw))));
+	const nodeMap = assemble(AssembleCtx.from(normalizeGrammar(linkPredicted(raw))));
+	stampConfigFacts(nodeMap.nodes.values());
+	return nodeMap;
 }
 
 describe('hidden choice-of-kinds rules are supertypes', () => {
