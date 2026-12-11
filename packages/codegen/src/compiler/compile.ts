@@ -58,7 +58,7 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 
 	if (!bound) nodeMap.unbound = true;
-	completeNodeMap(diagnosis.assembled.collected, grammar);
+	carryingRecords({ grammar, records: grammarDiagnostics }, () => completeNodeMap(diagnosis.assembled.collected, grammar));
 
 	return {
 		grammar,
@@ -88,6 +88,16 @@ export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof coll
 	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
 	stampConfigFacts(nodeMap.nodes.values());
 	deriveSurface({ nodeMap, generatedIdTables: linked.generatedIdTables });
+}
+
+export function carryingRecords(ctx: { readonly grammar: string; readonly records: readonly GrammarDiagnostic[] }, complete: () => void): void {
+	try {
+		complete();
+	} catch (error) {
+		if (!(error instanceof EmitHaltedError)) throw error;
+		const blocking = (error.blocking as readonly GrammarDiagnostic[]).map((record) => (record.grammar === '' ? { ...record, grammar: ctx.grammar } : record));
+		throw new EmitHaltedError(blocking, ctx.records);
+	}
 }
 
 export async function evaluationIdTables(

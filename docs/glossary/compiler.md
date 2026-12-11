@@ -7469,9 +7469,13 @@ One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) an
 
 One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
 
+### `packages/codegen/src/compiler/compile.ts::carryingRecords`
+
+Runs a node map's completion. A refusal raised there keeps the grammar's records on the error (`EmitHaltedError.records`) and names the grammar, so the CLI writes `grammar-diagnostics.json` before it fails.
+
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
-The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) its reserved wordsets and config facts are stamped (`stampReservedWordsets`, `stampConfigFacts`), and the surface is derived (`deriveSurface`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) its reserved wordsets and config facts are stamped (`stampReservedWordsets`, `stampConfigFacts`), and the surface is derived (`deriveSurface`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further, adding a refusal to that diagnosis rather than replacing it.
 
 ### `packages/codegen/src/compiler/fold-displays.ts::KindDisplay`
 

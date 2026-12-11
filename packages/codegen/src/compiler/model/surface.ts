@@ -68,16 +68,21 @@ function stampSlotFactoryFacts(nodeMap: NodeMap, { factoryShapes, factorySlots }
 
 type SeatAt = (parent: AssembledNode, slot: AssembledNonterminal, value: NodeOrTerminal) => Seat | undefined;
 
-function stampValueSeats(node: AssembledNode, seatAt: SeatAt): void {
-	if (node.modelType === 'alias') return;
-	for (const slot of node.slots) {
-		for (const value of slot.values) {
-			if (!isNodeRef(value)) continue;
-			const seat = seatAt(node, slot, value);
-			if (value.seat !== undefined && JSON.stringify(value.seat) !== JSON.stringify(seat)) {
-				throw new Error(`surface: a value of '${node.kind}.${slot.name}' is held under two seats, so one seat cannot be recorded on it`);
+function stampValueSeats(nodes: Iterable<AssembledNode>, seatAt: SeatAt): void {
+	const decided = new Map<NodeOrTerminal, string>();
+	for (const node of nodes) {
+		if (node.modelType === 'alias') continue;
+		for (const slot of node.slots) {
+			for (const value of slot.values) {
+				if (!isNodeRef(value)) continue;
+				const seat = seatAt(node, slot, value);
+				const spelled = JSON.stringify(seat ?? null);
+				if ((decided.get(value) ?? spelled) !== spelled) {
+					throw new Error(`surface: a value of '${node.kind}.${slot.name}' is held under two seats, so one seat cannot be recorded on it`);
+				}
+				decided.set(value, spelled);
+				if (seat !== undefined) value.seat = seat;
 			}
-			if (seat !== undefined) value.seat = seat;
 		}
 	}
 }
@@ -109,7 +114,7 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 	const wires = collectPolymorphWires(nodeMap, { silent: true });
 	const seatAt = (parent: AssembledNode, slot: AssembledNonterminal, value: NodeOrTerminal): Seat | undefined =>
 		spelledSeat(parent.kind, seatOf(parent, slot, value, nodeMap, wires.byKind.get(parent.kind)), wires);
-	for (const node of nodeMap.nodes.values()) stampValueSeats(node, seatAt);
+	stampValueSeats(nodeMap.nodes.values(), seatAt);
 	for (const [kind, node] of nodeMap.nodes) {
 		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
 		node.stampRecordFacts({

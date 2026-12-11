@@ -8216,7 +8216,7 @@ reads it beside the slot seats.
 
 ### `packages/codegen/src/compiler/model/surface.ts::stampValueSeats`
 
-Writes each slot value's seat. A value held under two parents whose seats differ is an error, since the value has one `seat`.
+Writes each slot value's seat. A value held under two parents whose seats differ is an error, since the value has one `seat`. Having no seat under one parent differs from having one under the other, whichever parent is visited first.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::elementSeats`
 
