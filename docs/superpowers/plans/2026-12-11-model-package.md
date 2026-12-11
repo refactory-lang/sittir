@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; not started. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open.
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5), Parts 2–4 not started. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model.
 
 ## Global Constraints
 
@@ -80,8 +80,8 @@ The census lists, for each input, the declaration (file and line), its readers o
 | `ParserLanguage`, `ParsedTree`, `TreeParser`, `RawNodeEntry`, `LlvmTool`; `RawGrammar`, `LinkedGrammar`, `SimplifiedGrammar`, `AssembledNodeMap`, `Compilation` | `engine-loader.ts`, `validate/node-types-loader.ts`, `scripts/native-binary-freshness.ts`; the phases' signatures | stay: loader and phase types |
 | `NodeMap`, `AssembledNode`, `DelimiterFacetRole`, `SerializedNodeModel`, `FactoryShape`, `FactorySlotMeta`, `PolymorphVariantDescriptor`, `PolymorphVariantMap` | `compiler/`, `emitters/`, `polymorph-variant.ts` | node model, Part 2 |
 
-- [ ] **Step 1: Write the census**, with the inputs and sorts above.
-- [ ] **Step 2: Send it to `sittir-brainstorm` and stop.** Brainstorm reviews it, takes any sort in question to the user, and records it. Tasks 3–4 move what it sorts into Part 1.
+- [x] **Step 1: Write the census**, with the inputs and sorts above.
+- [x] **Step 2: Send it to `sittir-brainstorm` and stop.** Brainstorm reviews it, takes any sort in question to the user, and records it. Tasks 3–4 move what it sorts into Part 1.
 
 ### Task 2: The pinned type check and the pinned build know the model
 
@@ -90,18 +90,18 @@ The census lists, for each input, the declaration (file and line), its readers o
 - Modify: `packages/codegen/src/bootstrap/bootstrap.ts`. `pinnedTypePaths` leaves out the package that constant names. `bootstrapSteps` builds `packages/model` before `packages/common` when the pinned checkout holds `packages/model/package.json`.
 - Test: `packages/codegen/src/bootstrap/__tests__/pinned-types.test.ts`, `packages/codegen/src/bootstrap/__tests__/bootstrap.test.ts`.
 
-- [ ] **Step 1: Write the failing tests,** with the existing tests' checkout fixtures:
+- [x] **Step 1: Write the failing tests,** with the existing tests' checkout fixtures:
   - `pinnedTypeEscapes` returns no escape for `<checkout>/packages/model/src/render-body.ts`, listed as `Imported via '@sittir/model/render-body' from file '<checkout>/packages/codegen/src/emitters/render-body.ts'`. It returns none for a model file that another model file imports by a relative path.
   - It still returns an escape for a file of another `@sittir/*` package outside the pin, imported by its package specifier.
   - `pinnedTypePaths`, over a checkout whose `packages/model/package.json` names `@sittir/model` with an existing `types` target, has no `@sittir/model` key, and still maps the other packages.
   - `bootstrapSteps` over a checkout with `packages/model/package.json` builds `packages/model` before `packages/common`. Over a checkout without it, its steps are today's.
-- [ ] **Step 2: Run them, and see the first, third and fourth fail.**
+- [x] **Step 2: Run them, and see the first, third and fourth fail.**
   Run: `pnpm exec vitest run packages/codegen/src/bootstrap`
-- [ ] **Step 3: Implement the three changes.**
-- [ ] **Step 4: Run the tests and the pinned check.**
+- [x] **Step 3: Implement the three changes.**
+- [x] **Step 4: Run the tests and the pinned check.**
   Run: `pnpm exec vitest run packages/codegen/src/bootstrap && pnpm run type-check:pinned-types`
   Expected: green.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   ```bash
   git commit -m "fix(bootstrap): the pinned type check reads @sittir/model from the workspace, and the pinned build builds it"
   ```
@@ -135,21 +135,21 @@ The census lists, for each input, the declaration (file and line), its readers o
 **Interfaces:**
 - Produces: `@sittir/model/error-kind`, `@sittir/model/delimiter`, `@sittir/model/blank-arm`, `@sittir/model/arms` and, when moved here, `@sittir/model/multiplicity`, exporting the moved declarations under their current names.
 
-- [ ] **Step 1: Write the failing guards** in `model-package.test.ts`:
+- [x] **Step 1: Write the failing guards** in `model-package.test.ts`:
   - `packages/model/package.json` isn't private. Its `dependencies` are exactly `@sittir/types`, and no other `@sittir/*` package is in any of its dependency fields.
   - No `.ts` module under `packages/*/src`, `packages/*/tests` or `packages/*/scripts` re-exports a declaration that a `packages/model/src` module declares, except a `packages/common/src` module forwarding from a subpath in the model's `publishConfig.exports`. A re-export is an `export … from` naming `@sittir/model/…` or a model file by relative path, or an `export` list that names a binding imported from either.
   - No module under `packages/codegen` or `packages/tools` imports a declaration through `@sittir/common` that a `packages/model/src` module declares.
   - `packages/tools/src/codegen-surface.ts` re-exports no type that a `packages/model/src` module declares.
-- [ ] **Step 2: Run it, and see the manifest guard fail.**
+- [x] **Step 2: Run it, and see the manifest guard fail.**
   Run: `pnpm exec vitest run packages/tools/tests/model-package.test.ts`
-- [ ] **Step 3: Create the package and its configuration, and run `pnpm install`.**
-- [ ] **Step 4: Move the shared declarations.** Common forwards them, and codegen and tools import them from the model.
-- [ ] **Step 5: Move the glossary entries** with `doc_entry rekey` (for example, `packages/common/src/error-kind.ts::ERROR_KIND_ID` becomes `packages/model/src/error-kind.ts::ERROR_KIND_ID`) into `docs/glossary/packages-model-src.md`.
-- [ ] **Step 6: Run the checks.**
+- [x] **Step 3: Create the package and its configuration, and run `pnpm install`.**
+- [x] **Step 4: Move the shared declarations.** Common forwards them, and codegen and tools import them from the model.
+- [x] **Step 5: Move the glossary entries** with `doc_entry rekey` (for example, `packages/common/src/error-kind.ts::ERROR_KIND_ID` becomes `packages/model/src/error-kind.ts::ERROR_KIND_ID`) into `docs/glossary/packages-model-src.md`.
+- [x] **Step 6: Run the checks.**
   Run: `pnpm exec vitest run packages/tools/tests/model-package.test.ts packages/codegen && pnpm run type-check && pnpm run type-check:pinned-types && pnpm run check:published && pnpm run lint && pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`
   Expected: green; the published guard packs the model and its smoke test passes; the count of undocumented declarations doesn't rise.
-- [ ] **Step 7: Prove the published guard once.** Add a `publishConfig.exports` entry for a model module that common doesn't forward, run `pnpm run check:published`, see it report the gap, and revert.
-- [ ] **Step 8: Commit**
+- [x] **Step 7: Prove the published guard once.** Add a `publishConfig.exports` entry for a model module that common doesn't forward, run `pnpm run check:published`, see it report the gap, and revert.
+- [x] **Step 8: Commit**
   ```bash
   git commit -m "feat(model): @sittir/model holds the facts codegen shares with the runtime, and @sittir/common forwards them"
   ```
@@ -164,28 +164,28 @@ The census lists, for each input, the declaration (file and line), its readers o
 **Interfaces:**
 - Produces: `@sittir/model/render-body`, exporting Task 1's first two tooling rows under their current names, and a workspace-only module per other Part 1 tooling row.
 
-- [ ] **Step 1: Move one module's declarations, and remove its readers' copies.**
-- [ ] **Step 2: Run the checks.**
+- [x] **Step 1: Move one module's declarations, and remove its readers' copies.**
+- [x] **Step 2: Run the checks.**
   Run: `pnpm run type-check && pnpm run type-check:pinned-types && pnpm run check:published && pnpm exec vitest run packages/tools/tests/model-package.test.ts`, then the readers' tests the census names.
   Expected: green.
-- [ ] **Step 3: Commit, and repeat from Step 1 for the next module.**
+- [x] **Step 3: Commit, and repeat from Step 1 for the next module.**
   ```bash
   git commit -m "refactor(model): <file>'s type has one declaration, in @sittir/model"
   ```
 
 ### Task 5: Part 1's gate and PR
 
-- [ ] **Step 1: Regenerate and compare.**
+- [x] **Step 1: Regenerate and compare.**
   Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates`
   Expected: no change.
-- [ ] **Step 2: Validate.**
+- [x] **Step 2: Validate.**
   Run: `pnpm run validate:native && pnpm run validate:history`
   Expected: +0 −0 on every grammar.
-- [ ] **Step 3: Run the unit suite.**
+- [x] **Step 3: Run the unit suite.**
   Run: `pnpm test`
   Expected: the base's failures only. A new failure is isolated by stash-and-rerun before it is accepted.
-- [ ] **Step 4: Run Codex's adversarial review.** Its findings and their dispositions go in the PR body.
-- [ ] **Step 5: Open the PR.** Its body lists the census rows it moved and the gate's numbers. It also says that the first pin bump after it lands must show the pinned build building the model and the pinned type check passing. Tick Tasks 1–5 and the Status line, and report to brainstorm.
+- [x] **Step 4: Run Codex's adversarial review.** Its findings and their dispositions go in the PR body.
+- [x] **Step 5: Open the PR.** Its body lists the census rows it moved and the gate's numbers. It also says that the first pin bump after it lands must show the pinned build building the model and the pinned type check passing. Tick Tasks 1–5 and the Status line, and report to brainstorm.
 
 ## Part 2: The node model's shapes and the record
 
