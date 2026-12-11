@@ -88,8 +88,7 @@ describe('NodeMap structure', () => {
 		for (const [_kind, node] of python.nodeMap.nodes) {
 			if (storageNodeOf(node).modelType === 'branch') {
 				branchCount++;
-				// AssembledBranch.rule should be present
-				expect((storageNodeOf(node) as any).rule).toBeDefined();
+				expect(python.nodeMap.normalizedRules[storageNodeOf(node).kind]).toBeDefined();
 			}
 		}
 		expect(branchCount).toBeGreaterThan(0);

@@ -193,7 +193,7 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 				return { joinPairClassCombos: combos, joinPairLeftChars: lefts, joinPairRightChars: rights };
 			})(),
 			externals: ruleListParts(config.nodeMap.externals ?? []).names,
-			rules: config.renderRules?.rules ?? config.nodeMap.normalizedRules ?? {},
+			rules: config.renderRules?.rules ?? config.nodeMap.normalizedRules,
 			visitingHelpers: new Set<string>(),
 			emittedSlotNames: new Set<string>(),
 			seamBoundaries: this.#seamBoundaries,
@@ -296,7 +296,7 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 	#recordDroppedTokens(node: AssembledNode, body: Body): void {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AbstractAssembledCompound)) return;
-		const rule = this.#ctx.rules[node.kind] ?? nodeStorage.renderRule;
+		const rule = this.#ctx.rules[node.kind]!;
 		const tokens = droppedLiteralTexts(rule, body, nodeStorage);
 		const misplaced = positionedDroppedLiterals(rule, body, nodeStorage, (kind) => concreteKindsOf(kind, this.#ctx.nodeMap));
 		if (tokens.length > 0 || misplaced.length > 0) this.#droppedTokens.push({ kind: node.kind, tokens, misplaced });
@@ -633,7 +633,7 @@ function emitOne(node: AssembledNode, ctx: EmitCtx): Body | undefined {
 
 export function emitBranchTemplate(node: SlotBearingCompound | AssembledAlias<SlotBearingCompound>, ctx: EmitCtx): Body {
 	const nodeStorage = storageNodeOf(node);
-	const top = ctx.rules[nodeStorage.kind] ?? nodeStorage.renderRule;
+	const top = ctx.rules[nodeStorage.kind]!;
 	const ctxWithSlots: EmitCtx = {
 		...ctx,
 		ownerKind: node.kind,
@@ -1081,12 +1081,7 @@ function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx)
 		rule.inline === true &&
 		(() => {
 			const target = ctx.nodeMap.nodes.get(rule.name);
-			return (
-				target !== undefined &&
-				'renderRule' in target &&
-				target.renderRule !== undefined &&
-				target.renderRule.type !== CHOICE
-			);
+			return target !== undefined && target.modelType !== 'alias' && target instanceof AbstractAssembledCompound && ctx.rules[rule.name]!.type !== CHOICE;
 		})();
 
 	if (symbolFieldName !== undefined && !isInlineableHiddenHelper) {
@@ -1103,14 +1098,14 @@ function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx)
 	}
 	if (rule.type === SYMBOL && rule.inline === true) {
 		const targetNode = ctx.nodeMap.nodes.get(rule.name);
-		if (targetNode && 'renderRule' in targetNode && targetNode.renderRule) {
+		if (targetNode !== undefined && targetNode.modelType !== 'alias' && targetNode instanceof AbstractAssembledCompound) {
 			if (ctx.visitingHelpers.has(rule.name)) {
 				const slotName = rule.name.replace(/^_+/, '') || 'children';
 				return emitScalarSlot(slotName);
 			}
 			ctx.visitingHelpers.add(rule.name);
 			try {
-				const helperRenderRule = ctx.rules[rule.name] ?? (targetNode as { renderRule: RenderRule }).renderRule;
+				const helperRenderRule = ctx.rules[rule.name]!;
 				const helperCtx: EmitCtx = {
 					...ctx,
 					ownerKind: targetNode.kind

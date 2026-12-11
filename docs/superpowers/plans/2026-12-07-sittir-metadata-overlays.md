@@ -612,6 +612,8 @@ The two stamps that today land after compile move into compile, so every fact th
 
 ### Task 15: Hydrate the node
 
+**Status:** done. No node holds a rule tree. Three things differ from the steps below. `configSlots`, `soleSlot` and the compound's `parameterless` are stamped by one pass, `stampConfigFacts`, that `completeNodeMap` runs after `hydrateSlotRefs`: at the points named below, slot references are still unresolved. A read before the pass throws. `innerGaps`' tree comes from the node map's table through its context, and a hand-built test map holds an empty template for each node. The discovery tools read a compound's rule from the render table and a leaf's or a list's from the simplified one, and print what they printed before. The regen has no generated diff and no row moves.
+
 **Files:**
 - Modify: `compiler/model/node-map.ts`.
   - The constructors keep no tree.

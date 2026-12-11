@@ -25,10 +25,10 @@
 ## PRs and status
 
 - **Tasks 1 to 4** merged from `perf/dedup-phase3` on 2026-12-08 as cc66efb49, and **the parity records (Tasks 7 and 10)** from master the same day as cdacd30ab, by sittir-implement. The parity records are recorded through the reader APIs, so every later task runs against them.
-- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11 and 12, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase).
+- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11, 12 and 15, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase). Task 15 joined on 2026-12-11: the user picked "Fold it in" over its own PR after this one, so the final gate, Codex's review and the paired session run once for both, the paired session taking Task 15's threshold rows.
 - **The gates run once, on the PR's final head:** the full suite, validate history, the ARM64 paired runs, the census and Codex's review. Until then each task's commits stay green on the task's targeted tests, CI's cargo tests (navigation parity included) and the commit hooks (the user, 2026-12-09, replacing a gate per task). Each task's Status line names its branch, its head and what is left; the PR updates it as it pushes.
 - **Two renames ride the PR** (the user, 2026-12-09): the handle field `$entry` becomes `$textRef`, and `Arena.placeEntry` becomes `placeTextRef`, since each holds a TextRef now.
-- **Task 15 is a follow-up, its own PR** after the deduplication PR merges and ahead of the transforms plan's list tasks (the user, 2026-12-10: "dedupe plan rather").
+- **Task 15 lands ahead of the transforms plan's list tasks** (the user, 2026-12-10: "dedupe plan rather").
 
 ## Review Focus
 

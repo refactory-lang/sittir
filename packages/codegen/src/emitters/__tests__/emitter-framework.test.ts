@@ -18,12 +18,12 @@ import { flatten } from '../../compiler/flatten.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 
+function labelRender(label: string) {
+	return flatten({ type: SEQ, members: [{ type: STRING, value: label }] } satisfies SeqRule<'link'>);
+}
+
 function makeBranch(kind: string, label: string, kindEntries: readonly GeneratedKindEntry[]): AssembledBranch {
-	const rule: SeqRule<'link'> = {
-		type: SEQ,
-		members: [{ type: STRING, value: label }]
-	};
-	const render = flatten(rule);
+	const render = labelRender(label);
 	return new AssembledBranch(kind, render, render, { kindEntries });
 }
 
@@ -34,12 +34,13 @@ function makeHiddenHelperNodeMap(kindEntries: readonly GeneratedKindEntry[]): No
 	};
 	const nodes = new Map<string, AssembledNode>();
 	const helperRender = flatten(helperRule);
-	nodes.set('_assignment_eq', new AssembledBranch('_assignment_eq', { ...helperRender, annotations: { hoisted: true } }, { ...helperRender, annotations: { hoisted: true } }, { kindEntries }));
+	const hoisted = { ...helperRender, annotations: { hoisted: true as const } };
+	nodes.set('_assignment_eq', new AssembledBranch('_assignment_eq', hoisted, hoisted, { kindEntries }));
 	nodes.set('identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries }));
 	for (const [kind, node] of layoutNodes(kindEntries)) nodes.set(kind, node);
 	resolveIrKeys(nodes);
 	const helperSlots = storageNodeOf(nodes.get('_assignment_eq')!).slots;
-	return { ...makeNodeMapWith(nodes), slotByRuleId: new Map([['_assignment_eq', new Map(helperSlots.flatMap((slot) => slot.sourceRuleIds.map((id) => [id, slot] as const)))]]) };
+	return { ...makeNodeMapWith(nodes), normalizedRules: { _assignment_eq: hoisted }, slotByRuleId: new Map([['_assignment_eq', new Map(helperSlots.flatMap((slot) => slot.sourceRuleIds.map((id) => [id, slot] as const)))]]) };
 }
 
 function makeHiddenSupertypeNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap {
@@ -73,7 +74,7 @@ function makeHiddenSupertypeNodeMap(kindEntries: readonly GeneratedKindEntry[]):
 
 describe('loop-driven emitters', () => {
 	it('store collection state on the instance, not in module globals', () => {
-		const { nodeMap, generatedIdTables } = withGeneratedIdTables(() => makeNodeMapWith(new Map()));
+		const { nodeMap, generatedIdTables } = withGeneratedIdTables(() => ({ ...makeNodeMapWith(new Map()), normalizedRules: { left_kind: labelRender('left'), right_kind: labelRender('right') } }));
 		const kindEntries = collectGeneratedKindEntries(generatedIdTables);
 		const left = new TemplateEmitter({ grammar: 'rust', nodeMap, kindEntries, joins: NO_JOINS });
 		const right = new TemplateEmitter({ grammar: 'rust', nodeMap, kindEntries, joins: NO_JOINS });

@@ -1,7 +1,7 @@
 import type { GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
 import { describe, expect, it } from 'vitest';
 import type { RenderRule } from '../../../types/rule.ts';
-import { AssembledBranch, AssembledNonterminal, type AssembledNode, type NodeOrTerminal } from '../node-map.ts';
+import { AssembledBranch, AssembledNonterminal, stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTablesFixture, withParseName } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { collectSitePreferences, registerOptions, undeclaredSeparatorSites } from '../site-preferences.ts';
 import { preference } from '../../../dsl/primitives/preference.ts';
@@ -41,6 +41,7 @@ describe('registerOptions — spelling sites', () => {
 		const { nodeMap, hex, content } = withGeneratedIdTablesFixture(hexNodeMap);
 		expect(hex.soleSlot).toBeUndefined();
 		registerOptions({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0x') } } as never });
+		stampConfigFacts(nodeMap.nodes.values());
 		expect(hex.configSlots).toEqual([content]);
 		expect(hex.soleSlot).toBe(content);
 		expect(hex.slots).toHaveLength(2);

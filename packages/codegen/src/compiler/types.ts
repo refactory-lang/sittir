@@ -351,7 +351,7 @@ export interface NodeMap {
 	readonly displayUnions?: DisplayUnions;
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly signatures: SignaturePool;
-	readonly normalizedRules?: Record<string, RenderRule>;
+	readonly normalizedRules: Record<string, RenderRule>;
 	readonly word?: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
