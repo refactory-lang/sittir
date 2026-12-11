@@ -12,6 +12,7 @@ import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { AliasStorage } from './alias-envelopes.ts';
 import type { IrSurface } from './model/surface.ts';
+import type { SpelledTriviaTable } from './model/spelled-trivia.ts';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
@@ -366,6 +367,9 @@ export interface NodeMap {
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
 	readonly irSurface: IrSurface;
+	readonly layout: ReadonlySet<string>;
+	readonly spelledTrivia: SpelledTriviaTable | undefined;
+	readonly reservedWordsets: Readonly<Record<string, readonly string[]>>;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;
 }

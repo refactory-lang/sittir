@@ -1,6 +1,9 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
-import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
+import type { AssembledNode, AssembledNonterminal, PassFacts } from './node-map.ts';
+import { reservedWordset } from '../../dsl/symbol-table.ts';
+import { layoutTokenKindsOf } from './layout-kinds.ts';
+import { spelledTriviaTable } from './spelled-trivia.ts';
 import { collectKindEntries } from './kind-discriminant.ts';
 import type {
 	ArmRoutes,
@@ -31,11 +34,24 @@ export function exportedIrKeyOf(node: AssembledNode): string | undefined {
 	return node.exported ? node.irKey : undefined;
 }
 
+function writeOnce(nodeMap: NodeMap, facts: Partial<PassFacts>): void {
+	for (const [fact, value] of Object.entries(facts)) {
+		const held = Object.getOwnPropertyDescriptor(nodeMap, fact);
+		if (held !== undefined && held.get === undefined) throw new Error(`surface: '${nodeMap.name}' already has its surface; the surface is derived once`);
+		Object.defineProperty(nodeMap, fact, { value, enumerable: true, writable: false, configurable: false });
+	}
+}
+
 export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap: NodeMap; readonly generatedIdTables: GeneratedIdTables }): void {
-	const surface = deriveIrSurface(nodeMap, collectKindEntries(nodeMap, generatedIdTables));
+	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+	const surface = deriveIrSurface(nodeMap, kindEntries);
 	const owners = ownerRoutesOf(nodeMap, surface.flattened, surface.armRoutes, surface.plan);
 	const paths = resolveBuilderPaths(nodeMap.name, nodeMap.nodes.values(), owners, surface.exported);
 	for (const node of nodeMap.nodes.values()) node.stampSurface({ ...paths.get(node.kind)!, exported: surface.exported.has(node.kind) });
-	if (Object.getOwnPropertyDescriptor(nodeMap, 'irSurface')?.value !== undefined) throw new Error(`surface: '${nodeMap.name}' already has its surface; the surface is derived once`);
-	Object.defineProperty(nodeMap, 'irSurface', { value: surface, enumerable: true, writable: false, configurable: false });
+	writeOnce(nodeMap, { irSurface: surface });
+	writeOnce(nodeMap, {
+		layout: layoutTokenKindsOf(nodeMap),
+		spelledTrivia: spelledTriviaTable(nodeMap),
+		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words]))
+	});
 }

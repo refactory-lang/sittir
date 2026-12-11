@@ -1,7 +1,7 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
 import { copyBaseOf } from '../dsl/automatic-variants.ts';
-import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenIrSurface } from './model/node-map.ts';
+import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenPassFacts } from './model/node-map.ts';
 import { linkFolds } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 
@@ -372,7 +372,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		for (const partition of own.values()) if (partition.form === 'refused') assembleDiagnostics.assembleWarnings.record(partition.failure);
 	}
 
-	const assembled: AssembledNodeMap = unwrittenIrSurface({
+	const assembled: AssembledNodeMap = unwrittenPassFacts({
 		name: normalized.name,
 		root: normalized.root,
 		nodes,

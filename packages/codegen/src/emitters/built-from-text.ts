@@ -7,7 +7,6 @@ import { classifyFactoryEmission } from '../compiler/model/shared.ts';
 import { interiorOf, type NodeInterior } from './interior.ts';
 import { leafReDeclaration } from './factories.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 
 type LeafGuard = NonNullable<ReturnType<typeof leafReDeclaration>>;
 
@@ -46,7 +45,7 @@ function builtFromTextOf(kind: string, node: AssembledNode, ctx: BuiltFromTextCt
 }
 
 function classifiedLeaves(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): (BuiltFromText | TextlessLeaf)[] {
-	const ctx = { nodeMap, kindEntries, referenced: referencedKinds(nodeMap), layout: layoutTokenKindsOf(nodeMap) };
+	const ctx = { nodeMap, kindEntries, referenced: referencedKinds(nodeMap), layout: nodeMap.layout };
 	return [...nodeMap.nodes].flatMap(([kind, node]) => builtFromTextOf(kind, node, ctx) ?? []);
 }
 

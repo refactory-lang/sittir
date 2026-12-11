@@ -42,7 +42,7 @@ import { foldOf, readBag } from '../../dsl/annotations.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
-import type { IrSurface, SurfaceFacts } from './surface.ts';
+import type { SurfaceFacts } from './surface.ts';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -1305,13 +1305,20 @@ export abstract class SurfacedNode {
 	}
 }
 
-export function unwrittenIrSurface<M extends { readonly name: string }>(map: M): M & { readonly irSurface: IrSurface } {
-	return Object.defineProperty(map, 'irSurface', {
-		configurable: true,
-		get(): never {
-			throw new Error(`surface: '${map.name}' has no surface yet (compile derives it last)`);
-		}
-	}) as M & { readonly irSurface: IrSurface };
+export const PASS_FACTS = ['irSurface', 'layout', 'spelledTrivia', 'reservedWordsets'] as const satisfies readonly (keyof NodeMap)[];
+
+export type PassFacts = Pick<NodeMap, (typeof PASS_FACTS)[number]>;
+
+export function unwrittenPassFacts<M extends { readonly name: string }>(map: M): M & PassFacts {
+	for (const fact of PASS_FACTS) {
+		Object.defineProperty(map, fact, {
+			configurable: true,
+			get(): never {
+				throw new Error(`surface: '${map.name}' has no surface yet, so no ${fact} (compile derives it last)`);
+			}
+		});
+	}
+	return map as M & PassFacts;
 }
 
 export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends SurfacedNode {

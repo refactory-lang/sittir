@@ -8,7 +8,7 @@ import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
 	type StoredHoist } from './node-members.ts';
-import { findOwnKindEntry, reservedWordset, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
+import { findOwnKindEntry, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
 import type { AssembledAlias, AuthoredCompound, ModelType, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, isUnresolvedRef, isNamelessCopy, isFoldedCopy } from '../compiler/model/node-map.ts';
@@ -270,7 +270,7 @@ function buildLeafReConsts(
 	const leafReConsts = new Map<string, string>();
 	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word) : undefined;
 	const relaxed = new Set(relaxedKeywordsOf(nodeMap));
-	const reserved = reservedWordset(nodeMap.reserved, 'global', kindEntries).words.filter((text) => !relaxed.has(text));
+	const reserved = (nodeMap.reservedWordsets.global ?? []).filter((text) => !relaxed.has(text));
 	const leafReserved = nodeMap.wordLeafReserved ?? [];
 	if (word?.rawFactoryName) {
 		const typeName = `_ReservedWord_${word.rawFactoryName}`;

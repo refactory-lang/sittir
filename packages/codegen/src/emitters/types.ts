@@ -5,7 +5,6 @@ import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '../dsl/symbol-ta
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isUnresolvedRef, isWordOrBuilderTextLeaf, surfaceNodeOf, type NodeOrTerminal } from '../compiler/model/node-map.ts';
-import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
@@ -253,7 +252,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		const node = nodeMap.nodes.get(kind)!;
 		return isFixedTextLeaf(node) && generatedTypes.has(node.typeName) && hasKindId(kind, kindEntries);
 	});
-	const layoutKinds = layoutTokenKindsOf(nodeMap);
+	const layoutKinds = nodeMap.layout;
 	for (const kind of keywordNamespaceKinds) {
 		const node = nodeMap.nodes.get(kind)!;
 		const id = kindDiscriminantExpr(kind, nodeMap, kindEntries);
@@ -529,7 +528,7 @@ interface NodeCategories {
 }
 
 function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
-	const layout = layoutTokenKindsOf(nodeMap);
+	const layout = nodeMap.layout;
 	const structNodes: StructuralNode[] = [];
 	const leafKinds: string[] = [];
 	const supertypes: { kind: string; subtypes: string[] }[] = [];

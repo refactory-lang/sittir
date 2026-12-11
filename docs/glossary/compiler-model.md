@@ -1277,9 +1277,17 @@ What the surface pass writes on a node: its builder routes (`SurfaceFacts`) and 
 
 The base of every node class, an alias included. `builderPath`, `builderPathAlternates` and `exported` read what the surface pass wrote and throw before it: an undefined `builderPath` means no builder exists, so it cannot also mean not derived yet. `stampSurface` writes once.
 
-### `packages/codegen/src/compiler/model/node-map.ts::unwrittenIrSurface`
+### `packages/codegen/src/compiler/model/node-map.ts::PASS_FACTS`
 
-Gives a node map an `irSurface` that throws until the surface pass writes it. The throwing property is not enumerable, so a spread or a key walk over an unsurfaced map does not read it; a spread of one also drops it, so a caller overriding a field before the pass assigns onto the map instead.
+The node map facts the surface pass writes: `irSurface`, and the record's map facts `layout` (the whitespace and depth token kinds a layout holds), `spelledTrivia` (how the comment forms are spelled, or why none is) and `reservedWordsets` (the literal words of each reserved wordset).
+
+### `packages/codegen/src/compiler/model/node-map.ts::PassFacts`
+
+The `NodeMap` members named by `PASS_FACTS`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::unwrittenPassFacts`
+
+Gives a node map the `PASS_FACTS` members as getters that throw until the surface pass writes them. The throwing properties are not enumerable, so a spread or a key walk over an unsurfaced map does not read them; a spread of one also drops them, so a caller overriding a field before the pass assigns onto the map instead.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotNamingInputs`
 
@@ -7462,7 +7470,7 @@ The node's `irKey` when the `ir` plan exports the node, undefined otherwise. The
 
 ### `packages/codegen/src/compiler/model/surface.ts::deriveSurface`
 
-The model's last pass: it writes each node's surface (`SurfacedNode::stampSurface`) and the node map's `irSurface`, once, as an enumerable, read-only property. `completeNodeMap` ends with it, so a compiled node map always carries its surface. A second call on the same node map throws.
+The model's last pass: it writes each node's surface (`SurfacedNode::stampSurface`) and the node map's `PASS_FACTS`, once each, as enumerable, read-only properties. The record facts are computed after the surface is written, because some read it. `completeNodeMap` ends with it, so a compiled node map always carries its surface. A second call on the same node map throws.
 
 ### `packages/codegen/src/compiler/model/surface.ts::IrSurface`
 

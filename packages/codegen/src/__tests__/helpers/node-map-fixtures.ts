@@ -17,7 +17,7 @@ import {
 	AssembledSupertype,
 	isFixedTextLeaf,
 	storageNodeOf,
-	unwrittenIrSurface
+	unwrittenPassFacts
 } from '../../compiler/model/node-map.ts';
 import { stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
@@ -39,7 +39,7 @@ export function withParseName(fieldName: string, values: readonly NodeOrTerminal
 const EMPTY_TEMPLATE: RenderRule = { type: SEQ, members: [] };
 
 export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
-	const nodeMap: NodeMap = unwrittenIrSurface({
+	const nodeMap: NodeMap = unwrittenPassFacts({
 		name: 'rust',
 		fileTypes: [],
 		nodes,
