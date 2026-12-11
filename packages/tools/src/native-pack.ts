@@ -111,6 +111,21 @@ export function unexpectedNativeFiles(entries: readonly string[], binding: Packe
 	return unpacked(entries).filter((file) => file.startsWith('native/') && !shipped.has(file));
 }
 
+export type ExportMap = Readonly<Record<string, Readonly<Record<string, string>>>>;
+
+export function exportGaps(workspace: ExportMap, packed: ExportMap, entries: readonly string[], workspaceOnly: readonly string[]): string[] {
+	const held = new Set(entries.map((entry) => entry.replace(/^package\//, './')));
+	const dropped = Object.keys(workspace)
+		.filter((subpath) => !(subpath in packed) && !workspaceOnly.includes(subpath))
+		.map((subpath) => `${subpath}: exported in the workspace but not by the pack`);
+	const missing = Object.entries(packed).flatMap(([subpath, conditions]) =>
+		Object.entries(conditions)
+			.filter(([, target]) => !held.has(target))
+			.map(([condition, target]) => `${subpath}: ${condition} points at ${target}, which the pack does not hold`)
+	);
+	return [...dropped, ...missing];
+}
+
 export interface GrammarManifest {
 	readonly version: string;
 	readonly optionalDependencies?: Readonly<Record<string, string>>;

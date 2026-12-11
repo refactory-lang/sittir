@@ -17,6 +17,7 @@ import {
 	NATIVE_PACKAGES_DIR,
 	assembleNativePackages,
 	changesetFixedGroups,
+	exportGaps,
 	grammarNapiPackage,
 	grammarPackageName,
 	nativePackGaps,
@@ -28,6 +29,7 @@ import {
 	readManifest,
 	releaseGroupGaps,
 	unexpectedNativeFiles,
+	type ExportMap,
 	type GrammarManifest,
 	type PlatformPackageManifest
 } from '../native-pack.ts';
@@ -43,7 +45,15 @@ if (rendered !== source) throw new Error(name + ': rendered ' + JSON.stringify(r
 console.log('@sittir/' + name + ': createEngine, parse and render from the installed package');
 `;
 
+const LIBRARIES = ['types', 'common', 'codegen'] as const;
+const WORKSPACE_ONLY_EXPORTS: Partial<Record<(typeof LIBRARIES)[number], readonly string[]>> = { common: ['./testing'] };
+
+const IMPORT_CHECK = `for (const specifier of process.argv.slice(2)) await import(specifier);
+console.log('every exported subpath imports from the installed packages');
+`;
+
 const TYPES_CHECK = `import type { SlotKey } from '@sittir/types';
+export type * as Vocabulary from '@sittir/types/vocabulary';
 interface Node { readonly _argument: readonly string[]; readonly __slotNames__?: { readonly _argument: 'arguments' } }
 export const plural: SlotKey<Node, 'argument'> = 'arguments';
 // @ts-expect-error a slot key is the model's slot name, not the storage name
@@ -76,9 +86,19 @@ try {
 	mkdirSync(consumer);
 
 	const dependencies: Record<string, string> = {};
-	for (const name of ['types', 'common']) dependencies[`@sittir/${name}`] = `file:${packWorkspacePackage(join(PACKAGES_DIR, name), tarballs)}`;
-
 	const gaps: string[] = releaseGroupGaps(changesetFixedGroups(), stableGrammars().map(grammarPackageName));
+	const specifiers: string[] = [];
+	for (const name of LIBRARIES) {
+		const label = `@sittir/${name}`;
+		const dir = join(PACKAGES_DIR, name);
+		const tarball = packWorkspacePackage(dir, tarballs);
+		const entries = run('tar', ['-tzf', tarball], root).split('\n');
+		const packed = readManifest<{ exports: ExportMap }>(unpack(tarball, root)).exports;
+		const workspace = readManifest<{ exports: ExportMap }>(dir).exports;
+		gaps.push(...exportGaps(workspace, packed, entries, WORKSPACE_ONLY_EXPORTS[name] ?? []).map((gap) => `${label}: ${gap}`));
+		specifiers.push(...Object.keys(packed).map((subpath) => label + subpath.slice(1)));
+		dependencies[label] = `file:${tarball}`;
+	}
 	for (const grammar of grammars) {
 		const label = `@sittir/${grammar}`;
 		const tarball = packWorkspacePackage(grammarPackageDir(grammar), tarballs);
@@ -117,6 +137,8 @@ try {
 	writeFileSync(join(consumer, 'tsconfig.json'), JSON.stringify(TYPES_CHECK_CONFIG));
 	run(process.execPath, [packageBin('typescript', 'tsc'), '-p', consumer], consumer);
 	console.log('@sittir/types: type-checks from the installed package, without its devDependencies');
+	writeFileSync(join(consumer, 'imports.mjs'), IMPORT_CHECK);
+	process.stdout.write(run('node', ['imports.mjs', ...specifiers], consumer));
 	for (const grammar of grammars) {
 		const source = SAMPLE_SOURCE[grammar];
 		if (source === undefined) throw new Error(`no sample source for grammar '${grammar}'`);

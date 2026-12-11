@@ -268,6 +268,20 @@ The census behind the typing rule, run over the compiled grammar's node map (ref
 
 Every kind `argumentOptional` says can be built with no argument is built with none, rendered through the engine, and re-parsed: the render must round-trip. The model's claim that a slot is filled when omitted is thereby tested against the real factory, not only derived.
 
+### `packages/tools/src/native-pack.ts::ExportMap`
+
+A package manifest's `exports`: each subpath's conditions and the file each one names.
+
+### `packages/tools/src/native-pack.ts::exportGaps`
+
+What a packed manifest's exports get wrong: a subpath the workspace exports that
+the pack does not (outside the workspace-only list), and a condition naming a
+file the pack does not hold. The workspace exports some entries from `src`, so
+that tree-sitter's run of a grammar and sittir's own builds resolve them with no
+`dist`; a package ships only `dist`, so `publishConfig.exports` replaces the map
+when pnpm packs it. That replacement is whole, so a subpath added to `exports`
+alone would vanish from the published package.
+
 ### `packages/tools/src/native-pack.ts::nativePackGaps`
 
 The files a packed grammar package must hold for its native binding and does not: the loader, its typings, and a binary for each required platform suffix. The caller chooses the suffixes — the host's alone for a development pack, every declared target for a release — so one check serves both. `unexpectedNativeBinaries` is the other direction: binaries in the pack outside those suffixes. The binding directory is packed whole and local builds accumulate in it, so a release also has to be free of a binary for a target that is no longer declared; a development pack is not checked for extras.

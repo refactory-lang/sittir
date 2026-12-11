@@ -7,6 +7,7 @@ import {
 	assembleNativePackages,
 	changesetFixedGroups,
 	declareNativePackages,
+	exportGaps,
 	grammarPackageName,
 	hostInstallSize,
 	nativePackGaps,
@@ -271,5 +272,28 @@ describe('hostInstallSize', () => {
 		const root = tree(scratch('install-size'), { ...grammarPackage, [staged]: '{"name":"sittir-regex-linux-x64-gnu"}' });
 		expect(() => hostInstallSize(root, 'regex', 'linux-x64-gnu')).toThrow(`${join(root, 'packages', 'regex', 'npm')} already holds packages`);
 		expect(existsSync(join(root, staged))).toBe(true);
+	});
+});
+
+describe('exportGaps', () => {
+	const built = { types: './dist/index.d.ts', import: './dist/index.js' };
+
+	it('accepts a packed export map whose every target the pack holds', () => {
+		const entries = packed('dist/index.d.ts', 'dist/index.js');
+		expect(exportGaps({ '.': built }, { '.': built }, entries, [])).toEqual([]);
+	});
+
+	it('names each condition whose target the pack lacks', () => {
+		const source = { types: './src/a.ts', default: './src/a.ts' };
+		expect(exportGaps({ './a': source }, { './a': source }, packed('dist/a.js'), [])).toEqual([
+			'./a: types points at ./src/a.ts, which the pack does not hold',
+			'./a: default points at ./src/a.ts, which the pack does not hold'
+		]);
+	});
+
+	it('names a subpath publishing dropped, unless it is workspace-only', () => {
+		const exports = { '.': built, './lost': built, './testing': built };
+		const entries = packed('dist/index.d.ts', 'dist/index.js');
+		expect(exportGaps(exports, { '.': built }, entries, ['./testing'])).toEqual(['./lost: exported in the workspace but not by the pack']);
 	});
 });

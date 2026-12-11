@@ -98,5 +98,44 @@
 		"tree-sitter-typescript": "^0.23.2",
 		"tree-sitter-cli": "^0.27.1",
 		"web-tree-sitter": "^0.27.1"
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"import": "./dist/index.js",
+				"default": "./dist/index.js"
+			},
+			"./run-codegen": {
+				"types": "./dist/run-codegen.d.ts",
+				"import": "./dist/run-codegen.js",
+				"default": "./dist/run-codegen.js"
+			},
+			"./corpus": {
+				"types": "./dist/corpus.d.ts",
+				"import": "./dist/corpus.js",
+				"default": "./dist/corpus.js"
+			},
+			"./grammars": {
+				"types": "./dist/grammars.d.ts",
+				"import": "./dist/grammars.js",
+				"default": "./dist/grammars.js"
+			},
+			"./bootstrap": {
+				"types": "./dist/bootstrap/bootstrap.d.ts",
+				"import": "./dist/bootstrap/bootstrap.js",
+				"default": "./dist/bootstrap/bootstrap.js"
+			},
+			"./bindings": {
+				"types": "./dist/bindings/index.d.ts",
+				"import": "./dist/bindings/index.js",
+				"default": "./dist/bindings/index.js"
+			},
+			"./envelope-claims": {
+				"types": "./dist/emitters/envelope-claims.d.ts",
+				"import": "./dist/emitters/envelope-claims.js",
+				"default": "./dist/emitters/envelope-claims.js"
+			}
+		}
 	}
 }
