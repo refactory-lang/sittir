@@ -37,6 +37,7 @@ import type {
 	WhereClauses
 } from '../src/vocabulary/index.ts';
 import type { Flag } from '../src/vocabulary/utils.ts';
+import type { Paths } from '../src/vocabulary/map.ts';
 
 // The core contract: no features and no overrides, so each slot takes its default.
 type Core = Contract<{}>;
@@ -76,24 +77,16 @@ export function getterWithAccessor(name: Declaration.Member.Property.Getter<Comp
 	};
 }
 
-// An auto-accessor holds a field's optionality marker (`accessor x!: T`), under the feature that owns it on a field.
-export function accessorOptionality(
-	p: Declaration.Member.Property<Core>
-): Declaration.Member.Field<Core>['optionality'] | undefined {
-	return p.optionality;
+// A field's `?` is its path, which `optional-members` owns, and a contract without the feature has no such path.
+type Optional = Contract<OptionalMembers>;
+export function optionalField(name: Declaration.Member.Field<Optional>['name']): Paths<Optional>['declaration.member.field.optional'] {
+	return { $path: 'declaration.member.field.optional', name };
 }
-type Optional = Contract<Accessors & OptionalMembers>;
-export function markedAccessor(name: Declaration.Member.Property<Optional>['name']): Declaration.Member.Property<Optional> {
-	return { $path: 'declaration.member.property', name, optionality: '!' };
-}
-export function bareMarked(name: Declaration.Member.Property<Bare>['name']): Declaration.Member.Property<Bare> {
-	return {
-		$path: 'declaration.member.property',
-		name,
-		// @ts-expect-error a context without optional slots has no optionality
-		optionality: '!'
-	};
-}
+export const bareOptional: Paths<Bare>['declaration.member.field.optional'] = {
+	// @ts-expect-error a context without optional members has no optional field
+	$path: 'declaration.member.field.optional',
+	name: { $path: 'identifier', $value: 'x' }
+};
 
 // An owner's access level is its refinement kind, and no slot holds the level. A deeper level refines it further.
 export function crateFn(name: Identifier.Any<Composed>): Declaration.Function.Public.Internal<Composed> {
@@ -303,6 +296,6 @@ declare const docText: Unmapped<'g:doc_text'>;
 export const docTextRead: string = docText.text;
 export const unclaimedName: Declaration.Function<Core>['name'] = docText;
 export const unclaimedExpression: Statement.Return<Core>['expression'] = docText;
-export const unclaimedBody: Declaration.Ambient<Core>['body'] = docText;
+export const unclaimedValue: Declaration.Variable<Core>['value'] = docText;
 // @ts-expect-error the narrowed name admits no unclaimed kind
 export const narrowedUnclaimed: Declaration.Function<Narrowed>['name'] = docText;
