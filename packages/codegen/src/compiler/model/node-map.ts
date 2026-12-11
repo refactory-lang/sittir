@@ -44,6 +44,7 @@ import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
 import type { SurfaceFacts } from './surface.ts';
 import type { FactoryShape } from './shared.ts';
+import type { Seat } from './sub-factories.ts';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -232,6 +233,7 @@ export interface ArmFacts {
 }
 
 export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFacts {
+	seat?: Seat;
 	readonly node?: T | UnresolvedRef;
 	readonly storageKindId?: number;
 	storage?: ValueStorage;
@@ -1288,6 +1290,7 @@ export interface RecordFacts {
 	readonly forwardsArguments: boolean;
 	readonly factoryFields: readonly string[] | undefined;
 	readonly shownAs: readonly string[] | undefined;
+	readonly elementSeats: readonly Seat[] | undefined;
 }
 
 export abstract class SurfacedNode {
@@ -1346,6 +1349,10 @@ export abstract class SurfacedNode {
 
 	get shownAs(): readonly string[] | undefined {
 		return this.recorded().shownAs;
+	}
+
+	get elementSeats(): readonly Seat[] | undefined {
+		return this.recorded().elementSeats;
 	}
 
 	get builderPath(): readonly string[] | undefined {

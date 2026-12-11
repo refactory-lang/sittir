@@ -23,29 +23,13 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, soleSlotFacts, type SoleSlotFacts, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, slotLiteralValues, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import {
-	admitStatement,
-	fieldElementType,
-	childElementType,
-	looseFoldBuiltType,
-	kindEnumMemberDiscriminants,
-	keywordArmTextMapExpr,
-	separatedListSurface,
-	spellingTypeOf,
-	listOptionKeys,
-	listSpreadTarget,
-	leadingOptionsSplit,
-	spellingKeysOf,
-	slotStorageCoercion,
-	splicedEnvelopeKindExprs,
-	storageCallExpr,
-	hoistedListKind,
-	isListKind
-} from './factories.ts';
+import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, isListKind } from './factories.ts';
+import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refineDefaultOf } from './refine-emit.ts';
 import {

@@ -47,4 +47,11 @@ describe("the record's facts, on the compiled python model", () => {
 	it('holds the displays a kind is shown as on the node', () => {
 		expect([...python.nodeMap.nodes.values()].some((node) => node.shownAs !== undefined)).toBe(true);
 	});
+
+	it('holds a seat on the value, and no element seats where python has none', () => {
+		const nodes = [...python.nodeMap.nodes.values()];
+		const values = nodes.flatMap((node) => (node.modelType === 'alias' ? [] : node.slots.flatMap((slot) => slot.values)));
+		expect(values.some((value) => value.seat !== undefined)).toBe(true);
+		expect(nodes.filter((node) => node.elementSeats !== undefined)).toEqual([]);
+	});
 });

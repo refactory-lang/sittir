@@ -1,13 +1,20 @@
 import type { Rule } from '../../types/rule.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
-import { assemblePredicted } from './linked.ts';
+import { assemblePredicted, assembleUnsurfaced } from './linked.ts';
 import type { NodeMapWithIdTables } from './node-map-fixtures.ts';
 
-export function buildNodeMap(
-	rules: Record<string, Rule<'evaluate'>>,
-	lists: { readonly supertypes?: readonly string[]; readonly inline?: readonly string[]; readonly splitFrom?: Readonly<Record<string, string>> } = {}
-): NodeMapWithIdTables {
-	const raw: RawGrammar = {
+type SynthLists = { readonly supertypes?: readonly string[]; readonly inline?: readonly string[]; readonly splitFrom?: Readonly<Record<string, string>> };
+
+export function buildNodeMap(rules: Record<string, Rule<'evaluate'>>, lists: SynthLists = {}): NodeMapWithIdTables {
+	return assemblePredicted(synthGrammar(rules, lists));
+}
+
+export function buildUnsurfacedNodeMap(rules: Record<string, Rule<'evaluate'>>, lists: SynthLists = {}): NodeMapWithIdTables {
+	return assembleUnsurfaced(synthGrammar(rules, lists));
+}
+
+function synthGrammar(rules: Record<string, Rule<'evaluate'>>, lists: SynthLists): RawGrammar {
+	return {
 		name: 'synth',
 		fileTypes: [],
 		rules,
@@ -24,5 +31,4 @@ export function buildNodeMap(
 		references: [],
 		...(lists.splitFrom === undefined ? {} : { splitFrom: lists.splitFrom })
 	};
-	return assemblePredicted(raw);
 }

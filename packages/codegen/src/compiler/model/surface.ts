@@ -1,8 +1,10 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
-import { isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts } from './node-map.ts';
+import { isAuthoredCompound, isNodeRef, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts, type NodeOrTerminal } from './node-map.ts';
 import { buildFactoryMap, type FactoryMapData } from './factory-map.ts';
-import { shownAsOf } from './node-model.ts';
+import { collectPolymorphWires } from './polymorphs.ts';
+import { shownAsOf, spelledSeat } from './node-model.ts';
+import { seatOf, type Seat } from './sub-factories.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { interiorOf } from './interior.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
@@ -64,6 +66,30 @@ function stampSlotFactoryFacts(nodeMap: NodeMap, { factoryShapes, factorySlots }
 	for (const [slot, own] of facts) slot.stampFactoryFacts(own);
 }
 
+type SeatAt = (parent: AssembledNode, slot: AssembledNonterminal, value: NodeOrTerminal) => Seat | undefined;
+
+function stampValueSeats(node: AssembledNode, seatAt: SeatAt): void {
+	if (node.modelType === 'alias') return;
+	for (const slot of node.slots) {
+		for (const value of slot.values) {
+			if (!isNodeRef(value)) continue;
+			const seat = seatAt(node, slot, value);
+			if (value.seat !== undefined && JSON.stringify(value.seat) !== JSON.stringify(seat)) {
+				throw new Error(`surface: a value of '${node.kind}.${slot.name}' is held under two seats, so one seat cannot be recorded on it`);
+			}
+			if (seat !== undefined) value.seat = seat;
+		}
+	}
+}
+
+function elementSeatsOf(node: AssembledNode, seatAt: SeatAt): readonly Seat[] | undefined {
+	if (node.modelType !== 'list') return undefined;
+	const slot = node.slots.find((f) => f.arity === 'many') ?? node.slots[0];
+	if (slot === undefined) return undefined;
+	const seats = node.elements.flatMap((value) => seatAt(node, slot, value) ?? []);
+	return seats.length === 0 ? undefined : seats;
+}
+
 export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap: NodeMap; readonly generatedIdTables: GeneratedIdTables }): void {
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const surface = deriveIrSurface(nodeMap, kindEntries);
@@ -80,6 +106,10 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 	writeOnce(nodeMap, { polymorphVariants: factory.polymorphVariants, fieldAliasMap: factory.fieldAliasMap });
 	const bareAccepts = bareAcceptClosure(nodeMap, kindEntries);
 	const shownAs = shownAsOf(Object.fromEntries([...(nodeMap.displayUnions ?? [])].sort(([a], [b]) => compareOrdinal(a, b))), factory.fieldAliasMap, kindEntries);
+	const wires = collectPolymorphWires(nodeMap, { silent: true });
+	const seatAt = (parent: AssembledNode, slot: AssembledNonterminal, value: NodeOrTerminal): Seat | undefined =>
+		spelledSeat(parent.kind, seatOf(parent, slot, value, nodeMap, wires.byKind.get(parent.kind)), wires);
+	for (const node of nodeMap.nodes.values()) stampValueSeats(node, seatAt);
 	for (const [kind, node] of nodeMap.nodes) {
 		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
 		node.stampRecordFacts({
@@ -90,7 +120,8 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			forwardsTo: factory.forwardsTo[kind],
 			forwardsArguments: factory.forwardsArguments.has(kind),
 			factoryFields: factory.factoryFields[kind],
-			shownAs: shownAs.get(kind)
+			shownAs: shownAs.get(kind),
+			elementSeats: elementSeatsOf(node, seatAt)
 		});
 	}
 	stampSlotFactoryFacts(nodeMap, factory);

@@ -9,6 +9,7 @@ import { slotKindNames } from './slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo } from './field-storage.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import { hasCatalogEntry } from './kind-discriminant.ts';
+import { isNonEmpty } from './node-map.ts';
 
 export function isSlotBearingCompound(node: StorageNode): node is SlotBearingCompound;
 
@@ -286,4 +287,43 @@ export function classifyKindsForResolver(
 		}
 	}
 	return { leafKinds, branchKinds, tokenKinds };
+}
+
+export type ChildFactorySurface = 'direct' | 'spread';
+
+export function classifyChildFactorySurface(node: AssembledNode, nodeMap: NodeMap): ChildFactorySurface | null {
+	if (!(storageNodeOf(node) instanceof AbstractAssembledCompound)) return null;
+	const shape = classifyFactoryShape(node, nodeMap);
+	if (shape === 'spread') return 'spread';
+	if (shape !== 'direct' && shape !== 'forwarded') return null;
+	const directSlot = resolveDirectFactorySlot(node, nodeMap);
+	if (
+		directSlot !== undefined &&
+		slotKindNames(directSlot).every((k) => {
+			const kindNode = nodeMap.nodes.get(k);
+			return kindNode !== undefined && storageNodeOf(kindNode) instanceof AssembledEnum;
+		})
+	) {
+		return null;
+	}
+	return 'direct';
+}
+
+export function factoryTakesSpreadChildren(node: AssembledNode, nodeMap: NodeMap): boolean {
+	return classifyChildFactorySurface(node, nodeMap) === 'spread';
+}
+
+export interface SoleSlotFacts {
+	readonly slot: AssembledNonterminal;
+	readonly multiple: boolean;
+	readonly required: boolean;
+	readonly nonEmpty: boolean;
+}
+
+export function soleSlotFacts(node: AssembledNode, nodeMap: NodeMap): SoleSlotFacts | null {
+	const nodeStorage = storageNodeOf(node);
+	if (!isSlotBearingCompound(nodeStorage)) return null;
+	const slot = nodeStorage.soleSlot;
+	if (slot === undefined) return null;
+	return { slot, multiple: isListStorage(slot, nodeMap), required: isRequired(slot), nonEmpty: isNonEmpty(slot) };
 }

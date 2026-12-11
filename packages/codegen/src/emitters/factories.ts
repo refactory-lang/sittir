@@ -3,7 +3,7 @@ import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
-import { armsDiffer, armsRequireSlot } from '@sittir/common/arms';
+import { armsRequireSlot } from '@sittir/common/arms';
 import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
@@ -46,10 +46,11 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, parenthesizeUnion, slotListTypeOf, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, factoryTakesSpreadChildren, forwardedOptionsTarget, reportSkippedParserSymbol, soleSlotFacts, type SoleSlotFacts, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, parenthesizeUnion, slotListTypeOf, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
-import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, resolveDirectFactorySlot, isListStorage } from '../compiler/model/shared.ts';
+import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
 import {
 	collectRefineKindInfos,
 	narrowedLiteralsOf,
@@ -71,6 +72,7 @@ import { splicedEnvelopeOf } from '../compiler/model/spliced-envelopes.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/slot-kinds.ts';
 import { countLeastOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
+import { coOptionalBranchOf, coOptionalBranchOfNode, constructorTargetKind, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
 
 export type Backend = 'objects' | 'records';
 
@@ -592,8 +594,6 @@ function reservedTypeKey(kind: string): string {
 	return `${kind}\0\0reservedType`;
 }
 
-type FieldCarryingNode = AuthoredCompound;
-
 export function childElementType(
 	node: { children: readonly AssembledNonterminal[] },
 	nodeMap: NodeMap,
@@ -1008,63 +1008,6 @@ export function slotSetter(
 	return { name: f.propertyName, input: armRequired && !isRequired(f) ? `NonNullable<${elemType}>` : elemType, optional, rest: false };
 }
 
-interface CoOptionalBranch {
-	readonly keys: readonly string[];
-	readonly needed: readonly string[];
-	readonly options: readonly string[];
-	readonly required: readonly string[];
-	readonly storageKeys: readonly string[];
-}
-
-export function coOptionalBranchOf(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, slots: readonly AssembledNonterminal[]): CoOptionalBranch | undefined {
-	const stamped = slots.filter((slot) => slot.coOptional !== undefined);
-	if (stamped.length === 0) return undefined;
-	const branches = new Set(stamped.map((slot) => slot.coOptional?.branch));
-	if (branches.size > 1 || branches.has(undefined)) {
-		throw new Error(`[factories] kind '${node.kind}': its co-optional slots do not share one optional branch (${[...branches].join(', ')})`);
-	}
-	const registered = new Set(registeredSlots(storageNodeOf(node)));
-	const named = (pick: (slot: AssembledNonterminal) => boolean): string[] => stamped.filter(pick).map((slot) => slot.propertyName);
-	const keys = named((slot) => !registered.has(slot));
-	const needed = named((slot) => !registered.has(slot) && slot.coOptional?.required === true);
-	if (needed.length === 0) {
-		throw new Error(`[factories] kind '${node.kind}': its optional branch has no required config slot to tell it present from absent`);
-	}
-	return { keys, needed, options: named((slot) => registered.has(slot)), required: named((slot) => slot.coOptional?.required === true), storageKeys: stamped.map((slot) => slot.storageKey) };
-}
-
-export function coOptionalBranchOfNode(node: AssembledNode): CoOptionalBranch | undefined {
-	return isAuthoredCompound(node) ? coOptionalBranchOf(node, storageNodeOf(node).slots) : undefined;
-}
-
-interface ExclusiveArms {
-	readonly keys: readonly string[];
-	readonly arms: readonly { readonly keys: readonly string[]; readonly needed: readonly string[] }[];
-}
-
-export function exclusiveArmsOf(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, slots: readonly AssembledNonterminal[]): ExclusiveArms | undefined {
-	const stamped = slots.filter((slot) => slot.arms !== undefined);
-	if (stamped.length === 0) return undefined;
-	const choices = new Set(stamped.map((slot) => slot.arms?.choice));
-	if (choices.size > 1) {
-		throw new Error(`[factories] kind '${node.kind}': its arm slots do not share one choice (${[...choices].join(', ')})`);
-	}
-	const registered = new Set(registeredSlots(storageNodeOf(node)));
-	if (stamped.some((slot) => registered.has(slot))) {
-		throw new Error(`[factories] kind '${node.kind}': an option slot held by only some arms of a choice is not typed`);
-	}
-	const { armCount } = stamped[0]!.arms!;
-	const armIndexes = [...Array(armCount).keys()];
-	const shape = (index: number): { keys: string[]; needed: string[] } => ({
-		keys: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index)).map((slot) => slot.propertyName),
-		needed: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index && held.required)).map((slot) => slot.propertyName)
-	});
-	const arms = armIndexes.map(shape).filter((arm, at, all) => all.findIndex((other) => other.keys.join() === arm.keys.join() && other.needed.join() === arm.needed.join()) === at);
-	const flags = new Set(stamped.filter((slot) => slot.storageInfo?.kind === 'boolean').map((slot) => slot.propertyName));
-	if (!armsDiffer(arms.map((arm) => [arm.keys.filter((key) => !flags.has(key)), arm.needed] as const))) return undefined;
-	return { keys: stamped.map((slot) => slot.propertyName), arms };
-}
-
 export function armCrossingClears(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, slots: readonly AssembledNonterminal[], slot: AssembledNonterminal): readonly AssembledNonterminal[] {
 	const found = exclusiveArmsOf(node, slots);
 	if (found === undefined) return [];
@@ -1097,10 +1040,6 @@ export function armClearsOfNode(node: AssembledNode): ReadonlyMap<string, readon
 		.map((slot) => [slot.propertyName, armCrossingClears(node, slots, slot).map((other) => other.propertyName)] as const)
 		.filter(([, cleared]) => cleared.length > 0);
 	return new Map(clears);
-}
-
-export function exclusiveArmsOfNode(node: AssembledNode): ExclusiveArms | undefined {
-	return isAuthoredCompound(node) ? exclusiveArmsOf(node, storageNodeOf(node).slots) : undefined;
 }
 
 const armPairs = (arms: ExclusiveArms): string => `[${arms.arms.map((arm) => `[${keyUnion(arm.keys)}, ${keyUnion(arm.needed)}]`).join(', ')}]`;
@@ -1618,16 +1557,6 @@ function spreadElementType(slot: AssembledNonterminal, nodeMap: NodeMap, kindEnt
 	return constructionChildElementType({ children: [slot] }, nodeMap, kindEntries);
 }
 
-function factoryArgumentsOf(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap: NodeMap): { readonly spreadFacts: SoleSlotFacts | null; readonly singleField: AssembledNonterminal | undefined } {
-	const spreadFacts = isAuthoredCompound(node) && factoryTakesSpreadChildren(node, nodeMap) ? soleSlotFacts(node, nodeMap) : null;
-	return { spreadFacts, singleField: !spreadFacts ? resolveDirectFactorySlot(node, nodeMap) : undefined };
-}
-
-function takesDirectParam(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap: NodeMap): boolean {
-	const { spreadFacts, singleField } = factoryArgumentsOf(node, nodeMap);
-	return spreadFacts ? !spreadFacts.multiple : singleField !== undefined;
-}
-
 function resolveConfigFactorySurface(
 	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
 	nodeMap: NodeMap,
@@ -1775,30 +1704,6 @@ function resolveConfigFactorySurface(
 	};
 }
 
-export function forwardedConstructorTarget(
-	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string | null {
-	if (!takesDirectParam(node, nodeMap)) return null;
-	return forwardedChildTarget(node, nodeMap, kindEntries);
-}
-
-function forwardedChildTarget(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | null {
-	const target = forwardedTargetKind(node, nodeMap);
-	if (target === null) return null;
-	if (!hasCatalogEntry(kindEntries, target)) return null;
-	const constructorTarget = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
-	if (constructorTarget !== undefined && storageNodeOf(constructorTarget).modelType === 'pattern') return null;
-	const targetNode = nodeMap.nodes.get(target);
-	const seatedGroup =
-		targetNode !== undefined &&
-		storageNodeOf(targetNode) instanceof AbstractAssembledCompound &&
-		targetNode.seated &&
-		classifyFactoryShape(targetNode, nodeMap) === 'config';
-	return seatedGroup ? null : target;
-}
-
 interface ForwardedConstruction {
 	readonly target: string;
 	readonly targetParams: string | undefined;
@@ -1930,33 +1835,6 @@ function forwardedConstruction(
 		rowParams,
 		rows: rowParams.map((params) => `[${params}]`)
 	};
-}
-
-function restForwardTarget(
-	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string | null {
-	const target = forwardedConstructorTarget(node, nodeMap, kindEntries);
-	if (target === null) return null;
-	const end = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
-	const shape = end === undefined ? null : classifyFactoryShape(end, nodeMap);
-	return shape === 'elements' || shape === 'spread' ? target : null;
-}
-
-export function listSpreadTarget(
-	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string | null {
-	return registeredSlots(storageNodeOf(node)).length > 0 ? null : restForwardTarget(node, nodeMap, kindEntries);
-}
-
-export function constructorTargetKind(kind: string, nodeMap: NodeMap): string {
-	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !isAuthoredCompound(node)) return kind;
-	const target = takesDirectParam(node, nodeMap) ? forwardedTargetKind(node, nodeMap) : null;
-	return target === null ? kind : constructorTargetKind(target, nodeMap);
 }
 
 function chainParamOptional(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {

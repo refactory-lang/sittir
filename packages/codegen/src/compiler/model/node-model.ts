@@ -2,6 +2,8 @@ import { parsesUnderOwnName } from '../../dsl/symbol-table.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import type { DisplayUnionMember } from '../types.ts';
 import type { KindEntryLike } from '../../dsl/symbol-table.ts';
+import type { Seat } from './sub-factories.ts';
+import { emittedArmPath, type PolymorphWires } from './polymorphs.ts';
 
 export function shownAsOf(
 	displayUnions: Readonly<Record<string, readonly DisplayUnionMember[]>>,
@@ -19,4 +21,15 @@ export function shownAsOf(
 		for (const [display, storage] of Object.entries(aliases))
 			if (!Object.hasOwn(displayUnions, display)) show(storage, display);
 	return new Map([...shown].map(([storage, displays]) => [storage, [...displays].sort(compareOrdinal)]));
+}
+
+export /**
+ * An arm's mount is the spelling the overlay actually emitted, which nests
+ * when the arm's kind was minted inside another variant's rule
+ * (`withLeft.withRight`). Its readers walk the dots.
+ */
+function spelledSeat(parentKind: string, seat: Seat | undefined, wires: PolymorphWires): Seat | undefined {
+	if (seat === undefined || seat.shape !== 'arm' || seat.mount === undefined) return seat;
+	const mount = emittedArmPath(parentKind, [seat.mount], wires).join('.');
+	return mount === seat.mount ? seat : { ...seat, mount };
 }

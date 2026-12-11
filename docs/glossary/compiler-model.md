@@ -8036,3 +8036,192 @@ The record's `separator` of a list's item slot: the declared separator arm as a 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::shownAs`
 
 The display names a node of this kind is shown as besides its own, sorted, undefined when it has none. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/shared.ts::classifyChildFactorySurface`
+
+```text
+/**
+ * `classifyChildFactorySurface` is module-private on purpose. It answers
+ * one structural question — does this kind construct from children, and
+ * if so by spread or directly — and four unrelated decisions used to read
+ * that single answer:
+ *
+ *   factoryTakesSpreadChildren   factories.ts: does the factory take
+ *                                positional element args?
+ *   fromEmitsChildrenCoercer     from.ts: emit the children-taking
+ *                                coercer rather than the field-carrying one?
+ *   fromForwardsToChildFactory   from.ts: may this target's factory be
+ *                                forwarded to?
+ *   testConstructsWithChildren   test.ts: may a generated test construct
+ *                                this with children?
+ *
+ * They agree today, and each is a one-line delegation because of that.
+ * The names exist so they can stop agreeing: widening the shared
+ * classifier for one consumer used to re-shape the other three silently —
+ * narrowing it once emptied `_wrapKindIds` and broke array auto-wrap at
+ * runtime, and re-broadening it moved named kinds into the child coercer
+ * and cost them their dual-surface tolerance. A consumer whose question
+ * changes now edits its own predicate.
+ *
+ * `isWrapChildrenKind` and `emitsFieldResolvers` are the same pattern,
+ * already named for their questions before this split.
+ */
+```
+
+#### body
+
+```text
+A 'direct' sole slot whose values are all AssembledEnum kinds takes its value
+directly; it is not a compound child to construct.
+```
+
+### `packages/codegen/src/compiler/model/shared.ts::factoryTakesSpreadChildren`
+
+```text
+/** Does this kind's factory take positional element args? Delegates to the module-private `classifyChildFactorySurface`;
+ *  named separately so this consumer's answer can change without
+ *  re-shaping the other five. */
+```
+
+### `packages/codegen/src/compiler/model/shared.ts::soleSlotFacts`
+
+```text
+/** Cardinality facts of a compound's structural sole slot, or `null` when
+ *  the kind has zero or two-plus slots. */
+```
+
+`multiple` is whether the sole slot stores a list (`isListStorage`), so a sole count slot is not multiple.
+
+### `packages/codegen/src/compiler/model/factories.ts::FieldCarryingNode`
+
+```text
+// ---------------------------------------------------------------------------
+// Field-carrying factory (branches, groups, polymorph forms)
+// ---------------------------------------------------------------------------
+```
+
+### `packages/codegen/src/compiler/model/factories.ts::constructorTargetKind`
+
+```text
+/**
+ * The kind whose constructor arguments a form constructor takes: a
+ * forwarding factory (see `forwardedTargetKind`) hands its target's
+ * arguments straight through, transitively.
+ */
+```
+
+### `packages/codegen/src/compiler/model/factories.ts::forwardedConstructorTarget`
+
+The kind a field-carrying factory forwards its argument to, when its strict builder is a forwarding wrapper: the node takes a direct value (`directParamType`), `forwardedTargetKind` names a target, the target has a catalog entry, the target's constructor does not resolve (`constructorTargetKind`) to a pattern leaf, and the target is not a hoisted config-shaped group (which splices through its seat instead). `emitFieldCarryingFactory` emits the forwarding overloads exactly when this answers a kind; `listSpreadTarget` reads the same answer.
+
+A chain that ends in a pattern leaf forwards nothing, because that leaf's constructor takes text (or a number, for a numeric leaf) and a strict builder takes no text: building a leaf from a scalar is coercion, and the loose entry does it. Such a kind's strict builder takes the built leaf only, and refuses bare text at run time (`rejectBareText`).
+
+### `packages/codegen/src/compiler/model/factories.ts::restForwardTarget`
+
+The forward target of a kind whose constructor chain ends in a kind built from its elements (factory shape `elements` or `spread`), whatever the kind's own registered slots.
+
+### `packages/codegen/src/compiler/model/factories.ts::listSpreadTarget`
+
+The forward target of a kind whose strict builder accepts the spread of the child it wraps (`parameters(a, b)` for `parameters` → `parameters_elements`, `string(a, b)` for `string` → `string_content`): `forwardedConstructorTarget` names a target whose constructor chain ends in a kind built from its elements, a list or a compound with one multiple slot (factory shape `elements` or `spread`), and the kind registers no spelling slot (a spelling wrapper forwards only its first argument). The strict wrapper, the loose coercer's spread overload (`emitBranchFrom`), and the `BuildArgs` / `LooseArgs` tuples (`fieldCarryingBuiltTypeSurface`) all read this one answer, so the loose surface accepts at least what the strict one does.
+
+### `packages/codegen/src/compiler/model/polymorphs.ts::collectPolymorphWires`
+
+The wire sets the polymorph overlay emits: per parent, the arm routes the model settled (`armRoutesOf`: the parent's key, its filtered sub-factories and alias wires) plus the seats this walk adds — flatten seats (`flattenSeatsOf`), elements seats (`emittedElementsSeats`), tuple seats and the seats a forwarding owner takes from its list (`forwardedSeatsOf`) — and the traversal order (children, seat groups and alias children before their parent, DFS post-order). Consumed by `emitPolymorphsOverlay` AND by the generated-test emitter (`test.ts::emitSubFactoryTests`), so a test is emitted exactly for the wires that exist; the test emitter passes `silent` so diagnostics print once. The decisions the model recorded print here, as each parent is visited: a shared-key sub-factory, seated rather than merged, as a note on stdout; an ambiguous sub-factory or a context-mismatched arm, which the generated API omits, as a warning on stderr, so a quiet regen still shows it. The emit pass computes the wires once and hands the same map to the types emitter (seated rows) and to `emitPolymorphsOverlay`; a caller that runs outside that pass (`emitTypes`, the node-model and generated-test emitters) computes its own with `silent`.
+
+A parent enters the map when it has subs, alias forms or seats: a parent with a seat and no subs still enters, because the seat rewrites its `strict`.
+
+An alias wire's child visits before its parent too, like a seat's group. `variantRouteOf` reads whether the child's entry is already emitted when the parent's route is written. A child emitted later would leave its route as a bare `{ strict, coerce }` pair and its own entry unreferenced.
+
+The wires also carry the node map, the flattened variant parents by kind, and `routes`, the arity of every rendered arm path, which the emitter fills in chunk order and `routeArity` reads.
+
+### `packages/codegen/src/compiler/model/polymorphs.ts::nestingArmOf`
+
+Where a nested arm sits: under the direct arm reaching the same child, at
+the keys the child spells for the entry it forwards to. A variant minted
+inside another variant's rule is spelled inside it,
+`ir.visibilityModifier.pub.scope.inPath`, never a flat `inPath` that reads
+as its sibling. When the child's entry is itself nested, the keys are the
+child's emitted path to it (`emittedArmPath`), so the parent's namespace
+mirrors the child's at every depth; otherwise the key is the child's own
+arm name. A nested arm whose child no parent arm reaches stays flat, and a
+clash on the short key falls back to the flattened name.
+
+### `packages/codegen/src/compiler/model/polymorphs.ts::emittedArmPath`
+
+How an arm is spelled on its emitted entry: its own name at the top, or its
+host's name followed by the keys it nests under, one per level, however deep
+(`nestingArmOf`). Every reader of an arm's spelling goes through this — the
+child references inside the overlay, the seat stamps in the node model, and
+the generated per-kind tests — so no second derivation can drift from what was
+emitted.
+
+The overlay's mount loop places arms in two passes — every emitted arm is
+built first, then each nested arm attaches under its host — so nesting does
+not depend on the order the derivation listed the arms in. A host that
+appears after an arm it hosts (python `case_pattern`'s `negative` after the
+`integer` and `float` it hosts) still receives them.
+
+### `packages/codegen/src/compiler/model/shared.ts::SoleSlotFacts`
+
+The facts of a node with one sole slot.
+
+### `packages/codegen/src/compiler/model/factories.ts::CoOptionalBranch`
+
+The optional branch of a kind that has no group node to seat it, in the keys the config rows name: `keys` are the config keys the branch holds, `needed` the ones the branch needs to be present (a required slot of the branch that is not an option), and `options` the options the branch holds (the marker of a float's exponent).
+
+### `packages/codegen/src/compiler/model/factories.ts::coOptionalBranchOf`
+
+Reads a kind's `coOptional` stamps into its `CoOptionalBranch`, or `undefined` when no slot carries one. The stamps must name one branch and the branch must have a required config slot, since that slot is what tells it present from absent; a kind that fails either throws, rather than leave its row untyped. `fieldCarryingBuiltTypeSurface` wraps the kind's config rows in `CoOptionalRows` from it, and the polymorph overlay seats the kind's builder (`composeBranch`) from it, so the row and the table entry read one answer. A branch on a builder that spreads, forwards or leads with options throws too, since no row of those wraps.
+
+### `packages/codegen/src/compiler/model/factories.ts::coOptionalBranchOfNode`
+
+The optional branch of an assembled compound, read from the `coOptional` stamps on its own slots (`coOptionalBranchOf`), or `undefined` when no slot is stamped. The wrap emitter's `$with` setters, the builders' setters and the type emitter's branch hint all read the branch through it, so a setter that clears the branch's required slot, the node's present and absent shapes and the builder rows agree on one set of keys. A node whose stamps name more than one branch, or a branch with no required config slot, throws a shape failure at emit time.
+
+### `packages/codegen/src/compiler/model/factories.ts::exclusiveArmsOf`
+
+The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the arms do not differ (`common/src/arms.ts::armsDiffer`) in the keys they hold other than flags (boolean storage) or in the keys they need, because arms that differ only in flags cannot be told apart by a config. Arms that hold the same slots but need different ones keep their rows: only the needed keys tell them apart, and they refuse a build that fills none of them. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact, and the kind's structure row records it for the runtime check (`armRowsOf`).
+
+### `packages/codegen/src/compiler/model/factories.ts::exclusiveArmsOfNode`
+
+`exclusiveArmsOf` for a node's own slots; undefined for a node with no slots and for a list. The overlay emitter reads it to give a kind whose config is one config per arm a seated table entry, so the entry's row is the kind's `BuildArgs` or `LooseArgs`.
+
+### `packages/codegen/src/compiler/model/factories.ts::factoryArgumentsOf`
+
+Which slot a field-carrying factory's arguments come from, read from the model alone: the spread slot (`spreadFacts`), or else the one direct slot (`singleField`). Neither means the factory takes a config.
+
+### `packages/codegen/src/compiler/model/factories.ts::takesDirectParam`
+
+Whether the factory takes one value of its own: one spread child that is not a list, or a direct slot. It is the question `constructorTargetKind` asks before following a forward, and answers it without printing a type.
+
+### `packages/codegen/src/compiler/model/polymorphs.ts::PolymorphWires::bundledKinds`
+
+```text
+/** Kinds the bundle exports, so their overlay entry carries a `strict` of its own. */
+```
+
+### `packages/codegen/src/compiler/model/polymorphs.ts::PolymorphWireSet::forwarded`
+
+The elements seats a forwarding owner takes from its list (`forwardedSeatsOf`): the owner's builder forwards its arguments to the raw list builder, which takes built elements only, so an owner whose list seats a group must build a config element itself before forwarding. The owner's entry applies the same seat method the list's entry does, over the owner's own raw builder and coercer; a seat config is replaced by the built group and every other argument (a built list, an options bag, built elements, nothing) passes through to the owner unchanged, so the owner's dispatch is not restated here. Its parameters are the owner's argument rows (`T.<Owner>.BuildArgs`; on the loose side also the coercer's own direct parameter), which already union the list's.
+
+An owner with a registered slot is not a list spread target (`listSpreadTarget`), so it has none.
+
+The owner's raw builder does not refuse a seat config: it is not exported from the package, and the public `build.<owner>` is this entry.
+
+### `packages/codegen/src/compiler/model/surface.ts::elementSeatsOf`
+
+A list serializes no slots, so its elements seats ride `elementSeats`: one
+`Seat` per element value the overlay seats (rust's `_type_arguments_elements`
+seating `_type_argument`), read off the list's own wire set. The census
+reads it beside the slot seats.
+
+### `packages/codegen/src/compiler/model/surface.ts::stampValueSeats`
+
+Writes each slot value's seat. A value held under two parents whose seats differ is an error, since the value has one `seat`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::elementSeats`
+
+The seats of a list's elements, undefined for every other node and for a list with none. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-model.ts::shownAsOf`
+
+For each storage kind, the display names it parses under other than its own, from the display unions and the field aliases. A storage that parses under its own name shows as nothing else.

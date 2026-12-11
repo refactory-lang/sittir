@@ -1,5 +1,6 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
-import { collectPolymorphWires, seatedRowsOf, type PolymorphWires } from './overlays/polymorphs.ts';
+import { seatedRowsOf } from './overlays/polymorphs.ts';
+import { collectPolymorphWires, type PolymorphWires } from '../compiler/model/polymorphs.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '../dsl/symbol-table.ts';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
@@ -53,26 +54,8 @@ import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, 
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import {
-	armClearsOfNode,
-	coOptionalBranchOfNode,
-	constructorTargetKind,
-	builtTypeSurfaceOf,
-	listViewHint,
-	elementConfigsOf,
-	listSlotHints,
-	groupSeatHints,
-	omitRegistered,
-	spellingTypeOf,
-	widenSlotInputs,
-	splicedEnvelopeType,
-	refineFormBuiltTypeSurfaceOf,
-	separatedListSurface,
-	listOptionStorageMembers,
-	slotSetter,
-	withHoles,
-	type BuiltTypeSurface
-} from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegistered, spellingTypeOf, widenSlotInputs, splicedEnvelopeType, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageMembers, slotSetter, withHoles, type BuiltTypeSurface } from './factories.ts';
+import { coOptionalBranchOfNode, constructorTargetKind } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { resolveBitflagConstName } from './consts.ts';

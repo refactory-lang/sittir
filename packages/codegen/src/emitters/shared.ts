@@ -93,9 +93,10 @@ import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindIdRef, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
-import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, isListStorage, isSlotBearingCompound, lexedContentSlot, resolveDirectFactorySlot, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
+import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, lexedContentSlot, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
+import { classifyChildFactorySurface, soleSlotFacts } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -282,7 +283,6 @@ export function kindEnumAltIdPairs(
 	}
 	return out;
 }
-export type ChildFactorySurface = 'direct' | 'spread';
 
 export function stringConstructibleTexts(kind: string, nodeMap: NodeMap): string[] {
 	const node = nodeMap.nodes.get(kind);
@@ -386,28 +386,6 @@ export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): A
 	return shape === 'spread' || shape === 'elements' ? undefined : target;
 }
 
-function classifyChildFactorySurface(node: AssembledNode, nodeMap: NodeMap): ChildFactorySurface | null {
-	if (!(storageNodeOf(node) instanceof AbstractAssembledCompound)) return null;
-	const shape = classifyFactoryShape(node, nodeMap);
-	if (shape === 'spread') return 'spread';
-	if (shape !== 'direct' && shape !== 'forwarded') return null;
-	const directSlot = resolveDirectFactorySlot(node, nodeMap);
-	if (
-		directSlot !== undefined &&
-		slotKindNames(directSlot).every((k) => {
-			const kindNode = nodeMap.nodes.get(k);
-			return kindNode !== undefined && storageNodeOf(kindNode) instanceof AssembledEnum;
-		})
-	) {
-		return null;
-	}
-	return 'direct';
-}
-
-export function factoryTakesSpreadChildren(node: AssembledNode, nodeMap: NodeMap): boolean {
-	return classifyChildFactorySurface(node, nodeMap) === 'spread';
-}
-
 export interface BooleanLeafKinds {
 	readonly trueKind: string;
 	readonly falseKind: string;
@@ -459,21 +437,6 @@ export function fromForwardsToChildFactory(node: AssembledNode, nodeMap: NodeMap
 
 export function testConstructsWithChildren(node: AssembledNode, nodeMap: NodeMap): boolean {
 	return classifyChildFactorySurface(node, nodeMap) !== null;
-}
-
-export interface SoleSlotFacts {
-	readonly slot: AssembledNonterminal;
-	readonly multiple: boolean;
-	readonly required: boolean;
-	readonly nonEmpty: boolean;
-}
-
-export function soleSlotFacts(node: AssembledNode, nodeMap: NodeMap): SoleSlotFacts | null {
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage)) return null;
-	const slot = nodeStorage.soleSlot;
-	if (slot === undefined) return null;
-	return { slot, multiple: isListStorage(slot, nodeMap), required: isRequired(slot), nonEmpty: isNonEmpty(slot) };
 }
 
 export interface KindEnumTextEntry {

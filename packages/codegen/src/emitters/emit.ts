@@ -30,7 +30,7 @@ import { isGrammar } from '../grammars.ts';
 import { classifyTemplateEmission, classifyWrapEmission, reportSkippedParserSymbol } from './shared.ts';
 import { classifyFactoryEmission, classifyFromEmission } from '../compiler/model/shared.ts';
 import { builderNamespaceFiles } from './overlays/builder-namespace.ts';
-import { collectPolymorphWires } from './overlays/polymorphs.ts';
+import { collectPolymorphWires } from '../compiler/model/polymorphs.ts';
 import { joinsOutsideLists, unreachedJoinSeams, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 
 export interface EmitAllConfig {

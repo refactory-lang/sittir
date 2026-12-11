@@ -23,7 +23,8 @@ import {
 	type Ref
 } from './module.ts';
 import { refinedEntries, type RefinedEntry } from './refines.ts';
-import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, REFERENCE, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type PolymorphWires, type WiringChunk } from './polymorphs.ts';
+import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, REFERENCE, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
+import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
 
 interface BuilderNamespaceConfig {
 	readonly nodeMap: NodeMap;

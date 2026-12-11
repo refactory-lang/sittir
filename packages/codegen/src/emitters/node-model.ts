@@ -1,8 +1,7 @@
 import type { AssembledAlias, AssembledEnum, AuthoredCompound, FullForm, StorageNode } from '../compiler/model/node-map.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 
-import { seatOf, type Seat } from '../compiler/model/sub-factories.ts';
-import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
+import { type Seat } from '../compiler/model/sub-factories.ts';
 import { type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { DisplayUnionMember, NodeMap } from '../compiler/types.ts';
 import type {
@@ -202,7 +201,6 @@ export function printNodeModel(data: SerializedNodeModel): string {
 
 export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdTables): SerializedNodeModel {
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
-	const wires = collectPolymorphWires(nodeMap, { silent: true });
 	const displayUnions = Object.fromEntries([...(nodeMap.displayUnions ?? [])].sort(([a], [b]) => compareOrdinal(a, b)));
 	const unshown = [...shownAsOf(displayUnions, nodeMap.fieldAliasMap, kindEntries).keys()].filter((storage) => !nodeMap.nodes.has(storage));
 	if (unshown.length > 0)
@@ -213,7 +211,7 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 	for (const kind of kinds) {
 		const node = nodeMap.nodes.get(kind);
 		if (!node) continue;
-		const serialized = serializeNode(node, nodeMap, wires, kindEntries, nodeMap.layout);
+		const serialized = serializeNode(node, nodeMap, kindEntries, nodeMap.layout);
 		if (serialized.modelType === 'alias') {
 			nodes.push(serialized);
 			continue;
@@ -266,7 +264,7 @@ function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode)
 	};
 }
 
-function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWires, kindEntries: readonly KindEnumEntry[], layoutKinds: ReadonlySet<string>): SerializedNode {
+function serializeNode(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], layoutKinds: ReadonlySet<string>): SerializedNode {
 	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode);
 	const nodeStorage = storageNodeOf(node);
 	const base: SerializedNodeBase = {
@@ -293,7 +291,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		case 'envelope':
 		case 'polymorph':
 		case 'supertypeEnvelope':
-			return serializeCompoundNode(node, base, nodeMap, wires, kindEntries);
+			return serializeCompoundNode(node, base, nodeMap, kindEntries);
 		case 'supertype':
 			return {
 				...base,
@@ -331,45 +329,22 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				...(node.separator === undefined ? {} : { separator: node.separator }),
 				...(node.separatorCandidateKindNames.length === 0 ? {} : { separatorCandidates: [...node.separatorCandidateKindNames] }),
 				elementKinds: [...valueParseKindsOf({ values: node.elements })],
-				...seatsOfList(node, nodeMap, wires),
-				slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, wires, kindEntries))
+				...(node.elementSeats === undefined ? {} : { elementSeats: [...node.elementSeats] }),
+				slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, kindEntries))
 			};
 	}
-}
-
-/**
- * An arm's mount is the spelling the overlay actually emitted, which nests
- * when the arm's kind was minted inside another variant's rule
- * (`withLeft.withRight`). Its readers walk the dots.
- */
-function spelledSeat(parentKind: string, seat: Seat | undefined, wires: PolymorphWires): Seat | undefined {
-	if (seat === undefined || seat.shape !== 'arm' || seat.mount === undefined) return seat;
-	const mount = emittedArmPath(parentKind, [seat.mount], wires).join('.');
-	return mount === seat.mount ? seat : { ...seat, mount };
-}
-
-function seatsOfList(node: AssembledList, nodeMap: NodeMap, wires: PolymorphWires): { elementSeats?: Seat[] } {
-	const slot = node.slots.find((f) => f.arity === 'many') ?? node.slots[0];
-	if (slot === undefined) return {};
-	const seats: Seat[] = [];
-	for (const v of node.elements) {
-		const seat = spelledSeat(node.kind, seatOf(node, slot, v, nodeMap, wires.byKind.get(node.kind)), wires);
-		if (seat !== undefined) seats.push(seat);
-	}
-	return seats.length === 0 ? {} : { elementSeats: seats };
 }
 
 function serializeCompoundNode(
 	node: AuthoredCompound,
 	base: SerializedNodeBase,
 	nodeMap: NodeMap,
-	wires: PolymorphWires,
 	kindEntries: readonly KindEnumEntry[]
 ): SerializedCompoundNode {
 	const out: SerializedCompoundNode = {
 		...base,
 		modelType: node.modelType,
-		slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, wires, kindEntries))
+		slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, kindEntries))
 	};
 	if (node.fullForm !== undefined) out.fullForm = node.fullForm;
 	if (node.delimiterOf !== undefined) out.delimiterOf = node.delimiterOf;
@@ -392,7 +367,6 @@ function serializeSlot(
 	parent: AssembledNode,
 	slot: AssembledNonterminal,
 	nodeMap: NodeMap,
-	wires: PolymorphWires,
 	kindEntries: readonly KindEnumEntry[]
 ): SerializedSlot {
 	const built = parent.factoryShape !== undefined;
@@ -414,14 +388,14 @@ function serializeSlot(
 		...(separator === undefined ? {} : { separator }),
 		...(slot.delimiterRole === undefined ? {} : { delimiterRole: slot.delimiterRole }),
 		values: slot.values.map((v) =>
-			serializeValue(v, spelledSeat(parent.kind, seatOf(parent, slot, v, nodeMap, wires.byKind.get(parent.kind)), wires))
+			serializeValue(v)
 		),
 		...(chain === undefined ? {} : { chain })
 	};
 	return out;
 }
 
-function serializeValue(v: NodeOrTerminal, seat: Seat | undefined): SerializedValue {
+function serializeValue(v: NodeOrTerminal): SerializedValue {
 	if (isNodeRef(v)) {
 		const name = storageKindOfValue(v);
 		const out: SerializedValue = {
@@ -431,7 +405,7 @@ function serializeValue(v: NodeOrTerminal, seat: Seat | undefined): SerializedVa
 		if (v.parseKind?.name !== name) out.name = name;
 		if (v.parseKind?.name !== undefined) out.parseKind = v.parseKind.name;
 		if (isUnresolvedRef(v.node)) out.unresolved = true;
-		if (seat !== undefined) out.seat = seat;
+		if (v.seat !== undefined) out.seat = v.seat;
 		if (v.default === true) out.default = true;
 		if (v.relaxedKeywords !== undefined) out.relaxedKeywords = v.relaxedKeywords;
 		if (v.reservedWordsets !== undefined) out.reservedWordsets = v.reservedWordsets;
