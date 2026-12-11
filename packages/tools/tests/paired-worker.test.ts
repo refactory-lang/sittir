@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { arenaReadings } from '../src/profile/paired-memory.ts';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -86,8 +87,11 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);
 		const held = run({ kind: 'held-unread', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
-		expect(Object.keys(held.rows).sort()).toEqual(['held-unread.externalBytes', 'held-unread.heapUsedBytes', 'held-unread.rssBytes']);
+		expect(Object.keys(held.rows).sort()).toEqual(['held-unread.arenaCountTableBytes', 'held-unread.externalBytes', 'held-unread.heapUsedBytes', 'held-unread.rssBytes']);
 		for (const bytes of Object.values(held.rows)) expect(bytes).toHaveLength(1);
+		const read = arenaReadings([{ kind: 'held-unread', grammar: 'regex', version: 'feature', rows: held.rows, sourceBytes: Number(held.facts['sourceBytes']) }]);
+		expect(read).toMatchObject([{ row: 'arenaCountTableBytes', bytes: held.rows['held-unread.arenaCountTableBytes']![0] }]);
+		expect(read[0]!.sourceBytes).toBeGreaterThan(0);
 	});
 
 	it('writes a CPU profile of its timed window alone when asked', () => {
