@@ -1,6 +1,6 @@
 import { diagnosePredicted } from '../../../__tests__/helpers/linked.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { compileSurfaced } from '../../../__tests__/helpers/compile-surfaced.ts';
+import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
@@ -10,7 +10,7 @@ import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts'
 import type { NodeMap } from '../../types.ts';
 import type { RenderRule, RuleId } from '../../../types/rule.ts';
 import type { AdmitsOnlyTightCtx } from '../node-map.ts';
-import { defaultTriviaForm } from '../../../emitters/surface/trivia.ts';
+import { defaultTriviaForm } from '../spelled-trivia.ts';
 
 const nodeMaps = new Map<string, Promise<NodeMap>>();
 
@@ -18,7 +18,7 @@ function nodeMapOf(grammar: string): Promise<NodeMap> {
 	let nodeMap = nodeMaps.get(grammar);
 	if (nodeMap === undefined) {
 		nodeMap = loadGeneratedIdTables(grammar).then(
-			async (generatedIdTables) => (await compileSurfaced({ package: grammarPackage(grammar), generatedIdTables })).nodeMap
+			async (generatedIdTables) => (await compileGrammar({ package: grammarPackage(grammar), generatedIdTables })).nodeMap
 		);
 		nodeMaps.set(grammar, nodeMap);
 	}

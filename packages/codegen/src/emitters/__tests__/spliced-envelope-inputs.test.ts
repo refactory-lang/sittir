@@ -3,7 +3,6 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { widenSlotInputs } from '../factories.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
-import { irSurfaceOf } from '../surface/surface.ts';
 
 const upstream = {
 	extras: '/\\s/',
@@ -23,7 +22,7 @@ const modelOf = async () => assemblePredicted(await evaluateTempGrammar(upstream
 describe('a slot that splices a materialized hidden rule takes its envelope', () => {
 	it('stamps the spliced slots and not the alias site that holds the envelope itself', async () => {
 		const nodeMap = await modelOf();
-		const stamps = (kind: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.map((slot) => [slot.propertyName, irSurfaceOf(nodeMap).splicedEnvelopes.get(slot)]);
+		const stamps = (kind: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.map((slot) => [slot.propertyName, nodeMap.irSurface.splicedEnvelopes.get(slot)]);
 		expect(stamps('pair')).toEqual([
 			['left', '_e'],
 			['right', '_e']

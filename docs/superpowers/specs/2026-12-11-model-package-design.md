@@ -22,7 +22,7 @@ Asked what that would fix, the user agreed with this reading. The model's facts 
 - **The node model:** the node map, its nodes, slots and values: what assembly builds and the model's last pass completes (metadata spec §4).
 - **The DSL model:** the authoring DSL's own types, which grammar files and layer files type-check against: the authoring rule shapes (`AuthoringRule`, `GrammarRule` and the rest) and the grammar's JSON shape (`GrammarJson`).
 - **The tooling model:** the types of what codegen writes and tools reads: each file codegen writes under a grammar's `.sittir/` that another package reads. That is the record (`node-model.json5`), the render bodies (`render-bodies.json`), the grammar diagnostics (`grammar-diagnostics.json`), and the other files the census finds. The generated id tables are not among them: they are a loader's result, which holds the built parser, and they stay with codegen's loaders.
-- **The shared facts:** the facts and code that both codegen and the runtime use. That is `Multiplicity`, `Delimiter`, the ERROR kind, `BLANK_KIND_ID` and the arm helpers, and the rest the census finds. They are declared in the model, and `@sittir/common` forwards them for the runtime.
+- **The shared facts:** the facts and code that both codegen and the runtime use. A runtime declaration that only tools uses, as a consumer of the runtime, isn't one. That is `Multiplicity`, `Delimiter`, the ERROR kind, `BLANK_KIND_ID` and the arm helpers, and the rest the census finds. They are declared in the model, and `@sittir/common` forwards them for the runtime.
 - **The helpers tools reaches for:** a function tools imports from codegen's source belongs in the model when everything it imports is already in the model or `@sittir/types`. The compiler's phases don't qualify: their imports reach most of codegen.
 
 What only the runtime uses is not the model. The runtime's own code stays in `@sittir/common`, and the runtime's types stay in `@sittir/types`.
@@ -35,7 +35,7 @@ What only the runtime uses is not the model. The runtime's own code stays in `@s
 | node | the classes (`AssembledNonterminal` and the rest) in `compiler/model/node-map.ts`; the `NodeMap` interface in `compiler/types.ts` | the compiler and the emitters; tools, by relative path into codegen's source |
 | DSL | codegen's `grammar-shapes/grammar-json.ts`, which imports nothing, and the DSL's other types beside it | the grammar files (`packages/<grammar>/grammar.sittir.ts`), by relative path into codegen's source; codegen's DSL |
 | tooling: the record | by hand, four times: the writer's `SerializedNodeModel` (`emitters/node-model.ts`); `NodeModelRecord` with its node, slot and value types (`bindings/input.ts`); `ModelNode` and `ModelSlot` (`bindings/facts.ts`, partly the bindings' own view); `ParsedNodeModel` (`tools/src/validate/common.ts`) | the bindings, the validators, the tests |
-| tooling: the other outputs | beside their producers in codegen: `Body` (`emitters/render-body.ts`), `GrammarDiagnostic` (`types/diagnostics.ts`), and the rest; some readers keep a copy of their own | tools, by relative path: `codegen-surface.ts` re-exports 25 codegen types that way, among them codegen's phase and loader types |
+| tooling: the other outputs | beside their producers in codegen: `Body` (`emitters/render-body.ts`), `GrammarDiagnostic` (`types/diagnostics.ts`), and the rest; some readers keep a copy of their own | tools, by relative path: `codegen-surface.ts` re-exports 24 codegen types that way, among them codegen's phase and loader types |
 | shared | `@sittir/common`'s `error-kind.ts`, `delimiter.ts`, `blank-arm.ts` and `arms.ts`; `Multiplicity` in codegen's `rule.ts`, which the rule-library change moves to `@sittir/common` | codegen, through `@sittir/common`'s subpaths; the runtime; generated code, which imports them from `@sittir/common` |
 
 What bears on the design:
@@ -139,7 +139,7 @@ graph LR
 
 - The types of codegen's other outputs that tools reads move into the package: the render bodies, the grammar diagnostics, and the rest the census sorts in. Their producers in codegen import them from the package, and a reader's own copy goes.
 - A tooling type moves with every codegen type it names. A tooling type that names a rule type moves with the rule model: `GrammarDiagnostic` names `Rule` and `RuleId`.
-- The census sorts `codegen-surface.ts`'s 25 type re-exports into the tooling model and codegen's own phase and loader types. The phase and loader types stay with `codegen-surface.ts`'s other entries. So does a type that a codegen function returns but no file holds, such as the generated id tables.
+- The census sorts `codegen-surface.ts`'s 24 type re-exports into the tooling model and codegen's own phase and loader types. The phase and loader types stay with `codegen-surface.ts`'s other entries. So does a type that a codegen function returns but no file holds, such as the generated id tables.
 
 ### The rest of the repo
 
@@ -158,7 +158,7 @@ The user approved these with the amendment ("Forwarded modules only"):
 ## Order
 
 Four parts, each its own PR, each gated as the coding standards require:
-1. **The package, the shared facts, and the tooling model's types other than the record and other than those that name a rule type.** It sets up the package, its publishing, its paths, the pinned check's rule, the pinned build and the glossary.
+1. **The package, the shared facts, and the tooling model's types other than the record, those that name the record's types, and those that name a rule type.** It sets up the package, its publishing, its paths, the pinned check's rule, the pinned build and the glossary. A tooling type that names the record's types moves in part 2, once they exist.
 2. **The node model's shapes and the record.** It replaces the metadata plan's serializer and reader tasks, and comes after the rule model part if a shape needs a rule type (the census says which).
 3. **The DSL model.** Its types import nothing from the rule model, so it needs only the package.
 4. **The rule model, with the tooling types that name a rule type, then the helpers tools reaches for.** The import sweep touches about 425 lines across codegen, so brainstorm schedules it for a time when few codegen branches are open. Each branch still open afterwards merges master, resolving import lines only.

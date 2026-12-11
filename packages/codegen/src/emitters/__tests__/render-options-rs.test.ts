@@ -4,7 +4,7 @@ import { deriveAddressTables, kindIdArmType } from '../options.ts';
 import { parseSpacingAddress } from '../../dsl/primitives/spacing.ts';
 import type { SitePreference } from '../../compiler/model/site-preferences.ts';
 import { makeMinimalNodeMap, makeSiteKindsNodeMap, displayFamilyNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { collectKindEntries, findKindEntry } from '../kind-discriminant.ts';
+import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts

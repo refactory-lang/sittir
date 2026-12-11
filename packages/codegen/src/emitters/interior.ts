@@ -1,44 +1,21 @@
 import { asciiJson } from '../util/generated-source.ts';
-import { CHOICE, PATTERN, STRING } from '../types/rule-types.ts'; // @rule-type-consts
+ // @rule-type-consts
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { escapeRegexLiteral } from '../util/word-matcher.ts';
 import {
-	AbstractAssembledCompound, AssembledLexedPattern,
 	AssembledNonterminal,
 	AssembledPattern,
-	isPatternValue,
 	AssembledSupertype,
-	isRequired,
 	storageKindOfRef,
 	storageNodeOf,
-	type AssembledNode,
-	type InteriorMember
+	type AssembledNode
 } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { isTextLeaf, lexedContentSlot, ownTextLeaf, resolveSingleFieldFactorySlot, slotLiteralValues, type LooseRefusal } from './shared.ts';
+import type { LooseRefusal } from './shared.ts';
+import { ownTextLeaf, resolveSingleFieldFactorySlot } from '../compiler/model/shared.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { includesNonEmpty, patternDfa, patternsMeet } from '../compiler/model/pattern-automaton.ts';
 import { integerSpelling } from '@sittir/common/portable/utils';
-import type { PortableDecimalParts } from '@sittir/types';
-import { asLexed, withoutCaptures } from '../util/pattern-pieces.ts';
-
-export type InteriorEntry =
-	| { readonly lit: string }
-	| { readonly flag: string; readonly text: string }
-	| { readonly enum: string; readonly values: readonly string[]; readonly optional: boolean }
-	| { readonly slot: string; readonly pattern: string; readonly optional?: true };
-
-type InteriorNode = InteriorEntry | { readonly group: readonly InteriorNode[] };
-
-export interface NodeInterior {
-	readonly entries: readonly InteriorEntry[];
-	readonly regex: string;
-	readonly slots: readonly { readonly name: string; readonly propertyName: string; readonly flag?: true }[];
-}
-
-export function interiorEnumArms(values: readonly string[]): string {
-	return [...values].sort((a, b) => b.length - a.length).map(escapeRegexLiteral).join('|');
-}
+import { bareInteriorText, flattenNodes, interiorBody, interiorEnumArms, interiorNodesOf, interiorOf, leafGuard, numberShape, numberSlotsOf, numericSlotShape, wholeTextShape, type InteriorEntry, type InteriorNode, type NodeInterior, type NumberShape } from '../compiler/model/interior.ts';
 
 export function interiorSlotGuards(
 	kind: string,
@@ -84,19 +61,6 @@ export function collidesWithEarlier(forms: readonly (RoutedTextForm | undefined)
 	return own !== undefined && forms.slice(0, at).some((earlier) => earlier?.name === own.name && textFormsCollide(earlier.form, own.form));
 }
 
-export function interiorEntryPattern(entry: InteriorEntry): string {
-	if ('lit' in entry) return escapeRegexLiteral(entry.lit);
-	if ('flag' in entry) return `(?<${entry.flag}>${escapeRegexLiteral(entry.text)})?`;
-	if ('enum' in entry) {
-		return `(?<${entry.enum}>${interiorEnumArms(entry.values)})${entry.optional ? '?' : ''}`;
-	}
-	return `(?<${entry.slot}>${withoutCaptures(asLexed(entry.pattern))})${entry.optional === true ? '?' : ''}`;
-}
-
-function interiorNodePattern(node: InteriorNode): string {
-	return 'group' in node ? `(?:${node.group.map(interiorNodePattern).join('')})?` : interiorEntryPattern(node);
-}
-
 function entryName(entry: InteriorEntry): string | undefined {
 	if ('lit' in entry) return undefined;
 	if ('flag' in entry) return entry.flag;
@@ -110,114 +74,6 @@ function groupsOf(nodes: readonly InteriorNode[]): string[][] {
 			: []
 	);
 }
-
-function flattenNodes(nodes: readonly InteriorNode[]): InteriorEntry[] {
-	return nodes.flatMap((node) => ('group' in node ? flattenNodes(node.group) : [node]));
-}
-
-function literalTexts(entry: InteriorEntry): readonly string[] {
-	if ('lit' in entry) return [entry.lit];
-	if ('flag' in entry) return [entry.text];
-	if ('enum' in entry) return entry.values;
-	return [];
-}
-
-function isOptionalLiteral(entry: InteriorEntry): boolean {
-	return 'flag' in entry || ('enum' in entry && entry.optional);
-}
-
-function memberName(entry: InteriorEntry): string {
-	if ('lit' in entry) return asciiJson(entry.lit);
-	if ('flag' in entry) return entry.flag;
-	return 'enum' in entry ? entry.enum : entry.slot;
-}
-
-export function assertUnambiguous(kind: string, entries: readonly InteriorEntry[]): void {
-	entries.forEach((entry, i) => {
-		const next = entries[i + 1];
-		if (next === undefined || !isOptionalLiteral(entry)) return;
-		for (const present of literalTexts(entry)) {
-			for (const following of literalTexts(next)) {
-				if (following.startsWith(present) || present.startsWith(following)) {
-					throw emitShapeFailure({
-						code: 'token-interior-ambiguous',
-						ownerKind: kind,
-						message: `token interior: '${kind}' is ambiguous — ${memberName(entry)} (${JSON.stringify(present)}) and ${memberName(next)} (${JSON.stringify(following)}) are not distinguishable at their first differing character`,
-						details: { first: memberName(entry), second: memberName(next) }
-					});
-				}
-			}
-		}
-	});
-}
-
-function unsupported(kind: string, why: string): never {
-	throw emitShapeFailure({
-		code: 'token-interior-unsupported',
-		ownerKind: kind,
-		message: `token interior: '${kind}' is a lexed kind but ${why}`,
-		details: { why }
-	});
-}
-
-function walkInterior(node: AbstractAssembledCompound, members: readonly InteriorMember[]): InteriorNode[] {
-	const out: InteriorNode[] = [];
-	for (const member of members) {
-		if ('lit' in member) {
-			out.push({ lit: member.lit });
-			continue;
-		}
-		if ('group' in member) {
-			out.push({ group: walkInterior(node, member.group) });
-			continue;
-		}
-		if (!('field' in member)) unsupported(node.kind, `member of type ${member.type} is neither template text nor a slot`);
-		const { field, value } = member;
-		const slot = node.slots.find((s) => s.name === field);
-		if (slot === undefined) unsupported(node.kind, `member '${field}' names no slot of the kind`);
-		if (member.type === PATTERN && value !== undefined) out.push({ slot: slot.name, pattern: value, ...(isRequired(slot) ? {} : { optional: true as const }) });
-		else if (member.type === STRING && value !== undefined) out.push({ flag: slot.name, text: value });
-		else if (member.type === CHOICE && slot.values.length > 0 && slot.values.every(isPatternValue)) {
-			out.push({ slot: slot.name, pattern: slot.values[0]!.pattern, optional: true });
-		} else if (member.type === CHOICE) {
-			out.push({ enum: slot.name, values: [...new Set(slotLiteralValues(slot))], optional: !isRequired(slot) });
-		} else unsupported(node.kind, `member '${field}' of type ${member.type} is not a pattern, a literal or an enum of literals`);
-	}
-	return out;
-}
-
-function interiorNodesOf(node: AssembledNode): InteriorNode[] | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledLexedPattern)) return undefined;
-	const tree = nodeStorage.interiorTree;
-	if ('rootType' in tree) unsupported(node.kind, `its render rule is a ${tree.rootType}, not a sequence of literals and slots`);
-	return walkInterior(nodeStorage, tree);
-}
-
-export function isOwnText(node: AssembledNode): boolean {
-	return isTextLeaf(node) || interiorOf(node) !== undefined;
-}
-
-export function interiorOf(node: AssembledNode): NodeInterior | undefined {
-	const tree = interiorNodesOf(node);
-	const nodeStorage = storageNodeOf(node);
-	if (tree === undefined || !(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
-	const entries = flattenNodes(tree);
-	assertUnambiguous(node.kind, entries);
-	const propertyNameOf = (name: string): string => nodeStorage.slots.find((s) => s.name === name)!.propertyName;
-	const slots = entries.flatMap((entry) =>
-		'lit' in entry
-			? []
-			: 'flag' in entry
-				? [{ name: entry.flag, propertyName: propertyNameOf(entry.flag), flag: true as const }]
-				: 'enum' in entry
-					? [{ name: entry.enum, propertyName: propertyNameOf(entry.enum) }]
-					: [{ name: entry.slot, propertyName: propertyNameOf(entry.slot) }]
-	);
-	return { entries, regex: `^${interiorBody(tree)}$`, slots };
-}
-
-const interiorBody = (tree: readonly InteriorNode[]): string => tree.map(interiorNodePattern).join('');
 
 export function wholeTextPattern(node: AssembledNode): string | undefined {
 	const nodeStorage = storageNodeOf(node);
@@ -272,70 +128,13 @@ export function collectInteriors(nodeMap: { readonly nodes: ReadonlyMap<string, 
 	}
 	return out;
 }
-
-export type NumberShape = ({ readonly base: 2 | 8 | 10 | 16; readonly prefix: string } | { readonly base: 'float'; readonly whole: string }) & { readonly complete: boolean; readonly signed: boolean };
 export type NumberSignature = 'decimal' | 'hex' | 'octal' | 'binary' | 'float';
-
-const FLOAT_PROBES = ['1.5', '.5', '1e5', '1.5e5'] as const;
-
-const FLOAT_WHOLE_SPELLINGS = ['.0', '.', 'e0'] as const;
-
-const FLOAT_EVERY_PART = '1.5e5';
-
-const INTEGER_BASES: readonly { readonly base: 2 | 8 | 10 | 16; readonly accepts: string; readonly rejects: string; readonly prefixes: readonly string[] }[] = [
-	{ base: 16, accepts: 'ff', rejects: 'g', prefixes: ['0x', '0X', ''] },
-	{ base: 10, accepts: '89', rejects: 'a', prefixes: [''] },
-	{ base: 8, accepts: '77', rejects: '8', prefixes: ['0o', '0O', '', '0'] },
-	{ base: 2, accepts: '11', rejects: '2', prefixes: ['0b', '0B', ''] }
-];
-
-const SIGN_PROBES = [...INTEGER_BASES.flatMap(({ accepts, prefixes }) => prefixes.map((prefix) => `${prefix}${accepts}`)), ...FLOAT_PROBES];
-
-function spellsSign(pattern: RegExp): boolean {
-	return SIGN_PROBES.some((text) => pattern.test(text) && pattern.test(`-${text}`));
-}
-
-export function numberShape(pattern: RegExp): NumberShape | undefined {
-	if (pattern.test('')) return undefined;
-	for (const { base, accepts, rejects, prefixes } of INTEGER_BASES) {
-		for (const prefix of prefixes) {
-			if (pattern.test(`${prefix}${accepts}`) && !pattern.test(`${prefix}${rejects}`)) {
-				return { base, prefix: prefix.toLowerCase(), complete: pattern.test(`${prefix}0`), signed: spellsSign(pattern) };
-			}
-		}
-	}
-	const accepted = pattern.test('a') ? undefined : FLOAT_PROBES.find((text) => pattern.test(text));
-	if (accepted === undefined) return undefined;
-	return {
-		base: 'float',
-		whole: FLOAT_WHOLE_SPELLINGS.find((spelling) => pattern.test(`1${spelling}`)) ?? '',
-		complete: pattern.test(FLOAT_EVERY_PART),
-		signed: spellsSign(pattern)
-	};
-}
 
 const SIGNATURE_OF_BASE = { 2: 'binary', 8: 'octal', 10: 'decimal', 16: 'hex', float: 'float' } as const;
 
 export function numberSignature(pattern: RegExp): NumberSignature | undefined {
 	const shape = numberShape(pattern);
 	return shape === undefined ? undefined : SIGNATURE_OF_BASE[shape.base];
-}
-
-function interiorGuard(interior: NodeInterior): RegExp {
-	return new RegExp(interior.regex, 'su');
-}
-
-function leafGuard(kind: string, node: AssembledNode): RegExp | undefined {
-	if (!node.rawFactoryName || node.surfaceHidden) return undefined;
-	const interior = interiorOf(node);
-	if (interior !== undefined) return interiorGuard(interior);
-	const nodeStorage = storageNodeOf(node);
-	return nodeStorage instanceof AssembledPattern ? anchoredLeafRegex(kind, nodeStorage.textPattern) : undefined;
-}
-
-export function wholeTextShape(kind: string, node: AssembledNode): NumberShape | undefined {
-	const guard = leafGuard(kind, node);
-	return guard === undefined ? undefined : numberShape(guard);
 }
 
 export function numberShapes(nodeMap: NodeMap): ReadonlyMap<string, NumberShape> {
@@ -363,77 +162,6 @@ export function numericLeafKinds(nodeMap: NodeMap): readonly string[] {
 	return [...found.filter((kind) => defaults.has(kind)), ...found.filter((kind) => !defaults.has(kind))];
 }
 
-export function numberShapeOfPattern(label: string, pattern: string): NumberShape | undefined {
-	const guard = anchoredLeafRegex(label, pattern);
-	return guard === undefined ? undefined : numberShape(guard);
-}
-
-export function numericSlotShape(slot: AssembledNonterminal): NumberShape | undefined {
-	const pattern = slotPattern(slot);
-	return pattern === undefined ? undefined : numberShapeOfPattern(slot.name, pattern);
-}
-
-export function spellsItsBase(shape: NumberShape): boolean {
-	return shape.base === 'float' || shape.base === 10 || shape.prefix !== '';
-}
-
-export interface NumberSpelling {
-	readonly slots: readonly AssembledNonterminal[];
-	readonly shape: NumberShape;
-	readonly pattern: string;
-}
-
-export function numberSpelling(node: AssembledNode, content: AssembledNonterminal): NumberSpelling | undefined {
-	const pattern = slotPattern(content);
-	const shape = numericSlotShape(content);
-	if (pattern === undefined || shape === undefined) return undefined;
-	if (spellsItsBase(shape)) return { slots: [content], shape, pattern };
-	const nodeStorage = storageNodeOf(node);
-	const open = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fullForm?.open : undefined;
-	if (open === undefined) return undefined;
-	const prefix = open.slot === undefined ? undefined : nodeStorage.slots.find((slot) => slot.name === open.slot);
-	if (open.slot !== undefined && prefix === undefined) return undefined;
-	const joined = `(?:${open.texts.map(escapeRegexLiteral).join('|')})(?:${pattern})`;
-	const spelled = numberShapeOfPattern(content.name, joined);
-	if (spelled === undefined || !spellsItsBase(spelled)) return undefined;
-	return prefix === undefined ? { slots: [content], shape, pattern } : { slots: [prefix, content], shape: spelled, pattern: joined };
-}
-
-export const DECIMAL_PARTS = ['integer', 'fraction', 'exponent', 'marker', 'exponentSign'] as const satisfies readonly (keyof PortableDecimalParts)[];
-
-function prefixedDigits(node: AssembledNode): readonly AssembledNonterminal[] {
-	const whole = wholeTextShape(node.kind, node);
-	if (whole === undefined || whole.base === 'float' || whole.prefix === '') return [];
-	const first = interiorOf(node)?.entries[0];
-	if (first === undefined || !('enum' in first) || !first.values.includes(whole.prefix)) return [];
-	const nodeStorage = storageNodeOf(node);
-	const prefix = nodeStorage.slots.find((slot) => slot.name === first.enum);
-	const digits = nodeStorage.slots.filter((slot) => numericSlotShape(slot)?.base === whole.base);
-	return prefix === undefined || digits.length !== 1 ? [] : [prefix, digits[0]!];
-}
-
-export function numberSlotsOf(node: AssembledNode, config: boolean): readonly AssembledNonterminal[] {
-	if (kindNumberShape(node.kind, node) === undefined) return [];
-	const spelled = (): readonly AssembledNonterminal[] => {
-		const content = lexedContentSlot(node);
-		return (content === undefined ? undefined : numberSpelling(node, content)?.slots) ?? [];
-	};
-	if (!config) return spelled();
-	const nodeStorage = storageNodeOf(node);
-	const alone = nodeStorage.slots.filter((slot) => {
-		const shape = numericSlotShape(slot);
-		return shape !== undefined && spellsItsBase(shape);
-	});
-	if (alone.length === 0) {
-		const single = spelled();
-		return single.length > 0 ? single : prefixedDigits(node);
-	}
-	if (alone.length === 1) return alone;
-	const partless = alone.filter((slot) => !DECIMAL_PARTS.some((part) => part === slot.propertyName)).map((slot) => slot.propertyName);
-	if (partless.length > 0) throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${node.kind}'s numeric slots ${partless.join(', ')} are no part of a decimal spelling` });
-	return DECIMAL_PARTS.flatMap((part) => nodeStorage.slots.find((slot) => slot.propertyName === part) ?? []);
-}
-
 export function numberSlotsSpellValue(node: AssembledNode, config: boolean): boolean {
 	const slots = numberSlotsOf(node, config);
 	const whole = wholeTextShape(node.kind, node);
@@ -441,11 +169,6 @@ export function numberSlotsSpellValue(node: AssembledNode, config: boolean): boo
 	if (slots.length !== 1) return true;
 	const own = numericSlotShape(slots[0]!);
 	return whole === undefined || own === undefined || whole.base === own.base;
-}
-
-export function slotPattern(slot: AssembledNonterminal): string | undefined {
-	const patterns = new Set(slot.values.flatMap((value) => (isPatternValue(value) ? [value.pattern] : [])));
-	return patterns.size === 1 && slot.values.every(isPatternValue) ? [...patterns][0] : undefined;
 }
 
 export function readsEveryInteger(pattern: string | undefined, shape: NumberShape): boolean {
@@ -457,28 +180,6 @@ export function readsEveryInteger(pattern: string | undefined, shape: NumberShap
 
 export function numericSlotKeys(node: AssembledNode): readonly string[] {
 	return storageNodeOf(node).slots.filter((slot) => numericSlotShape(slot) !== undefined).map((slot) => slot.propertyName);
-}
-
-export function numericLeafShape(kind: string, node: AssembledNode): NumberShape | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledPattern) || nodeStorage.textPattern === undefined) return undefined;
-	return numberShapeOfPattern(kind, nodeStorage.textPattern);
-}
-
-export interface BareInteriorText {
-	readonly number: NumberShape | undefined;
-}
-
-export function bareInteriorText(kind: string, node: AssembledNode): BareInteriorText | undefined {
-	if (lexedContentSlot(node) !== undefined) return undefined;
-	const interior = interiorOf(node);
-	if (interior === undefined) return undefined;
-	return { number: numberShape(interiorGuard(interior)) };
-}
-
-export function kindNumberShape(kind: string, node: AssembledNode): NumberShape | undefined {
-	const content = lexedContentSlot(node);
-	return (content === undefined ? undefined : numericSlotShape(content)) ?? numericLeafShape(kind, node) ?? bareInteriorText(kind, node)?.number;
 }
 
 export function numberTextArgs(shape: NumberShape): string {

@@ -1,8 +1,8 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
-import type { NodeMap } from '../../compiler/types.ts';
-import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
+import type { NodeMap } from '../types.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { splicedEnvelopesOf } from './spliced-envelopes.ts';
-import { irSurfaceOf, surfaceOf, type IrSurface, type SurfaceFacts } from './surface.ts';
+import { type IrSurface, type SurfaceFacts } from './surface.ts';
 import { findOwnKindEntry } from '../../dsl/symbol-table.ts';
 import {
 	storageNodeOf,
@@ -26,11 +26,11 @@ import {
 	type TextValueStorage,
 	isAuthoredSupertype,
 	isNamelessCopy
-} from '../../compiler/model/node-map.ts';
-import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../kind-discriminant.ts';
-import { lowerCamelCase } from '../../compiler/model/casing.ts';
+} from './node-map.ts';
+import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from './kind-discriminant.ts';
+import { lowerCamelCase } from './casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
-import { classifyFactoryEmission, classifyFromEmission, ownTextLeaf } from '../shared.ts';
+import { classifyFactoryEmission, classifyFromEmission, ownTextLeaf } from './shared.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
 import { isValidIdent } from '../../util/identifier-shape.ts';
 
@@ -43,11 +43,11 @@ export interface IrKeyedNode {
 }
 
 export function bundleKeyedNodes(nodeMap: NodeMap): readonly IrKeyedNode[] {
-	return irSurfaceOf(nodeMap).bundles;
+	return nodeMap.irSurface.bundles;
 }
 
 export function ownTextKeyedNodes(nodeMap: NodeMap): readonly IrKeyedNode[] {
-	return irSurfaceOf(nodeMap).ownText;
+	return nodeMap.irSurface.ownText;
 }
 
 function irKeyedNodes(nodeMap: NodeMap, kindEntries: KindEntries): IrKeyedNode[] {
@@ -131,7 +131,7 @@ function flatLeafKindByKey(nodeMap: NodeMap, kindEntries: KindEntries): Readonly
 }
 
 export function flattenedVariantParents(nodeMap: NodeMap): readonly FlattenedVariantParent[] {
-	return irSurfaceOf(nodeMap).flattened;
+	return nodeMap.irSurface.flattened;
 }
 
 function deriveFlattenedVariantParents(
@@ -308,16 +308,16 @@ function deriveFormRoutes(armRoutes: ArmRoutes, nodeMap: NodeMap): ReadonlyMap<s
 }
 
 export function formRoutesOf(nodeMap: NodeMap): ReadonlyMap<string, readonly FormRoute[]> {
-	return irSurfaceOf(nodeMap).formRoutes;
+	return nodeMap.irSurface.formRoutes;
 }
 
 export function seatedFormKinds(nodeMap: NodeMap): ReadonlySet<string> {
-	const surface = irSurfaceOf(nodeMap);
+	const surface = nodeMap.irSurface;
 	const flattenedByKind = new Map(surface.flattened.map((parent) => [parent.node.kind, parent]));
 	const flattenedByKey = new Map(surface.flattened.map((parent) => [parent.key, parent]));
 	const roots = new Map<string, AssembledNode>();
 	for (const node of nodeMap.nodes.values()) {
-		const path = surfaceOf(node).builderPath;
+		const path = node.builderPath;
 		if (path?.length === 1) roots.set(path[0]!, node);
 	}
 	const hopOf = (host: AssembledNode, name: string): { readonly child: AssembledNode; readonly seated: boolean } | undefined => {
@@ -329,7 +329,7 @@ export function seatedFormKinds(nodeMap: NodeMap): ReadonlySet<string> {
 	};
 	const seated = new Set<string>();
 	for (const node of nodeMap.nodes.values()) {
-		const path = surfaceOf(node).builderPath;
+		const path = node.builderPath;
 		if (path === undefined || path.length < 2) continue;
 		let host = roots.get(path[0]!);
 		let throughSeat = false;
@@ -365,7 +365,7 @@ export interface ArmRoutes {
 }
 
 export function armRoutesOf(nodeMap: NodeMap): ArmRoutes {
-	return irSurfaceOf(nodeMap).armRoutes;
+	return nodeMap.irSurface.armRoutes;
 }
 
 function deriveArmRoutes(
@@ -468,7 +468,7 @@ export interface IrPlan {
 }
 
 export function irPlanOf(nodeMap: NodeMap): IrPlan {
-	return irSurfaceOf(nodeMap).plan;
+	return nodeMap.irSurface.plan;
 }
 
 export function memberKeyFor(memberKind: string, supertypeKind: string): string {

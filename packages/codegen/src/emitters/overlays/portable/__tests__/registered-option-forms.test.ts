@@ -6,7 +6,7 @@ import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
 import { collectSitePreferences, registerOptions } from '../../../../compiler/model/site-preferences.ts';
 import { preference } from '../../../../dsl/primitives/preference.ts';
-import { collectKindEntries } from '../../../kind-discriminant.ts';
+import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
 import { emitPortable } from '../index.ts';
 
