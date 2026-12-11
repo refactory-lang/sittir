@@ -1059,7 +1059,7 @@ export function exclusiveArmsOf(node: FieldCarryingNode | AssembledAlias<FieldCa
 		keys: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index)).map((slot) => slot.propertyName),
 		needed: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index && held.required)).map((slot) => slot.propertyName)
 	});
-	const arms = armIndexes.map(shape).filter((arm, at, all) => all.findIndex((other) => keyUnion(other.keys) === keyUnion(arm.keys) && keyUnion(other.needed) === keyUnion(arm.needed)) === at);
+	const arms = armIndexes.map(shape).filter((arm, at, all) => all.findIndex((other) => other.keys.join() === arm.keys.join() && other.needed.join() === arm.needed.join()) === at);
 	const flags = new Set(stamped.filter((slot) => slot.storageInfo?.kind === 'boolean').map((slot) => slot.propertyName));
 	if (!armsDiffer(arms.map((arm) => [arm.keys.filter((key) => !flags.has(key)), arm.needed] as const))) return undefined;
 	return { keys: stamped.map((slot) => slot.propertyName), arms };
@@ -1618,15 +1618,23 @@ function spreadElementType(slot: AssembledNonterminal, nodeMap: NodeMap, kindEnt
 	return constructionChildElementType({ children: [slot] }, nodeMap, kindEntries);
 }
 
+function factoryArgumentsOf(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap: NodeMap): { readonly spreadFacts: SoleSlotFacts | null; readonly singleField: AssembledNonterminal | undefined } {
+	const spreadFacts = isAuthoredCompound(node) && factoryTakesSpreadChildren(node, nodeMap) ? soleSlotFacts(node, nodeMap) : null;
+	return { spreadFacts, singleField: !spreadFacts ? resolveDirectFactorySlot(node, nodeMap) : undefined };
+}
+
+function takesDirectParam(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap: NodeMap): boolean {
+	const { spreadFacts, singleField } = factoryArgumentsOf(node, nodeMap);
+	return spreadFacts ? !spreadFacts.multiple : singleField !== undefined;
+}
+
 function resolveConfigFactorySurface(
 	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): FactorySurface {
 	const nodeStorage = storageNodeOf(node);
-	const spreadFacts =
-		isAuthoredCompound(node) && factoryTakesSpreadChildren(node, nodeMap) ? soleSlotFacts(node, nodeMap) : null;
-	const singleField = !spreadFacts ? resolveDirectFactorySlot(node, nodeMap) : undefined;
+	const { spreadFacts, singleField } = factoryArgumentsOf(node, nodeMap);
 	if (spreadFacts) {
 		const elementType = spreadElementType(spreadFacts.slot, nodeMap, kindEntries);
 		const looseChild = childElementType({ children: [spreadFacts.slot] }, nodeMap, kindEntries);
@@ -1772,7 +1780,7 @@ export function forwardedConstructorTarget(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): string | null {
-	if (resolveFactorySurface(node, nodeMap, kindEntries).directParamType === undefined) return null;
+	if (!takesDirectParam(node, nodeMap)) return null;
 	return forwardedChildTarget(node, nodeMap, kindEntries);
 }
 
@@ -1780,7 +1788,7 @@ function forwardedChildTarget(node: FieldCarryingNode | AssembledAlias<FieldCarr
 	const target = forwardedTargetKind(node, nodeMap);
 	if (target === null) return null;
 	if (!hasCatalogEntry(kindEntries, target)) return null;
-	const constructorTarget = nodeMap.nodes.get(constructorTargetKind(target, nodeMap, kindEntries));
+	const constructorTarget = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
 	if (constructorTarget !== undefined && storageNodeOf(constructorTarget).modelType === 'pattern') return null;
 	const targetNode = nodeMap.nodes.get(target);
 	const seatedGroup =
@@ -1931,7 +1939,7 @@ function restForwardTarget(
 ): string | null {
 	const target = forwardedConstructorTarget(node, nodeMap, kindEntries);
 	if (target === null) return null;
-	const end = nodeMap.nodes.get(constructorTargetKind(target, nodeMap, kindEntries));
+	const end = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
 	const shape = end === undefined ? null : classifyFactoryShape(end, nodeMap);
 	return shape === 'elements' || shape === 'spread' ? target : null;
 }
@@ -1944,12 +1952,11 @@ export function listSpreadTarget(
 	return registeredSlots(storageNodeOf(node)).length > 0 ? null : restForwardTarget(node, nodeMap, kindEntries);
 }
 
-export function constructorTargetKind(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+export function constructorTargetKind(kind: string, nodeMap: NodeMap): string {
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || !isAuthoredCompound(node)) return kind;
-	const surface = resolveFactorySurface(node, nodeMap, kindEntries);
-	const target = surface.directParamType !== undefined ? forwardedTargetKind(node, nodeMap) : null;
-	return target === null ? kind : constructorTargetKind(target, nodeMap, kindEntries);
+	const target = takesDirectParam(node, nodeMap) ? forwardedTargetKind(node, nodeMap) : null;
+	return target === null ? kind : constructorTargetKind(target, nodeMap);
 }
 
 function chainParamOptional(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
@@ -1980,7 +1987,7 @@ export function constructorSurface(
 	kindEntries: readonly KindEnumEntry[],
 	options?: { readonly immediate?: boolean }
 ): ConstructorSurface {
-	const target = nodeMap.nodes.get(options?.immediate ? kind : constructorTargetKind(kind, nodeMap, kindEntries));
+	const target = nodeMap.nodes.get(options?.immediate ? kind : constructorTargetKind(kind, nodeMap));
 	if (target === undefined) return undefined;
 	switch (target.modelType) {
 		case 'alias':

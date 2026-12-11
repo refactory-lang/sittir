@@ -14700,3 +14700,11 @@ Given only by the builder that owns the kind's members: the kind's accessor, gro
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::accessors`
 
 The names of the kind's accessors; the literal writes each as the kind's shared function of that name.
+
+### `packages/codegen/src/emitters/factories.ts::factoryArgumentsOf`
+
+Which slot a field-carrying factory's arguments come from, read from the model alone: the spread slot (`spreadFacts`), or else the one direct slot (`singleField`). Neither means the factory takes a config.
+
+### `packages/codegen/src/emitters/factories.ts::takesDirectParam`
+
+Whether the factory takes one value of its own: one spread child that is not a list, or a direct slot. It is the question `constructorTargetKind` asks before following a forward, and answers it without printing a type.

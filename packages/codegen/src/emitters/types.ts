@@ -1416,7 +1416,7 @@ function wrapChildrenListHint(
 	const kind = kinds[0]!;
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries)) return undefined;
-	const target = nodeMap.nodes.get(constructorTargetKind(kind, nodeMap, kindEntries));
+	const target = nodeMap.nodes.get(constructorTargetKind(kind, nodeMap));
 	if (target === undefined) return undefined;
 	const targetStorage = storageNodeOf(target);
 	if (!isSlotBearingCompound(targetStorage)) {

@@ -197,7 +197,7 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 		if (!isAuthoredCompound(nodeStorage)) return undefined;
 		const target = listSpreadTarget(node as Parameters<typeof listSpreadTarget>[0], nodeMap, kindEntries);
 		if (target === null) return undefined;
-		const list = nodeMap.nodes.get(constructorTargetKind(target, nodeMap, kindEntries));
+		const list = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
 		if (list === undefined || !(storageNodeOf(list) instanceof AssembledList)) return undefined;
 		const seats = emittedElementsSeats(list, nodeMap, kindEntries);
 		return seats.length === 0 ? undefined : { list: list as ForwardedSeats['list'], elements: seats };
