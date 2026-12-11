@@ -6430,3 +6430,27 @@ The context of `innerGaps`: the tight seams, and the node map's rule table, wher
 ### `packages/codegen/src/compiler/model/node-map.ts::keywordConstructibleTextOf`
 
 The leading literal of a template whose slots are all optional, which is the text a bare keyword construction writes; `undefined` for any other template.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ConfigFacts`
+
+What `stampConfigFacts` records on a compound: its `configSlots`, its `soleSlot` and whether it is `parameterless`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::stampConfigFacts`
+
+Records `configSlots`, `soleSlot` and `parameterless` on every compound. It runs after slot references are resolved, since a slot holding fixed text and a slot that fills itself both read as neither while unresolved, and after options and delimiter facets are stamped. A node met again while its own `parameterless` is computing reads as not parameterless.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ParameterlessCtx`
+
+The compounds whose `parameterless` is being computed, so a cycle ends.
+
+### `packages/codegen/src/compiler/model/node-map.ts::parameterlessOf`
+
+Whether a kind is built with no argument: for a compound, it has a factory and every slot fills itself.
+
+### `packages/codegen/src/compiler/model/node-map.ts::configSlotsOf`
+
+The slots a factory takes as input: a delimiter token's input slots, otherwise the slots no registered option fills. When that leaves none, it is every slot, unless each slot holds only fixed text.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::stamps`
+
+The compound's `ConfigFacts`, absent until `stampConfigFacts` runs. Reading one before then throws, naming the kind and the fact.

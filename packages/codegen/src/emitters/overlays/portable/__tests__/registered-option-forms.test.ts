@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../../../../compiler/model/node-map.ts';
 import { describe, expect, it } from 'vitest';
 import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../../../types/rule-types.ts';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
@@ -32,6 +33,7 @@ const portableOf = async () => {
 	const config = { nodeMap, kindEntries, options: { valued: { 'terminator:': preference(';') } } as never };
 	registerOptions(config);
 	collectSitePreferences(config);
+	stampConfigFacts(nodeMap.nodes.values());
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: RULES, supertypes: [] });
 	const input = { grammar: 'g', bindings: await readBindings(CLAIMS.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
 	return { model, portable: emitPortable(input, nodeMap, kindEntries, new Map()) };

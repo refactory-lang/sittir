@@ -2,6 +2,7 @@ import { evaluatePackage, readsGrammarBindings, type PackageEvaluationOptions } 
 import { loadPackageIdTables } from './generated-metadata.ts';
 import type { GrammarPackage } from '../grammars.ts';
 import { stampReservedWordsets } from './model/reserved-wordsets.ts';
+import { stampConfigFacts } from './model/node-map.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
@@ -84,6 +85,7 @@ export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof coll
 		grammar
 	});
 	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
+	stampConfigFacts(nodeMap.nodes.values());
 }
 
 export async function evaluationIdTables(

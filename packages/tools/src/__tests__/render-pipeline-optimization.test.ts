@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { AssembledBranch, AssembledKeyword, AssembledPattern } from '../../../codegen/src/compiler/model/node-map.ts';
+import { AssembledBranch, AssembledKeyword, AssembledPattern, stampConfigFacts } from '../../../codegen/src/compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../../../codegen/src/dsl/symbol-table.ts';
 import type { RenderRule, SimplifiedRule } from '../../../codegen/src/types/rule.ts';
 import type { NodeMap } from '../../../codegen/src/compiler/types.ts';
@@ -38,6 +38,7 @@ function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })],
 		['kw_fn', new AssembledKeyword('kw_fn', { type: STRING, value: 'fn' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
@@ -60,6 +61,7 @@ function makeRequiredChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		['required_child_parent', new AssembledBranch('required_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
@@ -87,6 +89,7 @@ function makeOptionalChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		['optional_child_parent', new AssembledBranch('optional_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
@@ -114,6 +117,7 @@ function makeRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		['repeated_child_parent', new AssembledBranch('repeated_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
@@ -144,6 +148,7 @@ function makeOptionalRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKind
 		],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
@@ -163,6 +168,7 @@ function makeTokenOnlyChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[]
 		['token_child_parent', new AssembledBranch('token_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['kw_j', new AssembledKeyword('kw_j', { type: STRING, value: 'jjjj' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',

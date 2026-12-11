@@ -18,7 +18,7 @@ import {
 	isFixedTextLeaf,
 	storageNodeOf
 } from '../../compiler/model/node-map.ts';
-import type { AssembledNode, NodeOrTerminal } from '../../compiler/model/node-map.ts';
+import { stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import type { KindParserMetadata, NodeMap } from '../../compiler/types.ts';
 import { ERROR_KIND_ROW, collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
@@ -53,6 +53,7 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		lineEndings: FIXTURE_LINE_ENDINGS,
 		metadata: opaqueFacts({})
 	};
+	stampConfigFacts(nodes.values());
 	return nodeMap;
 }
 

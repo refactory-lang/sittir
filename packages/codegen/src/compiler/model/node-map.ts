@@ -2212,6 +2212,12 @@ function keywordConstructibleTextOf(rule: RenderRule, ctx: CompoundSlotsCtx): st
 	return ctx.slots.every((slot) => !isRequired(slot)) ? lead.value : undefined;
 }
 
+export interface ConfigFacts {
+	readonly configSlots: readonly AssembledNonterminal[];
+	readonly soleSlot: AssembledNonterminal | undefined;
+	readonly parameterless: boolean;
+}
+
 export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRule> extends AssembledNodeBase<R> {
 	readonly keywordConstructibleText: string | undefined;
 	readonly variantChildKinds: readonly VariantChild[];
@@ -2315,12 +2321,6 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return this._slots;
 	}
 
-	get configSlots(): readonly AssembledNonterminal[] {
-		if (this.delimiterOf !== undefined) return this._slots.filter((slot) => slot.delimiterRole === 'input');
-		const real = this._slots.filter((slot) => slot.registeredOption === undefined);
-		return real.length > 0 || this._slots.every((slot) => slot.values.every(isFixedTextValue)) ? real : this._slots;
-	}
-
 	readonly #beside: ReturnType<typeof slotsBesideEachOther>;
 
 	sittingBeside(slot: AssembledNonterminal): (other: AssembledNonterminal) => boolean {
@@ -2328,9 +2328,19 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return (other) => !found.has(slot.name) || !found.has(other.name) || pairs.get(slot.name)?.has(other.name) === true;
 	}
 
+	stamps?: ConfigFacts;
+
+	private stamped(stamp: keyof ConfigFacts): ConfigFacts {
+		if (this.stamps === undefined) throw new Error(`'${this.kind}' has no ${stamp} stamp: stampConfigFacts has not run over its node map`);
+		return this.stamps;
+	}
+
+	get configSlots(): readonly AssembledNonterminal[] {
+		return this.stamped('configSlots').configSlots;
+	}
+
 	get soleSlot(): AssembledNonterminal | undefined {
-		const slots = this.configSlots;
-		return slots.length === 1 ? slots[0] : undefined;
+		return this.stamped('soleSlot').soleSlot;
 	}
 
 	innerSite(ctx: InnerGapCtx): InnerGap | undefined {
@@ -2391,20 +2401,8 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 			.map((occurrence) => ({ key: occurrence.slot.name, precedingTokens: occurrence.precedingTokens, slots: slotsAt(occurrence.precedingTokens) }));
 	}
 
-	#computing = false;
-
 	override get parameterless(): boolean {
-		if (this.#computing) return false;
-		this.#computing = true;
-		try {
-			return this.#computeParameterless();
-		} finally {
-			this.#computing = false;
-		}
-	}
-
-	#computeParameterless(): boolean {
-		return this.rawFactoryName !== undefined && this._slots.every(fillsItself);
+		return this.stamped('parameterless').parameterless;
 	}
 
 	override argumentOptional(ctx: ArgumentOptionalCtx): boolean {
@@ -2439,11 +2437,46 @@ export function holdsFixedText(slot: { values: readonly NodeOrTerminal[] }): boo
 	return value !== undefined && isFixedTextValue(value);
 }
 
-function fillsItself(slot: AssembledNonterminal): boolean {
+interface ParameterlessCtx {
+	readonly computing: Set<AbstractAssembledCompound>;
+}
+
+function fillsItself(slot: AssembledNonterminal, ctx: ParameterlessCtx): boolean {
 	const value = soleRequiredValue(slot);
 	if (value === undefined) return false;
 	if (!isNodeRef(value)) return isTerminalValue(value);
-	return !isUnresolvedRef(value.node) && storageNodeOf(value.node).parameterless;
+	return !isUnresolvedRef(value.node) && parameterlessOf(storageNodeOf(value.node), ctx);
+}
+
+function parameterlessOf(node: StorageNode, ctx: ParameterlessCtx): boolean {
+	if (!(node instanceof AbstractAssembledCompound) || node instanceof AssembledList) return node.parameterless;
+	if (ctx.computing.has(node)) return false;
+	ctx.computing.add(node);
+	try {
+		return node.rawFactoryName !== undefined && node.slots.every((slot) => fillsItself(slot, ctx));
+	} finally {
+		ctx.computing.delete(node);
+	}
+}
+
+function configSlotsOf(node: AbstractAssembledCompound): readonly AssembledNonterminal[] {
+	if (node.delimiterOf !== undefined) return node.slots.filter((slot) => slot.delimiterRole === 'input');
+	const real = node.slots.filter((slot) => slot.registeredOption === undefined);
+	return real.length > 0 || node.slots.every((slot) => slot.values.every(isFixedTextValue)) ? real : node.slots;
+}
+
+export function stampConfigFacts(nodes: Iterable<AssembledNode>): void {
+	for (const node of nodes) {
+		if (node.modelType === 'alias') continue;
+		const storage = storageNodeOf(node);
+		if (!(storage instanceof AbstractAssembledCompound)) continue;
+		const configSlots = configSlotsOf(storage);
+		storage.stamps = {
+			configSlots,
+			soleSlot: configSlots.length === 1 ? configSlots[0] : undefined,
+			parameterless: parameterlessOf(storage, { computing: new Set() })
+		};
+	}
 }
 
 export class AssembledBranch extends AbstractAssembledCompound {
