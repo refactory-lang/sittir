@@ -2,6 +2,8 @@ import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
 import { isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts } from './node-map.ts';
 import { buildFactoryMap, type FactoryMapData } from './factory-map.ts';
+import { shownAsOf } from './node-model.ts';
+import { compareOrdinal } from '../../util/ordinal.ts';
 import { interiorOf } from './interior.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
@@ -77,6 +79,7 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 	const factory = buildFactoryMap(nodeMap, kindEntries);
 	writeOnce(nodeMap, { polymorphVariants: factory.polymorphVariants, fieldAliasMap: factory.fieldAliasMap });
 	const bareAccepts = bareAcceptClosure(nodeMap, kindEntries);
+	const shownAs = shownAsOf(Object.fromEntries([...(nodeMap.displayUnions ?? [])].sort(([a], [b]) => compareOrdinal(a, b))), factory.fieldAliasMap, kindEntries);
 	for (const [kind, node] of nodeMap.nodes) {
 		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
 		node.stampRecordFacts({
@@ -86,7 +89,8 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			factoryShape: factory.factoryShapes[kind],
 			forwardsTo: factory.forwardsTo[kind],
 			forwardsArguments: factory.forwardsArguments.has(kind),
-			factoryFields: factory.factoryFields[kind]
+			factoryFields: factory.factoryFields[kind],
+			shownAs: shownAs.get(kind)
 		});
 	}
 	stampSlotFactoryFacts(nodeMap, factory);

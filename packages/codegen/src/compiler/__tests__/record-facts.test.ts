@@ -43,4 +43,8 @@ describe("the record's facts, on the compiled python model", () => {
 		expect(nodes.some((node) => node.factoryShape !== undefined)).toBe(true);
 		expect(nodes.flatMap((node) => (node.modelType === 'alias' ? [] : node.slots)).some((slot) => slot.valueSource)).toBe(true);
 	});
+
+	it('holds the displays a kind is shown as on the node', () => {
+		expect([...python.nodeMap.nodes.values()].some((node) => node.shownAs !== undefined)).toBe(true);
+	});
 });

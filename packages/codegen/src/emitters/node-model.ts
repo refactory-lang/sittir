@@ -3,7 +3,7 @@ import { storageNodeOf } from '../compiler/model/node-map.ts';
 
 import { seatOf, type Seat } from '../compiler/model/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
-import { parsesUnderOwnName, type GeneratedIdTables, type KindEntryLike } from '../dsl/symbol-table.ts';
+import { type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { DisplayUnionMember, NodeMap } from '../compiler/types.ts';
 import type {
 	AssembledNode,
@@ -26,6 +26,7 @@ import {
 	AssembledPunctuation
 } from '../compiler/model/node-map.ts';
 import { optionDefaultOf } from '../compiler/model/factory-map.ts';
+import { shownAsOf } from '../compiler/model/node-model.ts';
 import { armIdOf } from '../compiler/model/render-options-rs.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { deriveSlotCardinality } from '../compiler/model/node-map.ts';
@@ -203,8 +204,7 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const wires = collectPolymorphWires(nodeMap, { silent: true });
 	const displayUnions = Object.fromEntries([...(nodeMap.displayUnions ?? [])].sort(([a], [b]) => compareOrdinal(a, b)));
-	const shownAs = shownAsOf(displayUnions, nodeMap.fieldAliasMap, kindEntries);
-	const unshown = [...shownAs.keys()].filter((storage) => !nodeMap.nodes.has(storage));
+	const unshown = [...shownAsOf(displayUnions, nodeMap.fieldAliasMap, kindEntries).keys()].filter((storage) => !nodeMap.nodes.has(storage));
 	if (unshown.length > 0)
 		throw new Error(`node model: ${unshown.join(', ')} show as a display but have no node to carry it`);
 
@@ -225,8 +225,7 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		const accepts = node.bareAccepts;
 		if (accepts !== undefined && accepts.size > 0) serialized.bareAccepts = [...accepts].sort(compareOrdinal);
 		if (node.textLeavesThrough.length > 0) serialized.textLeavesThrough = [...node.textLeavesThrough];
-		const shown = shownAs.get(kind);
-		if (shown !== undefined) serialized.shownAs = shown;
+		if (node.shownAs !== undefined) serialized.shownAs = node.shownAs;
 		if (findKindEntry(kindEntries, kind)?.anon === true) serialized.anon = true;
 		nodes.push(serialized);
 	}
@@ -242,24 +241,6 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		reservedWordsets: nodeMap.reservedWordsets,
 		nodes
 	};
-}
-
-function shownAsOf(
-	displayUnions: Readonly<Record<string, readonly DisplayUnionMember[]>>,
-	fieldAliasMap: Readonly<Record<string, Readonly<Record<string, string>>>>,
-	kindEntries: readonly KindEntryLike[]
-): ReadonlyMap<string, readonly string[]> {
-	const shown = new Map<string, Set<string>>();
-	const show = (storage: string, display: string): void => {
-		if (storage === display || parsesUnderOwnName(storage, kindEntries)) return;
-		(shown.get(storage) ?? shown.set(storage, new Set()).get(storage)!).add(display);
-	};
-	for (const [display, members] of Object.entries(displayUnions))
-		for (const member of members) if (!member.literal) show(member.storage, display);
-	for (const aliases of Object.values(fieldAliasMap))
-		for (const [display, storage] of Object.entries(aliases))
-			if (!Object.hasOwn(displayUnions, display)) show(storage, display);
-	return new Map([...shown].map(([storage, displays]) => [storage, [...displays].sort(compareOrdinal)]));
 }
 
 function enumMembersOf(node: AssembledEnum): { kind: string; text: string }[] {

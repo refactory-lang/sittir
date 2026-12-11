@@ -8032,3 +8032,7 @@ Writes each slot's factory facts from the factory map. A slot held by two kinds 
 ### `packages/codegen/src/emitters/node-model.ts::separatorDefaultOf`
 
 The record's `separator` of a list's item slot: the declared separator arm as a kind id, an empty object when none is declared, undefined for every other slot.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::shownAs`
+
+The display names a node of this kind is shown as besides its own, sorted, undefined when it has none. Throws before the surface pass.

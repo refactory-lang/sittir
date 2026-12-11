@@ -1287,6 +1287,7 @@ export interface RecordFacts {
 	readonly forwardsTo: string | undefined;
 	readonly forwardsArguments: boolean;
 	readonly factoryFields: readonly string[] | undefined;
+	readonly shownAs: readonly string[] | undefined;
 }
 
 export abstract class SurfacedNode {
@@ -1341,6 +1342,10 @@ export abstract class SurfacedNode {
 
 	get factoryFields(): readonly string[] | undefined {
 		return this.recorded().factoryFields;
+	}
+
+	get shownAs(): readonly string[] | undefined {
+		return this.recorded().shownAs;
 	}
 
 	get builderPath(): readonly string[] | undefined {
