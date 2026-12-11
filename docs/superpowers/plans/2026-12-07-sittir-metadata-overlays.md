@@ -702,6 +702,13 @@ The two stamps that today land after compile move into compile, so every fact th
 - Modify: `emitters/factory-map.ts`. `buildFactoryMap` runs once, in the last pass, and the factory map is the fields. Its emitter callers read the fields.
 - Test: `compiler/__tests__/record-facts.test.ts`. For each table row, the python model holds the fact on the object spec §4 names.
 
+**Status:** done, one commit per row, with no generated diff. Departures from the steps:
+- `defaultDelimiter` is a getter on `AssembledList` over `resolvedDelimiterArm`, not a stored copy.
+- The record's `registered`, `optionDefault` and `separator` are derived by the record builder from facts the slot and the list already hold. The slot holds `valueSource` and `blank`. Task 18 drops the `separator` key, and its readers read the list.
+- The check that a shown storage has a node stays with the record builder.
+- `factoryArgumentsOf` and `takesDirectParam` split the factory's slot decision from its type text, which the `seat` row needed.
+- Two refusals now fire while the model is built instead of at first emit: an unsupported lexed interior, and a group key that spells its own seat.
+
 - [ ] **Step 1: Write the failing test.** Take one assertion per row from python's current `node-model.json5`, for example `module`'s `builderPath`, a list's `defaultDelimiter` and a slot's `chain`.
 - [ ] **Step 2: Run it, and see it fail.**
 - [ ] **Step 3: Move each computation.** Make one commit per table row, each regen-checked. The factory map's row comes before `shownAs`'s.
