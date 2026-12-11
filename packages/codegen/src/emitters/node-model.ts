@@ -31,7 +31,6 @@ import { printRecordLines } from '../util/record-lines.ts';
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
 import { collectKindEntries, findKindEntry } from '../compiler/model/kind-discriminant.ts';
-import { chainReadsAsList, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import type { ModelSlot } from '../bindings/facts.ts';
 import type { FactoryShape, FactorySlotMeta } from '../compiler/model/factory-map.ts';
 import type { PolymorphVariantMap } from '../polymorph-variant.ts';
@@ -414,7 +413,7 @@ function serializeSlot(
 	factorySlots: FactorySlots
 ): SerializedSlot {
 	const meta = factorySlots?.[slot.name];
-	const chain = wrapperChainOfSlot(nodeMap, slot);
+	const chain = slot.chain;
 	const out: SerializedSlot = {
 		name: slot.name,
 		accessor: slot.propertyName,
@@ -431,7 +430,7 @@ function serializeSlot(
 		values: slot.values.map((v) =>
 			serializeValue(v, spelledSeat(parent.kind, seatOf(parent, slot, v, nodeMap, wires.byKind.get(parent.kind)), wires))
 		),
-		...(chain === undefined ? {} : { chain: { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) } })
+		...(chain === undefined ? {} : { chain })
 	};
 	return out;
 }

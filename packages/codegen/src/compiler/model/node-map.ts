@@ -1521,7 +1521,25 @@ export function mergeSourceRuleIds(...groups: readonly (readonly RuleId[] | unde
 	return out;
 }
 
+export interface SlotChain {
+	readonly storage: readonly string[];
+	readonly slots: readonly string[];
+	readonly list?: true;
+}
+
 export class AssembledNonterminal {
+	private chainFact: { readonly chain: SlotChain | undefined } | undefined;
+
+	stampChain(chain: SlotChain | undefined): void {
+		if (this.chainFact !== undefined) throw new Error(`surface: slot '${this.name}' already has its chain; the surface is derived once`);
+		this.chainFact = { chain };
+	}
+
+	get chain(): SlotChain | undefined {
+		if (this.chainFact === undefined) throw new Error(`surface: slot '${this.name}' has no chain fact yet (compile derives it last)`);
+		return this.chainFact.chain;
+	}
+
 	readonly values: readonly NodeOrTerminal[];
 	readonly fieldName?: string;
 	readonly inlinedFrom?: string;

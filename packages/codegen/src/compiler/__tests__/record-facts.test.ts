@@ -30,4 +30,9 @@ describe("the record's facts, on the compiled python model", () => {
 	it('holds the one interior part of a compound on the node', () => {
 		expect([...python.nodeMap.nodes.values()].some((node) => node.interiorPart !== undefined)).toBe(true);
 	});
+
+	it('holds a hoisted slot\'s wrapper chain on the slot', () => {
+		const slots = [...python.nodeMap.nodes.values()].flatMap((node) => (node.modelType === 'alias' ? [] : node.slots));
+		expect(slots.some((slot) => slot.chain !== undefined)).toBe(true);
+	});
 });

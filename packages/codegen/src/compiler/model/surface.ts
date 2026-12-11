@@ -1,7 +1,8 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
-import { isAuthoredCompound, type AssembledNode, type AssembledNonterminal, type PassFacts } from './node-map.ts';
+import { isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts } from './node-map.ts';
 import { interiorOf } from './interior.ts';
+import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
@@ -64,5 +65,9 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
 			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined
 		});
+	}
+	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
+		const chain = wrapperChainOfSlot(nodeMap, slot);
+		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });
 	}
 }

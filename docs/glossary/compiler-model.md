@@ -7976,3 +7976,15 @@ The leaf kinds a text reaches through this envelope (`RecordFacts`). Throws befo
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::interiorPart`
 
 The one interior part's name, or undefined (`RecordFacts`). Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SlotChain`
+
+How a hoisted slot's value is stored through its wrappers: the wrappers' storage keys and slot names in order, and `list` when the chain reads as a list.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::chain`
+
+The slot's wrapper chain, undefined when the slot is not hoisted through one. The surface pass writes it; a read before that throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampChain`
+
+Writes a slot's chain once. A second write throws.
