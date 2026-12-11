@@ -118,6 +118,15 @@ impl<'t> Text<'t> {
         }
     }
 
+    /// The `str` native owns, or `None` for a chunk's bytes.
+    #[must_use]
+    pub const fn as_str(self) -> Option<&'t str> {
+        match self {
+            Self::Str(text) => Some(text),
+            Self::Bytes(_) => None,
+        }
+    }
+
     /// Whether it holds no bytes.
     #[must_use]
     pub const fn is_empty(self) -> bool {

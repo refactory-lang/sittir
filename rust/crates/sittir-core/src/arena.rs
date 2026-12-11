@@ -1278,7 +1278,7 @@ mod tests {
                 assert!(matches!(arena.text_ref_at(interior), Err(ArenaError::Malformed { what: "TextRef address", .. })), "{interior:?}");
             }
             assert!(matches!(arena.resolve_text(Address(at[1].0 + 1)), Err(ArenaError::Malformed { what: "TextRef address", .. })));
-            assert_eq!(at.iter().map(|&at| arena.resolve_text(at).expect("a TextRef starts there")).collect::<Vec<_>>(), ["f", "fn", "fn f() {}"]);
+            assert_eq!(at.iter().map(|&at| arena.resolve_text(at).expect("a TextRef starts there")).collect::<Vec<_>>(), [b"f".as_slice(), b"fn", b"fn f() {}"]);
         }
 
         #[test]

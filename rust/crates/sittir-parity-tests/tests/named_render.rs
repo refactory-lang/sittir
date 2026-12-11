@@ -117,13 +117,13 @@ fn object_render(engine: &Engine<PythonGrammar>, coordinate: NodeCoordinate) -> 
     let built = engine.written().built();
     let records = SourceRecords::new(engine, &built, |_| Ok(()));
     let read = ReadSources::over(&records);
-    render_node_parts(SlotValue::Coord(coordinate), &RenderContext::new(&options, &read)).map(|(_, text)| text).map_err(|e| e.to_string())
+    render_node_parts(SlotValue::Coord(coordinate), &RenderContext::new(&options, &read)).map(|(_, text)| sittir_parity_tests::rendered_text(text)).map_err(|e| e.to_string())
 }
 
 /// The record at `at` as the arena's own render renders it (`arena_render_at`'s route).
 fn arena_render(engine: &Engine<PythonGrammar>, at: Address) -> Result<String, String> {
     let options = engine.options().clone();
-    engine.render_at(&engine.written().built(), at, ChangedEdges::default(), &options, false, |_| Ok(())).map_err(|e| e.to_string())
+    engine.render_at(&engine.written().built(), at, ChangedEdges::default(), &options, false, |_| Ok(())).map(sittir_parity_tests::rendered_text).map_err(|e| e.to_string())
 }
 
 #[test]

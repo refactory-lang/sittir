@@ -18,7 +18,7 @@ fn rendered(source: &str, templates: bool) -> (String, u64) {
     let built = engine.written().built();
     let before = blank_row_scans();
     let text = engine.render_at(&built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
-    (text, blank_row_scans() - before)
+    (sittir_parity_tests::rendered_text(text), blank_row_scans() - before)
 }
 
 #[test]

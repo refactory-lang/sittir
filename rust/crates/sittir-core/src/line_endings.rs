@@ -5,8 +5,14 @@
 use std::borrow::Cow;
 
 /// Whether `byte` is a break: `\r` or `\n`.
-const fn breaks(byte: &u8) -> bool {
+const fn breaks(byte: u8) -> bool {
     matches!(byte, b'\r' | b'\n')
+}
+
+/// The number of `\n` bytes in `text`.
+#[expect(clippy::naive_bytecount, reason = "the texts counted are the whitespace between two tokens")]
+pub(crate) fn newlines(text: &[u8]) -> usize {
+    text.iter().filter(|&&byte| byte == b'\n').count()
 }
 
 /// The number of line breaks in `text`: `\r\n` is one, a lone `\r` is one and
@@ -57,15 +63,15 @@ pub fn without_swallowed_cr(text: &[u8]) -> &[u8] {
 #[must_use]
 pub fn line_bounds(text: &[u8], at: usize) -> (usize, usize) {
     let at = at.min(text.len());
-    let start = text[..at].iter().rposition(breaks).map_or(0, |i| i + 1);
-    let end = text[start..].iter().position(breaks).map_or(text.len(), |i| start + i);
+    let start = text[..at].iter().rposition(|&byte| breaks(byte)).map_or(0, |i| i + 1);
+    let end = text[start..].iter().position(|&byte| breaks(byte)).map_or(text.len(), |i| start + i);
     (start, end)
 }
 
 /// How many bytes follow the last break of `text`; none when it holds no break.
 #[must_use]
 pub fn bytes_after_last_break(text: &[u8]) -> usize {
-    text.iter().rposition(breaks).map_or(0, |i| text.len() - i - 1)
+    text.iter().rposition(|&byte| breaks(byte)).map_or(0, |i| text.len() - i - 1)
 }
 
 /// `text`, as the writer wrote it, with every break spelled `newline`.

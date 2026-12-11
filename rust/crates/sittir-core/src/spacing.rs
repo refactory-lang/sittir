@@ -837,21 +837,20 @@ impl<'a> SpacingWriter<'a> {
     /// at the outer depth and blank lines carry no trailing spaces. While a
     /// trailing run defers, the indentation is written into the run as text,
     /// which the writer writes later (`write_deferred`).
-    fn pay_indent(&mut self, first: char) -> std::fmt::Result {
+    fn pay_indent(&mut self, first: char) {
         if first == '\n' {
-            return Ok(());
+            return;
         }
         if !self.indent_pending {
-            return Ok(());
+            return;
         }
         self.indent_pending = false;
         self.line_depth = self.levels();
         let indent = self.indent_of(self.line_depth);
-        self.emit(&indent)?;
+        self.emit(&indent);
         if let Some((last, _)) = crate::utf8::last_char(&indent) {
             self.last = Some(last);
         }
-        Ok(())
     }
 
     /// The last character of the current line's indentation: its unit's,
@@ -935,13 +934,13 @@ impl<'a> SpacingWriter<'a> {
             let text = run(at..(hole.range.start as usize).max(at), false);
             let text = match filled {
                 None => {
-                    self.open_leaf(kind, &text)?;
+                    self.open_leaf(kind, &text);
                     text.as_slice()
                 }
                 Some(side) => self.after_hole(&text, side),
             };
             let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| matches!(byte, b' ' | b'\t' | b'\n')).count()];
-            self.write_chunk(body)?;
+            self.write_chunk(body);
             if let Some(kind) = hole.ends_in {
                 crate::render::RenderSink::end_line_after(self, kind);
             }
@@ -964,9 +963,9 @@ impl<'a> SpacingWriter<'a> {
             Some(side) => self.after_hole(&text, side),
             None => text.as_slice(),
         };
-        let closed = self.close_leaf(kind, last);
+        self.close_leaf(kind, last);
         self.hole_indent = None;
-        closed
+        Ok(())
     }
 
     /// Each of `holes`' levels toward its node (`levels_toward`): one render
@@ -1078,9 +1077,8 @@ impl<'a> SpacingWriter<'a> {
     }
 
     /// Where written text goes: the output, or the buffer of a deferred run.
-    fn emit(&mut self, s: &[u8]) -> std::fmt::Result {
+    fn emit(&mut self, s: &[u8]) {
         self.deferring.as_mut().unwrap_or(&mut *self.inner).extend_from_slice(s);
-        Ok(())
     }
 
     /// Whether writing `s` next would start a new line: it opens with a line
@@ -1135,13 +1133,13 @@ impl<'a> SpacingWriter<'a> {
     /// seam, so only the held break remains. Text that ended in a
     /// line-terminated token holds a break no run may share: one break of the
     /// held seam is written first, and the runs start the next line.
-    fn write_deferred(&mut self, next: Option<&[u8]>) -> std::fmt::Result {
+    fn write_deferred(&mut self, next: Option<&[u8]>) {
         if self.deferring.is_some() || self.deferred.is_empty() {
-            return Ok(());
+            return;
         }
         if self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks() && !self.at_line_start() {
             let text = self.payload_text(Payload { set: LayoutKinds::NEWLINE, pick: LayoutKinds::NEWLINE });
-            self.write_text(text.as_bytes())?;
+            self.write_text(text.as_bytes());
             self.line_end_held = None;
             crate::render::RenderSink::hold_line_end(self, crate::render::LineHold::Break);
         }
@@ -1154,9 +1152,9 @@ impl<'a> SpacingWriter<'a> {
                     text = &text[run.open_before..];
                 }
             } else if self.tail.is_none() && !self.at_line_start() && !matches!(text.first(), Some(b' ' | b'\t')) {
-                self.write_text(self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE }).as_bytes())?;
+                self.write_text(self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE }).as_bytes());
             }
-            self.write_text(text)?;
+            self.write_text(text);
             self.tail.clone_from(&run.tail);
             last = Some(run);
         }
@@ -1170,7 +1168,7 @@ impl<'a> SpacingWriter<'a> {
             if let Some(hold) = last.and_then(|run| run.line_end) {
                 crate::render::RenderSink::hold_line_end(self, hold);
             }
-            return Ok(());
+            return;
         };
         if let Some(DeferredRun { end: Some((strength, mut payload, entry)), line_end, .. }) = last {
             if self.at_line_start() && payload.pick.breaks() {
@@ -1186,7 +1184,6 @@ impl<'a> SpacingWriter<'a> {
                 }
             }
         }
-        Ok(())
     }
 
     /// One mark-free run of literal text. A statically spaced seam is not a
@@ -1194,14 +1191,14 @@ impl<'a> SpacingWriter<'a> {
     /// Otherwise a pending adjacency mark suppresses the check for this text
     /// only; `last` is always updated from the real text so the first
     /// NORMAL seam after an adjacent run sees the true preceding character.
-    fn write_text(&mut self, s: &[u8]) -> std::fmt::Result {
+    fn write_text(&mut self, s: &[u8]) {
         let Some((first, _)) = crate::utf8::next_char(s) else {
-            return Ok(()); // empty write: context untouched (mark survives too)
+            return; // empty write: context untouched (mark survives too)
         };
         let mut indented = false;
         if let Some(tail) = self.tail.take().filter(|_| s.first() != Some(&b'\n')) {
             indented = self.indent_pending && matches!(tail.first(), Some(b' ' | b'\t'));
-            self.emit(&tail)?;
+            self.emit(&tail);
             self.last = crate::utf8::last_char(&tail).map(|(char, _)| char);
         }
         let adjacent = std::mem::take(&mut self.tight) || !self.word_space_allowed();
@@ -1210,18 +1207,18 @@ impl<'a> SpacingWriter<'a> {
             self.indent_pending = false;
             self.line_depth = self.levels();
         } else {
-            self.pay_indent(first)?;
+            self.pay_indent(first);
         }
         if let Some(last) = self.last {
             if !adjacent && !last.is_whitespace() && !first.is_whitespace() {
                 let word_seam = self.word.is_word(last) && self.word.is_word(first);
                 let join_seam = self.joins_next && self.join_at.previous && self.word.is_join_pair(last, first);
                 if word_seam || join_seam {
-                    self.emit(b" ")?;
+                    self.emit(b" ");
                 }
             }
         }
-        self.emit(s)?;
+        self.emit(s);
         self.last = crate::utf8::last_char(s).map(|(char, _)| char);
         if self.last.is_some_and(|c| !c.is_whitespace()) {
             self.joins_next = self.join_at.next;
@@ -1232,7 +1229,6 @@ impl<'a> SpacingWriter<'a> {
         if self.last == Some('\n') {
             self.indent_pending = true;
         }
-        Ok(())
     }
 
     /// Whether a collision of two words may be spelled with a space here: the
@@ -1256,12 +1252,12 @@ impl<'a> SpacingWriter<'a> {
     /// Writes a held seam's text as ordinary text and clears the held rank.
     /// A line break the text before it already ended with counts toward a
     /// breaking seam: the seam writes one fewer.
-    fn flush_seam(&mut self) -> std::fmt::Result {
+    fn flush_seam(&mut self) {
         let dropped = self.held_seam_dropped();
         let line_end = self.line_end_held.take();
         self.flushed_template = None;
         if self.seam.take().is_none() {
-            return Ok(());
+            return;
         }
         let token = self.seam_token.take().is_some();
         let root = std::mem::replace(&mut self.seam_is_root, false);
@@ -1270,12 +1266,12 @@ impl<'a> SpacingWriter<'a> {
         self.seam_is_join = false;
         let mut payload = self.take_payload();
         if dropped {
-            return Ok(());
+            return;
         }
         if !token && !root && line_end.is_none() {
             let kept = payload.set.and(self.trailing_accepts);
             if kept.is_empty() {
-                return Ok(());
+                return;
             }
             if !kept.has(payload.pick) {
                 payload.pick = kept.narrowest();
@@ -1286,14 +1282,14 @@ impl<'a> SpacingWriter<'a> {
             payload.pick = payload.pick.without_first_break();
             payload.set = payload.pick;
             if payload.pick.is_empty() {
-                return Ok(());
+                return;
             }
         }
         if template {
             self.flushed_template = Some(payload.set);
         }
         let text = self.payload_text(payload);
-        self.write_text(text.as_bytes())
+        self.write_text(text.as_bytes());
     }
 
     /// Merges a mark's payload into the held one: a stronger mark replaces a
@@ -1403,21 +1399,20 @@ impl<'a> SpacingWriter<'a> {
 
     /// What comes before a source token's bytes `text`, of `kind`: any text
     /// held for a named one, and its leaf edges.
-    fn open_leaf(&mut self, kind: Option<crate::types::KindId>, text: &[u8]) -> crate::render::RenderResult {
+    fn open_leaf(&mut self, kind: Option<crate::types::KindId>, text: &[u8]) {
         let token = kind.is_some_and(|kind| crate::render::RenderSink::kind_has(self, kind, crate::options::KindFlags::ANON));
         if !token {
-            self.write_deferred(Some(text))?;
+            self.write_deferred(Some(text));
         }
         if let Some(kind) = kind {
             crate::render::RenderSink::leaf_kind(self, kind);
         }
-        Ok(())
     }
 
     /// Writes a source token's bytes `text`, of `kind`: its last token joins
     /// what follows when its kind says so, or when its kind is unknown.
-    fn close_leaf(&mut self, kind: Option<crate::types::KindId>, text: &[u8]) -> crate::render::RenderResult {
-        self.write_chunk(text)?;
+    fn close_leaf(&mut self, kind: Option<crate::types::KindId>, text: &[u8]) {
+        self.write_chunk(text);
         if !text.is_empty() {
             self.joins_next = match kind {
                 Some(kind) if kind != crate::types::KindId::ERROR && self.options.is_some() => {
@@ -1428,7 +1423,6 @@ impl<'a> SpacingWriter<'a> {
         }
         self.probe_kind = None;
         self.end_leaf();
-        Ok(())
     }
 
     /// Holds the seam each token at a coordinate's end writes in place of
@@ -1588,9 +1582,9 @@ impl<'a> SpacingWriter<'a> {
 
     /// One mark-free run of text from the caller: flushes any held seam
     /// payload first, then writes the text itself.
-    fn write_chunk(&mut self, s: &[u8]) -> std::fmt::Result {
+    fn write_chunk(&mut self, s: &[u8]) {
         if s.is_empty() {
-            return Ok(());
+            return;
         }
         let join = std::mem::take(&mut self.join_pending);
         self.tight |= self.glued.take().is_some();
@@ -1598,17 +1592,17 @@ impl<'a> SpacingWriter<'a> {
             self.glued_open.get_or_insert(false);
         }
         if self.breaks_line(s) {
-            self.write_deferred(Some(s))?;
+            self.write_deferred(Some(s));
         }
         self.meet_text_break(s);
         let seam_held = self.seam.is_some() && self.seam_pick != LayoutKinds::TIGHT;
-        self.flush_seam()?;
+        self.flush_seam();
         if std::mem::take(&mut self.indent_lazy) && seam_held {
             self.indent_pending = true;
         }
         let armed_before = self.indent_pending;
         self.join_at = join;
-        let result = self.write_text(s);
+        self.write_text(s);
         self.join_at = crate::render::JoinArm::NONE;
         if self.leaf_lexed {
             self.indent_lazy = self.indent_pending && s.last() == Some(&b'\n');
@@ -1616,7 +1610,6 @@ impl<'a> SpacingWriter<'a> {
         }
         self.leaf_leading = None;
         self.flushed_template = None;
-        result
     }
 
     /// Ends the render: a seam payload still held has nothing after it, so
@@ -1631,10 +1624,10 @@ impl<'a> SpacingWriter<'a> {
     /// fragment's output may be followed by more, while a document's is not.
     /// The root render calls this once, after the last `write_str`.
     pub fn finish(&mut self) -> std::fmt::Result {
-        self.write_deferred(None)?;
+        self.write_deferred(None);
         let held_terminated = self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks();
         if self.seam_token.is_some() || self.seam_is_root || (held_terminated && !self.document) {
-            self.flush_seam()?;
+            self.flush_seam();
         }
         self.clear_payload();
         self.tail = None;
@@ -1652,7 +1645,7 @@ impl crate::render::RenderSink for SpacingWriter<'_> {
         self.probe_text(s);
         let s = crate::line_endings::to_internal(if self.swallow_cr { crate::line_endings::without_swallowed_cr(s) } else { s });
         let s = s.as_ref();
-        self.write_chunk(s)?;
+        self.write_chunk(s);
         if !s.is_empty() {
             self.end_leaf();
         }
@@ -1947,17 +1940,18 @@ impl crate::render::RenderSink for SpacingWriter<'_> {
             &respelled
         };
         let kind = crate::render::RenderSink::kind_of(self, coord);
-        self.open_leaf(kind, text)?;
+        self.open_leaf(kind, text);
         self.probe_slice(coord);
-        self.close_leaf(kind, text)?;
+        self.close_leaf(kind, text);
         self.moved_depth(coord, sources, !text.is_empty());
         Ok(())
     }
 
 
     fn unit_text(&mut self, kind: crate::types::KindId, text: &[u8]) -> crate::render::RenderResult {
-        self.open_leaf(Some(kind), text)?;
-        self.close_leaf(Some(kind), text)
+        self.open_leaf(Some(kind), text);
+        self.close_leaf(Some(kind), text);
+        Ok(())
     }
 
     fn unit_seam(&mut self, kind: crate::types::KindId) {
@@ -2120,7 +2114,7 @@ impl crate::render::RenderSink for SpacingWriter<'_> {
     }
 
     fn seat_trailing(&mut self) -> crate::render::RenderResult {
-        self.write_deferred(Some(b""))?;
+        self.write_deferred(Some(b""));
         Ok(())
     }
 }

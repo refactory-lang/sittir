@@ -10,13 +10,9 @@ use sittir_core::layout::{NodeLayout, UnitSides};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::prepare::RenderContext;
 use sittir_core::read::{Depth, ReadNode};
-use sittir_core::render::RenderError;
 use sittir_core::types::NodeIndex;
 use sittir_core::SlotValue;
-use sittir_parity_tests::{fixture_sources, parsed, OverRead};
-
-/// A grammar's native render of a root (`render_node_parts`).
-type NativeRender<N> = fn(SlotValue<N>, &RenderContext<'_>) -> Result<(sittir_core::types::Source, String), RenderError>;
+use sittir_parity_tests::{fixture_sources, parsed, rendered_text, source_str, NativeRender, OverRead};
 
 /// One grammar's renders, a source holding comments, lists and nested
 /// blocks, the node of it a codemod edits (`kind:n`, its `n`th node of
@@ -68,7 +64,7 @@ impl<G: RecordGrammar + Copy, N: ReadNode + Clone + WriteCell<G::Trivia> + Hydra
     fn over_read(&self, tree: &ParsedTree<G>, node: N) -> (String, String) {
         let options = (self.options)();
         let record = OverRead::of::<N>(self.grammar, &options, tree).render(&node, &options);
-        let native = (self.native)(SlotValue::Node(node), &RenderContext::new(&options, &tree.seating())).expect("a native render").1;
+        let native = rendered_text((self.native)(SlotValue::Node(node), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
         (record, native)
     }
 
@@ -320,7 +316,7 @@ fn an_extra_text_leaf_s_record_renders_as_its_source_through_the_templates() {
     let read = OverRead::of::<Python>(sittir_python::PythonGrammar, &options, &tree);
     let index = nth_of_kind(&tree, "line_continuation_newline:0");
     let at = read.records[&index];
-    let source = &tree.source()[sittir_core::types::Span::of(&sittir_core::engine::node_at_index(tree.tree(), index).expect("its node")).range()];
+    let source = &source_str(&tree)[sittir_core::types::Span::of(&sittir_core::engine::node_at_index(tree.tree(), index).expect("its node")).range()];
     for templates in [false, true] {
         assert_eq!(read.render_at(at, sittir_core::slot::ChangedEdges::default(), &options, templates).map_err(|e| e.to_string()).as_deref(), Ok(source), "templates {templates}");
     }
@@ -371,7 +367,7 @@ fn a_built_node_s_written_gap_members_render_from_its_record_as_natively() {
         let AnyNode::BinaryExpression(BinaryExpressionNode { layout, .. }) = &mut node else { panic!("a binary expression") };
         rebuilt_layout(layout);
         layout.as_mut().expect("a read node names itself").trivia = trivia;
-        let native = sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1;
+        let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
         let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
         let AnyNode::BinaryExpression(BinaryExpressionNode { layout, .. }) = &mut node else { panic!("a binary expression") };
         let layout = layout.as_mut().expect("a read node names itself");
@@ -417,7 +413,7 @@ fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_native
         let layout = layout.as_mut().expect("a read node names itself");
         written(layout);
         edit(layout, &tree);
-        let native = sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1;
+        let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
         let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
         let (AnyNode::BinaryExpression(sittir_rust::render::node::BinaryExpressionNode { layout, .. }) | AnyNode::ClosureParameters(sittir_rust::render::node::ClosureParametersNode { layout, .. })) = &mut node else { panic!("a node of {kind}") };
         let layout = layout.as_mut().expect("a read node names itself");
@@ -444,7 +440,7 @@ fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
     let AnyNode::Block(BlockNode { layout, .. }) = &mut node else { panic!("a block") };
     rebuilt_layout(layout);
     layout.as_mut().expect("a read node names itself").trivia = Some(sittir_core::trivia::NodeTrivia { inner: Some(line_comment("// inside")), ..Default::default() });
-    let native = sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1;
+    let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
     let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
     let AnyNode::Block(BlockNode { layout, .. }) = &mut node else { panic!("a block") };
     let layout = layout.as_mut().expect("a read node names itself");
@@ -494,7 +490,7 @@ fn a_row_named_on_its_own_is_refused_its_parent_by_name() {
     }
     let (holder, word) = found.expect("a row");
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source, root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("navigation");
+    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("navigation");
     let row = nodes.row_index(holder, word + 2).expect("the row");
     assert_eq!(nodes.parent(row), None);
     let refused = nodes.refused().expect("a refusal");

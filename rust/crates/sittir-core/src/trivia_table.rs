@@ -179,7 +179,7 @@ pub fn line_breaks_beside(source: &[u8], span: Span, kind: crate::types::KindId)
             if token_end == start { Before::Touching } else { Before::Spaced }
         }
         Some(token_end) => {
-            let breaks = if kind == crate::types::KindId::ERROR { 1 } else { source[token_end..start].iter().filter(|&&byte| byte == b'\n').count() };
+            let breaks = if kind == crate::types::KindId::ERROR { 1 } else { crate::line_endings::newlines(&source[token_end..start]) };
             Before::OwnRow(crate::classify::GeometryGap { breaks: crate::types::narrow(breaks), spaces: 0 }.kind())
         }
         None => Before::First,
@@ -189,7 +189,7 @@ pub fn line_breaks_beside(source: &[u8], span: Span, kind: crate::types::KindId)
         return (before, None);
     }
     let own = usize::from(end > start && bytes[end - 1] == b'\n');
-    let newlines = gap.iter().filter(|&&byte| byte == b'\n').count();
+    let newlines = crate::line_endings::newlines(gap);
     let kind = crate::classify::GeometryGap { breaks: crate::types::narrow(own + newlines), spaces: crate::types::narrow(gap.len() - newlines) }.kind();
     (before, Some(kind))
 }

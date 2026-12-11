@@ -10,7 +10,6 @@ use sittir_core::layout::SlotLayout;
 use sittir_core::options::ResolvedOptions;
 use sittir_core::render::SourceTable as _;
 use sittir_core::slot::{ChangedEdges, NodeIdOrCoordinate};
-use sittir_core::render::RenderSink as _;
 use sittir_core::spacing::{SpacingWriter, WordMatcher};
 use sittir_core::trivia_table::TriviaSide;
 use sittir_core::types::{Delimiter, KindId, NodeIndex, Span};
@@ -367,7 +366,7 @@ fn line_starts_agree<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, gramma
         let mut nodes = tree.nodes();
         for (same, kid) in same_nodes::<G, _>(tree, records) {
             let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
-            let by_position = sittir_core::engine::line_starts_inside_tokens(&mut nodes, same.index, source);
+            let by_position = sittir_core::engine::line_starts_inside_tokens(&mut nodes, same.index, source.as_bytes());
             assert_eq!(by_position, held.line_starts_inside_tokens(NodeIdOrCoordinate::of(id)), "{name} {source:?}: at {kid:?}");
             compared += 1;
         }
@@ -429,7 +428,7 @@ fn a_token_read_by_its_interior_keeps_the_lines_inside_it() {
         assert!(line_starts_agree::<G, N>(name, grammar, options, source) > 0, "{name}: the source holds nodes");
         over_tree_and_records::<G, N>(grammar, options, source, |tree, _| {
             let nodes = &mut tree.nodes();
-            assert!(!sittir_core::engine::line_starts_inside_tokens(nodes, NodeIndex::ROOT, source).is_empty(), "{name}: a line starts inside the token");
+            assert!(!sittir_core::engine::line_starts_inside_tokens(nodes, NodeIndex::ROOT, source.as_bytes()).is_empty(), "{name}: a line starts inside the token");
         });
     }
     each_grammar!(check);
@@ -495,7 +494,7 @@ fn rendered<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let root = engine.parse_records::<N>(source).expect("a read").root.expect("a root record");
     let (built, options) = (engine.written().built(), engine.options().clone());
-    engine.render_at(&built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render")
+    sittir_parity_tests::rendered_text(engine.render_at(&built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"))
 }
 
 #[test]

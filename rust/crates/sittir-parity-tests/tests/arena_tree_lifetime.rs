@@ -21,7 +21,7 @@ fn nodes_left<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, engine: &mut 
     let parse = engine.parse_records::<N>(source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"));
     let built = engine.written().built();
     let text = source::text(&*built, parse.source).unwrap_or_else(|refusal| panic!("{name} {source:?}: its source entry: {refusal}"));
-    assert_eq!(text, source, "{name}: the source reads back from its entry");
+    assert_eq!(text, source.as_bytes(), "{name}: the source reads back from its entry");
     assert_eq!(read_breaks_lf(&*built, parse.read), Ok(!source.contains('\r')), "{name} {source:?}");
     let Some(root) = parse.root else { return 0 };
     let table = RunTable::default();
@@ -230,7 +230,7 @@ fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(gram
     let Some(root) = engine.parse_records::<N>(source).expect("a parse").root else { return Vec::new() };
     let built = engine.written().built();
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source, root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
     let mut errors = Vec::new();
     nodes.walk(NodeIndex::ROOT, &mut |step, kid| {
         if step == Step::Meet && kid.grammar == sittir_core::types::KindId::ERROR {
@@ -269,7 +269,7 @@ fn a_source_that_parses_to_an_error_alone_has_its_error_s_record_for_a_root() {
     let root = parse.root.expect("a root");
     let built = engine.written().built();
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source, root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
     let kid = nodes.kid(NodeIndex::ROOT);
     assert_eq!((kid.grammar, kid.start, kid.end), (sittir_core::types::KindId::ERROR, 0, 13));
     let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);

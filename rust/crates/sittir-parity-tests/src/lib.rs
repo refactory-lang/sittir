@@ -12,6 +12,30 @@ use sittir_core::engine::Backing as _;
 use sittir_core::tree_sitter;
 use serde::Deserialize;
 
+/// A generated crate's `render_node_parts`: the source a node's render read
+/// and the bytes it wrote.
+pub type NativeRender<N> = fn(sittir_core::SlotValue<N>, &sittir_core::prepare::RenderContext<'_>) -> Result<(sittir_core::types::Source, Vec<u8>), sittir_core::render::RenderError>;
+
+/// A render's bytes as a `String`.
+///
+/// # Panics
+///
+/// When the bytes are not UTF-8: a render of UTF-8 text writes UTF-8.
+#[must_use]
+pub fn rendered_text(bytes: Vec<u8>) -> String {
+    String::from_utf8(bytes).expect("a render of UTF-8 text writes UTF-8")
+}
+
+/// A parsed tree's source, as the `str` the tree owns.
+///
+/// # Panics
+///
+/// Never: a parsed tree holds its source as a `str`.
+#[must_use]
+pub fn source_str<G: sittir_core::engine::EngineGrammar>(tree: &sittir_core::engine::ParsedTree<G>) -> &str {
+    tree.source().as_str().expect("a parsed tree owns its source as a str")
+}
+
 /// One entry in a grammar's `test-fixtures.json`. Discriminated by the
 /// `kind` tag (`"render"` / `"roundtrip"`) — matches the shape emitted
 /// by `packages/codegen/src/emitters/parity-fixtures.ts`.
@@ -570,7 +594,7 @@ macro_rules! edited_rendered {
         let sources = ::sittir_core::engine::ReadSources::new(&trees);
         let through = ::sittir_core::render::ThroughTemplates(&sources);
         let ctx = ::sittir_core::prepare::RenderContext::new(&options, &through);
-        String::from_utf8($krate::render::render_node_parts(::sittir_core::SlotValue::Node(root), &ctx).expect("a render").1).expect("a render of a parsed source writes UTF-8")
+        $crate::rendered_text($krate::render::render_node_parts(::sittir_core::SlotValue::Node(root), &ctx).expect("a render").1)
     }};
 }
 
@@ -789,7 +813,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         use sittir_core::trivia_store::Place;
         use sittir_core::types::NodeIndex;
         let mut engine = sittir_core::engine::Engine::new(grammar, options.clone()).expect("an engine");
-        let root = engine.parse_records::<N>(tree.source()).expect("a parse").root.expect("a root");
+        let root = engine.parse_records::<N>(source_str(tree)).expect("a parse").root.expect("a root");
         let mut units = Vec::new();
         let records = {
             let built = engine.written().built();
@@ -819,7 +843,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     /// rebuilt holder writes its tokens alone.
     #[must_use]
     pub fn apart_only_inside_a_unit(&self, tree: &sittir_core::engine::ParsedTree<G>, spelled: &str, written: &str) -> bool {
-        let source = tree.source();
+        let source = source_str(tree);
         let units: Vec<(&str, Vec<&str>)> = self
             .units
             .iter()
@@ -869,7 +893,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     /// What the render refuses.
     pub fn render_at(&self, at: sittir_core::arena::Address, changed: sittir_core::slot::ChangedEdges, options: &sittir_core::options::ResolvedOptions, templates: bool) -> Result<String, sittir_core::render::RenderError> {
         let built = self.engine.written().built();
-        self.engine.render_at(&built, at, changed, options, templates, |_| Ok(()))
+        self.engine.render_at(&built, at, changed, options, templates, |_| Ok(())).map(rendered_text)
     }
 
     /// `node`, read from the tree, written into the engine's arena, its

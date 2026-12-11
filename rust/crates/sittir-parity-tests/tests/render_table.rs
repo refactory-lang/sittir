@@ -118,7 +118,7 @@ fn rendered(source: &str, templates: bool) -> Rendered {
     HIGHEST.with(|highest| highest.set(before));
     let text = engine.render_at(&built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
     let (peak, decoded) = (HIGHEST.with(std::cell::Cell::get), run_entries_decoded() - decoded);
-    assert_eq!(text, source, "the render is the source");
+    assert_eq!(text, source.as_bytes(), "the render is the source");
     Rendered { above_output: peak.saturating_sub(before + text.capacity()), prepare_peak, decoded, entries }
 }
 
@@ -275,7 +275,7 @@ fn a_render_of_many_parsed_records_reads_their_read_s_list_once_a_call() {
         let built = engine.written().built();
         let before = engine.written().list_reads();
         let text = engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).expect("a render");
-        assert_eq!(text, source, "the render is the source");
+        assert_eq!(text, source.as_bytes(), "the render is the source");
         engine.written().list_reads() - before
     };
     let (few, many) = (reads(4), reads(64));
@@ -447,7 +447,7 @@ fn decoded_rebuilding(shape: Rebuilt, items: usize) -> u64 {
     let options = engine.options().clone();
     let built = engine.written().built();
     let before = run_entries_decoded();
-    let text = engine.render_at(&built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render");
+    let text = sittir_parity_tests::rendered_text(engine.render_at(&built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"));
     let decoded = run_entries_decoded() - before;
     if matches!(shape, Rebuilt::CommentOnEveryItem) {
         assert_eq!(text.matches("/* c */").count(), items, "every item keeps its comment");
