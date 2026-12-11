@@ -612,7 +612,7 @@ The two stamps that today land after compile move into compile, so every fact th
 
 ### Task 15: Hydrate the node
 
-**Status:** done. No node holds a rule tree. Three things differ from the steps below. `configSlots`, `soleSlot` and the compound's `parameterless` are stamped by one pass, `stampConfigFacts`, that `completeNodeMap` runs after `hydrateSlotRefs`: at the points named below, slot references are still unresolved. A read before the pass throws. `innerGaps`' tree comes from the node map's table through its context, and a hand-built test map holds an empty template for each node. The discovery tools read a compound's rule from the render table and a leaf's or a list's from the simplified one, and print what they printed before. The regen has no generated diff and no row moves.
+**Status:** done, merged in `9e40ba34e`. No node holds a rule tree. Three things differ from the steps below. `configSlots`, `soleSlot` and the compound's `parameterless` are stamped by one pass, `stampConfigFacts`, that `completeNodeMap` runs after `hydrateSlotRefs`: at the points named below, slot references are still unresolved. A read before the pass throws. `innerGaps`' tree comes from the node map's table through its context, and a hand-built test map holds an empty template for each node. The discovery tools read a compound's rule from the render table and a leaf's or a list's from the simplified one, and print what they printed before. The regen has no generated diff and no row moves.
 
 **Files:**
 - Modify: `compiler/model/node-map.ts`.
@@ -673,6 +673,8 @@ The two stamps that today land after compile move into compile, so every fact th
 - Delete: `surfaceOf`, `irSurfaceOf`, `readFacts`, and the node's and map's `OpaqueFacts`. The slot bag's one writer is the tools' synthetic slots (`origin`). Not checked whether a compiler writer remains: Step 3's tsrs run lists any. If none remains, `origin` becomes a slot field and `OpaqueFacts` goes.
 - Modify the readers: `exportedIrKeyOf(node)` drops its `nodeMap` argument and reads `node.exported`. Every `surfaceOf` and `irSurfaceOf` reader reads the field.
 - Test: `surface.test.ts` moves beside its module and reads fields. `surface-opacity.test.ts` becomes the throw rows: a read before the pass throws, and a second `deriveSurface` throws.
+
+**Status:** done. `completeNodeMap` ends with `deriveSurface`, so `compileGrammar` and the surface-side check of a blocked diagnosis both return a surfaced map. The node, map and slot fact bags are gone; the tools' synthetic slot holds `origin` as a field. `compileSurfaced` is deleted. The regen has no generated diff.
 
 - [ ] **Step 1: Write the failing test.** In python's compilation (`compileGrammar({ package: grammarPackage('python') })`), the `module` node has `builderPath` set, and `nodeMap.irSurface.exported` holds `module`.
 - [ ] **Step 2: Run it, and see it fail.** Run: `pnpm exec vitest run packages/codegen/src/compiler/model/__tests__/surface.test.ts`. Expected: FAIL, because `compileGrammar` doesn't derive the surface.
