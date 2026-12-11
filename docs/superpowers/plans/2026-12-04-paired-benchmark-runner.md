@@ -444,3 +444,12 @@ The executor's rulings:
 - Ruling: the trajectory runs in the paired worker itself, not a batch of its own. Its readings then describe the workload the pairs time, released as the pairs release it; the old trajectory never released its roots, so in arena storage it measured its own leak. The timed pairs pay one optional call per batch. Cost if wrong: a trajectory of a batch the pairs don't time needs a workload of its own.
 - Ruling: a CPU profile covers the timed window, or an uncalibrated kind's one measurement, and not the samples after the window. Cost if wrong: a profile of the long list or the matched window needs a run of its own.
 - Ruling: the batch modules' move goes with the next pull request. Their callers besides the runner are `phase-profile.mjs` and `reference-worker.mjs`, which that pull request ports or deletes, so the move re-points each caller once, as the deferral from Task 10 intended. Cost if wrong: the move waits one pull request.
+
+### Task 12: Reads with parse errors (the user, 2026-12-11, "Small halved row")
+
+The spec's "Reads with parse errors" row. The paired corpora hold at most two parse errors per grammar, so the record-deduplication branch's row naming, a walk from a run's first entry for each row, showed only at its census: django cut in half took 367 s on the branch against master's 106 s.
+
+- [ ] **Step 1:** The input: a few real files per paired grammar, taken from the repos `corpora.json` already pins, each cut at half its length, committed into `scripts/ci/paired-refs` with their licence notices and covered by the corpus's input digests, so every version reads the same bytes (the user, 2026-12-11: "Commit real files", because the paired corpus's snippets, about 100 characters and at most 1,017, are too small to show a cost that grows with an error region). State the files and the added time per run in the pull request.
+- [ ] **Step 2:** The row: the corpus pipeline over that input, one row per grammar, in the default set and both storages, named as the corpus rows are.
+- [ ] **Step 3:** Red first: the row, run on the deduplication branch's last commit before its row-naming fix against master, reads slower beyond its band; on the fixed head, the same row reads equal. Then its A/A floor from the first CI run.
+- [ ] **Step 4:** Commit by pathspec, as its own pull request from `master`.

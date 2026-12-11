@@ -22,8 +22,8 @@
  *   --all        show ALL assembled kinds (can be large)
  */
 
-import { buildNodeMap, storageNodeOf } from '../codegen-surface.ts';
-import type { AssembledNodeMap as NodeMap, AssembledNode } from '../codegen-surface.ts';
+import { assembledRuleOf, compileGrammarOf } from '../codegen-surface.ts';
+import type { AssembledNode, Compilation } from '../codegen-surface.ts';
 
 // ---------------------------------------------------------------------------
 // Default "interesting" kinds per grammar (from the original scratch script)
@@ -51,12 +51,8 @@ export interface ClassifyOptions {
 // ---------------------------------------------------------------------------
 
 /** Print classification details for one assembled node. */
-function printNode(kind: string, node: AssembledNode): void {
-	// `rule` is present on structural nodes (branch, group, polymorph, multi);
-	// token/keyword/pattern/enum nodes carry rule-adjacent data differently.
-	// `node.rule` is now the real `Rule` type (via codegen-surface), so `.type`
-	// is directly accessible — no cast needed.
-	const ruleObj = storageNodeOf(node)['rule'];
+function printNode(kind: string, node: AssembledNode, compilation: Compilation): void {
+	const ruleObj = assembledRuleOf(compilation, node);
 	const ruleType =
 		ruleObj !== undefined && typeof ruleObj === 'object' && ruleObj !== null ? (ruleObj.type ?? '-') : '-';
 
@@ -80,14 +76,15 @@ function printNode(kind: string, node: AssembledNode): void {
 export async function run(opts: ClassifyOptions): Promise<number> {
 	const { grammar, kinds, modelTypeFilter, showAll } = opts;
 
-	let nm: NodeMap;
+	let compilation: Compilation;
 	try {
-		nm = await buildNodeMap(grammar);
+		compilation = await compileGrammarOf(grammar);
 	} catch (e) {
 		process.stderr.write(`${grammar}: ERROR building nodeMap -- ${(e as Error).message}\n`);
 		return 1;
 	}
 
+	const nm = compilation.nodeMap;
 	process.stdout.write(`\n=== ${grammar} ===\n`);
 
 	let targets: string[];
@@ -110,7 +107,7 @@ export async function run(opts: ClassifyOptions): Promise<number> {
 			continue;
 		}
 		if (modelTypeFilter && node.modelType !== modelTypeFilter) continue;
-		printNode(kind, node);
+		printNode(kind, node, compilation);
 	}
 
 	return 0;

@@ -8,6 +8,7 @@ import { stableGrammars } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
+import { arenaClassValues } from './paired-memory.ts';
 import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type WorkerKind } from './paired-kinds.ts';
 import { collectGarbage } from './storage-common.ts';
 
@@ -124,7 +125,7 @@ interface HeldModule {
 		engine: Engine,
 		entries: readonly { readonly source: string }[],
 		mode: HeldMode
-	): Promise<{ entries: number; nodes: number; leaves: number; delta: Readonly<Record<string, number>>; release(): void }>;
+	): Promise<{ entries: number; nodes: number; leaves: number; sourceBytes: number; arena?: Readonly<Record<string, number>>; delta: Readonly<Record<string, number>>; release(): void }>;
 }
 
 export interface WorkloadRequest extends TreeRequest {
@@ -348,8 +349,8 @@ async function heldWorkload(request: WorkloadRequest, engine: Engine, mode: Held
 		calibrated: false,
 		measure: async () => {
 			const held = await heldTrees(engine, corpusEntries(request.grammar), mode);
-			const facts = { entries: String(held.entries), nodes: String(held.nodes), leaves: String(held.leaves) };
-			return { values: memoryValues(held.delta), identity: facts, facts, release: () => held.release() };
+			const facts = { entries: String(held.entries), nodes: String(held.nodes), leaves: String(held.leaves), sourceBytes: String(held.sourceBytes) };
+			return { values: { ...memoryValues(held.delta), ...arenaClassValues(held.arena) }, identity: facts, facts, release: () => held.release() };
 		}
 	};
 }

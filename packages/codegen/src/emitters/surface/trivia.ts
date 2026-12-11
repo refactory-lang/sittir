@@ -13,7 +13,6 @@ import {
 } from '../../compiler/model/node-map.ts';
 import { leadingRegex } from '../../compiler/model/leaf-pattern.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
-import { SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { exportedIrKeyOf, surfaceOf } from './surface.ts';
 
 export const COMMENT_IR_KEY = 'comment';
@@ -109,17 +108,17 @@ export function spelledFormsClash(forms: readonly SpelledTriviaForm[]): string |
 export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibling[] {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledPolymorph)) return [];
-	return nodeStorage.arms.flatMap((ref) => {
-		if (ref.type !== SYMBOL || nodeStorage.defaultArms.has(ref)) return [];
-		const arm = nodeMap.nodes.get(ref.name);
+	return nodeStorage.arms.flatMap((name) => {
+		if (nodeStorage.defaultArms.has(name)) return [];
+		const arm = nodeMap.nodes.get(name);
 		const builderPath = arm === undefined ? undefined : surfaceOf(arm).builderPath;
-		if (arm === undefined || builderPath === undefined) throw emitShapeFailure({ code: 'trivia-arm-without-builder', message: `trivia: '${node.kind}' arm '${ref.name}' has no builder` });
-		const leads = leadSources(nodeMap, ref.name, new Set());
+		if (arm === undefined || builderPath === undefined) throw emitShapeFailure({ code: 'trivia-arm-without-builder', message: `trivia: '${node.kind}' arm '${name}' has no builder` });
+		const leads = leadSources(nodeMap, name, new Set());
 		const sources = leads.map((lead) => ('literal' in lead ? escapeRegexLiteral(lead.literal) : `(?:${lead.pattern})`));
 		const texts = leads.flatMap((lead) => ('literal' in lead ? [lead.literal] : []));
 		return [
 			{
-				lead: leadingRegex(ref.name, sources.join('|')),
+				lead: leadingRegex(name, sources.join('|')),
 				...(texts.length === leads.length ? { texts } : {}),
 				builder: `ir.${builderPath.join('.')}`
 			}

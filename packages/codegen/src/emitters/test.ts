@@ -2,10 +2,9 @@ import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias, AssembledKeyword, AssembledPunctuation, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
-import { CHOICE, SEQ, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
 import type { Multiplicity, RenderRule } from '../types/rule.ts';
 import { isSeamChoice } from '../compiler/model/render-rules.ts';
-import { patternDfa, shortestAccepted } from '../compiler/model/pattern-automaton.ts';
 import { wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isBuilderTextLeaf, slotWrittenAt, type OwnedSlotsCtx } from '../compiler/model/node-map.ts';
@@ -1033,19 +1032,12 @@ function dummyValue(
 }
 
 function delimiterSamples(nodeMap: NodeMap): ReadonlyMap<string, string> {
-	const samples = new Map<string, string>();
-	for (const node of nodeMap.nodes.values()) {
-		const storage = storageNodeOf(node);
-		if (!(storage instanceof AbstractAssembledCompound) || storage.delimited === undefined || storage.renderRule.type !== SEQ) continue;
-		for (const member of [storage.renderRule.members[0]!, storage.renderRule.members.at(-1)!]) {
-			const leaf = member.type === SYMBOL ? nodeMap.nodes.get(member.name) : undefined;
-			const leafStorage = leaf === undefined ? undefined : storageNodeOf(leaf);
-			const dfa = leafStorage instanceof AssembledPattern && leafStorage.textPattern !== undefined ? patternDfa(leafStorage.textPattern) : undefined;
-			const sample = dfa === undefined ? undefined : shortestAccepted(dfa);
-			if (sample !== undefined && member.type === SYMBOL) samples.set(member.name, sample);
-		}
-	}
-	return samples;
+	return new Map(
+		[...nodeMap.nodes.values()].flatMap((node) => {
+			const storage = storageNodeOf(node);
+			return storage instanceof AbstractAssembledCompound ? [...(storage.delimiterSamples ?? [])] : [];
+		})
+	);
 }
 
 const delimiterSampleCache = new WeakMap<NodeMap, ReadonlyMap<string, string>>();

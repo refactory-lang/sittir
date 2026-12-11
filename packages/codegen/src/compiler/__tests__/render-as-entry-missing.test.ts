@@ -1,3 +1,4 @@
+import { completeNodeMap } from '../compile.ts';
 import { describe, expect, it } from 'vitest';
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
@@ -13,6 +14,7 @@ const UPSTREAM = {
 
 const surfaced = (raw: RawGrammar) => {
 	const collected = diagnosePredicted(raw);
+	completeNodeMap(collected, raw.name);
 	deriveSurface({ nodeMap: collected.nodeMap, generatedIdTables: collected.linked.generatedIdTables });
 	return [...collected.diagnostics, ...renderAsEntryRecords(collected.nodeMap, collected.linked, raw)];
 };

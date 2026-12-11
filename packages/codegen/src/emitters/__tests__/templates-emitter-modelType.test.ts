@@ -17,7 +17,10 @@ import { emitBranchTemplate, type EmitCtx } from '../templates.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { showBody } from './support/show-body.ts';
 
-const shown = (node: Parameters<typeof emitBranchTemplate>[0], ctx: EmitCtx): string => showBody(emitBranchTemplate(node, ctx));
+const MOCK_RULES = new WeakMap<object, Rule>();
+
+const shown = (node: Parameters<typeof emitBranchTemplate>[0], ctx: EmitCtx): string =>
+	showBody(emitBranchTemplate(node, { ...ctx, rules: { ...ctx.rules, [node.kind]: MOCK_RULES.get(node)! } as EmitCtx['rules'] }));
 
 function makeCtx(overrides: Partial<EmitCtx> = {}): EmitCtx {
 	return {
@@ -67,11 +70,15 @@ function makeSlot(overrides: Partial<AssembledNonterminal>): AssembledNontermina
 // (RenderRule, wrapper-free shape) for both plain branches and link-minted
 // compounds; mocks supply it directly.
 function mockBranch(renderRule: Rule): AssembledBranch {
-	return { modelType: 'branch', kind: 'test', renderRule } as unknown as AssembledBranch;
+	const node = { modelType: 'branch', kind: 'test' } as unknown as AssembledBranch;
+	MOCK_RULES.set(node, renderRule);
+	return node;
 }
 
 function mockGroup(renderRule: Rule, name = 'g', kind = name): AssembledBranch {
-	return { modelType: 'branch', annotations: { hoisted: true }, renderRule, name, kind } as unknown as AssembledBranch;
+	const node = { modelType: 'branch', annotations: { hoisted: true }, name, kind } as unknown as AssembledBranch;
+	MOCK_RULES.set(node, renderRule);
+	return node;
 }
 
 describe('emitBranchTemplate', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diagnoseGrammar, type Compilation } from '../compiler/compile.ts';
+import { completeNodeMap, diagnoseGrammar, type Compilation } from '../compiler/compile.ts';
 import { surfaceCompilation, surfaceDiagnosis } from '../emitters/surface/diagnostics.ts';
 import { deriveSurface } from '../emitters/surface/surface.ts';
 import { evaluateTempGrammar } from './helpers/temp-grammar.ts';
@@ -19,6 +19,7 @@ async function compilationOf(config: string): Promise<Compilation> {
 	const evaluated = await evaluateTempGrammar(UPSTREAM, config);
 	const diagnosis = diagnoseGrammar({ grammar: 'demo', evaluated, generatedIdTables: predictedIdTablesOf(evaluated), allowDiagnostics: new Set(['indent-undeclared']) });
 	if (!diagnosis.passed) throw new Error(`blocked: ${diagnosis.blocked.map((d) => d.code).join(', ')}`);
+	completeNodeMap(diagnosis.assembled.collected, 'demo');
 	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 	return {
 		grammar: 'demo',

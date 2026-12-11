@@ -49,7 +49,7 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	});
 	const asyncBlock = new AssembledBranch('async_block', rule, rule, { kindEntries, slots: [moveMarkerSlot, bodySlot] });
 	const nodeMap = makeNodeMapWith(new Map<string, AssembledNode>([['block', block], ['async_block', asyncBlock]]));
-	return { ...nodeMap, nodeByKindId: new Map<number, AssembledNode>([[idOf(kindEntries, 'block'), block], [idOf(kindEntries, 'async_block'), asyncBlock]]) };
+	return { ...nodeMap, normalizedRules: { block: rule, async_block: rule }, nodeByKindId: new Map<number, AssembledNode>([[idOf(kindEntries, 'block'), block], [idOf(kindEntries, 'async_block'), asyncBlock]]) };
 }
 
 describe('an optional sibling slot does not block a required forwarding slot from taking no argument', () => {

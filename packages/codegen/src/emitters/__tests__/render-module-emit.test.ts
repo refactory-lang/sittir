@@ -22,7 +22,7 @@ import { decidedKindOf } from '../kind-id-rust.ts';
 import { rootKindIds } from '../wrap.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { PATTERN, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { runTemplateEmitter } from '../templates.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { generatedFieldIds, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
@@ -663,7 +663,7 @@ describe('node read facts', () => {
 	it('reads a layout token from its stamp and refuses one with none', () => {
 		const n = node('UseBoundsNode');
 		expect(() => nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots)).not.toThrow();
-		const unstamped = { kind: 'use_bounds', renderRule: { type: 'STRING', value: '<' } };
+		const unstamped = { kind: 'use_bounds', templateTokens: [{ type: 'STRING', within: [], value: '<' }] };
 		expect(() => layoutTokenIds(unstamped as unknown as AbstractAssembledCompound, ctx, [])).toThrow(
 			/'use_bounds' layout token "<" has no stamped kind id/
 		);
@@ -818,9 +818,9 @@ describe('node read facts', () => {
 	});
 
 	it('refuses an own-text leaf whose interior is not its affixes around its one slot', () => {
-		const leaf = node('EscapeSequenceSimpleNode') as AssembledNode & { readonly renderRule: { readonly members: readonly unknown[] } };
+		const leaf = node('EscapeSequenceSimpleNode') as AssembledNode & { readonly interiorTree: readonly unknown[] };
 		const widened = Object.assign(Object.create(Object.getPrototypeOf(leaf) as object) as object, leaf, {
-			renderRule: { ...leaf.renderRule, members: [...leaf.renderRule.members, { type: STRING, value: '!' }] }
+			interiorTree: [...leaf.interiorTree, { lit: '!' }]
 		}) as AssembledNode;
 		expect(() => nodeArgs(widened, ownId(leaf), ctx, (widened as AbstractAssembledCompound).slots)).toThrow('own-text-interior-not-affixed');
 	});
@@ -1003,7 +1003,7 @@ describe('every string a kind writes is stamped', () => {
 				const nodeStorage = storageNodeOf(node);
 				if (nodeStorage instanceof AbstractAssembledCompound && !(nodeStorage instanceof AssembledLexedPattern)) compounds.push(nodeStorage);
 			}
-			const unstamped = compounds.flatMap((node) => [...unstampedStrings(node.renderRule)].filter((text) => !RENDER_ONLY.has(text)).map((text) => `${node.kind} ${JSON.stringify(text)}`));
+			const unstamped = compounds.flatMap((node) => [...unstampedStrings(nodeMap.normalizedRules[node.kind]!)].filter((text) => !RENDER_ONLY.has(text)).map((text) => `${node.kind} ${JSON.stringify(text)}`));
 			expect(unstamped).toEqual([]);
 		}, 120_000);
 	}

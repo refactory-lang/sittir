@@ -268,6 +268,31 @@ The census behind the typing rule, run over the compiled grammar's node map (ref
 
 Every kind `argumentOptional` says can be built with no argument is built with none, rendered through the engine, and re-parsed: the render must round-trip. The model's claim that a slot is filled when omitted is thereby tested against the real factory, not only derived.
 
+### `packages/tools/src/native-pack.ts::WorkspaceManifest`
+
+The fields of a workspace package's manifest that decide whether it can be installed
+from the registry.
+
+### `packages/tools/src/native-pack.ts::privateDependencyGaps`
+
+A published package that depends on a private one cannot be installed. Dependencies,
+peer dependencies and optional dependencies count; devDependencies are not installed
+with a package.
+
+### `packages/tools/src/native-pack.ts::ExportMap`
+
+A package manifest's `exports`: each subpath's conditions and the file each one names.
+
+### `packages/tools/src/native-pack.ts::exportGaps`
+
+What a packed manifest's exports get wrong: a subpath the workspace exports that
+the pack does not (outside the workspace-only list), and a condition naming a
+file the pack does not hold. The workspace exports some entries from `src`, so
+that tree-sitter's run of a grammar and sittir's own builds resolve them with no
+`dist`; a package ships only `dist`, so `publishConfig.exports` replaces the map
+when pnpm packs it. That replacement is whole, so a subpath added to `exports`
+alone would vanish from the published package.
+
 ### `packages/tools/src/native-pack.ts::nativePackGaps`
 
 The files a packed grammar package must hold for its native binding and does not: the loader, its typings, and a binary for each required platform suffix. The caller chooses the suffixes — the host's alone for a development pack, every declared target for a release — so one check serves both. `unexpectedNativeBinaries` is the other direction: binaries in the pack outside those suffixes. The binding directory is packed whole and local builds accumulate in it, so a release also has to be free of a binary for a target that is no longer declared; a development pack is not checked for extras.
@@ -609,3 +634,7 @@ The build projects a non-dry `tsrs --build` would rebuild in a tree (this one un
 ### `packages/tools/src/built.ts::measureBuilt`
 
 Refuses a measurement that would time code other than what its sources say. The tool must run from built output, and every build the run loads must be current: the project holding the entry script (`process.argv[1]`, the CLI or a tools script) and the build project of each grammar the run loads, with their references (`staleBuilds`). A grammar the run does not load is not checked, so one package that fails to build stops only the measurements that load it. Callers pass the grammars they load: every stable grammar for `collect-baseline`; the one grammar for `trivia-timing`; none for `paired-refs`, whose gate checks each measured tree's builds itself (`buildProjects`). On success it sets `NODE_ENV` to `production` unless already set.
+
+### `packages/tools/src/codegen-surface.ts::assembledRuleOf`
+
+The rule a node was assembled from, read from the compilation's tables: a compound's render rule, a list's or a leaf's simplified rule. A keyword or punctuation the catalog supplies has no entry, and its rule is its own text. The discovery tools read it, since a node holds no rule.

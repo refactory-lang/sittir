@@ -1791,33 +1791,6 @@ The public-symbol kind id link stamped on a list's separator string, or `undefin
 
 The kind's key in the engine's kind-type map (`TypeKeyOf`, `engine.types`), stamped by `resolveIrKeys` for every node. It is the key `irKey` resolved to before the plan narrowed `irKey` to exported builders, so a kind with a parser id keeps its type key whether or not `ir` builds it.
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::rule`
-
-```text
-/**
-	 * The rule the constructor received — a normalize-view rule
-	 * (`RenderRule`) or one of its subsets: each subclass's generic parameter
-	 * `R` narrows it to the shape that class's population actually has
-	 * (`sittir tool assemble-shape-census` is the evidence for each). Nothing
-	 * past assemble holds a link-phase tree.
-	 *
-	 * **Protected — no external consumer reaches in.** Only in-class
-	 * behaviours read `this.rule` directly. Outside consumers (emitters,
-	 * assemble, tests) go through the public getters (`renderRule`,
-	 * `content`, `separator`, `text`, `values`, `subtypes`, `pattern`,
-	 * `elements`, ...) — a new use case adds a getter here instead of
-	 * widening this field.
-	 */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::annotations`
-
-The declarations stamped on the node's rule (`hoisted`, `variant`,
-`variantOf`, `default`), read straight off the rule.
-`withKindFacts` keeps the bag on a root that a pass rebuilds. Nothing
-downstream of the node reads `hoisted` here: whether the node seats on its
-parent is `seated`.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::KindFacts`
 
 The grammar-wide facts every node constructor reads about its kind: the parser's kind entries, the direct arms of the supertypes (`supertypeArmsOf`), the kind's provenance and the inline-cycle members and which of them seats (`cycleSeats`). `assemble` builds one per grammar and hands the same object to each construction, so a fact added here reaches every node without another parameter at each site.
@@ -1850,13 +1823,6 @@ node but a direct supertype arm.
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::ownSurface`
 
 Whether the node has entries of its own on the generated surface: a bundle entry, an `ir` key, an `is` guard, generated tests and a key from the `irKey` phases. A node that does not seat has one. A seated node has none, being built through its parent, unless it is a direct arm of a supertype, declared by the grammar or made by link of a hidden choice (`KindFacts.supertypeArms`): such an arm keeps its seat and its parent route and also gets its own entries, so the low-level surface reaches it two ways. Stamped once in the constructor; the surface readers read it, and the seating readers (overlays, node model, wrap) read `seated`.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::diagnosticRule`
-
-```text
-// Diagnostics-only raw view — behavior must never key off it (the
-// protected-rule convention above stands for every live consumer).
-```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::userFacing`
 
@@ -2174,41 +2140,6 @@ Whether a kind is a terminal of the model: a pattern leaf, or a kind stored as i
  * getters collapse to their non-hoisted defaults (`false`/`undefined`/the
  * plain `kind`).
  */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::simplifiedRule`
-
-```text
-// rule narrowed to SeqRule<'link'> | ChoiceRule<'link'> | RepeatRule | Repeat1Rule —
-// branches classify from compositional rules that carry fields and/or
-// ordered children. The prior `AssembledContainer` class was absorbed —
-// repeat / repeat1 shapes (no `field()` on the rule) now route here too.
-// Emitter behavior should key off `slotClass` / slot facts rather than a
-// separate branch-global shape discriminator.
-```
-
-```text
-/**
-	 * SimplifiedRule with anonymous tokens / structural wrappers stripped
-	 * (`normalized.rules[kind]` — SimplifiedGrammar's phase product, sourced
-	 * from `computeSimplifiedRules`). Stored here so derivation walks
-	 * (`deriveFields`, `deriveChildren`, separator discovery) don't have to
-	 * re-navigate past delimiter literals on every call. Template emission
-	 * still reads the raw `rule` because templates need the literals to
-	 * surface as template text.
-	 */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::renderRule`
-
-```text
-/**
-	 * The normalize view of this kind (`normalized.normalizedRules[kind]`):
-	 * what is rendered. Wrappers are attributes on the wrapped node;
-	 * seq / choice / variant / group structure is preserved. It IS the
-	 * constructor's `rule`; the getter is the public name for it. The other
-	 * view, `simplifiedRule`, answers what is a slot.
-	 */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::variantChildKinds`
@@ -2600,13 +2531,6 @@ The id is the one the parser shows for the member: a multi-token member such as 
  *  `resolvedByText` order — what a reference to this enum stamps. */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledEnum::literalMembers`
-
-```text
-The enum's literal arms with nested choices flattened, the list its `values` read. An inline alias of a keyword
-choice onto a display arrives as a choice inside a choice.
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledEnum::immediate`
 
 Whether the enum forbids preceding whitespace: true when it has members and every member token carries the grammar's `immediate` stamp. A choice has no stamp of its own, so a leaf enum the grammar wrote as one immediate token over a spelling choice and one the distribution turned into a choice of immediate tokens answer alike, and a slot whose only scalar source is the enum keeps its adjacency flag.
@@ -2701,31 +2625,6 @@ display. A supertype with no row is stamped `supertype`.
 ```text
 // Supertypes are always hidden — they're dispatch points, not user-constructable nodes.
 ```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::separatorRule`
-
-```text
-/**
-	 * Set only when the separator is nonterminal (multiple possible literal
-	 * kinds) — the rule later tasks project onto a slot. A literal
-	 * separator has fixed, compile-time-known text and needs no rule
-	 * reference here (mirrors `separatorToString`'s same distinction,
-	 * emitters/templates.ts). Resolved by the caller (`assemble.ts`'s
-	 * `isNonterminalRuleType` check, already needed there for
-	 * `isSeparatedListShape`) rather than here: terminality of a separator
-	 * is the caller's classification decision, and this file only records
-	 * what the caller resolved.
-	 */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::separatorTokenArms`
-
-The separator's token arms (STRING or SYMBOL rules), flattened once from
-`separatorRule` by `separatorArmsOf`; empty when the list has no
-per-instance separator. Every reader of the separator's arms (the wrap
-capture, the render-module match, the kind-literal table, the factory
-option type, the separator option site) reads this stamp, so no reader
-walks the separator rule itself and none meets a non-token arm.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::separatorCandidateKindNames`
 
@@ -6467,3 +6366,95 @@ Whether a node is a copy folded into its own source: split from a kind (`splitFr
 
 The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`foldedKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet); any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
 
+
+### `packages/codegen/src/compiler/model/delimited.ts::RenderTable`
+
+The render rule of every kind, keyed by kind name: the node map's normalized rule table. A pass that needs another kind's rule reads it here rather than from that kind's node.
+
+### `packages/codegen/src/compiler/model/delimited.ts::ModelTrees`
+
+The nodes and their `RenderTable` together, which the delimiter, delimited-content and full-form passes take. They run during assembly, before the node map exists.
+
+### `packages/codegen/src/compiler/model/node-map.ts::taggedLiteralsOf`
+
+The literals a compound's render rule places directly under each field, keyed by field name: a `STRING` reached through `CHOICE`/`SEQ` inside `field(name, …)`, each with its text and its stamped kind id (the aliased id when the site aliases it). Tree-sitter tags such a token with the field (the `,` in python's `for_in_clause.right`, the `;` in typescript's `for_statement.condition`), so the reader puts it in the field's storage beside the field's real content. The token is punctuation the render template already emits, so `slotDropKindIds` adds these literals' kind ids to the slot's drop set, and the generated reader leaves them out of the field's storage, for singular slots as well as `many` ones. Lexed-interior compounds are skipped: their interior is one token, not fields.
+
+### `packages/codegen/src/compiler/model/node-map.ts::TaggedLiteral`
+
+A literal carrying a tag that names its kind.
+
+### `packages/codegen/src/compiler/model/node-map.ts::InteriorMember`
+
+One member of a lexed kind's template as its interior needs it: a literal, a nested sequence, a field with the shape that fills it, or a member that is none of these, kept by type so the refusal can name it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::InteriorTree`
+
+The members of a lexed kind's template, or the root's type when the root is not a sequence.
+
+### `packages/codegen/src/compiler/model/node-map.ts::interiorMembersOf`
+
+Records each member of a sequence as an `InteriorMember`. A nested sequence is an optional group: the token-interior pass splices every nested sequence that names a part or holds no pattern and composes the rest into slots (`compiler/token-interior.ts::flattenSeqs`), so one that survives is the arm of an optional group.
+
+### `packages/codegen/src/compiler/model/node-map.ts::interiorTreeOf`
+
+The `InteriorTree` of a render rule.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern::interiorTree`
+
+The kind's template as `InteriorMember`s, recorded when the node is built. It holds names and texts and no rule; the emitter joins it to the slots.
+
+### `packages/codegen/src/compiler/model/node-map.ts::TemplateToken`
+
+One string or terminal symbol of a compound's template, with its grammar id when link stamped one. `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out.
+
+### `packages/codegen/src/compiler/model/node-map.ts::collectTemplateTokens`
+
+Walks a render rule's members and content, collecting its `TemplateToken`s under the fields met on the way.
+
+### `packages/codegen/src/compiler/model/node-map.ts::templateTokensOf`
+
+The `TemplateToken`s of a render rule, in the order it writes them.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::templateTokens`
+
+Every string and terminal symbol the compound's template writes, recorded when the node is built. Which of them are fixed tokens depends on the slots a record prints, so `emitters/node-projection.ts::layoutTokens` decides that.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SeparatorCandidate`
+
+One arm of a per-instance separator: a literal's text, or a token kind's name and grammar id.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::separatorCandidates`
+
+The arms of a per-instance separator, recorded when the list is built; empty when the separator is one literal. Every reader of the arms reads this, so none walks the separator's rule or meets a non-token arm.
+
+### `packages/codegen/src/compiler/model/node-map.ts::InnerGapCtx`
+
+The context of `innerGaps`: the tight seams, and the node map's rule table, where the compound's own template is read.
+
+### `packages/codegen/src/compiler/model/node-map.ts::keywordConstructibleTextOf`
+
+The leading literal of a template whose slots are all optional, which is the text a bare keyword construction writes; `undefined` for any other template.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ConfigFacts`
+
+What `stampConfigFacts` records on a compound: its `configSlots`, its `soleSlot` and whether it is `parameterless`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::stampConfigFacts`
+
+Records `configSlots`, `soleSlot` and `parameterless` on every compound. It runs after slot references are resolved, since a slot holding fixed text and a slot that fills itself both read as neither while unresolved, and after options and delimiter facets are stamped. A node met again while its own `parameterless` is computing reads as not parameterless.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ParameterlessCtx`
+
+The compounds whose `parameterless` is being computed, so a cycle ends.
+
+### `packages/codegen/src/compiler/model/node-map.ts::parameterlessOf`
+
+Whether a kind is built with no argument: for a compound, it has a factory and every slot fills itself.
+
+### `packages/codegen/src/compiler/model/node-map.ts::configSlotsOf`
+
+The slots a factory takes as input: a delimiter token's input slots, otherwise the slots no registered option fills. When that leaves none, it is every slot, unless each slot holds only fixed text.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::stamps`
+
+The compound's `ConfigFacts`, absent until `stampConfigFacts` runs. Reading one before then throws, naming the kind and the fact.

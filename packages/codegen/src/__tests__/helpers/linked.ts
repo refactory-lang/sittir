@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 import { link, type LinkOptions } from '../../compiler/link.ts';
 import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx, type AssembledNodeMap } from '../../compiler/assemble.ts';
@@ -38,6 +39,7 @@ export function assembleUnsurfaced(
 	const nodeMap = assemble(AssembleCtx.from(normalized));
 	registerOptions({ nodeMap, kindEntries: collectGeneratedKindEntries(normalized.generatedIdTables), options: raw.options });
 	stampDelimiterFacets(nodeMap);
+	stampConfigFacts(nodeMap.nodes.values());
 	return { nodeMap, generatedIdTables: normalized.generatedIdTables };
 }
 
