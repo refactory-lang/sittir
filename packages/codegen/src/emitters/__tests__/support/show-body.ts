@@ -1,4 +1,4 @@
-import type { Body } from '../../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 
 export function showBody(body: Body): string {
 	let out = '';

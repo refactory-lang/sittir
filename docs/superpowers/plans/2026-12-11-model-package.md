@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; not started. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2").
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", and Task 7 is next; Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
 
 ## Global Constraints
 
@@ -80,8 +80,8 @@ The census lists, for each input, the declaration (file and line), its readers o
 | `ParserLanguage`, `ParsedTree`, `TreeParser`, `RawNodeEntry`, `LlvmTool`; `RawGrammar`, `LinkedGrammar`, `SimplifiedGrammar`, `AssembledNodeMap`, `Compilation` | `engine-loader.ts`, `validate/node-types-loader.ts`, `scripts/native-binary-freshness.ts`; the phases' signatures | stay: loader and phase types |
 | `NodeMap`, `AssembledNode`, `DelimiterFacetRole`, `SerializedNodeModel`, `FactoryShape`, `FactorySlotMeta`, `PolymorphVariantDescriptor`, `PolymorphVariantMap` | `compiler/`, `emitters/`, `polymorph-variant.ts` | node model, Part 2 |
 
-- [ ] **Step 1: Write the census**, with the inputs and sorts above.
-- [ ] **Step 2: Send it to `sittir-brainstorm` and stop.** Brainstorm reviews it, takes any sort in question to the user, and records it. Tasks 3–4 move what it sorts into Part 1.
+- [x] **Step 1: Write the census**, with the inputs and sorts above.
+- [x] **Step 2: Send it to `sittir-brainstorm` and stop.** Brainstorm reviews it, takes any sort in question to the user, and records it. Tasks 3–4 move what it sorts into Part 1.
 
 ### Task 2: The pinned type check and the pinned build know the model
 
@@ -90,18 +90,18 @@ The census lists, for each input, the declaration (file and line), its readers o
 - Modify: `packages/codegen/src/bootstrap/bootstrap.ts`. `pinnedTypePaths` leaves out the package that constant names. `bootstrapSteps` builds `packages/model` before `packages/common` when the pinned checkout holds `packages/model/package.json`.
 - Test: `packages/codegen/src/bootstrap/__tests__/pinned-types.test.ts`, `packages/codegen/src/bootstrap/__tests__/bootstrap.test.ts`.
 
-- [ ] **Step 1: Write the failing tests,** with the existing tests' checkout fixtures:
+- [x] **Step 1: Write the failing tests,** with the existing tests' checkout fixtures:
   - `pinnedTypeEscapes` returns no escape for `<checkout>/packages/model/src/render-body.ts`, listed as `Imported via '@sittir/model/render-body' from file '<checkout>/packages/codegen/src/emitters/render-body.ts'`. It returns none for a model file that another model file imports by a relative path.
   - It still returns an escape for a file of another `@sittir/*` package outside the pin, imported by its package specifier.
   - `pinnedTypePaths`, over a checkout whose `packages/model/package.json` names `@sittir/model` with an existing `types` target, has no `@sittir/model` key, and still maps the other packages.
   - `bootstrapSteps` over a checkout with `packages/model/package.json` builds `packages/model` before `packages/common`. Over a checkout without it, its steps are today's.
-- [ ] **Step 2: Run them, and see the first, third and fourth fail.**
+- [x] **Step 2: Run them, and see the first, third and fourth fail.**
   Run: `pnpm exec vitest run packages/codegen/src/bootstrap`
-- [ ] **Step 3: Implement the three changes.**
-- [ ] **Step 4: Run the tests and the pinned check.**
+- [x] **Step 3: Implement the three changes.**
+- [x] **Step 4: Run the tests and the pinned check.**
   Run: `pnpm exec vitest run packages/codegen/src/bootstrap && pnpm run type-check:pinned-types`
   Expected: green.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   ```bash
   git commit -m "fix(bootstrap): the pinned type check reads @sittir/model from the workspace, and the pinned build builds it"
   ```
@@ -135,21 +135,21 @@ The census lists, for each input, the declaration (file and line), its readers o
 **Interfaces:**
 - Produces: `@sittir/model/error-kind`, `@sittir/model/delimiter`, `@sittir/model/blank-arm`, `@sittir/model/arms` and, when moved here, `@sittir/model/multiplicity`, exporting the moved declarations under their current names.
 
-- [ ] **Step 1: Write the failing guards** in `model-package.test.ts`:
+- [x] **Step 1: Write the failing guards** in `model-package.test.ts`:
   - `packages/model/package.json` isn't private. Its `dependencies` are exactly `@sittir/types`, and no other `@sittir/*` package is in any of its dependency fields.
   - No `.ts` module under `packages/*/src`, `packages/*/tests` or `packages/*/scripts` re-exports a declaration that a `packages/model/src` module declares, except a `packages/common/src` module forwarding from a subpath in the model's `publishConfig.exports`. A re-export is an `export … from` naming `@sittir/model/…` or a model file by relative path, or an `export` list that names a binding imported from either.
   - No module under `packages/codegen` or `packages/tools` imports a declaration through `@sittir/common` that a `packages/model/src` module declares.
   - `packages/tools/src/codegen-surface.ts` re-exports no type that a `packages/model/src` module declares.
-- [ ] **Step 2: Run it, and see the manifest guard fail.**
+- [x] **Step 2: Run it, and see the manifest guard fail.**
   Run: `pnpm exec vitest run packages/tools/tests/model-package.test.ts`
-- [ ] **Step 3: Create the package and its configuration, and run `pnpm install`.**
-- [ ] **Step 4: Move the shared declarations.** Common forwards them, and codegen and tools import them from the model.
-- [ ] **Step 5: Move the glossary entries** with `doc_entry rekey` (for example, `packages/common/src/error-kind.ts::ERROR_KIND_ID` becomes `packages/model/src/error-kind.ts::ERROR_KIND_ID`) into `docs/glossary/packages-model-src.md`.
-- [ ] **Step 6: Run the checks.**
+- [x] **Step 3: Create the package and its configuration, and run `pnpm install`.**
+- [x] **Step 4: Move the shared declarations.** Common forwards them, and codegen and tools import them from the model.
+- [x] **Step 5: Move the glossary entries** with `doc_entry rekey` (for example, `packages/common/src/error-kind.ts::ERROR_KIND_ID` becomes `packages/model/src/error-kind.ts::ERROR_KIND_ID`) into `docs/glossary/packages-model-src.md`.
+- [x] **Step 6: Run the checks.**
   Run: `pnpm exec vitest run packages/tools/tests/model-package.test.ts packages/codegen && pnpm run type-check && pnpm run type-check:pinned-types && pnpm run check:published && pnpm run lint && pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`
   Expected: green; the published guard packs the model and its smoke test passes; the count of undocumented declarations doesn't rise.
-- [ ] **Step 7: Prove the published guard once.** Add a `publishConfig.exports` entry for a model module that common doesn't forward, run `pnpm run check:published`, see it report the gap, and revert.
-- [ ] **Step 8: Commit**
+- [x] **Step 7: Prove the published guard once.** Add a `publishConfig.exports` entry for a model module that common doesn't forward, run `pnpm run check:published`, see it report the gap, and revert.
+- [x] **Step 8: Commit**
   ```bash
   git commit -m "feat(model): @sittir/model holds the facts codegen shares with the runtime, and @sittir/common forwards them"
   ```
@@ -164,28 +164,28 @@ The census lists, for each input, the declaration (file and line), its readers o
 **Interfaces:**
 - Produces: `@sittir/model/render-body`, exporting Task 1's first two tooling rows under their current names, and a workspace-only module per other Part 1 tooling row.
 
-- [ ] **Step 1: Move one module's declarations, and remove its readers' copies.**
-- [ ] **Step 2: Run the checks.**
+- [x] **Step 1: Move one module's declarations, and remove its readers' copies.**
+- [x] **Step 2: Run the checks.**
   Run: `pnpm run type-check && pnpm run type-check:pinned-types && pnpm run check:published && pnpm exec vitest run packages/tools/tests/model-package.test.ts`, then the readers' tests the census names.
   Expected: green.
-- [ ] **Step 3: Commit, and repeat from Step 1 for the next module.**
+- [x] **Step 3: Commit, and repeat from Step 1 for the next module.**
   ```bash
   git commit -m "refactor(model): <file>'s type has one declaration, in @sittir/model"
   ```
 
 ### Task 5: Part 1's gate and PR
 
-- [ ] **Step 1: Regenerate and compare.**
+- [x] **Step 1: Regenerate and compare.**
   Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates`
   Expected: no change.
-- [ ] **Step 2: Validate.**
+- [x] **Step 2: Validate.**
   Run: `pnpm run validate:native && pnpm run validate:history`
   Expected: +0 −0 on every grammar.
-- [ ] **Step 3: Run the unit suite.**
+- [x] **Step 3: Run the unit suite.**
   Run: `pnpm test`
   Expected: the base's failures only. A new failure is isolated by stash-and-rerun before it is accepted.
-- [ ] **Step 4: Run Codex's adversarial review.** Its findings and their dispositions go in the PR body.
-- [ ] **Step 5: Open the PR.** Its body lists the census rows it moved and the gate's numbers. It also says that the first pin bump after it lands must show the pinned build building the model and the pinned type check passing. Tick Tasks 1–5 and the Status line, and report to brainstorm.
+- [x] **Step 4: Run Codex's adversarial review.** Its findings and their dispositions go in the PR body.
+- [x] **Step 5: Open the PR.** Its body lists the census rows it moved and the gate's numbers. It also says that the first pin bump after it lands must show the pinned build building the model and the pinned type check passing. Tick Tasks 1–5 and the Status line, and report to brainstorm.
 
 ## Part 2: The node model's shapes and the record
 
@@ -213,8 +213,8 @@ This part replaces the metadata plan's Tasks 18–19. It starts once Part 1 has 
 
 It also proposes the shapes' names, and the name of the mapped type that writes a shape out, from the node model's existing words. `NodeModelRecord`, `NodeModelNode`, `NodeModelSlot`, `NodeModelValue`, `NodeModelAlias` and `NodeModelEntry` keep their names.
 
-- [ ] **Step 1: Write the census.**
-- [ ] **Step 2: Send it to `sittir-brainstorm` and stop.** A name that needs a new word goes to the user.
+- [x] **Step 1: Write the census.**
+- [x] **Step 2: Send it to `sittir-brainstorm` and stop.** A name that needs a new word goes to the user.
 
 ### Task 7: The shapes, which the classes implement
 
@@ -422,7 +422,21 @@ The census, by sittir-implement at 443817deb, reviewed by brainstorm on 2026-12-
 
 ## Task 6 notes
 
-Brainstorm records the shapes' census here.
+The census, by sittir-implement from 039f4ce49, reviewed by brainstorm on 2026-12-11. The record has 82 members across the python, rust and typescript records: the classes hold 59 under the same name and type, 8 under another name and 5 under the same name with another meaning, and 10 have no class member. The hand-written copies of the record's types number five, not four: `WrittenSlot` and `WrittenValue` in `emitters/node-model-read.ts` are the fifth. Three tools files cast `JSON.parse` to types of their own, and they read the record's types too. No member names a rule type, so Part 2 waits for nothing. Its nine open rows, ruled by the spec's rules unless marked:
+1. **Same name, other meaning.**
+   - `irKey` is the class's naming value, written on every node, beside `exported`. A reader that wants the exported key checks `exported`.
+   - `kindId` is written on every node. A reader that wants folded ids reads `foldedKinds` and `foldedInto`.
+   - `separatorCandidates` becomes the class's `separatorCandidateKindNames`.
+   - Slot `required` keeps the record's meaning, the derived `isRequired(slot)` every reader uses. The class's input `required?: true` gives up the name and takes another from the node model's words, which Task 7 proposes; a name that needs a new word goes to the user.
+   - Slot `separator` goes, by the earlier ruling. Its one reader uses the list's `resolvedSeparatorArm`.
+2. **No class member.** `layout`, `anon`, `leafPattern`, `elementKinds`, slot `multiple` and `nonEmpty`, and value `name` each become a getter or a stamped fact on their class or on `NodeRef`. Value `kind`, `'node-ref'` or `'terminal'`, is the written form's tag for the value union, stated once in that form. `admitsOnlyWhitespace` and `unresolved`, never written and read by no code, leave the record.
+3. **The eight renames** take the class's names, as the spec's "under the classes' member names" says: `accessor` → `propertyName`, `storage` → `storageInfo` (written as its `kind`), `registered` → `registeredOption`, `optionDefault` → `optionDefaultArm`, `defaultSubtype` → `defaultVariantSubtype`, `aliasStorage` → `storageNode`, `preference` → `delimiterPreference`, and a pattern's `text` → `fixedLiteralText`. They reach the bindings, `node-model-read.ts`, `parseNodeModel` and the Rust parity test.
+4. **The written form** (spec amended). A member whose value is false, undefined or empty isn't written, and its shape types it as optional. Sorting and filtering are the class getters' work: `subtypes` and `bareAccepts` hold the sorted form, and `subtypes` holds node references only. A member written as `null` or `{}` when unset is typed so in its shape.
+5. **`nodes` stays an array** (brainstorm's call; spec amended). A `Map` whose values each carry their key, as a node carries its kind, is written as an array of its values sorted by key, so no record changes form.
+6. **`layout` and `anon`** stay on the node, stamped by its class (row 2). The record's structure doesn't change.
+7. **No reader works a fact out again.** The bindings read the record's `elementKinds` rather than rebuilding it from the slots. Each fact a reader rebuilds today is declared by a shape and written, as the spec says.
+8. **`Multiplicity` keeps one declaration** (brainstorm's call; spec amended). If the rule-library change is on master when Task 7 starts, `Multiplicity` moves into the model in this part, with common forwarding it as it does the other shared facts. Otherwise the value shape types `multiplicity` as `string` until it moves in Part 4. A second declaration is never written.
+9. **Shapes per `modelType`:** `CompoundShape`, `PatternShape`, `KeywordShape`, `PunctuationShape`, `EnumShape`, `SupertypeShape` and `ListShape`, each extending `NodeShape`, beside `AliasShape`, `SlotShape`, `ValueShape` and `NodeMapShape`. `Written<Shape>` writes each out, and `NodeModelNode` is their union, told apart by `modelType`, so a node's type knows its kind (the user, 2026-12-02, on typed narrowing). No new word.
 
 ## Task 11 notes
 

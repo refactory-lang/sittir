@@ -2,8 +2,8 @@ import { rustCharLiteral, rustStringLiteral } from '../util/string-literal.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { shownFolds, decidedKindOf, foldedTokens, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
-import { ERROR_KIND_ID } from '@sittir/common/error-kind';
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { isDepthText, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
@@ -118,25 +118,8 @@ import {
 	whitespaceTextOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import {
-	escapeBraces,
-	doubledFlanks,
-	liftGates,
-	mentions,
-	printRustBody,
-	references,
-	isWhitespaceOnly,
-	joinArmConst,
-	templateOf,
-	bodyEdgeParts,
-	bodySlotOrder,
-	writesDepth,
-	type ArmSeams,
-	type Body, type KindEdge,
-	type EdgePartSpec,
-	type Flanks,
-	type ViewKind
-} from './render-body.ts';
+import { escapeBraces, doubledFlanks, liftGates, mentions, printRustBody, references, isWhitespaceOnly, joinArmConst, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
+import { type Body } from '@sittir/model/render-body';
 import { findEntryForLiteralText, generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { joinArmOf, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import type { CodegenEmitter } from './emitter.ts';

@@ -77,7 +77,7 @@ on:
         type: string
         default: ''
       kinds:
-        description: paired-refs. The worker kinds to run, space-separated, every row of each (corpus built construction list render hydration memory held-read held-unread held-dropped validation library); validation runs each version's own validators and library reads the resident set after loading grammars, and both run only when named. Empty runs every other kind. Not with rows.
+        description: paired-refs. The worker kinds to run, space-separated, every row of each (corpus built construction list render hydration memory held-read held-unread held-dropped rebuilt-flat rebuilt-nested validation library); validation runs each version's own validators and library reads the resident set after loading grammars, and both run only when named. Empty runs every other kind. Not with rows.
         type: string
         default: ''
       arena-only:

@@ -11,7 +11,7 @@ import {
 import type { AnyRule, ChoiceRule, RuleBase, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import { ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
-import { armsDiffer } from '@sittir/common/arms';
+import { armsDiffer } from '@sittir/model/arms';
 import {
 	AssembledNonterminal,
 	type AssembleDiagnosticsCollector,

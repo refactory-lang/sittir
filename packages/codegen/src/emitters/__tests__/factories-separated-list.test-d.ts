@@ -10,7 +10,7 @@
  * excludes `*.test-d.ts` from runtime).
  */
 import { describe, it, expectTypeOf } from 'vitest';
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@sittir/model/delimiter';
 import rust from '../../../../rust/src/index.ts';
 import { createEngine } from '@sittir/common';
 

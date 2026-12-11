@@ -1,98 +1,15 @@
 import { rustStringLiteral } from '../util/string-literal.ts';
 import { NO_KINDS, SEPARATING_KINDS, TIGHT_KINDS, breakingKindsOfText, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
 import { isDepthText, DEDENT_TEXT, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
-import type { JoinArm } from '../compiler/model/join-seams/index.ts';
+import type { JoinArm, TextNode, SlotNode, SeamNode, TokenSeamNode, IfArm, IfNode, RepeatNode, BodyNode, Body } from '@sittir/model/render-body';
 
 export function isWhitespaceOnly(text: string): boolean {
 	return text.trim() === '';
 }
 
-export interface TextNode {
-	readonly kind: 'text';
-	readonly text: string;
-	readonly join?: JoinArm;
-}
-
-export interface SlotNode {
-	readonly kind: 'slot';
-	readonly name: string;
-	readonly join?: JoinArm;
-}
-
-export interface SpaceNode {
-	readonly kind: 'space';
-}
-
-export interface AdjacentNode {
-	readonly kind: 'adjacent';
-}
-
-export interface SeamNode {
-	readonly kind: 'seam';
-	readonly field: string;
-}
-
-export interface WordSeamNode {
-	readonly kind: 'wordSeam';
-}
-
-export interface IndentNode {
-	readonly kind: 'indent';
-}
-
-export interface DedentNode {
-	readonly kind: 'dedent';
-}
-
-export interface TokenSeamNode {
-	readonly kind: 'tokenSeam';
-	readonly text: string;
-	readonly lexeme?: true;
-}
-
-export interface IfArm {
-	readonly test: string;
-	/** When present, the arm also asks that the slot's value be one of these
-	 *  kinds (a supertype names its members): a literal that only some arms
-	 *  of a choice put beside the slot is printed under such a gate. */
-	readonly kinds?: readonly string[];
-	readonly or?: readonly string[];
-	readonly requires?: readonly string[];
-	readonly body: Body;
-}
-
 export function armTests(arm: IfArm): readonly string[] {
 	return arm.or === undefined ? [arm.test] : [arm.test, ...arm.or];
 }
-
-export interface IfNode {
-	readonly kind: 'if';
-	/** The gate holds a padding seam beside its slot, so it also stays open for inner trivia at the slot's gap. */
-	readonly padded?: true;
-	readonly arms: readonly IfArm[];
-	readonly fallback: Body | undefined;
-	readonly fallbackRequires?: readonly string[];
-}
-
-export interface RepeatNode {
-	readonly kind: 'repeat';
-	readonly test: string;
-	readonly body: Body;
-}
-
-export type BodyNode =
-	| TextNode
-	| SlotNode
-	| RepeatNode
-	| SpaceNode
-	| AdjacentNode
-	| SeamNode
-	| IfNode
-	| IndentNode
-	| DedentNode
-	| TokenSeamNode
-	| WordSeamNode;
-export type Body = readonly BodyNode[];
 
 export const EMPTY: Body = [];
 export const SPACE: Body = [{ kind: 'space' }];

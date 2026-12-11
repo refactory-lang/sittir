@@ -24,7 +24,7 @@ import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import type { KindParserMetadata, NodeMap } from '../../compiler/types.ts';
 import { ERROR_KIND_ROW, collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { isParserHiddenName } from '../../dsl/rule-patterns.ts';
-import { ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { queryRoutesOf } from '../../emitters/client-utils.ts';

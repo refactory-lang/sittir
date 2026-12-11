@@ -82,6 +82,7 @@
 		"generate:all": "pnpm run generate:rust && pnpm run generate:ts && pnpm run generate:python"
 	},
 	"dependencies": {
+		"@sittir/model": "workspace:*",
 		"@sittir/types": "workspace:*",
 		"@sittir/common": "workspace:*",
 		"oxfmt": "^0.45.0"

@@ -1,4 +1,4 @@
-import { armsDiffer } from '@sittir/common/arms';
+import { armsDiffer } from '@sittir/model/arms';
 import type { AssembledAlias, AuthoredCompound } from './node-map.ts';
 import type { NodeMap } from '../types.ts';
 import { storageNodeOf, isAuthoredCompound } from './node-map.ts';

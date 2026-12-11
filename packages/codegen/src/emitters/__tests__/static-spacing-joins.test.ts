@@ -6,7 +6,7 @@ import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/rende
 import { NO_JOINS, type JoinFacts } from '../../compiler/model/join-seams/index.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
-import type { Body } from '../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 
 const upstream = {
 	extras: '/\\s/',

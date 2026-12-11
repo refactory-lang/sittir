@@ -14,6 +14,7 @@ message: >
   restriction — flag everything in scope; pass 2 decides case by case.
 files:
   - packages/codegen/src/**
+  - packages/model/src/**
   - packages/rust/grammar.sittir.ts
   - packages/typescript/grammar.sittir.ts
   - packages/python/grammar.sittir.ts
