@@ -260,27 +260,63 @@ A diagnostic tool plus its report, before any emitter is written.
   - `RebuiltItem = { readonly rendered: string } | { readonly refused: string }`
   - `RebuildReport { readonly items: number; readonly equal: number; readonly refused: readonly { file: string; index: number; message: string }[]; readonly differing: readonly { file: string; index: number; line: number; expected: string; actual: string }[] }`
 
-- [ ] **Step 1: Write the failing tests.** Drive `gapsOf` with a fake `rebuild`:
+- [x] **Step 1: Write the failing tests.** Drive `gapsOf` with a fake `rebuild`:
   - an item whose render equals its source counts as `equal`;
   - an item whose rebuild throws is listed in `refused` with the thrown message;
   - a `.rs` item whose render differs is listed in `differing` with its first differing line;
   - totals reconcile.
-- [ ] **Step 2: Run them.** `pnpm exec vitest run packages/tools/tests/rebuild-gaps.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- [x] **Step 2: Run them.** `pnpm exec vitest run packages/tools/tests/rebuild-gaps.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.**
   - **The unit** is each top-level item of each file Task 1 lists, parsed with the typescript engine for `.ts` and the rust engine for `.rs`.
   - **The rebuild** goes through the builders from the item's own parse, as the factory round-trip validator rebuilds a fixture (`validate/common.ts::buildFactoryNodeFromReference`), with the item's trivia.
   - **The comparison** for `.ts` is `formatSource` of the rendered item against `formatSource` of the item's source; for `.rs`, exact bytes.
   - Follow the tool conventions in `.claude/project-workflow.md` ("Diagnostic tools").
-- [ ] **Step 4: Run the tests.** Expected: PASS. Then the tools build, lint, glossary keys and CLI glossary.
-- [ ] **Step 5: Run the census.** Run `pnpm exec tsx packages/cli/src/cli.ts tool rebuild-gaps --grammar <g> --json` for all eight grammars, on this task's branch (based on master after Task 2 merged).
+- [x] **Step 4: Run the tests.** Expected: PASS. Then the tools build, lint, glossary keys and CLI glossary.
+- [x] **Step 5: Run the census.** Run `pnpm exec tsx packages/cli/src/cli.ts tool rebuild-gaps --grammar <g> --json` for all eight grammars, on this task's branch (based on master after Task 2 merged).
   - The report names the workspace commit and the pin.
   - It lists any change to `packages/{common,typescript,rust}` or `rust/crates/sittir-{core,typescript,rust}` between them (`git diff --stat <pin>..HEAD -- …`).
-- [ ] **Step 6: Report.** Send sittir-brainstorm the gaps grouped by construct, with item counts and files, and the Rust layout differences grouped by construct. Paste the summary under "Task 3 notes". Commit and PR the tool: `feat(tools): rebuild-gaps census`.
+- [x] **Step 6: Report.** Send sittir-brainstorm the gaps grouped by construct, with item counts and files, and the Rust layout differences grouped by construct. Paste the summary under "Task 3 notes". Commit and PR the tool: `feat(tools): rebuild-gaps census`.
+
+**Status:** done, in its PR. The tool is `sittir tool rebuild-gaps`; the rebuild runs in the pinned child as the `rebuildFile` mode, since the pinned build's engine returns typed arena nodes that the wrapped-tree dispatch of `buildFactoryNodeFromReference` cannot read.
+
+### Task 3 notes
+
+Taken at the pin `7a088b492`, workspace `02a7bebbe` plus this task; no change to `packages/{common,typescript,rust}` or `rust/crates/sittir-{core,typescript,rust}` since the pin. 296 generated files, 73,612 top-level items: equal 20,218, refused 50,248, differing 3,146. The walker reads each item's slots by the pinned `querySlots` accessors and builds from the children built the same way; a kind with no slots is built from its source text, a list node from its items as arguments. Counts below are items.
+
+Refused, by cause:
+
+| items | files | cause |
+|---|---|---|
+| 15,215 | 48 `.rs` | no builder for `VisibilityModifierPub` |
+| 10,925 | 16 `.rs` | no builder for `ImplItemPositiveClause` |
+| 8,529 | 16 `.rs` | no builder for `AttributeInput` |
+| 2,674 | 8 `.rs` | no builder for `AttributedTypeParameter` |
+| 1,172 | 8 `.rs` | no builder for `AttributedParameter` |
+| 7,297 | 97 `.ts` | no builder for `NumberDecimal` |
+| 1,470 | 10 `.ts` | `_template_chars`: a pattern arm kind (`<kind>_arm1`, `comment_arm2`, `term`, `class_range`, ...) has no `$with` |
+| 1,273 | 9 `.ts` | no builder for `FormalParametersElementsReceiverGroup` |
+| 1,179 | 198 `.ts` | no builder for `ImportStatementClauseFrom` |
+| 294, 40, 8, 8 | 42, 32, 8, 8 `.ts` | no builder for `ExportStatementDefaultFromClauseFrom`, `...StarFrom`, `...NsFrom`, `ExportStatementDefaultDeclarationDefaultKw` |
+| 98 | 22 `.ts` | `escape_sequence.content: text must be a string` (an escape's text arrives as a config) |
+| 8 + 8 | `.ts`, `.rs` | `CatchClauseGroup`; `Argument`, `UseWildcardGroup`, `ExpressionStatementWithSemi` |
+| 21 files | `factories/objects.ts`, `factories/records.ts`, `types.ts` of go, java, python, regex, rust, scm, typescript | the pinned typescript parser refuses the file: a template-literal type with an escaped backslash before `${` (`` `\\${string}` ``) |
+
+Not checked: whether each "no builder" kind needs a builder upstream or a mapping in the walker to its parent's builder. The pinned `build` has no entry named for these kinds (`visibilityModifier`, `attributeItem` and the like exist, the arm kinds do not). Task 4 rules each.
+
+Differing (3,146), by cause of the first differing line:
+- 2,128 `.rs` items: a `macro!{ ... }` invocation (`records_codec!`, the render nodes) whose token tree the render writes on one line without the spaces the source has;
+- 88 `.rs` items: a leading `::` path spelled `use::path`, losing the space after `use`;
+- 897 `.ts` items: an object type or literal the render writes across lines where the source writes it on one line; the formatter keeps the break;
+- 32 `.ts` items: the reverse, the render writing on one line what the source breaks; and one item the render replaces with its neighbour (a doc comment before an `export type`).
+
+Not measured: trivia. The rebuild passes none of the item's comments or blank lines through, so a `.ts` item with a leading comment compares by its code.
+
 
 ### Task 4: Close the census's gaps upstream
 
 Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here when the report lands.
 - Each fix lands in the grammar package on master (a builder, the renderer or a layout option), through the grammar workflow, with its own gates.
+- The typed walker (`bindings/pinned-rebuild.ts`) is the one rebuild: once it covers what `buildFactoryNodeFromReference` does, the wrapped-tree dispatch in `packages/tools/src/validate/common.ts` and its callers (`exercise`, the factory-storage validator, `emit-factory-source`) are deleted in a task of their own.
 - After the last fix, one pin bump as in Task 2, without the package-list change.
 - A gap whose upstream fix the user rules out is recorded here, and its module stays out of the migration until it is ruled on.
 

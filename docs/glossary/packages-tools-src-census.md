@@ -41,3 +41,27 @@ The census tool's options: the grammar to count.
 ### `packages/tools/src/census/hoist.ts::run`
 
 The census tool's entry: prints the grammar's hoist census.
+
+### `packages/tools/src/census/rebuild-gaps.ts::RebuildItem`
+
+One top-level item of a generated file: the file, the item's position in it, the language of its parse and its source, as it is compared (a `.ts` item formatted as the project formats it).
+
+### `packages/tools/src/census/rebuild-gaps.ts::RebuiltItem`
+
+What the pinned builders made of one item: the render, or the reason they refused it.
+
+### `packages/tools/src/census/rebuild-gaps.ts::RebuildReport`
+
+The census of a set of items. `items` is `equal` plus the length of `refused` plus the length of `differing`. A refused item names its file, position and message; a differing item adds the first line that differs, with the line it was and the line it became.
+
+### `packages/tools/src/census/rebuild-gaps.ts::gapsOf`
+
+Rebuilds each item with the given function and sorts it: equal when the render is the source byte for byte, refused when the function throws or answers a refusal, differing otherwise. The function is the only thing that touches a build, so the sorting is tested with a fake.
+
+### `packages/tools/src/census/rebuild-gaps.ts::RebuildGapsOptions`
+
+The census tool's options: one grammar's generated files (all of them, and the tools generators' outputs, when none is named), one file instead, and the report as JSON.
+
+### `packages/tools/src/census/rebuild-gaps.ts::run`
+
+The census tool's entry. It lists the tracked files under each grammar's generated roots (`generatedRootsFor`) that carry a generated-file mark, with the tools generators' outputs, sends each file to the pinned child (`rebuildFile`), formats `.ts` items as the project does before comparing, and prints the pin, the workspace commit, the change to the pinned packages since the pin, the totals and the refusals grouped by message. A file the pinned parser refuses is one refused item that names the parse error.
