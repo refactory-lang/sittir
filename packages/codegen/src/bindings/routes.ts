@@ -1038,7 +1038,8 @@ function slotsOf(
 	const named = input.bindings.slots.flatMap((m) =>
 		m.route === 'rename' && m.flag !== true && names(m, entry, inherited, declares) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
 	);
-	const byPrecedence = [...named.filter((m) => !attaches(m, inherited)), ...named.filter((m) => attaches(m, inherited))];
+	const precedence = (m: SlotFact): number => (!attaches(m, inherited) ? 0 : m.claims === undefined ? 1 : m.claims.includes(entry.index) ? 3 : 2);
+	const byPrecedence = [...named].sort((a, b) => precedence(a) - precedence(b));
 	const slotNames: SlotNames = new Map([...kindNames, ...byPrecedence.flatMap((m) => {
 		const slot = slotFor(input.model, slots, m);
 		return slot === undefined ? [] : [[slot.name, m.name] as const];

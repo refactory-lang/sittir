@@ -1423,6 +1423,17 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(slotsOf('declaration.parameter.named')).toEqual(['name']);
 	});
 
+	it("names a slot by the claim's own capture over a kind-wide capture of it, whatever the line order", async () => {
+		const own = '(param_x name: (identifier) @title) @declaration.parameter.named';
+		const kindWide = '(param_x name: (_) @name)';
+		for (const lines of [['(param_x) @declaration.parameter', own, kindWide], ['(param_x) @declaration.parameter', kindWide, own]]) {
+			const routes = resolveRoutes(await grammar(lines.join('\n')));
+			const slotsOf = (vocab: string) => routes.readEntries.get('param_x')?.find((entry) => entry.vocab === vocab)?.slots.map((r) => r.name);
+			expect(slotsOf('declaration.parameter.named')).toEqual(['title']);
+			expect(slotsOf('declaration.parameter')).toEqual(['name']);
+		}
+	});
+
 	it("routes a slot that holds only an unclaimed token on into the token's one interior part, and stops at a claimed one", async () => {
 		const paths = async (bindings: string) => (resolveRoutes(await grammar(bindings)).slots.get('script') ?? []).map((r) => (r.route === 'slot' ? r.path : undefined));
 		expect(await paths('(script) @file\n(script line: (_) @line)')).toEqual([
