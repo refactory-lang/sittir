@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript6';
@@ -23,7 +23,7 @@ const manifest = (): Manifest => JSON.parse(readFileSync(join(PACKAGES, 'model',
 const sourcesUnder = (dir: string): string[] =>
 	existsSync(dir)
 		? readdirSync(dir, { recursive: true, encoding: 'utf8' })
-				.filter((file) => file.endsWith('.ts') && !file.endsWith('.d.ts') && !file.includes('node_modules'))
+				.filter((file) => file.endsWith('.ts') && !file.endsWith('.d.ts') && !file.includes('node_modules') && !file.includes('__scratch__'))
 				.map((file) => join(dir, file))
 		: [];
 
@@ -87,6 +87,20 @@ function reExportsOfModel(file: string): string[] {
 	}
 	return found;
 }
+
+describe('the scan of the packages', () => {
+	it('skips the scratch directories other tests write to and clear while this one runs', () => {
+		const scratch = join(PACKAGES, 'tools', 'tests', '__scratch__');
+		const file = join(scratch, `model-package-${process.pid}.ts`);
+		mkdirSync(scratch, { recursive: true });
+		writeFileSync(file, 'export {};\n');
+		try {
+			expect(modules()).not.toContain(file);
+		} finally {
+			rmSync(file, { force: true });
+		}
+	});
+});
 
 describe('@sittir/model', () => {
 	it('is published and depends on @sittir/types only', () => {
