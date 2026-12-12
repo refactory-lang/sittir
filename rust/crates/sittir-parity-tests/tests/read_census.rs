@@ -914,7 +914,7 @@ impl ListModel {
         let separators = nodes
             .iter()
             .filter_map(|node| {
-                let names: Vec<String> = match (&node["separator"], &node["separatorCandidates"]) {
+                let names: Vec<String> = match (&node["separator"], &node["separatorCandidateKindNames"]) {
                     (serde_json::Value::String(one), _) => vec![one.clone()],
                     (_, serde_json::Value::Array(many)) => many.iter().filter_map(|value| value.as_str().map(str::to_string)).collect(),
                     _ => return None,

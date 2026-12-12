@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type GrammarInput, type ModelNode, type ModelSlot, type Vocabulary, canonicalFacts, derive, readBindings, resolveFlags } from '@sittir/codegen/bindings';
+import type { ModelSlot } from '@sittir/model/node-model-portable';
+import { type GrammarInput, type ModelNode, type Vocabulary, canonicalFacts, derive, readBindings, resolveFlags } from '@sittir/codegen/bindings';
 import { EMPTY_VOCABULARY } from '../../../codegen/src/__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], multiple = false): ModelSlot => ({

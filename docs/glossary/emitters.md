@@ -5674,106 +5674,6 @@ Emits the wrap function for a `'list'`-classified kind. The list's own view (`li
 /** Grammar name, e.g. `'rust'` | `'typescript'` | `'python'`. */
 ```
 
-### `packages/codegen/src/emitters/node-model.ts::name`
-
-For a node reference, the grammar kind the value holds, written only where it differs from `parseKind` (`valueNameOf`).
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedValue::parseKind`
-
-The kind the parser shows at the value's site: the alias target where one applies, else the grammar kind itself.
-
-### `packages/codegen/src/emitters/node-model.ts::unresolved`
-
-```text
-/** for node-ref: true when the ref was not resolved to an AssembledNode */
-```
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedValue::value`
-
-```text
-/** for terminal: string value */
-```
-
-### `packages/codegen/src/emitters/node-model.ts::factoryShape`
-
-```text
-/**
-	 * factory calling convention (`text`/`config`/`direct`/`spread`),
-	 * folded from `factory-map.json5`'s `factoryShapes`. Present only for
-	 * factory-emitting kinds (`classifyFactoryShape` non-null).
-	 */
-```
-
-### `packages/codegen/src/emitters/node-model.ts::factoryFields`
-
-```text
-/**
-	 * the factory-declared field names, folded from `factory-map.json5`'s
-	 * `factoryFields`. Present only for factory-emitting kinds.
-	 */
-```
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedLeaf::text`
-
-```text
-/**
-	 * Present when the pattern's sole realisation is a single fixed anonymous
-	 * literal (e.g. `_semicolon` → `";"`). Used by the render-module to gate
-	 * the u16 kind-id acceptance branch in the generated `FromNapiValue` impl.
-	 * Absent for content-bearing patterns (identifier, number, …).
-	 */
-```
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedList`
-
-```text
-/**
- * `modelType: 'list'` — covers both populations `AssembledList` now models
- * (hidden tree-sitter-inlined repeat helpers and genuine separated lists
- * alike). No wire/render/factory support for the separator rule tree itself
- * — this serialization is deliberately minimal (`nonEmpty`,
- * `hasNonterminalSeparator`, `leadingDelimiter`/`trailingDelimiter`,
- * `elementKinds`) rather than attempting to serialize the full separator
- * rule tree, which is a later task's design surface.
- */
-```
-
-`defaultDelimiter` is the list's declared delimiter default
-(`declaredDelimiterDefault`), the value the options table renders a list
-built without one with, so a tool can tell a read delimiter that merely
-restates the default from one that must be spelled.
-
-`slots` is the list's item slot, serialized as a compound node's slots are,
-so a reader of the model steps into a list's items through a slot like any
-other; `elementKinds` stays the kinds the items admit.
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeModel::polymorphVariants`
-
-```text
-/**
-	 * polymorph variant dispatch tables, folded from `factory-map.json5`'s
-	 * `polymorphVariants` (top-level, keyed by parent kind). Built via the
-	 * shared `buildFactoryMap` so the dispatch logic stays single-sourced.
-	 * Consumed by the validators' `nodeToConfig` / `inferPolymorphVariant` /
-	 * variant-adopted-kind scan.
-	 */
-```
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeModel::fieldAliasMap`
-
-```text
-/**
-	 * per-field alias-source map, folded from `factory-map.json5`'s
-	 * `fieldAliasMap` (top-level, keyed `"parentKind.fieldName"` → `{
-	 * aliasTarget: sourceKind }`). The per-field `values[].parseKind`/`name`
-	 * carry the same facts, but the alias-source PAIRING + the
-	 * factory-emitting-kind FILTER (`collectAliasSourceKinds`) live only in
-	 * `buildFactoryMap`. Serializing the finished map keeps that filtering
-	 * single-sourced — a validator-side rebuild would have to re-derive it.
-	 * Consumed by `resolveAliasedKind`.
-	 */
-```
-
 ### `packages/codegen/src/emitters/refine-emit.ts::RefineKindInfo`
 
 ```text
@@ -8339,37 +8239,6 @@ The configuration an api emitter takes: `EmitEngineConfig`, plus `rootKinds`, th
 
 Emits `node-model.json5`: a structural dump of the assembled `NodeMap` (each kind's model type, slots with per-value multiplicities, supertype subtypes, polymorph forms), so tools read a grammar's shape without re-running codegen. It writes each fact once: no field a reader derives from another (`node-model-read.ts`) and no field nothing reads. Nodes are sorted by kind so diffs are stable.
 
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::forwardsTo`
-
-```text
-/** Companion fact to factoryShape 'forwarded': the kind whose constructor
-	 *  this kind's factory forwards (see buildFactoryMap.forwardsTo). */
-```
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::renamedFrom`
-
-The node's `renamedFrom`, written only when the kind was renamed. Tools read the base-to-bound name mapping from it rather than evaluating the grammar again.
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::splitFrom`
-
-The node's `splitFrom`, written only on a split clone. The validators place a split kind's render inside its owner from it.
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::variantOf`
-
-The node's `variantOf`, written only on an owned variant. Route derivation reaches a supertype's forms by it (`formsOf`).
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::anon`
-
-`true`, written only when the kind catalog's entry for the kind is anonymous (`findKindEntry`). The bindings read it to resolve a quoted token claim among anonymous kinds only.
-
-### `packages/codegen/src/emitters/node-model.ts::serializeNode`
-
-Every node carries `seated` when it seats on its parent, and its provenance (`renamedFrom`, `splitFrom`, `variantOf`) where it has one. The tools read `seated`, never the rule's annotations, which the record does not write. A compound or list passes its factory-map slots on to `serializeSlot`.
-
-### `packages/codegen/src/emitters/node-model.ts::serializeSlot`
-
-Takes the parent and the polymorph wires so each value can carry its `seat` (`seatOf` on the parent's wire set). Writes the slot's `accessor`, its `propertyName`: the one name the wrap emits its accessor under, which readers call rather than re-derive. Writes no kind list and no parameter name: readers derive the kinds (`slotKindsOf`). A slot of a kind with a factory carries the factory map's `registered` and `optionDefault`; its arity flags already equal the factory map's, so readers rebuild the factory slot from it (`factorySlotMetaOf`).
-
 ### `packages/codegen/src/emitters/node-model.ts::buildNodeModel`
 
 Collects the polymorph wires once (`collectPolymorphWires`, silent) and hands each parent's wire set to `seatOf`, so the seats the model stamps are the routes the overlay emits from the same id tables. `emitNodeModel` passes the generator's `generatedIdTables` through for that reason.
@@ -8383,10 +8252,6 @@ Each kind's factory-map slots go to `serializeNode`, and a kind with factory slo
 Each kind that takes a bare input on the loose surface also carries `bareAccepts`: the kind names its bare input admits, transitively, read from the same `bareAcceptClosure` the from emitter turns into `_BARE_ACCEPTS`. A tool that has to predict what the coercer wraps (the loose rebuild printer) reads the stamp rather than re-walking wrappers and lists. The kind entries come from the same `collectKindEntries` call the from emitter makes, so the two closures cannot differ.
 
 `displayUnions` is `NodeMap.displayUnions` as a record sorted by display name: each display name with the storage rules tree-sitter shows under it. Validators read it to tell apart the storage kinds behind a shared display (`packages/tools/src/validate/display-families.ts`).
-
-### `packages/codegen/src/emitters/node-model.ts::serializeValue`
-
-A node reference writes its grammar kind as `name` only where it differs from the kind the parser shows (`parseKind`); a reader recovers it with `valueNameOf`. A slot value declared with `arm.default` serializes `default: true`, the one fact the loose surface's bare-value hoist reads; every other value omits the key.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::module`
 
@@ -12394,10 +12259,6 @@ A kind's own edge, as the body printer's `edge` lookup answers it for a seam nam
 The key under which a lexed kind's per-slot guard regex is registered.
 ```
 
-### `packages/codegen/src/emitters/node-model.ts::serializeCompoundNode`
-
-A kind with a full form serializes it (`fullForm`, its literal `open` and `close` texts), the same stamp the coercer's full-form acceptance reads. The source emitter spells a text-only read entry with it.
-
 ### `packages/codegen/src/emitters/test.ts::patternSlotDummy`
 
 ```text
@@ -12939,10 +12800,6 @@ Writes the grammar's `reparseHosts` block as the generated `reparse-hosts.ts`: t
 ### `packages/codegen/src/emitters/node-model.ts::printNodeModel`
 
 The text of `node-model.json5`, one node per line (`printRecordLines`). `generate` builds the record once (`buildNodeModel`), prints it, and hands the same record to the bindings' routes input.
-### `packages/codegen/src/emitters/node-model.ts::enumMembersOf`
-
-An enum's members as the model records them, each its kind and text. Every value the enum admits must be some member's text; a value no member resolves is an error, so the serialized model carries members only.
-
 ### `packages/codegen/src/emitters/render-options-rs.ts::isAliasSiteFamily`
 
 Recognizes distinct parser identities merged under one explicit display alias, either at their own edge or as seated children of the same owner slot, with the same admitted/default spacing. Their common option address reaches every physical site. Unrelated duplicate canonical paths remain errors.
@@ -13111,14 +12968,6 @@ The word of a record's first cell, past its presence and count words; the record
 
 The read side of `node-model.json5`: what a reader derives where the record leaves a fact out because another field already carries it. `bindings/input.ts` and the tools' `parseNodeModel` both read through it, so every reader fills the same omissions the same way.
 
-### `packages/codegen/src/emitters/node-model-read.ts::WrittenValue`
-
-The facts of a written slot value these readers use. A parsed record and the record `buildNodeModel` returns both fit it.
-
-### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot`
-
-The facts of a written slot these readers use. A parsed record and the record `buildNodeModel` returns both fit it.
-
 ### `packages/codegen/src/emitters/node-model-read.ts::valueNameOf`
 
 A value's grammar kind: its `name`, or its `parseKind` where the record omits `name` because the two are equal (`serializeValue`).
@@ -13253,14 +13102,6 @@ How a slot's stored value is coerced to its factory argument.
 
 The options the node-model emitter takes.
 
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeModel`
-
-The node model as the emitter serializes it.
-
-### `packages/codegen/src/emitters/node-model.ts::SerializedNodeModel::reservedWordsets`
-
-Each of the grammar's reserved wordsets as its literal words, read once through `reservedWordset`. Word references in the model name their wordsets; this is where a reader of the serialized model finds the words.
-
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleBundle`
 
 The bundle the render-module emitter produces.
@@ -13354,26 +13195,6 @@ The parser's fold table with the relaxed keyword tokens added under the word rul
 ### `packages/codegen/src/emitters/kind-id-rust.ts::TokenFolds`
 
 A fold table: the raw symbol ids each shown kind id takes.
-
-### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::separator`
-
-The separator a written slot takes.
-
-### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::blank`
-
-True when the slot has a blank arm. Writers store `null` as the blank marker and readers map the marker back to `null`.
-
-### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::delimiterRole`
-
-The delimiter role a written slot plays, when it plays one.
-
-### `packages/codegen/src/emitters/node-model-read.ts::WrittenValue::canonical`
-
-The canonical spelling of a written value, when it differs from the value.
-
-### `packages/codegen/src/emitters/node-model-read.ts::WrittenValue::value`
-
-The text a written value is written as.
 
 ### `packages/codegen/src/emitters/node-model-read.ts::isWrittenListStorage`
 
@@ -14554,6 +14375,10 @@ Given only by the builder that owns the kind's members: the kind's accessor, gro
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::accessors`
 
 The names of the kind's accessors; the literal writes each as the kind's shared function of that name.
+
+### `packages/codegen/src/emitters/node-model.ts::emitNodeModel`
+
+The emitter of `node-model.json5`: it writes the record `buildNodeModel` builds, its keys sorted and its values printed one entry per line.
 
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::leaf`
 

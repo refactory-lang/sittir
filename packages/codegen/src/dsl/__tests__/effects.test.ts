@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { LayerRecords } from '../layer-record.ts';
 import { preference } from '../primitives/preference.ts';
-import { appendProvenance, boundFieldNameOf, displayFamiliesOf, effectsForOwners, provenanceOf, rewriteInherited, type CopyOrigin, type Effect, type LeadMatch, type Provenance } from '../verbs/effects.ts';
+import { appendProvenance, boundFieldNameOf, displayFamiliesOf, effectsForOwners, provenanceOf, rewriteInherited, type CopyOrigin, type Effect, type Provenance } from '../verbs/effects.ts';
+import { type LeadMatch } from '@sittir/model/effects';
 import { LABELS_KEY } from '../wire/options-block.ts';
 
 interface FixtureCopy {

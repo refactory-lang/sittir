@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { modelRecord } from '../../__tests__/helpers/node-model-record.ts';
 import { preference } from '../../dsl/primitives/preference.ts';
 import { layoutSlots, renamedFromOf, slotModelOf } from '../index.ts';
 import type { Rule } from '../../types/rule.ts';
 import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts';
 
-const RECORD = {
+const RECORD = modelRecord({
 	nodes: [
 		{
 			kind: 'binary',
@@ -31,7 +32,7 @@ const RECORD = {
 			slots: [{ name: 'item', accessor: 'items', multiple: true, values: [{ kind: 'node-ref', multiplicity: 'array', name: 'item', parseKind: 'entry' }] }]
 		}
 	]
-};
+});
 
 describe('slotModelOf', () => {
 	it('reads each node\'s slots with their accessors and terminals, deriving the kinds the record leaves out', () => {
@@ -59,7 +60,7 @@ describe('slotModelOf', () => {
 			_type: text('int')
 		};
 		const kinds = ['lexed', 'immediate', 'composite', 'either', 'maybe', 'hidden', 'typed'];
-		const model = slotModelOf({ nodes: kinds.map((kind) => ({ kind, modelType: 'branch' })) }, { rules, supertypes: ['_type'] });
+		const model = slotModelOf(modelRecord({ nodes: kinds.map((kind) => ({ kind, modelType: 'branch' })) }), { rules, supertypes: ['_type'] });
 		expect(Object.fromEntries(kinds.map((kind) => [kind, model.get(kind)?.spells]))).toEqual({
 			lexed: [';'],
 			immediate: ['#', '!'],

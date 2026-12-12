@@ -6,17 +6,9 @@ The bindings facts and the derivation over them. The facts are what a grammar's 
 
 What a bindings file says, before the slot model is consulted: the claims (`ClaimFact`, with the kinds enclosing a claim made below the top), the member captures (`SlotFact`: a `rename` of the slot its selector finds, the `presence` of a token, the presence of a `kind` in the slot another member names (a flag), or a `nested` member with the kinds it routes through and the selector of its slot), the containers (`ContainerFact`: the element's selector, every other capture, the selectors of the slots it drops on purpose with the pattern's reason, and the line and text of its pattern), the templates (`TemplateFact`) and the unclaimed kinds (`UnclaimedFact`, each with its reason). `flagsByPath`, stamped by `vocabulary.ts::resolveFlags`, maps each claimed vocabulary path to the names of its flag members, so the routes tell a flag without the vocabulary. Facts come in file order and, within a pattern, in pre-order, which the derivation's first-claim and rename rules rely on. A presence member keeps its token's text (`"async" @isAsync` has the name `isAsync` and the token `async`); codegen resolves the text to a kind id through the stamped public symbol, never by a text lookup of its own.
 
-### `packages/codegen/src/bindings/facts.ts::SlotSelector`
-
-How a captured node finds its slot in a model node: by its field when it has one, otherwise by its named kind, otherwise (a wildcard or a grouping) by position: the first slot that holds nodes after the slot of the nearest node pattern before it in the same parent (`after`), or the first such slot when nothing precedes it. A token before it holds no slot and does not count, so `(unary_expression "-" (_) @argument)` names the operand and `(index_expression (_) @object (_) @index)` names both slots in order. `anchor` is the edge of its parent's named children the pattern pins the child to (`(block . (x))`, `(block (x) .)`, both for `(block . (x) .)`), and `adjacent` names the neighbours an anchor between siblings joins it to (`(a) . (b)`), each by the selector that finds its slot. Neither chooses the slot; `routes.ts::slotAnchor` reads them against the model as the step's narrowing to its slot's first, last or only node.
-
 ### `packages/codegen/src/bindings/facts.ts::Anchor`
 
 Which end of its parent's named children an anchored child is pinned to: `first` for a leading `.`, `last` for a trailing one, `only` for both, tree-sitter's meaning. It is `@sittir/types` `StepAnchor`, so the bindings, the read tests and the query plans spell the anchor one way. As a step's anchor (`routes.ts::SlotStep`, `@sittir/types` `PortableStep`) it narrows the step to its slot's first, last or only node instead. An anchor constrains only a step below a claimed node; the reader refuses one anywhere else.
-
-### `packages/codegen/src/bindings/facts.ts::Adjacent`
-
-The siblings an anchor between them joins a child to: the one immediately before (`previous`) and after (`next`), each the selector that finds its slot, without anchors of its own.
 
 ### `packages/codegen/src/bindings/facts.ts::Sibling`
 
@@ -1120,17 +1112,9 @@ One grammar as the bindings derivation sees it: its binding facts (bound to the 
 
 A grammar kind read as one vocabulary kind: the kind the claim captured (`claimed`; the kind itself unless the reader stores the captured node as a member's kind id, `readKinds`), the claim, its position in `bindings.scm` (`index`), the pins that tell its nodes apart (`Pin`), the tests on the nodes below it (`ChildTest`), the template it builds from when its predicate has named holes, and its own member routes (`slotsOf` under the entry's `guaranteedBy`). `spelled` marks an enum member the claim's tests of its own text were decided on (`readKinds`): those tests always hold on it, so its read test leaves them out and a flag the claim carries holds on every node of the member.
 
-### `packages/codegen/src/bindings/routes.ts::Pin`
-
-A literal a claim fixes in a slot: a field literal, or a token the claim names that a slot's terminals hold. It is named by the slot's member, so a refinement and its build agree with the member a capture renamed.
-
 ### `packages/codegen/src/bindings/routes.ts::SlotRoute`
 
 Where a member of a claimed kind reads from: a `slot` of the kind; the `presence` of a token in a slot reached through the `via` kinds; the presence of a `kind` in the slot another member of the kind names (a flag, its `path` that slot's); the claimed node itself (`self`, its `path` empty); or a `nested` slot of a `parent` reached through the `via` kinds, found by its selector. A slot one of whose arms a deep member routes through keeps its other arms: its `slot` lists only those, and `except` the arms the deep members take; a slot every arm of which they take is left out. Where the arm a route of the same slot takes sits under a supertype, only the supertypes that hold it open: typescript's loop body keeps `declaration` and the statement supertype's other subtypes whole, and only `statement_block` leaves. `via` lists the kinds between the owner and the member nearest first, as the facts give them (the convention a claim's `within` follows). `path` is the build inverse: the slots, owner by owner, from the claimed kind to the member's slot. It is `undefined` when a step holds many nodes or a kind on the way has no slot for the next, since a single member cannot be built back through it, and for a flag the kind's own form spells; `slotsOf` refuses a `nested` route without one. `flag` marks a member that is a vocabulary flag (`SlotFact.flag`, or for an uncaptured slot its name in `BindingFacts.flagsByPath` at a path the kind is read under), so a consumer tells a flag from data without the vocabulary. `spelled` marks a flag the kind's own form spells, so it holds on every node of the kind: a presence member whose token no slot of its owner holds, or a capture on a variant form whose selector no slot of that form holds (`spelledFlagRouteOf`). On a `kind` route that is no flag it marks a member the form spells as one word: a capture on a field the form spells (`spelledFieldOf`), where the entry's path declares the member, whose value is that kind's text (`spelledMemberText`), with no `path`. It is stamped where the route is made, never inferred from a missing `path`. A `nested` route's `kinds` lists the kinds it captures where the captures of one slot at one path were joined (`oneRoutePerPath`); `capturedKinds` reads a nested route's kinds whether joined or not. `readOnly` marks a route the read takes and no build does: a form of a list slot that holds one node (`oneBuildPerSlot`). A `slot` route's `kinds` lists the kinds its captures name where it holds one node beside a form holding the list: it reads and seats only those, and builds the slot's only item when that item is one of them (`oneBuildPerSlot`).
-
-### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap`
-
-How a container reads as its element: the element slot's kinds and terminals, and whether it holds many.
 
 ### `packages/codegen/src/bindings/routes.ts::GrammarRoutes`
 
@@ -1248,13 +1232,9 @@ Whether a predicate compares the claimed node's own text: an `eq` or `match` who
 
 Whether a claim's tests of the node's own text admit `text`: each token equals it, each `eq` (`comparesOwnText`) equals it, and each `match` finds it as tree-sitter's `#match?` does (an unanchored JavaScript regular expression).
 
-### `packages/codegen/src/bindings/input.ts::NodeModelRecord`
-
-The part of a node-model record the bindings read: each node's kind, model type, base kind when the grammar bindings renamed it, slots (with each slot's terminal values), subtypes, element kinds, enum values, an enum's members (each member's kind and text), text and pattern. The record `buildNodeModel` returns and the parsed `node-model.json5` both fit it.
-
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`accessor`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and its copies, which `routes.ts::formsOf` reaches through `splitFrom`), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and its copies, which `routes.ts::formsOf` reaches through `splitFrom`), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -1267,18 +1247,6 @@ The layout slots of a grammar: each slot an options block's `_labels` address na
 ### `packages/codegen/src/bindings/input.ts::grammarInput`
 
 A grammar's `GrammarInput`, or `undefined` when it ships no `bindings.scm`: its facts read by the pinned reader, bound to the record's kind names and with flags resolved against the vocabulary (`vocabulary.ts::resolveFlags`; the authored vocabulary unless one is passed), the record's slot model, the grammar's minted text tokens, and its layout slots.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelValue`
-
-One admitted value of a serialized slot: its kind (`terminal` for literal text) and the text, or for a node reference the kind the parser shows at that site (`parseKind`), its grammar kind (`name`) where that differs, and its multiplicity.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelSlot`
-
-A slot as `node-model.json5` serializes it: its name and its accessor, the name the wrap emits its accessor under, and every other fact optional. The record writes no kind list; `slotModelOf` derives it.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode`
-
-A kind as `node-model.json5` serializes it, including the base name it was renamed from.
 
 ### `packages/codegen/src/bindings/input.ts::nodesOf`
 
@@ -1352,10 +1320,6 @@ A `ChildFact` narrowed to the `ChildTest`s a read entry runs, none when the mode
 
 A slot the options block addresses as layout (or every list separator, `kind: null`): not content, so no member names it.
 
-### `packages/codegen/src/bindings/routes.ts::SlotStep`
-
-One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only node when the step is anchored (`slotAnchor`).
-
 ### `packages/codegen/src/bindings/routes.ts::stepOf`
 
 A `SlotStep`, carrying `anchor` only when the step is anchored, so an unanchored path keeps its shape.
@@ -1412,10 +1376,6 @@ The kinds a slot route reads. A slot holding several kinds whose non-flag captur
 
 Every wildcard claim that lands on a list kind or a declared container, one line each with the pattern and the kind. Such a claim reads the list or container node, which stands between its enclosing kind and the members the claim means, as when the grammar's enrich lifts a group into a list node the bindings do not name. The inventory prints them and fails. An explicit claim on a list or a wrapper is deliberate and not reported.
 
-### `packages/codegen/src/bindings/facts.ts::EnumMember`
-
-One member of an enum kind as the assembled model stamps it: the member's kind, which a node of the enum is stored and read as, and the member's text.
-
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact`
 
 A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`flag`, `vocabulary.ts::flagSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
@@ -1463,10 +1423,6 @@ A container pattern as read: the container kind, the selector of its element slo
 ### `packages/codegen/src/bindings/facts.ts::TemplateFact`
 
 An anchored `#match?` with named holes as a template: the vocabulary paths the pattern claims, the capture it tests, the regex as a template literal with each hole `${string}`, and the hole names.
-
-### `packages/codegen/src/bindings/facts.ts::ModelSlot`
-
-A slot of the node model as the bindings read it: its name and property name, whether it is required and repeated, its storage, the kinds it holds and the terminal texts it admits.
 
 ### `packages/codegen/src/bindings/facts.ts::isFixedText`
 
@@ -1813,14 +1769,6 @@ The kind this node was split from, when the bindings split it.
 
 The position in the pattern the reference sits at.
 
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::aliasStorage`
-
-The storage the node model records for the node's alias envelope.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::splitFrom`
-
-The kind the node model records this node as split from.
-
 ### `packages/codegen/src/bindings/routes.ts::aliasContentSlot`
 
 The slot an alias envelope's content lands in.
@@ -1987,93 +1935,13 @@ The namespaces a bound name leaves out: each of `vocabularyNamespaces` whose eve
 
 Whether the model node is a unit.
 
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::unit`
-
-Whether the node model entry is a unit.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::shownAs`
-
-The names the node is shown under, when they differ from its kind.
-
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::value`
 
 The value the claim states with `#set! value`: a boolean or a number.
 
-### `packages/codegen/src/bindings/facts.ts::ModelSlot::mounts`
-
-The mounts a slot carries, by name.
-
-### `packages/codegen/src/bindings/facts.ts::ModelMount`
-
-A mount a slot carries: the mount name, its call, and any nested calls.
-
-### `packages/codegen/src/bindings/facts.ts::ModelMount::mount`
-
-The mount name.
-
-### `packages/codegen/src/bindings/facts.ts::ModelMount::call`
-
-The portable call the mount makes.
-
-### `packages/codegen/src/bindings/facts.ts::ModelMount::nested`
-
-The nested calls of the mount, by name.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelValue::seat`
-
-The seat of a node-model value: the call shape its builder takes.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::defaultSubtype`
-
-The subtype the node defaults to, when it has one.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::layout`
-
-`true` when the node is a layout node.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::seated`
-
-`true` when the node is seated.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::anon`
-
-`true` when the kind catalog lists the kind as anonymous, the form a query's quoted token matches.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::separator`
-
-The separator token of the node's list, when the list has one.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::singleElementNeedsTrailing`
-
-`true` when a list node with one element still takes a trailing separator.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::trailingDelimiter`
-
-The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::spelledFields`
-
-The fields the node's form spells as one fixed word, by the kind that spells each, as the node model writes them.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelRecord::reservedWordsets`
-
-The serialized model's reserved wordsets (`SerializedNodeModel::reservedWordsets`); the bindings read the global one.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelAlias`
-
-An alias entry of node-model.json5: its identity and the kind of its storage, with no shape of its own.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelEntry`
-
-An entry of node-model.json5 as written: a node with its shape, or an alias.
-
 ### `packages/codegen/src/bindings/input.ts::resolvedModelNodes`
 
 The node model's entries with each alias answered by its storage's shape under the alias's identity; builder paths, seating and provenance are the alias's own, never inherited. Throws on an alias whose storage has no entry. A reader of node-model.json5 that reads shapes asks it.
-
-### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap::slot`
-
-The slot a container unwraps through.
 
 ### `packages/codegen/src/bindings/routes.ts::containerCaptureSlot`
 
@@ -2102,26 +1970,6 @@ The slot the capture reads, or undefined when no slot does.
 ### `packages/codegen/src/bindings/routes.ts::containerSlots`
 
 The members of a container's captures, with the envelope targets they reach. A capture whose name is a flag at some targets and data at others is refused, since one name must name one thing.
-
-### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap::slots`
-
-The container members the unwrap reads, one per capture, each with its name and slot.
-
-### `packages/codegen/src/bindings/routes.ts::ContainerDataSlot`
-
-A member of a container: its name, the model slot it reads, and whether it is a list.
-
-### `packages/codegen/src/bindings/routes.ts::ContainerDataSlot::list`
-
-Whether the member is a list.
-
-### `packages/codegen/src/bindings/routes.ts::ContainerDataSlot::name`
-
-The member's name.
-
-### `packages/codegen/src/bindings/routes.ts::ContainerDataSlot::slot`
-
-The model slot the member reads.
 
 ### `packages/codegen/src/bindings/routes.ts::GrammarRoutes::claims`
 
@@ -2199,18 +2047,6 @@ The field name `$value` under which a read entry keeps its own value, beside its
 
 The flag paths of a vocabulary: each path with its segment and flag.
 
-### `packages/codegen/src/bindings/facts.ts::ModelSlot::flattens`
-
-The slot's flattened member names, when it flattens.
-
-### `packages/codegen/src/bindings/facts.ts::ModelSlot::tuples`
-
-The slot's tuple member names, when it has tuples.
-
-### `packages/codegen/src/bindings/facts.ts::ListDelimiter`
-
-A list's delimiter: `mandatory`, `optional`, or `none`.
-
 ### `packages/codegen/src/bindings/facts.ts::ModelList`
 
 A list's facts: its trailing delimiter, its separator, and whether a single element still takes a trailing separator.
@@ -2259,17 +2095,9 @@ Whether the member's claim is tested, rather than left untested by the read.
 
 Whether the capture is tested by the container's read.
 
-### `packages/codegen/src/bindings/facts.ts::ModelSlot::chain`
-
-The wrapper chain the hoist reads the slot through, stamped from `wrapperChainOfSlot` when the node model is written: the wrappers' stored kinds (`storage`), each wrapper's one slot (`slots`), and `list` when the hoist reads the slot as a list (`chainReadsAsList`). Absent when the hoist does not hoist the slot. A capture through a list container reads this stamp to take the hoist's route (`slotNamedThroughContainer`), so the bindings and the hoisted surface agree on which slots read through which wrappers.
-
 ### `packages/codegen/src/bindings/facts.ts::ModelNode::spelledFields`
 
 The fields the kind's form spells as one fixed word, by the kind that spells each: a field that holds no slot because simplify stripped its word. A capture on one routes as a spelled member (`routes.ts::spelledFieldOf`).
-
-### `packages/codegen/src/bindings/facts.ts::ModelSlot::contextualKeywords`
-
-Per word kind the slot refers to, the keywords it relaxes that the grammar's global wordset does not reserve. `slotModelOf` takes both from the node model: the relaxed keywords on the slot's word references and the global wordset's words.
 
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
@@ -2442,3 +2270,7 @@ The fixed texts each enum slot of a token's interior admits, keyed by the holder
 ### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
 Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs, as the interpreter's do.
+
+### `packages/codegen/src/bindings/input.ts::ResolvedModelNode`
+
+A node of the record as the bindings read it: the written node, with an alias entry spread into a node that keeps its `storageNode`, so a reader finds an alias by its own kind and the node that stores it.

@@ -494,45 +494,6 @@ didn't happen.
 
 The source fingerprint it records against (`sourceFingerprint`) defaults to the one taken as it starts; `runFullRegen` passes the one it took before transpiling.
 
-### `packages/codegen/src/polymorph-variant.ts::PolymorphVariantDescriptor`
-
-```text
-/**
- * (source-homonym resolution, decision 6 outcome revision — renamed, not
- * removed.) This field is the descriptor's OWN discriminated-union tag
- * (structurally identical in role to `rule.type`), not the authorship/
- * provenance homonym decision 6 targets: its two values name which of the
- * two shapes below is present. It drives live variant dispatch —
- * `packages/tools/src/validate/common.ts`'s `inferOverrideHelperVariant` /
- * `inferPolymorphVariant` (`switch (desc.definedBy)`) and
- * `read-render-parse.ts`'s `if (desc.definedBy !== 'override') continue` —
- * and the JSON serialized into node-model.json5 is this union's wire
- * format, so there is no compile-time narrowing once round-tripped.
- * Renamed from `source` → `definedBy` (decision 7 small cleanup b) so the
- * stem no longer collides with the provenance vocabulary.
- */
-```
-
-`'enrich'` when every arm of the descriptor's kind came from enrich's
-automatic variant stamping, with no `variant()` override touching any of
-them; `'override'` otherwise. `factory-map.ts`'s `collectVariantAdoptedBranches`
-computes it by ANDing every one of the kind's `VariantChild.definedBy`
-values.
-
-```text
-/**
- * Descriptor telling validators how to stamp `$variant` on a derived
- * polymorph config when the caller didn't supply it (read-derived
- * shapes, `.from()` Loose wrappers). Serialized into node-model.json5's
- * `polymorphVariants` section; consumed by `nodeToConfig` via
- * `validate/common.ts`.
- *
- * Lives in codegen — not `@sittir/types` — because the descriptor is
- * codegen/validator-internal. Consumers of `@sittir/types` should never
- * see it.
- */
-```
-
 ### `packages/codegen/src/run-codegen.ts::CodegenOptions`
 
 ```text

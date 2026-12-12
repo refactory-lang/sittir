@@ -7052,17 +7052,6 @@ resolveHiddenSubtypes already resolve them, and a second envelope minted for
 the same display name would fight that member resolution.
 ```
 
-### `packages/codegen/src/compiler/types.ts::DisplayUnionMember`
-
-One storage under a display: the storage's name or literal text, and whether
-it is a literal. Stamped by `collectDisplayUnions`, read by the minter, the
-`display-union-mixed` guard and the serialized node model (`emitters/node-model.ts::buildNodeModel`).
-
-### `packages/codegen/src/compiler/types.ts::DisplayUnions`
-
-Display name → the storages tree-sitter shows under it (`DisplayUnionMember`),
-carried from link through normalize to the node map.
-
 ### `packages/codegen/src/compiler/link.ts::mintDisplayUnionRules`
 
 ```text

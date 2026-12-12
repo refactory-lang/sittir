@@ -33,10 +33,30 @@
 			"import": "./src/delimiter.ts",
 			"default": "./src/delimiter.ts"
 		},
+		"./effects": {
+			"types": "./src/effects.ts",
+			"import": "./src/effects.ts",
+			"default": "./src/effects.ts"
+		},
 		"./error-kind": {
 			"types": "./src/error-kind.ts",
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
+		},
+		"./node-model": {
+			"types": "./src/node-model.ts",
+			"import": "./src/node-model.ts",
+			"default": "./src/node-model.ts"
+		},
+		"./node-model-members": {
+			"types": "./src/node-model-members.ts",
+			"import": "./src/node-model-members.ts",
+			"default": "./src/node-model-members.ts"
+		},
+		"./node-model-portable": {
+			"types": "./src/node-model-portable.ts",
+			"import": "./src/node-model-portable.ts",
+			"default": "./src/node-model-portable.ts"
 		},
 		"./render-body": {
 			"types": "./src/render-body.ts",

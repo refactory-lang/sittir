@@ -718,6 +718,8 @@ The two stamps that today land after compile move into compile, so every fact th
 
 ### Task 18: One serializer
 
+**Replaced** by the model package plan, Part 2 (Tasks 8 and 9).
+
 **Replaced** by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`), where the record is the node model's declared shapes written out, with no exclusions list. Nobody executes this task; its text stays as the record of what Part 2 replaces.
 
 **Files:**
@@ -748,6 +750,8 @@ The two stamps that today land after compile move into compile, so every fact th
   ```
 
 ### Task 19: The tools read the record's facts
+
+**Replaced** by the model package plan, Part 2 (Tasks 8 and 9).
 
 **Replaced** by the model package plan's Part 2 (`plans/2026-12-11-model-package.md`, Task 9). Nobody executes this task.
 
