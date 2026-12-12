@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { RustMap } from './map.js';
-import type { SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	ScopedIdentifier,

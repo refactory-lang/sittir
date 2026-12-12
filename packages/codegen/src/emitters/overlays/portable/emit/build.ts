@@ -1601,6 +1601,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const clauseOf = (names: readonly string[]) => t.importClause(t.namedImports(...names.map((name) => t.importSpecifier.name({ name }))));
 	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clauseOf(names), source: str(source) });
+	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
 	const exported = t.exportStatementDefaultDeclaration({ content: constant('portableBuild', surface(root)) });
@@ -1612,7 +1613,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ name: 'ir', alias: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
 						typeImport(['BuildInput', 'PathInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map], input.imports.map),
-						...(live.has('SupertypeSurface') ? [typeImport(['SupertypeSurface'], input.imports.surface), typeImport(['BoundByKindId'], input.imports.types)] : []),
+						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
+						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
 						...(Object.values(input.narrowings).some((name) => live.has(name)) ? [typeImport([...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort(), input.imports.internal)] : []),
 						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'spelledValueIs'].some((name) => live.has(name))
 							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
