@@ -1,4 +1,5 @@
-import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortableContainer, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
+import { setsOn } from '@sittir/model/portable-seats';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
 import { vocabularyNamespaces } from './vocabulary-paths.ts';
 
@@ -79,9 +80,6 @@ export const builtFlags = (arm: PortableBuildArm): readonly string[] => [
 ];
 
 export const readableFlags = (arm: PortableBuildArm): readonly string[] => builtFlags(arm).filter((flag) => arm.flags[flag]?.carriesNode !== true);
-
-export const setsOn = (container: PortableContainer, kind: number): readonly string[] =>
-	container.sets === undefined || (container.sets.elements !== undefined && !container.sets.elements.includes(kind)) ? [] : container.sets.flags;
 
 export const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));
 

@@ -19,7 +19,8 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
+import { flagContainersOf } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -235,6 +236,10 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			}
 			return call(container.builder, { [container.key]: inner, ...filled });
 		}, value);
+	const seats = tableSeats(table);
+	const flagSeats = new Map<number, readonly PortableSeat[]>();
+	const flagSeatsOf = (kind: number): readonly PortableSeat[] =>
+		flagSeats.get(kind) ?? flagSeats.set(kind, flagContainersOf(seats, kind).map((within) => ({ at: [kind, ''], kinds: [kind], within }))).get(kind)!;
 	const wrapEmpty = (containers: readonly PortableContainer[]): unknown => {
 		const stop = containers.findIndex((container) => container.optional === true);
 		if (stop < 0) return wrap([], containers);
@@ -389,7 +394,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const claimed = claimsOf(structure, arms);
 			const open = arms.flatMap((arm): Picked[] => {
 				if (claimed.length > 0 && !claimed.includes(arm)) return [];
-				const seat = seats === undefined ? undefined : seatOf(arm, seats, structure);
+				const seat = seatOf(arm, seats ?? flagSeatsOf(arm.kind), structure);
 				return (seats === undefined ? arm.holders !== undefined : seat === undefined) ? [] : [{ arm, seat }];
 			});
 			const scalar = scalarOf(structure);
@@ -547,26 +552,29 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			else if (owner.config[last.key] === undefined) owner.config[last.key] = new Frame(step.builder);
 		};
 
+		const contained = (value: PortableStructure, built: unknown, containers: readonly PortableContainer[]): Placed => {
+			const fill = (container: PortableContainer): Readonly<Record<string, unknown>> =>
+				Object.fromEntries(
+					(container.slots ?? []).flatMap((owned) => {
+						const spelled = (spelledIn.get(value) ?? []).filter((at) => at.slot === owned.name);
+						const held = spelled.length === 0 ? value[owned.name] : withSpelled(value[owned.name], spelled);
+						if (held === undefined) return [];
+						if (owned.steps.length !== 1) throw new Error(`portable build: ${value.$path}'s ${owned.name} sits ${owned.steps.length} steps into ${container.builder}`);
+						if (!admits(owned, held)) refuseValue(value.$path, owned.name, held, [owned]);
+						const given = Array.isArray(held) && !takesMany(owned) ? held[0] : held;
+						if (given === undefined) return [];
+						return [[owned.steps[0]!.key, unmounted(valueOf(given, owned, value.$path), owned, value.$path)]];
+					})
+				);
+			return seated(built, containers, false, fill);
+		};
 		const element = (value: unknown, slot: PortableSlotRoute, seats: readonly PortableSeat[], depth: number): Placed => {
 			if (isStructure(value)) {
 				const built = build(value, seats);
 				if (built.holder === 'host') return { value: undefined, host: { structure: value, seats } };
-				const fill = (container: PortableContainer): Readonly<Record<string, unknown>> =>
-					Object.fromEntries(
-						(container.slots ?? []).flatMap((owned) => {
-							const spelled = (spelledIn.get(value) ?? []).filter((at) => at.slot === owned.name);
-							const held = spelled.length === 0 ? value[owned.name] : withSpelled(value[owned.name], spelled);
-							if (held === undefined) return [];
-							if (owned.steps.length !== 1) throw new Error(`portable build: ${value.$path}'s ${owned.name} sits ${owned.steps.length} steps into ${container.builder}`);
-							if (!admits(owned, held)) refuseValue(value.$path, owned.name, held, [owned]);
-							const given = Array.isArray(held) && !takesMany(owned) ? held[0] : held;
-							if (given === undefined) return [];
-							return [[owned.steps[0]!.key, unmounted(valueOf(given, owned, value.$path), owned, value.$path)]];
-						})
-					);
 				const containers = within(built.seat ?? seats[0]!).slice(depth);
 				if (built.holder === 'built' && containers.length === 0) throw new Error(`portable build: ${value.$path} builds its holder, which sits in a container this list does not wrap`);
-				return seated(built.value, built.holder === 'built' ? containers.slice(0, -1) : containers, false, fill);
+				return contained(value, built.value, built.holder === 'built' ? containers.slice(0, -1) : containers);
 			}
 			const token = typeof value === 'string' ? tokenKind(value, seats) : undefined;
 			if (token !== undefined) {
@@ -741,7 +749,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const build = (structure: PortableStructure, seats: readonly PortableSeat[] | undefined, host?: Frame): Built => {
 			const path = builtPathOf(structure);
 			const { arm, seat } = pick(structure, seats) ?? refuse(structure, path, seats);
-			const holder = arm.mounted !== undefined && seat !== undefined && seat.at[0] === arm.mounted.holder && seat.at[1] === arm.mounted.key ? (within(seat).at(-1)?.key === arm.mounted.key ? 'built' : within(seat).length === 0 ? 'host' : undefined) : undefined;
+			const holder = arm.mounted !== undefined && seats !== undefined && seat !== undefined && seat.at[0] === arm.mounted.holder && seat.at[1] === arm.mounted.key ? (within(seat).at(-1)?.key === arm.mounted.key ? 'built' : within(seat).length === 0 ? 'host' : undefined) : undefined;
 			if (holder === 'host' && host === undefined) return { value: undefined, seat, holder };
 			const top = host ?? new Frame(arm.builder);
 			const frame = arm.mounted === undefined ? top : enter(top, arm.builder!, arm.mounted, true)?.frame;
@@ -753,7 +761,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (facts.length > 0) {
 				const unheld = facts.find((fact) => seat === undefined || !ownedBy(seat).has(fact.slot));
 				if (unheld !== undefined)
-					throw new Error(`portable build: ${structure.$path}'s ${unheld.name} is spelled in its container's ${unheld.slot}, which ${seat === undefined ? 'a structure built on its own' : 'its seat'} has none of`);
+					throw new Error(`portable build: ${structure.$path}'s ${unheld.name} is spelled in its container's ${unheld.slot}, which ${seats === undefined ? 'a structure built on its own' : 'its seat'} has none of`);
 				spelledIn.set(structure, facts.map((fact) => ({ slot: fact.slot, index: structure.$at?.[fact.name]?.index, item: spelledItem(fact, structure) })));
 			}
 			const listed: (readonly [string, PortableFlagStep])[] = [];
@@ -856,6 +864,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				throw new Error(`portable build: the ${nameOf(arm.kind)} built for ${structure.$path} does not read as ${structure.$path}`);
 			return holder === 'built' ? { value, seat, holder } : { value, seat };
 		};
-		return build(root, undefined).value;
+		const built = build(root, undefined);
+		return built.seat === undefined ? built.value : contained(root, built.value, within(built.seat)).value;
 	};
 }

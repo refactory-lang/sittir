@@ -738,7 +738,39 @@ describe('the portable build of an element whose container sets a flag by its ow
 		expect(build([{ $path: 'element.thing', name: 'a' }, { $path: 'element.thing', $flags: ['marked'], name: 'b' }])).toEqual(['plainBox a', 'markedBox b', 'holder']);
 	});
 
-	it('refuses the flag on an element built where no container sets it', () => {
-		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toThrow('marked is not a flag of');
+	it('builds an element given on its own with the flag its container sets by wrapping it in that container, and one without the flag bare', () => {
+		const calls: string[] = [];
+		const builder = portableBuilder({
+			language: 'test',
+			table,
+			builders: {
+				markedBox: (input: { readonly element: { readonly name: string } }) => (calls.push(`markedBox ${input.element.name}`), { $type: 3 }),
+				thing: (input: { readonly name: string }) => ({ $type: 4, name: input.name })
+			},
+			kindName: () => undefined,
+			readsAs: () => true
+		});
+		expect(builder({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toEqual({ $type: 3 });
+		expect(builder({ $path: 'element.thing', name: 'd' } as never)).toEqual({ $type: 4, name: 'd' });
+		expect(calls).toEqual(['markedBox c']);
+	});
+
+	it('refuses a flag on an element given on its own whose container builds only inside its holder', () => {
+		const seat = table.paths['statement.held']!.arms[0]!.slots[0]!.seats[2]!;
+		const keyed: PortableBuildTable = {
+			...table,
+			paths: {
+				...table.paths,
+				'statement.held': {
+					root: true,
+					arms: [{ ...table.paths['statement.held']!.arms[0]!, slots: [{ ...table.paths['statement.held']!.arms[0]!.slots[0]!, seats: [{ ...seat, within: [{ key: 'element', sets: { kind: 3, flags: ['marked'] } }] }] }] }]
+				}
+			}
+		};
+		expect(() => portableBuilder({ language: 'test', table: keyed, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toThrow('marked is not a flag of');
+	});
+
+	it('refuses a flag on an element given on its own that no container of it sets', () => {
+		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['boxed'], name: 'c' } as never)).toThrow('boxed is not a flag of');
 	});
 });

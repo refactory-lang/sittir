@@ -114047,7 +114047,10 @@ const expression_binary_shift_right = (input: PathInput<RustMap, 'expression.bin
 	return expression_binary_shift_right$269(input);
 };
 const expression_call_macro = (input: PathInput<RustMap, 'expression.call.macro'>) => {
-	return expression_call_macro$258(input);
+	if (!(input.$flags ?? []).includes('terminated')) return expression_call_macro$258(input);
+	if ((input.$flags ?? []).includes('terminated'))
+		return b.expressionStatement.withSemi(expression_call_macro$258(withoutFlags(input, ['terminated'])));
+	throw new Error('expression.call.macro: no seat of the root sets the flags it states');
 };
 const expression_cast_conversion = (input: PathInput<RustMap, 'expression.cast.conversion'>) => {
 	return expression_cast_conversion$272(input);

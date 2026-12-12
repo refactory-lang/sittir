@@ -13,6 +13,7 @@ import type {
 	PortableSpelledFact
 } from '../../../../../../types/src/portable-build.ts';
 import type { PinnedBuilders } from './engine.ts';
+import { flagContainersOf, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../../../../bindings/portable-emit-input.ts';
 
 type B = PinnedBuilders;
@@ -517,6 +518,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (chains.size !== 1) return fail(`arm ${arm.kind} spells its facts in ${chains.size} containers`);
 		return [...chains.values()];
 	};
+	const rootChainsOf = (arm: PortableBuildArm): readonly (readonly PortableContainer[])[] =>
+		[...new Map([...factChainOf(arm), ...flagContainersOf(tableSeats, arm.kind)].map((chain) => [JSON.stringify(chain), chain])).values()];
 
 	const spelledLiteral = (value: unknown, holes: ReadonlyMap<string, Expression>, keys: readonly string[]): Expression => {
 		const hole = holes.get(keys.join('.'));
@@ -595,7 +598,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return or([...(input.slots[path]?.[name] === undefined ? [] : [binary(dot(value, name), '!==', id('undefined'))]), ...flagsOf(facts).map((flag) => flagged(value, flag))]);
 	};
 	const setFlagsOf = (within: readonly PortableContainer[], kind: number): readonly string[] =>
-		[...new Set(within.flatMap((container) => (container.sets === undefined || (container.sets.elements !== undefined && !container.sets.elements.includes(kind)) ? [] : container.sets.flags)))].sort();
+		[...new Set(within.flatMap((container) => setsOn(container, kind)))].sort();
 	const placement = (path: string, arm: PortableBuildArm, groups: readonly (readonly PortableContainer[])[], value: Primary, build: (given: Primary) => Expression, where: string): Statement[] => {
 		const names = ownedNames(path, arm);
 		const sets = groups.map((within) => setFlagsOf(within, arm.kind));
@@ -1479,7 +1482,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				tracked(identifierOf(path), () => {
 					type = pathInputType(path);
 					if (arms.some((arm) => input.narrowings[arm.kind] !== undefined)) {
-						const results = arms.map((arm) => (factChainOf(arm).length === 0 ? armReturnType(arm) : undefined));
+						const results = arms.map((arm) => (rootChainsOf(arm).length === 0 ? armReturnType(arm) : undefined));
 						if (results.every((result) => result !== undefined)) returns = union(results as TypeNode[]);
 					}
 					statements.push(...claimGuards(path, arms, value, false));
@@ -1497,7 +1500,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							generated = false;
 							break;
 						}
-						const placed = placement(path, arm, [[], ...factChainOf(arm)], value, (given) => call(id(name), given), 'the root');
+						const placed = placement(path, arm, [[], ...rootChainsOf(arm)], value, (given) => call(id(name), given), 'the root');
 						const condition = i === arms.length - 1 ? lastPickOf(path, arm, value, false) : pickOf(path, arm, value, false);
 						if (condition === undefined) {
 							statements.push(...placed);

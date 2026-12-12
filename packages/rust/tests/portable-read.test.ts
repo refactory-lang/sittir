@@ -28,12 +28,13 @@ describe('the portable read', () => {
 		['b![];', ['terminated']],
 		['c!{};', ['terminated']],
 		['foo!{a}', undefined]
-	] as const)('reads the macro call of %j with the flags %j, and builds it back as written', (source, flags) => {
+	] as const)('reads the macro call of %j with the flags %j, and builds it back as written, in a file and on its own', (source, flags) => {
 		const call = readFirst(`${source}\n`);
 		expect(call).toMatchObject({ $path: 'expression.call.macro' });
 		expect(call.$flags).toEqual(flags);
 		expect(roundTrip(`${source}\n`)).toBe(`${source}\n`);
 		expect(String(runtime.engine.render(runtime.build({ $path: 'file', statements: [call] } as never) as never))).toBe(`${source}\n`);
+		expect(String(runtime.engine.render(runtime.build(call as never) as never))).toBe(source);
 	});
 
 	it('reads a metavariable as its path with its name as the value, and builds the $ back', () => {

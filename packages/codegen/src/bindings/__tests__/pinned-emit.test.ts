@@ -1075,7 +1075,8 @@ describe('the pinned child emits a portable build module', () => {
 		const macro = (flags?: readonly string[]) => ({ $path: 'expression.call.macro', name: 'foo', ...(flags === undefined ? {} : { $flags: flags }) });
 		const invocation = { macroInvocation: { name: { identifier: 'foo' } } };
 		expect(statement.block({ $path: 'statement.block', statements: [macro(['terminated']), macro()] })).toEqual({ block: { statements: [{ expressionStatement: { expression: invocation } }, invocation] } });
-		expect(() => expression.call.macro(macro(['terminated']))).toThrow('expression.call.macro builds no flag terminated');
+		expect(expression.call.macro(macro(['terminated']))).toEqual({ expressionStatement: { expression: invocation } });
+		expect(expression.call.macro(macro())).toEqual(invocation);
 	}, 60_000);
 
 	it("picks an arm by the kinds a slot builds, sends a path the arm's kinds test excludes to another arm, and reports no unplaced arm for that path", async () => {
