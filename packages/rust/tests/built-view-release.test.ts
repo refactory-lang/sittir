@@ -29,8 +29,7 @@ const remade = {
 
 const placedName = {
 	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, _content: { $type: TSKindId.BlockCommentRegular, $text: ' kept ' } }] } },
-	parsed: false,
-	snapshots: false
+	parsed: false
 };
 
 describe('a built view its arena makes anew once its builder is collected', () => {
