@@ -89,7 +89,9 @@ const MODULES = {
 	writeFileAtomic: '../../codegen/src/util/write-file-atomic.ts',
 	vocabularyPaths: '../../codegen/src/bindings/vocabulary-paths.ts',
 	runtimeShapes: '../../codegen/src/types/runtime-shapes.ts',
-	wrapperChain: '../../codegen/src/compiler/model/wrapper-chain.ts'
+	wrapperChain: '../../codegen/src/compiler/model/wrapper-chain.ts',
+	bindingsRead: '../../codegen/src/bindings/read.ts',
+	runCodegen: '../../codegen/src/run-codegen.ts'
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -144,6 +146,8 @@ export interface CodegenSurface {
 	bind: typeof import('../../codegen/src/dsl/bind.ts');
 	runtimeShapes: typeof import('../../codegen/src/types/runtime-shapes.ts');
 	wrapperChain: typeof import('../../codegen/src/compiler/model/wrapper-chain.ts');
+	bindingsRead: typeof import('../../codegen/src/bindings/read.ts');
+	runCodegen: typeof import('../../codegen/src/run-codegen.ts');
 	nodeModel: typeof import('../../codegen/src/emitters/node-model.ts');
 	sourceParser: typeof import('../../codegen/src/transpile/source-parser.ts');
 	evaluateForDerivation: typeof import('../../codegen/src/transpile/evaluate-for-derivation.ts');
