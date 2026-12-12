@@ -86,21 +86,6 @@ describe('emitGrammarMap, rust', () => {
 		expect(elements.some((arm) => arm.includes('"literal.string.bytes'))).toBe(false);
 	});
 
-	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
-		expect(armsAt(map, 'declaration.extension', 'traitClause')).toEqual([
-			'V.Unmapped<"rust:impl_item_negative_clause">',
-			'V.Unmapped<"rust:impl_item_positive_clause">'
-		]);
-		const registry = map.slice(map.indexOf('declare module "@sittir/types/vocabulary" {'));
-		expect(registry.trimEnd().split('\n')).toEqual([
-			'declare module "@sittir/types/vocabulary" {',
-			'\tinterface UnmappedKinds {',
-			'\t\treadonly "rust:impl_item_negative_clause": T.ImplItemNegativeClause.Parsed;',
-			'\t\treadonly "rust:impl_item_positive_clause": T.ImplItemPositiveClause.Parsed;',
-			'\t}',
-			'}'
-		]);
-	});
 });
 
 describe('emitGrammarMap, python', () => {
@@ -128,7 +113,23 @@ describe('emitGrammarMap, python', () => {
 	});
 
 	it('overrides a slot the grammar never reads at a path as never', () => {
-		expect(armsAt(map, 'expression.interpolation.conversion', 'formatSpecifier')).toEqual(['never']);
+		expect(armsAt(map, 'expression.interpolation.conversion', 'formatSpec')).toEqual(['never']);
+	});
+
+	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
+		expect(armsAt(map, 'pattern.map', 'elements')).toEqual([
+			'V.Read<PythonMap, "pattern.rest.map">',
+			'V.Unmapped<"python:key_value_pattern">'
+		]);
+		const registry = map.slice(map.indexOf('declare module "@sittir/types/vocabulary" {'));
+		expect(registry.trimEnd().split('\n')).toEqual([
+			'declare module "@sittir/types/vocabulary" {',
+			'\tinterface UnmappedKinds {',
+			'\t\treadonly "python:as_pattern": T.AsPattern.Parsed;',
+			'\t\treadonly "python:key_value_pattern": T.KeyValuePattern.Parsed;',
+			'\t}',
+			'}'
+		]);
 	});
 
 	it('reads a capture by the kind its pattern pins, not by the whole slot it sits in', () => {

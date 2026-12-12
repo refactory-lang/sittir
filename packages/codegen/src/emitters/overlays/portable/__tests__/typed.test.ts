@@ -22,11 +22,11 @@ describe('emitPortableTyped', () => {
 		expect(typed.source).toContain('\t"declaration.function": ViewForm<V.Declaration.Function<RustMap>>;');
 	});
 
-	it('writes no slot the map types never: a conformance reads its trait clause as implements, and has no traitClause', () => {
-		const name = /function (ImplItemBodyAsDeclarationExtensionConformance\d*)\(n: /.exec(typed.source)?.[1];
+	it('writes no slot the map types never: a repeat array reads its element and length, and has no elements', () => {
+		const name = /function (ArrayExpressionSemiAsExpressionCollectionListRepeat\d*)\(n: /.exec(typed.source)?.[1];
 		expect(name).toBeDefined();
-		expect(typed.source).not.toContain(`${name}$traitClause`);
-		expect(typed.source).toContain(`implements: ${name}$implements`);
+		expect(typed.source).not.toContain(`${name}$elements`);
+		expect(typed.source).toContain(`element: ${name}$element, length: ${name}$length`);
 	});
 
 	it('prints each read entry as a literal whose only data field is $type, naming slot functions written once, its symbol keys last', () => {
@@ -99,7 +99,7 @@ describe('emitPortableTyped', () => {
 	});
 
 	it("reads rust's implements through the positive clause only: a negative clause says the type does not implement the trait", () => {
-		const body = /function ImplItemBodyAsDeclarationExtensionConformance\d*\$implements\([^)]*\) \{([\s\S]*?)\n\}/.exec(typed.source)?.[1];
+		const body = /function ImplItemBodyAsDeclarationExtension\d*\$implements\([^)]*\) \{([\s\S]*?)\n\}/.exec(typed.source)?.[1];
 		expect(body).toContain('TSKindId.ImplItemPositiveClause');
 		expect(body).not.toContain('TSKindId.ImplItemNegativeClause');
 	});

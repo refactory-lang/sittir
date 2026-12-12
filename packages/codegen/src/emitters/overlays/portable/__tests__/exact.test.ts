@@ -12,10 +12,12 @@ vi.mock('../typed.ts', async (importOriginal) => {
 });
 
 let exact: ExactSlots;
+let python: ExactSlots;
 
 beforeAll(async () => {
 	exact = await exactOf('rust');
-}, 120_000);
+	python = await exactOf('python');
+}, 240_000);
 
 const setIn = (slots: ExactSlots, path: string, slot: string) => {
 	const set = slots.get(path)?.get(slot);
@@ -39,13 +41,13 @@ const exactOf = async (grammar: string): Promise<ExactSlots> => {
 
 describe('exactSlotsOf', () => {
 	it('keeps the paths a slot holds uncollapsed, where the role they share would admit the whole namespace', () => {
-		expect(setAt('declaration.function', 'name').kinds).toEqual(['identifier', 'identifier.metavariable']);
+		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
 
 	it('puts an unclaimed kind in unmapped and never in raw', () => {
-		const set = setAt('declaration.extension', 'traitClause');
-		expect(set.unmapped).toContain('rust:impl_item_negative_clause');
-		expect(set.raw.map((arm) => arm.kind)).not.toContain('impl_item_negative_clause');
+		const set = setIn(python, 'pattern.map', 'elements');
+		expect(set.unmapped).toContain('python:key_value_pattern');
+		expect(set.raw.map((arm) => arm.kind)).not.toContain('key_value_pattern');
 	});
 
 	it('makes a kind with a flag no arm builds a raw arm with reason flags, in the per-kind group', () => {
@@ -79,9 +81,9 @@ describe('exactSlotsOf', () => {
 		expect(reasonsAt(carried, path, slot, kind)).toContain('preset');
 	}, 30_000);
 
-	it("narrows a slot to the kinds its claim's tests guarantee: a conformance's trait clause is the positive one, which implements reads, so the slot holds nothing", () => {
-		const set = setAt('declaration.extension.conformance', 'traitClause');
-		expect([...set.kinds, ...set.unmapped, ...set.raw.map((arm) => arm.kind)]).toEqual([]);
+	it("narrows a slot to the kinds its claim's tests guarantee: a constant's name is the identifier its claim tests, where a variable's from the same field holds patterns too", () => {
+		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.tuple');
 	});
 
 	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
