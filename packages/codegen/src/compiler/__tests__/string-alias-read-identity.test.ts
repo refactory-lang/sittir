@@ -30,7 +30,7 @@ describe('a named alias over a bare string literal whose display is a terminal r
 
 	it("reads as identifier in rust's generic_type, where `union` is aliased to the identifier rule", async () => {
 		const { nodeMap } = await compileGrammar({ package: grammarPackage('rust') });
-		const kinds = storageNodeOf(nodeMap.nodes.get('generic_type')!).slots.find((slot) => slot.name === 'type')!.values.map((value) => value.node?.kind);
+		const kinds = storageNodeOf(nodeMap.nodes.get('generic_type')!).slots.find((slot) => slot.name === 'name')!.values.map((value) => value.node?.kind);
 		expect(kinds).toContain('identifier');
 	}, 120_000);
 });

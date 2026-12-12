@@ -236,25 +236,24 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 		expect(structBody).toMatch(/pub body: ::sittir_core::SlotValue<BlockNode>,/);
 	});
 
-	it('function_item.name is FunctionItemNameNodeSlot (proper subset of _path stays heterogeneous, not collapsed)', async () => {
+	it('macro_invocation.function is MacroInvocationFunctionNodeSlot (proper subset of _path stays heterogeneous, not collapsed)', async () => {
 		const src = await getRustTemplatesRs();
-		const structBody = extractStructBody(src, 'FunctionItemNode');
-		// name field has kinds: ["identifier", "metavariable"] — both are subtypes
-		// of rust's _path supertype, but _path's full resolved subtype set has
-		// 7 members (self, identifier, metavariable, super, crate,
-		// scoped_identifier, _reserved_identifier). classifySlot only collapses
-		// a slot onto the supertype type when the slot's kind set EXACTLY
-		// equals the supertype's full subtype set — a deliberate safety rule
-		// (node-common.ts:58-67): a looser subset-collapse risked
+		const structBody = extractStructBody(src, 'MacroInvocationNode');
+		// function field has kinds: ["scoped_identifier", "identifier"] — both are
+		// subtypes of rust's _path supertype, whose full resolved subtype set is
+		// wider (self, super, crate, _reserved_identifier). classifySlot only
+		// collapses a slot onto the supertype type when the slot's kind set
+		// EXACTLY equals the supertype's full subtype set — a deliberate safety
+		// rule (node-common.ts:58-67): a looser subset-collapse risked
 		// FromNapiValue recursing through a wide/self-recursive supertype and
 		// overflowing the native stack. A proper-subset slot like this one
 		// falls to `heterogeneous` instead, emitting a per-slot enum of
 		// exactly its own kinds.
-		const nameLine = structBody.split('\n').find((l) => l.trim().startsWith('pub name:'));
-		expect(nameLine).toContain('FunctionItemNameNodeSlot');
-		expect(src).toContain('pub enum FunctionItemNameNodeSlot {');
-		expect(src).toContain('Identifier(IdentifierNode),');
-		expect(src).toContain('Metavariable(MetavariableNode),');
+		const functionLine = structBody.split('\n').find((l) => l.trim().startsWith('pub function:'));
+		expect(functionLine).toContain('MacroInvocationFunctionNodeSlot');
+		const slotEnum = /pub enum MacroInvocationFunctionNodeSlot \{([^}]*)\}/.exec(src)?.[1];
+		expect(slotEnum).toContain('QualifiedIdentifier(QualifiedIdentifierNode),');
+		expect(slotEnum).toContain('Identifier(IdentifierNode),');
 	});
 
 	it('render_const_item interpolates name directly as a required slot', async () => {
@@ -567,8 +566,8 @@ describe('the typed sink replaces the mark-based Display path', () => {
 	it('admits verbatim text only where a slot admits a pattern kind', async () => {
 		const nodeRs = await getRustTemplatesRs();
 		expect(nodeRs).toContain('use ::sittir_core::VerbatimNode;');
-		// FunctionItem.name admits identifier and metavariable, both pattern-modeled.
-		expect(nodeRs).toMatch(/pub enum FunctionItemNameNodeSlot \{[^}]*Verbatim\(VerbatimNode\),/s);
+		// MacroInvocation.function admits identifier, a pattern-modeled kind.
+		expect(nodeRs).toMatch(/pub enum MacroInvocationFunctionNodeSlot \{[^}]*Verbatim\(VerbatimNode\),/s);
 		// EnumVariant.body admits two field lists and no pattern kind.
 		expect(nodeRs).toMatch(/pub enum EnumVariantBodyNodeSlot \{(?:(?!Verbatim)[^}])*\}/s);
 	});

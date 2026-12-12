@@ -10,9 +10,9 @@ const CENSUS: Readonly<Record<string, Record<LeafSafety, number>>> = {
 	csharp: { 'guard-excludes-closer': 19, 'reserved-word': 0, 'regular-token': 7, unguarded: 0 },
 	go: { 'guard-excludes-closer': 8, 'reserved-word': 0, 'regular-token': 0, unguarded: 0 },
 	java: { 'guard-excludes-closer': 10, 'reserved-word': 0, 'regular-token': 1, unguarded: 0 },
-	python: { 'guard-excludes-closer': 2, 'reserved-word': 0, 'regular-token': 0, unguarded: 0 },
+	python: { 'guard-excludes-closer': 5, 'reserved-word': 0, 'regular-token': 0, unguarded: 0 },
 	regex: { 'guard-excludes-closer': 16, 'reserved-word': 0, 'regular-token': 0, unguarded: 0 },
-	rust: { 'guard-excludes-closer': 25, 'reserved-word': 0, 'regular-token': 1, unguarded: 0 },
+	rust: { 'guard-excludes-closer': 24, 'reserved-word': 0, 'regular-token': 1, unguarded: 0 },
 	scm: { 'guard-excludes-closer': 7, 'reserved-word': 0, 'regular-token': 1, unguarded: 0 },
 	typescript: { 'guard-excludes-closer': 9, 'reserved-word': 0, 'regular-token': 2, unguarded: 0 }
 };

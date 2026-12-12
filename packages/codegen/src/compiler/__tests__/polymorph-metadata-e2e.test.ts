@@ -31,7 +31,7 @@ describe('polymorph metadata — structural e2e', () => {
 		]);
 		const orPatternVariants = structural.get('or_pattern');
 		expect(orPatternVariants).toEqual([
-			{ kind: polymorphVisibleName('or_pattern', 'binary'), name: 'binary', definedBy: 'override' },
+			{ kind: polymorphVisibleName('or_pattern', 'list'), name: 'list', definedBy: 'override' },
 			{ kind: polymorphVisibleName('or_pattern', 'prefix'), name: 'prefix', definedBy: 'override' }
 		]);
 	}, FULL_PIPELINE_TIMEOUT);

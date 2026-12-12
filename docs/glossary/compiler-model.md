@@ -4886,9 +4886,9 @@ A closer that is a leaf rather than a literal has no closer text, so only the la
 
 | grammar | guard-excludes-closer | reserved-word | regular-token | unguarded |
 | --- | --- | --- | --- | --- |
-| python | 2 | 0 | 0 | 0 |
+| python | 5 | 0 | 0 | 0 |
 | regex | 16 | 0 | 0 | 0 |
-| rust | 25 | 0 | 1 | 0 |
+| rust | 24 | 0 | 1 | 0 |
 | scm | 7 | 0 | 1 | 0 |
 | typescript | 13 | 0 | 2 | 0 |
 

@@ -64,7 +64,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			options: ['trailingComma']
 		});
 		expect(compoundStructureRow(node('complex_pattern') as never, nodeMap, kindEntries)).toMatchObject({
-			booleans: [['_sign', 'ComplexPattern.sign']],
+			booleans: [['_negative', 'ComplexPattern.negative']],
 			kindIds: [['_operator', 'ComplexPattern.operator', ids('plus', 'dash')]]
 		});
 		expect(compoundStructureRow(node('integer_hex_plain') as never, nodeMap, kindEntries)).toEqual({
