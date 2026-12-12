@@ -108,6 +108,7 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 			if (!isMultiple(slot) && emptyDefaultOf(slot, nodeMap, kindEntries)) imports.add('orDefault');
 			if (seatedKeywordTexts(slot, nodeMap, kindEntries).length > 0) imports.add('rejectKeywordText');
 			if (slot.reservedWords !== undefined) imports.add('rejectReservedText');
+			if (foldReservedChecks(slot, nodeMap, kindEntries).length > 0) imports.add('rejectFoldedReservedText');
 			if (isMultiple(slot) && hasOptionalElements(slot)) imports.add('admitHoles');
 			if (slotAliases(slot, nodeMap).length > 0) imports.add('admitAliasContent');
 			if (splicedEnvelopeOf(slot, nodeMap) !== undefined) imports.add('admitSplicedEnvelope');
@@ -695,8 +696,45 @@ function admittedSlotInput(
 ): string {
 	const holed = isMultiple(f) && hasOptionalElements(f) ? `admitHoles(${expr}, '${typeName}.${f.propertyName}')` : expr;
 	const unspliced = splicedEnvelopeAdmission(f, holed, nodeMap, kindEntries, typeName);
-	const admitted = keywordTextRejection(f, unspliced, nodeMap, kindEntries, typeName);
+	const admitted = foldReservedRejection(f, keywordTextRejection(f, unspliced, nodeMap, kindEntries, typeName), nodeMap, kindEntries, typeName);
 	return aliasContentAdmission(f, admitted, nodeMap, kindEntries, storedSlotType(f, typeName));
+}
+
+function foldReservedRejection(f: AssembledNonterminal, expr: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], typeName: string): string {
+	if (!nodeMap.word) return expr;
+	const word = kindDiscriminantExpr(nodeMap.word, nodeMap, kindEntries);
+	return foldReservedChecks(f, nodeMap, kindEntries).reduce(
+		(checked, { kinds, accessor, wordset }) => `rejectFoldedReservedText(${checked}, '${typeName}.${f.propertyName}', [${kinds.join(', ')}], ${asciiJson(accessor)}, ${word}, ${wordset})`,
+		expr
+	);
+}
+
+function foldReservedChecks(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly { readonly kinds: readonly string[]; readonly accessor: string; readonly wordset: string }[] {
+	const reserving = { has: (member: AssembledNode): boolean => reservedBeyondFold(member, nodeMap, kindEntries).length > 0 };
+	return [...foldHoldingsOf(f.values, reserving, new Set())].flatMap(([fold, members]) => {
+		if (members === 'whole') return [];
+		const kinds = [fold, ...(fold.foldedKinds ?? [])].flatMap((kind) => (kind.kindId === undefined ? [] : [kindDiscriminantExpr(kind.kind, nodeMap, kindEntries)]));
+		const byAccessor = new Map<string, Set<string>>();
+		for (const member of members)
+			for (const [accessor, wordset] of reservedBeyondFold(member, nodeMap, kindEntries)) (byAccessor.get(accessor) ?? byAccessor.set(accessor, new Set()).get(accessor)!).add(wordset);
+		return [...byAccessor].map(([accessor, wordsets]) => {
+			if (wordsets.size > 1 || members.some((member) => !reservedBeyondFold(member, nodeMap, kindEntries).some(([held]) => held === accessor)))
+				throw new Error(`factories: '${f.name}' places ${fold.kind} as ${members.map((member) => member.kind).join(' and ')}, which reserve different words in ${accessor}`);
+			return { kinds: [...new Set(kinds)], accessor, wordset: [...wordsets][0]! };
+		});
+	});
+}
+
+function reservedBeyondFold(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly (readonly [accessor: string, wordset: string])[] {
+	const fold = member.foldedInto;
+	if (fold === undefined) return [];
+	const foldSlots = storageNodeOf(fold).slots;
+	return storageNodeOf(member).slots.flatMap((slot) => {
+		const held = foldSlots.find((other) => other.name === slot.name);
+		if (slot.reservedWords === undefined || held === undefined) return [];
+		const wordset = slotReservedConstName(slot, nodeMap, kindEntries);
+		return held.reservedWords !== undefined && slotReservedConstName(held, nodeMap, kindEntries) === wordset ? [] : [[held.propertyName, wordset] as const];
+	});
 }
 
 export function storedSlotType(f: AssembledNonterminal, typeName: string): string {

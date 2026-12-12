@@ -8626,7 +8626,7 @@ The keyword-arm texts a strict slot refuses as an identifier: the texts of `keyw
 
 ### `packages/codegen/src/emitters/factories.ts::keywordTextRejection`
 
-Wraps a slot's admitted value in `rejectKeywordText(value, '<Kind>.<propertyName>', <word kind id>, [<texts>])` when `seatedKeywordTexts` is non-empty. It runs on the stored value, so a keyword arm's text is already its kind id. Its one job is the message: an identifier spelled as one of the slot's keyword arms is rejected, naming the slot; it does not look up or build the arm.
+Wraps a slot's admitted value in `rejectKeywordText(value, '<Kind>.<propertyName>', <word kind id>, [<texts>])` when `seatedKeywordTexts` is non-empty. It runs on the stored value, so a keyword arm's text is already its kind id. The keyword check's one job is the message: an identifier spelled as one of the slot's keyword arms is rejected, naming the slot; it does not look up or build the arm. A slot with stamped `reservedWords` is further wrapped in `rejectReservedText(value, '<Kind>.<propertyName>', <word kind id>, <wordset const>)`, naming the slot's reserved-word constant (`slotReservedConstName`).
 
 ### `packages/codegen/src/emitters/factories.ts::slotStorageFromValueExpr`
 
@@ -12254,7 +12254,7 @@ Wraps a slot's stored value in `admitAliasContent` with one row per alias the sl
 
 ### `packages/codegen/src/emitters/factories.ts::admittedSlotInput`
 
-A slot input's admissions in order: a list slot with optional elements refuses an `undefined` hole (`admitHoles`), a spliced envelope is taken as its content (`splicedEnvelopeAdmission`), keyword text is refused (`keywordTextRejection`), then alias content is built into its alias (`aliasContentAdmission`). The typed admissions take the slot's stored type (`storedSlotType`). Shared by config slots, the positional value, and spread children.
+A slot input's admissions in order: a list slot with optional elements refuses an `undefined` hole (`admitHoles`), a spliced envelope is taken as its content (`splicedEnvelopeAdmission`), keyword text and the slot's reserved words are refused (`keywordTextRejection`), so are the words a placed fold member reserves beyond its fold (`foldReservedRejection`), then alias content is built into its alias (`aliasContentAdmission`). The typed admissions take the slot's stored type (`storedSlotType`). Shared by config slots, the positional value, and spread children.
 
 ### `packages/codegen/src/emitters/factories.ts::constructionFieldElementType`
 
@@ -14447,6 +14447,18 @@ The `AdmittedSlot` of one model slot: its property name and its storage key.
 ### `packages/codegen/src/emitters/factories.ts::narrowingNameOf`
 
 The name a fold member goes by in the structure table, as the holder's `folds` entry lists it and the fold's `narrowings` row keys it, and as the run-time refusal prints it (`common/src/verify-structure.ts::checkFoldPlacement`). A `merge` member is its grammar kind's name. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) has no name the user ever meets, so it is named by what it holds, from the same reads the row records (`foldReadsUnder`): `a pointer_type whose type is identifier / generic_type / qualified_type`, kinds in id order, `or absent` after an optional read. A kind id with no kind entry throws, since the read could not be named.
+
+### `packages/codegen/src/emitters/factories.ts::foldReservedRejection`
+
+Wraps a slot's admitted value in `rejectFoldedReservedText(value, '<Kind>.<propertyName>', [<kinds>], "<accessor>", <word kind id>, <wordset const>)`, once for each check `foldReservedChecks` returns. A grammar without a word kind gets the value back unchanged.
+
+### `packages/codegen/src/emitters/factories.ts::foldReservedChecks`
+
+The reserved-word checks a slot owes to the fold members it places. For each fold the slot holds through members (not `'whole'`) whose slots reserve more words than the fold's, it returns one check per slot accessor. Those members come from `foldHoldingsOf`, given `reservedBeyondFold` as the narrowing. Each check names the fold's kind, every folded kind that has a kind id, and the member's reserved-word constant. It throws when the members the slot holds reserve different words in one accessor, or one of them reserves none there, because the fold's kind id cannot tell them apart. A slot that places the fold whole owes nothing: the fold's own builder already refuses the fold's words.
+
+### `packages/codegen/src/emitters/factories.ts::reservedBeyondFold`
+
+For a folded member, the `[accessor, wordset const]` pairs of its slots that carry reserved words where the fold's slot of the same name carries none or a different set (compared by `slotReservedConstName`). A kind that folds into nothing gets an empty list.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

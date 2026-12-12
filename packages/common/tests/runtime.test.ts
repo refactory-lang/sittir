@@ -12,6 +12,7 @@ import {
 	delegate,
 	listStorage,
 	rejectBareText,
+	rejectFoldedReservedText,
 	rejectKeywordText
 } from '../src/utils.ts';
 
@@ -52,6 +53,17 @@ describe('grammar-free runtime helpers', () => {
 		expect(rejectKeywordText({ $type: 7, $text: 'x' }, 'f', 7, ['fn'])).toEqual({ $type: 7, $text: 'x' });
 		expect(() => rejectKeywordText({ $type: 7, $text: 'fn' }, 'f', 7, ['fn'])).toThrow("f: 'fn' is this slot's keyword");
 		expect(rejectKeywordText({ $type: 8, $text: 'fn' }, 'f', 7, ['fn'])).toEqual({ $type: 8, $text: 'fn' });
+	});
+
+	it('rejectFoldedReservedText refuses a fold node whose slot reads a word the holder reserves', () => {
+		const reserved = new Set(['or']);
+		const ok = { $type: 3, left: { $type: 7, $text: 'x' } };
+		expect(rejectFoldedReservedText(ok, 'f', [3, 19], 'left', 7, reserved)).toBe(ok);
+		expect(() => rejectFoldedReservedText({ $type: 3, left: { $type: 7, $text: 'or' } }, 'f', [3, 19], 'left', 7, reserved)).toThrow("f: 'or' is a reserved word");
+		expect(() => rejectFoldedReservedText({ $type: 19, left: () => ({ $type: 7, $text: 'or' }) }, 'f', [3, 19], 'left', 7, reserved)).toThrow("f: 'or' is a reserved word");
+		expect(() => rejectFoldedReservedText([ok, { $type: 3, left: { $type: 7, $text: 'or' } }], 'f', [3, 19], 'left', 7, reserved)).toThrow("f: 'or' is a reserved word");
+		const outside = { $type: 4, left: { $type: 7, $text: 'or' } };
+		expect(rejectFoldedReservedText(outside, 'f', [3, 19], 'left', 7, reserved)).toBe(outside);
 	});
 
 	it('admitAliasContent builds the alias whose storage holds the id', () => {

@@ -59,6 +59,15 @@ export function rejectReservedText<T>(value: T, where: string, word: number, res
 	return value;
 }
 
+export function rejectFoldedReservedText<T>(value: T, where: string, fold: readonly number[], accessor: string, word: number, reserved: ReadonlySet<string>): T {
+	for (const item of Array.isArray(value) ? value : [value]) {
+		if (!isRecord(item) || typeof item.$type !== 'number' || !fold.includes(item.$type)) continue;
+		const read = item[accessor];
+		rejectReservedText(typeof read === 'function' ? (read as () => unknown).call(item) : read, where, word, reserved);
+	}
+	return value;
+}
+
 export type AliasBuilder = readonly [storage: readonly number[], build: (content: unknown) => unknown];
 
 export function admitAliasContent<T = unknown>(value: unknown, aliases: readonly AliasBuilder[]): T {
