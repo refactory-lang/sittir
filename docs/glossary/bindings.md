@@ -631,7 +631,20 @@ A lead as its edits entry, `{ ".": lead(item, field, …admits) }`: the set that
 
 ### `packages/codegen/src/bindings/module.ts::editEntries`
 
-The generated layer's `edits` object: each kind's patch sets (`patchSet`), then one set per lead on it (`leadSet`), then one set of the splits each owner kind holds, a single set bare and several as an array. A split set maps each site's path to its edit. A copy is named for its source and its owner, not for the route that reaches it, so two routes may pass through one copy with the same steps and edit after it. The edit inside that copy is printed once, on the first route, and a later route is printed only as far as the copy, with an edit that leaves it unchanged (`($, member) => member`). Walking that route still copies and repoints each holder on the way to the copy, and the copy already carries the edit, so no route applies the edit to a site an earlier route has already replaced. Kinds follow the derived patches' order, and a kind with only leads or splits follows them; `{}` when there is nothing to edit.
+The generated layer's `edits` object. A kind's sets apply in order, each at paths written against the upstream rule, and they print in this order:
+1. its relax set (`relaxSets`);
+2. its patch sets (`patchSet`);
+3. the merge it leads (`mergeSet`);
+4. one set per lead on it (`leadSet`);
+5. one set of the splits it owns.
+
+A single set is printed bare and several as an array.
+
+The relax goes first because it only appends arms to a choice, so no later set's path moves under it. A patch that renames the field a relaxed slot sits in would instead leave a relax after it with a path that no longer resolves.
+
+A split set maps each site's path to its edit. A copy is named for its source and its owner, not for the route that reaches it, so two routes may pass through one copy with the same steps and edit after it. The edit inside that copy is printed once, on the first route. A later route is printed only as far as the copy, with an edit that leaves it unchanged (`($, member) => member`). Walking that route still copies and repoints each holder on the way to the copy, and the copy already carries the edit, so no route applies the edit to a site an earlier route has already replaced.
+
+Kinds follow the derived patches' order, then the kinds with only merges, leads, splits or a relax, in that order. The result is `{}` when there is nothing to edit.
 
 ### `packages/codegen/src/bindings/module.ts::renamesData`
 

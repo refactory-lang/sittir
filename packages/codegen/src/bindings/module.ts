@@ -114,7 +114,7 @@ function editEntries(bindings: GrammarBindings): string {
 	for (const l of bindings.leads) sets.set(l.list, [...(sets.get(l.list) ?? []), leadSet(l)]);
 	for (const owner of new Set(bindings.splits.map((s) => s.owner)))
 		sets.set(owner, [...(sets.get(owner) ?? []), splitSet(bindings.splits.filter((s) => s.owner === owner))]);
-	for (const [kind, set] of relaxSets(bindings.splits)) sets.set(kind, [...(sets.get(kind) ?? []), set]);
+	for (const [kind, set] of relaxSets(bindings.splits)) sets.set(kind, [set, ...(sets.get(kind) ?? [])]);
 	if (sets.size === 0) return '{}';
 	const lines = [...sets].map(([kind, entries]) => `\t\t\t${kind}: ${entries.length === 1 ? entries[0]! : `[${entries.join(', ')}]`}`);
 	return `{\n${lines.join(',\n')}\n\t\t}`;

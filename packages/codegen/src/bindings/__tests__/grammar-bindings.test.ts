@@ -1120,6 +1120,40 @@ describe('the printed layer', () => {
 		expect(raw.bindingEffects).toContainEqual({ kind: 'alias', from: 'meth', to: 'method_declaration', scope: 'cls' });
 	}, 60_000);
 
+	it('relaxes a slot before it renames the field that slot sits in', async () => {
+		const pkg = mkdtempSync(join(dir, 'pkg-'));
+		const relaxBase = join(dir, 'relax.mjs');
+		writeFileSync(
+			relaxBase,
+			`export default grammar({
+	name: 'bindtest',
+	word: $ => $.identifier,
+	rules: {
+		source_file: $ => repeat(choice($.cls, $.oap)),
+		cls: $ => seq('class', $.meth),
+		meth: $ => seq('def', field('name', $.identifier)),
+		oap: $ => seq(field('left', choice($.identifier, $.num)), '=', $.identifier),
+		num: _ => /[0-9]+/,
+		identifier: _ => /[a-z_]+/
+	}
+});
+`
+		);
+		writeSittirGrammarPackage(pkg, relaxBase, 'bindtest');
+		const literal = { field: 'name', leaf: 'identifier', texts: ['init'], absent: [], relax: [{ kind: 'oap', path: '0/left:', display: 'identifier' }] };
+		const splits: Split[] = [{ owner: 'cls', path: [{ field: null, kind: 'meth', as: null }], as: 'constructor_declaration', literal }];
+		const patches: GrammarBindings['patches'] = new Map([['oap', [[{ path: '0', edit: { field: 'name' } }]]]]);
+		const printed = printBindingsModule({ patches, renames: {}, merges: [], leads: [], splits }, 'h');
+		writeFileSync(
+			join(pkg, BINDINGS_MODULE),
+			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
+		);
+		const raw = await evaluate(layerPath({ dir: pkg }, 'top'), NO_FILE_TYPES);
+		const [held] = (raw.rules.oap as unknown as { readonly members: readonly unknown[] }).members;
+		expect(held).toMatchObject({ type: 'FIELD', name: 'name' });
+		expect(JSON.stringify(held)).toContain('"value":"init"');
+	}, 60_000);
+
 	it('edits a copy two routes reach once, and points both routes at it in the grammar tree-sitter generates', () => {
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
 		const routesBase = join(dir, 'routes.mjs');
