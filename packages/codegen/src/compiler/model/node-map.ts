@@ -2095,7 +2095,8 @@ export function isFixedTextLeaf(node: AssembledNode): boolean {
 }
 
 export function layoutNodeOf(node: AssembledNode): StorageNode {
-	return storageNodeOf(surfaceNodeOf(node));
+	const next = storageNodeOf(surfaceNodeOf(node));
+	return next === node ? next : layoutNodeOf(next);
 }
 
 export function isBuilderTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation;

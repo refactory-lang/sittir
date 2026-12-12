@@ -2,7 +2,7 @@ import { flatOrderParses, flatSlotOrder, slotNameInBody, type ChoicePartition, t
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
-import { isBuilderTextLeaf, ownedSlotsOf, seamNeedsSpace, slotWrittenAt, wordCharPredicate } from '../compiler/model/node-map.ts';
+import { isBuilderTextLeaf, layoutNodeOf, ownedSlotsOf, seamNeedsSpace, slotWrittenAt, wordCharPredicate } from '../compiler/model/node-map.ts';
 import { isNonterminalRuleType, collectFixedLiteral, ruleListParts } from '../dsl/rule-patterns.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import {
@@ -66,6 +66,11 @@ export interface EmittedTemplates {
 	bodies: Map<string, Body>;
 	seamCensus: SeamCensusSummary;
 	droppedTokens: readonly DroppedTokens[];
+}
+
+export function renderBodyOf(bodies: ReadonlyMap<string, Body>, nodeMap: Pick<NodeMap, 'nodes'>, kind: string): Body | undefined {
+	const node = nodeMap.nodes.get(kind);
+	return bodies.get(node === undefined ? kind : layoutNodeOf(node).kind);
 }
 
 export interface SeamBoundaryRecord {

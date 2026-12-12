@@ -9237,7 +9237,7 @@ Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf`
 
 ### `packages/codegen/src/emitters/test.ts::rendersText`
 
-True when a kind's render writes non-whitespace text for the arguments the dummy machinery samples. A layout member (`layoutSymbolsOf`) writes none: its text is whitespace, and at a node's edge the engine writes it as a gap. Any other kind with no body is a leaf and writes its text; a body that `writesText` writes it directly; a supertype writes text when every subtype does; any other kind writes text when some slot of `minimalSlots` referenced in its body holds only values that write text. A cycle reads as `false`.
+True when a kind's render writes non-whitespace text for the arguments the dummy machinery samples. A layout member (`layoutSymbolsOf`) writes none: its text is whitespace, and at a node's edge the engine writes it as a gap. A kind is read through its layout node, its slots and its body (`templates.ts::renderBodyOf`) alike, so a kind under a fold answers as the fold. Any other kind with no body is a leaf and writes its text; a body that `writesText` writes it directly; a supertype writes text when every subtype does; any other kind writes text when some slot of `minimalSlots` referenced in its body holds only values that write text. A cycle reads as `false`.
 
 ### `packages/codegen/src/emitters/test.ts::factoryCallArgs`
 
@@ -12434,6 +12434,10 @@ The `if` a body ends in, when it has a single arm and no fallback. `withinTraili
 ### `packages/codegen/src/emitters/templates.ts::tailUnlessSeamed`
 
 What to write after a body so a boundary holds exactly one of a token seam or `tail`: nothing where a token seam ends the body, `tail` where none does. Every trailing gate is read the same way, as its arm's answer when present and the answer for the body before it when absent, so an earlier gate's seam still counts when a later gate is absent. Equal answers need no test; different ones become an `if` on that gate, whose arm is empty when the gate's own seam already holds the boundary.
+
+### `packages/codegen/src/emitters/templates.ts::renderBodyOf`
+
+The render body a kind renders by: the body of its layout node (`node-map.ts::layoutNodeOf`), since only a node that owns its layout gets a body, keyed by its own kind. A folded kind, and an alias whose storage is under a fold, render by the fold's body; a kind the node map doesn't hold is looked up by its name. Every lookup of a render body by kind name goes through it.
 
 ### `packages/codegen/src/emitters/factories.ts::patternMismatchThrow`
 

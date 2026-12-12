@@ -1094,10 +1094,12 @@ describe('the pinned child emits a portable build module', () => {
 		);
 	}, 60_000);
 
-	it('leaves out an arm whose forms build one slot through different routes', async () => {
+	it('builds an arm whose forms seat one slot apart through the form its value seats in, each by its own route', async () => {
 		const { text, diagnostics } = await formsOf([body, { ...body, seats: [{ at: [1, 'body'], kinds: [5] }] }], [[0], [1]]);
-		expect(diagnostics.map(({ code, path, message }) => [code, path, message])).toEqual([['portable-emit-unfit-slot', 'declaration.function', 'arm 1 builds body through more than one form']]);
-		expect(text).not.toContain('declaration_function$1');
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("[7].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body(input.body) });");
+		expect(text).toContain("[5].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body$1(input.body) });");
+		expect(text).toContain('if (seated(value, [5])) return value;');
 	}, 60_000);
 
 	const imported = async (module: string): Promise<Record<string, unknown>> => {

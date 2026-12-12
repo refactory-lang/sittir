@@ -32,6 +32,7 @@ import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
+import { renderBodyOf } from '../../templates.ts';
 import type { Body } from '@sittir/model/render-body';
 import { nodeSlotShapeOf } from '../../render-module.ts';
 import type { SlotModel, TemplateFact } from '../../../bindings/facts.ts';
@@ -1212,7 +1213,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			});
 		const spelledFact = (name: string): PortableSpelledFact => {
 			const group = spelledHere.filter(({ fact }) => fact.name === name);
-			return portableSpelledFactOf(group[0]!.fact, group.map(({ entry }) => entry), model, routes, bodies);
+			return portableSpelledFactOf(group[0]!.fact, group.map(({ entry }) => entry), model, routes, (spelled) => renderBodyOf(bodies, nodeMap, spelled));
 		};
 		const spelledFacts = [
 			...new Set(spelledHere.flatMap(({ fact }) => (fact.path === entry.vocab || (fact.flag !== undefined && flagsOf(entry.vocab).includes(fact.flag)) ? [fact.name] : [])))

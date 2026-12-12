@@ -591,7 +591,11 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
     let displays = attrs.displays.iter().chain(&attrs.shown_as);
     let admits = match (&attrs.stamp, attrs.display) {
         (Some(stamp), true) => quote!(display == #kind && #stamp(grammar, display) == #kind),
-        (Some(stamp), false) => quote!(#stamp(grammar, display) == #kind),
+        (Some(stamp), false) if attrs.displays.is_empty() && attrs.shown_as.is_empty() => quote!(#stamp(grammar, display) == #kind),
+        (Some(stamp), false) => quote!({
+            let __stamped = #stamp(grammar, display);
+            __stamped == #kind || __DISPLAYS.contains(&__stamped)
+        }),
         (None, true) => quote!(display == #kind),
         (None, false) => quote!(grammar == #kind),
     };
@@ -1387,6 +1391,29 @@ mod tests {
             &out,
             "if !<Self as __rt::ReadNode>::admits(::sittir_core::read::grammar_id(&__node), __rt::display_id(&__node)) {
                 return ::core::result::Result::Err(__rt::ReadError::Unadmitted { kind: ::sittir_core::read::grammar_id(&__node), index: __rt::index_of(cursor) });
+            }"
+        ));
+    }
+
+    #[test]
+    fn a_stamped_struct_admits_a_node_that_stamps_as_one_of_its_displays() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::REST_PATTERN, stamp = kind::decided_kind, displays = [kind::_REST_EXPRESSION])]
+            pub struct RestPatternNode {
+                #[wire(key = "$type")]
+                pub kind: KindId,
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+            }
+        });
+        assert!(has(
+            &out,
+            "fn admits(grammar: __Kind, display: __Kind) -> bool {
+                {
+                    let __stamped = kind::decided_kind(grammar, display);
+                    __stamped == kind::REST_PATTERN || __DISPLAYS.contains(&__stamped)
+                }
             }"
         ));
     }

@@ -845,9 +845,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return scalarCases(slot, value, admitted, taken, { bigint: () => refused('bigint'), number: () => [refused(ternary(call(dot(id('Number'), 'isSafeInteger'), value), str('integer'), str('float')))] }, () => raise(str(`portable build: ${owner}.${slot.name} builds no boolean`)), at);
 	};
 
+	const slotFunctionStem = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute): string => {
+		const keyOf = (route: PortableSlotRoute): string => JSON.stringify([route.steps, route.seats]);
+		const apart = [...new Set(arm.slots.filter((route) => route.name === slot.name && buildsOnlyItem(route) === buildsOnlyItem(slot)).map(keyOf))];
+		const at = apart.indexOf(keyOf(slot));
+		return `${armFunctionName(owner, arm)}_${slot.name}${at > 0 ? `$${at}` : ''}`;
+	};
+
 	const slotFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, seats = slot.seats): string => {
-		const name = `${armFunctionName(owner, arm)}_${slot.name}${skip === 0 ? '' : '$item'}`;
-		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, { ...slot, seats }, skip, slot.seats)));
+		const name = `${slotFunctionStem(owner, arm, slot)}${skip === 0 ? '' : '$item'}`;
+		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, { ...slot, seats }, skip, arm.slots.filter((route) => route.name === slot.name).flatMap((route) => route.seats))));
 	};
 
 	const exactSlotOf = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute) => {
@@ -956,7 +963,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const onlyItemName = (route: PortableSlotRoute): string => `${route.name}$only`;
 
 	const onlyItemFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute): string => {
-		const name = `${armFunctionName(owner, arm)}_${slot.name}$only`;
+		const name = `${slotFunctionStem(owner, arm, slot)}$only`;
 		return uses(slotFunctions.has(name) ? name : tracked(name, () => onlyItemFunctionOf(name, owner, arm, slot)));
 	};
 
@@ -994,7 +1001,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const kindFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute): string => {
-		const name = `${armFunctionName(owner, arm)}_${slot.name}$kind`;
+		const name = `${slotFunctionStem(owner, arm, slot)}$kind`;
 		if (slotFunctions.has(name)) return uses(name);
 		const known = failed.get(name);
 		if (known !== undefined) throw known;

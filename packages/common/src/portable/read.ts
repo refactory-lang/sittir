@@ -385,13 +385,17 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 		const structure: Record<string, unknown> = { $path: path, ...(flags.length === 0 ? {} : { $flags: flags }), ...(placed.length === 0 ? {} : { $at: at }), ...(scalar === undefined ? {} : { $value: scalar.value }) };
 		type Chosen = { readonly value: unknown; readonly route: PortableSlotRoute; readonly fitted: boolean; readonly stated: number; readonly extra?: string };
 		const candidates = new Map<string, Chosen[]>();
-		for (const arm of readArms)
+		const collect = (arm: PortableBuildArm): void => {
 			for (const route of readRoutesOf(arm)) {
 				const found = routeValue(node, route);
 				if (found === undefined || found.value === null) continue;
 				const list = candidates.get(route.name) ?? candidates.set(route.name, []).get(route.name)!;
 				list.push({ value: found.value, route, fitted: found.fitted, stated: list.length, ...(found.extra === undefined ? {} : { extra: found.extra }) });
 			}
+		};
+		for (const arm of readArms) collect(arm);
+		if ([...candidates.values()].some((list) => !list.some(({ fitted }) => fitted)))
+			for (const arm of table.paths[path]?.arms ?? []) if (table.folds?.[kind]?.includes(arm.kind) === true && !readArms.includes(arm)) collect(arm);
 		for (const list of candidates.values()) list.sort((a, b) => Number(b.fitted) - Number(a.fitted) || (a.fitted ? b.route.steps.length - a.route.steps.length : 0));
 		const met = (slot: PortableSlotRoute, names: ReadonlySet<string>): boolean => (slot.requires ?? []).every((group) => group.some((name) => names.has(name)));
 		let chosen = new Map<string, Chosen>();

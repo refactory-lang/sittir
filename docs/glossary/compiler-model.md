@@ -5444,7 +5444,7 @@ The node a kind is built and typed as on the surface: the fold a kind is under (
 
 ### `packages/codegen/src/compiler/model/node-map.ts::layoutNodeOf`
 
-The node whose rule lays a kind out: an alias's storage (`storageNodeOf`), the fold a folded kind is under (`surfaceNodeOf`), else the kind itself. A kind owns its layout when this is the kind: the render module emits its typed render function, struct and token tables, render rules give it kind edges, and site preferences address it. A folded kind and an alias render through the node it returns.
+The node whose rule lays a kind out: an alias's storage (`storageNodeOf`), the fold a folded kind is under (`surfaceNodeOf`), else the kind itself, followed until it settles, so an alias whose storage is under a fold lays out as the fold. A kind owns its layout when this is the kind: the render module emits its typed render function, struct and token tables, render rules give it kind edges, and site preferences address it. A folded kind and an alias render through the node it returns.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 

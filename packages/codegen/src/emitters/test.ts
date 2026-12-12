@@ -8,7 +8,8 @@ import { guaranteesOne } from '../types/rule.ts';
 import { isSeamChoice } from '../compiler/model/render-rules.ts';
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
-import { isBuilderTextLeaf, slotWrittenAt, type OwnedSlotsCtx } from '../compiler/model/node-map.ts';
+import { isBuilderTextLeaf, layoutNodeOf, slotWrittenAt, type OwnedSlotsCtx } from '../compiler/model/node-map.ts';
+import { renderBodyOf } from './templates.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
 import {
 	AbstractAssembledCompound,
@@ -59,12 +60,12 @@ function rendersText(
 	if (seen.has(kind) || layout.has(kind)) return false;
 	const within = new Set([...seen, kind]);
 	const node = nodeMap.nodes.get(kind);
-	const storage = node === undefined ? undefined : storageNodeOf(node);
+	const storage = node === undefined ? undefined : layoutNodeOf(node);
 	if (storage instanceof AssembledSupertype) {
 		const members = storage.subtypes.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
 		return members.length > 0 && members.every((member) => rendersText(member, nodeMap, bodies, layout, within));
 	}
-	const body = bodies.get(kind);
+	const body = renderBodyOf(bodies, nodeMap, kind);
 	if (body === undefined) return true;
 	if (writesText(body)) return true;
 	if (!(storage instanceof AbstractAssembledCompound)) return false;
