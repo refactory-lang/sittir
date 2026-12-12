@@ -397,6 +397,16 @@ impl ListCell {
         Ok(self.run_words(arena, 1)?.iter().map(|&word| CellWord(word)))
     }
 
+    /// The cell of item `item`, one word read from the run in `arena`; none
+    /// past the list's end.
+    ///
+    /// # Errors
+    ///
+    /// What reading the run refuses.
+    pub fn cell(self, arena: &dyn ArenaRead, item: u32) -> Result<Option<CellWord>, ArenaError> {
+        Ok(self.run_words(arena, 1)?.get(item as usize).map(|&word| CellWord(word)))
+    }
+
     /// Each item's `item_width` words, read from the run in `arena`.
     ///
     /// # Errors
@@ -750,6 +760,22 @@ mod tests {
         let list = ListCell::of_word(CellWord(fixture_number(entry, "word")), &image).expect("a list");
         let read: Vec<Cell> = list.cells(&image).expect("its run").map(|item| Cell::decode(item, &image).expect("an item")).collect();
         assert_eq!(read, [named("a slice leaf in a list"), named("a missing leaf: a zero-length slice at its position")]);
+    }
+
+    #[test]
+    fn a_list_reads_each_item_s_cell_by_its_index_as_its_run_holds_it() {
+        let (fixture, image) = fixture_arena();
+        for entry in fixture_entries(&fixture, "lists") {
+            let list = ListCell::of_word(CellWord(fixture_number(entry, "word")), &image).expect("a list");
+            let run: Vec<CellWord> = list.cells(&image).expect("its run").collect();
+            for (item, &cell) in (0..list.len).zip(&run) {
+                assert_eq!(list.cell(&image, item), Ok(Some(cell)));
+            }
+            assert_eq!(run.len(), list.len as usize);
+            assert_eq!(list.cell(&image, list.len), Ok(None), "an item past the list's end");
+        }
+        assert_eq!(ListCell::EMPTY.cell(&Arena::new(), 0), Ok(None));
+        assert!(ListCell { run: Address(1), len: 1_000 }.cell(&Arena::new(), 0).is_err(), "a run the arena never wrote");
     }
 
     #[test]

@@ -795,8 +795,8 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> crate::view::Sl
     fn item(&self, index: usize) -> Option<Self::Item> {
         let item = u32::try_from(index).ok().filter(|&item| item < self.list.len)?;
         let site = Site { holder: self.holder, word: self.shape.word, item: ItemIndex(item) };
-        Some(match self.list.cells(self.ctx.arena) {
-            Ok(mut items) => RecordSlot::of_cell(self.ctx, site, self.shape.key, self.ctx.item_cell(items.nth(index)?, self.record, self.shape, item)),
+        Some(match self.list.cell(self.ctx.arena, item) {
+            Ok(cell) => RecordSlot::of_cell(self.ctx, site, self.shape.key, self.ctx.item_cell(cell?, self.record, self.shape, item)),
             Err(refused) => RecordSlot { ctx: self.ctx, site, key: self.shape.key, cell: SlotCell::Refused(refused) },
         })
     }
@@ -1007,6 +1007,21 @@ mod tests {
         }
         assert_eq!((0..items.count()).filter_map(|index| items.item(index)).count(), len as usize);
         assert!(items.item(len as usize).is_none());
+    }
+
+    #[test]
+    fn a_list_hands_out_all_its_items_in_time_linear_in_its_length() {
+        crate::arena::growth::assert_linear("handing out every item of a list", |len| {
+            let mut fixture = Fixture::new();
+            let text = fixture.text("x");
+            let list = fixture.arena.run(&vec![text; len as usize]);
+            let items = RecordItems::<TriviaText, Word<'_>>::of_shape(fixture.ctx(), Place::record(Address(1)).into(), Address(1), &holding(list), LIST).expect("a list");
+            let start = std::time::Instant::now();
+            let handed = (0..items.count()).filter_map(|index| items.item(index)).count();
+            let took = start.elapsed();
+            assert_eq!(handed, len as usize);
+            took
+        });
     }
 
     #[test]

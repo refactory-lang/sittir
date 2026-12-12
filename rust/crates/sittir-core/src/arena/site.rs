@@ -51,7 +51,7 @@ fn cell_word_in(arena: &dyn ArenaRead, shape: RecordShape, words: &[u32], site: 
     let cell: CellShape = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("cell site word", site.word))?;
     let held = CellWord(*words.get(cell.word as usize).ok_or(malformed("cell word", cell.word))?);
     if cell.run {
-        return Ok(ListCell::of_word(held, arena)?.cells(arena)?.nth(site.item as usize));
+        return ListCell::of_word(held, arena)?.cell(arena, site.item);
     }
     if site.item != 0 {
         return Err(malformed("cell site item", site.item));
@@ -343,6 +343,21 @@ mod tests {
         assert_eq!(unit_at(3, 2), Ok(false));
         assert_eq!(unit_at(3, 3), Ok(false), "an item past the list's end holds no child");
         assert!(unit_at(5, 0).is_err(), "no cell of the record is at word 5");
+    }
+
+    #[test]
+    fn every_item_of_a_list_is_asked_for_its_unit_in_time_linear_in_its_length() {
+        crate::arena::growth::assert_linear("asking every item of a list for its unit", |len| {
+            let mut image = BuiltImage::new();
+            let unit = crate::arena::built_image::unit_cell(KindId(7));
+            let items = image.run(&vec![unit; len as usize]);
+            let holder = image.record(LISTED, 4, &[(2, unit), (3, items)]);
+            let start = std::time::Instant::now();
+            let units = (0..len).filter(|&item| holds_unit(&image, holder, listed, CellSite { word: 3, item }) == Ok(true)).count();
+            let took = start.elapsed();
+            assert_eq!(units, len as usize);
+            took
+        });
     }
 
     /// A record whose run holds six rows, each describing an item of the

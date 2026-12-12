@@ -21,6 +21,8 @@ pub mod count;
 #[cfg(test)]
 mod built_image;
 mod built_write;
+#[cfg(test)]
+mod growth;
 pub mod cell;
 pub mod hydrate;
 pub mod memory;
