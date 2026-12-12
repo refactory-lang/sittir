@@ -67,6 +67,7 @@ export function grammarPackageFiles(v: GrammarTemplateVars): TemplateFile[] {
 					'@sittir/common': 'workspace:*'
 				},
 				devDependencies: {
+					'@sittir/model': 'workspace:*',
 					'@types/node': '^25.6.0',
 					[v.upstreamDependency]: v.upstreamRange
 				},

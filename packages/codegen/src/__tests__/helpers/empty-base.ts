@@ -1,4 +1,4 @@
-import type { GrammarJson } from '../../grammar-shapes/grammar-json.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
 
 export const emptyBase: GrammarJson = { name: 'empty', rules: {} };
 

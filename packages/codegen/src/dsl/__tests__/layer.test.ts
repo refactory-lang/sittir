@@ -19,7 +19,7 @@ import { canonical } from '../../transpile/evaluate-for-derivation.ts';
 import { runTreeSitterCliCapturing, treeSitterCliVersion } from '../../transpile/tree-sitter-cli.ts';
 import { alias, field, match, narrow, preference, rename } from '../dsl-authoring.ts';
 import type { GrammarResult } from '../enrich.ts';
-import type { SymbolRule } from '../../grammar-shapes/grammar-json.ts';
+import type { SymbolRule } from '@sittir/model/grammar-json';
 import { layerOptions, pendingBase } from '../layer.ts';
 import { layerRecordOf } from '../layer-record.ts';
 import { predictedIdTablesOf } from '../symbol-table.ts';

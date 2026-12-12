@@ -3,7 +3,7 @@ import { SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-c
 import type { Rule } from '../../types/rule.ts';
 import { ENRICH_RULE_ORIGINS_KEY } from '../enrich.ts';
 import type { EnrichRuleOrigin } from '../enrich-ctx.ts';
-import type { GrammarJson } from '../../grammar-shapes/grammar-json.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
 import { wire, withWireContext, wireRenameLift } from '../wire/wire.ts';
 import { enterWired, installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 

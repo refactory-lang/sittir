@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { GrammarRule } from '../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import { tokenBodyKey, tokenBodyOwners } from '../rule-transforms.ts';
 
 describe('token rules grouped by the body tree-sitter extracts once', () => {

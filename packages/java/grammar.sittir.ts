@@ -1,8 +1,8 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { ReplacingFn } from '../codegen/src/dsl/transform/transform.ts';
-import type { ChoiceRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import type { ReplacingFn } from '@sittir/model/transform';
+import type { ChoiceRule } from '@sittir/model/grammar-json';
 import { alias, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
