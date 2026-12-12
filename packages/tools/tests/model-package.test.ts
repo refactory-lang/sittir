@@ -88,27 +88,25 @@ function reExportsOfModel(file: string): string[] {
 	return found;
 }
 
-const RULE_MODEL = ['rule', 'rule-types'];
+const RULE_MODEL = ['rule', 'rule-types', 'spacing', 'rule-annotations-brand'];
+
+const GRAMMAR_ENTRIES = ['grammar.sittir.ts', 'grammar.bindings.ts'];
 
 const namesRuleModel = (from: string, specifier: string): boolean =>
 	RULE_MODEL.some((name) => specifier === `${MODEL}/${name}` || (specifier.startsWith('.') && resolve(dirname(from), specifier) === join(PACKAGES, 'codegen', 'src', 'types', `${name}.ts`)));
 
 function ruleModelImportsOfGrammar(pkgDir: string): string[] {
-	const entry = join(pkgDir, 'grammar.sittir.ts');
 	const seen = new Set<string>();
 	const found: string[] = [];
 	const visit = (file: string): void => {
 		if (seen.has(file) || !existsSync(file)) return;
 		seen.add(file);
-		for (const statement of parse(file).statements) {
-			if (!ts.isImportDeclaration(statement) && !ts.isExportDeclaration(statement)) continue;
-			const specifier = specifierOf(statement);
-			if (specifier === undefined) continue;
+		for (const specifier of moduleSpecifiersOf(readFileSync(file, 'utf8'))) {
 			if (namesRuleModel(file, specifier)) found.push(`${relative(REPO, file)}: ${specifier}`);
 			else if (specifier.startsWith('.') && resolve(dirname(file), specifier).startsWith(pkgDir)) visit(resolve(dirname(file), specifier));
 		}
 	};
-	visit(entry);
+	for (const entry of GRAMMAR_ENTRIES) visit(join(pkgDir, entry));
 	return found;
 }
 
@@ -177,12 +175,27 @@ describe('@sittir/model', () => {
 		expect(unforwardedExportGaps(['./arms', './render-body'], forwarded)).toEqual(['./render-body: published but forwarded by nothing']);
 	});
 
-	it('is the only model a grammar file and the files it imports from its own package import', () => {
-		const grammars = readdirSync(PACKAGES).filter((name) => existsSync(join(PACKAGES, name, 'grammar.sittir.ts')));
+	it('is the only model a grammar file, its layer file and the files they import from their own package import', () => {
+		const grammars = readdirSync(PACKAGES).filter((name) => GRAMMAR_ENTRIES.some((entry) => existsSync(join(PACKAGES, name, entry))));
 		expect(grammars.length).toBeGreaterThan(0);
 		expect(grammars.flatMap((name) => ruleModelImportsOfGrammar(join(PACKAGES, name)))).toEqual([]);
-		expect(namesRuleModel(join(PACKAGES, 'go', 'grammar.sittir.ts'), '../codegen/src/types/rule.ts')).toBe(true);
-		expect(namesRuleModel(join(PACKAGES, 'go', 'grammar.sittir.ts'), '@sittir/model/rule')).toBe(true);
+	});
+
+	it('names each module of the rule model however it is imported', () => {
+		const from = join(PACKAGES, 'go', 'grammar.sittir.ts');
+		const text = [
+			"import type { A } from '@sittir/model/rule';",
+			"export type B = import('@sittir/model/rule-types').B;",
+			"const c = await import('../codegen/src/types/spacing.ts');",
+			"export { d } from '@sittir/model/rule-annotations-brand';",
+			"import type { E } from '@sittir/model/grammar-json';"
+		].join('\n');
+		expect(moduleSpecifiersOf(text).filter((specifier) => namesRuleModel(from, specifier))).toEqual([
+			'@sittir/model/rule',
+			'@sittir/model/rule-types',
+			'../codegen/src/types/spacing.ts',
+			'@sittir/model/rule-annotations-brand'
+		]);
 	});
 
 	it('reads a forward however it is written', () => {
