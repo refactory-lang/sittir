@@ -13219,7 +13219,7 @@ The set of a node map's fold narrowings, as a slot-type derivation consults it (
 
 ### `packages/codegen/src/emitters/types.ts::foldPositionsOf`
 
-The fold positions among a slot's values: for each fold the values reference, the grammar kinds under it that the slot holds, when every reference to that fold is a kind that narrows it (`FoldNarrowing`); a fold referenced through any kind that does not narrow it is held whole and left out. It is the one derivation of what a fold position holds: `foldPositionTypes` names the kinds for the type emitters, and the structure table checks the same kinds at run time.
+The fold positions among a slot's values: for each fold the values reference, the grammar kinds under it that the slot holds, when every reference to that fold is a kind that narrows it (`FoldNarrowing`); a fold referenced through any kind that does not narrow it is held whole and left out. A separated list's elements name their kinds without resolving them, so a fold an element names is found through the node map (`ctx`), as `foldedKindOf` finds its member: rust's use list holds only use paths, and its builder and `$listSlots` hint say so. It is the one derivation of what a fold position holds: `foldPositionTypes` names the kinds for the type emitters, and the structure table checks the same kinds at run time.
 
 ### `packages/codegen/src/emitters/types.ts::foldPositionTypes`
 

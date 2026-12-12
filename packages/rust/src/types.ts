@@ -5399,7 +5399,7 @@ export interface ScopedUseList {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifier
+				| T.ScopedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -5479,7 +5479,7 @@ export interface UseList {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifier
+			| T.ScopedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -5493,7 +5493,7 @@ export interface UseList {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifier
+				| T.ScopedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -8178,7 +8178,7 @@ export interface UseClauses {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifier
+				| T.ScopedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -8194,7 +8194,7 @@ export interface UseClauses {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifier
+			| T.ScopedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -23582,7 +23582,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.QualifiedIdentifier
+					| T.ScopedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -23594,7 +23594,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.QualifiedIdentifier
+					| T.ScopedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -23609,7 +23609,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.QualifiedIdentifier
+					| T.ScopedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -23621,7 +23621,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.QualifiedIdentifier
+					| T.ScopedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -23638,7 +23638,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.QualifiedIdentifier
+							| T.ScopedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -23655,7 +23655,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.QualifiedIdentifier
+							| T.ScopedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -23676,7 +23676,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.QualifiedIdentifier
+							| T.ScopedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -23693,7 +23693,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.QualifiedIdentifier
+							| T.ScopedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList

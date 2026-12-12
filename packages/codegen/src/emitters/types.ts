@@ -5,7 +5,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '../dsl/symbol-table.ts';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isUnresolvedRef, isWordOrBuilderTextLeaf, surfaceNodeOf, type NodeOrTerminal } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isUnresolvedRef, isWordOrBuilderTextLeaf, surfaceNodeOf, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
 import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
@@ -1119,12 +1119,13 @@ function emitFoldNarrowings(internalLines: string[], nodeMap: NodeMap, generated
 	return names;
 }
 
-export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing): ReadonlyMap<AssembledNode, readonly AssembledNode[]> {
+export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing, ctx: NodesCtx): ReadonlyMap<AssembledNode, readonly AssembledNode[]> {
 	const byFold = new Map<AssembledNode, AssembledNode[] | null>();
 	for (const value of values) {
-		if (!isNodeRef(value) || isUnresolvedRef(value.node) || value.node.foldedKinds === undefined) continue;
-		const fold = value.node;
-		const member = foldedKindOf(value);
+		if (!isNodeRef(value)) continue;
+		const fold = isUnresolvedRef(value.node) ? ctx.nodes.get(value.node.name) : value.node;
+		if (fold?.foldedKinds === undefined) continue;
+		const member = foldedKindOf(value, ctx);
 		const held = byFold.get(fold);
 		byFold.set(fold, member === undefined || !narrowing.has(member) || held === null ? null : [...(held ?? []), member]);
 	}
@@ -1138,7 +1139,7 @@ export function foldPositionTypes(
 	kindEntries: readonly KindEnumEntry[],
 	prefix: string
 ): ReadonlyMap<string, readonly string[]> {
-	return new Map([...foldPositionsOf(values, narrowing)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))] as const));
+	return new Map([...foldPositionsOf(values, narrowing, nodeMap)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))] as const));
 }
 
 function foldMemberTypeText(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): string {

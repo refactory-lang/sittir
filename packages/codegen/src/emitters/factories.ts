@@ -9,7 +9,7 @@ import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
 	type StoredHoist } from './node-members.ts';
 import { findOwnKindEntry, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
-import type { AssembledAlias, AuthoredCompound, StorageNode } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AuthoredCompound, NodesCtx, StorageNode } from '../compiler/model/node-map.ts';
 import type { ModelType } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, isUnresolvedRef, isNamelessCopy, isFoldedCopy } from '../compiler/model/node-map.ts';
@@ -729,7 +729,7 @@ function foldReservedRejection(f: AssembledNonterminal, expr: string, nodeMap: N
 
 function foldReservedChecks(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly { readonly kinds: readonly string[]; readonly accessor: string; readonly wordset: string }[] {
 	const reserving = { has: (member: AssembledNode): boolean => reservedBeyondFold(member, nodeMap, kindEntries).length > 0 };
-	return [...foldHoldingsOf(f.values, reserving, new Set())].flatMap(([fold, members]) => {
+	return [...foldHoldingsOf(f.values, reserving, new Set(), nodeMap)].flatMap(([fold, members]) => {
 		if (members === 'whole') return [];
 		const kinds = [fold, ...(fold.foldedKinds ?? [])].flatMap((kind) => (kind.kindId === undefined ? [] : [kindDiscriminantExpr(kind.kind, nodeMap, kindEntries)]));
 		const byAccessor = new Map<string, Set<string>>();
@@ -2063,7 +2063,7 @@ function armRowsOf(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>):
 }
 
 function foldPlacementsOf(slot: AssembledNonterminal, storageKey: string, label: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): NonNullable<StructureRow['folds']> {
-	return [...foldHoldingsOf(slot.values, foldNarrowingsOf(nodeMap, kindEntries), new Set())].flatMap(([fold, members]) =>
+	return [...foldHoldingsOf(slot.values, foldNarrowingsOf(nodeMap, kindEntries), new Set(), nodeMap)].flatMap(([fold, members]) =>
 		fold.kindId === undefined || members === 'whole' || fold.foldedKinds?.every((kind) => members.includes(kind)) ? [] : [[storageKey, label, fold.kindId, members.map((member) => narrowingNameOf(member, nodeMap, kindEntries))] as const]
 	);
 }
@@ -2086,13 +2086,13 @@ function narrowingNameOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: r
 	return `a ${member.foldedInto!.kind} whose ${reads.map(read).join(' and whose ')}`;
 }
 
-function foldHoldingsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing, seen: Set<AssembledNode>): ReadonlyMap<AssembledNode, readonly AssembledNode[] | 'whole'> {
+function foldHoldingsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing, seen: Set<AssembledNode>, ctx: NodesCtx): ReadonlyMap<AssembledNode, readonly AssembledNode[] | 'whole'> {
 	const holdings = new Map<AssembledNode, readonly AssembledNode[] | 'whole'>();
 	const hold = (fold: AssembledNode, members: readonly AssembledNode[] | 'whole'): void => {
 		const held = holdings.get(fold);
 		holdings.set(fold, held === 'whole' || members === 'whole' ? 'whole' : [...new Set([...(held ?? []), ...members])]);
 	};
-	const narrowed = foldPositionsOf(values, narrowing);
+	const narrowed = foldPositionsOf(values, narrowing, ctx);
 	for (const value of values) {
 		if (!isNodeRef(value) || isUnresolvedRef(value.node)) continue;
 		const node = value.node;
@@ -2103,7 +2103,7 @@ function foldHoldingsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrow
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AssembledSupertype) || seen.has(node)) continue;
 		seen.add(node);
-		for (const [fold, members] of foldHoldingsOf(nodeStorage.subtypes, narrowing, seen)) hold(fold, members);
+		for (const [fold, members] of foldHoldingsOf(nodeStorage.subtypes, narrowing, seen, ctx)) hold(fold, members);
 	}
 	return holdings;
 }

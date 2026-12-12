@@ -20,4 +20,7 @@ export function aUsePathTakesOnlyTheFoldMemberItsReadGives(): void {
 	rs.build.scopedUseList({ path: typePath, list });
 	// @ts-expect-error a use list's item is a use path, which no type path is
 	rs.build.scopedUseList({ path: 'x', list: [typePath] });
+	rs.build.useList(usePath);
+	// @ts-expect-error a use list's builder takes the items its read gives, and no type path is one
+	rs.build.useList(typePath);
 }

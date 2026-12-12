@@ -8024,7 +8024,7 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 									| TSKindId.Super
 									| TSKindId.Crate
 									| T.Identifier
-									| T.QualifiedIdentifier
+									| T.ScopedIdentifier
 									| T.UseAsClause
 									| T.UseList
 									| T.ScopedUseList
@@ -8057,7 +8057,7 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifier
+				| T.ScopedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
