@@ -229,8 +229,7 @@ describe('the portable build table', () => {
 				'simplePattern.negative',
 				[
 					[python.kinds.SimplePattern, 'content'],
-					[python.kinds.UnionPattern, 'left'],
-					[python.kinds.UnionPattern, 'right']
+					[python.kinds.UnionPattern, 'patterns']
 				]
 			],
 			[python.kinds.SimplePatternNegative, 'keywordPattern.negative', [[python.kinds.KeywordPattern, 'pattern']]]
@@ -332,7 +331,7 @@ describe('the portable build table', () => {
 	});
 
 	it('spells a templated slot from its holes', () => {
-		expect(armOf('python', 'declaration.member.method.special', python.kinds.MethodDeclaration).template).toEqual({ slot: 'name', pattern: '__${string}__', holes: ['stem'], match: '^__(?<stem>.*)__$' });
+		expect(armOf('python', 'expression.member', python.kinds.Attribute).flags.privateName?.template).toEqual({ slot: 'property', pattern: '__${string}', holes: ['property'], match: '^__(?<property>.*[^_]_?)$' });
 	});
 
 	it("writes the other token where a flag's slot must hold one of two, when the flag is unset", () => {
