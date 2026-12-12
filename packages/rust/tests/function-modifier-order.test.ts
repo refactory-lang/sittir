@@ -19,7 +19,7 @@ const builds: readonly (readonly [string, Read, string])[] = [
 	['a method, async before default', { ...method, $flags: ['async', 'default'] }, 'default async fn f() {}'],
 	['a function, const before unsafe', { ...fn, $flags: ['const', 'unsafe'] }, 'const unsafe fn f() {}'],
 	['a function, unsafe and extern', { ...fn, $flags: ['unsafe'], extern }, 'unsafe extern "C" fn f() {}'],
-	['an fn pointer type, unsafe and extern', { $path: 'type.function', $flags: ['unsafe'], extern, forLifetimes: [], parameters: [] }, 'unsafe extern "C" fn()']
+	['an fn pointer type, unsafe and extern', { $path: 'type.function', $flags: ['unsafe'], extern, typeParameters: [], parameters: [] }, 'unsafe extern "C" fn()']
 ];
 
 const flagsOf = (value: Read): readonly string[] => [...((value.$flags as readonly string[] | undefined) ?? [])].sort();
