@@ -145,16 +145,39 @@ three grammars satisfies on purpose.
 
 Seam whitespace is written into the stream with an in-band mark, the
 mechanism the adjacency and indent marks use, so the root `SpacingWriter`
-can tell it from literal text. Consecutive marked whitespace writes
-collapse to the wider of them on the order
+can tell it from literal text. Marks that meet at one gap resolve first
+by strength, then by rank.
+
+Strength is how firmly a mark holds its gap:
 
 ```
-tight < space < newline < indent, dedent
+fallback < cascade < declared < slot < trivia
 ```
 
-so `rparen_after: tight` beside `lbrace_before: space` gives one
-space, `space` beside `newline` gives one line break, and a `space` beside
-a block's `indent` flank gives the indent, never losing the depth move. The
+- **declared:** a grammar row's default (a preference, a literal default,
+  a keyword's word default), or a value set on the node.
+- **cascade:** what a kind edge takes from its edge token's face. A literal
+  token whose left slot isn't required writes its default at cascade too:
+  with the slot absent it faces outward, as a kind edge does. So rust's
+  leading `::` yields to the space after `use` (`use ::a::B`), and the `::`
+  that joins two segments stays tight, since the word before it writes no
+  mark (the user, 2026-12-12: "D: edge strength"). Codegen stamps the
+  strength on the site; nothing about it is decided at render time.
+- **slot:** a list slot's stored layout, which beats every option.
+- **trivia:** a whitespace trivia entry, which replaces the gap's default.
+  A blank-line entry leaves a wider seam standing, and the gap takes the
+  larger of the two.
+
+Between marks of one strength the rank decides:
+
+```
+space < tight < a line break (more breaks rank higher)
+```
+
+A declared `tight` is the specific intent "glue here", so it beats a
+`space` of the same strength, and a line break beats both. Depth marks
+(`indent`, `dedent`) sit above the whole scale, so a `space` beside a
+block's `indent` flank gives the indent, never losing the depth move. The
 lexical seam check is unchanged: when both sides chose `tight` across a
 word hazard the writer still inserts the required space. Literal text,
 including whitespace inside a string literal, is never coalesced. A seam
