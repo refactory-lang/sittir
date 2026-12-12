@@ -1,10 +1,11 @@
-import type { PortableContainer, PortableSeat } from '@sittir/types';
-
-export const setsOn = (container: PortableContainer, kind: number): readonly string[] =>
+export const setsOn = (container: { readonly sets?: { readonly elements?: readonly number[]; readonly flags: readonly string[] } }, kind: number): readonly string[] =>
 	container.sets === undefined || (container.sets.elements !== undefined && !container.sets.elements.includes(kind)) ? [] : container.sets.flags;
 
-export const flagContainersOf = (seats: Iterable<PortableSeat>, kind: number): readonly (readonly PortableContainer[])[] => {
-	const chains = new Map<string, readonly PortableContainer[]>();
+export const flagContainersOf = <C extends Parameters<typeof setsOn>[0] & { readonly builder?: string; readonly mounted?: unknown; readonly flatten?: boolean }>(
+	seats: Iterable<{ readonly kinds: readonly number[]; readonly within?: readonly C[] }>,
+	kind: number
+): readonly (readonly C[])[] => {
+	const chains = new Map<string, readonly C[]>();
 	for (const seat of seats) {
 		if (!seat.kinds.includes(kind)) continue;
 		const within = seat.within ?? [];
