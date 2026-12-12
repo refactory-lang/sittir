@@ -763,7 +763,7 @@ export default grammar(enrich(base), wire({
 			1: variant('declaration'),
 			'1/2/0': { type: 'SYMBOL', name: '_declaration_without_using' },
 			'1/2/1': variant('default_kw'),
-			'1/2/1/1/0': { type: 'SYMBOL', name: '_default_declaration' },
+			'1/2/1/1/0': { type: 'SYMBOL', name: '_declaration_after_default' },
 			'1/2/1/1/1': variant('value')
 		},
 
@@ -847,8 +847,8 @@ export default grammar(enrich(base), wire({
 		ambient_declaration: reauthored('accepts-invalid-syntax', DOUBLED_DECLARE_WITNESSES, ($, original) => edit(original, { '1/0': $._declaration_without_ambient })),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
 		_declaration_without_ambient: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_ambient' }), { '.': narrow.except(match('ambient_declaration')) })),
-		_default_declaration: vocabulary(() =>
-			edit(copy('declaration', { name: '_default_declaration' }), {
+		_declaration_after_default: vocabulary(() =>
+			edit(copy('declaration', { name: '_declaration_after_default' }), {
 				'.': narrow.except(match('lexical_declaration'), match('variable_declaration'), match('using_declaration'), match('enum_declaration'), match('type_alias_declaration'), match('internal_module'), match('module'), match('import_alias'), match('ambient_declaration'))
 			})
 		),
@@ -1058,7 +1058,7 @@ export default grammar(enrich(base), wire({
 								field('declaration', $._declaration_without_using),
 								seq(
 									'default',
-									choice(field('declaration', $._default_declaration), seq(field('value', $.expression), $._semicolon))
+									choice(field('declaration', $._declaration_after_default), seq(field('value', $.expression), $._semicolon))
 								)
 							)
 						)

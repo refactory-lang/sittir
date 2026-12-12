@@ -16854,9 +16854,9 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_default_declaration",
+              "name": "_declaration_after_default",
               "annotations": {
-                "variant": "default_declaration",
+                "variant": "declaration_after_default",
                 "variantOf": "export_statement_default_declaration_default_kw",
                 "definedBy": "enrich"
               }
@@ -18065,7 +18065,7 @@
         }
       ]
     },
-    "_default_declaration": {
+    "_declaration_after_default": {
       "type": "CHOICE",
       "members": [
         {
@@ -22630,7 +22630,7 @@
     "_case_clause_declaration",
     "_declaration_without_using",
     "_declaration_without_ambient",
-    "_default_declaration",
+    "_declaration_after_default",
     "_single_statement",
     "_if_consequence",
     "_single_statement_declaration",

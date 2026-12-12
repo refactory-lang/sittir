@@ -162,6 +162,36 @@
     ]
   },
   {
+    "type": "_declaration_after_default",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "abstract_class_declaration",
+        "named": true
+      },
+      {
+        "type": "class_declaration",
+        "named": true
+      },
+      {
+        "type": "function_declaration",
+        "named": true
+      },
+      {
+        "type": "function_signature",
+        "named": true
+      },
+      {
+        "type": "generator_function_declaration",
+        "named": true
+      },
+      {
+        "type": "interface_declaration",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "_declaration_without_ambient",
     "named": true,
     "subtypes": [
@@ -281,36 +311,6 @@
       },
       {
         "type": "variable_declaration",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_default_declaration",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "abstract_class_declaration",
-        "named": true
-      },
-      {
-        "type": "class_declaration",
-        "named": true
-      },
-      {
-        "type": "function_declaration",
-        "named": true
-      },
-      {
-        "type": "function_signature",
-        "named": true
-      },
-      {
-        "type": "generator_function_declaration",
-        "named": true
-      },
-      {
-        "type": "interface_declaration",
         "named": true
       }
     ]
@@ -3684,7 +3684,7 @@
       "required": true,
       "types": [
         {
-          "type": "_default_declaration",
+          "type": "_declaration_after_default",
           "named": true
         },
         {

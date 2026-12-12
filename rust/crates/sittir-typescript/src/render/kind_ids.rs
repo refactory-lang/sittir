@@ -463,7 +463,7 @@ pub const _CASE_CLAUSE_STATEMENT: KindId = KindId(452);
 pub const _CASE_CLAUSE_DECLARATION: KindId = KindId(453);
 pub const _DECLARATION_WITHOUT_USING: KindId = KindId(454);
 pub const _DECLARATION_WITHOUT_AMBIENT: KindId = KindId(455);
-pub const _DEFAULT_DECLARATION: KindId = KindId(456);
+pub const _DECLARATION_AFTER_DEFAULT: KindId = KindId(456);
 pub const _SINGLE_STATEMENT: KindId = KindId(457);
 pub const _IF_CONSEQUENCE: KindId = KindId(458);
 pub const _SINGLE_STATEMENT_DECLARATION: KindId = KindId(459);
@@ -1016,7 +1016,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         453 => "_case_clause_declaration", // "_case_clause_declaration"
         454 => "_declaration_without_using", // "_declaration_without_using"
         455 => "_declaration_without_ambient", // "_declaration_without_ambient"
-        456 => "_default_declaration", // "_default_declaration"
+        456 => "_declaration_after_default", // "_declaration_after_default"
         457 => "_single_statement", // "_single_statement"
         458 => "_if_consequence", // "_if_consequence"
         459 => "_single_statement_declaration", // "_single_statement_declaration"
