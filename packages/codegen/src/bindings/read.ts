@@ -10,6 +10,7 @@ import { type PinnedMemo, pinnedMemo, readerDigest } from './pinned-memo.ts';
 import { type BindingFacts, type BindingPattern, type BindingsRoundTrip, BindingsSyntaxError } from './facts.ts';
 import type { Declared, FeatureIndex } from './vocabulary.ts';
 import type { PortableBuildTable } from '@sittir/types';
+import type { RebuildFileInput, RebuiltFileItem } from './pinned-rebuild.ts';
 import type { PortableEmitInput, PortableEmitOutput } from './portable-emit-input.ts';
 
 export const PINNED_READER_MARKER = '\u0000sittir-pinned-reader\u0000';
@@ -21,6 +22,7 @@ export interface PinnedReaderModes {
 	readonly vocabularyDeclared: { readonly input: string; readonly output: Declared[] };
 	readonly vocabularyFeatureIndex: { readonly input: string; readonly output: FeatureIndex };
 	readonly exportedStrings: { readonly input: string; readonly output: Readonly<Record<string, string>> };
+	readonly rebuildFile: { readonly input: RebuildFileInput; readonly output: RebuiltFileItem[] };
 	readonly portableBuild: { readonly input: PortableEmitInput<PortableBuildTable>; readonly output: PortableEmitOutput };
 }
 
@@ -138,6 +140,8 @@ function readsMemo(): PinnedMemo {
 export function runPinned<M extends PinnedReaderMode>(mode: M, input: PinnedInput<M>): Promise<PinnedOutput<M>> {
 	return readsMemo().read(mode, JSON.stringify(input), () => askReader(mode, input));
 }
+
+export const rebuildFile = (input: RebuildFileInput): Promise<RebuiltFileItem[]> => runPinned('rebuildFile', input);
 
 export const readBindings = (text: string): Promise<BindingFacts> => runPinned('facts', text);
 
