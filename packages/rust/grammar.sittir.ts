@@ -743,9 +743,7 @@ export default grammar(enrich(base), wire({
 		// it is the receiver. The alias gives the module reading its own kind.
 		_path: { '0': alias('self_module') },
 
-		_type: { '(macro_invocation)': alias('macro_type') },
-
-		type_parameters: { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) }
+		_type: { '(macro_invocation)': alias('macro_type') }
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['_let_chain'],
@@ -961,7 +959,9 @@ export default grammar(enrich(base), wire({
 		function_signature_item: reauthored('accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES], ($, original) =>
 			edit(seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2)), { 'name:': narrow.except(match('metavariable')) })
 		),
-		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) => original),
+		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) =>
+			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
+		),
 
 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
 		impl_item: reauthored('ambiguity', ($) =>

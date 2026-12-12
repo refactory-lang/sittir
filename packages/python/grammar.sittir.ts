@@ -177,7 +177,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'python',
 	reserved: {
-		global: ($, previous) => previous,
+		global: ($, previous) => previous ?? [],
 		pattern_capture_target: () => [...upstreamGrammar.reserved.global.map(({ value }) => value), '_']
 	},
 	supertypes: ($, previous) => [...(previous ?? []), $._statement!],
@@ -419,8 +419,6 @@ export default grammar(enrich(base), wire({
 		},
 
 		list_pattern_case_patterns: { 'item:': ($) => choice($.case_pattern, $.splat_pattern_list) },
-
-		dict_pattern: { 'elements:/item:': narrow.except(match('splat_pattern_list')) },
 
 		comparison_operator: {
 			0: field('left'),
@@ -718,7 +716,9 @@ export default grammar(enrich(base), wire({
 		_wildcard_pattern: vocabulary(($) => '_'),
 
 		class_pattern_arguments: vocabulary(($) => seq(field('item', $.case_pattern), repeat(seq(',', field('item', $.case_pattern))), optional(','))),
-		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => original),
+		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) =>
+			edit(original, { 'elements:/item:': narrow.except(match('splat_pattern_list')) })
+		),
 		splat_pattern: reauthored('accepts-invalid-syntax', DOUBLE_STAR_WILDCARD_WITNESSES, ($) =>
 			choice(seq('*', field('name', choice($.identifier, '_'))), seq('**', field('name', reserved('pattern_capture_target', $.identifier))))
 		)
