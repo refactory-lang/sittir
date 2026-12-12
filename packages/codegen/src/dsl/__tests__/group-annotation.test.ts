@@ -4,7 +4,7 @@ import { group } from '../primitives/group.ts';
 import { field } from '../primitives/field.ts';
 import { withWireContext } from '../wire/wire.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 
 type Annotated = { annotations?: { hoisted?: true } };
 type Members = { members: RuntimeRule[] };

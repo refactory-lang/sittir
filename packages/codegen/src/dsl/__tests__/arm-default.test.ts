@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { transform } from '../transform/transform.ts';
 import { arm } from '../primitives/arm.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 
 type Annotated = { annotations?: { default?: true; variant?: string } };
 type Members = { members: RuntimeRule[] };

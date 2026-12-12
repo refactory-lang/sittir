@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import type { Rule } from '../../../types/rule.ts';
 import { alignRuleIds } from '../join-seams/rule-ids.ts';
 import { canonicalRuleTree } from '../../canonical-rules.ts';

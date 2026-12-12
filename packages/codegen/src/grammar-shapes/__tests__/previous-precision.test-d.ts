@@ -2,7 +2,7 @@ import { expectTypeOf } from 'vitest';
 import type { WireConfig } from '../../dsl/wire/wire.ts';
 import type { EnrichedGrammar } from '../../dsl/enrich.ts';
 import type { RustGrammarShape } from '../grammar-shape.rust.ts';
-import type { EnrichRule } from '../enrich-type.ts';
+import type { EnrichRule } from '@sittir/model/enrich-type';
 
 // `wire` receives the ENRICHED schema (`enrich(base)` emits `EnrichedGrammar<…>`),
 // and `WireConfig` reads its schema's rules directly. So a rule callback's

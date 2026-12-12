@@ -24,8 +24,8 @@ import {
 	type DisplayFamilies
 } from './rule-transforms.ts';
 import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
-import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
-import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
+import type { EnrichRule } from '@sittir/model/enrich-type';
 import {
 	isSeqType,
 	isStringType,
@@ -37,7 +37,8 @@ import {
 	isPrecWrapper,
 	typeEq
 } from '../types/runtime-shapes.ts';
-import type { PrecWrapperLike, RuntimeRule } from '../types/runtime-shapes.ts';
+import type { PrecWrapperLike } from '../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import {
 	ALIAS,
 	CHOICE,

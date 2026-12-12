@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { rule } from '../primitives/rule.ts';
 import { applyTransformForTest, evaluateWired, installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 import { wire } from '../wire/wire.ts';
-import type { GrammarJson } from '../../grammar-shapes/grammar-json.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
 import { baseOf } from '../../__tests__/helpers/empty-base.ts';
 
 const S = (value: string) => ({ type: 'STRING', value });

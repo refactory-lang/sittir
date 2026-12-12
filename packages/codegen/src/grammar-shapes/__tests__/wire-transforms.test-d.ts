@@ -1,13 +1,13 @@
 import { describe, it, expectTypeOf } from 'vitest';
 import type { RustGrammarShape } from '../grammar-shape.rust.ts';
-import type { EnrichRule } from '../enrich-type.ts';
+import type { EnrichRule } from '@sittir/model/enrich-type';
 import type { EnrichedGrammar } from '../../dsl/enrich.ts';
 import type { IsPath } from '../path-type.ts';
 import type { IsPreferencePath } from '../../dsl/primitives/preference-path.ts';
 import { wire } from '../../dsl/wire/wire.ts';
 import { field, variant, preference } from '../../dsl/index.ts';
 import { field as authoringField, role } from '../../dsl/dsl-authoring.ts';
-import type { SymbolRule } from '../grammar-json.ts';
+import type { SymbolRule } from '@sittir/model/grammar-json';
 import { emptyBase } from '../../__tests__/helpers/empty-base.ts';
 
 type Rules = RustGrammarShape['rules'];

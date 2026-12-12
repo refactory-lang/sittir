@@ -48,6 +48,7 @@
 		"@sittir/common": "workspace:*"
 	},
 	"devDependencies": {
+		"@sittir/model": "workspace:*",
 		"@types/node": "^25.6.0",
 		"tree-sitter-scm": "github:tree-sitter-grammars/tree-sitter-query#v0.8.0"
 	},

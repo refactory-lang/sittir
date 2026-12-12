@@ -1,4 +1,4 @@
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import type { Rule, RuleId } from '../../../types/rule.ts';
 import { canonicalRuleTree } from '../../canonical-rules.ts';
 import { rebasedRuleId, ruleIdOwner } from '../../rule-catalog.ts';

@@ -5,7 +5,7 @@
  */
 import { describe, it, expectTypeOf } from 'vitest';
 import type { RustGrammarShape } from '../grammar-shape.rust.ts';
-import type { GrammarJson, MutableDeep, SymbolRule as AuthoringSymbolRule } from '../grammar-json.ts';
+import type { GrammarJson, MutableDeep, SymbolRule as AuthoringSymbolRule } from '@sittir/model/grammar-json';
 
 type NormalizedGrammar = GrammarSchema<string>['grammar'];
 type NormalizedGrammarSubset = Pick<NormalizedGrammar, 'name' | 'rules'> & Partial<Pick<NormalizedGrammar, 'supertypes'>>;

@@ -1,6 +1,6 @@
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { Rule } from '../../types/rule.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { undisplayedKindAddress } from '../arm-names.ts';
 import type { EnrichRuleOrigin } from '../enrich-ctx.ts';
 import { isRecord, listEntryName, nodelessNamesOf, rulesEqual, supertypesOf, type GrammarRecord } from '../rule-patterns.ts';
