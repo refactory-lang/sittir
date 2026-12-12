@@ -246,7 +246,7 @@ The position takes a row's `inner` word when the row holds no entries inside it,
 
 ### Task 14: The integrated measurement
 
-**Status:** Step 2 done on `perf/dedup-phase3-cells`, and Step 3's fix; Step 1's paired session runs on the PR's final head, which measures the fix again, and Step 4 reports its table. Step 2, besides the paired rows:
+**Status:** Step 2 done on `perf/dedup-phase3-cells`, and the interning fix below. Step 1's paired session ran at `c0164ff7d`. Against master's arena it found the corpus parse ×1.08–1.21 and render ×1.20–1.36, the hydration parse ×1.11–1.18 and render ×1.24–1.30, the parsed long list's render ×1.42, the rebuilt flat list's heap ×1.80, and the built edited acquire ×1.56 in regex and ×1.28 in rust's non-ASCII case. Step 3 fixes them in this PR (brainstorm, 2026-12-12): each cause is named with numbers, and each fix's success-path cost is ruled before its code. Fixed so far: a list's item is read by its index from one word of its run, where the long list's render stepped past every earlier item's cell for each item. The session runs again at the final head, and Step 4 reports its table. Step 2, besides the paired rows:
 - The chunk table's kind beside its base: native keeps it, one enum variant a chunk; JavaScript keeps a table a kind.
 - Placed leaves under edits: the paired corpus edit places no read's leaf in rust, python or typescript, on the head or on master, since every child it places has a record of its own that the built record adopts (`docs/superpowers/probes/2026-12-11-phase6-items/`). An edit that places a read's leaf names it by a TextRef and copies its sides to the built record (Task 11); no writer writes a link record.
 - The source bytes live TextRef chunks keep after their reads' release: an engine that keeps one read in eight holds nearly every chunk, on master as on the head, and the head holds 16 to 32% less than master in each grammar. Chunk bytes cannot tell a source a TextRef chunk keeps from one a record chunk keeps, so this is the whole retention, and separating it needs a native count by chunk kind.
@@ -313,7 +313,7 @@ Follow-up, not in this PR (brainstorm, 2026-12-12): `cell::site_cell` tells a li
 
 ### Task 18: A list with a comment on every item builds no slower than object storage
 
-**Status:** Steps 1–4 done on `perf/dedup-phase3-cells`, not pushed; the PR's paired session gives the clean figures. In the deduplication PR (the user, 2026-12-12, picking "This PR" over the next).
+**Status:** Steps 1–4 done on `perf/dedup-phase3-cells`. The PR's paired session at `c0164ff7d`, which carries Steps 3 and 4, measured no gain over master's arena (Step 3's line); they stay, since the regressions Task 14 Step 3 fixes may mask it, and the session at the final head decides (brainstorm, 2026-12-12). In the deduplication PR (the user, 2026-12-12, picking "This PR" over the next).
 
 Building Task 17's list in arena storage takes about 7× object storage's time, linear in N, on master and the branch alike: at 6,400 items, 10.5 ms on master and 11.7 ms on the branch against 1.3–1.7 ms (the local paired worker). Placing each leaf reads its side rows into objects (`readSide`) and encodes them again (`#keptEntries`); the cause is not yet named with numbers.
 
@@ -324,11 +324,11 @@ Building Task 17's list in arena storage takes about 7× object storage's time, 
   - Object storage's whole build is 1.34 ms, about 1 ms of it that shared coercion.
 
   The round trip changes nothing the copy keeps: a read's comment is its own record, and either way that record is held once more. The fix copies a side's row cells, as the native copy does (`LeafSides::Copied`), and holds them once more in `view`. The read and its list of replaced ranges are read once per leaf. No work is added on the success path.
-- [x] **Step 3: Fix what this PR can.** Placing a leaf copies its side rows' cells rather than decoding and encoding them, which adds no work on the success path. That takes the build from 7.8× object storage's time on master to about 4.5× at 6,400 items, measured on a loaded machine.
+- [x] **Step 3: Fix what this PR can.** Placing a leaf copies its side rows' cells rather than decoding and encoding them, which adds no work on the success path. On the PR's paired session (ARM64, at `c0164ff7d`, with Step 4), arena's build is 2.50, 5.97, 9.51 and 20.09 ms at 800, 1,600, 3,200 and 6,400 items against master's arena at 2.53, 5.12, 9.92 and 19.35 ms, equal or inconclusive at each N, and ×5.8 to ×6.6 object storage's. An earlier local figure, 4.5× at 6,400 items, came from runs of one tree at a time on a loaded machine, not interleaved with master, and is withdrawn.
 - [x] **Step 4: A built list's items are filled once** (the user, 2026-12-12, having read the cost and the identity change: "we should implement the fix here then"). A list owner's view (`array_expression`'s, for one) reads its list slot when it is created, to hold the items as its own elements. Its child cache starts empty (`$cache: undefined`), so it reads that slot through a new view of the list, which fills every item again: 154 ms of the 882 in Task 19's profile. The builder seeds that one slot of the owner's cache with the list view it made or was given. No other slot or parent's cache is seeded, so no other build pays for it and no parent holds more than it holds today.
   - In arena storage the owner's items are then the items of the list the builder made or was given (`owner[i] === inner[i]`, `owner.elements()[i] === inner[i]`), as object storage answers: an API row for the PR's merge question. `owner.elements()` is a plain array of the items in both storages, so `owner.elements() === inner` holds in neither; `owner[i] === owner.elements()[i]` holds in both. A built child in any other slot still reads back as a new view in arena storage.
   - Both of an owner's builders seed it, across all 58 list owners: the record builder with the list it made or was given, the copying builder (`$with`) with what `carriedSlot` stored. Red first, both counted: 7 handles for 3 items, and 3 for a `$with` handing an owner a built 2-item list, now 3 and 0.
-  - Red first: one item fill per built owner list, counted, and both identity reads in both storages. Estimated at about 3.5× object storage's time at 6,400 items (not measured); the PR's paired session gives the clean figures.
+  - Red first: one item fill per built owner list, counted, and both identity reads in both storages. Its time is in Step 3's paired figures, which carry it.
 
 The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the gain, continue next"). The commits stay green on the row's targeted checks; the PR's final gate takes the rest.
 
@@ -336,7 +336,7 @@ The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the ga
 
 **Status:** not started; the next PR from master after the deduplication PR merges (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
 
-After Task 18, arena's build of Task 17's list is still about 3.5× object storage's at 6,400 items, by estimate. A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
+After Task 18, arena's build of Task 17's list is about 6× object storage's at every N, as on master (×5.8 to ×6.6 at 800 to 6,400 items on the PR's paired session at `c0164ff7d`). A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
 
 - the list's own item fill, 152 ms, which the user's ruling of 2026-10-29 requires when the list node is created ("Lists keep index access through own elements written when the list node is created, with length in the literal");
 - `leafTextRef`, 194 ms;
