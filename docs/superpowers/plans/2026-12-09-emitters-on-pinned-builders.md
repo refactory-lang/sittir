@@ -299,7 +299,7 @@ Refused, by cause:
 | 294, 40, 8, 8 | 42, 32, 8, 8 `.ts` | no builder for `ExportStatementDefaultFromClauseFrom`, `...StarFrom`, `...NsFrom`, `ExportStatementDefaultDeclarationDefaultKw` |
 | 98 | 22 `.ts` | `escape_sequence.content: text must be a string` (an escape's text arrives as a config) |
 | 8 + 8 | `.ts`, `.rs` | `CatchClauseGroup`; `Argument`, `UseWildcardGroup`, `ExpressionStatementWithSemi` |
-| 21 files | `factories/objects.ts`, `factories/records.ts`, `types.ts` of go, java, python, regex, rust, scm, typescript | the pinned typescript parser refuses the file: a template-literal type with an escaped backslash before `${` (`` `\\${string}` ``) |
+| 21 files | `factories/objects.ts`, `factories/records.ts`, `types.ts` of go, java, python, regex, rust, scm, typescript | the pinned typescript parser refuses the file: a template-literal type with an escaped backslash before `${` (`` `\\${string}` ``), which `tsc` accepts. A grammar variance between tree-sitter and the compiler, so a grammar patch (Task 4) |
 
 Not checked: whether each "no builder" kind needs a builder upstream or a mapping in the walker to its parent's builder. The pinned `build` has no entry named for these kinds (`visibilityModifier`, `attributeItem` and the like exist, the arm kinds do not). Task 4 rules each.
 
@@ -319,6 +319,44 @@ Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here wh
 - The typed walker (`bindings/pinned-rebuild.ts`) is the one rebuild: once it covers what `buildFactoryNodeFromReference` does, the wrapped-tree dispatch in `packages/tools/src/validate/common.ts` and its callers (`exercise`, the factory-storage validator, `emit-factory-source`) are deleted in a task of their own.
 - After the last fix, one pin bump as in Task 2, without the package-list change.
 - A gap whose upstream fix the user rules out is recorded here, and its module stays out of the migration until it is ruled on.
+
+- [x] **Step 1: Rule each "no builder" kind.** Every one is the walker's: the pinned `build` has no entry for an arm kind, and the parent's builder resolves an arm from a bag tagged with its kind id (`{ $type: <kind id>, ...slots }`), so `bindings/pinned-rebuild.ts` hands the parent that bag, or the kind's text when it has no slots, and a builder whose only slot is text takes that text. No builder goes upstream. Refused items fall from 50,248 to 1,803 and equal items rise from 20,218 to 47,933 (see Task 4 notes).
+- [ ] **Step 2: A typescript grammar patch for the 21 files.** Witness: `tsc` accepts `` `\\${string}` ``. Red: those 21 files parse in the pinned typescript parser. Gates: the typescript grammar workflow's.
+- [ ] **Step 3: The Rust renderer writes a leading `::` path with the space before it** (19,986 items in 32 files). Red: the census's `differing` has none of that class.
+- [ ] **Step 4: The Rust layout of a macro invocation's token tree** (1,923 items), **a bracketed list** (380), **a call** (24) and the 35 others the census leaves.
+- [ ] **Step 5: The typescript layout of an object type or literal** (1,461 items in 87 files) and the 67 others.
+- [ ] **Step 6: `_template_chars` takes a `$` that no `{` follows** (1,766 items in 18 files): the builder refuses the text of a template string such as `the $type tag`.
+- [ ] **Step 7: A `UseWildcard`'s arm group** (16 items): the parent's builder takes no key named for the group.
+- [ ] **Step 8: Delete the wrapped-tree dispatch** once the walker covers it, in a task of its own.
+
+
+### Task 4 notes
+
+Taken at the pin `7a088b492`, workspace `a71667f89` plus Step 1; no change to the pinned packages since. Same 296 files and 73,612 items as Task 3's notes. Equal 47,933, refused 1,803, differing 23,876.
+
+The arm kinds Task 3 listed as "no builder" (`VisibilityModifierPub`, `ImplItemPositiveClause`, `AttributeInput`, `AttributedTypeParameter`, `AttributedParameter`, `NumberDecimal`, `FormalParametersElementsReceiverGroup`, `ImportStatementClauseFrom`, the `ExportStatementDefaultFrom…` kinds, `CatchClauseGroup`, `Argument`, `ExpressionStatementWithSemi`) rebuild through the parent. The engine says what it needs when handed a bare config: `a bag in this list needs a $type tag naming one of [...]`, and the tag is the kind's numeric id.
+
+Refused (1,803):
+
+| items | files | cause |
+|---|---|---|
+| 1,766 | 18 `.ts` | `_template_chars: text does not match pattern`: a template string whose text holds a `$` with no `{` after it (every one is the text of a generated factory's message) |
+| 16 | 16 `.rs` | `UseWildcardGroup`: the parent's builder takes no key named for the group |
+| 21 | | the rest, each one item |
+
+Differing (23,876), by cause of the first differing line:
+
+| items | files | cause |
+|---|---|---|
+| 19,986 | 32 `.rs` | a leading `::` path loses the space before it (`use ::a::B` as `use::a::B`, `impl ::a::B` as `impl::a::B`, `, ::a` as `,::a`, `= ::a` as `=::a`); the same tokens either way |
+| 1,923 | 8 `.rs` | a macro invocation's token tree written on one line |
+| 380 | 8 `.rs` | a bracketed list (`&[None, None, ...]`) written on one line where the source breaks it |
+| 24 | 8 `.rs` | a call written on one line |
+| 35 | | other `.rs` |
+| 1,461 | 87 `.ts` | an object type or literal written across lines or on one line against the source; the formatter keeps the break |
+| 67 | | other `.ts` |
+
+Not measured: trivia, as in Task 3's notes.
 
 ### Task 5: The `emit` mode
 
