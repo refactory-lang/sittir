@@ -12,12 +12,12 @@ import typescript from '../../typescript/src/index.ts';
 
 type Slot = {
 	name: string;
-	accessor: string;
+	propertyName: string;
 	required: boolean;
 	multiple: boolean;
 	registered?: boolean;
-	storage?: string;
-	optionDefault?: number;
+	storageInfo?: string;
+	optionDefaultArm?: number;
 	values?: readonly { kind: string; name?: string; parseKind?: string; value?: string }[];
 	chain?: { storage: readonly string[]; slots: readonly string[] };
 };
@@ -30,7 +30,7 @@ type ModelNode = {
 	factoryFields?: readonly string[];
 	unit?: boolean;
 	fullForm?: unknown;
-	preference?: { name: string; slot: string; default: string; open?: string };
+	delimiterPreference?: { open: string; facet: { name: string; optionDefaultArm?: string } };
 };
 type Built = Record<string, (() => unknown) | undefined>;
 type Engine = { render(node: unknown): unknown; kinds: Record<string, unknown>; build: { identifier(text: string): unknown }; dispose(): unknown };
@@ -73,13 +73,13 @@ const pascal = (name: string) => name.replace(/(^|_)([a-z0-9])/g, (_, __, c: str
 
 function declaredSample(slot: Slot, engine: Engine, preferredDefault: string | undefined): Sample {
 	const alternatives = (slot.values ?? []).filter((v) => v.value !== undefined || v.parseKind !== undefined);
-	if (slot.storage === 'boolean') return { ok: true, value: true };
+	if (slot.storageInfo === 'boolean') return { ok: true, value: true };
 	if (alternatives.length === 0) return { ok: false, reason: `no declared form (${slot.name})` };
 	for (const alternative of alternatives) {
 		const kindId = alternative.parseKind !== undefined ? engine.kinds[pascal(alternative.parseKind)] : undefined;
 		const isDefault =
 			(preferredDefault !== undefined && alternative.value === preferredDefault) ||
-			(slot.optionDefault !== undefined && kindId === slot.optionDefault);
+			(slot.optionDefaultArm !== undefined && kindId === slot.optionDefaultArm);
 		if (isDefault) continue;
 		if (kindId !== undefined) return { ok: true, value: slot.multiple ? [kindId] : kindId, text: alternative.value };
 		if (alternative.value !== undefined) return { ok: true, value: alternative.value, text: alternative.value };
@@ -105,7 +105,7 @@ function refSample(
 	for (const slot of node.slots.filter((s) => s.required)) {
 		const inner = (slot.values ?? []).filter((v) => v.kind === 'node-ref');
 		const value = inner.length > 0 ? refSample(inner, engine, byKind, depth + 1) : (slot.values ?? []).find((v) => v.value !== undefined)?.value;
-		config[slot.accessor] = slot.multiple ? [value] : value;
+		config[slot.propertyName] = slot.multiple ? [value] : value;
 	}
 	if (node.modelType === 'list') return Object.values(config).flat();
 	return { $type: engine.kinds[pascal(node.kind)], ...config };
@@ -113,7 +113,7 @@ function refSample(
 
 function fillerFor(slot: Slot, engine: Engine, byKind: ReadonlyMap<string, ModelNode>): Sample {
 	const values = slot.values ?? [];
-	if (slot.storage === 'boolean') return { ok: true, value: true };
+	if (slot.storageInfo === 'boolean') return { ok: true, value: true };
 	const configured = values.find((v) => v.kind === 'node-ref' && CONFIG_SAMPLES[v.parseKind ?? ''] !== undefined);
 	const sample = configured === undefined ? undefined : CONFIG_SAMPLES[configured.parseKind ?? ''];
 	if (sample !== undefined) return { ok: true, value: sample(engine) };
@@ -125,7 +125,7 @@ function fillerFor(slot: Slot, engine: Engine, byKind: ReadonlyMap<string, Model
 	}
 	const terminal = values.find((v) => v.value !== undefined);
 	if (terminal?.value !== undefined) return { ok: true, value: terminal.value };
-	return { ok: false, reason: `no model sample for slot ${slot.name} (${slot.storage ?? '?'})` };
+	return { ok: false, reason: `no model sample for slot ${slot.name} (${slot.storageInfo ?? '?'})` };
 }
 
 function sampleAll(
@@ -137,7 +137,7 @@ function sampleAll(
 	for (const slot of slots) {
 		const sample = fillerFor(slot, engine, byKind);
 		if (!sample.ok) return { ok: false, reason: sample.reason };
-		values[slot.accessor] = sample.value;
+		values[slot.propertyName] = sample.value;
 	}
 	return { ok: true, values };
 }
@@ -183,7 +183,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 		}
 		const ownerId = engine.kinds[pascal(owner.kind)];
 		for (const option of (owner.slots ?? []).filter((s) => s.registered === true)) {
-			const preferredDefault = chain.map((node) => node.preference).find((p) => p?.slot === option.name)?.default;
+			const preferredDefault = chain.map((node) => node.delimiterPreference).find((p) => p?.facet.name === option.name)?.facet.optionDefaultArm;
 			const sample = declaredSample(option, engine, preferredDefault);
 			const restFor = (node: ModelNode, excluded: Slot | undefined) =>
 				sampleAll(
@@ -193,7 +193,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 				);
 			const rests = path.map((hop, index) => restFor(hop.child, path[index + 1]?.slot));
 			const rootRest = restFor(root, path[0]!.slot);
-			const kind = `${[root.kind, ...path.map((hop) => hop.slot.name)].join('.')}.${option.accessor}`;
+			const kind = `${[root.kind, ...path.map((hop) => hop.slot.name)].join('.')}.${option.propertyName}`;
 			if (!sample.ok) {
 				gaps.push({ key: `${grammar}:${owner.kind}.${option.name}`, text: `${grammar} ${kind}: ${sample.reason}` });
 				continue;
@@ -209,7 +209,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 				const ownerConfig = {
 					...(tagged ? { $type: ownerId } : {}),
 					...(rests[path.length - 1] as { values: object }).values,
-					...(withOption ? { [option.accessor]: sample.value } : {})
+					...(withOption ? { [option.propertyName]: sample.value } : {})
 				};
 				let child: Record<string, unknown> | undefined = lexed && Object.keys(ownerConfig).length === 0 ? undefined : ownerConfig;
 				for (let index = path.length - 1; index >= 0; index--) {
@@ -224,7 +224,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 					child =
 						hop.parent.factoryShape === 'elements'
 							? ([held] as unknown as Record<string, unknown>)
-							: { ...parentValues, [hop.slot.accessor]: hop.slot.multiple ? [held] : held };
+							: { ...parentValues, [hop.slot.propertyName]: hop.slot.multiple ? [held] : held };
 				}
 				return child as Record<string, unknown>;
 			};
@@ -233,20 +233,20 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 				for (const hop of path) {
 					levels.push(
 						levels[levels.length - 1]!.flatMap((node) => {
-							if (node[hop.slot.accessor] === undefined) {
+							if (node[hop.slot.propertyName] === undefined) {
 								const ahead = path.slice(path.indexOf(hop)).map((later) => engine.kinds[pascal(later.child.kind)]);
 								return ahead.includes((node as { $type?: unknown }).$type) ? [node] : [];
 							}
-							const holder = hop.slot.chain?.storage[0] === hop.child.kind ? storedSlotRead(node, hop.slot.accessor, `_${hop.slot.name}`) : node[hop.slot.accessor]?.();
+							const holder = hop.slot.chain?.storage[0] === hop.child.kind ? storedSlotRead(node, hop.slot.propertyName, `_${hop.slot.name}`) : node[hop.slot.propertyName]?.();
 							return (Array.isArray(holder) ? holder : [holder]).filter((c): c is Built => c !== undefined && c !== null);
 						})
 					);
 				}
 				const owners = levels[path.length]!;
-				const onOwner = owners.length > 0 && owners.every((o) => o[option.accessor]?.() === sample.value);
+				const onOwner = owners.length > 0 && owners.every((o) => o[option.propertyName]?.() === sample.value);
 				const onOther = levels.slice(0, path.length).some((nodesAt, level) =>
-					chain[level]!.slots?.some((s) => s.registered === true && s.accessor === option.accessor) === true &&
-					nodesAt.some((n) => n[option.accessor]?.() === sample.value)
+					chain[level]!.slots?.some((s) => s.registered === true && s.propertyName === option.propertyName) === true &&
+					nodesAt.some((n) => n[option.propertyName]?.() === sample.value)
 				);
 				return onOwner && !onOther
 					? 'honoured'
@@ -281,7 +281,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 			if (ownerId !== undefined) run('tagged', (withOption) => atRoot(nestedConfig(true, withOption)));
 			if (root.factoryShape === 'forwarded' && path.length === 1 && root.factoryFields?.length === 1 && !(root.slots ?? []).some((s) => s.name === option.name)) {
 				run('bag', (withOption) => {
-					const bag = withOption ? { [option.accessor]: sample.value } : undefined;
+					const bag = withOption ? { [option.propertyName]: sample.value } : undefined;
 					return owner.factoryShape === 'spread' ? build!({ ...bag }) : build!({ ...(rests[0] as { values: object }).values }, bag);
 				});
 			}

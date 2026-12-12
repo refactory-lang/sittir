@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", and Task 7 is next; Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", Tasks 6–10 are done and Part 2 is open as one PR; Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
 
 ## Global Constraints
 
@@ -231,15 +231,17 @@ It also proposes the shapes' names, and the name of the mapped type that writes 
 **Interfaces:**
 - Produces, from `@sittir/model/node-model`: the shapes and key lists Task 6 names; `NodeModelRecord`, `NodeModelNode`, `NodeModelSlot`, `NodeModelValue`, `NodeModelAlias` and `NodeModelEntry`.
 
-- [ ] **Step 1: Declare the shapes, their key lists and the record's types.**
-- [ ] **Step 2: Add the `implements` clauses and `NodeMap`'s `extends`.**
+- [x] **Step 1: Declare the shapes, their key lists and the record's types.**
+- [x] **Step 2: Add the `implements` clauses and `NodeMap`'s `extends`.**
   Run: `pnpm exec tsrs -p packages/codegen/tsconfig.json --noEmit`
   Expected: green.
-- [ ] **Step 3: Prove the check once.** Change one class member's type to one its shape refuses, see tsrs fail on that class, and revert.
-- [ ] **Step 4: Commit**
+- [x] **Step 3: Prove the check once.** Change one class member's type to one its shape refuses, see tsrs fail on that class, and revert.
+- [x] **Step 4: Commit**
   ```bash
   git commit -m "refactor(model): the node model's shapes, which the node-model classes implement"
   ```
+
+**Status:** done. The shapes are in `node-model.ts`; the member types they name are in `node-model-members.ts` (workspace-only exports). The slot's input is `declaredRequired`, and `required`, `multiple` and `nonEmpty` are its getters. `layout`, `anon` and a value's `name` are stamped with the record facts; `leaf`, `flagTokens`, `slotDefaults`, `spellings`, `leafPattern`, `elementKinds` and the map's `relaxedKeywords` are getters or pass facts. The delimiter facets get no member: the slots' `delimiterRole` carries them. A getter keeps the model's order; what has no order is written sorted (Task 8). The `delimiterPreference` record value's structure change awaits the user.
 
 ### Task 8: The serializer writes the shapes' members
 
@@ -248,17 +250,17 @@ It also proposes the shapes' names, and the name of the mapped type that writes 
 - Modify the readers to the shapes' member names: `bindings/input.ts`, `bindings/facts.ts`, `tools/src/validate/common.ts`, `rust/crates/sittir-parity-tests/tests/read_census.rs`, `scripts/ci/paired-refs/built-text.mjs`, and the tests that read the file (Task 6's list).
 - Test: `emitters/__tests__/node-model-serializer.test.ts`.
 
-- [ ] **Step 1: Write the failing test.** For python:
+- [x] **Step 1: Write the failing test.** For python:
   - every key of every written node, slot and value is in its shape's key list;
   - a node's written record equals the serializer's output for its class instance;
   - each value's JSON kind (string, number, boolean, array or object) is the one the written-out type names.
-- [ ] **Step 2: Run it, and see it fail.**
+- [x] **Step 2: Run it, and see it fail.**
   Run: `pnpm exec vitest run packages/codegen/src/emitters/__tests__/node-model-serializer.test.ts`
-- [ ] **Step 3: Write the serializer, and move the readers to the new key names.**
-- [ ] **Step 4: Run the tests, the Rust parity test and `built-text.mjs`'s test.**
+- [x] **Step 3: Write the serializer, and move the readers to the new key names.**
+- [x] **Step 4: Run the tests, the Rust parity test and `built-text.mjs`'s test.**
   Run: `pnpm exec vitest run packages/codegen packages/tools && cargo test -p sittir-parity-tests && node --test scripts/ci/paired-refs/built-text.test.mjs`
   Expected: green, and the base's failures only.
-- [ ] **Step 5: Regenerate, compare and validate.**
+- [x] **Step 5: Regenerate, compare and validate.**
   Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
   Expected: only `packages/*/.sittir/node-model.json5` changes, and no row moves. In the record's diff:
   - every removed key comes back under its shape's member name;
@@ -266,10 +268,12 @@ It also proposes the shapes' names, and the name of the mapped type that writes 
   - no value changes under a key that kept its name.
 
   Any other change is a stop for review.
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
   ```bash
   git commit -m "refactor(codegen): node-model.json5 is the node model's shapes written out"
   ```
+
+**Status:** done. `exported`, `leaf`, `storageInfo` and `irKey` are optional in the shapes and written only when true or present. `registered` is its own stamped slot fact (the factory map's answer), not `registeredOption`. A delimiter preference writes its facet slot whole. A list's bound element names are read from its written values, since the record's `elementKinds` holds parse kinds. `admitsOnlyWhitespace` is a stamped pattern fact, written by csharp, go and java. The record changes only by the ruled key names, the added and omitted members, three `foldedKinds` orderings and python `string`'s `delimiterPreference` value.
 
 ### Task 9: The readers read the record's types and facts
 
@@ -281,21 +285,25 @@ It also proposes the shapes' names, and the name of the mapped type that writes 
 - Create: `packages/model/src/node-model-portable.ts`, declaring `PortableNodeModel` (Task 1 notes, ruling 2), with its slot typed as the record's slot; and `packages/model/src/effects.ts`, with `LeadMatch` and `LeadWithin` moved from `dsl/verbs/effects.ts`. Both are workspace-only exports. `emitPortableNodeModel` is typed with `PortableNodeModel`, and the copies go: `PortableModel` and `ModelKind` in the tools tests, and `PortableNodeModel` in `portable-read-entries-unique.test.ts`. If the writer writes slot facts beyond the record's slot (`ModelSlot`'s own), that's a stop for review.
 - Test: the tools suite. Every `LoadedNodeModel` table is unchanged, for every grammar with a record.
 
-- [ ] **Step 1: Write the comparison.** Before the change, dump every `LoadedNodeModel` table, for every grammar with a record, to a scratch file.
-- [ ] **Step 2: Move the readers, and declare the portable node model's type.**
-- [ ] **Step 3: Compare.** Expected: every table is equal, and `node-model-portable.json5` is byte-identical. A difference is a stop for review.
-- [ ] **Step 4: Run the type check and the suite.**
+- [x] **Step 1: Write the comparison.** Before the change, dump every `LoadedNodeModel` table, for every grammar with a record, to a scratch file.
+- [x] **Step 2: Move the readers, and declare the portable node model's type.**
+- [x] **Step 3: Compare.** Expected: every table is equal, and `node-model-portable.json5` is byte-identical. A difference is a stop for review.
+- [x] **Step 4: Run the type check and the suite.**
   Run: `pnpm run type-check && pnpm test`
   Expected: the base's failures only.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   ```bash
   git commit -m "refactor(tools): the record's readers read its types and facts from @sittir/model"
   ```
 
+**Status:** done. The `LoadedNodeModel` tables are equal for all eight grammars except three `folds` orderings and three `factoryFields` entries that were `[]` and are absent; `node-model-portable.json5` is byte-identical. `PortableNodeModel` is declared in `node-model-portable.ts` with the declarations its closure names (`ModelSlot`, `ModelMount`, `SlotStep`, `SlotSelector`, `Adjacent`, `Pin`, `NamespaceLevel`, `ContainerUnwrap`, `ContainerDataSlot`), and `LeadMatch` and `LeadWithin` are in `effects.ts`; the writer is typed with it and the three copies are gone. The portable slot keeps the portable file's own name `storage` for the fact the record calls `storageInfo`: Part 2's byte-identity freezes `node-model-portable.json5`, and the two names unify when a part may change that file. `ModelNode` is the bindings' normalized view (every member filled, null or empty) and shares no member type with the record's node, so it keeps its own declaration.
+
 ### Task 10: Part 2's gate and PR
 
-- [ ] **Step 1: Run Task 5's Steps 1–4.** The one exception is Step 1's expected output: only `packages/*/.sittir/node-model.json5` changes, as Task 8, Step 5 compared it.
-- [ ] **Step 2: Open the PR.** Tick Tasks 6–10 and the Status line here, and mark the metadata plan's Tasks 18–19 as replaced by this part. Report to brainstorm.
+- [x] **Step 1: Run Task 5's Steps 1–4.** The one exception is Step 1's expected output: only `packages/*/.sittir/node-model.json5` changes, as Task 8, Step 5 compared it.
+- [x] **Step 2: Open the PR.** Tick Tasks 6–10 and the Status line here, and mark the metadata plan's Tasks 18–19 as replaced by this part. Report to brainstorm.
+
+**Status:** done; Part 2 is open as one PR. The gate ran at the merged head: regen leaves every generated file outside the eight `node-model.json5` unchanged, `validate:native` and `validate:history` pass, the baseline holds against master's (pass 25404, fail 4, both sides), type-check, lint, the suite (1421 files, 21173 tests) and the glossary ratchet are green. Codex's review of the PR raised four findings: the writer resolves slot storage on demand (fixed, with a test red without it), the key lists reject widened arrays and the value variants are proved to list every member (fixed), an alias writes no `kindId` as before (unchanged), and the reader still gives a delimiter facet's factory option its fixed metadata as before (unchanged).
 
 ## Part 3: The DSL model
 

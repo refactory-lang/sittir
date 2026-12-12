@@ -1,7 +1,8 @@
 import type { PortableCondition, QueryPlan, QuerySubject, SlotFlagRefusal, SlotFlagTest, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD } from '../../../bindings/facts.ts';
-import { capturedKinds, type SlotRoute, type SlotStep } from '../../../bindings/routes.ts';
+import { capturedKinds, type SlotRoute } from '../../../bindings/routes.ts';
+import { type SlotStep } from '@sittir/model/node-model-portable';
 import { storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../../compiler/model/node-map.ts';
 import { keywordTestOf, loweredPlan, type PresenceKeywordOf, type SlotSubjectOf } from './read-tests.ts';
 

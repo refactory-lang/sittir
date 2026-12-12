@@ -36,7 +36,7 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 			if (delimited === undefined) continue;
 			const members = (nodeMap.normalizedRules[nodeStorage.kind] as { members: unknown[] }).members;
 			const text = `${sampleOf(delimited.open, members[0])}test${sampleOf(delimited.close, members.at(-1))}`;
-			const template = hostTemplateFor(kind, REPARSE_HOSTS, supertypes, { root: nodeMap.root }) ?? '$r';
+			const template = hostTemplateFor(kind, REPARSE_HOSTS, supertypes, { root: nodeMap.root ?? undefined }) ?? '$r';
 			const hosted = applyHost(template, text);
 			const root = engine.parse(hosted.text);
 			expect(root.$errors, `${kind}: ${JSON.stringify(hosted.text)}`).toHaveLength(0);

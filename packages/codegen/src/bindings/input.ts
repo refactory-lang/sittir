@@ -1,6 +1,7 @@
-import type { PortableMountCall } from '@sittir/types';
 import { existsSync, readFileSync } from 'node:fs';
-import { isWrittenListStorage, slotKindsOf } from '../emitters/node-model-read.ts';
+import { slotKindsOf } from '../emitters/node-model-read.ts';
+import { storageCollapsesMultiplicity } from '../compiler/model/node-map.ts';
+import type { NodeModelEntry, NodeModelNode, NodeModelRecord, NodeModelSlot, NodeModelValue } from '@sittir/model/node-model';
 import { boundNameAt, boundNameOf } from '../dsl/bind.ts';
 import { groupLiftNames } from '../dsl/annotations.ts';
 import { GLOBAL_WORDSET } from '../compiler/model/reserved-wordsets.ts';
@@ -10,115 +11,48 @@ import { CHOICE, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../types/rule-types
 import { boundFieldNameOf, leadEffectsOf, type BindingEffect } from '../dsl/verbs/effects.ts';
 import { parsePreferencePath } from '../dsl/primitives/preference-path.ts';
 import { type OptionsConfig, readOptionsBlock } from '../dsl/wire/options-block.ts';
-import { bindFacts, bindingsPath, type EnumMember, type ListDelimiter, type ModelMount, type ModelNode, type ModelSlot, type SlotModel, VOCABULARY_DIR } from './facts.ts';
+import { bindFacts, bindingsPath, type ModelNode, type SlotModel, VOCABULARY_DIR } from './facts.ts';
+import { type ModelMount } from '@sittir/model/node-model-portable';
 import { readBindings } from './read.ts';
 import { expandHeldSlots, projectLeadFacts } from './lead-facts.ts';
 import type { GrammarInput, LayoutSlot } from './routes.ts';
 import { canonicalFacts, compositionOf, type Vocabulary, readVocabulary, resolveFlags } from './vocabulary.ts';
 
-export interface NodeModelValue {
-	readonly kind?: string;
-	readonly multiplicity?: string;
-	readonly value?: string;
-	readonly name?: string;
-	readonly parseKind?: string;
-	readonly relaxedKeywords?: readonly string[];
-	readonly seat?: {
-		readonly kind: string;
-		readonly shape: string;
-		readonly mount?: string;
-		readonly call?: PortableMountCall;
-		readonly nested?: Readonly<Record<string, PortableMountCall>>;
-	};
-}
+export type ResolvedModelNode = NodeModelNode & { readonly storageNode?: string };
 
-export interface NodeModelSlot {
-	readonly name: string;
-	readonly accessor: string;
-	readonly required?: boolean;
-	readonly multiple?: boolean;
-	readonly storage?: string;
-	readonly registered?: true;
-	readonly valueSource?: true;
-	readonly values?: readonly NodeModelValue[];
-	readonly chain?: ModelSlot['chain'];
-}
-
-export interface NodeModelNode {
-	readonly kind: string;
-	readonly modelType?: string;
-	readonly unit?: true;
-	readonly layout?: true;
-	readonly seated?: true;
-	readonly anon?: true;
-	readonly defaultSubtype?: string;
-	readonly renamedFrom?: string;
-	readonly slots?: readonly NodeModelSlot[];
-	readonly subtypes?: readonly string[];
-	readonly foldedKinds?: readonly string[];
-	readonly elementKinds?: readonly string[];
-	readonly members?: readonly EnumMember[];
-	readonly text?: string;
-	readonly pattern?: string;
-	readonly variantOf?: string;
-	readonly splitFrom?: string;
-	readonly aliasStorage?: string;
-	readonly textLeavesThrough?: readonly string[];
-	readonly interiorPart?: string;
-	readonly shownAs?: readonly string[];
-	readonly spelledFields?: Readonly<Record<string, string>>;
-	readonly trailingDelimiter?: ListDelimiter;
-	readonly singleElementNeedsTrailing?: true;
-	readonly separator?: string;
-	readonly templateLayout?: unknown;
-}
-
-export interface NodeModelAlias {
-	readonly kind: string;
-	readonly modelType: 'alias';
-	readonly aliasStorage: string;
-	readonly typeName: string;
-	readonly irKey: string;
-	readonly builderPath?: readonly string[];
-	readonly builderPathAlternates?: readonly (readonly string[])[];
-	readonly seated?: true;
-	readonly renamedFrom?: string;
-	readonly splitFrom?: string;
-	readonly variantOf?: string;
-}
-
-export type NodeModelEntry<N extends { readonly kind: string }> = N | NodeModelAlias;
-
-export function resolvedModelNodes<N extends { readonly kind: string; readonly modelType?: string }>(entries: readonly NodeModelEntry<N>[]): readonly N[] {
-	const byKind = new Map(entries.flatMap((entry) => (entry.modelType === 'alias' ? [] : [[entry.kind, entry as N] as const])));
+export function resolvedModelNodes(entries: readonly NodeModelEntry[]): readonly ResolvedModelNode[] {
+	const byKind = new Map(entries.flatMap((entry) => (entry.modelType === 'alias' ? [] : [[entry.kind, entry] as const])));
 	return entries.map((entry) => {
-		if (entry.modelType !== 'alias') return entry as N;
-		const alias = entry as NodeModelAlias;
-		const storage = byKind.get(alias.aliasStorage);
-		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
-		const { modelType: _alias, ...identity } = alias;
+		if (entry.modelType !== 'alias') return entry;
+		const storage = byKind.get(entry.storageNode);
+		if (storage === undefined) throw new Error(`node model: alias '${entry.kind}' names storage '${entry.storageNode}', which has no entry`);
+		const { modelType: _alias, ...identity } = entry;
 		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
 	});
 }
 
-export interface NodeModelRecord {
-	readonly reservedWordsets?: Readonly<Record<string, readonly string[]>>;
-	readonly nodes: readonly NodeModelEntry<NodeModelNode>[] | Readonly<Record<string, NodeModelEntry<NodeModelNode>>>;
-}
+const nodesOf = (record: NodeModelRecord): readonly ResolvedModelNode[] => resolvedModelNodes(record.nodes);
 
-const nodesOf = (record: NodeModelRecord): readonly NodeModelNode[] =>
-	resolvedModelNodes(Array.isArray(record.nodes) ? record.nodes : Object.values(record.nodes));
+const valuesOf = (slot: NodeModelSlot): readonly NodeModelValue[] => slot.values;
+
+const isListStorage = (slot: NodeModelSlot): boolean => slot.multiple && !storageCollapsesMultiplicity(slot.storageInfo ?? 'verbatim');
+
+const seatOf = (value: NodeModelValue) => (value.kind === 'node-ref' ? value.seat : undefined);
 
 const mountsOf = (slot: NodeModelSlot): { readonly mounts?: Readonly<Record<string, ModelMount>> } => {
-	const mounts = (slot.values ?? []).flatMap(({ seat }) =>
-		seat?.shape === 'arm' && seat.mount !== undefined && seat.call !== undefined
+	const mounts = valuesOf(slot).flatMap((value) => {
+		const seat = seatOf(value);
+		return seat?.shape === 'arm' && seat.mount !== undefined && seat.call !== undefined
 			? [[seat.kind, { mount: seat.mount, call: seat.call, ...(seat.nested === undefined ? {} : { nested: seat.nested }) }] as const]
-			: []
-	);
+			: [];
+	});
 	return mounts.length === 0 ? {} : { mounts: Object.fromEntries(mounts) };
 };
 
-const seatedOf = (slot: NodeModelSlot, shape: 'flatten' | 'tuple'): readonly string[] => (slot.values ?? []).flatMap(({ seat }) => (seat?.shape === shape ? [seat.kind] : []));
+const seatedOf = (slot: NodeModelSlot, shape: 'flatten' | 'tuple'): readonly string[] => valuesOf(slot).flatMap((value) => {
+	const seat = seatOf(value);
+	return seat?.shape === shape ? [seat.kind] : [];
+});
 
 const seatShapesOf = (slot: NodeModelSlot): { readonly flattens?: readonly string[]; readonly tuples?: readonly string[] } => {
 	const flattens = seatedOf(slot, 'flatten');
@@ -127,7 +61,8 @@ const seatShapesOf = (slot: NodeModelSlot): { readonly flattens?: readonly strin
 };
 
 function contextualKeywordsOf(slot: NodeModelSlot, reserved: ReadonlySet<string>): { readonly contextualKeywords?: Readonly<Record<string, readonly string[]>> } {
-	const byWord = (slot.values ?? []).flatMap((value) => {
+	const byWord = valuesOf(slot).flatMap((value) => {
+		if (value.kind !== 'node-ref') return [];
 		const word = value.parseKind ?? value.name;
 		const contextual = (value.relaxedKeywords ?? []).filter((text) => !reserved.has(text));
 		return word === undefined || contextual.length === 0 ? [] : [[word, contextual] as const];
@@ -185,53 +120,55 @@ function spelledTokens(rules: Readonly<Record<string, Rule<'evaluate'>>>, supert
 	return (kind) => [...new Set(within(kind))];
 }
 
+const slotsOf = (node: ResolvedModelNode): readonly NodeModelSlot[] => ('slots' in node ? node.slots : []);
+
+const textOf = (node: ResolvedModelNode): string | null => ('text' in node ? node.text : 'fixedLiteralText' in node ? (node.fixedLiteralText ?? null) : null);
+
 export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGrammarFacts, 'rules' | 'supertypes'>): SlotModel {
 	const spells = spelledTokens(grammar.rules ?? {}, new Set(grammar.supertypes ?? []));
-	const reserved = new Set(record.reservedWordsets?.[GLOBAL_WORDSET] ?? []);
+	const reserved = new Set(record.reservedWordsets[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
 	const splitFromOf = new Map(nodesOf(record).map((n) => [n.kind, n.splitFrom] as const));
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
 			kind: n.kind,
-			modelType: n.modelType ?? 'branch',
+			modelType: n.modelType,
 			unit: n.unit === true,
 			layout: n.layout === true,
 			seated: n.seated === true,
 			anon: n.anon === true,
-			defaultSubtype: n.defaultSubtype ?? null,
-			slots: (n.slots ?? []).map((s) => ({
+			defaultSubtype: 'defaultVariantSubtype' in n ? (n.defaultVariantSubtype ?? null) : null,
+			slots: slotsOf(n).map((s) => ({
 				name: s.name,
-				propertyName: s.accessor,
-				required: s.required ?? false,
-				multiple: isWrittenListStorage(s),
-				storage: s.storage ?? 'verbatim',
+				propertyName: s.propertyName,
+				required: s.required,
+				multiple: isListStorage(s),
+				storage: s.storageInfo ?? 'verbatim',
 				kinds: slotKindsOf(s),
-				terminals: (s.values ?? []).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),
+				terminals: valuesOf(s).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),
 				...contextualKeywordsOf(s, reserved),
-				...((s.values ?? []).length > 0 && s.values!.every((v) => v.kind === 'terminal' && v.value !== undefined) ? { fixedTokens: true as const } : {}),
-				...(s.registered === true ? { registered: true as const } : {}),
+				...(valuesOf(s).length > 0 && valuesOf(s).every((v) => v.kind === 'terminal' && v.value !== undefined) ? { fixedTokens: true as const } : {}),
+				...(s.registered !== undefined ? { registered: true as const } : {}),
 				...(s.valueSource === true ? { valueSource: true as const } : {}),
 				...mountsOf(s),
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: n.subtypes ?? n.foldedKinds?.filter((kind) => kind !== n.kind && splitFromOf.get(kind) !== n.kind) ?? [],
-			elementKinds: n.modelType === 'list' ? (n.slots ?? []).filter((s) => s.multiple === true).flatMap(slotKindsOf) : [],
-			enumMembers: n.members ?? [],
-			text: n.text ?? null,
-			pattern: n.pattern ?? null,
+			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && splitFromOf.get(kind) !== n.kind) ?? []),
+			elementKinds: n.modelType === 'list' ? slotsOf(n).filter((s) => s.multiple).flatMap(slotKindsOf) : [],
+			enumMembers: 'members' in n ? n.members : [],
+			text: textOf(n),
+			pattern: 'pattern' in n ? (n.pattern ?? null) : null,
 			variantOf: n.variantOf ?? null,
 			splitFrom: n.splitFrom ?? null,
-			aliasStorage: n.aliasStorage ?? null,
-			interiorPart: n.interiorPart ?? null,
+			aliasStorage: n.storageNode ?? null,
+			interiorPart: 'interiorPart' in n ? (n.interiorPart ?? null) : null,
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			shownAs: n.shownAs ?? [],
 			spells: spells(n.kind),
-			...(n.templateLayout === undefined ? {} : { templateLayout: n.templateLayout }),
-			...(n.spelledFields === undefined ? {} : { spelledFields: n.spelledFields }),
-			...(n.modelType === 'list' && n.trailingDelimiter !== undefined
-				? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}) } }
-				: {})
+			...('templateLayout' in n && n.templateLayout !== undefined ? { templateLayout: n.templateLayout } : {}),
+			...('spelledFields' in n && n.spelledFields !== undefined ? { spelledFields: n.spelledFields } : {}),
+			...(n.modelType === 'list' ? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}) } } : {})
 		});
 	}
 	return out;

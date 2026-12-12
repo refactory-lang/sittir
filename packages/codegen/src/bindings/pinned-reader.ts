@@ -15,30 +15,10 @@ import type {
 	ScmAPI,
 	String as QueryString
 } from '@sittir/scm';
-import type { LeadMatch } from '../dsl/verbs/effects.ts';
+import type { LeadMatch } from '@sittir/model/effects';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
-import {
-	type Anchor,
-	type BindingFacts,
-	type BindingPattern,
-	type BindingsRoundTrip,
-	type PatternReference,
-	type ChildFact,
-	type ClaimFact,
-	type ContainerFact,
-	type LeadLeadMatch,
-	type MatchRead,
-	type SlotFact,
-	type PatternOrigin,
-	type PredicateArgument,
-	type CaptureSite,
-	type PredicateFact,
-	type SlotSelector,
-	type TemplateFact,
-	type UnclaimedFact,
-	BindingsSyntaxError,
-	WILDCARD
-} from './facts.ts';
+import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD } from './facts.ts';
+import { type SlotSelector } from '@sittir/model/node-model-portable';
 
 type Kinds = LanguageEngine<ScmAPI>['kinds'];
 

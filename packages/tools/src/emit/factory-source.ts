@@ -1,16 +1,6 @@
-import {
-	buildFactoryNodeFromReference,
-	type FactoryDispatchArtifacts,
-	type FactoryEntry,
-	type FactoryDispatchOpts,
-	type IrEntry,
-	type IrSurface,
-	type ReadNodeLike,
-	seatKindOf,
-	type Seat,
-	type SeatTable
-} from '../validate/common.ts';
-import type { FactoryShape } from '../codegen-surface.ts';
+import { buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type FactoryEntry, type FactoryDispatchOpts, type IrEntry, type IrSurface, type ReadNodeLike, seatKindOf, type SeatTable } from '../validate/common.ts';
+import { type Seat } from '@sittir/model/node-model-members';
+import type { FactoryShape } from '@sittir/model/node-model-members';
 import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import { isStorageKey, mapTriviaEntries, sidesOf } from '@sittir/common/utils';

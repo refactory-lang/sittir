@@ -9,7 +9,8 @@ import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
 	type StoredHoist } from './node-members.ts';
 import { findOwnKindEntry, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
-import type { AssembledAlias, AuthoredCompound, ModelType, StorageNode } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AuthoredCompound, StorageNode } from '../compiler/model/node-map.ts';
+import type { ModelType } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, isUnresolvedRef, isNamelessCopy, isFoldedCopy } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -182,7 +183,7 @@ function delimitedHost(
 	triviaKinds: ReadonlySet<string>
 ): string {
 	const table = { hosts: hosts?.hosts ?? {}, priority: hosts?.priority ?? REPARSE_HOST_PRIORITY, gated: hosts?.gated ?? [] };
-	const host = hostTemplateFor(kind, table, kindToSupertypes(nodeMap), { root: nodeMap.root });
+	const host = hostTemplateFor(kind, table, kindToSupertypes(nodeMap), { root: nodeMap.root ?? undefined });
 	if (host !== undefined) return host;
 	if (triviaKinds.has(kind)) return '$r';
 	throw emitShapeFailure({

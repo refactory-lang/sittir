@@ -2,7 +2,8 @@ import type { NodeMap } from '../compiler/types.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { isParserHiddenKind } from '../dsl/symbol-table.ts';
-import type { AssembledAlias, AssembledNonterminal, AssembledNode, ModelType } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledNonterminal, AssembledNode } from '../compiler/model/node-map.ts';
+import type { ModelType } from '@sittir/model/node-model-members';
 import {
 	AbstractAssembledCompound, AssembledLexedPattern,
 	AssembledSupertypeEnvelope,

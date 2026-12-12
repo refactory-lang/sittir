@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import { describe, expect, it } from 'vitest';
 import type { PortableBuildTable, PortableCondition } from '@sittir/types';
 import { FULL_PIPELINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
@@ -17,14 +18,9 @@ import { loadInputs } from '../../src/inventory/index.ts';
 
 type Grammar = 'python' | 'rust' | 'typescript';
 
-interface ModelKind {
-	readonly read?: readonly { readonly test: readonly PortableCondition[] }[];
-	readonly covered?: readonly { readonly path: string; readonly cases: number; readonly refinements: readonly string[]; readonly overlapping?: readonly string[] }[];
-}
-
 const tables: Readonly<Record<Grammar, PortableBuildTable>> = { python: pythonTable, rust: rustTable, typescript: typescriptTable };
 
-const modelOf = (grammar: Grammar): Readonly<Record<string, ModelKind>> => JSON.parse(readFileSync(nodeModelPath(grammar, PORTABLE_NODE_MODEL_FILE), 'utf8')).kinds;
+const modelOf = (grammar: Grammar): PortableNodeModel['kinds'] => (JSON.parse(readFileSync(nodeModelPath(grammar, PORTABLE_NODE_MODEL_FILE), 'utf8')) as PortableNodeModel).kinds;
 
 const armless = (grammar: Grammar): readonly string[] =>
 	Object.entries(tables[grammar].paths)

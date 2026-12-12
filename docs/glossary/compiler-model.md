@@ -12,10 +12,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 
 
-### `packages/codegen/src/compiler/model/node-map.ts::FieldStorageKind`
-
-How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`count`/`bitflag` (keyword presence collapsed: whether the keyword is there, how many times it occurs, which of several occur), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::storesNodes`
 
 Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
@@ -1092,23 +1088,6 @@ The text between the list's items: its elements slot's separator (`canonicalSepa
 	 */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::UnresolvedRef`
-
-```text
-/**
- * Unresolved kind reference — used during derivation, before the
- * `resolveSlotRefs` pass replaces it with the actual AssembledNode.
- * Kept in the `NodeRef.node` union so diagnostic / serialization paths
- * can surface dangling references as typed values.
- */
-```
-
-```text
-// ============================================================================
-// 2. Slot model & derivation
-// ============================================================================
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef`
 
 ```text
@@ -1756,25 +1735,6 @@ The public-symbol kind id link stamped on a list's separator string, or `undefin
 ```text
 // Reserved or restricted identifiers that cannot be top-level function names
 // in strict-mode TypeScript (or would shadow globals in problematic ways).
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::ModelType`
-
-```text
-/** Every shape an assembled node can take: `'envelope'` (single-symbol
- *  passthrough body), `'branch'` (a seq/choice of members), `'polymorph'`
- *  (a choice of leaf-shaped members — a node holding one union slot),
- *  `'supertype'` (`AssembledSupertype`: a collection of subtypes with no
- *  slot; never a polymorph), `'enum'` (closed set of literals),
- *  `'token'` (a single fixed literal — `AssembledKeyword`/`AssembledPunctuation`
- *  share this discriminant, distinguished by their `word` getter), `'pattern'`
- *  (open regex/text-shaped leaf), `'list'` (a repeated element with genuine
- *  per-instance separator variability). A closed
- *  union so a switch over it can be exhaustive: a new shape then fails to
- *  compile at each site that has to say something about it, rather than
- *  falling into a `default` that quietly answers for it. See
- *  `compoundModelTypeFor`/`branchClassFor` for how a rule's shape maps to
- *  `'envelope'`/`'branch'`/`'polymorph'` and its constructing class. */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::typeName`
@@ -4714,14 +4674,6 @@ The template emitter's static seams and the full-form stamp (`stampFullForms`) b
 
 The grammar's word-class test for one character: the ASCII table (`wordCharAsciiTable`) over the word matcher, with a Unicode letter-or-number fallback above ASCII, and `\w` when the grammar has no word matcher. The template emitter's `isWordChar` and the full-form stamp's edge context are both this predicate.
 
-### `packages/codegen/src/compiler/model/node-map.ts::FullForm`
-
-The literal delimiters a kind's text carries around its one text content: `open` and `close`, each a `FullFormAffix`. A builder that takes the content also takes the whole text (`fullForm`).
-
-### `packages/codegen/src/compiler/model/node-map.ts::FullFormAffix`
-
-One side of a full form: the `texts` it may be spelled with (one for a fixed delimiter, several for a spelling choice), and the `slot` (a field name) that records which was typed, when there is a choice.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::fullForm`
 
 The kind's full form, stamped by `stampFullForms`; undefined when the kind's text is not literal delimiters around one text content.
@@ -5130,50 +5082,6 @@ The leaf text of a nonterminal's content when the content is a single literal le
 
 The role (`DelimiterFacetRole`) this slot plays in a delimiter, as the delimiter facets assign it. Undefined for a slot that plays none.
 
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacetRole`
-
-The role a slot plays in a delimiter: `input`, `preferred`, `run`, `mirror`, or `content`.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterArm`
-
-One text a delimiter accepts as an arm: its text and whether it is confined to one line.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterArm::singleLine`
-
-Whether the arm's text is confined to one line.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterArm::text`
-
-The arm's delimiter text.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets`
-
-The facets of one delimiter: its open and close text, the arms it accepts, and its optional run, close-lead and escape spellings. The delimiter facets stamp one on a compound.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::arms`
-
-The arms the delimiter accepts (`DelimiterArm`).
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::close`
-
-The closing text of the delimiter.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::closeLead`
-
-The text that leads into the close, read before the close token.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::escape`
-
-The escape text that keeps a delimiter character inside a literal, when the delimiter has one.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::open`
-
-The opening text of the delimiter.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::run`
-
-The repeated-character text a delimiter run is made of, when the delimiter is a run.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::FreeText`
 
 The free-text facet of a compound: the leaves it covers, the index ranges it excludes, the opening texts, and an optional gate.
@@ -5333,11 +5241,11 @@ Whether a slot's values alone guarantee it is present: at least one value, and e
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::required`
 
-Set by `foldedRequired` when a slot folded from several positions is always present although its values, read one by one, do not say so. `isRequired` and `isNonEmpty` read it. `relaxToOptional` clears it.
+Whether the slot is required: the rule says so (`declaredRequired`) or every value is present.
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::required`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::declaredRequired`
 
-The slot's `required` stamp (`AssembledNonterminal.required`), passed through `with`.
+The slot's `declaredRequired` stamp (`AssembledNonterminal.declaredRequired`), passed through `with`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotFoldCtx`
 
@@ -7399,10 +7307,6 @@ The key a flattened seat is named by.
 
 The function that flattens a seat.
 
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat`
-
-A seat of a node: a slot a sub-factory fills.
-
 ### `packages/codegen/src/compiler/model/sub-factories.ts::SeatSource`
 
 Where a seat's value comes from.
@@ -7411,14 +7315,6 @@ Where a seat's value comes from.
 
 The spliced envelope of a nonterminal slot, or undefined when the slot has none.
 
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat::call`
-
-The mount call the seat makes, when it has one.
-
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat::nested`
-
-The nested arms of the seat, from the seat's direct hosts.
-
 ### `packages/codegen/src/compiler/model/sub-factories.ts::mountCallOf`
 
 The portable mount call a sub-factory makes.
@@ -7426,10 +7322,6 @@ The portable mount call a sub-factory makes.
 ### `packages/codegen/src/compiler/model/sub-factories.ts::FlattenedSeat::always`
 
 `true` on a flattened seat whose members always merge into the parent rather than nesting under the key.
-
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat::always`
-
-`true` on a flatten seat that always merges its group's members into the parent rather than nesting them under the key.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::WrapperChain`
 
@@ -7999,10 +7891,6 @@ The leaf kinds a text reaches through this envelope (`RecordFacts`). Throws befo
 
 The one interior part's name, or undefined (`RecordFacts`). Throws before the surface pass.
 
-### `packages/codegen/src/compiler/model/node-map.ts::SlotChain`
-
-How a hoisted slot's value is stored through its wrappers: the wrappers' storage keys and slot names in order, and `list` when the chain reads as a list.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::chain`
 
 The slot's wrapper chain, undefined when the slot is not hoisted through one. The surface pass writes it; a read before that throws.
@@ -8050,10 +7938,6 @@ A registered slot's default as the factory takes it: the spelling text for a spe
 ### `packages/codegen/src/compiler/model/surface.ts::stampSlotFactoryFacts`
 
 Writes each slot's factory facts from the factory map. A slot held by two kinds is written once, holding a fact when either kind's factory reads it. A kind with factory slots and no factory shape is an error.
-
-### `packages/codegen/src/emitters/node-model.ts::separatorDefaultOf`
-
-The record's `separator` of a list's item slot: the declared separator arm as a kind id, an empty object when none is declared, undefined for every other slot.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::shownAs`
 
@@ -8247,3 +8131,55 @@ The seats of a list's elements, undefined for every other node and for a list wi
 ### `packages/codegen/src/compiler/model/node-model.ts::shownAsOf`
 
 For each storage kind, the display names it parses under other than its own, from the display unions and the field aliases. A storage that parses under its own name shows as nothing else.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::layout`
+
+Whether the node is a layout kind, stamped by the last pass from the node map's layout set.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::anon`
+
+Whether the node's kind is anonymous, stamped by the last pass from the kind entries.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::leaf`
+
+Whether the node is a leaf: a pattern, an enum or a unit.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::declaredRequired`
+
+Set by `foldedRequired` when a slot folded from several positions is always present although its values, read one by one, do not say so. `isRequired` and `isNonEmpty` read it. `relaxToOptional` clears it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::multiple`
+
+Whether the slot holds more than one value: some value is an array.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::nonEmpty`
+
+Whether the slot holds at least one value when it holds several: the rule requires it or every array value is non-empty.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::spellings`
+
+The canonical spelling of each terminal value whose spelling differs from its text, by text; undefined when none does.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::flagTokens`
+
+The tokens its flag slots hold: the anonymous texts and the named kinds whose presence sets a flag. Undefined when no slot is a flag.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::slotDefaults`
+
+The value name each slot's default value takes, by the slot's property name. Undefined when no slot has a default.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledPattern::leafPattern`
+
+The pattern as the anchored literal a leaf is matched against, or undefined when the pattern has no text pattern.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::elementKinds`
+
+The parse kind names of the list's elements.
+
+### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::name`
+
+The storage kind name of a node reference whose storage kind differs from its parse kind's; undefined otherwise. The last pass stamps it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registered`
+
+Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.
