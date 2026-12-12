@@ -1485,15 +1485,15 @@ Drops one count of the entry at `at`, which `held` names the form of (`#dropCoun
 
 ### `packages/common/src/built-arena.ts::Arena::placeTextRef`
 
-The built text a leaf placed under a built record names: the leaf's own `$textRef` while it still names a live `TextRef`, else the whole `TextRef` of the leaf's kind and text (`textRef`), which becomes the leaf's `$textRef`. So a leaf placed twice names one `TextRef`, and a leaf whose `TextRef` chunk was freed is written anew. It crosses the releases waiting first (`ArenaRecords.cross`).
+The built text a leaf placed under a built record names: the leaf's own `$textRef` while it still names a live `TextRef`, else the whole `TextRef` of the leaf's kind and its text (`textOfBuilt`), which becomes the leaf's `$textRef`. So a leaf placed twice names one `TextRef`. A placed leaf whose holder was released never reaches it: its callers, a built record's placement (`cellOf`) and an engine's render of the leaf alone, refuse it first (`refuseReleasedLeaf`), as its text read does. It crosses the releases waiting first (`ArenaRecords.cross`).
 
 ### `packages/common/src/built-arena.ts::Arena::textRefAt`
 
-The built text of the `TextRef` at an address, a builder's or native's: its address, its text and the words of its `TextRef` chunk. It is kept per `TextRef` chunk, so asking again while the `TextRef` lives answers the same object. An address in no `TextRef` chunk is refused: a built cell names no `TextRef` there.
+The built text of the `TextRef` at an address, a builder's or native's: its address and the words of its `TextRef` chunk. Its text is not read here: the first read of it (`textOfBuilt`) reads and keeps it, so acquiring a placed leaf (`leafAt`) reads none of its text. It is kept per `TextRef` chunk, so asking again while the `TextRef` lives answers the same object, whose text, once read, every leaf naming it shares. An address in no `TextRef` chunk is refused: a built cell names no `TextRef` there.
 
 ### `packages/common/src/built-arena.ts::Arena::textOfBuilt`
 
-The text of a built text: the text it carries, else the text its `TextRef` names (`textOf`).
+The text of a built text: the text it carries, else the text its `TextRef` names (`textOf`), which it then keeps on the built text, so a placed leaf's text is read once, at its first read.
 
 ### `packages/common/src/built-arena.ts::CellPlace`
 
@@ -1591,7 +1591,7 @@ Whether two leaf sites name one place: the same holder, word and item, whether e
 
 ### `packages/common/src/built-ref.ts::refuseReleasedLeaf`
 
-Refuses a placed arena leaf whose holder record is released, or whose holder's chunk was freed: the holder is the record its site names, tested in the words view the leaf keeps (`Arena::refuseReleasedRead`). A placed leaf's side read (`sideEntries`, `writtenSides`) and its side write (`writeTrivia`) each ask it first, and a built leaf's text read (`leafText`) asks it once its own count test misses, so a leaf kept past its holder never reads or writes the record a reused address names. A leaf that names no site or no words view is not tested. It tests only when the arena's release count (`Arena::releaseCount`) differs from the leaf's (`RELEASE_COUNT`), which its maker stamps with the count its holder was read live at (`Arena::leafAt`) and each pass restamps: with no release since, the holder it last found live still is.
+Refuses a placed arena leaf whose holder record is released, or whose holder's chunk was freed: the holder is the record its site names, tested in the words view the leaf keeps (`Arena::refuseReleasedRead`). A placed leaf's side read (`sideEntries`, `writtenSides`) and its side write (`writeTrivia`) each ask it first, a built leaf's text read (`leafText`) asks it once its own count test misses, and placing a placed leaf under a built record (`cellOf`) or rendering it alone asks it before its `TextRef` is placed (`Arena::placeTextRef`), so a leaf kept past its holder never reads, writes or places what a reused address names. A leaf that names no site or no words view is not tested. It tests only when the arena's release count (`Arena::releaseCount`) differs from the leaf's (`RELEASE_COUNT`), which its maker stamps with the count its holder was read live at (`Arena::leafAt`) and each pass restamps: with no release since, the holder it last found live still is.
 
 ### `packages/common/src/node-data.ts::SideEntries`
 

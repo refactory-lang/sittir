@@ -11,10 +11,10 @@ import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpac
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
-import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
+import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, type ArenaRecordRef } from './built-ref.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition, recordCount } from './record-view.ts';
-import { HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, RELEASE_COUNT, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
+import { HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, RELEASE_COUNT, type LeafHandle, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
@@ -23,7 +23,7 @@ import { sourceOf } from './source-stamp.ts';
 /** A built leaf's text as its arena holds it: the packed address of its whole TextRef, 0 before its leaf is first placed, its text, and the words of the TextRef chunk it lies in. */
 export interface BuiltText {
 	readonly at: number;
-	readonly text: string | undefined;
+	text: string | undefined;
 	readonly data?: ChunkWords;
 }
 
@@ -1079,7 +1079,7 @@ export class Arena {
 	placeTextRef(leaf: object, kind: number, text: BuiltText): BuiltText {
 		this.#crossReleases();
 		if (text.at !== 0 && this.#live(text)) return text;
-		const placed = this.textRef(kind, text.text ?? '');
+		const placed = this.textRef(kind, this.textOfBuilt(text));
 		(leaf as { $textRef: BuiltText }).$textRef = placed;
 		return placed;
 	}
@@ -1097,14 +1097,14 @@ export class Arena {
 		const refs = this.textRefs(at);
 		if (refs === undefined) throw new Error(`a built cell names no TextRef at ${at}`);
 		const { kind, entry } = decodeTextRef(refs, wordOf(at, this.format), this.format);
-		const built: BuiltText = { at, text: this.textOf(at), data: refs };
+		const built: BuiltText = { at, text: undefined, data: refs };
 		(this.#textRefAt[chunk] ??= new Map()).set(at, { kind, entry, built });
 		return built;
 	}
 
 	/** The text of the built text `text`. */
 	textOfBuilt(text: BuiltText): string {
-		return text.text ?? this.textOf(text.at);
+		return text.text ?? (text.text = this.textOf(text.at));
 	}
 
 	/** The words of the TextRef chunk `address` lies in, a read's, native's or a builder's; `undefined` for a chunk of any other kind. */
@@ -2359,6 +2359,7 @@ function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, 
 		arena.adopt(ref.at);
 		return builtCell(ref.at);
 	}
+	refuseReleasedLeaf(value as LeafHandle, arena);
 	const textRef = arena.placeTextRef(value as object, (value as { readonly $type: number }).$type, ref.text);
 	arena.holdText(textRef.at);
 	return builtCell(textRef.at);

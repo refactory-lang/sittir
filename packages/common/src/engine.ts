@@ -22,7 +22,8 @@ import type { DescendantBatch, TreeQuery } from './query.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
 import { grantBuilderBytes, readOwnEntries, readOwnUnits, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import type { TriviaSides } from './trivia.ts';
-import { arenaRefOf, handleArenaOf } from './built-ref.ts';
+import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
+import type { LeafHandle } from './handle.ts';
 import { nodeStorageOf } from './engine-scope.ts';
 import { leafWireSides, type NodeAddress } from './utils.ts';
 
@@ -734,7 +735,10 @@ export function createNativeEngine<
 					);
 				}
 				const kind = (node as AnyUntypedNode).$type as number;
-				const text = (): number => built.arena.placeTextRef(node as object, kind, built.text).at;
+				const text = (): number => {
+					refuseReleasedLeaf(node as unknown as LeafHandle, built.arena);
+					return built.arena.placeTextRef(node as object, kind, built.text).at;
+				};
 				return createRenderHandle(
 					() => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeaf.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, perCall)),
 					(path, create) => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeafToFile.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, path, create, perCall)),
