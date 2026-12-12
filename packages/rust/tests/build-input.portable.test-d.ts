@@ -64,13 +64,13 @@ export const letRange: LetValue = rangeRead;
 export const bareRange: V.BuildInput<RustMap, 'expression.range'> = { $path: 'expression.range' };
 export const postfixRange: V.BuildInput<RustMap, 'expression.range'> = { $path: 'expression.range', start: 1 };
 
-type FunctionName = V.BuildInput<RustMap, 'declaration.function'>['name'];
+type UseBound = NonNullable<V.BuildInput<RustMap, 'clause.bounds.use'>['bounds']>[number];
 
-export const tailName: FunctionName = { $path: 'metavariable', $value: 'y' };
-export const fullName: FunctionName = { $path: 'identifier.metavariable', $value: 'y' };
-export const ownTailName: FunctionName = { $path: 'identifier', $value: 'y' };
+export const tailBound: UseBound = { $path: 'lifetime', name: 'a' };
+export const fullBound: UseBound = { $path: 'identifier.lifetime', name: 'a' };
+export const ownTailBound: UseBound = { $path: 'identifier', $value: 'T' };
 // @ts-expect-error a root build takes only the full path, never a tail
-export const rootTail: V.PathInput<RustMap, 'identifier.metavariable'> = { $path: 'metavariable', $value: 'y' };
+export const rootTail: V.PathInput<RustMap, 'identifier.lifetime'> = { $path: 'lifetime', name: 'a' };
 
 export const arithmeticTail: Returned = { $path: 'arithmetic.add', left: 'a', right: 'b' };
 export const compoundTail: Returned = { $path: 'compound.add', left: 'a', right: 'b' };

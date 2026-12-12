@@ -112598,8 +112598,7 @@ const type_generic_turbofish$245 = (
 	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('type.generic.turbofish', unroutedSlot);
 	return b.genericTypeWithTurbofish({
-		name:
-			input.name === undefined ? missing('type.generic.turbofish.name') : type_generic_turbofish$245_name(input.name),
+		name: type_generic_turbofish$245_name(input.name),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
 				...nonEmpty(

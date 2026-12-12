@@ -27,10 +27,10 @@ export namespace Type {
 		readonly trait: Slot<G, K, 'trait', V.Type.AnyWithBounds<G>>;
 	}
 	export namespace Generic {
-		export interface Turbofish<G extends GrammarMap, K extends Under<'type.generic.turbofish'> = 'type.generic.turbofish'> extends SubKindOf<V.Type.Generic<G, K>, 'typeArguments'> {
+		export interface Turbofish<G extends GrammarMap, K extends Under<'type.generic.turbofish'> = 'type.generic.turbofish'> extends SubKindOf<V.Type.Generic<G, K>, 'name' | 'typeArguments'> {
 			// claimed by r
 			readonly $path: K;
-			readonly type: Slot<G, K, 'type', V.Identifier.Any<G>>;
+			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 			readonly typeArguments: Slot<G, K, 'typeArguments', V.Element.TypeArgument<G>>[];
 		}
 	}
