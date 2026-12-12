@@ -328,8 +328,11 @@ After Task 18, arena's build of Task 17's list is still about 3.5× object stora
 - `leafTextRef`, 194 ms;
 - the site writes, `#writeSites` and `#holdSites`, 129 ms.
 
+One site of Task 18 Step 4's second fill stays, outside this list's build (not measured). When `carriedSlot` gives a built owner a parsed node's identity, `Arena.#rebuilt` views the copy with an empty child cache, so the owner's list is viewed and filled again. Seeding that cache isn't free. The arena can't tell a list owner from its view tables. It can't reuse the source handle's cache for any kind either, because a cached leaf handle names its old holder's site. So the view tables would need a stamped per-kind fact saying whether the kind owns a list, read on every rebuild.
+
 - [ ] **Step 1: A design note before any code,** each option with its measured success-path cost and the ratio it reaches. The user picks.
-  - Items filled lazily remove the fill, and reverse the 2026-10-29 ruling.
+  - Items filled lazily remove the fill, and reverse the 2026-10-29 ruling. They would also remove the rebuild's second fill.
   - A cheaper per-leaf text reference.
   - Fewer site writes.
+  - The rebuild's owner view seeded from a stamped list-owner fact, if lazy items are not picked.
 - [ ] **Step 2 onward** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.
