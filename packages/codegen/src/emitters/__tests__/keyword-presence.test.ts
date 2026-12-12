@@ -20,11 +20,15 @@ import {
 function makeNodeMap(nodes: [string, any][]): NodeMap {
 	return {
 		name: 'test',
+		root: null,
+		displayUnions: new Map(),
+		fixedNameLiterals: {},
 		fileTypes: [],
 		irSurface: undefined!,
 		layout: new Set(),
-		spelledTrivia: undefined,
+		spelledTrivia: null,
 		reservedWordsets: {},
+		relaxedKeywords: {},
 		polymorphVariants: {},
 		fieldAliasMap: {},
 		nodes: new Map(nodes),

@@ -19,11 +19,15 @@ const BODY: RenderRule = { type: SYMBOL, name: 'x' };
 function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 	return {
 		name: 'test',
+		root: null,
+		displayUnions: new Map(),
+		fixedNameLiterals: {},
 		fileTypes: [],
 		irSurface: undefined!,
 		layout: new Set(),
-		spelledTrivia: undefined,
+		spelledTrivia: null,
 		reservedWordsets: {},
+		relaxedKeywords: {},
 		polymorphVariants: {},
 		fieldAliasMap: {},
 		nodes: new Map(nodes),

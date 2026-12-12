@@ -1,4 +1,4 @@
-import type { LeadMatch, LeadWithin } from '../verbs/effects.ts';
+import type { LeadMatch, LeadWithin } from '@sittir/model/effects';
 import type { NarrowDirection } from '../verbs/narrow.ts';
 
 export interface NarrowPlaceholder {

@@ -27,7 +27,7 @@ export interface SpelledTriviaBuilder {
 
 export function spelledTriviaBuilders(nodeMap: NodeMap): SpelledTriviaBuilder[] {
 	const table = nodeMap.spelledTrivia;
-	if (table === undefined || 'reason' in table) return [];
+	if (table === null || 'reason' in table) return [];
 	return table.forms.flatMap((form) => {
 		const node = nodeMap.nodes.get(form.kind)!;
 		const leaf = form.opens.length === 1 && form.closes.length === 1 ? ownTextLeaf(node) : undefined;

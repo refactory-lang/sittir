@@ -65,12 +65,12 @@ describe('an alias in the node model', () => {
 
 	it('writes its own builder route, and resolves with it over its storage', () => {
 		const entry = model.nodes.find((node) => node.kind === 'interface_body')!;
-		expect(entry).toMatchObject({ modelType: 'alias', aliasStorage: 'object_type', builderPath: ['interfaceBody'] });
+		expect(entry).toMatchObject({ modelType: 'alias', storageNode: 'object_type', builderPath: ['interfaceBody'] });
 		const resolved = resolvedModelNodes(model.nodes as never) as readonly { kind: string; builderPath?: readonly string[]; builderPathAlternates?: unknown }[];
 		const body = resolved.find((node) => node.kind === 'interface_body')!;
 		expect(body.builderPath).toEqual(['interfaceBody']);
 		expect(body.builderPathAlternates).toBeUndefined();
-		expect((body as { aliasStorage?: string }).aliasStorage).toBe('object_type');
+		expect((body as { storageNode?: string }).storageNode).toBe('object_type');
 		expect(resolved.find((node) => node.kind === 'object_type')!.builderPathAlternates).toEqual([['primaryType', 'object']]);
 	});
 });

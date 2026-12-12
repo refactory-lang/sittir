@@ -204,10 +204,6 @@ A namespace level while the tree is built.
 
 A path one segment deeper, from the root's empty path or a dotted one.
 
-### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::NamespaceLevel`
-
-The namespace counts at one depth: its paths, the kinds read at them, and the refinements among them.
-
 ### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::depthOf`
 
 The number of segments in a path; the root is depth 0.

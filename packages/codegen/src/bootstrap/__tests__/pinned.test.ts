@@ -14,6 +14,9 @@ try {
 	const root = engine.parse('x;\\n');
 	console.log('LOADED ' + root.$type);
 	engine.dispose();
+	const rust = await pinned.common.createEngine(pinned.rust.default, { nodeStorage: 'arena' });
+	console.log('RUST ' + rust.parse('fn x() {}\\n').$type);
+	rust.dispose();
 } catch (error) {
 	console.log('REFUSED ' + (error instanceof Error ? error.message : String(error)));
 }
@@ -37,5 +40,10 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('loading the pinned build in pr
 	it('loads, and an arena engine from it parses, under the pinned tsconfig', () => {
 		const { stdout, stderr } = run({ TSX_TSCONFIG_PATH: join(REPO_ROOT, 'packages/codegen/tsconfig.pinned.json') });
 		expect(stdout + stderr).toMatch(/^LOADED \d+/m);
+	}, 150_000);
+
+	it('holds @sittir/rust, and an arena engine from it parses', () => {
+		const { stdout, stderr } = run({ TSX_TSCONFIG_PATH: join(REPO_ROOT, 'packages/codegen/tsconfig.pinned.json') });
+		expect(stdout + stderr).toMatch(/^RUST \d+/m);
 	}, 150_000);
 });

@@ -1,4 +1,5 @@
-import { type ContainerCapture, type ModelSlot, KNOWN_PREDICATE_OPERATORS, WILDCARD, isFixedText } from './facts.ts';
+import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, WILDCARD, isFixedText } from './facts.ts';
+import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { camel, snake } from './names.ts';
 import type { Vocabulary } from './vocabulary.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';

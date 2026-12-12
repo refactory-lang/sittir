@@ -11,7 +11,7 @@ describe('a hoisted group whose builder forwards to another kind\'s builder', ()
 		const model = buildNodeModel(nodeMap, generatedIdTables);
 		const seatsOf = (group: string): unknown[] =>
 			model.nodes.flatMap((node) =>
-				'slots' in node ? node.slots.flatMap((slot) => slot.values.filter((value) => valueNameOf(value) === group).map((value) => value.seat)) : []
+				'slots' in node ? node.slots.flatMap((slot) => slot.values.filter((value) => valueNameOf(value) === group).map((value) => (value.kind === 'node-ref' ? value.seat : undefined))) : []
 			);
 		const mounts = { count_quantifier_group: 'countQuantifierGroup', unicode_property_value_expression_group: 'unicodePropertyValueExpressionGroup' };
 		for (const [group, mount] of Object.entries(mounts)) {

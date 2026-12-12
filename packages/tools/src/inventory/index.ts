@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import type { NodeModelRecord } from '@sittir/model/node-model';
 import { relative } from 'node:path';
 import { portableRowHasFacts } from '@sittir/common/engine';
 import { bindingIssues, compileQuery } from './bindings.ts';
@@ -6,7 +7,6 @@ import {
 	type GrammarBindings,
 	type Derivation,
 	type GrammarInput,
-	type NodeModelRecord,
 	type GrammarBindingsReport,
 	aliasTargets,
 	bindingGrammars,

@@ -1,4 +1,5 @@
 import type { CycleRole } from '../dsl/rule-transforms.ts';
+import type { NodeMapShape } from '@sittir/model/node-model';
 import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { ChoicePartition } from './model/choice-partition.ts';
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
@@ -12,8 +13,8 @@ import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { AliasStorage } from './alias-envelopes.ts';
 import type { IrSurface } from './model/surface.ts';
-import type { SpelledTriviaTable } from './model/spelled-trivia.ts';
-import type { PolymorphVariantMap } from '../polymorph-variant.ts';
+import type { SpelledTriviaTable } from '@sittir/model/node-model-members';
+import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
@@ -340,9 +341,9 @@ export interface SignaturePool {
 	readonly signatures: Map<string, string>;
 }
 
-export interface NodeMap {
+export interface NodeMap extends NodeMapShape {
 	readonly name: string;
-	readonly root?: string;
+	readonly root: string | null;
 	readonly nodes: Map<string, AssembledNode>;
 	readonly droppedKinds?: ReadonlySet<string>;
 	readonly nodeByRuleId: ReadonlyMap<RuleId, AssembledNode>;
@@ -350,14 +351,14 @@ export interface NodeMap {
 	readonly slotByRuleId: ReadonlyMap<string, ReadonlyMap<RuleId, AssembledNonterminal>>;
 	readonly choicePartitions?: ReadonlyMap<string, ReadonlyMap<RuleId, ChoicePartition>>;
 	readonly slotChoiceTextFailures?: ReadonlyMap<string, readonly EmitShapeFailure[]>;
-	readonly displayUnions?: DisplayUnions;
+	readonly displayUnions: DisplayUnions;
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly signatures: SignaturePool;
 	readonly normalizedRules: Record<string, RenderRule>;
 	readonly word?: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
-	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
+	readonly fixedNameLiterals: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
 	readonly externals?: readonly RuleListEntry[];
@@ -369,7 +370,7 @@ export interface NodeMap {
 	scc?: SCCAnalysis;
 	readonly irSurface: IrSurface;
 	readonly layout: ReadonlySet<string>;
-	readonly spelledTrivia: SpelledTriviaTable | undefined;
+	readonly spelledTrivia: SpelledTriviaTable | null;
 	readonly reservedWordsets: Readonly<Record<string, readonly string[]>>;
 	readonly polymorphVariants: PolymorphVariantMap;
 	readonly fieldAliasMap: Readonly<Record<string, Readonly<Record<string, string>>>>;

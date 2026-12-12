@@ -1,4 +1,7 @@
 import type { VariantChild } from './variant-children.ts';
+import { anchoredLeafRegexLiteral } from './leaf-pattern.ts';
+import type { FlagTokens } from '@sittir/model/node-model-members';
+import type { ValueShape, AliasShape, CompoundShape, EnumShape, KeywordShape, ListShape, PatternShape, PunctuationShape, SlotShape, SupertypeShape } from '@sittir/model/node-model';
 import type { ExternalRole } from '../../types/ir.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type {
@@ -43,8 +46,8 @@ import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
 import type { SurfaceFacts } from './surface.ts';
-import type { FactoryShape } from './shared.ts';
-import type { Seat } from './sub-factories.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
+import type { Seat } from '@sittir/model/node-model-members';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -54,6 +57,7 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { layoutOf } from '../merge-shape.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
+import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@sittir/model/node-model-members';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../../types/rule.ts';
 
 const renderRuleWalker = new RuleWalker<RenderRule>();
@@ -155,13 +159,6 @@ export class AssembleDiagnosticsCollector {
 
 export { type Multiplicity } from '../../types/rule.ts';
 
-export interface UnresolvedRef {
-	readonly kind: 'unresolved-ref';
-	readonly name: string;
-}
-
-export type FieldStorageKind = 'verbatim' | 'boolean' | 'count' | 'bitflag' | 'kindEnum' | 'mixedEnum';
-
 export interface FieldStorageInfo {
 	readonly kind: FieldStorageKind;
 	readonly texts: readonly string[];
@@ -233,8 +230,9 @@ export interface ArmFacts {
 	readonly flattened?: true;
 }
 
-export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFacts {
+export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFacts, ValueShape {
 	seat?: Seat;
+	name?: string;
 	readonly node?: T | UnresolvedRef;
 	readonly storageKindId?: number;
 	storage?: ValueStorage;
@@ -341,8 +339,8 @@ function everyValuePresent(values: readonly NodeOrTerminal[]): boolean {
 	return values.length > 0 && values.every((v) => guaranteesOne(v.multiplicity));
 }
 
-export function isRequired(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
-	return slot.required === true || everyValuePresent(slot.values);
+export function isRequired(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): boolean {
+	return slot.declaredRequired === true || everyValuePresent(slot.values);
 }
 
 export interface SlotFoldCtx {
@@ -360,9 +358,9 @@ export function isMultiple(slot: { values: readonly NodeOrTerminal[] }): boolean
 	return slot.values.some((v) => isRepeatedMultiplicity(v.multiplicity));
 }
 
-export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
+export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): boolean {
 	const multis = slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
-	return multis.length > 0 && (slot.required === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
+	return multis.length > 0 && (slot.declaredRequired === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
 }
 
 export function hasOptionalElements(slot: { values: readonly NodeOrTerminal[] }): boolean {
@@ -576,7 +574,7 @@ function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNont
 	const values = sequenceValues([existing, f]);
 	return (existing.isUnnamed && !f.isUnnamed ? f : existing).with({
 		values,
-		required: foldedRequired({ parts: [existing, f], values }, ctx),
+		declaredRequired: foldedRequired({ parts: [existing, f], values }, ctx),
 		hasTrailingDelimiter: existing.hasTrailingDelimiter || f.hasTrailingDelimiter,
 		hasLeadingDelimiter: existing.hasLeadingDelimiter || f.hasLeadingDelimiter,
 		trailingDelimiter: mergeDelimiterMode([existing.trailingDelimiter, f.trailingDelimiter]),
@@ -1198,20 +1196,6 @@ export function nameNode(kind: string): {
 	return { typeName, factoryName, irKey };
 }
 
-export type ModelType =
-	| 'envelope'
-	| 'branch'
-	| 'polymorph'
-	| 'supertypeEnvelope'
-	| 'supertype'
-	| 'enum'
-	| 'keyword'
-	| 'punctuation'
-	| 'pattern'
-	| 'lexedPattern'
-	| 'list'
-	| 'alias';
-
 export interface KindFacts {
 	readonly kindEntries: readonly GeneratedKindEntry[];
 	readonly supertypeArms?: ReadonlySet<string>;
@@ -1292,6 +1276,9 @@ export interface RecordFacts {
 	readonly factoryFields: readonly string[] | undefined;
 	readonly shownAs: readonly string[] | undefined;
 	readonly elementSeats: readonly Seat[] | undefined;
+	readonly layout: boolean;
+	readonly anon: boolean;
+	readonly admitsOnlyWhitespace: boolean;
 }
 
 export abstract class SurfacedNode {
@@ -1352,6 +1339,18 @@ export abstract class SurfacedNode {
 		return this.recorded().shownAs;
 	}
 
+	get layout(): boolean {
+		return this.recorded().layout;
+	}
+
+	get anon(): boolean {
+		return this.recorded().anon;
+	}
+
+	get admitsOnlyWhitespace(): boolean {
+		return this.recorded().admitsOnlyWhitespace;
+	}
+
 	get elementSeats(): readonly Seat[] | undefined {
 		return this.recorded().elementSeats;
 	}
@@ -1369,7 +1368,7 @@ export abstract class SurfacedNode {
 	}
 }
 
-export const PASS_FACTS = ['irSurface', 'layout', 'spelledTrivia', 'reservedWordsets', 'polymorphVariants', 'fieldAliasMap'] as const satisfies readonly (keyof NodeMap)[];
+export const PASS_FACTS = ['irSurface', 'layout', 'spelledTrivia', 'reservedWordsets', 'relaxedKeywords', 'polymorphVariants', 'fieldAliasMap'] as const satisfies readonly (keyof NodeMap)[];
 
 export type PassFacts = Pick<NodeMap, (typeof PASS_FACTS)[number]>;
 
@@ -1489,6 +1488,10 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 		return false;
 	}
 
+	get leaf(): boolean {
+		return this.modelType === 'pattern' || this.modelType === 'enum' || this.unit;
+	}
+
 	get unit(): boolean {
 		return this.modelType === 'keyword' || this.modelType === 'punctuation';
 	}
@@ -1520,7 +1523,7 @@ export interface AssembledNonterminalInit {
 	readonly leadingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly reservedWordsets?: readonly string[];
-	readonly required?: true;
+	readonly declaredRequired?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1555,18 +1558,13 @@ export function mergeSourceRuleIds(...groups: readonly (readonly RuleId[] | unde
 	return out;
 }
 
-export interface SlotChain {
-	readonly storage: readonly string[];
-	readonly slots: readonly string[];
-	readonly list?: true;
-}
-
 export interface SlotFactoryFacts {
 	readonly valueSource: boolean;
 	readonly blank: boolean;
+	readonly registered: boolean;
 }
 
-export class AssembledNonterminal {
+export class AssembledNonterminal implements SlotShape {
 	private factoryFacts: SlotFactoryFacts | undefined;
 
 	stampFactoryFacts(facts: SlotFactoryFacts): void {
@@ -1585,6 +1583,10 @@ export class AssembledNonterminal {
 
 	get blank(): boolean {
 		return this.factoryFacted().blank;
+	}
+
+	get registered(): boolean {
+		return this.factoryFacted().registered;
 	}
 
 	private chainFact: { readonly chain: SlotChain | undefined } | undefined;
@@ -1608,7 +1610,7 @@ export class AssembledNonterminal {
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly declaredWordsets?: readonly string[];
-	readonly required?: true;
+	readonly declaredRequired?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1644,6 +1646,19 @@ export class AssembledNonterminal {
 	get arity(): 'one' | 'many' {
 		return isMultiple(this) ? 'many' : 'one';
 	}
+	get spellings(): Readonly<Record<string, string>> | undefined {
+		const spelled = this.values.flatMap((value) => (value.value !== undefined && value.canonical !== undefined && value.canonical !== value.value ? [[value.value, value.canonical] as const] : []));
+		return spelled.length === 0 ? undefined : Object.fromEntries(spelled);
+	}
+	get required(): boolean {
+		return isRequired(this);
+	}
+	get multiple(): boolean {
+		return isMultiple(this);
+	}
+	get nonEmpty(): boolean {
+		return isNonEmpty(this);
+	}
 	get storageKey(): string {
 		return storageKeyOf(this.storageName);
 	}
@@ -1661,7 +1676,7 @@ export class AssembledNonterminal {
 		this.leadingDelimiter = init.leadingDelimiter ?? (init.hasLeadingDelimiter ? 'mandatory' : 'none');
 		this.sourceRuleIds = init.sourceRuleIds;
 		this.declaredWordsets = init.reservedWordsets;
-		this.required = init.required;
+		this.declaredRequired = init.declaredRequired;
 		this.coOptional = init.coOptional;
 		this.arms = init.arms;
 		this.storageInfo = init.storageInfo;
@@ -1678,7 +1693,7 @@ export class AssembledNonterminal {
 			leadingDelimiter: this.leadingDelimiter,
 			sourceRuleIds: this.sourceRuleIds,
 			reservedWordsets: this.declaredWordsets,
-			required: this.required,
+			declaredRequired: this.declaredRequired,
 			coOptional: this.coOptional,
 			arms: this.arms,
 			storageInfo: this.storageInfo,
@@ -2167,37 +2182,9 @@ export interface InnerGap {
 	readonly slots: readonly string[];
 }
 
-export interface FullFormAffix {
-	readonly texts: readonly string[];
-	readonly slot?: string;
-	readonly decided?: boolean;
-}
-
-export interface FullForm {
-	readonly open: FullFormAffix;
-	readonly close: FullFormAffix;
-}
-
 export interface DelimiterEnd {
 	readonly text?: string;
 	readonly slot?: string;
-}
-
-export type DelimiterFacetRole = 'input' | 'preferred' | 'run' | 'mirror' | 'content';
-
-export interface DelimiterArm {
-	readonly text: string;
-	readonly singleLine: boolean;
-}
-
-export interface DelimiterFacets {
-	readonly open: string;
-	readonly close: string;
-	readonly arms: readonly DelimiterArm[];
-	readonly run?: string;
-	readonly maxRun?: number;
-	readonly closeLead: string;
-	readonly escape?: string;
 }
 
 export interface FreeTextGate {
@@ -2485,6 +2472,25 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return this.stamps;
 	}
 
+	get flagTokens(): FlagTokens | undefined {
+		const flags = this.slots.filter((slot) => slot.storageInfo?.kind === 'boolean').flatMap((slot) => slot.values);
+		if (flags.length === 0) return undefined;
+		return {
+			anon: flags.flatMap((value) => (!isNodeRef(value) && value.value !== undefined ? [value.value] : [])),
+			named: flags.flatMap((value) => (isNodeRef(value) && value.parseKind !== undefined ? [value.parseKind.name] : []))
+		};
+	}
+
+	get slotDefaults(): Readonly<Record<string, string>> | undefined {
+		const defaults = this.slots.flatMap((slot) =>
+			slot.values.flatMap((value) => {
+				const name = value.name ?? value.parseKind?.name;
+				return value.default === true && name !== undefined ? [[slot.propertyName, name] as const] : [];
+			})
+		);
+		return defaults.length === 0 ? undefined : Object.fromEntries(defaults);
+	}
+
 	get configSlots(): readonly AssembledNonterminal[] {
 		return this.stamped('configSlots').configSlots;
 	}
@@ -2628,11 +2634,11 @@ export function stampConfigFacts(nodes: Iterable<AssembledNode>): void {
 	}
 }
 
-export class AssembledBranch extends AbstractAssembledCompound {
+export class AssembledBranch extends AbstractAssembledCompound implements CompoundShape {
 	readonly modelType = 'branch' as const;
 }
 
-export class AssembledLexedPattern extends AbstractAssembledCompound {
+export class AssembledLexedPattern extends AbstractAssembledCompound implements CompoundShape {
 	readonly modelType = 'lexedPattern' as const;
 	readonly interiorTree: InteriorTree;
 	readonly immediate: boolean;
@@ -2671,7 +2677,7 @@ export class AssembledEnvelope<
 	readonly modelType: M = 'envelope' as M;
 }
 
-export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph'> {
+export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph'> implements CompoundShape {
 	override readonly modelType = 'polymorph' as const;
 
 	readonly arms: readonly string[];
@@ -2685,7 +2691,7 @@ export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph
 	}
 }
 
-export class AssembledSupertypeEnvelope extends AssembledEnvelope<RenderRule, 'supertypeEnvelope'> {
+export class AssembledSupertypeEnvelope extends AssembledEnvelope<RenderRule, 'supertypeEnvelope'> implements CompoundShape {
 	override readonly modelType = 'supertypeEnvelope' as const;
 	readonly aliasTypeId: number;
 
@@ -2818,7 +2824,7 @@ export abstract class AssembledLeaf<R extends AnyRule = RenderRule> extends Asse
 	}
 }
 
-export class AssembledPattern extends AssembledLeaf<RenderRule> {
+export class AssembledPattern extends AssembledLeaf<RenderRule> implements PatternShape {
 	readonly modelType = 'pattern' as const;
 
 	constructor(
@@ -2840,9 +2846,12 @@ export class AssembledPattern extends AssembledLeaf<RenderRule> {
 	readonly pattern: string | undefined;
 	readonly textPattern: string | undefined;
 	readonly fixedLiteralText: string | undefined;
+	get leafPattern(): string | undefined {
+		return anchoredLeafRegexLiteral(this.kind, this.textPattern);
+	}
 }
 
-export class AssembledKeyword extends AssembledLeaf<StringRule> {
+export class AssembledKeyword extends AssembledLeaf<StringRule> implements KeywordShape {
 	readonly modelType = 'keyword' as const;
 	readonly resolvedKind?: string;
 	readonly resolvedKindId?: number;
@@ -2881,7 +2890,7 @@ export class AssembledKeyword extends AssembledLeaf<StringRule> {
 
 }
 
-export class AssembledPunctuation extends AssembledLeaf<StringRule> {
+export class AssembledPunctuation extends AssembledLeaf<StringRule> implements PunctuationShape {
 	readonly modelType = 'punctuation' as const;
 	readonly unbuildable: boolean;
 	readonly resolvedKind?: string;
@@ -2948,7 +2957,7 @@ export function enumChoiceOf(simplified: RenderRule, ctx: EnumChoiceCtx): Choice
 	return isEnumChoiceRule(simplified) && spelled.type === CHOICE ? (spelled as ChoiceRule) : undefined;
 }
 
-export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
+export class AssembledEnum extends AssembledLeaf<ChoiceRule> implements EnumShape {
 	readonly modelType = 'enum' as const;
 	readonly values: string[];
 	override readonly immediate: boolean;
@@ -3018,7 +3027,7 @@ export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
 	}
 }
 
-export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | ChoiceRule> {
+export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | ChoiceRule> implements SupertypeShape {
 	readonly modelType = 'supertype' as const;
 
 	override get transparent(): boolean {
@@ -3055,8 +3064,10 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		);
 	}
 
-	get subtypes(): readonly NodeOrTerminal[] {
-		return this.#subtypes;
+	#referenceSubtypes: readonly NodeBackedRef[] | undefined;
+
+	get subtypes(): readonly NodeBackedRef[] {
+		return (this.#referenceSubtypes ??= this.#subtypes.filter(isNodeRef));
 	}
 
 	get variantSubtypes(): readonly NodeBackedRef[] | undefined {
@@ -3102,7 +3113,7 @@ export function separatorArmsOf(rule: Rule<'normalize'>): SeparatorArms {
 	}
 }
 
-export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, 'list'> {
+export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, 'list'> implements ListShape {
 	override readonly modelType = 'list' as const;
 	readonly elements: readonly NodeOrTerminal[];
 	readonly separatorCandidates: readonly SeparatorCandidate[];
@@ -3171,6 +3182,10 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		return !this.nonEmpty && super.argumentOptional(ctx);
 	}
 
+	get elementKinds(): readonly string[] {
+		return valueParseKindsOf({ values: this.elements });
+	}
+
 	get singleElementNeedsTrailing(): boolean {
 		return this.terminatedSeparator && this.trailingDelimiter === 'optional';
 	}
@@ -3206,7 +3221,7 @@ export function fromFunctionNameOf(identity: { readonly factoryName?: string | u
 	return `coerceTo${identity.typeName}`;
 }
 
-export class AssembledAlias<T extends StorageNode = StorageNode> extends SurfacedNode {
+export class AssembledAlias<T extends StorageNode = StorageNode> extends SurfacedNode implements AliasShape {
 	readonly modelType = 'alias' as const;
 	readonly kind: string;
 	readonly kindEntry: GeneratedKindEntry | undefined;

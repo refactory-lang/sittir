@@ -3,7 +3,8 @@ import type { FactoryEntry, ReadNodeLike, SlotAccessorOf } from '../validate/com
 import { requireGrammarModule } from '../grammar-internals.ts';
 
 import { assertGrammar, type GrammarName } from '@sittir/codegen/grammars';
-import type { FactoryShape, FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
 
 interface ExerciseCase {
 	readonly kind: string;

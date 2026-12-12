@@ -2,6 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { modelRecord } from '../../__tests__/helpers/node-model-record.ts';
 import { preference } from '../../dsl/primitives/preference.ts';
 import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
 import { grammarInput } from '../input.ts';
@@ -9,7 +10,7 @@ import { layoutSlots, renamedFromOf, slotModelOf } from '../index.ts';
 import type { Rule } from '../../types/rule.ts';
 import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts';
 
-const RECORD = {
+const RECORD = modelRecord({
 	nodes: [
 		{
 			kind: 'binary',
@@ -36,7 +37,7 @@ const RECORD = {
 			slots: [{ name: 'item', accessor: 'items', multiple: true, values: [{ kind: 'node-ref', multiplicity: 'array', name: 'item', parseKind: 'entry' }] }]
 		}
 	]
-};
+});
 
 describe('slotModelOf', () => {
 	it('reads each node\'s slots with their accessors and terminals, deriving the kinds the record leaves out', () => {
@@ -64,7 +65,7 @@ describe('slotModelOf', () => {
 			_type: text('int')
 		};
 		const kinds = ['lexed', 'immediate', 'composite', 'either', 'maybe', 'hidden', 'typed'];
-		const model = slotModelOf({ nodes: kinds.map((kind) => ({ kind, modelType: 'branch' })) }, { rules, supertypes: ['_type'] });
+		const model = slotModelOf(modelRecord({ nodes: kinds.map((kind) => ({ kind, modelType: 'branch' })) }), { rules, supertypes: ['_type'] });
 		expect(Object.fromEntries(kinds.map((kind) => [kind, model.get(kind)?.spells]))).toEqual({
 			lexed: [';'],
 			immediate: ['#', '!'],
@@ -81,14 +82,14 @@ describe('grammarInput', () => {
 	it('binds a field an alias kind captures through the renames of the kind it is stored as', async () => {
 		const scm = join(mkdtempSync(join(tmpdir(), 'sittir-input-')), 'bindings.scm');
 		writeFileSync(scm, '(macro_pattern macro: (_) @function)\n(macro_invocation macro: (_) @function)\n');
-		const identifier = { kind: 'node-ref', multiplicity: 'single', parseKind: 'identifier' };
-		const record = {
+		const identifier = { kind: 'node-ref' as const, parseKind: 'identifier' };
+		const record = modelRecord({
 			nodes: [
-				{ kind: 'macro_invocation', modelType: 'branch', slots: [{ name: 'function', accessor: 'function', required: true, values: [identifier] }] },
-				{ kind: 'macro_pattern', modelType: 'alias' as const, aliasStorage: 'macro_invocation', typeName: 'MacroPattern', irKey: 'macro_pattern' },
+				{ kind: 'macro_invocation', slots: [{ name: 'function', accessor: 'function', required: true, values: [identifier] }] },
+				{ kind: 'macro_pattern', modelType: 'alias', storageNode: 'macro_invocation', typeName: 'MacroPattern', irKey: 'macro_pattern' },
 				{ kind: 'identifier', modelType: 'leaf' }
 			]
-		};
+		});
 		const raw = {
 			rules: { macro_invocation: { type: SEQ, members: [{ type: FIELD, name: 'function', content: { type: SYMBOL, name: 'identifier' } }, { type: STRING, value: '!' }] } as Rule<'evaluate'> },
 			bindingEffects: [{ kind: 'segment' as const, owner: 'macro_invocation', from: 'macro:', to: 'function:' }]

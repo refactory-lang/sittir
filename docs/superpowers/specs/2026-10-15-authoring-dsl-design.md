@@ -625,6 +625,7 @@ What placement keeps and what it changes:
 - an admitted kind sits where the narrowing cannot divide it;
 - a kind admitted `within` has no rule;
 - a visible kind narrowed in place sits at several positions of the site;
+- an admit with a `within` on a supertype: a narrowing keeps or excludes a supertype only whole (above);
 - through a supertype: a kind admitted `within`, since that would copy it; a rule that holds itself; or a body that would be placed holding anything other than what a placed body may hold, since nothing else is shown to keep its effect: a precedence would move into the site's production and be compared with precedences upstream never compares with it, a field would override the site's, a pattern or token would change its place in token order, which breaks lexical ties for every site, and an `inline` rule's body would be copied into the site's production with whatever it holds; and, judged on the evaluated grammar, a placed string a token can tie, or a placed alias that can move a default alias.
 
 A refusal raised through a supertype names the supertype.

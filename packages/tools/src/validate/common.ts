@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import type { Seat } from '@sittir/model/node-model-members';
 import { join } from 'node:path';
 import {
 	NO_REPARSE_HOSTS,
@@ -72,21 +73,16 @@ import {
 	type FactoryEntry,
 	type Hydrate
 } from '../grammar-internals.ts';
-import { resolvedModelNodes, type NodeModelEntry } from '@sittir/codegen/bindings';
+import { resolvedModelNodes } from '@sittir/codegen/bindings';
+import type { NodeModelRecord } from '@sittir/model/node-model';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, REPO_ROOT, UPSTREAM_WASM, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf, upstreamPackage } from '@sittir/codegen/grammars';
-import type {
-	CodegenSurface,
-	ParserLanguage,
-	PolymorphVariantMap,
-	FactoryShape,
-	FactorySlotMeta,
-	DelimiterFacetRole
-} from '../codegen-surface.ts';
+import type { CodegenSurface, ParserLanguage, FactorySlotMeta } from '../codegen-surface.ts';
+import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@sittir/model/node-model-members';
 
 const { languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
 const { storageKeyOf } = await load('modelNodeMap');
-const { factorySlotMetaOf, slotKindsOf, valueNameOf } = await load('nodeModelRead');
+const { factorySlotMetaOf, slotKindsOf } = await load('nodeModelRead');
 
 type SlotArity = 'one' | 'many';
 type SlotOrigin = 'field' | 'kind';
@@ -442,14 +438,6 @@ export async function hydrateOf(grammar: string): Promise<Hydrate> {
 	return (await requireGrammarModule(grammar, 'wrap.ts')).hydrate;
 }
 
-export interface Seat {
-	readonly kind: string;
-	readonly shape: 'arm' | 'flatten' | 'elements' | 'tuple' | 'forwarded';
-	readonly mount?: string;
-	readonly seated?: true;
-	readonly always?: true;
-}
-
 export type SeatTable = Record<string, Record<string, Record<string, Seat>>>;
 
 export interface LoadedNodeModel {
@@ -493,6 +481,7 @@ export interface LoadedNodeModel {
 	readonly delimiterTokens: ReadonlySet<string>;
 	readonly delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>>;
 	readonly flagTokens: Record<string, FlagTokens>;
+	readonly leafKinds: ReadonlySet<string>;
 	readonly admitsOnlyWhitespace: ReadonlySet<string>;
 	/** Whether a node is a relaxed keyword or a fixed name of the word, which reads as its display kind. */
 	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
@@ -510,97 +499,8 @@ export interface ModelFullForm {
 	readonly close: { readonly texts: readonly string[] };
 }
 
-interface RelaxationFacts {
-	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
-	readonly nodes: readonly {
-		readonly slots?: readonly { readonly values?: readonly { readonly name?: string; readonly parseKind?: string; readonly relaxedKeywords?: readonly string[] }[] }[];
-	}[];
-}
-
-/**
- * Whether a node reads as its display kind because it is a relaxed keyword or
- * a fixed name of the word: the union `decided_kind` in kind_ids.rs takes,
- * read from the node model's word values and its fixed names.
- */
-export function relaxesOf(model: RelaxationFacts): (node: { readonly type: string; readonly text: string }) => boolean {
-	const byWord = new Map<string, Set<string>>();
-	const add = (word: string, texts: readonly string[]): void => {
-		const held = byWord.get(word) ?? new Set<string>();
-		for (const text of texts) held.add(text);
-		byWord.set(word, held);
-	};
-	for (const [word, texts] of Object.entries(model.fixedNameLiterals ?? {})) add(word, texts);
-	for (const node of model.nodes) {
-		for (const value of (node.slots ?? []).flatMap((slot) => slot.values ?? [])) {
-			const word = value.parseKind ?? value.name;
-			if (word !== undefined && value.relaxedKeywords !== undefined) add(word, value.relaxedKeywords);
-		}
-	}
-	return (node) => byWord.get(node.type)?.has(node.text) ?? false;
-}
-
-interface ParsedNodeModel {
-	displayUnions?: DisplayFamilies;
-	root?: string | null;
-	fixedNameLiterals?: Record<string, readonly string[]>;
-	nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>;
-	fieldAliasMap?: Record<string, Record<string, string>>;
-	polymorphVariants?: PolymorphVariantMap;
-}
-
-interface ParsedModelNode {
-	kind: string;
-	irKey?: string;
-	builderPath?: readonly string[];
-	builderPathAlternates?: readonly (readonly string[])[];
-	modelType?: string;
-	typeName?: string;
-	seated?: true;
-	unit?: true;
-	renamedFrom?: string;
-	splitFrom?: string;
-	foldedKinds?: readonly string[];
-	kindId?: number;
-	slots?: ReadonlyArray<{
-		name: string;
-		accessor: string;
-		required?: boolean;
-		multiple?: boolean;
-		nonEmpty?: boolean;
-		storage?: string;
-		registered?: boolean;
-		optionDefault?: number | string;
-		separator?: { readonly default?: number };
-		delimiterRole?: DelimiterFacetRole;
-		values?: ReadonlyArray<ParsedSlotValue>;
-	}>;
-	elementSeats?: readonly Seat[];
-	elementKinds?: readonly string[];
-	factoryShape?: FactoryShape;
-	factoryFields?: readonly string[];
-	subtypes?: readonly string[];
-	bareAccepts?: readonly string[];
-	textLeavesThrough?: readonly string[];
-	forwardsTo?: string;
-	forwardsArguments?: true;
-	defaultDelimiter?: string;
-	separatorCandidates?: readonly string[];
-	leafPattern?: string;
-	admitsOnlyWhitespace?: true;
-	fullForm?: ModelFullForm;
-	delimiterOf?: string;
-	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
-}
-
-interface ParsedSlotValue {
-	kind?: string;
-	multiplicity?: string;
-	value?: string;
-	canonical?: string;
-	seat?: Seat;
-	name?: string;
-	parseKind?: string;
-	default?: true;
+export function relaxesOf(relaxedKeywords: Readonly<Record<string, readonly string[]>>): (node: { readonly type: string; readonly text: string }) => boolean {
+	return (node) => relaxedKeywords[node.type]?.includes(node.text) ?? false;
 }
 
 const EMPTY_NODE_MODEL: LoadedNodeModel = {
@@ -642,6 +542,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	delimiterTokens: new Set(),
 	delimiterFacets: {},
 	flagTokens: {},
+	leafKinds: new Set(),
 	admitsOnlyWhitespace: new Set(),
 	relaxes: () => false,
 	folds: new Map(),
@@ -715,8 +616,9 @@ export async function loadBoundNameOf(grammar: string): Promise<(name: string) =
 }
 
 export function parseNodeModel(text: string): LoadedNodeModel {
-	const model = JSON.parse(text) as ParsedNodeModel;
-	const nodes = resolvedModelNodes(model.nodes ?? []);
+	const model = JSON.parse(text) as NodeModelRecord;
+	const nodes = resolvedModelNodes(model.nodes);
+	const folded = new Set(nodes.flatMap((node) => (node.foldedKinds ?? []).filter((kind) => kind !== node.kind)));
 	const renamedFrom: Record<string, string> = {};
 	const splitFrom: Record<string, string> = {};
 	const irKeys: Record<string, string> = {};
@@ -727,6 +629,8 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const leafPatterns: Record<string, RegExp> = {};
 	const hoistedKinds = new Set<string>();
 	const unitKinds = new Set<string>();
+	const leafKinds = new Set<string>();
+	const admitsOnlyWhitespace = new Set<string>();
 	const seats: SeatTable = {};
 	const seatAt = (kind: string, slot: string, seat: Seat): void => {
 		((seats[kind] ??= {})[slot] ??= {})[seat.kind] = seat;
@@ -753,87 +657,74 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const delimiterTokens = new Set<string>();
 	const delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>> = {};
 	const flagTokens: Record<string, FlagTokens> = {};
-	const admitsOnlyWhitespace = new Set<string>();
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	const folds = new Map<string, readonly string[]>();
 	const foldedKindIds = new Map<string, number>();
 	for (const node of nodes) {
 		if (node.foldedKinds !== undefined) folds.set(node.kind, node.foldedKinds);
-		if (node.kindId !== undefined) foldedKindIds.set(node.kind, node.kindId);
-		if (node.irKey !== undefined) irKeys[node.kind] = node.irKey;
+		if (node.kindId !== undefined && folded.has(node.kind)) foldedKindIds.set(node.kind, node.kindId);
+		if (node.exported === true && node.irKey !== undefined) irKeys[node.kind] = node.irKey;
 		if (node.builderPath !== undefined) builderPaths[node.kind] = node.builderPath;
 		if (node.builderPathAlternates !== undefined) builderPathAlternates[node.kind] = node.builderPathAlternates;
-		if (node.modelType !== undefined) modelTypes[node.kind] = node.modelType;
-		if (node.typeName !== undefined) typeNames[node.kind] = node.typeName;
+		modelTypes[node.kind] = node.modelType;
+		typeNames[node.kind] = node.typeName;
 		if (node.renamedFrom !== undefined) renamedFrom[node.kind] = node.renamedFrom;
 		if (node.splitFrom !== undefined) splitFrom[node.kind] = node.splitFrom;
-		if (node.leafPattern !== undefined) leafPatterns[node.kind] = regexOfLiteral(node.leafPattern);
-		if (node.admitsOnlyWhitespace === true) admitsOnlyWhitespace.add(node.kind);
+		if ('leafPattern' in node && node.leafPattern !== undefined) leafPatterns[node.kind] = regexOfLiteral(node.leafPattern);
 		if (node.seated === true) hoistedKinds.add(node.kind);
 		if (node.unit === true) unitKinds.add(node.kind);
-		for (const seat of node.elementSeats ?? []) seatAt(node.kind, '*', seat);
-		slotAccessors[node.kind] = Object.fromEntries((node.slots ?? []).map((slot) => [storageKeyOf(slot.name), slot.accessor]));
-		const derived = (node.slots ?? []).filter((slot) => isDerivedRole(slot.delimiterRole)).map((slot) => storageKeyOf(slot.name));
+		if (node.leaf === true) leafKinds.add(node.kind);
+		if ('admitsOnlyWhitespace' in node && node.admitsOnlyWhitespace === true) admitsOnlyWhitespace.add(node.kind);
+		if ('elementSeats' in node) for (const seat of node.elementSeats ?? []) seatAt(node.kind, '*', seat);
+		const slots = 'slots' in node ? node.slots : undefined;
+		slotAccessors[node.kind] = Object.fromEntries((slots ?? []).map((slot) => [storageKeyOf(slot.name), slot.propertyName]));
+		const derived = (slots ?? []).filter((slot) => isDerivedRole(slot.delimiterRole)).map((slot) => storageKeyOf(slot.name));
 		if (derived.length > 0) derivedSlots[node.kind] = new Set(derived);
-		if (node.slots !== undefined) {
-			for (const slot of node.slots) {
-				for (const value of slot.values ?? []) {
+		if (slots !== undefined) {
+			for (const slot of slots) {
+				for (const value of slot.values) {
+					if (value.kind !== 'node-ref') continue;
 					if (value.seat !== undefined) seatAt(node.kind, slot.name, value.seat);
-					const valueName = valueNameOf(value);
-					if (value.default === true && valueName !== undefined) {
-						(slotDefaults[node.kind] ??= {})[slot.accessor] = valueName;
-					}
 				}
 			}
-			slotKinds[node.kind] = Object.fromEntries(node.slots.map((slot) => [slot.accessor, slotKindsOf(slot)]));
-			slotNames[node.kind] = node.slots.map((slot) => slot.name);
+			slotKinds[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slotKindsOf(slot)]));
+			slotNames[node.kind] = slots.map((slot) => slot.name);
 			if (node.factoryShape !== undefined) {
-				factorySlots[node.kind] = Object.fromEntries(node.slots.map((slot) => [slot.name, factorySlotMetaOf(slot)]));
-				if (node.preference !== undefined) {
-					const { name, slot, open } = node.preference;
-					factorySlots[node.kind]![name] = { propertyName: name, required: false, multiple: false, nonEmpty: false, registered: true, optionDefault: node.preference.default, preferenceOf: { open, facet: slot } };
+				factorySlots[node.kind] = Object.fromEntries(slots.map((slot) => [slot.name, factorySlotMetaOf(slot)]));
+				if ('delimiterPreference' in node && node.delimiterPreference !== undefined) {
+					const { open, facet } = node.delimiterPreference;
+					factorySlots[node.kind]![facet.propertyName] = { propertyName: facet.propertyName, required: false, multiple: false, nonEmpty: false, registered: true, optionDefault: facet.optionDefaultArm, preferenceOf: { open, facet: facet.name } };
+				}
+				if (node.modelType === 'list' && node.separatorCandidateKindNames !== undefined) {
+					const repeated = slots.find((slot) => slot.multiple);
+					if (repeated !== undefined) factorySlots[node.kind]![repeated.name] = { ...factorySlots[node.kind]![repeated.name]!, separator: node.resolvedSeparatorArm === undefined ? {} : { default: Number(node.resolvedSeparatorArm) } };
 				}
 			}
-			slotRequired[node.kind] = Object.fromEntries(
-				node.slots.map((slot) => [slot.accessor, slot.required === true])
-			);
-			slotMultiple[node.kind] = Object.fromEntries(
-				node.slots.map((slot) => [slot.accessor, slot.multiple === true])
-			);
-			slotStorage[node.kind] = Object.fromEntries(
-				node.slots.flatMap((slot) => (slot.storage === undefined ? [] : [[slot.accessor, slot.storage]]))
-			);
+			slotRequired[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.required]));
+			slotMultiple[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.multiple]));
+			slotStorage[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.storageInfo === undefined ? [] : [[slot.propertyName, slot.storageInfo]])));
 		}
 		if (node.factoryShape !== undefined) factoryShapes[node.kind] = node.factoryShape;
 		if (node.factoryFields !== undefined) factoryFields[node.kind] = node.factoryFields;
-		if (node.subtypes !== undefined) subtypes[node.kind] = node.subtypes;
+		if ('subtypes' in node) subtypes[node.kind] = node.subtypes;
 		if (node.bareAccepts !== undefined) bareAccepts[node.kind] = node.bareAccepts;
 		if (node.textLeavesThrough !== undefined) textLeavesThrough[node.kind] = node.textLeavesThrough;
 		if (node.forwardsTo !== undefined) forwardsTo[node.kind] = node.forwardsTo;
 		if (node.forwardsArguments === true) forwardsArguments.add(node.kind);
-		if (node.defaultDelimiter !== undefined) listDefaults[node.kind] = node.defaultDelimiter;
-		if (node.elementKinds !== undefined) listElementKinds[node.kind] = node.elementKinds;
-		if (node.separatorCandidates !== undefined) listSeparators[node.kind] = node.separatorCandidates;
-		if (node.fullForm !== undefined) fullForms[node.kind] = node.fullForm;
-		const flagValues = (node.slots ?? []).filter((slot) => slot.storage === 'boolean').flatMap((slot) => slot.values ?? []);
-		if (flagValues.length > 0) {
-			flagTokens[node.kind] = {
-				anon: new Set(flagValues.flatMap((value) => (value.kind === 'terminal' && value.value !== undefined ? [value.value] : []))),
-				named: new Set(flagValues.flatMap((value) => (value.kind === 'node-ref' && value.parseKind !== undefined ? [value.parseKind] : [])))
-			};
-		}
-		if (node.delimiterOf !== undefined) {
+		if ('defaultDelimiter' in node) listDefaults[node.kind] = node.defaultDelimiter;
+		if ('elementKinds' in node) listElementKinds[node.kind] = node.elementKinds;
+		if ('separatorCandidateKindNames' in node && node.separatorCandidateKindNames !== undefined) listSeparators[node.kind] = node.separatorCandidateKindNames;
+		if ('fullForm' in node && node.fullForm !== undefined) fullForms[node.kind] = node.fullForm;
+		if ('slotDefaults' in node && node.slotDefaults !== undefined) slotDefaults[node.kind] = node.slotDefaults;
+		if ('flagTokens' in node && node.flagTokens !== undefined) flagTokens[node.kind] = { anon: new Set(node.flagTokens.anon), named: new Set(node.flagTokens.named) };
+		if ('delimiterOf' in node && node.delimiterOf !== undefined) {
 			delimiterTokens.add(node.kind);
-			delimiterFacets[node.kind] = Object.fromEntries(
-				(node.slots ?? []).flatMap((slot) =>
-					slot.delimiterRole === undefined ? [] : [[slot.name, { role: slot.delimiterRole, accessor: factorySlotMetaOf(slot).propertyName }] as const]
-				)
-			);
+			delimiterFacets[node.kind] = Object.fromEntries((slots ?? []).flatMap((slot) => (slot.delimiterRole === undefined ? [] : [[slot.name, { role: slot.delimiterRole, accessor: slot.propertyName }] as const])));
 		}
 	}
 	return {
 		root: model.root ?? undefined,
-		displayUnions: model.displayUnions ?? {},
+		displayUnions: model.displayUnions,
 		irKeys,
 		modelTypes,
 		typeNames,
@@ -842,6 +733,8 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		leafPatterns,
 		hoistedKinds,
 		unitKinds,
+		leafKinds,
+		admitsOnlyWhitespace,
 		seats,
 		slotKinds,
 		slotNames,
@@ -851,8 +744,8 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		factoryShapes,
 		factoryFields,
 		factorySlots,
-		fieldAliasMap: model.fieldAliasMap ?? {},
-		polymorphVariants: model.polymorphVariants ?? {},
+		fieldAliasMap: model.fieldAliasMap,
+		polymorphVariants: model.polymorphVariants,
 		builderPaths,
 		builderPathAlternates,
 		subtypes,
@@ -870,8 +763,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterTokens,
 		delimiterFacets,
 		flagTokens,
-		admitsOnlyWhitespace,
-		relaxes: relaxesOf({ fixedNameLiterals: model.fixedNameLiterals, nodes }),
+		relaxes: relaxesOf(model.relaxedKeywords),
 		folds,
 		foldedKindIds
 	};
@@ -1150,9 +1042,8 @@ export async function loadIsLeafKind(grammar: string): Promise<(kindId: number) 
 	return (kindId) => isLeafKind(model, kindNameFromId(kindId));
 }
 
-export function isLeafKind(model: Pick<LoadedNodeModel, 'modelTypes' | 'unitKinds'>, kind: string): boolean {
-	const modelType = model.modelTypes[kind];
-	return modelType === 'pattern' || modelType === 'enum' || model.unitKinds.has(kind);
+export function isLeafKind(model: Pick<LoadedNodeModel, 'leafKinds'>, kind: string): boolean {
+	return model.leafKinds.has(kind);
 }
 
 export async function loadKindNameFromId(grammar: string): Promise<(id: number) => string> {

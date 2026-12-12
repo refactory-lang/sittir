@@ -54,16 +54,8 @@ import { simpleCycles, stronglyConnected, subsetsOfSize } from './loops.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import type {
-	RawGrammar,
-	LinkedGrammar,
-	ExternalRole,
-	RefineForm,
-	LinkedRefineForm,
-	NarrowedField,
-	DisplayUnionMember,
-	DisplayUnions
-} from './types.ts';
+import type { RawGrammar, LinkedGrammar, ExternalRole, RefineForm, LinkedRefineForm, NarrowedField } from './types.ts';
+import type { DisplayUnionMember, DisplayUnions } from '@sittir/model/node-model-members';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
 import { stampSpellings, structureTokenInterior } from './token-interior.ts';
 

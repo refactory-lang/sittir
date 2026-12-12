@@ -18,7 +18,8 @@ import {
 import { withOwnAnnotations } from '../annotations.ts';
 import { applyPathInRules, ApplyPathSkip, blankSiteSkip, parsePath } from '../transform/transform-path.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
-import type { LeadMatch, LeadWithin, NarrowingOrigin } from './effects.ts';
+import type { NarrowingOrigin } from './effects.ts';
+import type { LeadMatch, LeadWithin } from '@sittir/model/effects';
 
 export interface SitePositions {
 	readonly counts: ReadonlyMap<string, number>;

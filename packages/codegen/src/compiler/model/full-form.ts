@@ -4,24 +4,8 @@ import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'
 import { isSoleEnumContent } from '../token-interior.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
 import { acceptsSomeEndingWith, acceptsSomeStartingWith, patternDfa } from './pattern-automaton.ts';
-import {
-	AbstractAssembledCompound, AssembledLexedPattern,
-	AssembledPattern,
-	AssembledPolymorph,
-	charEdgeClass,
-	edgeClassesOfKind,
-	isFixedTextLeaf,
-	patternLeadingEdgeClass,
-	patternTrailingEdgeClass,
-	seamNeedsSpace,
-	uniformEdgeClass,
-	wordCharPredicate,
-	type AssembledNode,
-	type EdgeClassCtx,
-	type FullForm,
-	type FullFormAffix,
-	type KindEdgeClasses,
-	type SeamEdgeClass, storageNodeOf } from './node-map.ts';
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledPolymorph, charEdgeClass, edgeClassesOfKind, isFixedTextLeaf, patternLeadingEdgeClass, patternTrailingEdgeClass, seamNeedsSpace, uniformEdgeClass, wordCharPredicate, type AssembledNode, type EdgeClassCtx, type KindEdgeClasses, type SeamEdgeClass, storageNodeOf } from './node-map.ts';
+import { type FullForm, type FullFormAffix } from '@sittir/model/node-model-members';
 
 function affixOf(member: RenderRule, forms: FullForms): FullFormAffix | undefined {
 	if (member.multiplicity !== undefined) return undefined;

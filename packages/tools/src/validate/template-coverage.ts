@@ -31,7 +31,8 @@ import { join } from 'node:path';
 import { NODE_MODEL_FILE, grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { sharedDisplayEntries, type DisplayFamilies } from './display-families.ts';
-import type { RawNodeEntry, PolymorphVariantMap } from '../codegen-surface.ts';
+import type { RawNodeEntry } from '../codegen-surface.ts';
+import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
 const { isPrecWrapperType } = await load('runtimeShapes');
@@ -854,7 +855,7 @@ interface NodeModelFacts {
 	readonly polymorphVariants: PolymorphVariantMap;
 	readonly fieldAliasMap: Record<string, Record<string, string>>;
 	readonly modelTypes: Record<string, string>;
-	readonly unitKinds: ReadonlySet<string>;
+	readonly leafKinds: ReadonlySet<string>;
 	/** Visible kind → the model's slot names for it. */
 	readonly modelFieldsByKind: Map<string, Set<string>>;
 }
@@ -865,7 +866,7 @@ const EMPTY_NODE_MODEL_FACTS: NodeModelFacts = {
 	polymorphVariants: {},
 	fieldAliasMap: {},
 	modelTypes: {},
-	unitKinds: new Set(),
+	leafKinds: new Set(),
 	modelFieldsByKind: new Map()
 };
 
@@ -883,9 +884,9 @@ const EMPTY_NODE_MODEL_FACTS: NodeModelFacts = {
 function loadNodeModelFacts(grammar: string): NodeModelFacts {
 	const path = nodeModelPath(grammar, NODE_MODEL_FILE);
 	if (!existsSync(path)) return EMPTY_NODE_MODEL_FACTS;
-	const { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, unitKinds, slotNames } = parseNodeModel(readFileSync(path, 'utf8'));
+	const { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, leafKinds, slotNames } = parseNodeModel(readFileSync(path, 'utf8'));
 	const modelFieldsByKind = new Map(Object.entries(slotNames).map(([kind, names]) => [kind.replace(/^_+/, ''), new Set(names)]));
-	return { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, unitKinds, modelFieldsByKind };
+	return { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, leafKinds, modelFieldsByKind };
 }
 
 interface UnionSlotRoutedDiagnostic {

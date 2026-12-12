@@ -9,7 +9,8 @@ import {
 	unwrapPrec,
 	type GrammarRecord
 } from './rule-patterns.ts';
-import type { BindingEffect, Lead, LeadMatch } from './verbs/effects.ts';
+import type { BindingEffect, Lead } from './verbs/effects.ts';
+import type { LeadMatch } from '@sittir/model/effects';
 import { isPrecWrapperType } from '../types/runtime-shapes.ts';
 
 export interface SplitStep {

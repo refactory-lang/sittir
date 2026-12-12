@@ -1,8 +1,12 @@
-import { WILDCARD, isFixedText, literalClaimOf, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type EnumMember, type SlotFact, type NamedSlotFact, type ModelNode, type ModelSlot, type PredicateFact, type Sibling, type SlotModel, type SlotSelector, type TemplateFact } from './facts.ts';
+import { WILDCARD, isFixedText, literalClaimOf, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact } from './facts.ts';
+import { type ModelSlot, type SlotSelector } from '@sittir/model/node-model-portable';
+import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import { textValued, type Vocabulary } from './vocabulary.ts';
+import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
+import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
 
 export interface LayoutSlot {
 	readonly kind: string | null;
@@ -18,20 +22,8 @@ export interface GrammarInput {
 	readonly vocabulary: Vocabulary;
 }
 
-export interface SlotStep {
-	readonly owner: string;
-	readonly slot: string;
-	readonly anchor?: Anchor;
-}
-
 const stepOf = (owner: string, slot: string, anchor: Anchor | null): SlotStep =>
 	anchor === null ? { owner, slot } : { owner, slot, anchor };
-
-export interface Pin {
-	readonly name: string;
-	readonly slot: string;
-	readonly text: string;
-}
 
 export type ChildTest =
 	| { readonly subject: CaptureSite; readonly kinds: readonly string[] }
@@ -104,24 +96,6 @@ const declaredArity = (vocabulary: Vocabulary, path: string, route: SlotRoute): 
 	const declared = vocabulary.slots(path).get(route.name);
 	return declared === undefined || declared.arity === 'either' ? route : { ...route, list: declared.arity === 'list' };
 };
-
-export interface ContainerUnwrap {
-	readonly slot: string;
-	readonly kinds: readonly string[];
-	readonly terminals: readonly string[];
-	readonly list: boolean;
-	readonly slots?: readonly ContainerDataSlot[];
-	readonly flags?: readonly string[];
-	readonly flagged?: readonly string[];
-	readonly refined?: true;
-	readonly named?: true;
-}
-
-export interface ContainerDataSlot {
-	readonly name: string;
-	readonly slot: ModelSlot;
-	readonly list?: boolean;
-}
 
 export interface StoppedRead {
 	readonly kind: string;

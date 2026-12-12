@@ -1,29 +1,19 @@
-import type { PortableMountCall } from '@sittir/types';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ErrorRegion, StepAnchor } from '@sittir/types';
-import { bindMatch, type LeadMatch } from '../dsl/verbs/effects.ts';
+import { bindMatch } from '../dsl/verbs/effects.ts';
+import { type LeadMatch } from '@sittir/model/effects';
 import type { LiteralSplit, SitedName } from '../dsl/bind.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import { boundKindName } from './names.ts';
 import { grammarPackageDir, PACKAGES_DIR, stableGrammars, type GrammarName } from '../grammars.ts';
+import type { ListDelimiter } from '@sittir/model/node-model-members';
+import type { EnumMember } from '@sittir/model/node-model-members';
+import type { SlotSelector, ModelSlot } from '@sittir/model/node-model-portable';
 
 export const WILDCARD = '_';
 
 export type Anchor = StepAnchor;
-
-export interface Adjacent {
-	readonly previous?: SlotSelector;
-	readonly next?: SlotSelector;
-}
-
-export interface SlotSelector {
-	readonly field: string | null;
-	readonly kind: string | null;
-	readonly after: SlotSelector | null;
-	readonly anchor: Anchor | null;
-	readonly adjacent?: Adjacent;
-}
 
 export interface Sibling {
 	readonly selector: SlotSelector;
@@ -163,35 +153,6 @@ export interface BindingFacts {
 	readonly unclaimed: readonly UnclaimedFact[];
 	readonly flagsByPath?: ReadonlyMap<string, ReadonlySet<string>>;
 }
-
-export interface ModelSlot {
-	readonly name: string;
-	readonly propertyName: string;
-	readonly required: boolean;
-	readonly multiple: boolean;
-	readonly storage: string;
-	readonly kinds: readonly string[];
-	readonly terminals: readonly string[];
-	readonly contextualKeywords?: Readonly<Record<string, readonly string[]>>;
-	readonly fixedTokens?: true;
-	readonly registered?: true;
-	readonly valueSource?: true;
-	readonly mounts?: Readonly<Record<string, ModelMount>>;
-	readonly flattens?: readonly string[];
-	readonly tuples?: readonly string[];
-	readonly chain?: { readonly storage: readonly string[]; readonly slots: readonly string[]; readonly list?: true };
-}
-
-export interface ModelMount {
-	readonly mount: string;
-	readonly call: PortableMountCall;
-	readonly nested?: Readonly<Record<string, PortableMountCall>>;
-}
-
-export interface EnumMember {
-	readonly kind: string;
-	readonly text: string;
-}
 export interface ModelNode {
 	readonly kind: string;
 	readonly modelType: string;
@@ -217,8 +178,6 @@ export interface ModelNode {
 	readonly list?: ModelList;
 	readonly templateLayout?: unknown;
 }
-
-export type ListDelimiter = 'mandatory' | 'optional' | 'none';
 
 export interface ModelList {
 	readonly trailing: ListDelimiter;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { modelRecord } from '../../../../__tests__/helpers/node-model-record.ts';
 import { type GrammarInput, readBindings, resolveRoutes, slotModelOf } from '../../../../bindings/index.ts';
 import { emitPortableNodeModel } from '../node-model.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
@@ -6,7 +7,7 @@ import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 const input = async (scm: string): Promise<GrammarInput> => ({
 	grammar: 'g',
 	bindings: await readBindings(scm),
-	model: slotModelOf({
+	model: slotModelOf(modelRecord({
 		nodes: [
 			{ kind: 'zeta', slots: [{ name: 'value', accessor: 'value', required: true, values: [{ kind: 'node-ref', multiplicity: 'single', parseKind: 'alpha' }] }] },
 			{
@@ -18,7 +19,7 @@ const input = async (scm: string): Promise<GrammarInput> => ({
 			},
 			{ kind: 'wrapper', modelType: 'envelope', slots: [{ name: 'inner', accessor: 'inner', required: true, values: [{ kind: 'node-ref', multiplicity: 'single', parseKind: 'alpha' }] }] }
 		]
-	}, {}),
+	}), {}),
 	textTokens: new Set(),
 	layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 });

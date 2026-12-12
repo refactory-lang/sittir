@@ -1,5 +1,6 @@
 import { portablePathHasFacts, portableRowHasFacts } from '@sittir/common/engine';
 import { aliasTargets, type VocabularyAlias } from '../../../bindings/vocabulary.ts';
+import type { NamespaceLevel } from '@sittir/model/node-model-portable';
 
 export interface NamespaceNode {
 	readonly path: string;
@@ -44,13 +45,6 @@ export function namespaceTree(readEntries: ReadonlyMap<string, readonly { readon
 
 export function descendants(node: NamespaceNode): NamespaceNode[] {
 	return [...node.children.values()].flatMap((child) => [child, ...descendants(child)]);
-}
-
-export interface NamespaceLevel {
-	readonly depth: number;
-	readonly paths: number;
-	readonly kinds: number;
-	readonly refinements: number;
 }
 
 const depthOf = (path: string): number => (path === '' ? 0 : path.split('.').length);

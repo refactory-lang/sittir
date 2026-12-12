@@ -3,34 +3,12 @@ import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from './di
 import { SUPERTYPE } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, SimplifiedRule } from '../types/rule.ts';
 import { findEntryForKindName, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import type { DisplayUnions } from './types.ts';
+import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { mergeDifference, type MergeShape } from './merge-shape.ts';
-import {
-	AbstractAssembledCompound,
-	AssembledList,
-	AssembledSupertype,
-	aliasContentRefs,
-	concreteKindsOf,
-	foldedKindOf,
-	isAliasEnvelopeKind,
-	isMultiple,
-	isNamelessCopy,
-	isNodeRef,
-	isRequired,
-	isUnresolvedRef,
-	storageKindOfRef,
-	storageKindOfValue,
-	storageNodeOf,
-	type AssembledNode,
-	type AssembledNonterminal,
-	type NodeBackedRef,
-	type NodeOrTerminal,
-	type NodesCtx,
-	type StorageNode,
-	type UnresolvedRef
-} from './model/node-map.ts';
+import { AbstractAssembledCompound, AssembledList, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, storageKindOfRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
+import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
 export interface AliasStorage {
 	readonly name: string;

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Lead, LeadMatch } from '../dsl/verbs/effects.ts';
+import type { Lead } from '../dsl/verbs/effects.ts';
+import type { LeadMatch } from '@sittir/model/effects';
 import { stringLiteral as q } from '../util/string-literal.ts';
 import { BINDINGS_MODULE, GRAMMAR_ENTRY, grammarPackageDir, type GrammarName, type GrammarPackage } from '../grammars.ts';
 import { bindingsPathIn } from './facts.ts';

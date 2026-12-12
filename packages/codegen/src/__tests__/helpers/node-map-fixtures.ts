@@ -41,6 +41,9 @@ const EMPTY_TEMPLATE: RenderRule = { type: SEQ, members: [] };
 export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 	const nodeMap: NodeMap = unwrittenPassFacts({
 		name: 'rust',
+		root: null,
+		displayUnions: new Map(),
+		fixedNameLiterals: {},
 		fileTypes: [],
 		nodes,
 		nodeByRuleId: new Map(),
@@ -83,7 +86,7 @@ export function displayFamilyNodeMap<T extends { readonly kind: string; readonly
 	const baseModel = build(collectGeneratedKindEntries(generatedIdTables));
 	const displayUnions = declared
 		? new Map([[display, memberKinds.map((storage) => ({ storage, literal: false }))]])
-		: undefined;
+		: new Map();
 	const nodeMap = { ...baseModel, displayUnions };
 	deriveSurface({ nodeMap, generatedIdTables });
 	return { nodeMap, generatedIdTables };

@@ -1,5 +1,6 @@
 import type { NodeMap } from '../types.ts';
-import type { AssembledNode, AssembledNonterminal, DelimiterFacetRole } from './node-map.ts';
+import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
+import type { DelimiterFacetRole } from '@sittir/model/node-model-members';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import { armIdOf } from './render-options-rs.ts';
 import { hasBlankArm } from './site-preferences.ts';
@@ -9,11 +10,10 @@ import { hoistedCardinality, wrapperChainOfSlot } from './wrapper-chain.ts';
 import { collectAliasSourceKinds, forwardsTargetArguments, resolveFactoryFieldNames, registeredSlots } from './shared.ts';
 import { classifyFactoryShape, forwardedTargetKind } from './shared.ts';
 import { resolveFieldStorageInfo } from './field-storage.ts';
-import type { FactoryShape } from './shared.ts';
-import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '../../polymorph-variant.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
+import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '@sittir/model/node-model-members';
 import type { VariantChild } from './variant-children.ts';
 
-export type { FactoryShape } from './shared.ts';
 
 export interface FactorySlotMeta {
 	readonly propertyName: string;

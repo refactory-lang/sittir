@@ -1,4 +1,4 @@
-import type { LeadMatch } from '../verbs/effects.ts';
+import type { LeadMatch } from '@sittir/model/effects';
 
 export interface LeadPlaceholder {
 	readonly __sittirPlaceholder: 'lead';
