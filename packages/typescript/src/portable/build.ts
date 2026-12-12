@@ -125705,6 +125705,9 @@ type type_template$347_elements$Item =
 	| PathInput<TypeScriptMap, 'element.template.substitution'>
 	| TailInput<TypeScriptMap, 'element.template.substitution', 'substitution'>
 	| TypeScriptMap['nodes']['element.template.substitution']
+	| BuildInput<TypeScriptMap, 'literal.string.escape'>
+	| TailInput<TypeScriptMap, 'literal.string.escape', 'escape'>
+	| TypeScriptMap['nodes']['literal.string.escape']
 	| BuildInput<TypeScriptMap, 'literal.string.text'>
 	| TailInput<TypeScriptMap, 'literal.string.text', 'text'>
 	| TypeScriptMap['nodes']['literal.string.text'];
@@ -125717,7 +125720,7 @@ const type_template$347_elements = (value: type_template$347_elements$Item) => {
 		return unnumbered('type.template.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [175, 346])) return value;
+		if (seated(value, [101, 175, 346])) return value;
 		return unseated('type.template.elements', value);
 	}
 	switch (value.$path) {
@@ -125725,6 +125728,9 @@ const type_template$347_elements = (value: type_template$347_elements$Item) => {
 		case 'substitution':
 		case 'element.template.substitution':
 			return element_template_substitution$346(value);
+		case 'escape':
+		case 'literal.string.escape':
+			return literal_string_escape$101(value);
 		case 'text':
 		case 'literal.string.text':
 			return literal_string_text$175(value);

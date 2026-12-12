@@ -42752,7 +42752,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [347, 'elements'],
-									kinds: [175, 346],
+									kinds: [101, 175, 346],
 									leaf: 'templateChars',
 									texts: [175],
 									pattern: {
@@ -42992,6 +42992,7 @@ export const build: PortableBuildTable = {
 		'327': ['value'],
 		'328': ['value'],
 		'334': ['property'],
+		'347': ['elements'],
 		'353': ['property'],
 		'354': ['index'],
 		'361': ['content'],

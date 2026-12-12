@@ -13797,6 +13797,7 @@
         "slot": "elements",
         "kinds": [
           "_template_chars",
+          "escape_sequence",
           "template_type"
         ],
         "terminals": [],

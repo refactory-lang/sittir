@@ -11333,11 +11333,11 @@ export function objectTemplateType$with$type(this: WithMembers, ...args: unknown
 	return callSetter(this, 'type', args);
 }
 
-export function buildTemplateLiteralType<A extends Admit<(T.TemplateChars | T.TemplateType)[]>>(
+export function buildTemplateLiteralType<A extends Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TemplateLiteralType.Bound;
 export function buildTemplateLiteralType(
-	...children: Admit<(T.TemplateChars | T.TemplateType)[]>
+	...children: Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>
 ): T.TemplateLiteralType.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, children);
 	const _elements = children;
@@ -11369,7 +11369,7 @@ function buildTemplateLiteralType$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: Admit<T.TemplateChars | T.TemplateType>[]) =>
+			return applySetter(args, (...vs: Admit<T.TemplateChars | T.EscapeSequence | T.TemplateType>[]) =>
 				rebuilt(node, handle, () => buildTemplateLiteralType(...restItems('elements', vs)))
 			);
 	}
