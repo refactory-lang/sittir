@@ -369,7 +369,8 @@ describe('record construction', () => {
 		const cell = decodeCell(arena, arena.words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
 		expect(cell).toMatchObject({ form: 'leaf', kind, text });
 		const { run, len } = decodeListCell(arena, decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!);
-		const own = [...arena.words(run, len).subarray(wordOf(run, arena.format), wordOf(run, arena.format) + len)];
+		const words = arena.words(run, len);
+		const own = Array.from({ length: len }, (_, item) => words[wordOf(run, arena.format) + item]!);
 		expect(own.map((word) => decodeCell(arena, word))).toMatchObject([{ form: 'child' }]);
 		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own }]);
 	});

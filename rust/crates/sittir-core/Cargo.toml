@@ -19,13 +19,13 @@ napi-bindings = ["dep:napi", "dep:napi-derive"]
 
 # The record codec and its entry points, beside the object codec: additive,
 # never switching or removing the object wire.
-arena = []
+arena = ["dep:hashbrown"]
 
 [dependencies]
 regex = "1"
 # The string pool's table: an entry is found by a hash of its text and
 # compared against its own bytes in its chunk, so the table keeps no copy.
-hashbrown = { version = "0.17", default-features = false }
+hashbrown = { version = "0.17", default-features = false, optional = true }
 # The tree-sitter runtime and the process statics, one per process. The engine
 # is the only crate that declares tree-sitter: this crate reaches it through
 # the engine's re-export, so naming it loads the engine, and every addon built

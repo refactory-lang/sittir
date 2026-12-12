@@ -36,6 +36,7 @@ use crate::types::KindId;
 const NO_INSIDE: &str = "an inner side on a node with no record, which has no inside";
 #[cfg(feature = "arena")]
 const ROOT_LEAF_SIDE: &str = "a written side of the leaf a render roots at, which has no record";
+#[cfg(feature = "arena")]
 const READ_SIDE: &str = "a side of a read's node, which its read's list of replaced ranges holds (`write_read_kept`)";
 
 /// Where a node's sides are kept.
