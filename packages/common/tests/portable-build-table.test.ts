@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildArm, PortableBuildTable } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableSlotRoute } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
 import { portableBuilder } from '../src/portable/build.ts';
 import { isNumberSlots } from '../src/portable/facts.ts';
@@ -772,5 +772,55 @@ describe('the portable build of an element whose container sets a flag by its ow
 
 	it('refuses a flag on an element given on its own that no container of it sets', () => {
 		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['boxed'], name: 'c' } as never)).toThrow('boxed is not a flag of');
+	});
+});
+
+describe('the portable build of a slot two forms hold, one of them placed by a flag', () => {
+	const throughForm = (form: 'positive' | 'negative', kind: number): PortableSlotRoute => ({
+		name: 'implements',
+		steps: [{ key: 'trait', builder: `body.${form}`, optional: true, mounted: { call: 'keyed', key: 'trait', seats: 'direct' }, kinds: [kind] }, { key: 'trait' }],
+		multiple: false,
+		list: false,
+		seats: [{ at: [kind, 'trait'], kinds: [], text: true }]
+	});
+	const table: PortableBuildTable = {
+		builders: { body: 'config', 'body.positive': 'config', 'body.negative': 'config' },
+		paths: {
+			'declaration.extension': {
+				root: true,
+				flags: ['negative'],
+				arms: [
+					{
+						kind: 1,
+						builder: 'body',
+						slots: [{ name: 'type', steps: [{ key: 'type' }], multiple: false, seats: [{ at: [1, 'type'], kinds: [], text: true }] }, throughForm('positive', 2), throughForm('negative', 3)],
+						owners: [
+							[0, 1],
+							[0, 2]
+						],
+						presets: [],
+						flags: { negative: { presets: [{ steps: [{ key: 'trait', optional: true, builder: 'body.negative', mounted: { call: 'keyed', key: 'trait', seats: 'direct' } }] }] } },
+						when: []
+					}
+				]
+			}
+		}
+	};
+	const build = (structure: object): unknown => {
+		const record = (form: string) => (input: Readonly<Record<string, unknown>>) => ({ form, ...input });
+		const builder = portableBuilder({
+			language: 'test',
+			table,
+			builders: { body: Object.assign(record('body'), { positive: record('positive'), negative: record('negative') }) },
+			kindName: () => undefined,
+			readsAs: () => true
+		});
+		return builder({ $path: 'declaration.extension', ...structure } as never);
+	};
+
+	it('builds the slot through the form the flag places when the flag is set, and through the other form when it is not', () => {
+		expect(build({ type: 'X', implements: 'Send', $flags: ['negative'] })).toEqual({ form: 'negative', type: 'X', trait: 'Send' });
+		expect(build({ type: 'X', implements: 'Send' })).toEqual({ form: 'positive', type: 'X', trait: 'Send' });
+		expect(build({ type: 'X' })).toEqual({ form: 'body', type: 'X' });
 	});
 });

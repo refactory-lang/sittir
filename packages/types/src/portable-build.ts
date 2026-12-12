@@ -236,7 +236,8 @@ export interface PortableDecimalParts {
  * `mounted.holder`, with the arm's kind seated at `mounted.key`. A text its claim fixes is a preset; its claim's other tests (a pattern its text matches, a kind it
  * holds) are the path's read tests, which a built node must pass. Where the arm's routes run through different forms of one slot, `owners`
  * lists each set of routes (by index into `slots`) that build together; a structure builds through the one owner whose routes take every
- * slot it states, by the slot's kinds and whether it is a list. A `literal` arm's kind is a token whose meaning is a value: it reads as its
+ * slot it states, by the slot's kinds and whether it is a list, and by its flags: a route through the form a flag's preset places is taken
+ * only with that flag set, and a route through another form at that step only with it unset. A `literal` arm's kind is a token whose meaning is a value: it reads as its
  * path, with the `$value` its claim declares, never as its text. A `sole` arm builds a list its claim reads by its own separator: where the
  * `slot` holds one item, the list is built with `delimiter`, the separator that makes one item that list. A `content` arm builds a lexed
  * identifier: it reads as its path with the text of its `content` slot as the `$value`, and builds by passing that text to its builder, which

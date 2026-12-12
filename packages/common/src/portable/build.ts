@@ -20,6 +20,7 @@ import type {
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
 import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
+import { flagFormOf } from '@sittir/model/portable-forms';
 import { flagContainersOf } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
@@ -703,15 +704,20 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			arm: PortableBuildArm,
 			values: ReadonlyMap<string, unknown>,
 			unmet: (route: PortableSlotRoute) => readonly (readonly string[])[],
-			path: string
+			path: string,
+			flags: readonly string[]
 		): ReadonlySet<PortableSlotRoute> | undefined => {
 			if (arm.owners === undefined) return undefined;
 			const names = [...values.keys()];
+			const agrees = (route: PortableSlotRoute): boolean => {
+				const form = flagFormOf(route.steps, arm.flags);
+				return form === undefined || flags.includes(form.flag) === form.set;
+			};
 			const fitting = arm.owners.map((owner) =>
 				owner.flatMap((i) => {
 					const route = arm.slots[i]!;
 					const value = values.get(route.name);
-					return values.has(route.name) && unmet(route).length === 0 && (buildsOnlyItem(route) ? onlyItemFits(route, value) : fitsShape(route, value)) ? [i] : [];
+					return values.has(route.name) && unmet(route).length === 0 && agrees(route) && (buildsOnlyItem(route) ? onlyItemFits(route, value) : fitsShape(route, value)) ? [i] : [];
 				})
 			);
 			const takesAll = (fit: readonly number[], taken: readonly string[]): boolean => taken.every((name) => fit.some((i) => arm.slots[i]!.name === name));
@@ -833,7 +839,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const unfilled = (name: string): boolean => emptyList(values.get(name)) && routesOf(arm, name).every((route) => route.nonEmpty === true);
 			const present = (other: string): boolean => !unfilled(other) && (structure[other] !== undefined || values.has(other) || (structure.$flags ?? []).includes(other));
 			const unmet = (route: PortableSlotRoute): readonly (readonly string[])[] => (route.requires ?? []).filter((group) => !group.some(present));
-			const owner = ownerFor(arm, values, unmet, structure.$path);
+			const owner = ownerFor(arm, values, unmet, structure.$path, structure.$flags ?? []);
 			const delimitedFlags = new Set<string>();
 			const filledFlags = new Set<string>();
 			const anchoring = new Set(arm.slots.flatMap((route) => route.anchored ?? []));

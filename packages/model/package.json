@@ -38,6 +38,11 @@
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
 		},
+		"./portable-forms": {
+			"types": "./src/portable-forms.ts",
+			"import": "./src/portable-forms.ts",
+			"default": "./src/portable-forms.ts"
+		},
 		"./portable-seats": {
 			"types": "./src/portable-seats.ts",
 			"import": "./src/portable-seats.ts",
@@ -81,6 +86,11 @@
 				"types": "./dist/error-kind.d.ts",
 				"import": "./dist/error-kind.js",
 				"default": "./dist/error-kind.js"
+			},
+			"./portable-forms": {
+				"types": "./dist/portable-forms.d.ts",
+				"import": "./dist/portable-forms.js",
+				"default": "./dist/portable-forms.js"
 			},
 			"./portable-seats": {
 				"types": "./dist/portable-seats.d.ts",

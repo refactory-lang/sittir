@@ -25,6 +25,7 @@ import type {
 } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
+import { flagFormOf } from '@sittir/model/portable-forms';
 import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, SlotStep } from '../../../bindings/routes.ts';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
@@ -241,7 +242,10 @@ const shapesOf = (slot: PortableSlotRoute): ReadonlySet<string> =>
 		...(slot.multiple ? [] : slot.seats.filter((seat) => seat.many !== true).flatMap((seat) => [...(seat.text ? ['one text'] : []), ...seat.kinds.map((kind) => `one ${kind}`)]))
 	]);
 
-function undecidedShape(slots: readonly PortableSlotRoute[], a: readonly number[], b: readonly number[]): readonly string[] | undefined {
+function undecidedShape(slots: readonly PortableSlotRoute[], a: readonly number[], b: readonly number[], flags: Readonly<Record<string, PortableFlagStep>>): readonly string[] | undefined {
+	const formsOf = (owner: readonly number[]) => owner.flatMap((i) => flagFormOf(slots[i]!.steps, flags) ?? []);
+	const right = formsOf(b);
+	if (formsOf(a).some((form) => right.some((other) => other.flag === form.flag && other.set !== form.set))) return undefined;
 	const routesIn = (owner: readonly number[], name: string): readonly PortableSlotRoute[] => owner.flatMap((i) => (slots[i]!.name === name ? [slots[i]!] : []));
 	const names = (owner: readonly number[]): ReadonlySet<string> => new Set(owner.map((i) => slots[i]!.name));
 	const onlyItem = (routes: readonly PortableSlotRoute[]): boolean => routes.some(buildsOnlyItem);
@@ -1376,7 +1380,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const unfilled = mount === undefined && directBuilderUnfilled(builder === undefined ? undefined : builders.get(builder), { slots: armSlots, presets: deepest, flags: flagSteps, scalar, content }, storageNodeOf(node).slots.some(isRequired));
 			for (const [i, a] of owners.entries())
 				for (const b of owners.slice(i + 1)) {
-					const shape = undecidedShape(armSlots, a, b);
+					const shape = undecidedShape(armSlots, a, b, flagSteps);
 					if (shape !== undefined) formDiagnostics.push({ code: 'portable-owner-undecided', path: entry.vocab, kinds: [kind], slots: shape });
 				}
 			return [
