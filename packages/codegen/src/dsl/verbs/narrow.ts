@@ -113,21 +113,30 @@ const exclusiveTo = (n: Narrowing, name: string, exclusive: boolean): boolean =>
 
 const isDescended = (n: Narrowing, name: string): boolean => isParserHiddenName(name) && !n.ctx.supertypes.has(name) && name in n.ctx.rules;
 
+const supertypeAt = (n: Narrowing, ref: unknown): string | undefined => {
+	const name = refRule(ref);
+	return name !== undefined && refersTo(ref, name) && isSupertype(n, name) ? name : undefined;
+};
+
+const admitKindOf = (n: Narrowing, ref: unknown): string | undefined => refKind(ref) ?? supertypeAt(n, ref);
+
 function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exclusive: boolean): unknown {
 	const { ctx, site, keep } = n;
-	const kind = refKind(ref);
+	const kind = admitKindOf(n, ref);
 	if (kind !== undefined) {
 		const matches = admits.filter((m) => m.kind === kind);
 		if (matches.length > 1) throw new VerbRefusal('narrow-invalid', `it admits '${kind}' twice`);
 		const [admitted] = matches;
+		const supertype = supertypeAt(n, ref);
 		if (admitted === undefined) {
+			if (supertype !== undefined) return placedAtSite(n, ref, supertype, admits);
 			const rule = refRule(ref);
-			if (rule !== undefined && refersTo(ref, rule) && isSupertype(n, rule)) return placedAtSite(n, ref, rule, admits);
 			const inside = rule !== undefined && ctx.transparent(rule) ? admittedInside(n, ctx.rules[rule], new Set(admits.map((m) => m.kind)), [rule]) : undefined;
 			if (inside !== undefined) throw new VerbRefusal('narrow-invalid', `'${inside}' sits where the split cannot divide it`);
 			return keep ? undefined : ref;
 		}
 		if (admitted.within === undefined) return keep ? (admitted.as === undefined ? ref : renamedKind(ref, admitted.as)) : undefined;
+		if (supertype !== undefined) throw new VerbRefusal('narrow-invalid', `'${kind}' is a supertype, which a narrowing keeps or excludes only whole`);
 		if (n.throughSupertype !== undefined) throw new VerbRefusal('narrow-invalid', `'${kind}' narrows within an admit, which would copy it`);
 		const name = refRule(ref);
 		if (name === undefined) throw new VerbRefusal('narrow-invalid', `'${kind}' has no rule to narrow`);
@@ -159,9 +168,8 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 		return throughPrec(ref, () => (arms.length === 1 ? arms[0] : { ...node, members: arms }));
 	}
 	const name = refRule(ref);
-	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && (isSupertype(n, name) || (n.throughSupertype !== undefined && isDescended(n, name))))
-		return placedAtSite(n, ref, name, admits);
 	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && isDescended(n, name)) {
+		if (n.throughSupertype !== undefined) return placedAtSite(n, ref, name, admits);
 		const inPlace = !keep && exclusiveTo(n, name, exclusive);
 		site.reach.add(name);
 		const narrowed = narrowRef(n, ctx.rules[name], admits, inPlace);
@@ -272,7 +280,7 @@ function admittedInside(n: Narrowing, rule: unknown, admitted: ReadonlySet<strin
 	if (Array.isArray(rule)) return rule.map((r) => admittedInside(n, r, admitted, path)).find((kind) => kind !== undefined);
 	const node = unwrapPrec(rule);
 	if (!isRecord(node)) return undefined;
-	const kind = refKind(node);
+	const kind = admitKindOf(n, node);
 	if (kind !== undefined && admitted.has(kind)) return kind;
 	if (node.type === 'TOKEN' || node.type === 'IMMEDIATE_TOKEN') return undefined;
 	if (node.type === 'SYMBOL') {
@@ -289,7 +297,7 @@ function narrowWithin(n: Narrowing, kind: string, body: unknown, within: LeadWit
 	const position = within.field === null ? 'an unfielded child' : `field '${within.field}'`;
 	const isTarget = (node: GrammarRecord): boolean =>
 		within.field === null
-			? node.type === 'CHOICE' && Array.isArray(node.members) && node.members.some((arm) => admitted.has(refKind(arm) ?? ''))
+			? node.type === 'CHOICE' && Array.isArray(node.members) && node.members.some((arm) => admitted.has(admitKindOf(n, arm) ?? ''))
 			: node.type === 'FIELD' && node.name === within.field;
 	const positionsIn = (node: unknown, path: readonly string[] = [], repeated = false): boolean[] => {
 		if (Array.isArray(node)) return node.flatMap((member) => positionsIn(member, path, repeated));
