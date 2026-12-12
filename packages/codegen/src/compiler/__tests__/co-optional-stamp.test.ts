@@ -7,6 +7,7 @@ import { grammarPackage } from '../../grammars.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
 import { isSlotBearingCompound } from '../model/shared.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
+import { coOptionalBranchOfNode } from '../model/factories.ts';
 import { builtTypeSurfaceOf } from '../../emitters/factories.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
@@ -89,7 +90,7 @@ describe('coOptional stamp', () => {
 		expect(slots['more']).toEqual({ required: false, branched: true });
 	});
 
-	it('keeps a required slot in its branch when the slot is a choice whose arms share a named prefix', () => {
+	it('keeps a required slot in its branch when a factored choice holds it in each arm', () => {
 		const tag = { type: 'ALIAS', content: str('#'), named: true, value: 'tag' };
 		const nodeMap = synthetic({
 			pair: {
@@ -100,7 +101,7 @@ describe('coOptional stamp', () => {
 						type: 'SEQ',
 						members: [
 							str('='),
-							field('value', { type: 'CHOICE', members: [{ type: 'SEQ', members: [tag, sym('digits')] }, { type: 'SEQ', members: [tag, sym('sign')] }] }),
+							{ type: 'CHOICE', members: [{ type: 'SEQ', members: [tag, field('value', sym('digits'))] }, { type: 'SEQ', members: [tag, field('value', sym('sign'))] }] },
 							field('other', sym('digits'))
 						]
 					})
@@ -113,6 +114,35 @@ describe('coOptional stamp', () => {
 		const slots = stamps(nodeMap, 'pair');
 		expect(slots['value']).toEqual({ required: true, branched: true });
 		expect(slots['other']).toEqual({ required: true, branched: true });
+	});
+
+	it('keeps a prefix every arm requires in the branch when the choice factors', () => {
+		const tag = { type: 'ALIAS', content: str('#'), named: true, value: 'tag' };
+		const nodeMap = synthetic({
+			pair: {
+				type: 'SEQ',
+				members: [
+					field('key', sym('word')),
+					optional({
+						type: 'SEQ',
+						members: [
+							str('='),
+							{ type: 'CHOICE', members: [{ type: 'SEQ', members: [tag, sym('digits')] }, { type: 'SEQ', members: [tag, sym('sign')] }] },
+							field('other', sym('digits'))
+						]
+					})
+				]
+			},
+			word: { type: 'PATTERN', value: '[a-z]+' },
+			digits: { type: 'PATTERN', value: '[0-9]+' },
+			sign: { type: 'PATTERN', value: '[+-]' }
+		});
+		const node = storageNodeOf(nodeMap.nodes.get('pair'));
+		if (!node || !isSlotBearingCompound(node)) throw new Error("expected 'pair' to assemble as a compound");
+		const branchOf = (key: string) => node.slots.find((slot) => slot.storageKey === key)?.coOptional;
+		expect(branchOf('_pound')).toEqual({ required: true, branch: branchOf('_other')?.branch });
+		expect(branchOf('_other')?.branch).toBeDefined();
+		expect(coOptionalBranchOfNode(nodeMap.nodes.get('pair')!)?.needed).toContain('pound');
 	});
 
 	it('leaves a lone optional member unstamped', () => {
@@ -144,6 +174,39 @@ describe('coOptional stamp', () => {
 			})
 		);
 		const nested = diagnostics.filter((d) => d.code === 'unclassifiable-shape' && d.message.includes('nested-optional-branch'));
+		expect(nested).toHaveLength(1);
+		expect(nested[0]?.canProceed).toBe(false);
+	});
+
+	it('leaves an ungrouped optional branch of single members unrefused', () => {
+		const { diagnostics } = diagnosePredicted(
+			predictedRawGrammarOf({
+				number: {
+					type: 'SEQ',
+					members: [
+						field('integer', sym('digits')),
+						optional({ type: 'SEQ', members: [str('e'), field('exponent_sign', optional(sym('sign'))), field('exponent', sym('digits'))] })
+					]
+				},
+				digits: { type: 'PATTERN', value: '[0-9]+' },
+				sign: { type: 'PATTERN', value: '[+-]' }
+			})
+		);
+		expect(diagnostics.filter((d) => d.code === 'unclassifiable-shape')).toEqual([]);
+	});
+
+	it.each([
+		['inside an optional branch', (value: unknown) => optional({ type: 'SEQ', members: [str('='), value, field('other', sym('digits'))] })],
+		['outside one', (value: unknown) => ({ type: 'SEQ', members: [str('='), value, field('other', sym('digits'))] })]
+	])('refuses a field over a seq of two named members %s, rather than dropping the field', (_where, around) => {
+		const { diagnostics } = diagnosePredicted(
+			predictedRawGrammarOf({
+				pair: { type: 'SEQ', members: [field('key', sym('word')), around(field('value', { type: 'SEQ', members: [sym('word'), sym('digits')] }))] },
+				word: { type: 'PATTERN', value: '[a-z]+' },
+				digits: { type: 'PATTERN', value: '[0-9]+' }
+			})
+		);
+		const nested = diagnostics.filter((d) => d.code === 'unclassifiable-shape' && d.message.includes('nested-seq: field(value)'));
 		expect(nested).toHaveLength(1);
 		expect(nested[0]?.canProceed).toBe(false);
 	});

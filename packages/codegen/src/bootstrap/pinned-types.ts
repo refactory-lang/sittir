@@ -8,7 +8,7 @@ const EMITTER_PACKAGE = join('packages', 'codegen');
 
 export const MODEL_PACKAGE = '@sittir/model';
 
-const EMITTER_INPUTS = [join('packages', 'types', 'src', 'portable-build.ts')];
+const EMITTER_INPUTS = [join('packages', 'types', 'src', 'portable-build.ts'), join('packages', 'common', 'src', 'multiplicity.ts')];
 
 const MODULE_REFERENCE = /^\s*(?:import\b|export\b[^\n;]*\bfrom\b|\/\/\/\s*<reference\b)/m;
 

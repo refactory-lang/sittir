@@ -352,12 +352,21 @@ describe('refusals', () => {
 		expect(() => py.query(draft as never)).toThrow(/\$commit\(\)/);
 	});
 
-	it('a parsed leaf carries $query like any node; its facet is empty', () => {
-		const leaf = descendants().ofType(K.Identifier).find()!;
-		expect(typeof (leaf as { $query?: unknown }).$query).toBe('function');
-		expect(Object.keys(py.query(leaf))).toEqual(['$children', '$descendants']);
-		expect(Array.from(py.query(leaf).$descendants)).toEqual([]);
-		expect(Array.from(py.query(leaf).$children)).toEqual([]);
+	describe.each(['object', 'arena'] as const)('a parsed leaf in %s storage', (nodeStorage) => {
+		it('carries no $query or $snapshot, reached through a query or a slot read; engine.query gives its empty facet', async () => {
+			const engine = await createEngine(python, { nodeStorage });
+			const tree = engine.parse(SOURCE);
+			const fn = tree.$query().$descendants.ofType(engine.kinds.FunctionDefinition).find()!;
+			for (const leaf of [tree.$query().$descendants.ofType(engine.kinds.Identifier).find()!, fn.name()]) {
+				expect(leaf.$type).toBe(engine.kinds.Identifier);
+				expect('$query' in leaf).toBe(false);
+				expect('$snapshot' in leaf).toBe(false);
+				expect(Object.keys(engine.query(leaf))).toEqual(['$children', '$descendants']);
+				expect(Array.from(engine.query(leaf).$descendants)).toEqual([]);
+				expect(Array.from(engine.query(leaf).$children)).toEqual([]);
+			}
+			engine.dispose();
+		});
 	});
 
 	it("a disposed engine's nodes refuse $query", async () => {

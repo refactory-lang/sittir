@@ -264,7 +264,7 @@ fn an_error_has_a_record_of_its_own_that_holds_its_children() {
 
 #[test]
 fn a_source_that_parses_to_an_error_alone_has_its_error_s_record_for_a_root() {
-    let source = "const default";
+    let source = "{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}";
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let parse = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");
@@ -272,7 +272,7 @@ fn a_source_that_parses_to_an_error_alone_has_its_error_s_record_for_a_root() {
     let table = RunTable::default();
     let mut nodes = RunNodes::holding(&*built, source, root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
     let kid = nodes.kid(NodeIndex::ROOT);
-    assert_eq!((kid.grammar, kid.start, kid.end), (sittir_core::types::KindId::ERROR, 0, 13));
+    assert_eq!((kid.grammar, kid.start, kid.end), (sittir_core::types::KindId::ERROR, 0, 55));
     let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);
     let spans = |kids: sittir_core::nodes::Kids| kids.iter().map(|kid| (kid.grammar, kid.start, kid.end)).collect::<Vec<_>>();
     let held = spans(tree.nodes().kids(NodeIndex::ROOT));

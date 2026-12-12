@@ -915,7 +915,10 @@ function buildTypedTemplateBody(
 			kinds: (names) => rustKindIdSlice(names, nodeMap, kindIdByKind, struct.kind),
 			unitSlot: (name) => {
 				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
-				if (f === undefined || !f.hasNodeField || f.view === 'list' || f.multiple || shapeByName.get(f.name)?.tag === 'presence') return undefined;
+				if (f === undefined) return undefined;
+				const shape = shapeByName.get(f.name);
+				if (shape?.tag === 'presence') return shape.count === true ? undefined : slotWireKey(f.storageName);
+				if (!f.hasNodeField || f.view === 'list' || f.multiple) return undefined;
 				return slotWireKey(f.storageName);
 			},
 			armSeams: (name) => {

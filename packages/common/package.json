@@ -63,6 +63,11 @@
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
 		},
+		"./multiplicity": {
+			"types": "./src/multiplicity.ts",
+			"import": "./src/multiplicity.ts",
+			"default": "./src/multiplicity.ts"
+		},
 		"./language": {
 			"types": "./dist/language.d.ts",
 			"import": "./dist/language.js",
@@ -137,6 +142,11 @@
 				"types": "./dist/error-kind.d.ts",
 				"import": "./dist/error-kind.js",
 				"default": "./dist/error-kind.js"
+			},
+			"./multiplicity": {
+				"types": "./dist/multiplicity.d.ts",
+				"import": "./dist/multiplicity.js",
+				"default": "./dist/multiplicity.js"
 			},
 			"./language": {
 				"types": "./dist/language.d.ts",

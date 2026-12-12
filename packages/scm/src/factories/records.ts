@@ -2426,7 +2426,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		58: [
 			[3, 3, 1, 1, 0, '_group_expression'],
-			[2, 0]
+			[2, 0, '_anchor']
 		],
 		61: [
 			[2, 2, 1, 3, 0, '_name'],
@@ -2440,11 +2440,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 1, '_elements']
 		],
 		63: [
-			[2, 0],
+			[2, 0, '_anchor'],
 			[3, 3, 1, 1, 1, '_named_node_expressions']
 		],
 		64: [
-			[2, 0],
+			[2, 0, '_anchor'],
 			[3, 3, 1, 1, 1, '_named_node_expressions'],
 			[4, 4, 1, 1, 0, '_last']
 		]

@@ -2199,7 +2199,11 @@ export function wrapFunctionItem(data: T.FunctionItem, tree: TreeHandle): T.Func
 		$type: TSKindId.FunctionItem as const,
 		$with: undefined as unknown as object,
 		visibilityModifier: O.objectFunctionItem$visibilityModifier,
-		functionModifiers: O.objectFunctionItem$functionModifiers,
+		defaultness: O.objectFunctionItem$defaultness,
+		const: O.objectFunctionItem$const,
+		async: O.objectFunctionItem$async,
+		unsafe: O.objectFunctionItem$unsafe,
+		extern: O.objectFunctionItem$extern,
 		name: O.objectFunctionItem$name,
 		typeParameters: O.objectFunctionItem$typeParameters,
 		parameters: O.objectFunctionItem$parameters,
@@ -2224,7 +2228,11 @@ export function wrapFunctionItem(data: T.FunctionItem, tree: TreeHandle): T.Func
 	};
 	node.$with = {
 		visibilityModifier: O.objectFunctionItem$with$visibilityModifier,
-		functionModifiers: O.objectFunctionItem$with$functionModifiers,
+		defaultness: O.objectFunctionItem$with$defaultness,
+		const: O.objectFunctionItem$with$const,
+		async: O.objectFunctionItem$with$async,
+		unsafe: O.objectFunctionItem$with$unsafe,
+		extern: O.objectFunctionItem$with$extern,
 		name: O.objectFunctionItem$with$name,
 		typeParameters: O.objectFunctionItem$with$typeParameters,
 		parameters: O.objectFunctionItem$with$parameters,
@@ -2268,13 +2276,37 @@ function wrapFunctionItem$with(node: Held, setter: string, args: readonly unknow
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (v: NonNullable<T.FunctionItem['_function_modifiers']>) =>
+		case 'defaultness':
+			return applySetter(args, (v: NonNullable<T.FunctionItem['_defaultness']>) =>
 				rebuilt(node, handle, () =>
 					wrapFunctionItem(
-						{ ...$edited(data), _function_modifiers: admitSlot(handle, TSKindId.FunctionItem, 'functionModifiers', v) },
+						{ ...$edited(data), _defaultness: admitSlot(handle, TSKindId.FunctionItem, 'defaultness', v) },
 						tree
 					)
+				)
+			);
+		case 'const':
+			return applySetter(args, (v: NonNullable<T.FunctionItem['_const']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionItem({ ...$edited(data), _const: admitSlot(handle, TSKindId.FunctionItem, 'const', v) }, tree)
+				)
+			);
+		case 'async':
+			return applySetter(args, (v: NonNullable<T.FunctionItem['_async']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionItem({ ...$edited(data), _async: admitSlot(handle, TSKindId.FunctionItem, 'async', v) }, tree)
+				)
+			);
+		case 'unsafe':
+			return applySetter(args, (v: NonNullable<T.FunctionItem['_unsafe']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionItem({ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.FunctionItem, 'unsafe', v) }, tree)
+				)
+			);
+		case 'extern':
+			return applySetter(args, (v: NonNullable<T.FunctionItem['_extern']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionItem({ ...$edited(data), _extern: admitSlot(handle, TSKindId.FunctionItem, 'extern', v) }, tree)
 				)
 			);
 		case 'name':
@@ -2439,7 +2471,11 @@ export function wrapFunctionSignatureItem(
 		$type: TSKindId.FunctionSignatureItem as const,
 		$with: undefined as unknown as object,
 		visibilityModifier: O.objectFunctionSignatureItem$visibilityModifier,
-		functionModifiers: O.objectFunctionSignatureItem$functionModifiers,
+		defaultness: O.objectFunctionSignatureItem$defaultness,
+		const: O.objectFunctionSignatureItem$const,
+		async: O.objectFunctionSignatureItem$async,
+		unsafe: O.objectFunctionSignatureItem$unsafe,
+		extern: O.objectFunctionSignatureItem$extern,
 		name: O.objectFunctionSignatureItem$name,
 		typeParameters: O.objectFunctionSignatureItem$typeParameters,
 		parameters: O.objectFunctionSignatureItem$parameters,
@@ -2463,7 +2499,11 @@ export function wrapFunctionSignatureItem(
 	};
 	node.$with = {
 		visibilityModifier: O.objectFunctionSignatureItem$with$visibilityModifier,
-		functionModifiers: O.objectFunctionSignatureItem$with$functionModifiers,
+		defaultness: O.objectFunctionSignatureItem$with$defaultness,
+		const: O.objectFunctionSignatureItem$with$const,
+		async: O.objectFunctionSignatureItem$with$async,
+		unsafe: O.objectFunctionSignatureItem$with$unsafe,
+		extern: O.objectFunctionSignatureItem$with$extern,
 		name: O.objectFunctionSignatureItem$with$name,
 		typeParameters: O.objectFunctionSignatureItem$with$typeParameters,
 		parameters: O.objectFunctionSignatureItem$with$parameters,
@@ -2506,14 +2546,47 @@ function wrapFunctionSignatureItem$with(node: Held, setter: string, args: readon
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_function_modifiers']>) =>
+		case 'defaultness':
+			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_defaultness']>) =>
 				rebuilt(node, handle, () =>
 					wrapFunctionSignatureItem(
-						{
-							...$edited(data),
-							_function_modifiers: admitSlot(handle, TSKindId.FunctionSignatureItem, 'functionModifiers', v)
-						},
+						{ ...$edited(data), _defaultness: admitSlot(handle, TSKindId.FunctionSignatureItem, 'defaultness', v) },
+						tree
+					)
+				)
+			);
+		case 'const':
+			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_const']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionSignatureItem(
+						{ ...$edited(data), _const: admitSlot(handle, TSKindId.FunctionSignatureItem, 'const', v) },
+						tree
+					)
+				)
+			);
+		case 'async':
+			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_async']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionSignatureItem(
+						{ ...$edited(data), _async: admitSlot(handle, TSKindId.FunctionSignatureItem, 'async', v) },
+						tree
+					)
+				)
+			);
+		case 'unsafe':
+			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_unsafe']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionSignatureItem(
+						{ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.FunctionSignatureItem, 'unsafe', v) },
+						tree
+					)
+				)
+			);
+		case 'extern':
+			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_extern']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionSignatureItem(
+						{ ...$edited(data), _extern: admitSlot(handle, TSKindId.FunctionSignatureItem, 'extern', v) },
 						tree
 					)
 				)
@@ -2674,54 +2747,6 @@ function wrapFunctionSignatureItem$typeParameters$native(this: object) {
 function wrapFunctionSignatureItem$parameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
-}
-
-export function wrapFunctionModifiers(data: T.FunctionModifiers, tree: TreeHandle): T.FunctionModifiers.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FunctionModifiers as const,
-		$with: undefined as unknown as object,
-		modifiers: O.objectFunctionModifiers$modifiers,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFunctionModifiers$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { modifiers: O.objectFunctionModifiers$with$modifiers, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionModifiers.Parsed;
-}
-function wrapFunctionModifiers$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FunctionModifiers;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'modifiers':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.FunctionModifiers['_modifier']>[number]>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionModifiers(
-						{
-							...$edited(data),
-							_modifier: admitSlot(handle, TSKindId.FunctionModifiers, 'modifiers', restItems('modifiers', v))
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`function_modifiers has no $with.${setter}`);
 }
 
 function wrapWhereClause$listRead(this: { readonly wherePredicates: () => unknown }): readonly unknown[] {
@@ -13793,7 +13818,8 @@ export function wrapFunctionTypeFnForm(data: T.FunctionTypeFnForm, tree: TreeHan
 		$type: TSKindId.FunctionTypeFnForm as const,
 		$with: undefined as unknown as object,
 		forLifetimes: O.objectFunctionTypeFnForm$forLifetimes,
-		functionModifiers: O.objectFunctionTypeFnForm$functionModifiers,
+		unsafe: O.objectFunctionTypeFnForm$unsafe,
+		extern: O.objectFunctionTypeFnForm$extern,
 		parameters: O.objectFunctionTypeFnForm$parameters,
 		returnType: O.objectFunctionTypeFnForm$returnType,
 		$render: objectRender,
@@ -13814,7 +13840,8 @@ export function wrapFunctionTypeFnForm(data: T.FunctionTypeFnForm, tree: TreeHan
 	};
 	node.$with = {
 		forLifetimes: O.objectFunctionTypeFnForm$with$forLifetimes,
-		functionModifiers: O.objectFunctionTypeFnForm$with$functionModifiers,
+		unsafe: O.objectFunctionTypeFnForm$with$unsafe,
+		extern: O.objectFunctionTypeFnForm$with$extern,
 		parameters: O.objectFunctionTypeFnForm$with$parameters,
 		returnType: O.objectFunctionTypeFnForm$with$returnType,
 		[RECEIVER]: node
@@ -13865,14 +13892,20 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 				],
 				TSKindId.ForLifetimes
 			);
-		case 'functionModifiers':
-			return applySetter(args, (v: NonNullable<T.FunctionTypeFnForm['_function_modifiers']>) =>
+		case 'unsafe':
+			return applySetter(args, (v: NonNullable<T.FunctionTypeFnForm['_unsafe']>) =>
 				rebuilt(node, handle, () =>
 					wrapFunctionTypeFnForm(
-						{
-							...$edited(data),
-							_function_modifiers: admitSlot(handle, TSKindId.FunctionTypeFnForm, 'functionModifiers', v)
-						},
+						{ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.FunctionTypeFnForm, 'unsafe', v) },
+						tree
+					)
+				)
+			);
+		case 'extern':
+			return applySetter(args, (v: NonNullable<T.FunctionTypeFnForm['_extern']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionTypeFnForm(
+						{ ...$edited(data), _extern: admitSlot(handle, TSKindId.FunctionTypeFnForm, 'extern', v) },
 						tree
 					)
 				)
@@ -18438,7 +18471,11 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		$type: TSKindId.MethodDeclaration as const,
 		$with: undefined as unknown as object,
 		visibilityModifier: O.objectMethodDeclaration$visibilityModifier,
-		functionModifiers: O.objectMethodDeclaration$functionModifiers,
+		defaultness: O.objectMethodDeclaration$defaultness,
+		const: O.objectMethodDeclaration$const,
+		async: O.objectMethodDeclaration$async,
+		unsafe: O.objectMethodDeclaration$unsafe,
+		extern: O.objectMethodDeclaration$extern,
 		name: O.objectMethodDeclaration$name,
 		typeParameters: O.objectMethodDeclaration$typeParameters,
 		parameters: O.objectMethodDeclaration$parameters,
@@ -18463,7 +18500,11 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 	};
 	node.$with = {
 		visibilityModifier: O.objectMethodDeclaration$with$visibilityModifier,
-		functionModifiers: O.objectMethodDeclaration$with$functionModifiers,
+		defaultness: O.objectMethodDeclaration$with$defaultness,
+		const: O.objectMethodDeclaration$with$const,
+		async: O.objectMethodDeclaration$with$async,
+		unsafe: O.objectMethodDeclaration$with$unsafe,
+		extern: O.objectMethodDeclaration$with$extern,
 		name: O.objectMethodDeclaration$with$name,
 		typeParameters: O.objectMethodDeclaration$with$typeParameters,
 		parameters: O.objectMethodDeclaration$with$parameters,
@@ -18507,14 +18548,47 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_function_modifiers']>) =>
+		case 'defaultness':
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_defaultness']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodDeclaration(
-						{
-							...$edited(data),
-							_function_modifiers: admitSlot(handle, TSKindId.MethodDeclaration, 'functionModifiers', v)
-						},
+						{ ...$edited(data), _defaultness: admitSlot(handle, TSKindId.MethodDeclaration, 'defaultness', v) },
+						tree
+					)
+				)
+			);
+		case 'const':
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_const']>) =>
+				rebuilt(node, handle, () =>
+					wrapMethodDeclaration(
+						{ ...$edited(data), _const: admitSlot(handle, TSKindId.MethodDeclaration, 'const', v) },
+						tree
+					)
+				)
+			);
+		case 'async':
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_async']>) =>
+				rebuilt(node, handle, () =>
+					wrapMethodDeclaration(
+						{ ...$edited(data), _async: admitSlot(handle, TSKindId.MethodDeclaration, 'async', v) },
+						tree
+					)
+				)
+			);
+		case 'unsafe':
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_unsafe']>) =>
+				rebuilt(node, handle, () =>
+					wrapMethodDeclaration(
+						{ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.MethodDeclaration, 'unsafe', v) },
+						tree
+					)
+				)
+			);
+		case 'extern':
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_extern']>) =>
+				rebuilt(node, handle, () =>
+					wrapMethodDeclaration(
+						{ ...$edited(data), _extern: admitSlot(handle, TSKindId.MethodDeclaration, 'extern', v) },
 						tree
 					)
 				)
@@ -18687,7 +18761,11 @@ export function wrapSignatureMethodDeclaration(
 		$type: TSKindId.SignatureMethodDeclaration as const,
 		$with: undefined as unknown as object,
 		visibilityModifier: O.objectSignatureMethodDeclaration$visibilityModifier,
-		functionModifiers: O.objectSignatureMethodDeclaration$functionModifiers,
+		defaultness: O.objectSignatureMethodDeclaration$defaultness,
+		const: O.objectSignatureMethodDeclaration$const,
+		async: O.objectSignatureMethodDeclaration$async,
+		unsafe: O.objectSignatureMethodDeclaration$unsafe,
+		extern: O.objectSignatureMethodDeclaration$extern,
 		name: O.objectSignatureMethodDeclaration$name,
 		typeParameters: O.objectSignatureMethodDeclaration$typeParameters,
 		parameters: O.objectSignatureMethodDeclaration$parameters,
@@ -18711,7 +18789,11 @@ export function wrapSignatureMethodDeclaration(
 	};
 	node.$with = {
 		visibilityModifier: O.objectSignatureMethodDeclaration$with$visibilityModifier,
-		functionModifiers: O.objectSignatureMethodDeclaration$with$functionModifiers,
+		defaultness: O.objectSignatureMethodDeclaration$with$defaultness,
+		const: O.objectSignatureMethodDeclaration$with$const,
+		async: O.objectSignatureMethodDeclaration$with$async,
+		unsafe: O.objectSignatureMethodDeclaration$with$unsafe,
+		extern: O.objectSignatureMethodDeclaration$with$extern,
 		name: O.objectSignatureMethodDeclaration$with$name,
 		typeParameters: O.objectSignatureMethodDeclaration$with$typeParameters,
 		parameters: O.objectSignatureMethodDeclaration$with$parameters,
@@ -18754,14 +18836,50 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_function_modifiers']>) =>
+		case 'defaultness':
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_defaultness']>) =>
 				rebuilt(node, handle, () =>
 					wrapSignatureMethodDeclaration(
 						{
 							...$edited(data),
-							_function_modifiers: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'functionModifiers', v)
+							_defaultness: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'defaultness', v)
 						},
+						tree
+					)
+				)
+			);
+		case 'const':
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_const']>) =>
+				rebuilt(node, handle, () =>
+					wrapSignatureMethodDeclaration(
+						{ ...$edited(data), _const: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'const', v) },
+						tree
+					)
+				)
+			);
+		case 'async':
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_async']>) =>
+				rebuilt(node, handle, () =>
+					wrapSignatureMethodDeclaration(
+						{ ...$edited(data), _async: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'async', v) },
+						tree
+					)
+				)
+			);
+		case 'unsafe':
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_unsafe']>) =>
+				rebuilt(node, handle, () =>
+					wrapSignatureMethodDeclaration(
+						{ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'unsafe', v) },
+						tree
+					)
+				)
+			);
+		case 'extern':
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_extern']>) =>
+				rebuilt(node, handle, () =>
+					wrapSignatureMethodDeclaration(
+						{ ...$edited(data), _extern: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'extern', v) },
 						tree
 					)
 				)
@@ -20123,7 +20241,7 @@ function viewTypeItem(data: RecordPosition, tree: TreeHandle): T.TypeItem.Parsed
 
 function viewFunctionItem$visibilityModifier(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2),
+		viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2, 1, 3, 2);
@@ -20132,22 +20250,34 @@ function viewFunctionItem$visibilityModifier(this: RecordHandle) {
 		false
 	);
 }
-function viewFunctionItem$functionModifiers(this: RecordHandle) {
-	return viewSlot<T.FunctionModifiers | undefined>(this, 3, 1, 1, 3);
+function viewFunctionItem$defaultness(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewFunctionItem$const(this: RecordHandle) {
+	return recordFlag(this, 2, 1);
+}
+function viewFunctionItem$async(this: RecordHandle) {
+	return recordFlag(this, 2, 2);
+}
+function viewFunctionItem$unsafe(this: RecordHandle) {
+	return recordFlag(this, 2, 3);
+}
+function viewFunctionItem$extern(this: RecordHandle) {
+	return viewSlot<T.ExternModifier | undefined>(this, 4, 1, 1, 4);
 }
 function viewFunctionItem$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.Metavariable>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier | T.Metavariable>(this, 5, 1, 1, 5);
 }
 function viewFunctionItem$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5),
+		viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6),
 		[listElementsHop('elements', 'items')],
 		true
 	);
 }
 function viewFunctionItem$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters>(this, 6, 1, 1, 6),
+		viewSlot<T.Parameters>(this, 7, 1, 1, 7),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 1, 1, 2);
@@ -20157,22 +20287,22 @@ function viewFunctionItem$parameters(this: RecordHandle) {
 	);
 }
 function viewFunctionItem$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 7, 1, 3, 7);
+	return viewSlot<T.Type | undefined>(this, 8, 1, 3, 8);
 }
 function viewFunctionItem$whereClause(this: RecordHandle) {
-	return viewSlot<T.WhereClause | undefined>(this, 8, 1, 1, 8);
+	return viewSlot<T.WhereClause | undefined>(this, 9, 1, 1, 9);
 }
 function viewFunctionItem$body(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 9, 1, 1, 9);
+	return viewSlot<T.Block>(this, 10, 1, 1, 10);
 }
 function viewFunctionItem$visibilityModifier$native(this: RecordHandle) {
-	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3);
 }
 function viewFunctionItem$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6);
 }
 function viewFunctionItem$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 6, 1, 1, 6);
+	return viewSlot<T.Parameters>(this, 7, 1, 1, 7);
 }
 function viewFunctionItem(data: RecordPosition, tree: TreeHandle): T.FunctionItem.Parsed {
 	const node = {
@@ -20183,7 +20313,11 @@ function viewFunctionItem(data: RecordPosition, tree: TreeHandle): T.FunctionIte
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		visibilityModifier: viewFunctionItem$visibilityModifier,
-		functionModifiers: viewFunctionItem$functionModifiers,
+		defaultness: viewFunctionItem$defaultness,
+		const: viewFunctionItem$const,
+		async: viewFunctionItem$async,
+		unsafe: viewFunctionItem$unsafe,
+		extern: viewFunctionItem$extern,
 		name: viewFunctionItem$name,
 		typeParameters: viewFunctionItem$typeParameters,
 		parameters: viewFunctionItem$parameters,
@@ -20203,7 +20337,11 @@ function viewFunctionItem(data: RecordPosition, tree: TreeHandle): T.FunctionIte
 	};
 	node.$with = {
 		visibilityModifier: $with$visibilityModifier,
-		functionModifiers: $with$functionModifiers,
+		defaultness: $with$defaultness,
+		const: $with$const,
+		async: $with$async,
+		unsafe: $with$unsafe,
+		extern: $with$extern,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
@@ -20218,7 +20356,7 @@ function viewFunctionItem(data: RecordPosition, tree: TreeHandle): T.FunctionIte
 
 function viewFunctionSignatureItem$visibilityModifier(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2),
+		viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2, 1, 3, 2);
@@ -20227,22 +20365,34 @@ function viewFunctionSignatureItem$visibilityModifier(this: RecordHandle) {
 		false
 	);
 }
-function viewFunctionSignatureItem$functionModifiers(this: RecordHandle) {
-	return viewSlot<T.FunctionModifiers | undefined>(this, 3, 1, 1, 3);
+function viewFunctionSignatureItem$defaultness(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewFunctionSignatureItem$const(this: RecordHandle) {
+	return recordFlag(this, 2, 1);
+}
+function viewFunctionSignatureItem$async(this: RecordHandle) {
+	return recordFlag(this, 2, 2);
+}
+function viewFunctionSignatureItem$unsafe(this: RecordHandle) {
+	return recordFlag(this, 2, 3);
+}
+function viewFunctionSignatureItem$extern(this: RecordHandle) {
+	return viewSlot<T.ExternModifier | undefined>(this, 4, 1, 1, 4);
 }
 function viewFunctionSignatureItem$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.Metavariable>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier | T.Metavariable>(this, 5, 1, 1, 5);
 }
 function viewFunctionSignatureItem$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5),
+		viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6),
 		[listElementsHop('elements', 'items')],
 		true
 	);
 }
 function viewFunctionSignatureItem$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters>(this, 6, 1, 1, 6),
+		viewSlot<T.Parameters>(this, 7, 1, 1, 7),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 1, 1, 2);
@@ -20252,19 +20402,19 @@ function viewFunctionSignatureItem$parameters(this: RecordHandle) {
 	);
 }
 function viewFunctionSignatureItem$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 7, 1, 3, 7);
+	return viewSlot<T.Type | undefined>(this, 8, 1, 3, 8);
 }
 function viewFunctionSignatureItem$whereClause(this: RecordHandle) {
-	return viewSlot<T.WhereClause | undefined>(this, 8, 1, 1, 8);
+	return viewSlot<T.WhereClause | undefined>(this, 9, 1, 1, 9);
 }
 function viewFunctionSignatureItem$visibilityModifier$native(this: RecordHandle) {
-	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3);
 }
 function viewFunctionSignatureItem$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6);
 }
 function viewFunctionSignatureItem$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 6, 1, 1, 6);
+	return viewSlot<T.Parameters>(this, 7, 1, 1, 7);
 }
 function viewFunctionSignatureItem(data: RecordPosition, tree: TreeHandle): T.FunctionSignatureItem.Parsed {
 	const node = {
@@ -20275,7 +20425,11 @@ function viewFunctionSignatureItem(data: RecordPosition, tree: TreeHandle): T.Fu
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		visibilityModifier: viewFunctionSignatureItem$visibilityModifier,
-		functionModifiers: viewFunctionSignatureItem$functionModifiers,
+		defaultness: viewFunctionSignatureItem$defaultness,
+		const: viewFunctionSignatureItem$const,
+		async: viewFunctionSignatureItem$async,
+		unsafe: viewFunctionSignatureItem$unsafe,
+		extern: viewFunctionSignatureItem$extern,
 		name: viewFunctionSignatureItem$name,
 		typeParameters: viewFunctionSignatureItem$typeParameters,
 		parameters: viewFunctionSignatureItem$parameters,
@@ -20294,7 +20448,11 @@ function viewFunctionSignatureItem(data: RecordPosition, tree: TreeHandle): T.Fu
 	};
 	node.$with = {
 		visibilityModifier: $with$visibilityModifier,
-		functionModifiers: $with$functionModifiers,
+		defaultness: $with$defaultness,
+		const: $with$const,
+		async: $with$async,
+		unsafe: $with$unsafe,
+		extern: $with$extern,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
@@ -20304,36 +20462,6 @@ function viewFunctionSignatureItem(data: RecordPosition, tree: TreeHandle): T.Fu
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionSignatureItem.Parsed;
-}
-
-function viewFunctionModifiers$modifiers(this: RecordHandle) {
-	return viewSlots<
-		TSKindId.AsyncKeyword | TSKindId.DefaultKeyword | TSKindId.ConstKeyword | TSKindId.UnsafeKeyword | T.ExternModifier
-	>(this, 2, 1, 1, 3, 2);
-}
-function viewFunctionModifiers(data: RecordPosition, tree: TreeHandle): T.FunctionModifiers.Parsed {
-	const node = {
-		$type: TSKindId.FunctionModifiers as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		modifiers: viewFunctionModifiers$modifiers,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { modifiers: $with$modifiers, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionModifiers.Parsed;
 }
 
 function viewWhereClause$wherePredicates(this: RecordHandle) {
@@ -26841,17 +26969,20 @@ function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.Fu
 
 function viewFunctionTypeFnForm$forLifetimes(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ForLifetimes | undefined>(this, 2, 1, 1, 2),
+		viewSlot<T.ForLifetimes | undefined>(this, 3, 1, 1, 3),
 		[listElementsHop('lifetimes', 'items')],
 		true
 	);
 }
-function viewFunctionTypeFnForm$functionModifiers(this: RecordHandle) {
-	return viewSlot<T.FunctionModifiers | undefined>(this, 3, 1, 1, 3);
+function viewFunctionTypeFnForm$unsafe(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewFunctionTypeFnForm$extern(this: RecordHandle) {
+	return viewSlot<T.ExternModifier | undefined>(this, 4, 1, 1, 4);
 }
 function viewFunctionTypeFnForm$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters>(this, 4, 1, 1, 4),
+		viewSlot<T.Parameters>(this, 5, 1, 1, 5),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 1, 1, 2);
@@ -26861,13 +26992,13 @@ function viewFunctionTypeFnForm$parameters(this: RecordHandle) {
 	);
 }
 function viewFunctionTypeFnForm$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 5, 1, 3, 5);
+	return viewSlot<T.Type | undefined>(this, 6, 1, 3, 6);
 }
 function viewFunctionTypeFnForm$forLifetimes$native(this: RecordHandle) {
-	return viewSlot<T.ForLifetimes | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.ForLifetimes | undefined>(this, 3, 1, 1, 3);
 }
 function viewFunctionTypeFnForm$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 4, 1, 1, 4);
+	return viewSlot<T.Parameters>(this, 5, 1, 1, 5);
 }
 function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.FunctionTypeFnForm.Parsed {
 	const node = {
@@ -26878,7 +27009,8 @@ function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.Funct
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		forLifetimes: viewFunctionTypeFnForm$forLifetimes,
-		functionModifiers: viewFunctionTypeFnForm$functionModifiers,
+		unsafe: viewFunctionTypeFnForm$unsafe,
+		extern: viewFunctionTypeFnForm$extern,
 		parameters: viewFunctionTypeFnForm$parameters,
 		returnType: viewFunctionTypeFnForm$returnType,
 		$with: undefined as unknown as object,
@@ -26894,7 +27026,8 @@ function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.Funct
 	};
 	node.$with = {
 		forLifetimes: $with$forLifetimes,
-		functionModifiers: $with$functionModifiers,
+		unsafe: $with$unsafe,
+		extern: $with$extern,
 		parameters: $with$parameters,
 		returnType: $with$returnType,
 		[RECEIVER]: node
@@ -29233,7 +29366,7 @@ function viewClosureParameter(data: RecordPosition, tree: TreeHandle): T.Closure
 
 function viewMethodDeclaration$visibilityModifier(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2),
+		viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2, 1, 3, 2);
@@ -29242,22 +29375,34 @@ function viewMethodDeclaration$visibilityModifier(this: RecordHandle) {
 		false
 	);
 }
-function viewMethodDeclaration$functionModifiers(this: RecordHandle) {
-	return viewSlot<T.FunctionModifiers | undefined>(this, 3, 1, 1, 3);
+function viewMethodDeclaration$defaultness(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewMethodDeclaration$const(this: RecordHandle) {
+	return recordFlag(this, 2, 1);
+}
+function viewMethodDeclaration$async(this: RecordHandle) {
+	return recordFlag(this, 2, 2);
+}
+function viewMethodDeclaration$unsafe(this: RecordHandle) {
+	return recordFlag(this, 2, 3);
+}
+function viewMethodDeclaration$extern(this: RecordHandle) {
+	return viewSlot<T.ExternModifier | undefined>(this, 4, 1, 1, 4);
 }
 function viewMethodDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.Metavariable>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier | T.Metavariable>(this, 5, 1, 1, 5);
 }
 function viewMethodDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5),
+		viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6),
 		[listElementsHop('elements', 'items')],
 		true
 	);
 }
 function viewMethodDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters>(this, 6, 1, 1, 6),
+		viewSlot<T.Parameters>(this, 7, 1, 1, 7),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 1, 1, 2);
@@ -29267,22 +29412,22 @@ function viewMethodDeclaration$parameters(this: RecordHandle) {
 	);
 }
 function viewMethodDeclaration$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 7, 1, 3, 7);
+	return viewSlot<T.Type | undefined>(this, 8, 1, 3, 8);
 }
 function viewMethodDeclaration$whereClause(this: RecordHandle) {
-	return viewSlot<T.WhereClause | undefined>(this, 8, 1, 1, 8);
+	return viewSlot<T.WhereClause | undefined>(this, 9, 1, 1, 9);
 }
 function viewMethodDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 9, 1, 1, 9);
+	return viewSlot<T.Block>(this, 10, 1, 1, 10);
 }
 function viewMethodDeclaration$visibilityModifier$native(this: RecordHandle) {
-	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3);
 }
 function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6);
 }
 function viewMethodDeclaration$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 6, 1, 1, 6);
+	return viewSlot<T.Parameters>(this, 7, 1, 1, 7);
 }
 function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.MethodDeclaration.Parsed {
 	const node = {
@@ -29293,7 +29438,11 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		visibilityModifier: viewMethodDeclaration$visibilityModifier,
-		functionModifiers: viewMethodDeclaration$functionModifiers,
+		defaultness: viewMethodDeclaration$defaultness,
+		const: viewMethodDeclaration$const,
+		async: viewMethodDeclaration$async,
+		unsafe: viewMethodDeclaration$unsafe,
+		extern: viewMethodDeclaration$extern,
 		name: viewMethodDeclaration$name,
 		typeParameters: viewMethodDeclaration$typeParameters,
 		parameters: viewMethodDeclaration$parameters,
@@ -29313,7 +29462,11 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 	};
 	node.$with = {
 		visibilityModifier: $with$visibilityModifier,
-		functionModifiers: $with$functionModifiers,
+		defaultness: $with$defaultness,
+		const: $with$const,
+		async: $with$async,
+		unsafe: $with$unsafe,
+		extern: $with$extern,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
@@ -29328,7 +29481,7 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 
 function viewSignatureMethodDeclaration$visibilityModifier(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2),
+		viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2, 1, 3, 2);
@@ -29337,22 +29490,34 @@ function viewSignatureMethodDeclaration$visibilityModifier(this: RecordHandle) {
 		false
 	);
 }
-function viewSignatureMethodDeclaration$functionModifiers(this: RecordHandle) {
-	return viewSlot<T.FunctionModifiers | undefined>(this, 3, 1, 1, 3);
+function viewSignatureMethodDeclaration$defaultness(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewSignatureMethodDeclaration$const(this: RecordHandle) {
+	return recordFlag(this, 2, 1);
+}
+function viewSignatureMethodDeclaration$async(this: RecordHandle) {
+	return recordFlag(this, 2, 2);
+}
+function viewSignatureMethodDeclaration$unsafe(this: RecordHandle) {
+	return recordFlag(this, 2, 3);
+}
+function viewSignatureMethodDeclaration$extern(this: RecordHandle) {
+	return viewSlot<T.ExternModifier | undefined>(this, 4, 1, 1, 4);
 }
 function viewSignatureMethodDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.Metavariable>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier | T.Metavariable>(this, 5, 1, 1, 5);
 }
 function viewSignatureMethodDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5),
+		viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6),
 		[listElementsHop('elements', 'items')],
 		true
 	);
 }
 function viewSignatureMethodDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters>(this, 6, 1, 1, 6),
+		viewSlot<T.Parameters>(this, 7, 1, 1, 7),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 1, 1, 2);
@@ -29362,19 +29527,19 @@ function viewSignatureMethodDeclaration$parameters(this: RecordHandle) {
 	);
 }
 function viewSignatureMethodDeclaration$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 7, 1, 3, 7);
+	return viewSlot<T.Type | undefined>(this, 8, 1, 3, 8);
 }
 function viewSignatureMethodDeclaration$whereClause(this: RecordHandle) {
-	return viewSlot<T.WhereClause | undefined>(this, 8, 1, 1, 8);
+	return viewSlot<T.WhereClause | undefined>(this, 9, 1, 1, 9);
 }
 function viewSignatureMethodDeclaration$visibilityModifier$native(this: RecordHandle) {
-	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3);
 }
 function viewSignatureMethodDeclaration$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.TypeParameters | undefined>(this, 6, 1, 1, 6);
 }
 function viewSignatureMethodDeclaration$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 6, 1, 1, 6);
+	return viewSlot<T.Parameters>(this, 7, 1, 1, 7);
 }
 function viewSignatureMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.SignatureMethodDeclaration.Parsed {
 	const node = {
@@ -29385,7 +29550,11 @@ function viewSignatureMethodDeclaration(data: RecordPosition, tree: TreeHandle):
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		visibilityModifier: viewSignatureMethodDeclaration$visibilityModifier,
-		functionModifiers: viewSignatureMethodDeclaration$functionModifiers,
+		defaultness: viewSignatureMethodDeclaration$defaultness,
+		const: viewSignatureMethodDeclaration$const,
+		async: viewSignatureMethodDeclaration$async,
+		unsafe: viewSignatureMethodDeclaration$unsafe,
+		extern: viewSignatureMethodDeclaration$extern,
 		name: viewSignatureMethodDeclaration$name,
 		typeParameters: viewSignatureMethodDeclaration$typeParameters,
 		parameters: viewSignatureMethodDeclaration$parameters,
@@ -29404,7 +29573,11 @@ function viewSignatureMethodDeclaration(data: RecordPosition, tree: TreeHandle):
 	};
 	node.$with = {
 		visibilityModifier: $with$visibilityModifier,
-		functionModifiers: $with$functionModifiers,
+		defaultness: $with$defaultness,
+		const: $with$const,
+		async: $with$async,
+		unsafe: $with$unsafe,
+		extern: $with$extern,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
@@ -29476,6 +29649,9 @@ function $with$condition(this: Received<RecordPosition>, ...args: unknown[]): un
 function $with$consequence(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.consequence'), _wrap, 'consequence', args);
 }
+function $with$const(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.const'), _wrap, 'const', args);
+}
 function $with$content(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.content'), _wrap, 'content', args);
 }
@@ -29484,6 +29660,9 @@ function $with$declarations(this: Received<RecordPosition>, ...args: unknown[]):
 }
 function $with$default(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.default'), _wrap, 'default', args);
+}
+function $with$defaultness(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.defaultness'), _wrap, 'defaultness', args);
 }
 function $with$delimTokens(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.delimTokens'), _wrap, 'delimTokens', args);
@@ -29512,6 +29691,9 @@ function $with$exclusive(this: Received<RecordPosition>, ...args: unknown[]): un
 function $with$expression(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.expression'), _wrap, 'expression', args);
 }
+function $with$extern(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.extern'), _wrap, 'extern', args);
+}
 function $with$externModifier(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.externModifier'), _wrap, 'externModifier', args);
 }
@@ -29529,9 +29711,6 @@ function $with$fragment(this: Received<RecordPosition>, ...args: unknown[]): unk
 }
 function $with$function(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.function'), _wrap, 'function', args);
-}
-function $with$functionModifiers(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.functionModifiers'), _wrap, 'functionModifiers', args);
 }
 function $with$hashes(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.hashes'), _wrap, 'hashes', args);
@@ -29577,9 +29756,6 @@ function $with$match(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$matchBlockArms(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.matchBlockArms'), _wrap, 'matchBlockArms', args);
-}
-function $with$modifiers(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.modifiers'), _wrap, 'modifiers', args);
 }
 function $with$move(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.move'), _wrap, 'move', args);
@@ -29747,8 +29923,6 @@ function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
@@ -29769,6 +29943,26 @@ function wrapInteriorLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: releaseNothing
+	};
+	return node;
+}
+
+function wrapError(data: _UntypedNode, _tree: TreeHandle): object {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$text: objectText,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
@@ -29778,6 +29972,7 @@ function wrapInteriorLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 		[INPUT]: data,
 		[Symbol.dispose]: releaseNothing
 	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -29807,7 +30002,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeItem]: (d, t) => wrapTypeItem(d as unknown as T.TypeItem, t),
 	[TSKindId.FunctionItem]: (d, t) => wrapFunctionItem(d as unknown as T.FunctionItem, t),
 	[TSKindId.FunctionSignatureItem]: (d, t) => wrapFunctionSignatureItem(d as unknown as T.FunctionSignatureItem, t),
-	[TSKindId.FunctionModifiers]: (d, t) => wrapFunctionModifiers(d as unknown as T.FunctionModifiers, t),
 	[TSKindId.WhereClause]: (d, t) => wrapWhereClause(d as unknown as T.WhereClause, t),
 	[TSKindId.WherePredicate]: (d, t) => wrapWherePredicate(d as unknown as T.WherePredicate, t),
 	[TSKindId.TraitItem]: (d, t) => wrapTraitItem(d as unknown as T.TraitItem, t),
@@ -30066,7 +30260,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.RawStringLiteralContent]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.DocComment]: (d, t) => wrapInteriorLeaf(d, t),
 	[TSKindId.BlockCommentContent]: (d, t) => wrapInteriorLeaf(d, t),
-	[TSKindId.Error]: (d, t) => wrapLeaf(d, t)
+	[TSKindId.Error]: (d, t) => wrapError(d, t)
 };
 
 const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => object> = {
@@ -30094,7 +30288,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeItem]: viewTypeItem,
 	[TSKindId.FunctionItem]: viewFunctionItem,
 	[TSKindId.FunctionSignatureItem]: viewFunctionSignatureItem,
-	[TSKindId.FunctionModifiers]: viewFunctionModifiers,
 	[TSKindId.WhereClause]: viewWhereClause,
 	[TSKindId.WherePredicate]: viewWherePredicate,
 	[TSKindId.TraitItem]: viewTraitItem,

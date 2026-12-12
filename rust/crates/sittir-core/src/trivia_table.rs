@@ -106,20 +106,18 @@ impl HeapBytes for Assigned {
 }
 
 /// A child of a node beside an extra or `ERROR` among the node's children,
-/// as `owner` reads it: its bytes, whether it holds sides (`Kid::holder`),
-/// whether it is an entry of a side itself (`Kid::entry`), whether it
-/// is a presence slot's keyword (`Route::is_presence`), which has no cell to
-/// keep a side on, and whether its holder keeps it as a fixed token or a
-/// presence slot's keyword (`Route::keeps_as_fixed_token_or_presence`),
-/// which keeps no side either. A
-/// child that is none of these is a token: anonymous, or named with no
-/// width.
+/// as `owner` reads it: its bytes, whether it holds sides (`Kid::holder`,
+/// or a flag's keyword, which holds its flag's sides), whether it is an
+/// entry of a side itself (`Kid::entry`), whether it is a count slot's
+/// keyword, which has no site to keep a side on, and whether its holder
+/// keeps it as a fixed token, which keeps no side either. A child that is
+/// none of these is a token: anonymous, or named with no width.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Sibling {
     pub span: Span,
     pub holder: bool,
     pub entry: bool,
-    pub presence: bool,
+    pub count: bool,
     pub fixed: bool,
 }
 
@@ -257,16 +255,16 @@ pub fn with_line_breaks<E>(side: TriviaSide, entries: impl IntoIterator<Item = (
 ///
 /// A sibling with an empty span that holds nothing is passed over as an
 /// entry is: an automatic semicolon placed before a same-line comment has no
-/// text, so the comment still trails the holder before it. A presence
-/// slot's keyword holds no side: it passes an extra or `ERROR` before it forward,
-/// to the slot it qualifies, so in `let mut /* c */ x` and in
-/// `static /* c */ mut X` the comment leads the slot after the keyword. It
-/// passes nothing backward: behind an extra or `ERROR` it stops the search
+/// text, so the comment still trails the holder before it. A flag's
+/// keyword is a holder: in `let mut /* c */ x` the comment trails `mut`, and
+/// in `static /* c */ mut X` it leads it. A count slot's keyword holds no
+/// side: it passes an extra or `ERROR` before it forward, to the slot after
+/// it, and nothing backward: behind an extra or `ERROR` it stops the search
 /// as a token does.
 ///
 /// An `ERROR` is source content: it goes only to a side every render of
 /// the tree writes, a parsed node edited in place included, and a node its
-/// holder keeps as a fixed token or a presence slot's keyword holds none of
+/// holder keeps as a fixed token or a count slot's keyword holds none of
 /// its sides. After
 /// answers 1 to 3, it goes to the `inner` side of the node holding them
 /// where that node holds one, so a rebuild writes it where the source has
@@ -276,10 +274,10 @@ pub fn with_line_breaks<E>(side: TriviaSide, entries: impl IntoIterator<Item = (
 #[must_use]
 pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], source: &str, inner: bool) -> Owner {
     let error = extra == KindId::ERROR;
-    let holds = |sibling: &Sibling| sibling.holder && !sibling.presence && !(error && sibling.fixed);
+    let holds = |sibling: &Sibling| sibling.holder && !sibling.count && !(error && sibling.fixed);
     let passed = |sibling: &Sibling| sibling.entry || (!sibling.holder && sibling.span.start == sibling.span.end);
     let beside_before = before.iter().rposition(|sibling| !passed(sibling)).filter(|&at| holds(&before[at]));
-    let beside_after = after.iter().position(|sibling| !passed(sibling) && !sibling.presence).filter(|&at| holds(&after[at]));
+    let beside_after = after.iter().position(|sibling| !passed(sibling) && !sibling.count).filter(|&at| holds(&after[at]));
     if let Some(at) = beside_before.filter(|&at| on_row_ending_at(source, before[at].span.end, entry.start)) {
         return Owner::Trailing { at };
     }
@@ -640,21 +638,34 @@ mod tests {
     const COMMENT: KindId = KindId(9);
 
     fn sibling(start: u32, end: u32, holder: bool) -> Sibling {
-        Sibling { span: Span { start, end }, holder, entry: false, presence: false, fixed: false }
+        Sibling { span: Span { start, end }, holder, entry: false, count: false, fixed: false }
     }
 
     #[test]
-    fn owner_passes_an_entry_forward_over_a_flag_and_never_gives_a_flag_a_side() {
-        let flag = |start, end| Sibling { presence: true, ..sibling(start, end, true) };
+    fn owner_gives_an_entry_beside_a_flag_to_the_flag() {
+        let let_ = Sibling { fixed: true, ..sibling(0, 3, false) };
+        let flag = |start, end| sibling(start, end, true);
         let source = "let mut /* c */ x";
-        assert_eq!(owner(&[sibling(0, 3, false), flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[sibling(16, 17, true)], source, false), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[let_, flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[sibling(16, 17, true)], source, false), Owner::Trailing { at: 1 });
         let source = "let mut // c\n    x";
-        assert_eq!(owner(&[sibling(0, 3, false), flag(4, 7)], Span { start: 8, end: 12 }, COMMENT, &[sibling(17, 18, true)], source, false), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[let_, flag(4, 7)], Span { start: 8, end: 12 }, COMMENT, &[sibling(17, 18, true)], source, false), Owner::Trailing { at: 1 });
+        let static_ = Sibling { fixed: true, ..sibling(0, 6, false) };
         let source = "static /* c */ mut X";
-        assert_eq!(owner(&[sibling(0, 6, false)], Span { start: 7, end: 14 }, COMMENT, &[flag(15, 18), sibling(19, 20, true)], source, false), Owner::Leading { at: 1 });
+        assert_eq!(owner(&[static_], Span { start: 7, end: 14 }, COMMENT, &[flag(15, 18), sibling(19, 20, true)], source, false), Owner::Leading { at: 0 });
         let source = "a?. /* c */ [0]";
-        assert_eq!(owner(&[sibling(0, 1, true), flag(1, 3)], Span { start: 4, end: 11 }, COMMENT, &[sibling(12, 15, true)], source, false), Owner::Leading { at: 0 });
-        assert_eq!(owner(&[flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[], "let mut /* c */", false), Owner::Inner);
+        assert_eq!(owner(&[sibling(0, 1, true), flag(1, 3)], Span { start: 4, end: 11 }, COMMENT, &[sibling(12, 15, true)], source, false), Owner::Trailing { at: 1 });
+        assert_eq!(owner(&[flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[], "let mut /* c */", false), Owner::Trailing { at: 0 });
+        let source = "static @ mut X";
+        assert_eq!(owner(&[static_], Span { start: 7, end: 8 }, KindId::ERROR, &[flag(9, 12), sibling(13, 14, true)], source, true), Owner::Leading { at: 0 });
+        let source = "let @ mut x";
+        assert_eq!(owner(&[let_], Span { start: 4, end: 5 }, KindId::ERROR, &[flag(6, 9), sibling(10, 11, true)], source, true), Owner::Leading { at: 0 });
+    }
+
+    #[test]
+    fn owner_passes_an_entry_forward_over_a_count_slot_s_keyword() {
+        let count = |start, end| Sibling { count: true, ..sibling(start, end, true) };
+        let source = "from . /* c */ . import x";
+        assert_eq!(owner(&[sibling(0, 4, false), count(5, 6)], Span { start: 7, end: 14 }, COMMENT, &[count(15, 16), sibling(17, 23, false), sibling(24, 25, true)], source, false), Owner::Leading { at: 2 });
     }
 
     #[test]
@@ -772,16 +783,16 @@ mod tests {
 
     #[test]
     fn owner_gives_an_error_a_sibling_beside_it_then_an_inner_side_its_holder_holds_then_the_nearest_holder() {
-        let flag = |start, end| Sibling { presence: true, fixed: true, ..sibling(start, end, true) };
+        let count = |start, end| Sibling { count: true, ..sibling(start, end, true) };
         let fixed = |start, end| Sibling { fixed: true, ..sibling(start, end, true) };
         let at = |start, end| Span { start, end };
         let source = "& @ mut x";
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[flag(4, 7), sibling(8, 9, true)], source, false), Owner::Leading { at: 1 });
+        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[count(4, 7), sibling(8, 9, true)], source, false), Owner::Leading { at: 1 });
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source, true), Owner::Inner);
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source, false), Owner::Leading { at: 1 });
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 7), sibling(8, 9, true)], source, true), Owner::Leading { at: 0 });
         let source = "&mut @ x";
-        assert_eq!(owner(&[sibling(0, 1, false), flag(1, 4)], at(5, 6), KindId::ERROR, &[sibling(7, 8, true)], source, true), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[sibling(0, 1, false), count(1, 4)], at(5, 6), KindId::ERROR, &[sibling(7, 8, true)], source, true), Owner::Leading { at: 0 });
         let source = "& @ self";
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 8)], source, false), Owner::Inner);
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 8)], source, false), Owner::Leading { at: 0 });

@@ -23,6 +23,7 @@
 			"@sittir/common/blank-arm": ["./packages/common/src/blank-arm.ts"],
 			"@sittir/common/delimiter": ["./packages/common/src/delimiter.ts"],
 			"@sittir/common/error-kind": ["./packages/common/src/error-kind.ts"],
+			"@sittir/common/multiplicity": ["./packages/common/src/multiplicity.ts"],
 			"@sittir/common/language": ["./packages/common/src/language.ts"],
 			"@sittir/common/native-binding": ["./packages/common/src/native-binding.ts"],
 			"@sittir/common/portable": ["./packages/common/src/portable/index.ts"],

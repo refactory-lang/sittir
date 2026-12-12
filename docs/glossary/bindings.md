@@ -514,7 +514,12 @@ renames that field, unless the member also reads through a form the field holds
 (a nested route of the same member entering that field, as typescript's loop
 `statements` read through a `statement_block` body and as the bare statement
 the body holds): the field holds forms of the member, not the member, and keeps
-its name. A member routed to an unfielded child, or to a token's
+its name. A flag claimed by a token that a field holds alone names that field
+(typescript's `accessor_kind` holding `*` becomes `generator`), unless a slot of
+another storage already has the flag's accessor, after this run's other renames:
+then the field keeps the layer's name, since the rename would make an accessor
+class clash, so rust's `defaultness` keeps its name beside the parameters' `default`
+value. A member routed to an unfielded child, or to a token's
 presence, wraps the child or token in a field of the member's name. A child that shares a union slot with other kinds takes no field: its member reads the slot by kind (`isUnionSlotMember`), and a field on one arm would only mix a field-routed arm into the union. A child or
 token the bindings leave unfielded may already sit in a field of the enriched
 base. A vocabulary member with no route resolves implicitly when the owner, any
@@ -2116,7 +2121,7 @@ The kinds a `nested` route captures: its `kinds` where captures of one slot at o
 
 ### `packages/codegen/src/bindings/routes.ts::oneRoutePerPath`
 
-Joins the `nested` routes of one slot that land on one path with one arity, each capturing a named kind, into one route whose `kinds` lists them all. A capture of alternatives (`(holder body: (list item: [(short) (full)] @fields))`) gives one fact, and so one route, per alternative; as separate routes the build table refuses them, since a slot lands on one grammar slot by one route, and a read through each would lose the order of items of different kinds, while one route reads the items in order whatever their kinds. A route that captures by field or position, or any kind (`_`), is never joined. The joined route `holds` the kinds every joined route holds, together, and holds no list of kinds when any of them holds none, so no pattern's child test is lost by the join.
+Joins the `nested` routes of one slot that land on one path with one arity, each capturing a named kind, into one route whose `kinds` lists them all. A capture of alternatives (`(holder body: (list item: [(short) (full)] @fields))`) gives one fact, and so one route, per alternative; as separate routes the build table refuses them, since a slot lands on one grammar slot by one route, and a read through each would lose the order of items of different kinds, while one route reads the items in order whatever their kinds. A route that captures by field or position, or any kind (`_`), is never joined. The joined route `holds` the kinds every joined route holds, together, and holds no list of kinds when any of them holds none, so no pattern's child test is lost by the join. A presence slot (boolean storage) is read by one route too: where a flag's claim (a token's `presence`, or a `kind`) lands on the slot's own path, the slot's `slot` route goes, whatever the slot is named, and the claim takes its place. So the build table sets the flag by one preset, no member reads the slot beside the flag, and the flags keep the order of the slots that hold them. A slot on that path that holds other content keeps its route.
 
 ### `packages/codegen/src/bindings/routes.ts::oneBuildPerSlot`
 

@@ -151,6 +151,7 @@ export function isSpliceableBareMember(rule: Rule<'normalize'>): rule is SeqRule
 	);
 }
 import type { DelimiterMode } from '../types/rule.ts';
+import { isRepeatedMultiplicity } from '../types/rule.ts';
 
 interface SeparatorFact {
 	readonly value: RuntimeRule;
@@ -1639,7 +1640,7 @@ export function collectFixedLiteral(
 	rule: RenderRule,
 	ctxIn: FixedLiteralCtx = { tokenized: false, deterministic: false }
 ): string | undefined {
-	if (rule.nonterminal || rule.multiplicity === 'array' || rule.multiplicity === 'nonEmptyArray') return undefined;
+	if (rule.nonterminal || isRepeatedMultiplicity(rule.multiplicity)) return undefined;
 	if (rule.multiplicity === 'optional' && ctxIn.deterministic) return undefined;
 	const ctx = rule.tokenized ? { ...ctxIn, tokenized: true } : ctxIn;
 	switch (rule.type) {

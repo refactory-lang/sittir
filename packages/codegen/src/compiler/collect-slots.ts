@@ -9,6 +9,7 @@ import {
 	SYMBOL,
 } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, ChoiceRule, RuleBase, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity } from '../types/rule.ts';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import { ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
 import { armsDiffer } from '@sittir/model/arms';
@@ -257,7 +258,7 @@ function buildSlot(
 	const dedupedValues = dedupeValues(fieldName === undefined ? rawValues : rawValues.map((value) => ({ ...value, parseName: value.parseName ?? fieldName })));
 	if (dedupedValues.length === 0) return null;
 
-	const isMultiSlot = dedupedValues.some((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
+	const isMultiSlot = dedupedValues.some((v) => isRepeatedMultiplicity(v.multiplicity));
 
 	const ownOrInheritedSep =
 		(rule as { separator?: RuleBase<'normalize'>['separator'] }).separator ?? inheritedSeparator;
@@ -334,9 +335,13 @@ function collectSlotsWithin(
 	if (rule.type === SEQ) {
 		const seqMult = (rule as { multiplicity?: Multiplicity }).multiplicity ?? inherited;
 		const seqSep = (rule as { separator?: RuleBase<'normalize'>['separator'] }).separator ?? inheritedSeparator;
-		const slots = withFieldNamedChild(rule).members.flatMap((m) =>
-			resolveMember(m, kindForName, deriveCtx, seqMult, seqSep, diagnostics)
-		);
+		const member = (rule as { coOptional?: { readonly required: boolean } }).coOptional;
+		const slots = withFieldNamedChild(rule).members.flatMap((m) => {
+			const parts = resolveMember(m, kindForName, deriveCtx, seqMult, seqSep, diagnostics);
+			if (member === undefined) return parts;
+			const required = member.required && guaranteesOne((m as { multiplicity?: Multiplicity }).multiplicity);
+			return parts.map((slot) => (slot.coOptional === undefined ? slot.with({ coOptional: { required } }) : slot));
+		});
 		if (rule.id === undefined || (rule as { multiplicity?: Multiplicity }).multiplicity !== 'optional') return slots;
 		if (slots.some((slot) => slot.coOptional?.branch !== undefined)) {
 			recordUnclassifiableShape(kindForName, rule, 'nested-optional-branch', diagnostics);
@@ -385,10 +390,12 @@ function resolveMember(
 ): AssembledNonterminal[] {
 	switch (rule.type) {
 		case SEQ: {
-			const isList =
-				(rule as { multiplicity?: Multiplicity }).multiplicity !== undefined ||
-				(rule as { separator?: RuleBase<'normalize'>['separator'] }).separator !== undefined;
-			if (!isList) recordUnclassifiableShape(kindForName, rule, 'nested-seq', diagnostics);
+			const multiplicity = (rule as { multiplicity?: Multiplicity }).multiplicity;
+			const separated = (rule as { separator?: RuleBase<'normalize'>['separator'] }).separator !== undefined;
+			const isGroup = multiplicity !== undefined || separated;
+			const isList = isRepeatedMultiplicity(multiplicity) || separated;
+			const fielded = (rule as { fieldName?: string }).fieldName !== undefined;
+			if (!isGroup || (fielded && !isList)) recordUnclassifiableShape(kindForName, rule, 'nested-seq', diagnostics);
 			return collectSlotsWithin(rule, kindForName, deriveCtx, inherited, inheritedSeparator, diagnostics);
 		}
 
@@ -407,7 +414,7 @@ function resolveMember(
 						((rule as { multiplicity?: Multiplicity }).multiplicity === undefined
 							? strongestArmMultiplicity(rule)
 							: undefined) ?? armMult;
-					const repeated = effectiveMult === 'array' || effectiveMult === 'nonEmptyArray';
+					const repeated = isRepeatedMultiplicity(effectiveMult);
 					if (unionRoutingGateB(partition) && partition.structuredNamedArms.length > 0) {
 						diagnostics?.assembleWarnings.record({
 							code: 'union-slot-mixed-row',
@@ -496,7 +503,7 @@ function resolveMember(
 				const armSlots = rule.members.map((m) =>
 					mergeSlotsByName(collectSlotsWithin(m, kindForName, deriveCtx, armMult, choiceSep, diagnostics))
 				);
-				return mergeChoiceArms(armMult === 'array' || armMult === 'nonEmptyArray' ? armSlots : stampArms(armSlots, rule, kindForName, diagnostics));
+				return mergeChoiceArms(isRepeatedMultiplicity(armMult) ? armSlots : stampArms(armSlots, rule, kindForName, diagnostics));
 			}
 			if (!simplifyArmStage.isSlotNode(rule)) return [];
 			const slot = buildSlot(rule, kindForName, deriveCtx, inherited, inheritedSeparator, undefined, diagnostics);

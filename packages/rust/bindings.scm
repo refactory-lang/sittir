@@ -8,11 +8,11 @@
 
 ; ── declaration ────────────────────────────────────────────────────────────────
 (function_item) @declaration.function
-(function_item (function_modifiers "async" @async))
-(function_item (function_modifiers "const" @const))
-(function_item (function_modifiers "unsafe" @unsafe))
-(function_item (function_modifiers "default" @default))
-(function_item (function_modifiers (extern_modifier) @extern))
+(function_item "async" @async)
+(function_item "const" @const)
+(function_item "unsafe" @unsafe)
+(function_item "default" @default)
+(function_item (extern_modifier) @extern)
 (function_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.function.private
 (function_item (visibility_modifier (visibility_modifier_pub))) @declaration.function.public
 (function_item (visibility_modifier (crate_visibility_modifier))) @declaration.function.public.crate
@@ -20,11 +20,11 @@
 (function_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.function.public.parent
 (function_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.function.public.restricted
 (function_signature_item) @declaration.function.signature
-(function_signature_item (function_modifiers "async" @async))
-(function_signature_item (function_modifiers "const" @const))
-(function_signature_item (function_modifiers "unsafe" @unsafe))
-(function_signature_item (function_modifiers "default" @default))
-(function_signature_item (function_modifiers (extern_modifier) @extern))
+(function_signature_item "async" @async)
+(function_signature_item "const" @const)
+(function_signature_item "unsafe" @unsafe)
+(function_signature_item "default" @default)
+(function_signature_item (extern_modifier) @extern)
 (function_signature_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.function.signature.private
 (function_signature_item (visibility_modifier (visibility_modifier_pub))) @declaration.function.signature.public
 (function_signature_item (visibility_modifier (crate_visibility_modifier))) @declaration.function.signature.public.crate
@@ -468,8 +468,8 @@
 (function_type_trait_form) @type.function
 (function_type_fn_form) @type.function
 (function_type_trait_form trait: (_) @trait)
-(function_type_fn_form (function_modifiers "unsafe" @unsafe))
-(function_type_fn_form (function_modifiers (extern_modifier) @extern))
+(function_type_fn_form "unsafe" @unsafe)
+(function_type_fn_form (extern_modifier) @extern)
 (abstract_type) @type.abstract
 (dynamic_type) @type.dynamic
 (bounded_type) @type.bounded

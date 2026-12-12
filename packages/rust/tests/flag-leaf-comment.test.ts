@@ -20,11 +20,14 @@ describe.each(['arena', 'object'] as const)('a comment between a flag keyword an
 		expect(String(edited.$render())).toBe('let mut /* c */ x = 2;\n');
 	});
 
-	it.each(SOURCES)('goes with the slot after the flag when that slot is replaced: %j', async (source) => {
+	it.each([
+		[SOURCES[0]!, 'let mut /* c */ y = 1;\n'],
+		[SOURCES[1]!, 'let mut // c\ny = 1;\n']
+	])('stays with the flag when the slot after it is replaced: %j', async (source, rebuilt) => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root: any = rs.parse(source);
 		const [declaration] = root.statements();
 		const edited = root.$with.statements(declaration.$with.name(rs.build.identifier('y')));
-		expect(String(edited.$render())).toBe('let mut y = 1;\n');
+		expect(String(edited.$render())).toBe(rebuilt);
 	});
 });

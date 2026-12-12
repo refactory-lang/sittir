@@ -5294,7 +5294,7 @@ fn render_grouping_group<N: GroupingGroupFields + ?Sized>(node: &N, w: &mut dyn 
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_group_expression", ::sittir_core::types::ItemIndex(0), w, |w| group_expression.render(w))?;
     if anchor.is_present() {
         w.site_at(options::SITE_GROUPING_GROUP_DOT_BEFORE);
-        anchor.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_anchor", ::sittir_core::types::ItemIndex(0), w, |w| anchor.render(w))?;
     }
     w.edge(::sittir_core::types::KindId(58), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -5382,7 +5382,7 @@ fn render_named_node_group_children<N: NamedNodeGroupChildrenFields + ?Sized>(no
     };
     w.edge(::sittir_core::types::KindId(63), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if anchor.is_present() {
-        anchor.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_anchor", ::sittir_core::types::ItemIndex(0), w, |w| anchor.render(w))?;
         w.site_at(options::SITE_NAMED_NODE_GROUP_CHILDREN_DOT_AFTER);
     }
     named_node_expressions.render(w)?;
@@ -5408,7 +5408,7 @@ fn render_named_node_group_anchored_last<N: NamedNodeGroupAnchoredLastFields + ?
     };
     w.edge(::sittir_core::types::KindId(64), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if anchor.is_present() {
-        anchor.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_anchor", ::sittir_core::types::ItemIndex(0), w, |w| anchor.render(w))?;
         w.site_at(options::SITE_NAMED_NODE_GROUP_ANCHORED_LAST_DOT_AFTER);
     }
     named_node_expressions.render(w)?;

@@ -28,7 +28,7 @@ import type {
 	StringRule,
 	SupertypeRule
 } from '../types/rule.ts';
-import { subtypeParseNamesOf } from '../types/rule.ts';
+import { isRepeatedMultiplicity, isSingle, subtypeParseNamesOf } from '../types/rule.ts';
 import { declaresWhitespace, layoutSymbolsOf } from './model/layout-kinds.ts';
 import { delimitedLeafVerdicts, stampDelimited, type ModelTrees } from './model/delimited.ts';
 import { stampDelimiterTokens } from './model/delimiter-facets.ts';
@@ -710,7 +710,7 @@ function resolveHiddenRuleContent(
 	kindEntries: readonly GeneratedKindEntry[]
 ): SubtypeRef[] {
 	const rules = ctx.normalizedRules;
-	if (rule.multiplicity === 'array' || rule.multiplicity === 'nonEmptyArray' || rule.multiplicity === 'optional') {
+	if (!isSingle(rule.multiplicity)) {
 		return [];
 	}
 	if (rule.fieldName !== undefined) {
@@ -1201,7 +1201,7 @@ function peelSeparatedListCore(rule: SimplifiedRule): SimplifiedRule {
 }
 
 function isSeparatedListShape(rule: SimplifiedRule): boolean {
-	if (rule.multiplicity !== 'array' && rule.multiplicity !== 'nonEmptyArray') return false;
+	if (!isRepeatedMultiplicity(rule.multiplicity)) return false;
 	const sep = rule.separator;
 	if (sep === undefined) return false;
 	if (isNonterminalRuleType(sep.value)) return true;
@@ -1215,7 +1215,7 @@ function isStampedTerminal(rule: AnyRule): boolean {
 
 function isCountedLiteral(rule: AnyRule): boolean {
 	const multiplicity = (rule as { readonly multiplicity?: string }).multiplicity;
-	return rule.type === STRING && !isLexedRule(rule) && (multiplicity === 'array' || multiplicity === 'nonEmptyArray');
+	return rule.type === STRING && !isLexedRule(rule) && isRepeatedMultiplicity(multiplicity);
 }
 
 function hasSlotBearingContent(rule: SimplifiedRule): boolean {

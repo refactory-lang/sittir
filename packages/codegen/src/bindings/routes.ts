@@ -1279,8 +1279,13 @@ function excludingSiblings(model: SlotModel, routes: readonly SlotRoute[]): Slot
 
 function oneRoutePerPath(routes: readonly SlotRoute[]): SlotRoute[] {
 	const kinded = (route: SlotRoute): route is NestedRoute => route.route === 'nested' && route.path !== undefined && route.selector.kind !== null && route.selector.kind !== WILDCARD;
+	const claims = new Map(routes.flatMap((route) => (route.flag === true && route.route !== 'slot' && route.path !== undefined ? [[JSON.stringify(route.path), route] as const] : [])));
+	const claimOf = (route: SlotRoute): SlotRoute | undefined => (route.route === 'slot' && route.slot.storage === 'boolean' ? claims.get(JSON.stringify(route.path)) : undefined);
+	const moved = new Set(routes.flatMap((route) => claimOf(route) ?? []));
 	const joined: SlotRoute[] = [];
-	for (const route of routes) {
+	for (const listed of routes) {
+		if (moved.has(listed)) continue;
+		const route = claimOf(listed) ?? listed;
 		const at = kinded(route) ? joined.findIndex((other) => kinded(other) && other.name === route.name && other.multiple === route.multiple && JSON.stringify(other.path) === JSON.stringify(route.path)) : -1;
 		if (at < 0) {
 			joined.push(route);

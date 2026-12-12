@@ -320,21 +320,6 @@ The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's
 	 */
 ```
 
-### `packages/codegen/src/types/rule.ts::Multiplicity`
-
-```text
-/**
- * Per-rule cardinality + optionality tag. Mirrors NodeOrTerminal.multiplicity
- * (see compiler/node-map.ts) — same values, same semantic. When a rule is
- * pushed-down from a wrapper, this attribute records what the wrapper meant.
- *
- * - `'optional'`      → T | undefined            (from `optional(X)`)
- * - `'single'`        → T                        (default — no wrapper)
- * - `'array'`         → readonly T[]              (from `repeat(X)`)
- * - `'nonEmptyArray'` → NonEmptyArray<T>          (from `repeat1(X)`)
- */
-```
-
 ### `packages/codegen/src/types/rule.ts::PhaseName`
 
 ```text

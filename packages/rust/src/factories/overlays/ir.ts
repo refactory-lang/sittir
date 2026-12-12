@@ -31,7 +31,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeItem: Builders['buildTypeItem'];
 	readonly functionItem: Builders['buildFunctionItem'];
 	readonly functionSignatureItem: Builders['buildFunctionSignatureItem'];
-	readonly functionModifiers: Builders['buildFunctionModifiers'];
 	readonly whereClause: Builders['buildWhereClause'];
 	readonly wherePredicate: Builders['buildWherePredicate'];
 	readonly traitItem: Builders['buildTraitItem'];
@@ -896,7 +895,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeItem: $at('buildTypeItem'),
 		functionItem: $at('buildFunctionItem'),
 		functionSignatureItem: $at('buildFunctionSignatureItem'),
-		functionModifiers: $at('buildFunctionModifiers'),
 		whereClause: $at('buildWhereClause'),
 		wherePredicate: $at('buildWherePredicate'),
 		traitItem: $at('buildTraitItem'),

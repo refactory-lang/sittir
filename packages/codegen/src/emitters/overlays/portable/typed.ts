@@ -301,7 +301,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		readonly present: readonly PresentStep[];
 		readonly pinned: readonly string[] | undefined;
 	}
-	const chainOf = (kind: string, path: readonly SlotStep[], sure: Guaranteed, single: boolean): Chain | string | null => {
+	const chainOf = (kind: string, path: readonly SlotStep[], sure: Guaranteed): Chain | string | null => {
 		let expr = 'this[low]';
 		let optional = false;
 		let last: ModelSlot | undefined;
@@ -343,7 +343,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			pinned = tested !== undefined && tested.length > 0 ? tested : required || tested !== undefined ? held : undefined;
 			const final = i === path.length - 1;
 			const anchor = step.anchor;
-			const one = anchor !== undefined || (final && single);
+			const one = anchor !== undefined;
 			if (slot.multiple && (!final || one)) {
 				if (!one) return `steps into one of ${step.owner}'s ${step.slot} with no anchor`;
 				expr = anchor === 'last' ? `${expr}${optional ? '?.' : '.'}at(-1)` : `${expr}${optional ? '?.' : ''}[0]`;
@@ -373,7 +373,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		const spelled = spelledMemberText(model, route);
 		if (spelled !== undefined) return route.list === true ? { body: `listed(${q(spelled)})`, list: true, optional: false, present: [] } : { body: q(spelled), list: false, optional: false, present: [] };
 		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a flag' : `no path for its ${route.route} route` };
-		const chain = chainOf(kind, route.path, sure, route.list === false);
+		const chain = chainOf(kind, route.path, sure);
 		if (chain === null) return null;
 		if (typeof chain === 'string') return { reason: chain };
 		const { present } = chain;
