@@ -1695,7 +1695,7 @@ const _supertype_foreignModItem_ids = new Set<number>([396, 397]);
 const _supertype_structItem_ids = new Set<number>([423, 424, 425]);
 const _supertype_implItem_ids = new Set<number>([378, 379]);
 const _supertype_type_ids = new Set<number>([
-	263, 482, 255, 252, 389, 390, 246, 243, 244, 240, 383, 384, 1, 254, 256, 248, 218, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+	263, 481, 255, 252, 389, 390, 246, 243, 244, 240, 383, 384, 1, 254, 256, 248, 218, 59, 60, 61, 62, 63, 64, 65, 66, 67,
 	68, 69, 70, 71, 72, 73, 74, 75
 ]);
 const _supertype_functionType_ids = new Set<number>([383, 384]);
@@ -1712,7 +1712,7 @@ const _supertype_arrayExpression_ids = new Set<number>([435, 436]);
 const _supertype_matchArm_ids = new Set<number>([398, 399]);
 const _supertype_closureExpression_ids = new Set<number>([370, 371]);
 const _supertype_pattern_ids = new Set<number>([
-	263, 478, 481, 332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 315, 316, 318, 319,
+	263, 477, 480, 332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 315, 316, 318, 319,
 	324, 317, 325, 326, 321, 322, 434, 421, 422, 420, 387, 388
 ]);
 const _supertype_fieldPattern_ids = new Set<number>([415, 416]);
@@ -1729,12 +1729,12 @@ const _supertype_charLiteral_ids = new Set<number>([147, 148, 149, 150, 145, 146
 const _supertype_escapeSequence_ids = new Set<number>([151, 152, 153, 154]);
 const _supertype_comment_ids = new Set<number>([337, 340]);
 const _supertype_patternNoTopAlt_ids = new Set<number>([
-	263, 478, 481, 332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 315, 316, 318, 319,
+	263, 477, 480, 332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 315, 316, 318, 319,
 	324, 317, 325, 326, 321, 322, 434, 421, 422, 420
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([147, 148, 149, 150]);
 const _supertype_433_ids = new Set<number>([
-	263, 478, 481, 332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 315, 316, 318, 319,
+	263, 477, 480, 332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 315, 316, 318, 319,
 	324, 317, 325, 326, 321, 322, 434
 ]);
 const _supertype_layout_ids = new Set<number>([168, 169, 170, 171, 172, 173, 174, 175]);

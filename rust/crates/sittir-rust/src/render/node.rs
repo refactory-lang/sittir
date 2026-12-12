@@ -14208,448 +14208,6 @@ impl ::sittir_core::render::Render for FieldInitializerListElementsItemNodeSlotR
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = TuplePatternElementsItemNodeSlotRecord)]
-pub enum TuplePatternElementsItemNodeSlot {
-    #[kind(kind::STRING_LITERAL)]
-    StringLiteral(StringLiteralNode),
-    #[kind(kind::RAW_STRING_LITERAL)]
-    RawStringLiteral(RawStringLiteralNode),
-    #[kind(kind::CHAR_LITERAL_ESCAPED_SIMPLE)]
-    CharLiteralEscapedSimple(CharLiteralEscapedSimpleNode),
-    #[kind(kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED)]
-    CharLiteralEscapedUnicodeFixed(CharLiteralEscapedUnicodeFixedNode),
-    #[kind(kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED)]
-    CharLiteralEscapedUnicodeBraced(CharLiteralEscapedUnicodeBracedNode),
-    #[kind(kind::CHAR_LITERAL_ESCAPED_HEX)]
-    CharLiteralEscapedHex(CharLiteralEscapedHexNode),
-    #[kind(kind::CHAR_LITERAL_PLAIN)]
-    CharLiteralPlain(CharLiteralPlainNode),
-    #[kind(kind::CHAR_LITERAL_EMPTY)]
-    CharLiteralEmpty(CharLiteralEmptyNode),
-    #[kind(kind::BOOLEAN_LITERAL, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
-    BooleanLiteral(BooleanLiteralEnum),
-    #[kind(kind::INTEGER_LITERAL_DECIMAL)]
-    IntegerLiteralDecimal(IntegerLiteralDecimalNode),
-    #[kind(kind::INTEGER_LITERAL_HEX)]
-    IntegerLiteralHex(IntegerLiteralHexNode),
-    #[kind(kind::INTEGER_LITERAL_BINARY)]
-    IntegerLiteralBinary(IntegerLiteralBinaryNode),
-    #[kind(kind::INTEGER_LITERAL_OCTAL)]
-    IntegerLiteralOctal(IntegerLiteralOctalNode),
-    #[kind(kind::FLOAT_LITERAL)]
-    FloatLiteral(FloatLiteralNode),
-    #[kind(kind::NEGATIVE_LITERAL)]
-    NegativeLiteral(NegativeLiteralNode),
-    #[kind(kind::IDENTIFIER)]
-    Identifier(IdentifierNode),
-    #[kind(display(kind::QUALIFIED_IDENTIFIER))]
-    QualifiedIdentifier(QualifiedIdentifierNode),
-    #[kind(kind::GENERIC_PATTERN)]
-    GenericPattern(GenericPatternNode),
-    #[kind(kind::TUPLE_PATTERN)]
-    TuplePattern(TuplePatternNode),
-    #[kind(kind::TUPLE_STRUCT_PATTERN)]
-    TupleStructPattern(TupleStructPatternNode),
-    #[kind(kind::STRUCT_PATTERN)]
-    StructPattern(StructPatternNode),
-    #[kind(kind::REF_PATTERN)]
-    RefPattern(RefPatternNode),
-    #[kind(kind::SLICE_PATTERN)]
-    SlicePattern(SlicePatternNode),
-    #[kind(kind::CAPTURED_PATTERN)]
-    CapturedPattern(CapturedPatternNode),
-    #[kind(kind::REFERENCE_PATTERN)]
-    ReferencePattern(ReferencePatternNode),
-    #[kind(kind::MUT_PATTERN)]
-    MutPattern(MutPatternNode),
-    #[kind(display(kind::_CONST_PATTERN))]
-    ConstPattern(ConstBlockNode),
-    #[kind(display(kind::_MACRO_PATTERN))]
-    MacroPattern(MacroInvocationNode),
-    #[kind(kind::RANGE_PATTERN_BOUNDED)]
-    RangePatternBounded(RangePatternBoundedNode),
-    #[kind(kind::RANGE_PATTERN_LOWER_BOUNDED)]
-    RangePatternLowerBounded(RangePatternLowerBoundedNode),
-    #[kind(kind::RANGE_PATTERN_UPPER_BOUNDED)]
-    RangePatternUpperBounded(RangePatternUpperBoundedNode),
-    #[kind(kind::OR_PATTERN_BINARY)]
-    OrPatternBinary(OrPatternBinaryNode),
-    #[kind(kind::OR_PATTERN_PREFIX)]
-    OrPatternPrefix(OrPatternPrefixNode),
-    #[kind(kind::CLOSURE_EXPRESSION_BLOCK)]
-    ClosureExpressionBlock(ClosureExpressionBlockNode),
-    #[kind(kind::CLOSURE_EXPRESSION_EXPR)]
-    ClosureExpressionExpr(ClosureExpressionExprNode),
-    #[kind(kind::REMAINING_FIELD_PATTERN)]
-    #[node(edged)]
-    RemainingFieldPattern(::sittir_core::options::Edges),
-    #[kind(kind::_WILDCARD_PATTERN)]
-    #[node(edged)]
-    WildcardPattern(::sittir_core::options::Edges),
-    #[node(verbatim)]
-    Verbatim(VerbatimNode),
-}
-
-impl ::sittir_core::prepare::Prepare for TuplePatternElementsItemNodeSlot {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            TuplePatternElementsItemNodeSlot::StringLiteral(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedSimple(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedHex(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::CharLiteralPlain(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::CharLiteralEmpty(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::BooleanLiteral(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralDecimal(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralHex(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralBinary(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralOctal(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::FloatLiteral(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::NegativeLiteral(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::Identifier(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::QualifiedIdentifier(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::GenericPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::TuplePattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::TupleStructPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::StructPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::RefPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::SlicePattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::CapturedPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::ReferencePattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::MutPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::ConstPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::MacroPattern(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::RangePatternBounded(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::RangePatternLowerBounded(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::RangePatternUpperBounded(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::OrPatternBinary(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::OrPatternPrefix(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionBlock(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionExpr(t) => t.prepare(ctx),
-            TuplePatternElementsItemNodeSlot::RemainingFieldPattern(_) => Ok(()),
-            TuplePatternElementsItemNodeSlot::WildcardPattern(_) => Ok(()),
-            TuplePatternElementsItemNodeSlot::Verbatim(t) => t.prepare(ctx),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            TuplePatternElementsItemNodeSlot::StringLiteral(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::RawStringLiteral(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedSimple(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedHex(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::CharLiteralPlain(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEmpty(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::BooleanLiteral(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralDecimal(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralHex(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralBinary(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralOctal(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::FloatLiteral(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::NegativeLiteral(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::Identifier(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::GenericPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::TuplePattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::TupleStructPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::StructPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::RefPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::SlicePattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::CapturedPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::ReferencePattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::MutPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::ConstPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::MacroPattern(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::RangePatternBounded(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::RangePatternLowerBounded(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::RangePatternUpperBounded(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::OrPatternBinary(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::OrPatternPrefix(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionBlock(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionExpr(t) => t.gap_edges(),
-            TuplePatternElementsItemNodeSlot::RemainingFieldPattern(edges) => Some(edges),
-            TuplePatternElementsItemNodeSlot::WildcardPattern(edges) => Some(edges),
-            TuplePatternElementsItemNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TuplePatternElementsItemNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedSimple(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedHex(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::CharLiteralPlain(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEmpty(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::NegativeLiteral(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::Identifier(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::GenericPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::TuplePattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::TupleStructPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::StructPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::RefPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::SlicePattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::CapturedPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::ReferencePattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::MutPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::ConstPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::MacroPattern(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::RangePatternBounded(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::RangePatternLowerBounded(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::RangePatternUpperBounded(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::OrPatternBinary(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::OrPatternPrefix(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionBlock(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionExpr(t) => t.snapshot_edge(),
-            TuplePatternElementsItemNodeSlot::RemainingFieldPattern(_) => None,
-            TuplePatternElementsItemNodeSlot::WildcardPattern(_) => None,
-            TuplePatternElementsItemNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            TuplePatternElementsItemNodeSlot::StringLiteral(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedSimple(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeFixed(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeBraced(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedHex(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::CharLiteralPlain(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::CharLiteralEmpty(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::BooleanLiteral(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralDecimal(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralHex(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralBinary(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralOctal(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::FloatLiteral(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::NegativeLiteral(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::Identifier(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::QualifiedIdentifier(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::GenericPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::TuplePattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::TupleStructPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::StructPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::RefPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::SlicePattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::CapturedPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::ReferencePattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::MutPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::ConstPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::MacroPattern(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::RangePatternBounded(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::RangePatternLowerBounded(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::RangePatternUpperBounded(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::OrPatternBinary(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::OrPatternPrefix(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionBlock(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionExpr(t) => t.source_coordinate(),
-            TuplePatternElementsItemNodeSlot::RemainingFieldPattern(_) => None,
-            TuplePatternElementsItemNodeSlot::WildcardPattern(_) => None,
-            TuplePatternElementsItemNodeSlot::Verbatim(t) => t.source_coordinate(),
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::view::KindOf for TuplePatternElementsItemNodeSlot {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::StringLiteral(inner) => inner.kind_in(kinds),
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedSimple(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedUnicodeFixed(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedUnicodeBraced(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedHex(inner) => inner.kind_in(kinds),
-            Self::CharLiteralPlain(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEmpty(inner) => inner.kind_in(kinds),
-            Self::BooleanLiteral(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralDecimal(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralHex(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
-            Self::FloatLiteral(inner) => inner.kind_in(kinds),
-            Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::QualifiedIdentifier(inner) => inner.kind_in(kinds),
-            Self::GenericPattern(inner) => inner.kind_in(kinds),
-            Self::TuplePattern(inner) => inner.kind_in(kinds),
-            Self::TupleStructPattern(inner) => inner.kind_in(kinds),
-            Self::StructPattern(inner) => inner.kind_in(kinds),
-            Self::RefPattern(inner) => inner.kind_in(kinds),
-            Self::SlicePattern(inner) => inner.kind_in(kinds),
-            Self::CapturedPattern(inner) => inner.kind_in(kinds),
-            Self::ReferencePattern(inner) => inner.kind_in(kinds),
-            Self::MutPattern(inner) => inner.kind_in(kinds),
-            Self::ConstPattern(inner) => inner.kind_in(kinds),
-            Self::MacroPattern(inner) => inner.kind_in(kinds),
-            Self::RangePatternBounded(inner) => inner.kind_in(kinds),
-            Self::RangePatternLowerBounded(inner) => inner.kind_in(kinds),
-            Self::RangePatternUpperBounded(inner) => inner.kind_in(kinds),
-            Self::OrPatternBinary(inner) => inner.kind_in(kinds),
-            Self::OrPatternPrefix(inner) => inner.kind_in(kinds),
-            Self::ClosureExpressionBlock(inner) => inner.kind_in(kinds),
-            Self::ClosureExpressionExpr(inner) => inner.kind_in(kinds),
-            Self::RemainingFieldPattern(_) => [::sittir_core::types::KindId(321)].iter().any(|k| kinds.contains(k)),
-            Self::WildcardPattern(_) => [::sittir_core::types::KindId(434)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for TuplePatternElementsItemNodeSlot {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            TuplePatternElementsItemNodeSlot::StringLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::RawStringLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedSimple(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeFixed(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedUnicodeBraced(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::CharLiteralEscapedHex(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::CharLiteralPlain(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::CharLiteralEmpty(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::BooleanLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralDecimal(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralHex(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralBinary(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::IntegerLiteralOctal(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::FloatLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::NegativeLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::Identifier(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::QualifiedIdentifier(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::GenericPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::TuplePattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::TupleStructPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::StructPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::RefPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::SlicePattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::CapturedPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::ReferencePattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::MutPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::ConstPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::MacroPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::RangePatternBounded(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::RangePatternLowerBounded(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::RangePatternUpperBounded(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::OrPatternBinary(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::OrPatternPrefix(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionBlock(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::ClosureExpressionExpr(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlot::RemainingFieldPattern(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(321), edges, w, render_remaining_field_pattern),
-            TuplePatternElementsItemNodeSlot::WildcardPattern(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(434), edges, w, render_wildcard_pattern),
-            TuplePatternElementsItemNodeSlot::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TuplePatternElementsItemNodeSlotRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::StringLiteral(inner) => inner.kind_in(kinds),
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedSimple(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedUnicodeFixed(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedUnicodeBraced(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEscapedHex(inner) => inner.kind_in(kinds),
-            Self::CharLiteralPlain(inner) => inner.kind_in(kinds),
-            Self::CharLiteralEmpty(inner) => inner.kind_in(kinds),
-            Self::BooleanLiteral(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralDecimal(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralHex(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
-            Self::FloatLiteral(inner) => inner.kind_in(kinds),
-            Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::QualifiedIdentifier(inner) => inner.kind_in(kinds),
-            Self::GenericPattern(inner) => inner.kind_in(kinds),
-            Self::TuplePattern(inner) => inner.kind_in(kinds),
-            Self::TupleStructPattern(inner) => inner.kind_in(kinds),
-            Self::StructPattern(inner) => inner.kind_in(kinds),
-            Self::RefPattern(inner) => inner.kind_in(kinds),
-            Self::SlicePattern(inner) => inner.kind_in(kinds),
-            Self::CapturedPattern(inner) => inner.kind_in(kinds),
-            Self::ReferencePattern(inner) => inner.kind_in(kinds),
-            Self::MutPattern(inner) => inner.kind_in(kinds),
-            Self::ConstPattern(inner) => inner.kind_in(kinds),
-            Self::MacroPattern(inner) => inner.kind_in(kinds),
-            Self::RangePatternBounded(inner) => inner.kind_in(kinds),
-            Self::RangePatternLowerBounded(inner) => inner.kind_in(kinds),
-            Self::RangePatternUpperBounded(inner) => inner.kind_in(kinds),
-            Self::OrPatternBinary(inner) => inner.kind_in(kinds),
-            Self::OrPatternPrefix(inner) => inner.kind_in(kinds),
-            Self::ClosureExpressionBlock(inner) => inner.kind_in(kinds),
-            Self::ClosureExpressionExpr(inner) => inner.kind_in(kinds),
-            Self::RemainingFieldPattern(_) => [::sittir_core::types::KindId(321)].iter().any(|k| kinds.contains(k)),
-            Self::WildcardPattern(_) => [::sittir_core::types::KindId(434)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for TuplePatternElementsItemNodeSlotRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            TuplePatternElementsItemNodeSlotRecord::StringLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::CharLiteralEscapedSimple(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::CharLiteralEscapedUnicodeFixed(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::CharLiteralEscapedUnicodeBraced(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::CharLiteralEscapedHex(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::CharLiteralPlain(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::CharLiteralEmpty(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::BooleanLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::IntegerLiteralDecimal(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::IntegerLiteralHex(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::IntegerLiteralBinary(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::IntegerLiteralOctal(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::FloatLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::NegativeLiteral(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::Identifier(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::QualifiedIdentifier(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::GenericPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::TuplePattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::TupleStructPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::StructPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::RefPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::SlicePattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::CapturedPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::ReferencePattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::MutPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::ConstPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::MacroPattern(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::RangePatternBounded(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::RangePatternLowerBounded(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::RangePatternUpperBounded(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::OrPatternBinary(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::OrPatternPrefix(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::ClosureExpressionBlock(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::ClosureExpressionExpr(inner) => inner.render(w),
-            TuplePatternElementsItemNodeSlotRecord::RemainingFieldPattern(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(321), edges, w, render_remaining_field_pattern),
-            TuplePatternElementsItemNodeSlotRecord::WildcardPattern(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(434), edges, w, render_wildcard_pattern),
-            TuplePatternElementsItemNodeSlotRecord::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StructPatternElementsItemNodeSlotRecord)]
 pub enum StructPatternElementsItemNodeSlot {
     #[kind(kind::FIELD_PATTERN_SHORTHAND)]
@@ -30255,7 +29813,7 @@ pub struct TuplePatternElementsNode {
     height: u16,
     #[wire(key = "_item")]
     #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 3, built = 2, seated)]
-    pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TuplePatternElementsItemNodeSlot>>,
+    pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<PatternNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
     pub delimiter: Option<::sittir_core::types::Delimiter>,
@@ -39310,32 +38868,32 @@ pub struct ClosureParameterNode {
 
 impl ::sittir_core::view::KindOf for ClosureParameterNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(477)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(476)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::sittir_core::options::Edged for ClosureParameterNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(477) }
+    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(476) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
 impl ::sittir_core::render::Render for ClosureParameterNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(477)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_closure_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(476)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_closure_parameter(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
 impl ::sittir_core::view::KindOf for ClosureParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(477)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(476)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::sittir_core::render::Render for ClosureParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ClosureParameterFields::layout(self), Some(::sittir_core::types::KindId(477)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_closure_parameter(self, w))
+        ::sittir_core::arena::RecordLayout::render(ClosureParameterFields::layout(self), Some(::sittir_core::types::KindId(476)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_closure_parameter(self, w))
     }
 }
 
@@ -45673,36 +45231,6 @@ impl ::sittir_core::prepare::SeatTarget for FieldInitializerListElementsItemNode
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for TuplePatternElementsItemNodeSlot {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        match self {
-            Self::StringLiteral(t) => t.seat_target(table, ctx),
-            Self::RawStringLiteral(t) => t.seat_target(table, ctx),
-            Self::NegativeLiteral(t) => t.seat_target(table, ctx),
-            Self::QualifiedIdentifier(t) => t.seat_target(table, ctx),
-            Self::GenericPattern(t) => t.seat_target(table, ctx),
-            Self::TuplePattern(t) => t.seat_target(table, ctx),
-            Self::TupleStructPattern(t) => t.seat_target(table, ctx),
-            Self::StructPattern(t) => t.seat_target(table, ctx),
-            Self::RefPattern(t) => t.seat_target(table, ctx),
-            Self::SlicePattern(t) => t.seat_target(table, ctx),
-            Self::CapturedPattern(t) => t.seat_target(table, ctx),
-            Self::ReferencePattern(t) => t.seat_target(table, ctx),
-            Self::RemainingFieldPattern(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(321)).map(|site| (edges, site)),
-            Self::MutPattern(t) => t.seat_target(table, ctx),
-            Self::WildcardPattern(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(434)).map(|site| (edges, site)),
-            Self::RangePatternBounded(t) => t.seat_target(table, ctx),
-            Self::RangePatternLowerBounded(t) => t.seat_target(table, ctx),
-            Self::RangePatternUpperBounded(t) => t.seat_target(table, ctx),
-            Self::OrPatternBinary(t) => t.seat_target(table, ctx),
-            Self::OrPatternPrefix(t) => t.seat_target(table, ctx),
-            Self::ClosureExpressionBlock(t) => t.seat_target(table, ctx),
-            Self::ClosureExpressionExpr(t) => t.seat_target(table, ctx),
-            Self::CharLiteralEscapedSimple { .. } | Self::CharLiteralEscapedUnicodeFixed { .. } | Self::CharLiteralEscapedUnicodeBraced { .. } | Self::CharLiteralEscapedHex { .. } | Self::CharLiteralPlain { .. } | Self::CharLiteralEmpty { .. } | Self::BooleanLiteral { .. } | Self::IntegerLiteralDecimal { .. } | Self::IntegerLiteralHex { .. } | Self::IntegerLiteralBinary { .. } | Self::IntegerLiteralOctal { .. } | Self::FloatLiteral { .. } | Self::Identifier { .. } | Self::ConstPattern { .. } | Self::MacroPattern { .. } | Self::Verbatim { .. } => None,
-        }
-    }
-}
-
 impl ::sittir_core::prepare::SeatTarget for StructPatternElementsItemNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -52002,8 +51530,8 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::StructKeyword => [::sittir_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
             Self::RawKeyword => [::sittir_core::types::KindId(53)].iter().any(|k| kinds.contains(k)),
             Self::MacroRulesBang => [::sittir_core::types::KindId(156)].iter().any(|k| kinds.contains(k)),
-            Self::SelfModule(_) => [::sittir_core::types::KindId(484)].iter().any(|k| kinds.contains(k)),
-            Self::CrateVisibilityModifier(_) => [::sittir_core::types::KindId(479)].iter().any(|k| kinds.contains(k)),
+            Self::SelfModule(_) => [::sittir_core::types::KindId(483)].iter().any(|k| kinds.contains(k)),
+            Self::CrateVisibilityModifier(_) => [::sittir_core::types::KindId(478)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => false,
         }
     }
@@ -52835,8 +52363,8 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::StructKeyword => [::sittir_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
             Self::RawKeyword => [::sittir_core::types::KindId(53)].iter().any(|k| kinds.contains(k)),
             Self::MacroRulesBang => [::sittir_core::types::KindId(156)].iter().any(|k| kinds.contains(k)),
-            Self::SelfModule(_) => [::sittir_core::types::KindId(484)].iter().any(|k| kinds.contains(k)),
-            Self::CrateVisibilityModifier(_) => [::sittir_core::types::KindId(479)].iter().any(|k| kinds.contains(k)),
+            Self::SelfModule(_) => [::sittir_core::types::KindId(483)].iter().any(|k| kinds.contains(k)),
+            Self::CrateVisibilityModifier(_) => [::sittir_core::types::KindId(478)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => false,
         }
     }
@@ -53550,7 +53078,7 @@ const _: () = assert!(::core::mem::size_of::<WherePredicatesNode>() <= 256, "Whe
 const _: () = assert!(::core::mem::size_of::<WhileExpressionNode>() <= 256, "WhileExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, ImplItemNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemBodyNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokenPatternsNodeSlot, TokenRepetitionPatternKleeneNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, FunctionModifiersModifierNodeSlot, WherePredicateLeftNodeSlot, TraitBoundsBoundsNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, BracketedTypeTypeNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeNameNodeSlot, GenericTypeWithTurbofishNameNodeSlot, BoundedTypeLeftNodeSlot, AbstractTypeTraitNodeSlot, DynamicTypeTraitNodeSlot, MacroInvocationFunctionNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionNameNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, TupleStructPatternTypeNodeSlot, StructPatternTypeNodeSlot, MutPatternPatternNodeSlot, RefPatternPatternNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, TuplePatternElementsItemNodeSlot, StructPatternElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, ImplItemBodyTraitNodeSlot, VisibilityModifierPubScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenDelimTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, FunctionModifiersNode, WhereClauseNode, WherePredicateNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, QualifiedTypeNode, LifetimeNode, ArrayTypeNode, ForLifetimesNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, LifetimesNode, TypesNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, TuplePatternElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, ImplItemBodyNode, ImplItemSemiNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, ModItemExternalNode, ModItemInlineNode, OrPatternBinaryNode, OrPatternPrefixNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, TokenTreePatternParenNode, TokenTreePatternBracketNode, TokenTreePatternBraceNode, TokenTreeParenNode, TokenTreeBracketNode, TokenTreeBraceNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, WildcardPatternNode, ArrayExpressionSemiNode, ArrayExpressionListNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, FnKeywordNode, DashGtNode, AsyncKeywordNode, DefaultKeywordNode, UnsafeKeywordNode, WhereKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, ImplKeywordNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, ImplItemNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemBodyNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokenPatternsNodeSlot, TokenRepetitionPatternKleeneNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, FunctionModifiersModifierNodeSlot, WherePredicateLeftNodeSlot, TraitBoundsBoundsNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, BracketedTypeTypeNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeNameNodeSlot, GenericTypeWithTurbofishNameNodeSlot, BoundedTypeLeftNodeSlot, AbstractTypeTraitNodeSlot, DynamicTypeTraitNodeSlot, MacroInvocationFunctionNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionNameNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, TupleStructPatternTypeNodeSlot, StructPatternTypeNodeSlot, MutPatternPatternNodeSlot, RefPatternPatternNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, ImplItemBodyTraitNodeSlot, VisibilityModifierPubScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenDelimTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, FunctionModifiersNode, WhereClauseNode, WherePredicateNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, QualifiedTypeNode, LifetimeNode, ArrayTypeNode, ForLifetimesNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, LifetimesNode, TypesNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, TuplePatternElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, ImplItemBodyNode, ImplItemSemiNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, ModItemExternalNode, ModItemInlineNode, OrPatternBinaryNode, OrPatternPrefixNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, TokenTreePatternParenNode, TokenTreePatternBracketNode, TokenTreePatternBraceNode, TokenTreeParenNode, TokenTreeBracketNode, TokenTreeBraceNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, WildcardPatternNode, ArrayExpressionSemiNode, ArrayExpressionListNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, FnKeywordNode, DashGtNode, AsyncKeywordNode, DefaultKeywordNode, UnsafeKeywordNode, WhereKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, ImplKeywordNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractTypeNode>() == 120, "AbstractTypeNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54415,8 +53943,6 @@ const _: () = assert!(::core::mem::size_of::<TtKeywordNode>() == 0, "TtKeywordNo
 const _: () = assert!(::core::mem::size_of::<TupleExpressionElementsNode>() == 48, "TupleExpressionElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TupleExpressionNode>() == 64, "TupleExpressionNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TuplePatternElementsItemNodeSlot>() == 192, "TuplePatternElementsItemNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TuplePatternElementsNode>() == 48, "TuplePatternElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

@@ -612,7 +612,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[287, 'if_expression'],
 	[288, 'let_condition'],
 	[289, '_let_chain'],
-	[480, '_let_chain'],
+	[479, '_let_chain'],
 	[290, '_condition'],
 	[291, 'else_clause'],
 	[292, 'match_expression'],
@@ -791,20 +791,19 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[466, 'field_initializer_list_elements_repeat1'],
 	[467, '_closure_parameters_optional1_repeat1'],
 	[468, 'tuple_pattern_elements_repeat1'],
-	[469, 'patterns_repeat1'],
-	[470, 'struct_pattern_elements_repeat1'],
-	[471, '_array_expression_list_elements_repeat1'],
-	[472, '_tuple_expression_elements_repeat1'],
-	[473, 'delim_token_tree_paren_repeat1'],
-	[474, '_match_block_arms_repeat1'],
-	[477, 'closure_parameter'],
-	[478, 'const_pattern'],
-	[479, 'crate_visibility_modifier'],
-	[481, 'macro_pattern'],
-	[482, 'macro_type'],
-	[483, 'method_declaration'],
-	[484, 'self_module'],
-	[485, 'signature_method_declaration'],
+	[469, 'struct_pattern_elements_repeat1'],
+	[470, '_array_expression_list_elements_repeat1'],
+	[471, '_tuple_expression_elements_repeat1'],
+	[472, 'delim_token_tree_paren_repeat1'],
+	[473, '_match_block_arms_repeat1'],
+	[476, 'closure_parameter'],
+	[477, 'const_pattern'],
+	[478, 'crate_visibility_modifier'],
+	[480, 'macro_pattern'],
+	[481, 'macro_type'],
+	[482, 'method_declaration'],
+	[483, 'self_module'],
+	[484, 'signature_method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -1099,7 +1098,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[287, 'if_expression'],
 	[288, 'let_condition'],
 	[289, '_let_chain'],
-	[480, 'let_chain'],
+	[479, 'let_chain'],
 	[290, '_condition'],
 	[291, 'else_clause'],
 	[292, 'match_expression'],
@@ -1278,20 +1277,19 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[466, 'field_initializer_list_elements_repeat1'],
 	[467, '_closure_parameters_optional1_repeat1'],
 	[468, 'tuple_pattern_elements_repeat1'],
-	[469, 'patterns_repeat1'],
-	[470, 'struct_pattern_elements_repeat1'],
-	[471, '_array_expression_list_elements_repeat1'],
-	[472, '_tuple_expression_elements_repeat1'],
-	[473, 'delim_token_tree_paren_repeat1'],
-	[474, '_match_block_arms_repeat1'],
-	[477, 'closure_parameter'],
-	[478, 'const_pattern'],
-	[479, 'crate_visibility_modifier'],
-	[481, 'macro_pattern'],
-	[482, 'macro_type'],
-	[483, 'method_declaration'],
-	[484, 'self_module'],
-	[485, 'signature_method_declaration'],
+	[469, 'struct_pattern_elements_repeat1'],
+	[470, '_array_expression_list_elements_repeat1'],
+	[471, '_tuple_expression_elements_repeat1'],
+	[472, 'delim_token_tree_paren_repeat1'],
+	[473, '_match_block_arms_repeat1'],
+	[476, 'closure_parameter'],
+	[477, 'const_pattern'],
+	[478, 'crate_visibility_modifier'],
+	[480, 'macro_pattern'],
+	[481, 'macro_type'],
+	[482, 'method_declaration'],
+	[483, 'self_module'],
+	[484, 'signature_method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -2234,8 +2232,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId._ClosureParametersOptional1Repeat1;
 		case 'tuple_pattern_elements_repeat1':
 			return TSKindId.TuplePatternElementsRepeat1;
-		case 'patterns_repeat1':
-			return TSKindId.PatternsRepeat1;
 		case 'struct_pattern_elements_repeat1':
 			return TSKindId.StructPatternElementsRepeat1;
 		case '_array_expression_list_elements_repeat1':
@@ -7709,28 +7705,22 @@ export interface TuplePattern {
 		readonly _elements: 'elements';
 	};
 	readonly __inputHints__?: {
-		readonly elements?: readonly (Pattern | ClosureExpression)[] | undefined;
+		readonly elements?: readonly Pattern[] | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly elements: TuplePatternElements;
 	};
 	readonly __looseHints__?: {
-		readonly elements?: NonEmptyArray<Pattern | ClosureExpression> | TuplePatternElements;
+		readonly elements?: NonEmptyArray<Pattern> | TuplePatternElements;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.TuplePatternElements>, true>;
-		readonly $listView: ListViewHint<
-			T.Pattern | T.ClosureExpression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
-		>;
+		readonly $listView: ListViewHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		readonly $listSlots: {
-			readonly elements: ListSlotHint<
-				T.Pattern | T.ClosureExpression,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
-			>;
+			readonly elements: ListSlotHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly elements: () => readonly (Pattern | ClosureExpression)[] | undefined;
+	readonly elements: () => readonly Pattern[] | undefined;
 }
 
 export interface SlicePattern {
@@ -8329,20 +8319,17 @@ export interface FieldInitializerListElements {
 
 export interface TuplePatternElements {
 	readonly $type: TSKindId.TuplePatternElements;
-	readonly _item: NonEmptyArray<Pattern | ClosureExpression>;
+	readonly _item: NonEmptyArray<Pattern>;
 	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<NonEmptyArray<T.Pattern | T.ClosureExpression>, false, true>;
+		readonly items: SlotHint<NonEmptyArray<T.Pattern>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<
-			T.Pattern | T.ClosureExpression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
-		>;
+		readonly $listView: ListViewHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 	};
-	readonly items: () => NonEmptyArray<Pattern | ClosureExpression>;
+	readonly items: () => NonEmptyArray<Pattern>;
 }
 
 export interface Patterns {
@@ -14077,8 +14064,6 @@ export namespace TuplePatternElements {
 			readonly before?: LayoutKindId;
 			readonly item?: {
 				readonly capturedPattern?: { readonly after?: LayoutKindId };
-				readonly closureExpressionBlock?: { readonly after?: LayoutKindId };
-				readonly closureExpressionExpr?: { readonly after?: LayoutKindId };
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
 				readonly end?: LayoutKindId;
 				readonly genericPattern?: { readonly after?: LayoutKindId };
@@ -24242,30 +24227,26 @@ export namespace TuplePatternElements {
 	export type Loose = LooseFor<TSKindId.TuplePatternElements>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TuplePatternElements>;
 	export type BuildArgs =
-		| [element: Admit<T.Pattern | T.ClosureExpression>, ...elements: Admit<T.Pattern | T.ClosureExpression>[]]
+		| [element: Admit<T.Pattern>, ...elements: Admit<T.Pattern>[]]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-				element: Admit<T.Pattern | T.ClosureExpression>,
-				...elements: Admit<T.Pattern | T.ClosureExpression>[]
+				element: Admit<T.Pattern>,
+				...elements: Admit<T.Pattern>[]
 		  ];
 	export type LooseArgs =
 		| [
-				element:
-					| T.TuplePatternElements.Loose
-					| LooseValue<T.Pattern | T.ClosureExpression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+				element: T.TuplePatternElements.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (
 					| T.TuplePatternElements.Loose
-					| LooseValue<T.Pattern | T.ClosureExpression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				)[]
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-				element:
-					| T.TuplePatternElements.Loose
-					| LooseValue<T.Pattern | T.ClosureExpression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+				element: T.TuplePatternElements.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (
 					| T.TuplePatternElements.Loose
-					| LooseValue<T.Pattern | T.ClosureExpression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				)[]
 		  ];
 	export type Kind = TSKindId.TuplePatternElements;

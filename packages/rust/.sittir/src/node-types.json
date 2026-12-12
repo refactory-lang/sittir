@@ -7180,10 +7180,6 @@
           {
             "type": "_pattern",
             "named": true
-          },
-          {
-            "type": "closure_expression",
-            "named": true
           }
         ]
       }

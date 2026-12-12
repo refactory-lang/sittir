@@ -476,24 +476,23 @@ pub const ARGUMENTS_ELEMENTS_REPEAT1: KindId = KindId(465);
 pub const FIELD_INITIALIZER_LIST_ELEMENTS_REPEAT1: KindId = KindId(466);
 pub const _CLOSURE_PARAMETERS_OPTIONAL1_REPEAT1: KindId = KindId(467);
 pub const TUPLE_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(468);
-pub const PATTERNS_REPEAT1: KindId = KindId(469);
-pub const STRUCT_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(470);
-pub const _ARRAY_EXPRESSION_LIST_ELEMENTS_REPEAT1: KindId = KindId(471);
-pub const _TUPLE_EXPRESSION_ELEMENTS_REPEAT1: KindId = KindId(472);
-pub const DELIM_TOKEN_TREE_PAREN_REPEAT1: KindId = KindId(473);
-pub const _MATCH_BLOCK_ARMS_REPEAT1: KindId = KindId(474);
-pub const _DECLARATION_LIST_TRAIT_ITEM_REPEAT1: KindId = KindId(475);
-pub const _DECLARATION_LIST_IMPL_ITEM_BODY_REPEAT1: KindId = KindId(476);
-pub const _CLOSURE_PARAMETER: KindId = KindId(477);
-pub const _CONST_PATTERN: KindId = KindId(478);
-pub const _CRATE_VISIBILITY_MODIFIER: KindId = KindId(479);
-pub const _MACRO_PATTERN: KindId = KindId(481);
-pub const _MACRO_TYPE: KindId = KindId(482);
-pub const _METHOD_DECLARATION: KindId = KindId(483);
-pub const _SELF_MODULE: KindId = KindId(484);
-pub const _SIGNATURE_METHOD_DECLARATION: KindId = KindId(485);
+pub const STRUCT_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(469);
+pub const _ARRAY_EXPRESSION_LIST_ELEMENTS_REPEAT1: KindId = KindId(470);
+pub const _TUPLE_EXPRESSION_ELEMENTS_REPEAT1: KindId = KindId(471);
+pub const DELIM_TOKEN_TREE_PAREN_REPEAT1: KindId = KindId(472);
+pub const _MATCH_BLOCK_ARMS_REPEAT1: KindId = KindId(473);
+pub const _DECLARATION_LIST_TRAIT_ITEM_REPEAT1: KindId = KindId(474);
+pub const _DECLARATION_LIST_IMPL_ITEM_BODY_REPEAT1: KindId = KindId(475);
+pub const _CLOSURE_PARAMETER: KindId = KindId(476);
+pub const _CONST_PATTERN: KindId = KindId(477);
+pub const _CRATE_VISIBILITY_MODIFIER: KindId = KindId(478);
+pub const _MACRO_PATTERN: KindId = KindId(480);
+pub const _MACRO_TYPE: KindId = KindId(481);
+pub const _METHOD_DECLARATION: KindId = KindId(482);
+pub const _SELF_MODULE: KindId = KindId(483);
+pub const _SIGNATURE_METHOD_DECLARATION: KindId = KindId(484);
 pub const ERROR: KindId = KindId(65535);
-pub const LET_CHAIN: KindId = KindId(480);
+pub const LET_CHAIN: KindId = KindId(479);
 
 /// The bits a packed kind field takes: the least that holds every kind id below all-ones, which is `ERROR`.
 pub const KIND_BITS: u32 = 9;
@@ -503,7 +502,7 @@ const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
     lists: &[KindId(342), KindId(343), KindId(344), KindId(345), KindId(346), KindId(347), KindId(348), KindId(349), KindId(350), KindId(351), KindId(352), KindId(353), KindId(354), KindId(355), KindId(356), KindId(357), KindId(358), KindId(365), KindId(366)],
     wrappers: &[KindId(426), KindId(427), KindId(428), KindId(429), KindId(430), KindId(431), KindId(437)],
-    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(118), KindId(119), KindId(120), KindId(125), KindId(126), KindId(128), KindId(129), KindId(130), KindId(132), KindId(133), KindId(134), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(156), KindId(158), KindId(163), KindId(164), KindId(168), KindId(169), KindId(170), KindId(171), KindId(172), KindId(173), KindId(174), KindId(175), KindId(178), KindId(244), KindId(254), KindId(281), KindId(321), KindId(338), KindId(339), KindId(363), KindId(367), KindId(434), KindId(479), KindId(484)],
+    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(118), KindId(119), KindId(120), KindId(125), KindId(126), KindId(128), KindId(129), KindId(130), KindId(132), KindId(133), KindId(134), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(156), KindId(158), KindId(163), KindId(164), KindId(168), KindId(169), KindId(170), KindId(171), KindId(172), KindId(173), KindId(174), KindId(175), KindId(178), KindId(244), KindId(254), KindId(281), KindId(321), KindId(338), KindId(339), KindId(363), KindId(367), KindId(434), KindId(478), KindId(483)],
     layout: &[],
     indent: KindId(174),
     dedent: KindId(175),
@@ -518,7 +517,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(176)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 263 | 477..=479 | 481..=485) => display,
+        (_, 263 | 476..=478 | 480..=484) => display,
         (33 | 51..=53 | 59..=75, 1) => display,
         (123, 30) => display,
         (54, 43) => display,
@@ -821,7 +820,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         287 => "if_expression", // "if_expression"
         288 => "let_condition", // "let_condition"
         289 => "_let_chain", // "_let_chain"
-        480 => "let_chain", // "_let_chain"
+        479 => "let_chain", // "_let_chain"
         290 => "_condition", // "_condition"
         291 => "else_clause", // "else_clause"
         292 => "match_expression", // "match_expression"
@@ -1001,22 +1000,21 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         466 => "field_initializer_list_elements_repeat1", // "field_initializer_list_elements_repeat1"
         467 => "_closure_parameters_optional1_repeat1", // "_closure_parameters_optional1_repeat1"
         468 => "tuple_pattern_elements_repeat1", // "tuple_pattern_elements_repeat1"
-        469 => "patterns_repeat1", // "patterns_repeat1"
-        470 => "struct_pattern_elements_repeat1", // "struct_pattern_elements_repeat1"
-        471 => "_array_expression_list_elements_repeat1", // "_array_expression_list_elements_repeat1"
-        472 => "_tuple_expression_elements_repeat1", // "_tuple_expression_elements_repeat1"
-        473 => "delim_token_tree_paren_repeat1", // "delim_token_tree_paren_repeat1"
-        474 => "_match_block_arms_repeat1", // "_match_block_arms_repeat1"
-        475 => "_declaration_list_trait_item_repeat1", // "_declaration_list_trait_item_repeat1"
-        476 => "_declaration_list_impl_item_body_repeat1", // "_declaration_list_impl_item_body_repeat1"
-        477 => "closure_parameter", // "_closure_parameter"
-        478 => "const_pattern", // "_const_pattern"
-        479 => "crate_visibility_modifier", // "_crate_visibility_modifier"
-        481 => "macro_pattern", // "_macro_pattern"
-        482 => "macro_type", // "_macro_type"
-        483 => "method_declaration", // "_method_declaration"
-        484 => "self_module", // "_self_module"
-        485 => "signature_method_declaration", // "_signature_method_declaration"
+        469 => "struct_pattern_elements_repeat1", // "struct_pattern_elements_repeat1"
+        470 => "_array_expression_list_elements_repeat1", // "_array_expression_list_elements_repeat1"
+        471 => "_tuple_expression_elements_repeat1", // "_tuple_expression_elements_repeat1"
+        472 => "delim_token_tree_paren_repeat1", // "delim_token_tree_paren_repeat1"
+        473 => "_match_block_arms_repeat1", // "_match_block_arms_repeat1"
+        474 => "_declaration_list_trait_item_repeat1", // "_declaration_list_trait_item_repeat1"
+        475 => "_declaration_list_impl_item_body_repeat1", // "_declaration_list_impl_item_body_repeat1"
+        476 => "closure_parameter", // "_closure_parameter"
+        477 => "const_pattern", // "_const_pattern"
+        478 => "crate_visibility_modifier", // "_crate_visibility_modifier"
+        480 => "macro_pattern", // "_macro_pattern"
+        481 => "macro_type", // "_macro_type"
+        482 => "method_declaration", // "_method_declaration"
+        483 => "self_module", // "_self_module"
+        484 => "signature_method_declaration", // "_signature_method_declaration"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }

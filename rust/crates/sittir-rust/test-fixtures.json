@@ -14247,7 +14247,7 @@
                 "$text": "greetings",
                 "$type": 1
               },
-              "_qualifier": 484
+              "_qualifier": 483
             }
           },
           "_visibility_modifier": {
@@ -14267,7 +14267,7 @@
                 "$type": 348,
                 "_delimiter": 0,
                 "_item": [
-                  484,
+                  483,
                   {
                     "$type": 228,
                     "_name": {
@@ -14682,7 +14682,7 @@
             "$text": "greetings",
             "$type": 1
           },
-          "_qualifier": 484
+          "_qualifier": 483
         }
       },
       "_visibility_modifier": {
@@ -14720,7 +14720,7 @@
             "$type": 348,
             "_delimiter": 0,
             "_item": [
-              484,
+              483,
               {
                 "$type": 228,
                 "_name": {
@@ -15217,7 +15217,7 @@
           "$text": "greetings",
           "$type": 1
         },
-        "_qualifier": 484
+        "_qualifier": 483
       }
     },
     "kind": "render",
@@ -15244,7 +15244,7 @@
         "$text": "greetings",
         "$type": 1
       },
-      "_qualifier": 484
+      "_qualifier": 483
     },
     "kind": "render",
     "pattern": "qualified_identifier",
@@ -15451,7 +15451,7 @@
           "$type": 348,
           "_delimiter": 0,
           "_item": [
-            484,
+            483,
             {
               "$type": 228,
               "_name": {
@@ -15729,7 +15729,7 @@
         "$type": 348,
         "_delimiter": 0,
         "_item": [
-          484,
+          483,
           {
             "$type": 228,
             "_name": {
@@ -15962,7 +15962,7 @@
       "$type": 348,
       "_delimiter": 0,
       "_item": [
-        484,
+        483,
         {
           "$type": 228,
           "_name": {
@@ -30258,7 +30258,7 @@
             "$type": 438,
             "_declarations": [
               {
-                "$type": 485,
+                "$type": 484,
                 "_name": {
                   "$text": "call",
                   "$type": 1
@@ -30334,7 +30334,7 @@
         "$type": 438,
         "_declarations": [
           {
-            "$type": 485,
+            "$type": 484,
             "_name": {
               "$text": "call",
               "$type": 1
@@ -30406,7 +30406,7 @@
       "$type": 438,
       "_declarations": [
         {
-          "$type": 485,
+          "$type": 484,
           "_name": {
             "$text": "call",
             "$type": 1
@@ -30469,7 +30469,7 @@
     "expectedOutput": "fn call(self: Box<Self>);",
     "grammar": "rust",
     "input": {
-      "$type": 485,
+      "$type": 484,
       "_name": {
         "$text": "call",
         "$type": 1
@@ -46570,7 +46570,7 @@
                 }
               },
               {
-                "$type": 483,
+                "$type": 482,
                 "_body": {
                   "$type": 313,
                   "_statements": []
@@ -46595,7 +46595,7 @@
                 }
               },
               {
-                "$type": 483,
+                "$type": 482,
                 "_body": {
                   "$type": 313,
                   "_statements": []
@@ -46620,7 +46620,7 @@
                 }
               },
               {
-                "$type": 483,
+                "$type": 482,
                 "_body": {
                   "$type": 313,
                   "_statements": []
@@ -46645,7 +46645,7 @@
                 }
               },
               {
-                "$type": 483,
+                "$type": 482,
                 "_body": {
                   "$type": 313,
                   "_statements": []
@@ -46771,7 +46771,7 @@
             }
           },
           {
-            "$type": 483,
+            "$type": 482,
             "_body": {
               "$type": 313,
               "_statements": []
@@ -46796,7 +46796,7 @@
             }
           },
           {
-            "$type": 483,
+            "$type": 482,
             "_body": {
               "$type": 313,
               "_statements": []
@@ -46821,7 +46821,7 @@
             }
           },
           {
-            "$type": 483,
+            "$type": 482,
             "_body": {
               "$type": 313,
               "_statements": []
@@ -46846,7 +46846,7 @@
             }
           },
           {
-            "$type": 483,
+            "$type": 482,
             "_body": {
               "$type": 313,
               "_statements": []
@@ -46986,7 +46986,7 @@
           }
         },
         {
-          "$type": 483,
+          "$type": 482,
           "_body": {
             "$type": 313,
             "_statements": []
@@ -47011,7 +47011,7 @@
           }
         },
         {
-          "$type": 483,
+          "$type": 482,
           "_body": {
             "$type": 313,
             "_statements": []
@@ -47036,7 +47036,7 @@
           }
         },
         {
-          "$type": 483,
+          "$type": 482,
           "_body": {
             "$type": 313,
             "_statements": []
@@ -47061,7 +47061,7 @@
           }
         },
         {
-          "$type": 483,
+          "$type": 482,
           "_body": {
             "$type": 313,
             "_statements": []
@@ -47187,7 +47187,7 @@
     "expectedOutput": "fn walk(self) {}",
     "grammar": "rust",
     "input": {
-      "$type": 483,
+      "$type": 482,
       "_body": {
         "$type": 313,
         "_statements": []
@@ -47230,7 +47230,7 @@
     "expectedOutput": "fn walk_mut(mut self) {}",
     "grammar": "rust",
     "input": {
-      "$type": 483,
+      "$type": 482,
       "_body": {
         "$type": 313,
         "_statements": []
@@ -47273,7 +47273,7 @@
     "expectedOutput": "fn talk(&self) {}",
     "grammar": "rust",
     "input": {
-      "$type": 483,
+      "$type": 482,
       "_body": {
         "$type": 313,
         "_statements": []
@@ -47316,7 +47316,7 @@
     "expectedOutput": "fn talk_mut(&'a mut self) {}",
     "grammar": "rust",
     "input": {
-      "$type": 483,
+      "$type": 482,
       "_body": {
         "$type": 313,
         "_statements": []
@@ -48278,7 +48278,7 @@
             "$type": 439,
             "_declarations": [
               {
-                "$type": 483,
+                "$type": 482,
                 "_body": {
                   "$type": 313,
                   "_statements": [],
@@ -48462,7 +48462,7 @@
         "$type": 439,
         "_declarations": [
           {
-            "$type": 483,
+            "$type": 482,
             "_body": {
               "$type": 313,
               "_statements": [],
@@ -49157,7 +49157,7 @@
       "$type": 439,
       "_declarations": [
         {
-          "$type": 483,
+          "$type": 482,
           "_body": {
             "$type": 313,
             "_statements": [],
@@ -49212,7 +49212,7 @@
     "expectedOutput": "fn convert(&self) -> i64 {\n    *self as i64\n}",
     "grammar": "rust",
     "input": {
-      "$type": 483,
+      "$type": 482,
       "_body": {
         "$type": 313,
         "_statements": [],
@@ -51365,7 +51365,7 @@
             "$type": 439,
             "_declarations": [
               {
-                "$type": 483,
+                "$type": 482,
                 "_body": {
                   "$type": 313,
                   "_statements": [
@@ -51457,7 +51457,7 @@
         "$type": 439,
         "_declarations": [
           {
-            "$type": 483,
+            "$type": 482,
             "_body": {
               "$type": 313,
               "_statements": [
@@ -51545,7 +51545,7 @@
       "$type": 439,
       "_declarations": [
         {
-          "$type": 483,
+          "$type": 482,
           "_body": {
             "$type": 313,
             "_statements": [
@@ -51624,7 +51624,7 @@
     "expectedOutput": "const default fn bar() -> i32 {\n  // Make 'default' still works as an identifier\n  default.bar();\n}",
     "grammar": "rust",
     "input": {
-      "$type": 483,
+      "$type": 482,
       "_body": {
         "$type": 313,
         "_statements": [
@@ -51986,7 +51986,7 @@
             "$type": 438,
             "_declarations": [
               {
-                "$type": 485,
+                "$type": 484,
                 "_name": {
                   "$text": "summarize",
                   "$type": 1
@@ -52093,7 +52093,7 @@
         "$type": 438,
         "_declarations": [
           {
-            "$type": 485,
+            "$type": 484,
             "_name": {
               "$text": "summarize",
               "$type": 1
@@ -52359,7 +52359,7 @@
       "$type": 438,
       "_declarations": [
         {
-          "$type": 485,
+          "$type": 484,
           "_name": {
             "$text": "summarize",
             "$type": 1
@@ -52433,7 +52433,7 @@
     "expectedOutput": "fn summarize(&self) -> Self::Summary;",
     "grammar": "rust",
     "input": {
-      "$type": 485,
+      "$type": 484,
       "_name": {
         "$text": "summarize",
         "$type": 1
@@ -52609,7 +52609,7 @@
                 }
               },
               {
-                "$type": 485,
+                "$type": 484,
                 "_name": {
                   "$text": "add",
                   "$type": 1
@@ -52729,7 +52729,7 @@
             }
           },
           {
-            "$type": 485,
+            "$type": 484,
             "_name": {
               "$text": "add",
               "$type": 1
@@ -52988,7 +52988,7 @@
           }
         },
         {
-          "$type": 485,
+          "$type": 484,
           "_name": {
             "$text": "add",
             "$type": 1
@@ -53089,7 +53089,7 @@
     "expectedOutput": "fn add(self, rhs: RHS) -> Self::Output;",
     "grammar": "rust",
     "input": {
-      "$type": 485,
+      "$type": 484,
       "_name": {
         "$text": "add",
         "$type": 1
@@ -55564,7 +55564,7 @@
                 }
               },
               {
-                "$type": 485,
+                "$type": 484,
                 "_name": {
                   "$text": "f",
                   "$type": 1
@@ -55652,7 +55652,7 @@
             }
           },
           {
-            "$type": 485,
+            "$type": 484,
             "_name": {
               "$text": "f",
               "$type": 1
@@ -55816,7 +55816,7 @@
           }
         },
         {
-          "$type": 485,
+          "$type": 484,
           "_name": {
             "$text": "f",
             "$type": 1
@@ -55908,7 +55908,7 @@
     "expectedOutput": "fn f(&self);",
     "grammar": "rust",
     "input": {
-      "$type": 485,
+      "$type": 484,
       "_name": {
         "$text": "f",
         "$type": 1
@@ -63346,7 +63346,7 @@
               "$type": 382,
               "_visibility_modifier_pub_scope": {
                 "$type": 381,
-                "_content": 484
+                "_content": 483
               }
             }
           }
@@ -63528,7 +63528,7 @@
           "$type": 382,
           "_visibility_modifier_pub_scope": {
             "$type": 381,
-            "_content": 484
+            "_content": 483
           }
         }
       }
@@ -63703,7 +63703,7 @@
         "$type": 382,
         "_visibility_modifier_pub_scope": {
           "$type": 381,
-          "_content": 484
+          "_content": 483
         }
       }
     },
@@ -63841,7 +63841,7 @@
       "$type": 382,
       "_visibility_modifier_pub_scope": {
         "$type": 381,
-        "_content": 484
+        "_content": 483
       }
     },
     "kind": "render",
@@ -64161,7 +64161,7 @@
     "grammar": "rust",
     "input": {
       "$type": 381,
-      "_content": 484
+      "_content": 483
     },
     "kind": "render",
     "pattern": "visibility_modifier_pub_scope",
@@ -74511,7 +74511,7 @@
           },
           "_visibility_modifier": {
             "$type": 235,
-            "_content": 479
+            "_content": 478
           }
         },
         {
@@ -74535,7 +74535,7 @@
                   },
                   "_visibility_modifier": {
                     "$type": 235,
-                    "_content": 479
+                    "_content": 478
                   }
                 }
               ]
@@ -74547,7 +74547,7 @@
           },
           "_visibility_modifier": {
             "$type": 235,
-            "_content": 479
+            "_content": 478
           }
         },
         {
@@ -74565,7 +74565,7 @@
           },
           "_visibility_modifier": {
             "$type": 235,
-            "_content": 479
+            "_content": 478
           }
         },
         {
@@ -74581,7 +74581,7 @@
           },
           "_visibility_modifier": {
             "$type": 235,
-            "_content": 479
+            "_content": 478
           }
         }
       ]
@@ -74612,7 +74612,7 @@
       },
       "_visibility_modifier": {
         "$type": 235,
-        "_content": 479
+        "_content": 478
       }
     },
     "kind": "render",
@@ -74635,7 +74635,7 @@
     "grammar": "rust",
     "input": {
       "$type": 235,
-      "_content": 479
+      "_content": 478
     },
     "kind": "render",
     "pattern": "visibility_modifier",
@@ -74657,7 +74657,7 @@
     "grammar": "rust",
     "input": {
       "$type": 235,
-      "_content": 479
+      "_content": 478
     },
     "kind": "render",
     "pattern": "visibility_modifier",
@@ -74679,7 +74679,7 @@
     "grammar": "rust",
     "input": {
       "$type": 235,
-      "_content": 479
+      "_content": 478
     },
     "kind": "render",
     "pattern": "visibility_modifier",
@@ -74701,7 +74701,7 @@
     "grammar": "rust",
     "input": {
       "$type": 235,
-      "_content": 479
+      "_content": 478
     },
     "kind": "render",
     "pattern": "visibility_modifier",
@@ -74723,7 +74723,7 @@
     "grammar": "rust",
     "input": {
       "$type": 235,
-      "_content": 479
+      "_content": 478
     },
     "kind": "render",
     "pattern": "visibility_modifier",
@@ -74764,7 +74764,7 @@
               },
               "_visibility_modifier": {
                 "$type": 235,
-                "_content": 479
+                "_content": 478
               }
             }
           ]
@@ -74776,7 +74776,7 @@
       },
       "_visibility_modifier": {
         "$type": 235,
-        "_content": 479
+        "_content": 478
       }
     },
     "kind": "render",
@@ -74816,7 +74816,7 @@
             },
             "_visibility_modifier": {
               "$type": 235,
-              "_content": 479
+              "_content": 478
             }
           }
         ]
@@ -74857,7 +74857,7 @@
           },
           "_visibility_modifier": {
             "$type": 235,
-            "_content": 479
+            "_content": 478
           }
         }
       ]
@@ -74893,7 +74893,7 @@
       },
       "_visibility_modifier": {
         "$type": 235,
-        "_content": 479
+        "_content": 478
       }
     },
     "kind": "render",
@@ -74955,7 +74955,7 @@
       },
       "_visibility_modifier": {
         "$type": 235,
-        "_content": 479
+        "_content": 478
       }
     },
     "kind": "render",
@@ -75032,7 +75032,7 @@
       },
       "_visibility_modifier": {
         "$type": 235,
-        "_content": 479
+        "_content": 478
       }
     },
     "kind": "render",
@@ -94095,7 +94095,7 @@
                     "_match": {
                       "$type": 296,
                       "_pattern": {
-                        "$type": 481,
+                        "$type": 480,
                         "_arguments": {
                           "$type": 412,
                           "_delim_tokens": [
@@ -94571,7 +94571,7 @@
                 "_match": {
                   "$type": 296,
                   "_pattern": {
-                    "$type": 481,
+                    "$type": 480,
                     "_arguments": {
                       "$type": 412,
                       "_delim_tokens": [
@@ -94796,7 +94796,7 @@
               "_match": {
                 "$type": 296,
                 "_pattern": {
-                  "$type": 481,
+                  "$type": 480,
                   "_arguments": {
                     "$type": 412,
                     "_delim_tokens": [
@@ -95275,7 +95275,7 @@
             "_match": {
               "$type": 296,
               "_pattern": {
-                "$type": 481,
+                "$type": 480,
                 "_arguments": {
                   "$type": 412,
                   "_delim_tokens": [
@@ -95740,7 +95740,7 @@
           "_match": {
             "$type": 296,
             "_pattern": {
-              "$type": 481,
+              "$type": 480,
               "_arguments": {
                 "$type": 412,
                 "_delim_tokens": [
@@ -96294,7 +96294,7 @@
     "input": {
       "$type": 296,
       "_pattern": {
-        "$type": 481,
+        "$type": 480,
         "_arguments": {
           "$type": 412,
           "_delim_tokens": [
@@ -97400,7 +97400,7 @@
       "_match": {
         "$type": 296,
         "_pattern": {
-          "$type": 481,
+          "$type": 480,
           "_arguments": {
             "$type": 412,
             "_delim_tokens": [
@@ -97751,7 +97751,7 @@
     "expectedOutput": "macro!(4)",
     "grammar": "rust",
     "input": {
-      "$type": 481,
+      "$type": 480,
       "_arguments": {
         "$type": 412,
         "_delim_tokens": [
@@ -106261,7 +106261,7 @@
                 "_qualifier": {
                   "$type": 237,
                   "_type": {
-                    "$type": 482,
+                    "$type": 481,
                     "_arguments": {
                       "$type": 413,
                       "_delim_tokens": []
@@ -106314,7 +106314,7 @@
             "_qualifier": {
               "$type": 237,
               "_type": {
-                "$type": 482,
+                "$type": 481,
                 "_arguments": {
                   "$type": 413,
                   "_delim_tokens": []
@@ -106363,7 +106363,7 @@
           "_qualifier": {
             "$type": 237,
             "_type": {
-              "$type": 482,
+              "$type": 481,
               "_arguments": {
                 "$type": 413,
                 "_delim_tokens": []
@@ -106409,7 +106409,7 @@
         "_qualifier": {
           "$type": 237,
           "_type": {
-            "$type": 482,
+            "$type": 481,
             "_arguments": {
               "$type": 413,
               "_delim_tokens": []
@@ -106449,7 +106449,7 @@
       "_qualifier": {
         "$type": 237,
         "_type": {
-          "$type": 482,
+          "$type": 481,
           "_arguments": {
             "$type": 413,
             "_delim_tokens": []
@@ -106482,7 +106482,7 @@
     "input": {
       "$type": 237,
       "_type": {
-        "$type": 482,
+        "$type": 481,
         "_arguments": {
           "$type": 413,
           "_delim_tokens": []
@@ -106512,7 +106512,7 @@
     "expectedOutput": "Token![]",
     "grammar": "rust",
     "input": {
-      "$type": 482,
+      "$type": 481,
       "_arguments": {
         "$type": 413,
         "_delim_tokens": []
@@ -107640,7 +107640,7 @@
                           "$type": 302,
                           "_parameters": [
                             {
-                              "$type": 477,
+                              "$type": 476,
                               "_content": {
                                 "$type": 316,
                                 "_elements": {
@@ -107763,7 +107763,7 @@
                           "$type": 302,
                           "_parameters": [
                             {
-                              "$type": 477,
+                              "$type": 476,
                               "_content": {
                                 "$type": 322,
                                 "_pattern": {
@@ -107916,7 +107916,7 @@
                       "$type": 302,
                       "_parameters": [
                         {
-                          "$type": 477,
+                          "$type": 476,
                           "_content": {
                             "$type": 316,
                             "_elements": {
@@ -108057,7 +108057,7 @@
                       "$type": 302,
                       "_parameters": [
                         {
-                          "$type": 477,
+                          "$type": 476,
                           "_content": {
                             "$type": 322,
                             "_pattern": {
@@ -108272,7 +108272,7 @@
                     "$type": 302,
                     "_parameters": [
                       {
-                        "$type": 477,
+                        "$type": 476,
                         "_content": {
                           "$type": 316,
                           "_elements": {
@@ -108410,7 +108410,7 @@
                     "$type": 302,
                     "_parameters": [
                       {
-                        "$type": 477,
+                        "$type": 476,
                         "_content": {
                           "$type": 322,
                           "_pattern": {
@@ -108616,7 +108616,7 @@
                   "$type": 302,
                   "_parameters": [
                     {
-                      "$type": 477,
+                      "$type": 476,
                       "_content": {
                         "$type": 316,
                         "_elements": {
@@ -108800,7 +108800,7 @@
                   "$type": 302,
                   "_parameters": [
                     {
-                      "$type": 477,
+                      "$type": 476,
                       "_content": {
                         "$type": 322,
                         "_pattern": {
@@ -109126,7 +109126,7 @@
                 "$type": 302,
                 "_parameters": [
                   {
-                    "$type": 477,
+                    "$type": 476,
                     "_content": {
                       "$type": 316,
                       "_elements": {
@@ -109282,7 +109282,7 @@
                 "$type": 302,
                 "_parameters": [
                   {
-                    "$type": 477,
+                    "$type": 476,
                     "_content": {
                       "$type": 322,
                       "_pattern": {
@@ -109486,7 +109486,7 @@
               "$type": 302,
               "_parameters": [
                 {
-                  "$type": 477,
+                  "$type": 476,
                   "_content": {
                     "$type": 316,
                     "_elements": {
@@ -109636,7 +109636,7 @@
               "$type": 302,
               "_parameters": [
                 {
-                  "$type": 477,
+                  "$type": 476,
                   "_content": {
                     "$type": 322,
                     "_pattern": {
@@ -109826,7 +109826,7 @@
           "$type": 302,
           "_parameters": [
             {
-              "$type": 477,
+              "$type": 476,
               "_content": {
                 "$type": 316,
                 "_elements": {
@@ -109964,7 +109964,7 @@
           "$type": 302,
           "_parameters": [
             {
-              "$type": 477,
+              "$type": 476,
               "_content": {
                 "$type": 322,
                 "_pattern": {
@@ -110131,7 +110131,7 @@
         "$type": 302,
         "_parameters": [
           {
-            "$type": 477,
+            "$type": 476,
             "_content": {
               "$type": 316,
               "_elements": {
@@ -110239,7 +110239,7 @@
         "$type": 302,
         "_parameters": [
           {
-            "$type": 477,
+            "$type": 476,
             "_content": {
               "$type": 322,
               "_pattern": {
@@ -110274,7 +110274,7 @@
       "$type": 302,
       "_parameters": [
         {
-          "$type": 477,
+          "$type": 476,
           "_content": {
             "$type": 316,
             "_elements": {
@@ -110317,7 +110317,7 @@
       "$type": 302,
       "_parameters": [
         {
-          "$type": 477,
+          "$type": 476,
           "_content": {
             "$type": 322,
             "_pattern": {
@@ -110369,7 +110369,7 @@
     "expectedOutput": "(b, c)",
     "grammar": "rust",
     "input": {
-      "$type": 477,
+      "$type": 476,
       "_content": {
         "$type": 316,
         "_elements": {
@@ -110407,7 +110407,7 @@
     "expectedOutput": "mut e",
     "grammar": "rust",
     "input": {
-      "$type": 477,
+      "$type": 476,
       "_content": {
         "$type": 322,
         "_pattern": {
@@ -139439,7 +139439,7 @@
                 "$type": 302,
                 "_parameters": [
                   {
-                    "$type": 477,
+                    "$type": 476,
                     "_content": {
                       "$type": 316,
                       "_elements": {
@@ -139615,7 +139615,7 @@
               "_pattern": {
                 "$type": 387,
                 "_left": {
-                  "$type": 481,
+                  "$type": 480,
                   "_arguments": {
                     "$type": 412,
                     "_delim_tokens": []
@@ -139626,7 +139626,7 @@
                   }
                 },
                 "_right": {
-                  "$type": 481,
+                  "$type": 480,
                   "_arguments": {
                     "$type": 412,
                     "_delim_tokens": []
@@ -140085,7 +140085,7 @@
             "$type": 302,
             "_parameters": [
               {
-                "$type": 477,
+                "$type": 476,
                 "_content": {
                   "$type": 316,
                   "_elements": {
@@ -140166,7 +140166,7 @@
           "_pattern": {
             "$type": 387,
             "_left": {
-              "$type": 481,
+              "$type": 480,
               "_arguments": {
                 "$type": 412,
                 "_delim_tokens": []
@@ -140177,7 +140177,7 @@
               }
             },
             "_right": {
-              "$type": 481,
+              "$type": 480,
               "_arguments": {
                 "$type": 412,
                 "_delim_tokens": []
@@ -140321,7 +140321,7 @@
         "_pattern": {
           "$type": 387,
           "_left": {
-            "$type": 481,
+            "$type": 480,
             "_arguments": {
               "$type": 412,
               "_delim_tokens": []
@@ -140332,7 +140332,7 @@
             }
           },
           "_right": {
-            "$type": 481,
+            "$type": 480,
             "_arguments": {
               "$type": 412,
               "_delim_tokens": []
@@ -140497,7 +140497,7 @@
       "_pattern": {
         "$type": 387,
         "_left": {
-          "$type": 481,
+          "$type": 480,
           "_arguments": {
             "$type": 412,
             "_delim_tokens": []
@@ -140508,7 +140508,7 @@
           }
         },
         "_right": {
-          "$type": 481,
+          "$type": 480,
           "_arguments": {
             "$type": 412,
             "_delim_tokens": []
@@ -141044,7 +141044,7 @@
     "input": {
       "$type": 387,
       "_left": {
-        "$type": 481,
+        "$type": 480,
         "_arguments": {
           "$type": 412,
           "_delim_tokens": []
@@ -141055,7 +141055,7 @@
         }
       },
       "_right": {
-        "$type": 481,
+        "$type": 480,
         "_arguments": {
           "$type": 412,
           "_delim_tokens": []
@@ -142018,7 +142018,7 @@
           "$type": 302,
           "_parameters": [
             {
-              "$type": 477,
+              "$type": 476,
               "_content": {
                 "$type": 316,
                 "_elements": {
@@ -143280,7 +143280,7 @@
         "$type": 302,
         "_parameters": [
           {
-            "$type": 477,
+            "$type": 476,
             "_content": {
               "$type": 316,
               "_elements": {
@@ -143354,7 +143354,7 @@
       "$type": 302,
       "_parameters": [
         {
-          "$type": 477,
+          "$type": 476,
           "_content": {
             "$type": 316,
             "_elements": {
@@ -143423,7 +143423,7 @@
     "expectedOutput": "(Ok(x) | Err(x))",
     "grammar": "rust",
     "input": {
-      "$type": 477,
+      "$type": 476,
       "_content": {
         "$type": 316,
         "_elements": {
@@ -144259,7 +144259,7 @@
     "expectedOutput": "x!()",
     "grammar": "rust",
     "input": {
-      "$type": 481,
+      "$type": 480,
       "_arguments": {
         "$type": 412,
         "_delim_tokens": []
@@ -144288,7 +144288,7 @@
     "expectedOutput": "y!()",
     "grammar": "rust",
     "input": {
-      "$type": 481,
+      "$type": 480,
       "_arguments": {
         "$type": 412,
         "_delim_tokens": []
@@ -144561,7 +144561,7 @@
                           "_match": {
                             "$type": 296,
                             "_pattern": {
-                              "$type": 478,
+                              "$type": 477,
                               "_body": {
                                 "$type": 313,
                                 "_statements": [],
@@ -144878,7 +144878,7 @@
                       "_match": {
                         "$type": 296,
                         "_pattern": {
-                          "$type": 478,
+                          "$type": 477,
                           "_body": {
                             "$type": 313,
                             "_statements": [],
@@ -145449,7 +145449,7 @@
                     "_match": {
                       "$type": 296,
                       "_pattern": {
-                        "$type": 478,
+                        "$type": 477,
                         "_body": {
                           "$type": 313,
                           "_statements": [],
@@ -146223,7 +146223,7 @@
                 "_match": {
                   "$type": 296,
                   "_pattern": {
-                    "$type": 478,
+                    "$type": 477,
                     "_body": {
                       "$type": 313,
                       "_statements": [],
@@ -146428,7 +146428,7 @@
               "_match": {
                 "$type": 296,
                 "_pattern": {
-                  "$type": 478,
+                  "$type": 477,
                   "_body": {
                     "$type": 313,
                     "_statements": [],
@@ -146623,7 +146623,7 @@
             "_match": {
               "$type": 296,
               "_pattern": {
-                "$type": 478,
+                "$type": 477,
                 "_body": {
                   "$type": 313,
                   "_statements": [],
@@ -146808,7 +146808,7 @@
           "_match": {
             "$type": 296,
             "_pattern": {
-              "$type": 478,
+              "$type": 477,
               "_body": {
                 "$type": 313,
                 "_statements": [],
@@ -146971,7 +146971,7 @@
       "_match": {
         "$type": 296,
         "_pattern": {
-          "$type": 478,
+          "$type": 477,
           "_body": {
             "$type": 313,
             "_statements": [],
@@ -147078,7 +147078,7 @@
     "input": {
       "$type": 296,
       "_pattern": {
-        "$type": 478,
+        "$type": 477,
         "_body": {
           "$type": 313,
           "_statements": [],
@@ -147519,7 +147519,7 @@
     "expectedOutput": "const {\n    3.pow(3)\n}",
     "grammar": "rust",
     "input": {
-      "$type": 478,
+      "$type": 477,
       "_body": {
         "$type": 313,
         "_statements": [],

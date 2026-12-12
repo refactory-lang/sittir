@@ -12874,7 +12874,7 @@ export function buildClosureParameters(
 		[
 			[
 				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 478, 481, 434, 421, 422, 420, 387, 388
+				317, 325, 326, 321, 322, 477, 480, 434, 421, 422, 420, 387, 388
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -12900,7 +12900,7 @@ function buildClosureParameters$patch(
 		[
 			[
 				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 478, 481, 434, 421, 422, 420, 387, 388
+				317, 325, 326, 321, 322, 477, 480, 434, 421, 422, 420, 387, 388
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -13940,11 +13940,11 @@ export function buildTuplePattern(): T.EmptyTuplePattern;
 export function buildTuplePattern<V extends Admit<T.TuplePatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTuplePattern>;
-export function buildTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>>(
+export function buildTuplePattern<A extends NonEmptyArray<Admit<T.Pattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTuplePattern>;
-export function buildTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>>(
+export function buildTuplePattern<A extends NonEmptyArray<Admit<T.Pattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTuplePattern>;
 export function buildTuplePattern(...args: unknown[]) {
@@ -17444,15 +17444,15 @@ function withFieldInitializerListElements(node: object, setter: string, args: re
 	throw new Error(`field_initializer_list_elements has no $with.${setter}`);
 }
 
-export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>>(
+export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTuplePatternElements>;
-export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>>(
+export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTuplePatternElements>;
 export function buildTuplePatternElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern | T.ClosureExpression>)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -17461,13 +17461,11 @@ export function buildTuplePatternElements(
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.Pattern | T.ClosureExpression>
-	>;
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern>>;
 	return _buildTuplePatternElements(elements, options);
 }
 function _buildTuplePatternElements(
-	elements: NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>,
+	elements: NonEmptyArray<Admit<T.Pattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
@@ -17488,7 +17486,7 @@ function _buildTuplePatternElements(
 
 function _buildTuplePatternElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>,
+	elements: NonEmptyArray<Admit<T.Pattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
@@ -17509,7 +17507,7 @@ function _buildTuplePatternElements$patch(
 function _buildTuplePatternElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>]
+		| ['items', NonEmptyArray<Admit<T.Pattern>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.TuplePatternElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -17522,11 +17520,10 @@ function _buildTuplePatternElements$set(
 					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
 				);
 			case 'delimiter':
-				return _buildTuplePatternElements$patch(
-					source,
-					inputs.elements as NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
-				);
+				return _buildTuplePatternElements$patch(source, inputs.elements as NonEmptyArray<Admit<T.Pattern>>, {
+					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
+					...input
+				});
 		}
 	}
 	switch (slot) {
@@ -17561,7 +17558,7 @@ function withTuplePatternElements(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
 				rebuilt(node, handle, () => _buildTuplePatternElements$set(node, 'items', vs))
 			);
 		case 'delimiter':
@@ -30608,12 +30605,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		441: withAttributedParameterReceiver,
 		442: withParametersElementsReceiver,
 		443: withParametersElementsReceiverGroup,
-		477: withClosureParameter,
-		478: withConstPattern,
-		481: withMacroPattern,
-		482: withMacroType,
-		483: withMethodDeclaration,
-		485: withSignatureMethodDeclaration
+		476: withClosureParameter,
+		477: withConstPattern,
+		480: withMacroPattern,
+		481: withMacroType,
+		482: withMethodDeclaration,
+		484: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		127: 4,
@@ -30846,12 +30843,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		441: 4,
 		442: 4,
 		443: 3,
+		476: 3,
 		477: 3,
-		478: 3,
+		480: 4,
 		481: 4,
-		482: 4,
-		483: 10,
-		485: 9
+		482: 10,
+		484: 9
 	}),
 	cells: Object.freeze({
 		127: 2,
@@ -31084,12 +31081,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		441: 2,
 		442: 2,
 		443: 2,
+		476: 2,
 		477: 2,
-		478: 2,
+		480: 2,
 		481: 2,
 		482: 2,
-		483: 2,
-		485: 2
+		484: 2
 	}),
 	places: Object.freeze({
 		127: [[2, 2, 2, 4, 0, '_content']],
@@ -31831,17 +31828,17 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_parameters_elements_receiver_group']
 		],
 		443: [[2, 2, 1, 1, 0, '_elements']],
-		477: [[2, 2, 1, 3, 0, '_content']],
-		478: [[2, 2, 1, 1, 0, '_body']],
+		476: [[2, 2, 1, 3, 0, '_content']],
+		477: [[2, 2, 1, 1, 0, '_body']],
+		480: [
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
 		481: [
 			[2, 2, 1, 1, 0, '_function'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
 		482: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
-		483: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_function_modifiers'],
 			[4, 4, 1, 1, 0, '_name'],
@@ -31851,7 +31848,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, 8, 1, 1, 0, '_where_clause'],
 			[9, 9, 1, 1, 0, '_body']
 		],
-		485: [
+		484: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_function_modifiers'],
 			[4, 4, 1, 1, 0, '_name'],

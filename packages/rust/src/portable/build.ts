@@ -228,7 +228,7 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -264,7 +264,7 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -325,7 +325,7 @@ const clause_import_alias$228_name = (value: clause_import_alias$228_name$Item) 
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -337,14 +337,14 @@ const clause_import_alias$228_name = (value: clause_import_alias$228_name$Item) 
 		return unnumbered('clause.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 263, 484])) return value;
+		if (seated(value, [1, 129, 130, 263, 483])) return value;
 		return unseated('clause.import.alias.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case undefined:
 		case 'qualified':
@@ -405,7 +405,7 @@ const clause_import_list$227_items$item = (value: clause_import_list$227_items$i
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -417,7 +417,7 @@ const clause_import_list$227_items$item = (value: clause_import_list$227_items$i
 		return unnumbered('clause.import.list.items', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 226, 227, 228, 229, 263, 484])) return value;
+		if (seated(value, [1, 129, 130, 226, 227, 228, 229, 263, 483])) return value;
 		return unseated('clause.import.list.items', value);
 	}
 	switch (value.$path) {
@@ -436,7 +436,7 @@ const clause_import_list$227_items$item = (value: clause_import_list$227_items$i
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -477,7 +477,7 @@ const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -489,14 +489,14 @@ const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226
 		return unnumbered('clause.import.list.scoped.path', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 263, 484])) return value;
+		if (seated(value, [1, 129, 130, 263, 483])) return value;
 		return unseated('clause.import.list.scoped.path', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case undefined:
 		case 'qualified':
@@ -639,8 +639,8 @@ const clause_let$288_pattern = (value: clause_let$288_pattern$Item) => {
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -725,7 +725,7 @@ const clause_let$288_pattern = (value: clause_let$288_pattern$Item) => {
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -741,7 +741,7 @@ const clause_let$288_pattern = (value: clause_let$288_pattern$Item) => {
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -2844,7 +2844,7 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 217, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -2886,7 +2886,7 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -3197,7 +3197,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -3233,7 +3233,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -6134,7 +6134,7 @@ const declaration_parameter_receiver$440_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -6170,7 +6170,7 @@ const declaration_parameter_receiver$440_type = (value: declaration_parameter_re
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -6315,7 +6315,7 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 315, 316, 317, 318, 319, 321, 322,
-					323, 324, 325, 326, 329, 330, 331, 332, 333, 334, 336, 360, 368, 420, 421, 422, 434, 478, 481
+					323, 324, 325, 326, 329, 330, 331, 332, 333, 334, 336, 360, 368, 420, 421, 422, 434, 477, 480
 				]
 			)
 		)
@@ -6400,7 +6400,7 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -6416,7 +6416,7 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -6578,7 +6578,7 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 217, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -6620,7 +6620,7 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -6762,7 +6762,7 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -6798,7 +6798,7 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -6971,7 +6971,7 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 217, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					246, 248, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -7013,7 +7013,7 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -7358,7 +7358,7 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -7394,7 +7394,7 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -7753,7 +7753,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -7789,7 +7789,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -8564,8 +8564,8 @@ const declaration_variable$223_name = (value: declaration_variable$223_name$Item
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -8650,7 +8650,7 @@ const declaration_variable$223_name = (value: declaration_variable$223_name$Item
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -8666,7 +8666,7 @@ const declaration_variable$223_name = (value: declaration_variable$223_name$Item
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -8826,7 +8826,7 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -8862,7 +8862,7 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -20402,7 +20402,7 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -20438,7 +20438,7 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -57369,7 +57369,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -57405,7 +57405,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -60012,7 +60012,7 @@ const expression_lambda$370_parameters = (value: expression_lambda$370_parameter
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [233, 477])) return b.closureParameters(value);
+		if (seated(value, [233, 476])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -60047,7 +60047,7 @@ const expression_lambda$370_parameters$item = (value: expression_lambda$370_para
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [233, 477])) return value;
+		if (seated(value, [233, 476])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -60192,7 +60192,7 @@ const expression_lambda$370_returnType = (value: expression_lambda$370_returnTyp
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -60228,7 +60228,7 @@ const expression_lambda$370_returnType = (value: expression_lambda$370_returnTyp
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -62673,7 +62673,7 @@ const expression_lambda$371_parameters = (value: expression_lambda$371_parameter
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [233, 477])) return b.closureParameters(value);
+		if (seated(value, [233, 476])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -62708,7 +62708,7 @@ const expression_lambda$371_parameters$item = (value: expression_lambda$371_para
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [233, 477])) return value;
+		if (seated(value, [233, 476])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -78733,7 +78733,7 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qual
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -78745,14 +78745,14 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 237, 247, 263, 484])) return value;
+		if (seated(value, [1, 129, 130, 237, 247, 263, 483])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -78815,7 +78815,7 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qual
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -78827,14 +78827,14 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 247, 263, 484])) return value;
+		if (seated(value, [1, 129, 130, 247, 263, 483])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -78897,7 +78897,7 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qual
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -78909,14 +78909,14 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 237, 246, 247, 263, 484])) return value;
+		if (seated(value, [1, 129, 130, 237, 246, 247, 263, 483])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -79474,7 +79474,7 @@ const pattern_as$325_pattern = (value: pattern_as$325_pattern$Item) => {
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 315, 316, 317, 318, 319, 321, 322,
-					323, 324, 325, 326, 329, 330, 331, 332, 333, 334, 336, 360, 368, 420, 421, 422, 434, 478, 481
+					323, 324, 325, 326, 329, 330, 331, 332, 333, 334, 336, 360, 368, 420, 421, 422, 434, 477, 480
 				]
 			)
 		)
@@ -79559,7 +79559,7 @@ const pattern_as$325_pattern = (value: pattern_as$325_pattern$Item) => {
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -79575,7 +79575,7 @@ const pattern_as$325_pattern = (value: pattern_as$325_pattern$Item) => {
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -79604,7 +79604,7 @@ const pattern_as$325_pattern = (value: pattern_as$325_pattern$Item) => {
 			return unbuilt('pattern.as.pattern', value);
 	}
 };
-type pattern_const$478_statements$Item =
+type pattern_const$477_statements$Item =
 	| '()'
 	| ';'
 	| 'false'
@@ -80137,7 +80137,7 @@ type pattern_const$478_statements$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const pattern_const$478_statements = (value: pattern_const$478_statements$Item) => {
+const pattern_const$477_statements = (value: pattern_const$477_statements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -80797,7 +80797,7 @@ const pattern_const$478_statements = (value: pattern_const$478_statements$Item) 
 			return unbuilt('pattern.const.statements', value);
 	}
 };
-type pattern_const$478_trailingExpression$Item =
+type pattern_const$477_trailingExpression$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -81056,7 +81056,7 @@ type pattern_const$478_trailingExpression$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const pattern_const$478_trailingExpression = (value: pattern_const$478_trailingExpression$Item) => {
+const pattern_const$477_trailingExpression = (value: pattern_const$477_trailingExpression$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -81543,8 +81543,8 @@ const pattern_expression_call_construct$318_arguments$item = (
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -81629,7 +81629,7 @@ const pattern_expression_call_construct$318_arguments$item = (
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -81645,7 +81645,7 @@ const pattern_expression_call_construct$318_arguments$item = (
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -81960,8 +81960,8 @@ const pattern_list$317_elements$item = (value: pattern_list$317_elements$item$It
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -82046,7 +82046,7 @@ const pattern_list$317_elements$item = (value: pattern_list$317_elements$item$It
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -82062,7 +82062,7 @@ const pattern_list$317_elements$item = (value: pattern_list$317_elements$item$It
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -82095,7 +82095,7 @@ const pattern_list$317_elements$item = (value: pattern_list$317_elements$item$It
 			return unbuilt('pattern.list.elements', value);
 	}
 };
-type pattern_macro$481_arguments$Item =
+type pattern_macro$480_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
@@ -82105,7 +82105,7 @@ type pattern_macro$481_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
-const pattern_macro$481_arguments = (value: pattern_macro$481_arguments$Item) => {
+const pattern_macro$480_arguments = (value: pattern_macro$480_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('pattern.macro.arguments', value);
 	}
@@ -82130,14 +82130,14 @@ const pattern_macro$481_arguments = (value: pattern_macro$481_arguments$Item) =>
 			return unbuilt('pattern.macro.arguments', value);
 	}
 };
-type pattern_macro$481_function$Item =
+type pattern_macro$480_function$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['pattern.macro']['function']['identifier.qualified'];
-const pattern_macro$481_function = (value: pattern_macro$481_function$Item) => {
+const pattern_macro$480_function = (value: pattern_macro$480_function$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -82323,8 +82323,8 @@ const pattern_or$387_left = (value: pattern_or$387_left$Item) => {
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -82409,7 +82409,7 @@ const pattern_or$387_left = (value: pattern_or$387_left$Item) => {
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -82425,7 +82425,7 @@ const pattern_or$387_left = (value: pattern_or$387_left$Item) => {
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -82591,8 +82591,8 @@ const pattern_or$387_right = (value: pattern_or$387_right$Item) => {
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -82677,7 +82677,7 @@ const pattern_or$387_right = (value: pattern_or$387_right$Item) => {
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -82693,7 +82693,7 @@ const pattern_or$387_right = (value: pattern_or$387_right$Item) => {
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -82859,8 +82859,8 @@ const pattern_or$388_right = (value: pattern_or$388_right$Item) => {
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -82945,7 +82945,7 @@ const pattern_or$388_right = (value: pattern_or$388_right$Item) => {
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -82961,7 +82961,7 @@ const pattern_or$388_right = (value: pattern_or$388_right$Item) => {
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -83062,7 +83062,7 @@ const pattern_range$422_start = (value: pattern_range$422_start$Item) => {
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -83086,7 +83086,7 @@ const pattern_range$422_start = (value: pattern_range$422_start$Item) => {
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -83097,7 +83097,7 @@ const pattern_range$422_start = (value: pattern_range$422_start$Item) => {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -83241,7 +83241,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -83265,7 +83265,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -83276,7 +83276,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -83420,7 +83420,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -83444,7 +83444,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -83455,7 +83455,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -83599,7 +83599,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -83623,7 +83623,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -83634,7 +83634,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -83778,7 +83778,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -83802,7 +83802,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -83813,7 +83813,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -83957,7 +83957,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -83981,7 +83981,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -83992,7 +83992,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -84136,7 +84136,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -84160,7 +84160,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -84171,7 +84171,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -84315,7 +84315,7 @@ const pattern_range_inclusive$421_start = (value: pattern_range_inclusive$421_st
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -84339,7 +84339,7 @@ const pattern_range_inclusive$421_start = (value: pattern_range_inclusive$421_st
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -84350,7 +84350,7 @@ const pattern_range_inclusive$421_start = (value: pattern_range_inclusive$421_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -84494,7 +84494,7 @@ const pattern_range_inclusive_legacy$421_end = (value: pattern_range_inclusive_l
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -84518,7 +84518,7 @@ const pattern_range_inclusive_legacy$421_end = (value: pattern_range_inclusive_l
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -84529,7 +84529,7 @@ const pattern_range_inclusive_legacy$421_end = (value: pattern_range_inclusive_l
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -84673,7 +84673,7 @@ const pattern_range_inclusive_legacy$421_start = (value: pattern_range_inclusive
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -84697,7 +84697,7 @@ const pattern_range_inclusive_legacy$421_start = (value: pattern_range_inclusive
 				value,
 				[
 					1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332, 333,
-					334, 336, 368, 484
+					334, 336, 368, 483
 				]
 			)
 		)
@@ -84708,7 +84708,7 @@ const pattern_range_inclusive_legacy$421_start = (value: pattern_range_inclusive
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -84940,7 +84940,7 @@ const pattern_reference_value$326_pattern = (value: pattern_reference_value$326_
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 315, 316, 317, 318, 319, 321, 322,
-					324, 325, 326, 329, 330, 331, 332, 333, 334, 336, 368, 434, 478, 481
+					324, 325, 326, 329, 330, 331, 332, 333, 334, 336, 368, 434, 477, 480
 				]
 			)
 		)
@@ -85025,7 +85025,7 @@ const pattern_reference_value$326_pattern = (value: pattern_reference_value$326_
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -85041,7 +85041,7 @@ const pattern_reference_value$326_pattern = (value: pattern_reference_value$326_
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -85237,8 +85237,8 @@ const pattern_struct_field$416_pattern = (value: pattern_struct_field$416_patter
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -85323,7 +85323,7 @@ const pattern_struct_field$416_pattern = (value: pattern_struct_field$416_patter
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -85339,7 +85339,7 @@ const pattern_struct_field$416_pattern = (value: pattern_struct_field$416_patter
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -85385,9 +85385,6 @@ type pattern_tuple$316_elements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<RustMap, 'expression.lambda'>
-	| TailInput<RustMap, 'expression.lambda', 'lambda'>
-	| RustMap['nodes']['expression.lambda']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
@@ -85507,9 +85504,9 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 			seated(
 				value,
 				[
-					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 301, 314, 315, 316, 317, 318, 319,
-					321, 322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 370, 371, 387, 388, 420, 421,
-					422, 434, 478, 481
+					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -85517,32 +85514,6 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 		return unseated('pattern.tuple.elements', value);
 	}
 	switch (value.$path) {
-		case 'lambda':
-		case 'expression.lambda':
-			if (
-				(listed(value.parameters)
-					? value.parameters.every(
-							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-						)
-					: typeof value.parameters !== 'string' ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
-				(typeof value.body !== 'string' ||
-					['()', '_', 'self'].includes(value.body) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
-				(value.statements ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						['()', ';', 'self'].includes(item) ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-				) &&
-				(typeof value.trailingExpression !== 'string' ||
-					['()', 'self'].includes(value.trailingExpression) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
-				value.parameters !== undefined &&
-				value.returnType === undefined
-			)
-				return expression_lambda$371(value);
-			return expression_lambda$370(value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'qualified':
@@ -85620,7 +85591,7 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -85636,7 +85607,7 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -99638,7 +99609,7 @@ const statement_import$224_argument = (value: statement_import$224_argument$Item
 			case 'crate':
 				return 130;
 			case 'self':
-				return 484;
+				return 483;
 			case 'super':
 				return 129;
 			default:
@@ -99650,7 +99621,7 @@ const statement_import$224_argument = (value: statement_import$224_argument$Item
 		return unnumbered('statement.import.argument', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 226, 227, 228, 229, 263, 484])) return value;
+		if (seated(value, [1, 129, 130, 226, 227, 228, 229, 263, 483])) return value;
 		return unseated('statement.import.argument', value);
 	}
 	switch (value.$path) {
@@ -99669,7 +99640,7 @@ const statement_import$224_argument = (value: statement_import$224_argument$Item
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$484(value);
+			if (value.$value === 'self') return identifier$483(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -103495,8 +103466,8 @@ const statement_loop_for_each$299_target = (value: statement_loop_for_each$299_t
 				value,
 				[
 					1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 314, 315, 316, 317, 318, 319, 321,
-					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 478,
-					481
+					322, 323, 324, 325, 326, 327, 329, 330, 331, 332, 333, 334, 336, 360, 368, 387, 388, 420, 421, 422, 434, 477,
+					480
 				]
 			)
 		)
@@ -103581,7 +103552,7 @@ const statement_loop_for_each$299_target = (value: statement_loop_for_each$299_t
 			return pattern_as$325(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$478(value);
+			return pattern_const$477(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -103597,7 +103568,7 @@ const statement_loop_for_each$299_target = (value: statement_loop_for_each$299_t
 			return pattern_list$317(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$481(value);
+			return pattern_macro$480(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$322(value);
@@ -107422,7 +107393,7 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -107458,7 +107429,7 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -108217,7 +108188,7 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 239, 240, 242, 243, 244, 246,
-					248, 249, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					248, 249, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -108259,7 +108230,7 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -108407,7 +108378,7 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 239, 240, 242, 243, 244, 246,
-					248, 249, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					248, 249, 252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -108449,7 +108420,7 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -108609,7 +108580,7 @@ const type_generic_turbofish$247_typeArguments$item = (value: type_generic_turbo
 	}
 	return unbuilt('type.generic.turbofish.typeArguments', value);
 };
-type type_macro$482_arguments$Item =
+type type_macro$481_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
@@ -108619,7 +108590,7 @@ type type_macro$482_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
-const type_macro$482_arguments = (value: type_macro$482_arguments$Item) => {
+const type_macro$481_arguments = (value: type_macro$481_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('type.macro.arguments', value);
 	}
@@ -108644,14 +108615,14 @@ const type_macro$482_arguments = (value: type_macro$482_arguments$Item) => {
 			return unbuilt('type.macro.arguments', value);
 	}
 };
-type type_macro$482_function$Item =
+type type_macro$481_function$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['type.macro']['function']['identifier.qualified'];
-const type_macro$482_function = (value: type_macro$482_function$Item) => {
+const type_macro$481_function = (value: type_macro$481_function$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -108801,7 +108772,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -108837,7 +108808,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -108979,7 +108950,7 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -109015,7 +108986,7 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -109173,7 +109144,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -109209,7 +109180,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -109351,7 +109322,7 @@ const type_tuple$243_elements$item = (value: type_tuple$243_elements$item$Item) 
 				value,
 				[
 					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 218, 236, 240, 242, 243, 244, 246, 248,
-					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 482
+					252, 253, 254, 255, 256, 265, 341, 383, 384, 389, 390, 481
 				]
 			)
 		)
@@ -109387,7 +109358,7 @@ const type_tuple$243_elements$item = (value: type_tuple$243_elements$item$Item) 
 			return type_generic$246(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$482(value);
+			return type_macro$481(value);
 		case 'pointer':
 		case 'type.pointer':
 			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$390(value);
@@ -110924,10 +110895,10 @@ const identifier$130 = (input: PathInput<RustMap, 'identifier'>) => {
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 130;
 };
-const identifier$484 = (input: PathInput<RustMap, 'identifier'>) => {
+const identifier$483 = (input: PathInput<RustMap, 'identifier'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 484;
+	return 483;
 };
 const identifier_label$303 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
@@ -111219,16 +111190,16 @@ const pattern_as$325 = (input: PathInput<RustMap, 'pattern.as', 'as'>): ReturnTy
 	if (unroutedSlot !== undefined) return unrouted('pattern.as', unroutedSlot);
 	return b.capturedPattern({ name: pattern_as$325_name(input.name), pattern: pattern_as$325_pattern(input.pattern) });
 };
-const pattern_const$478 = (input: PathInput<RustMap, 'pattern.const', 'const'>): ReturnType<typeof b.constPattern> => {
+const pattern_const$477 = (input: PathInput<RustMap, 'pattern.const', 'const'>): ReturnType<typeof b.constPattern> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.const', unroutedSlot);
 	return b.constPattern(
 		b.block({
-			statements: (input.statements ?? []).map(pattern_const$478_statements),
+			statements: (input.statements ?? []).map(pattern_const$477_statements),
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
-					: pattern_const$478_trailingExpression(input.trailingExpression)
+					: pattern_const$477_trailingExpression(input.trailingExpression)
 		})
 	);
 };
@@ -111302,12 +111273,12 @@ const pattern_list$317 = (input: PathInput<RustMap, 'pattern.list', 'list'>): Re
 			: b.patterns(pattern_list$317_elements$item(elements$first), ...elements$rest.map(pattern_list$317_elements$item))
 	);
 };
-const pattern_macro$481 = (input: PathInput<RustMap, 'pattern.macro', 'macro'>): ReturnType<typeof b.macroPattern> => {
+const pattern_macro$480 = (input: PathInput<RustMap, 'pattern.macro', 'macro'>): ReturnType<typeof b.macroPattern> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.macro', unroutedSlot);
 	return b.macroPattern({
-		function: pattern_macro$481_function(input.function),
-		arguments: pattern_macro$481_arguments(input.arguments)
+		function: pattern_macro$480_function(input.function),
+		arguments: pattern_macro$480_arguments(input.arguments)
 	});
 };
 const pattern_mutable$322 = (
@@ -111747,12 +111718,12 @@ const type_generic_turbofish$247 = (
 		)
 	});
 };
-const type_macro$482 = (input: PathInput<RustMap, 'type.macro', 'macro'>): ReturnType<typeof b.macroType> => {
+const type_macro$481 = (input: PathInput<RustMap, 'type.macro', 'macro'>): ReturnType<typeof b.macroType> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
 	if (unroutedSlot !== undefined) return unrouted('type.macro', unroutedSlot);
 	return b.macroType({
-		function: type_macro$482_function(input.function),
-		arguments: type_macro$482_arguments(input.arguments)
+		function: type_macro$481_function(input.function),
+		arguments: type_macro$481_arguments(input.arguments)
 	});
 };
 const type_pointer$389 = (
@@ -113097,7 +113068,7 @@ const pattern_as = (input: PathInput<RustMap, 'pattern.as'>) => {
 	return pattern_as$325(input);
 };
 const pattern_const = (input: PathInput<RustMap, 'pattern.const'>) => {
-	return pattern_const$478(input);
+	return pattern_const$477(input);
 };
 const pattern_expression_call_construct = (input: PathInput<RustMap, 'pattern.expression.call.construct'>) => {
 	if (input.fields !== undefined && input.type !== undefined && input.arguments === undefined)
@@ -113116,7 +113087,7 @@ const pattern_list = (input: PathInput<RustMap, 'pattern.list'>) => {
 	return pattern_list$317(input);
 };
 const pattern_macro = (input: PathInput<RustMap, 'pattern.macro'>) => {
-	return pattern_macro$481(input);
+	return pattern_macro$480(input);
 };
 const pattern_mutable = (input: PathInput<RustMap, 'pattern.mutable'>) => {
 	return pattern_mutable$322(input);
@@ -113223,7 +113194,7 @@ const type_generic_turbofish = (input: PathInput<RustMap, 'type.generic.turbofis
 	return type_generic_turbofish$247(input);
 };
 const type_macro = (input: PathInput<RustMap, 'type.macro'>) => {
-	return type_macro$482(input);
+	return type_macro$481(input);
 };
 const type_pointer = (input: PathInput<RustMap, 'type.pointer'>) => {
 	if ((input.$flags ?? []).includes('writable') && input.type !== undefined) return type_pointer$390(input);

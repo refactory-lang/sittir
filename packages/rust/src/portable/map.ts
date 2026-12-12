@@ -34000,7 +34000,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'pattern.tuple': {
 			readonly elements:
-				| V.Read<RustMap, 'expression.lambda'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -34045,7 +34044,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.CharLiteralEscapedUnicodeBraced.Parsed
 				| T.CharLiteralEscapedUnicodeFixed.Parsed
 				| T.CharLiteralPlain.Parsed
-				| T.ClosureExpressionExpr.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -64199,7 +64197,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'pattern.tuple': {
 			readonly elements: {
-				readonly 'expression.lambda': 'lambda';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';

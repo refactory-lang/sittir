@@ -34,7 +34,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['X1', 'type T = m!();\n', 'type.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
 	['X2', 'fn f() {\n    let m!() = x;\n}\n', 'pattern.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
 	['X3', 'fn f() {\n    match x {\n        const {\n            N\n        } => {}\n    }\n}\n', 'pattern.const', { trailingExpression: 'N' }, []],
-	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.macro', function: 'm' }] }, []]
+	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.macro', function: 'm' }] }, []],
+	['Y2', 'fn f() {\n    let (| x | x, 1) = t;\n}\n', 'pattern.tuple', { elements: [expect.objectContaining({ $path: 'pattern.or' }), { $path: 'literal.number.integer', $value: 1 }] }, []]
 ];
 
 describe.each(Object.entries(engines))('rust reads take the compiler names, and build back, in %s storage', (_, engine) => {

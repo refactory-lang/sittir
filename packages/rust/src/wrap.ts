@@ -25445,7 +25445,7 @@ function viewFieldInitializerListElements(
 }
 
 function viewTuplePatternElements$items(this: RecordHandle) {
-	return viewSlots<T.Pattern | T.ClosureExpression>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Pattern>(this, 2, 1, 1, 3, 2);
 }
 function viewTuplePatternElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);

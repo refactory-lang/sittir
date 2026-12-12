@@ -137,6 +137,10 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
 ] as const;
 
+const TUPLE_PATTERN_ITEM_MISREAD = [
+	{ text: 'fn f() { let (|x| x, 1) = t; }\n', form: ['|', { symbol: 'identifier' }, '|', { symbol: 'identifier' }], kind: 'or_pattern', read: 'closure_expression' }
+] as const;
+
 const METAVARIABLE_OUTSIDE_MACRO =
 	"Rust reference Macros By Example: a metavariable `$name` is a token of a macro matcher or transcriber, which only a macro's token trees hold; no Type, Expression, Path, function name or GenericParam begins with `$` (rustc: expected type, expression or identifier, found `$`)";
 
@@ -742,6 +746,10 @@ export default grammar(enrich(base), wire({
 		captured_pattern: reauthored('accepts-invalid-syntax', CAPTURED_TOP_ALT_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_no_top_alt))),
 
 		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
+
+		tuple_pattern: reauthored('misreads-valid-syntax', TUPLE_PATTERN_ITEM_MISREAD, ($, original) =>
+			edit(original, { 'elements:/item:': narrow.except(match('closure_expression')) })
+		),
 
 		struct_pattern: reauthored('rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))
