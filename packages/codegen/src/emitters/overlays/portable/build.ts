@@ -559,7 +559,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const holes = new Map<string, readonly [holder: number, key: string]>();
 	const presenceDiagnostics = new Map<string, PickDiagnostic>();
 	const textChoices: Record<string, readonly string[]> = {};
-	const seatRecord = (seat: Seat, valued = false): PortableSeat => {
+	const outerKinded = (seat: Seat): readonly PortableContainer[] => {
+		const [outer, ...rest] = seat.within;
+		const [entered] = seat.entered;
+		const kind = outer === undefined || outer.through !== undefined || entered === undefined ? undefined : typeOf(entered);
+		return outer === undefined || kind === undefined ? seat.within : [{ ...outer, kind }, ...rest];
+	};
+	const seatRecord = (seat: Seat, valued = false, read = false): PortableSeat => {
 		if (counted(seat.slot)) return { at: [seat.holder.kindId!, seat.key], kinds: [], count: true };
 		if (hasOptionalElements(seat.slot)) holes.set(`${seat.holder.kindId!} ${seat.key}`, [seat.holder.kindId!, seat.key]);
 		if (presenceSlot(seat.slot)) presenceDiagnostics.set(`${seat.holder.kind} ${seat.slot.name}`, { code: 'portable-presence-unflagged', path: seat.holder.kind, kinds: [], holder: seat.holder.kind, slot: seat.slot.name });
@@ -577,7 +583,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		...(interior === undefined ? {} : { text: true as const }),
 		...(tokens === undefined ? {} : { tokens }),
 		...(guard === undefined ? {} : { pattern: { source: guard.source, flags: guard.flags } }),
-		...(seat.within.length === 0 ? {} : { within: seat.within }),
+		...(seat.within.length === 0 ? {} : { within: read ? outerKinded(seat) : seat.within }),
 		...(seat.many ? { many: true as const } : {}),
 		...(seat.final ? { final: true as const } : {}),
 		...(contents === undefined ? {} : { contents })
@@ -777,7 +783,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const reads = !narrowed ? readsOf(route, slot) : sortedIds(seats.flatMap((seat) => [...seat.kinds].flatMap((kind) => typeOf(kind) ?? [])));
 		const multiple = route.route === 'nested' ? route.multiple : isMultiple(slot) && !counted(slot);
 		const listed = route.list === undefined ? {} : { list: route.list };
-		const records = seats.map((seat) => seatRecord(seat, route.name === VALUE));
+		const records = seats.map((seat) => seatRecord(seat, route.name === VALUE, reads !== undefined));
 		return {
 			slot: {
 				name: route.name,
@@ -1134,12 +1140,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			if (built === undefined) return [];
 			const seats = built.seats.flatMap((seat) => pinnedSeat(path, seat, refined) ?? []);
 			if (seats.length === 0 && built.seats.length > 0) return (pinnedOut.add(path), []);
-			return [{ seats, slot: { ...built.slot, seats: seats.map((seat) => seatRecord(seat, route.name === VALUE)) }, name: route.name, site: { path }, ...(route.readOnly === true ? { readOnly: true as const } : {}) }];
+			return [{ seats, slot: { ...built.slot, seats: seats.map((seat) => seatRecord(seat, route.name === VALUE, built.slot.reads !== undefined)) }, name: route.name, site: { path }, ...(route.readOnly === true ? { readOnly: true as const } : {}) }];
 		});
 		const stepped = new Set(routedAll.flatMap(({ name, slot, seats }) => (seats.some((seat) => seat.within.length === 0) ? [`${name} ${landingOf(slot.steps, [])}`] : [])));
 		const routed = routedAll.flatMap((route) => {
 			const seats = route.seats.filter((seat) => seat.within.length === 0 || !stepped.has(`${route.name} ${landingOf(route.slot.steps, seat.within)}`));
-			return seats.length === 0 ? [] : [{ ...route, seats, slot: { ...route.slot, seats: seats.map((seat) => seatRecord(seat, route.name === VALUE)) } }];
+			return seats.length === 0 ? [] : [{ ...route, seats, slot: { ...route.slot, seats: seats.map((seat) => seatRecord(seat, route.name === VALUE, route.slot.reads !== undefined)) } }];
 		});
 		const twice = landsTwice(routed.map(({ slot }) => slot));
 		if (twice !== undefined) throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${entry.vocab}: ${kind}'s slot ${twice.route.name} lands on ${twice.landing} by two routes` });

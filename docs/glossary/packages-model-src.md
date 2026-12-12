@@ -609,6 +609,10 @@ The key list of a delimiter preference's written form: the opening slot, the tok
 
 A compile-time proof that the two value variants' key lists together hold every member of `ValueShape`: a member added to the shape and listed in neither fails to compile here.
 
+### `packages/model/src/portable-seats.ts::readsWhole`
+
+Whether a route that reads only the kinds `reads` lists keeps a seat's values whole. It does at a seat inside a container whose outer container the route reads, or whose outer container's kind isn't stamped (a hidden kind, or a container passed `through`), since the read can't tell that container apart. The read keeps a walked item when the route reads its own kind or the kind seated in it, and at a container seat the walked item is the outer container. Both builds ask it. The interpreter admits a value whose kind such a seat holds, and the generated build leaves such a seat whole and narrows every other seat to the kinds the route reads. Python's `statement.if` reads only `elif_clause` on one route of `alternative`, so that route's `else_clause` seats narrow away and a block given there is refused. Typescript's `clause.import.names` reads `named_imports`, its specifiers seat's outer container, so that seat stays whole.
+
 ### `packages/model/src/portable-seats.ts::setsOn`
 
 The flags a container sets on an element of `kind`: its `sets.flags`, unless its `sets.elements` names the kinds it sets them on and leaves `kind` out. The read lifts them onto the element it walks down to, and both builds place an element that states them in a seat whose containers set them: the interpreter through `seatSets`, the generated build through each seat's group of containers. The root takes its containers from `flagContainersOf`, which asks this same predicate.

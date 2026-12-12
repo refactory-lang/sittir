@@ -21,7 +21,7 @@ import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
 import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, reachApart, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
-import { flagContainersOf } from '@sittir/model/portable-seats';
+import { flagContainersOf, readsWhole } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -673,7 +673,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const { reads } = route;
 			if (reads === undefined) return true;
 			const kind = kindOf(item, route);
-			return kind !== undefined && (reads.includes(kind) || route.seats.some((seat) => seat.within !== undefined && seatHolds(seat, kind, table.folds)));
+			return kind !== undefined && (reads.includes(kind) || route.seats.some((seat) => readsWhole(seat, reads) && seatHolds(seat, kind, table.folds)));
 		};
 		const seats = (route: PortableSlotRoute, item: unknown): boolean => seatsIn(route.seats, item) && readKeeps(route, item);
 		const listFits = (route: PortableSlotRoute, value: readonly unknown[]): boolean =>

@@ -208,6 +208,7 @@ describe('the portable build table', () => {
 		const list = armsOf('python', 'clause.catch')[0]!.slots.flatMap((slot) => slot.seats.flatMap((seat) => seat.within ?? []));
 		expect(list).toContainEqual({
 			builder: 'exceptClause.exception.list',
+			kind: python.kinds.ExceptClauseExceptionList,
 			key: 'values',
 			mounted: { call: 'child', key: 'content', outer: { call: 'keyedArgs', key: 'exception', seats: 'spread' } }
 		});

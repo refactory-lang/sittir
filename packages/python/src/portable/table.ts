@@ -801,7 +801,8 @@ export const build: PortableBuildTable = {
 													key: 'exception',
 													seats: 'spread'
 												}
-											}
+											},
+											kind: 298
 										}
 									],
 									many: true
@@ -15843,7 +15844,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'casePattern',
-											key: 'content'
+											key: 'content',
+											kind: 188
 										}
 									]
 								},
@@ -15859,7 +15861,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'casePattern',
-											key: 'content'
+											key: 'content',
+											kind: 188
 										},
 										{
 											builder: 'simplePattern',
@@ -15907,7 +15910,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'casePattern',
-											key: 'content'
+											key: 'content',
+											kind: 188
 										}
 									]
 								}
@@ -17704,7 +17708,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										}
 									]
 								},
@@ -17714,7 +17719,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										},
 										{
 											builder: 'suiteBlock',
@@ -18298,7 +18304,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										}
 									]
 								},
@@ -18308,7 +18315,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										},
 										{
 											builder: 'suiteBlock',

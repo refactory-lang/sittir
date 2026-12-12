@@ -74,6 +74,7 @@ export interface PortableSlotStep {
  */
 export interface PortableContainer {
 	readonly builder?: string;
+	readonly kind?: number;
 	readonly key: string;
 	readonly optional?: true;
 	readonly mounted?: PortableMount;

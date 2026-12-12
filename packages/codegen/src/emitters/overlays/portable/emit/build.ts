@@ -14,7 +14,7 @@ import type {
 } from '../../../../../../types/src/portable-build.ts';
 import type { PinnedBuilders } from './engine.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
-import { flagContainersOf, setsOn } from '@sittir/model/portable-seats';
+import { flagContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../../../../bindings/portable-emit-input.ts';
 
 type B = PinnedBuilders;
@@ -350,7 +350,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const keptSeat =
 		(reads: readonly number[]) =>
 		(seat: PortableSeat): PortableSeat => {
-			if (seat.within !== undefined) return seat;
+			if (readsWhole(seat, reads)) return seat;
 			const { leaf, texts, pattern, text: _text, tokens, ...rest } = seat;
 			const leafKept = leaf !== undefined && texts !== undefined && texts.length > 0 && texts.every((kind) => reads.includes(kind));
 			const keptTokens = Object.entries(tokens ?? {}).filter(([, kind]) => reads.includes(kind));

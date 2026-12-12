@@ -598,6 +598,18 @@ describe("a route's generated build places only what its read keeps", () => {
 			expect(outcomeOf(() => engine.render(runtime.build(structure) as never).toString())).toHaveProperty('error');
 		}
 	);
+
+	it('python statement.if refuses a block in the else seat its read keeps only an elif from, as the interpreter does', async () => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const run = functionAt(generated, 'statement.if') as PathFunction;
+		const structure = (alternative: unknown) => ({ $path: 'statement.if', condition: 'a', statements: ['x'], alternative }) as unknown as PortableStructure;
+		const block = structure([{ $path: 'statement.block', statements: ['y'] }]);
+		expect(outcomeOf(() => engine.render(run(block) as never).toString())).toHaveProperty('error');
+		expect(outcomeOf(() => engine.render(runtime.build(block) as never).toString())).toHaveProperty('error');
+		expect(outcomeOf(() => engine.render(run(structure(['y'])) as never).toString())).toEqual({ text: 'if a:\n    x\nelse:\n    y\n' });
+	});
 });
 
 describe('rust value blocks hold statements and a tail value', () => {

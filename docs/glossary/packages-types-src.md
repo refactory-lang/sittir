@@ -1150,11 +1150,15 @@ The mount the step carries.
 
 ### `packages/types/src/portable-build.ts::PortableContainer`
 
-A container step: its builder, key, optionality and mount.
+A container step: its builder, its kind where a read tests it, its key, optionality and mount.
 
 ### `packages/types/src/portable-build.ts::PortableContainer::builder`
 
 The container's builder.
+
+### `packages/types/src/portable-build.ts::PortableContainer::kind`
+
+The container's kind, stamped only on the outer container of a seat on a route with `reads`, the one place a read tests it (`readsWhole`). The read keeps such a seat's values whole when the route reads this kind, and otherwise keeps only the values whose own kinds it reads. No other reader asks for a container's kind, so no other container carries it.
 
 ### `packages/types/src/portable-build.ts::PortableContainer::key`
 

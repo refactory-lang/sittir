@@ -25,3 +25,19 @@ describe("a route's build places only what its read keeps", () => {
 		expect(() => built(doc)).toThrow(new RegExp(`declaration\\.function's doc .*${what.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
 	});
 });
+
+describe("a container seat's build places only what its read keeps", () => {
+	const ifWith = (alternative: unknown) => ({ $path: 'file', statements: [{ $path: 'statement.if', condition: 'a', statements: ['x'], alternative }] });
+	const builtIf = (alternative: unknown): string => String(engine.render(runtime.build(ifWith(alternative) as never) as never));
+
+	it("builds the read's own else branch back", () => {
+		const source = 'if a:\n    x\nelse:\n    y\n';
+		const read = runtime.read(engine.parse(source) as never) as { statements: readonly { alternative: unknown }[] };
+		expect(read.statements[0]!.alternative).toEqual(['y']);
+		expect(builtIf(read.statements[0]!.alternative)).toBe(source);
+	});
+
+	it('refuses a block in the else seat its read keeps only an elif from, naming the seat', () => {
+		expect(() => builtIf([{ $path: 'statement.block', statements: ['y'] }])).toThrow(/statement\.if's alternative .*statement\.block/);
+	});
+});

@@ -1595,7 +1595,8 @@ export const build: PortableBuildTable = {
 										{
 											builder: 'namedImports',
 											key: 'importSpecifiers',
-											optional: true
+											optional: true,
+											kind: 201
 										},
 										{
 											builder: 'importSpecifiers',
@@ -37989,7 +37990,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 205
 										}
 									]
 								},
@@ -38024,7 +38026,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 227
 										}
 									]
 								}
@@ -38092,7 +38095,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 205
 										}
 									]
 								},
@@ -38127,7 +38131,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 227
 										}
 									]
 								}
@@ -38892,7 +38897,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 205
 										}
 									]
 								},
@@ -38927,7 +38933,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 227
 										}
 									]
 								}
@@ -39127,7 +39134,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 205
 										}
 									]
 								},
@@ -39162,7 +39170,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 227
 										}
 									]
 								}
@@ -39421,7 +39430,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 205
 										}
 									]
 								},
@@ -39456,7 +39466,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 227
 										}
 									]
 								}
@@ -39739,7 +39750,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 205
 										}
 									]
 								},
@@ -39774,7 +39786,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 227
 										}
 									]
 								}
@@ -39999,7 +40012,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 205
 										}
 									]
 								},
@@ -40034,7 +40048,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 227
 										}
 									]
 								}

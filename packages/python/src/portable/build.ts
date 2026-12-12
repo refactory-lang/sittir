@@ -70678,8 +70678,6 @@ const statement_if$156_alternative$only = (value: PathInput<PythonMap, 'statemen
 	if (item === undefined || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
 		if (seated(item, [157])) return item;
-		if (seated(item, [309, 311])) return b.elseClause(item);
-		if (seated(item, [185])) return b.elseClause(b.suiteBlock(item));
 		return undefined;
 	}
 	switch (item.$path) {
@@ -73126,8 +73124,6 @@ const statement_if$157_alternative$only = (value: PathInput<PythonMap, 'statemen
 	if (item === undefined || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
 		if (seated(item, [157])) return item;
-		if (seated(item, [309, 311])) return b.elseClause(item);
-		if (seated(item, [185])) return b.elseClause(b.suiteBlock(item));
 		return undefined;
 	}
 	switch (item.$path) {
