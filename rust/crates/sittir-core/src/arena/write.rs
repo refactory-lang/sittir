@@ -84,7 +84,8 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
     ///
     /// `ArenaError::Unwritable` for a coordinate naming no read's record,
     /// before any entry is written, and for a value written as a cell of any
-    /// other form; else what writing a value refuses.
+    /// other form; else what writing a value refuses. A refused side writes
+    /// none: the counts its values' cells took are given back.
     pub fn kept(&mut self, entries: &[TriviaEntry<T>]) -> Result<Vec<CompactEntry>, ArenaError> {
         if entries.iter().any(|entry| matches!(entry, TriviaEntry::Value(SlotValue::Coord(coordinate)) if self.read_record(coordinate).is_none())) {
             return Err(ArenaError::Unwritable("a coordinate in a side naming no record a read left"));
@@ -96,7 +97,11 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
             Ok(())
         });
         self.nested = nested;
-        written.map(|()| kept)
+        written
+            .inspect_err(|_| {
+                let _first_refusal_answered = self.writer.chunks_mut().release_cells(written_by(entries, &kept));
+            })
+            .map(|()| kept)
     }
 
     fn kept_entry(&mut self, entry: &TriviaEntry<T>) -> Result<CompactEntry, ArenaError> {
@@ -123,43 +128,82 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
     /// store, at the record's place and at each unit's and leaf's site, by
     /// the slot's stamped word, each side kept as the store keeps it
     /// (`kept`), a read's leaf's held once more, and the record's rows
-    /// written once (`write_kept_sides_in`).
-    fn keep_sides(&mut self, at: Address, trivia: Option<&NodeTrivia<T>>, units: &[(u32, &UnitSides<T>)], leaves: Vec<(u32, ItemIndex, LeafSides<T>)>) -> Result<(), ArenaError> {
+    /// written once (`write_kept_sides_in`). Refused, gives back the counts
+    /// its sides took (`give_back_sides`).
+    fn keep_sides(&mut self, at: Address, trivia: Option<&NodeTrivia<T>>, units: &[(u32, &UnitSides<T>)], mut leaves: Vec<(u32, ItemIndex, LeafSides<T>)>) -> Result<(), ArenaError> {
         let mut sides = Vec::new();
-        if let Some(trivia) = trivia {
-            self.kept_sides(Place::record(at), trivia, &mut sides)?;
-        }
-        for &(word, unit) in units {
-            self.kept_sides(Place::site(Site { holder: at, word, item: unit.item }), &unit.trivia, &mut sides)?;
-        }
+        let written = written_sides(at, trivia, units, &leaves).try_for_each(|(place, trivia)| self.kept_sides(place, trivia, &mut sides));
+        let kept = written.and_then(|()| self.hold_copied(at, &mut leaves, &mut sides)).and_then(|()| if sides.is_empty() { Ok(()) } else { self.store.write_kept_sides_in(self.writer.chunks_mut(), at, &sides) });
+        kept.inspect_err(|_| {
+            let _first_refusal_answered = self.give_back_sides(written_sides(at, trivia, units, &leaves).map(|(_, trivia)| trivia), &sides);
+        })
+    }
+
+    /// Each side of a read's leaf in `leaves`, held once more for its site
+    /// in the record at `at`, added to `sides`.
+    fn hold_copied(&mut self, at: Address, leaves: &mut [(u32, ItemIndex, LeafSides<T>)], sides: &mut Vec<(Place, TriviaSide, Vec<CompactEntry>)>) -> Result<(), ArenaError> {
         for (word, item, leaf) in leaves {
-            let place = Place::site(Site { holder: at, word, item });
-            match leaf {
-                LeafSides::Written(trivia) => self.kept_sides(place, &trivia, &mut sides)?,
-                LeafSides::Copied { sides: copied, .. } => {
-                    for (side, kept) in copied {
-                        TriviaStore::<T>::hold_kept_in(self.writer.chunks_mut(), &kept)?;
-                        sides.push((place, side, kept));
-                    }
+            if let LeafSides::Copied { sides: copied, .. } = leaf {
+                for (side, kept) in std::mem::take(copied) {
+                    TriviaStore::<T>::hold_kept_in(self.writer.chunks_mut(), &kept)?;
+                    sides.push((Place::site(Site { holder: at, word: *word, item: *item }), side, kept));
                 }
             }
         }
-        if sides.is_empty() {
-            return Ok(());
+        Ok(())
+    }
+
+    /// Gives back what a refused `keep_sides` took a count of for `sides`:
+    /// the cells `kept` wrote for the values of each side of the trivia
+    /// `written` gives, side by side (`written_by`), then each entry of a
+    /// read's leaf's side it held (`hold_copied`).
+    fn give_back_sides<'t>(&mut self, written: impl Iterator<Item = &'t NodeTrivia<T>>, sides: &[(Place, TriviaSide, Vec<CompactEntry>)]) -> Result<(), ArenaError>
+    where
+        T: 't,
+    {
+        let mut kept = sides.iter().map(|(_, _, kept)| kept.as_slice());
+        let mut taken = Vec::new();
+        for entries in written.flat_map(|trivia| trivia_sides(trivia).into_iter().filter_map(|(_, entries)| entries)) {
+            let Some(side) = kept.next() else { break };
+            taken.extend(written_by(entries, side));
         }
-        self.store.write_kept_sides_in(self.writer.chunks_mut(), at, sides)
+        taken.extend(kept.flatten().filter_map(|entry| entry.at()));
+        self.writer.chunks_mut().release_cells(taken)
     }
 
     /// Each side `trivia` gives the node at `place`, kept as the store
     /// keeps it (`kept`), added to `sides`.
     fn kept_sides(&mut self, place: Place, trivia: &NodeTrivia<T>, sides: &mut Vec<(Place, TriviaSide, Vec<CompactEntry>)>) -> Result<(), ArenaError> {
-        for (side, entries) in [(TriviaSide::Leading, &trivia.leading), (TriviaSide::Trailing, &trivia.trailing), (TriviaSide::Inner, &trivia.inner)] {
+        for (side, entries) in trivia_sides(trivia) {
             if let Some(entries) = entries {
                 sides.push((place, side, self.kept(entries)?));
             }
         }
         Ok(())
     }
+}
+
+/// The sides of `trivia`, each with the side it is, in the order a write
+/// keeps them.
+fn trivia_sides<T>(trivia: &NodeTrivia<T>) -> [(TriviaSide, Option<&Vec<TriviaEntry<T>>>); 3] {
+    [(TriviaSide::Leading, trivia.leading.as_ref()), (TriviaSide::Trailing, trivia.trailing.as_ref()), (TriviaSide::Inner, trivia.inner.as_ref())]
+}
+
+/// The trivia of the built record at `at`, its units' and its built
+/// leaves', each with its node's place, in the order `keep_sides` keeps
+/// them.
+fn written_sides<'t, T>(at: Address, trivia: Option<&'t NodeTrivia<T>>, units: &'t [(u32, &'t UnitSides<T>)], leaves: &'t [(u32, ItemIndex, LeafSides<T>)]) -> impl Iterator<Item = (Place, &'t NodeTrivia<T>)> + 't {
+    let site = move |word, item| Place::site(Site { holder: at, word, item });
+    trivia.map(|trivia| (Place::record(at), trivia)).into_iter().chain(units.iter().map(move |&(word, unit)| (site(word, unit.item), &unit.trivia))).chain(leaves.iter().filter_map(move |(word, item, leaf)| match leaf {
+        LeafSides::Written(trivia) => Some((site(*word, *item), trivia)),
+        LeafSides::Copied { .. } => None,
+    }))
+}
+
+/// The addresses of the entries of `kept`, the side `entries` as
+/// `RecordSink::kept` keeps it, whose count writing a value took.
+fn written_by<'k, T>(entries: &'k [TriviaEntry<T>], kept: &'k [CompactEntry]) -> impl Iterator<Item = Address> + 'k {
+    entries.iter().zip(kept).filter(|(entry, _)| matches!(entry, TriviaEntry::Value(SlotValue::Node(_)))).filter_map(|(_, kept)| kept.at())
 }
 
 /// A node's layout field, and the trivia its layout holds: the trivia type
@@ -431,7 +475,7 @@ pub fn write_list<'i, T: Clone + HeapBytes, C: WriteCell<T> + 'i>(sink: &mut Rec
         sink.writer.run(&cells)
     });
     run.inspect_err(|_| {
-        let _first_refusal_answered = sink.writer.chunks_mut().release_cells(&cells);
+        let _first_refusal_answered = sink.writer.chunks_mut().release_cells(cells.iter().map(|&cell| CellWord(cell).address()));
     })
 }
 
@@ -786,6 +830,34 @@ mod tests {
             ("a record whose side is refused once it is placed", pair(unkept, placed(), Vec::new())),
         ] {
             assert!(matches!(refused.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)), Err(ArenaError::Unwritable(_))), "{case}");
+            assert_eq!(counts(&mut chunks), before, "{case}");
+        }
+    }
+
+    #[test]
+    fn a_refused_write_gives_back_the_counts_its_sides_took_before_the_refusal() {
+        let (mut chunks, store) = (ArenaChunks::new(pair_shape), TriviaStore::default());
+        let holder = read_own_leaf(&mut chunks, &store);
+        let read = crate::arena::cell::site_text_ref(&chunks, crate::types::NodeId::leaf(holder.0, 3, 0)).expect("the read's cell").expect("a leaf's TextRef").chunk();
+        let built = chunks.built_text_ref(KindId(1), "// a").expect("a built TextRef").chunk();
+        let counts = |chunks: &mut ArenaChunks| (chunks.text_count(read), chunks.text_count(built), chunks.count_of(holder));
+        let before = counts(&mut chunks);
+        let sides = |trivia| Some(Box::new(NodeLayout { trivia: Some(trivia), ..NodeLayout::default() }));
+        let unread = NodeTrivia { leading: Some(vec![TriviaEntry::new(SlotValue::Coord(at(1, 2)))]), trailing: None, inner: None };
+        let own = SlotValue::Coord(NodeCoordinate { kind: Some(NAME), ..at(7, 8) }.named(Some(crate::types::NodeId::record(holder.0))));
+        let leading = |entries: &[&str]| NodeTrivia { leading: Some(entries.iter().map(|text| entry(text)).collect()), trailing: None, inner: None };
+        let inner = NodeTrivia { inner: Some(vec![entry("// i")]), ..leading(&["// a"]) };
+        let written: fn(&TriviaText, &mut RecordSink<'_, TriviaText>) -> Result<CellWord, ArenaError> = <TriviaText as WriteCell<TriviaText>>::write_cell;
+        let full: fn(&TriviaText, &mut RecordSink<'_, TriviaText>) -> Result<CellWord, ArenaError> = |value, sink| if value.text == "// full" { Err(ArenaError::Full) } else { <TriviaText as WriteCell<TriviaText>>::write_cell(value, sink) };
+        for (case, refused, trivia) in [
+            ("a read's leaf's sides held for its site, then a leaf's inner side", pair(None, own, vec![name("y", sides(inner))]), written),
+            ("a side written for the record, then one naming no read's record", pair(sides(leading(&["// a"])), name("x", None), vec![name("y", sides(unread))]), written),
+            ("a side whose second value's write is refused", pair(sides(leading(&["// a", "// full"])), name("x", None), Vec::new()), full),
+        ] {
+            let mut link = unlinked;
+            let mut sink = RecordSink::built(&mut chunks, &store, &mut link);
+            sink.trivia = trivia;
+            assert!(matches!(refused.write_cell(&mut sink), Err(ArenaError::Unwritable(_) | ArenaError::Full)), "{case}");
             assert_eq!(counts(&mut chunks), before, "{case}");
         }
     }

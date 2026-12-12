@@ -628,19 +628,19 @@ impl ArenaChunks {
         self.release_dead(&mut walk)
     }
 
-    /// Gives back the count each of `cells` holds, as a run's items give
-    /// theirs back (`drop_items`): cells no run holds, a list's a write
-    /// refused before it wrote the run.
+    /// Gives back the count each entry at `held` holds, as a run's items
+    /// give theirs back (`drop_items`): entries no run holds, a list's cells
+    /// and a side's entries a write refused before it placed them.
     ///
     /// # Errors
     ///
     /// As `release`.
-    pub(crate) fn release_cells(&mut self, cells: &[u32]) -> Result<(), ArenaError> {
+    pub(crate) fn release_cells(&mut self, held: impl IntoIterator<Item = Address>) -> Result<(), ArenaError> {
         if self.released {
             return Err(ARENA_RELEASED);
         }
         let mut walk = Releasing::default();
-        self.drop_cells(cells.iter().map(|&cell| CellWord(cell)), &mut walk)?;
+        held.into_iter().try_for_each(|at| self.drop_cell(at, &mut walk))?;
         self.release_dead(&mut walk)
     }
 
