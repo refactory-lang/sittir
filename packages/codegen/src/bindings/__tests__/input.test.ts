@@ -1,5 +1,10 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { preference } from '../../dsl/primitives/preference.ts';
+import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
+import { grammarInput } from '../input.ts';
 import { layoutSlots, renamedFromOf, slotModelOf } from '../index.ts';
 import type { Rule } from '../../types/rule.ts';
 import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts';
@@ -69,6 +74,29 @@ describe('slotModelOf', () => {
 			hidden: ['let', ';'],
 			typed: [':']
 		});
+	});
+});
+
+describe('grammarInput', () => {
+	it('binds a field an alias kind captures through the renames of the kind it is stored as', async () => {
+		const scm = join(mkdtempSync(join(tmpdir(), 'sittir-input-')), 'bindings.scm');
+		writeFileSync(scm, '(macro_pattern macro: (_) @function)\n(macro_invocation macro: (_) @function)\n');
+		const identifier = { kind: 'node-ref', multiplicity: 'single', parseKind: 'identifier' };
+		const record = {
+			nodes: [
+				{ kind: 'macro_invocation', modelType: 'branch', slots: [{ name: 'function', accessor: 'function', required: true, values: [identifier] }] },
+				{ kind: 'macro_pattern', modelType: 'alias' as const, aliasStorage: 'macro_invocation', typeName: 'MacroPattern', irKey: 'macro_pattern' },
+				{ kind: 'identifier', modelType: 'leaf' }
+			]
+		};
+		const raw = {
+			rules: { macro_invocation: { type: SEQ, members: [{ type: FIELD, name: 'function', content: { type: SYMBOL, name: 'identifier' } }, { type: STRING, value: '!' }] } as Rule<'evaluate'> },
+			bindingEffects: [{ kind: 'segment' as const, owner: 'macro_invocation', from: 'macro:', to: 'function:' }]
+		};
+		const input = await grammarInput('rust', raw, record, scm, EMPTY_VOCABULARY);
+		const fieldOf = (owner: string) => input?.bindings.slots.find((fact) => fact.owner === owner && fact.route === 'rename');
+		expect(fieldOf('macro_invocation')).toMatchObject({ field: 'function', name: 'function' });
+		expect(fieldOf('macro_pattern')).toMatchObject({ field: 'function', name: 'function' });
 	});
 });
 

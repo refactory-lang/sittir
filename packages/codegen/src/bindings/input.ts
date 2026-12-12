@@ -270,16 +270,22 @@ export async function grammarInput(
 	const effects = raw.bindingEffects ?? [];
 	const folds = new Set(effects.flatMap((effect) => (effect.kind === 'merge' ? [effect.name] : [])));
 	const aliases = effects.flatMap((effect) => (effect.kind === 'alias' && !folds.has(effect.to) ? [effect] : []));
-	const nameOf = boundNameOf(renamedFromOf(record), aliases);
+	const renamedFrom = renamedFromOf(record);
+	const nameOf = boundNameOf(renamedFrom, aliases);
 	const known = (vocabulary ?? (await readVocabulary(VOCABULARY_DIR))).composedAs(compositionOf(grammar));
+	const fieldNameOf = boundFieldNameOf(
+		effects.filter((effect) => effect.kind === 'segment'),
+		{ rules: raw.rules ?? {}, supertypes: raw.supertypes ?? [] }
+	);
+	const storageOf = (kind: string): string => {
+		const storage = model.get(nameOf(kind))?.aliasStorage;
+		return storage == null ? kind : (renamedFrom[storage] ?? storage);
+	};
 	const facts = bindFacts(
 		await readBindings(readFileSync(scmPath, 'utf8')),
 		nameOf,
 		known.shortened,
-		boundFieldNameOf(
-			effects.filter((effect) => effect.kind === 'segment'),
-			{ rules: raw.rules ?? {}, supertypes: raw.supertypes ?? [] }
-		),
+		(owner, field) => fieldNameOf(storageOf(owner), field),
 		boundNameAt(nameOf, aliases, groupLiftNames(raw.rules ?? {}))
 	);
 	return {

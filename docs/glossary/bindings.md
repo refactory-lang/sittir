@@ -221,7 +221,7 @@ Binds a selector and its after/adjacent selectors through the kind mapping and t
 
 ### `packages/codegen/src/bindings/facts.ts::bindFacts`
 
-Binds all grammar kind and field references in claims, member routes, containers and their selectors. Field mappings are scoped to the original owning kind; predicates, literals, nested paths, anchors and lead matches use the same mapping. Portable paths, member names and templates stay unchanged. The input supplies the canonical binding patch effects through `boundFieldNameOf`, beside the existing kind mapping.
+Binds all grammar kind and field references in claims, member routes, containers and their selectors. Field mappings are scoped to the original owning kind; predicates, literals, nested paths, anchors and lead matches use the same mapping. Portable paths, member names and templates stay unchanged. The input supplies the field mapping, beside the existing kind mapping: the canonical binding patch effects through `boundFieldNameOf`, keyed for an alias kind by the kind it is stored as.
 
 ### `packages/codegen/src/bindings/facts.ts::bindSite`
 
@@ -1285,7 +1285,9 @@ The layout slots of a grammar: each slot an options block's `_labels` address na
 
 ### `packages/codegen/src/bindings/input.ts::grammarInput`
 
-A grammar's `GrammarInput`, or `undefined` when it ships no `bindings.scm`: its facts read by the pinned reader, bound to the record's kind names and with flags resolved against the vocabulary (`vocabulary.ts::resolveFlags`; the authored vocabulary unless one is passed), the record's slot model, the grammar's minted text tokens, and its layout slots.
+A grammar's `GrammarInput`, or `undefined` when it ships no `bindings.scm`: its facts read by the pinned reader, bound to the record's kind names and to the field names the bindings' renames give them, and with flags resolved against the vocabulary (`vocabulary.ts::resolveFlags`; the authored vocabulary unless one is passed), the record's slot model, the grammar's minted text tokens, and its layout slots.
+
+A capture names its owner's field as the grammar layer spells it. An alias kind's fields are those of the kind it is stored as (the record's `aliasStorage`), so its captures take that kind's renames. For example, rust's `(macro_pattern macro: (_) @function)` binds to `function`, as `macro_invocation`'s own capture does. The inventory's unbound pass, whose effects rename nothing, reads the same layer names, so a capture resolves in both passes or in neither.
 
 ### `packages/codegen/src/bindings/input.ts::NodeModelValue`
 
