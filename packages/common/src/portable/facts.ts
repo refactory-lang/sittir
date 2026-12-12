@@ -61,6 +61,8 @@ export const builtSteps = (steps: readonly PortableSlotStep[]): readonly Portabl
 
 export const builtSlots = (arm: Pick<PortableBuildArm, 'slots' | 'content'>): readonly PortableSlotRoute[] => (arm.content === undefined ? arm.slots : [...arm.slots, arm.content]);
 
+export const reachApart = (a: PortableSlotRoute, b: PortableSlotRoute): boolean => a.steps.some((step, i) => i < b.steps.length && step.key !== b.steps[i]!.key);
+
 const holdsList = (route: PortableSlotRoute): boolean => route.multiple || route.seats.some((seat) => seat.many === true);
 
 export const buildsOnlyItem = (route: PortableSlotRoute): boolean => route.list === true && !holdsList(route);

@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, reachApart, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { flagContainersOf } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -738,6 +738,18 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (shapes.length > 1) throw new Error(`portable build: ${path}: ${nameOf(arm.kind)} takes ${names.join(', ')} through more than one ${language} form`);
 			return new Set(shapes[0]!.split(' ').filter((i) => i !== '').map((i) => arm.slots[Number(i)]!));
 		};
+		const splitAcross = (routes: readonly PortableSlotRoute[], value: unknown): readonly (readonly [PortableSlotRoute, readonly unknown[]])[] | undefined => {
+			if (!Array.isArray(value) || routes.length < 2) return undefined;
+			const items = new Map<PortableSlotRoute, unknown[]>();
+			for (const item of value) {
+				const route = routes.find((candidate) => seats(candidate, item));
+				if (route === undefined) return undefined;
+				(items.get(route) ?? items.set(route, []).get(route)!).push(item);
+			}
+			const parts = routes.flatMap((route) => (items.has(route) ? [[route, items.get(route)!] as const] : []));
+			const apart = parts.every(([route], i) => parts.slice(0, i).every(([other]) => reachApart(other, route)));
+			return parts.length > 1 && apart && parts.every(([route, held]) => listFits(route, held)) ? parts : undefined;
+		};
 		const routesOf = (arm: PortableBuildArm, name: string): readonly PortableSlotRoute[] =>
 			builtSlots(arm).filter((slot, i, slots) => slot.name === name && !slots.slice(0, i).some((other) => other.name === name && sameSteps(other, slot)));
 		const spelledBy = (arm: PortableBuildArm, structure: PortableStructure): boolean =>
@@ -854,13 +866,15 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 					return reach === undefined ? [] : [{ candidate, reached: reach.reached }];
 				});
 				if (open.length === 0) throw new Error(`portable build: ${structure.$path}: ${name} has no route beside the other slots`);
-				const route =
-					furthest(open.filter(({ candidate }) => admits(candidate, value)))?.candidate ??
-					refuseValue(structure.$path, name, value, open.map(({ candidate }) => candidate));
-				const lists = listed.filter(([, steps]) => sameRoute(steps.list!, route.steps));
-				const delimiter = lists.length === 0 ? undefined : lists.reduce((bits, [, steps]) => bits | steps.delimiter!, 0);
-				const delimitedHere = placeSlot(frame, route, value, structure.$path, delimiter);
-				if (!emptyList(value)) for (const [flag] of lists) (delimitedHere ? delimitedFlags : filledFlags).add(flag);
+				const whole = furthest(open.filter(({ candidate }) => admits(candidate, value)))?.candidate;
+				const offered = open.map(({ candidate }) => candidate);
+				const parts = whole === undefined ? (splitAcross(offered, value) ?? refuseValue(structure.$path, name, value, offered)) : [[whole, value] as const];
+				for (const [route, items] of parts) {
+					const lists = listed.filter(([, steps]) => sameRoute(steps.list!, route.steps));
+					const delimiter = lists.length === 0 ? undefined : lists.reduce((bits, [, steps]) => bits | steps.delimiter!, 0);
+					const delimitedHere = placeSlot(frame, route, items, structure.$path, delimiter);
+					if (!emptyList(items)) for (const [flag] of lists) (delimitedHere ? delimitedFlags : filledFlags).add(flag);
+				}
 			}
 			for (const [flag, { list: steps, delimiter }] of listed) {
 				if (delimitedFlags.has(flag)) continue;
