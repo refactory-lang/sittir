@@ -308,16 +308,28 @@ export interface PortableDelimiterToken {
 }
 
 /**
+ * A builder's optional branch of several config slots: present as a whole, which needs every `needed` key, or absent as a whole, which names
+ * none of its `keys` nor its `options`.
+ */
+export interface PortableBranch {
+	readonly keys: readonly string[];
+	readonly needed: readonly string[];
+	readonly options: readonly string[];
+}
+
+/**
  * A bound grammar's portable build table: each strict builder's call shape by its path in the strict builder namespace, each vocabulary path's arms, at
  * a path with no arms of its own, the paths a `$value` builds through (`values`), and, by kind id, the accessors of the slots that can hold a
  * token read by its interior (`tokens`), and, by delimiter token kind id, its facets that carry meaning (`delimiters`): a delimiter's other
  * facets are spelled from its content, so reading none of them loses nothing. `features` names the vocabulary features the grammar composes,
  * so a build naming a path of a feature it lacks refuses by that feature. `folds` gives, by a fold's kind id, the ids of the other grammar kinds
- * it folds: a parsed node of any of them carries the fold's id, and reads through the arm of the kind its holder's seat admits.
+ * it folds: a parsed node of any of them carries the fold's id, and reads through the arm of the kind its holder's seat admits. `branches` gives, by
+ * builder, the optional branch its config holds.
  */
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
 	readonly options?: Readonly<Record<string, readonly string[]>>;
+	readonly branches?: Readonly<Record<string, PortableBranch>>;
 	readonly paths: Readonly<Record<string, PortableBuildPath>>;
 	readonly values?: Readonly<Record<string, PortableValueBuild>>;
 	readonly tokens?: Readonly<Record<number, readonly string[]>>;

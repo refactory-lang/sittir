@@ -37,6 +37,14 @@ export function theBranchAbsentTakesTheOtherOptions(): void {
 	row({ integer: 1 }, { other: true });
 }
 
+export function theBranchAbsentNamesItsKeysAsUndefined(sign: '+' | undefined, exponent: number | undefined): void {
+	row({ integer: 1, exponentSign: undefined, exponent: undefined });
+	row({ integer: 1, exponentSign: undefined, exponent: undefined }, { other: true });
+	row({ integer: 1, exponent });
+	// @ts-expect-error the sign may be stated where the exponent is absent
+	row({ integer: 1, exponentSign: sign, exponent });
+}
+
 export function aHeldUnionOfBothShapesCompiles(held: { readonly integer: 1 } | { readonly integer: 2; readonly exponent: 3 }): void {
 	row(held);
 	row(held, {});

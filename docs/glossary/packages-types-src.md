@@ -1608,6 +1608,14 @@ The arm applies when this member holds its `value`, the one word the arm's kind 
 
 In a `spelled` test, that the path declares the member a list: the arm's word is then stated as a one-item list (`spelledValueOf`), so typescript's `default:` is `labels: ['default']`, and the arm's form types the member `readonly ['default']`. Codegen stamps it from the spelled route's declared arity.
 
+### `packages/types/src/portable-build.ts::PortableBranch`
+
+The build table stamps it under the builder's key (`PortableBuildTable::branches`). The table writes it from the same `coOptionalBranchOf` that types the builder's rows as `CoOptionalRows`, so the generated build's split and the type it must satisfy read one answer. The generated build calls such a builder twice over, on whether the needed slot is stated: absent, with every branch key and option it names as `undefined`, after refusing a stated branch slot (`statement.exec: locals needs globals`); present, with the needed slot unguarded, since the test narrows it. Both calls pass one config shape, and each path runs the comparisons the unsplit call ran. A float's exponent is a branch too, spelled from `decimalSpelling`'s parts rather than stated, so its split tests the needed part and refuses nothing.
+
+### `packages/types/src/portable-build.ts::PortableBuildTable::branches`
+
+The optional branch of each builder whose config holds one (`PortableBranch`), by name.
+
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 
 The legacy form of the inclusive range expression: a sub-kind of `Expression.Range.Inclusive`, with the `$kind` `expression.range.inclusive.legacy`, claimed by the `r` pattern.

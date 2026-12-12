@@ -202,6 +202,18 @@ export const build: PortableBuildTable = {
 		integerOctalPlain: ['radixPrefix'],
 		string: ['quote']
 	},
+	branches: {
+		floatLeadingPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		},
+		floatPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		}
+	},
 	paths: {
 		'argument.named': {
 			root: true,

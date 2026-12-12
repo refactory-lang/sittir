@@ -90613,7 +90613,9 @@ const literal_number_float$101 = (
 		return b.floatPoint({
 			imaginary: input.imaginary === undefined ? undefined : literal_number_float$101_imaginary(input.imaginary),
 			integer: parts.integer,
-			fraction: parts.fraction
+			fraction: parts.fraction,
+			exponentSign: undefined,
+			exponent: undefined
 		});
 	return b.floatPoint({
 		imaginary: input.imaginary === undefined ? undefined : literal_number_float$101_imaginary(input.imaginary),
@@ -90640,7 +90642,9 @@ const literal_number_float_leading_point$102 = (
 			imaginary:
 				input.imaginary === undefined ? undefined : literal_number_float_leading_point$102_imaginary(input.imaginary),
 			integer: parts.integer,
-			fraction: parts.fraction
+			fraction: parts.fraction,
+			exponentSign: undefined,
+			exponent: undefined
 		});
 	return b.floatLeadingPoint({
 		imaginary:

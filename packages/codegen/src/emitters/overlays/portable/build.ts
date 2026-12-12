@@ -2,6 +2,7 @@ import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,
+	PortableBranch,
 	PortableBuildTable,
 	PortableCallShape,
 	PortableCondition,
@@ -72,6 +73,7 @@ import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-
 import { membershipKindsOf } from '../../membership.ts';
 import { finalSeatOf } from '../../shared.ts';
 import { registeredSlots } from '../../../compiler/model/shared.ts';
+import { coOptionalBranchOfNode } from '../../../compiler/model/factories.ts';
 import { lexedContentSlot } from '../../../compiler/model/shared.ts';
 import type { PickDiagnosticCode } from '../../../types/diagnostics.ts';
 import { resolveFieldStorageInfo } from '../../../compiler/model/field-storage.ts';
@@ -287,6 +289,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const fixedText = new Map(fixedTextKinds(nodeMap, kindEntries));
 	const builders = new Map<string, PortableCallShape>();
 	const optionKeys = new Map<string, readonly string[]>();
+	const branches = new Map<string, PortableBranch>();
 	const nodeOf = (kind: string): AssembledNode | undefined => nodeMap.nodes.get(modelNode(model, kind)?.kind ?? kind);
 	const claimed = portableClaims(routes, model);
 	const slotOf = (owner: string, slot: string): AssembledNonterminal | undefined => {
@@ -349,6 +352,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const preference = storage instanceof AbstractAssembledCompound ? storage.delimiterPreference?.facet.propertyName : undefined;
 		const options = [...registeredSlots(storage).map((slot) => slot.propertyName), ...(preference === undefined ? [] : [preference])];
 		if (options.length > 0) optionKeys.set(key, options);
+		const branch = coOptionalBranchOfNode(node);
+		if (branch !== undefined) branches.set(key, { keys: branch.keys, needed: branch.needed, options: branch.options });
 		return key;
 	};
 	const holderOf = (kind: string): MountHolder | undefined => {
@@ -1799,6 +1804,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		table: {
 			builders: Object.fromEntries([...builders].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
 			...(optionKeys.size === 0 ? {} : { options: Object.fromEntries([...optionKeys].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
+			...(branches.size === 0 ? {} : { branches: Object.fromEntries([...branches].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
 			paths: withTakers(paths, (kind) => kindEntries.find((entry) => entry.id === kind)?.kind ?? String(kind), diagnostics),
 			...(Object.keys(values).length === 0 ? {} : { values }),
 			...(tokens.length === 0 ? {} : { tokens: Object.fromEntries(tokens) }),

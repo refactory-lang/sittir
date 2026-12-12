@@ -31,6 +31,7 @@ export type {
 	View
 } from './query.ts';
 export type {
+	PortableBranch,
 	PortableBuildArm,
 	PortableBuildPath,
 	PortableBuildTable,

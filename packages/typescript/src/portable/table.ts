@@ -281,6 +281,18 @@ export const build: PortableBuildTable = {
 		usingDeclaration: ['terminator'],
 		variableDeclaration: ['terminator']
 	},
+	branches: {
+		numberFloatLeadingPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		},
+		numberFloatPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		}
+	},
 	paths: {
 		'attribute.call': {
 			root: true,

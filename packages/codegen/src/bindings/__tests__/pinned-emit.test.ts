@@ -726,6 +726,54 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const unspelled = (owner: string, value: number | bigint): never => {');
 	}, 60_000);
 
+	it("splits a float's builder call on the key its optional branch needs, and names the branch's keys undefined where the branch is absent", async () => {
+		const { text, diagnostics } = await runPinned('portableBuild', {
+			grammar: 'typescript',
+			node: 'TypeScriptNode',
+			map: 'TypeScriptMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { numberFloatPoint: 'config' },
+				options: { numberFloatPoint: ['marker'] },
+				branches: { numberFloatPoint: { keys: ['sign', 'power'], needed: ['power'], options: ['marker'] } },
+				paths: {
+					'literal.number.float': {
+						root: true,
+						builds: { float: 7 },
+						arms: [
+							{
+								kind: 7,
+								builder: 'numberFloatPoint',
+								scalar: 'float',
+								numeric: { integer: 'integer', fraction: 'fraction', exponentSign: 'sign', exponent: 'power', marker: 'marker' },
+								when: [],
+								slots: [],
+								presets: [],
+								flags: {}
+							}
+						]
+					}
+				}
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain(
+			'if (parts.power === undefined) return b.numberFloatPoint({ integer: parts.integer, fraction: parts.fraction, sign: undefined, power: undefined }, { marker: undefined });'
+		);
+		expect(text).toContain('return b.numberFloatPoint({ integer: parts.integer, fraction: parts.fraction, sign: parts.sign, power: parts.power }, { marker: parts.marker });');
+	}, 60_000);
+
 	it('builds a slot that takes one value or a list by whether it holds a list, and wraps a single value in an elements container', async () => {
 		const run = (seats: readonly PortableSeat[], paths: readonly string[] = []) =>
 			runPinned('portableBuild', {
@@ -976,6 +1024,47 @@ describe('the pinned child emits a portable build module', () => {
 		writeFileSync(join(dir, 'build.ts'), module);
 		return ((await import(join(dir, 'build.ts'))) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
 	};
+
+	it('calls a builder whose config holds an optional branch with the branch present as a whole or absent as a whole, and refuses a branch slot stated without the slot the branch needs', async () => {
+		const set = (optional: boolean) => ({ paths: [], texts: [], unmapped: [], string: true, scalars: [], optional, narrowed: [] });
+		const slot = (name: string, optional: boolean): PortableSlotRoute => ({
+			name,
+			steps: [{ key: name, ...(optional ? { optional: true as const } : {}) }],
+			multiple: false,
+			seats: [{ at: [1, name], kinds: [2], leaf: 'identifier' }]
+		});
+		const { text, diagnostics } = await runPinned('portableBuild', {
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { execStatement: 'config', identifier: 'text' },
+				branches: { execStatement: { keys: ['globals', 'locals'], needed: ['globals'], options: [] } },
+				paths: {
+					'statement.exec': { root: true, arms: [{ kind: 1, builder: 'execStatement', when: [], slots: [slot('code', false), slot('globals', true), slot('locals', true)], presets: [], flags: {} }] }
+				}
+			},
+			slots: { 'statement.exec': { code: set(false), globals: set(true), locals: set(true) } },
+			viewed: ['statement.exec'],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		const { statement } = (await imported(text)) as { readonly statement: { readonly exec: (input: object) => unknown } };
+		const exec = (slots: object) => statement.exec({ $path: 'statement.exec', code: 'c', ...slots });
+		expect(exec({})).toStrictEqual({ execStatement: { code: { identifier: 'c' }, globals: undefined, locals: undefined } });
+		expect(exec({ globals: 'g' })).toStrictEqual({ execStatement: { code: { identifier: 'c' }, globals: { identifier: 'g' }, locals: undefined } });
+		expect(exec({ globals: 'g', locals: 'l' })).toStrictEqual({ execStatement: { code: { identifier: 'c' }, globals: { identifier: 'g' }, locals: { identifier: 'l' } } });
+		expect(() => exec({ locals: 'l' })).toThrow('statement.exec: locals needs globals');
+	}, 60_000);
 
 	it("picks an arm by the render options' variant as the interpreter does: by whether the texts its slots hold are ones the arm's seats spell", async () => {
 		const statements = (seats: readonly PortableSeat[]): PortableSlotRoute => ({ name: 'statements', steps: [{ key: 'statements' }], multiple: true, list: true, seats });
