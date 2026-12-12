@@ -245,7 +245,7 @@ type OptionalKeys<S> = { [K in keyof S]-?: {} extends Pick<S, K> ? K : never }[k
 
 type RequiredKeys<S> = Exclude<keyof S, OptionalKeys<S>>;
 
-type ExactKeys<All, Listed extends readonly unknown[]> = Exclude<All, Listed[number]> extends never ? Listed : never;
+type ExactKeys<All, Listed extends readonly unknown[]> = number extends Listed['length'] ? never : Exclude<All, Listed[number]> extends never ? Listed : never;
 
 export interface KeyList<S> {
 	readonly required: readonly RequiredKeys<S>[];
@@ -338,3 +338,13 @@ export const ALIAS_KEYS = keysOf<AliasShape>()({
 	required: ['kind', 'modelType', 'typeName', 'storageNode'],
 	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'variantOf']
 });
+
+export const DELIMITER_PREFERENCE_KEYS = keysOf<DelimiterPreferenceShape>()({ required: ['open', 'token', 'facet'], optional: [] });
+
+type ValueKeysListed =
+	| (typeof NODE_REF_VALUE_KEYS)['required'][number]
+	| (typeof NODE_REF_VALUE_KEYS)['optional'][number]
+	| (typeof TERMINAL_VALUE_KEYS)['required'][number]
+	| (typeof TERMINAL_VALUE_KEYS)['optional'][number];
+
+export const VALUE_KEYS_COVER: Exclude<keyof ValueShape, ValueKeysListed> extends never ? true : never = true;

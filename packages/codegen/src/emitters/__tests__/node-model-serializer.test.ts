@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALIAS_KEYS, COMPOUND_KEYS, ENUM_KEYS, KEYWORD_KEYS, LIST_KEYS, NODE_KEYS, NODE_MAP_KEYS, NODE_REF_VALUE_KEYS, PATTERN_KEYS, PUNCTUATION_KEYS, SLOT_KEYS, SUPERTYPE_KEYS, TERMINAL_VALUE_KEYS } from '@sittir/model/node-model';
+import { ALIAS_KEYS, COMPOUND_KEYS, DELIMITER_PREFERENCE_KEYS, ENUM_KEYS, KEYWORD_KEYS, LIST_KEYS, NODE_KEYS, NODE_MAP_KEYS, NODE_REF_VALUE_KEYS, PATTERN_KEYS, PUNCTUATION_KEYS, SLOT_KEYS, SUPERTYPE_KEYS, TERMINAL_VALUE_KEYS } from '@sittir/model/node-model';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { grammarPackage } from '../../grammars.ts';
@@ -26,7 +26,7 @@ const missing = (entry: object, list: { readonly required: readonly string[] }) 
 
 describe('the node model record is its shapes written out', () => {
 	it('writes only the keys a shape lists, and every key a shape requires', async () => {
-		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('regex') });
+		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('python') });
 		const record = buildNodeModel(nodeMap, generatedIdTables);
 		expect(stray(record, NODE_MAP_KEYS)).toEqual([]);
 		expect(missing(record, NODE_MAP_KEYS)).toEqual([]);
@@ -49,13 +49,31 @@ describe('the node model record is its shapes written out', () => {
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it('prints a record that parses back to the record it was built from', async () => {
-		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('regex') });
+		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('python') });
 		const record = buildNodeModel(nodeMap, generatedIdTables);
 		expect(JSON.parse(printNodeModel(record))).toEqual(JSON.parse(JSON.stringify(record)));
 	}, FULL_PIPELINE_TIMEOUT);
 
+	it('classifies a registered choice slot by its storage without any other emitter having run', async () => {
+		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('python') });
+		const record = buildNodeModel(nodeMap, generatedIdTables);
+		const forIn = record.nodes.find((node) => node.kind === 'for_in_clause');
+		const slot = forIn !== undefined && 'slots' in forIn ? forIn.slots.find((candidate) => candidate.name === 'trailing_comma') : undefined;
+		expect(slot?.storageInfo).toBe('kindEnum');
+	}, FULL_PIPELINE_TIMEOUT);
+
+	it('writes a delimiter preference as its three listed members, the facet a whole slot', async () => {
+		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('python') });
+		const record = buildNodeModel(nodeMap, generatedIdTables);
+		const string = record.nodes.find((node) => node.kind === 'string');
+		const preference = string !== undefined && 'delimiterPreference' in string ? string.delimiterPreference : undefined;
+		expect(Object.keys(preference ?? {}).sort()).toEqual([...DELIMITER_PREFERENCE_KEYS.required].sort());
+		expect(preference).toMatchObject({ open: 'string_start', token: 'string_start', facet: { name: 'quote', propertyName: 'quote', optionDefaultArm: '"' } });
+		expect(stray(preference!.facet, SLOT_KEYS)).toEqual([]);
+	}, FULL_PIPELINE_TIMEOUT);
+
 	it('writes no optional member that is false or empty', async () => {
-		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('regex') });
+		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('python') });
 		const record = buildNodeModel(nodeMap, generatedIdTables);
 		const empty = (value: unknown): boolean => value === false || (Array.isArray(value) && value.length === 0) || (typeof value === 'object' && value !== null && !Array.isArray(value) && Object.keys(value).length === 0);
 		const empties: string[] = [];

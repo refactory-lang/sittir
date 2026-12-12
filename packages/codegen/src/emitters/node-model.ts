@@ -1,6 +1,7 @@
 import {
 	ALIAS_KEYS,
 	COMPOUND_KEYS,
+	DELIMITER_PREFERENCE_KEYS,
 	ENUM_KEYS,
 	KEYWORD_KEYS,
 	LIST_KEYS,
@@ -21,6 +22,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { optionDefaultOf } from '../compiler/model/factory-map.ts';
 import { armIdOf } from '../compiler/model/render-options-rs.ts';
 import { shownAsOf } from '../compiler/model/node-model.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { collectKindEntries } from '../compiler/model/kind-discriminant.ts';
 import { printRecordLines } from '../util/record-lines.ts';
@@ -39,6 +41,7 @@ interface Keys {
 
 interface Context {
 	readonly kindEntries: readonly KindEnumEntry[];
+	readonly nodeMap: NodeMap;
 }
 
 type Writer = (value: never, owner: never, context: Context) => unknown;
@@ -77,11 +80,10 @@ const WRITERS: Readonly<Record<string, Writer>> = {
 	storageNode: ((node: AssembledNode) => node.kind) as Writer,
 	subtypes: ((refs: readonly NodeBackedRef[]) => sorted(refs.map((ref) => storageKindOfValue(ref)))) as Writer,
 	defaultVariantSubtype: ((ref: { readonly node: ReferenceTarget }) => storageKindOfRef(ref.node)) as Writer,
-	delimiterPreference: ((preference: { readonly open: { readonly name: string }; readonly token: { readonly kind: string }; readonly facet: AssembledNonterminal }, _owner: unknown, context: Context) => ({
-		open: preference.open.name,
-		token: preference.token.kind,
-		facet: { ...writeMembers(SLOT_KEYS, preference.facet, context), optionDefaultArm: preference.facet.optionDefaultArm }
-	})) as Writer,
+	delimiterPreference: ((preference: object, _owner: unknown, context: Context) => writeMembers(DELIMITER_PREFERENCE_KEYS, preference, context)) as Writer,
+	open: ((slot: { readonly name: string }) => slot.name) as Writer,
+	token: ((node: { readonly kind: string }) => node.kind) as Writer,
+	facet: ((facet: AssembledNonterminal, _owner: unknown, context: Context) => ({ ...writeMembers(SLOT_KEYS, facet, context), optionDefaultArm: facet.optionDefaultArm })) as Writer,
 	members: ((members: readonly { readonly kind: string; readonly text: string }[], node: { readonly kind: string; readonly values: readonly string[] }) => {
 		const unresolved = node.values.filter((value) => !members.some((member) => member.text === value));
 		if (unresolved.length > 0) throw new Error(`node model: enum '${node.kind}' has values no member resolves: ${unresolved.join(', ')}`);
@@ -99,7 +101,7 @@ const WRITERS: Readonly<Record<string, Writer>> = {
 
 function writeMembers(keys: Keys, instance: object, context: Context): Record<string, unknown> {
 	const read = (key: string): unknown => {
-		const value = (instance as Record<string, unknown>)[key];
+		const value = key === 'storageInfo' ? resolveFieldStorageInfo(instance as AssembledNonterminal, context.nodeMap) : (instance as Record<string, unknown>)[key];
 		const write = WRITERS[key] as ((value: unknown, owner: unknown, context: Context) => unknown) | undefined;
 		return value === undefined || write === undefined ? value : write(value, instance, context);
 	};
@@ -125,5 +127,5 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 	const displayUnions = Object.fromEntries([...nodeMap.displayUnions].sort(([a], [b]) => compareOrdinal(a, b)));
 	const unshown = [...shownAsOf(displayUnions, nodeMap.fieldAliasMap, kindEntries).keys()].filter((storage) => !nodeMap.nodes.has(storage));
 	if (unshown.length > 0) throw new Error(`node model: ${unshown.join(', ')} show as a display but have no node to carry it`);
-	return writeMembers(NODE_MAP_KEYS, nodeMap, { kindEntries }) as unknown as NodeModelRecord;
+	return writeMembers(NODE_MAP_KEYS, nodeMap, { kindEntries, nodeMap }) as unknown as NodeModelRecord;
 }

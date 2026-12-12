@@ -600,3 +600,11 @@ One family a kind covers, as written: its path, the cases the family allows, the
 ### `packages/model/src/node-model-portable.ts::PortableSlotRoute`
 
 A slot route as the portable node model writes it, by route: `slot` (the slot's name and an except list), `kind`, `presence` (its token), `nested` (its parent and slot) or `delimiter`, each with its name and path, and a flag or spelled marker where the route has one.
+
+### `packages/model/src/node-model.ts::DELIMITER_PREFERENCE_KEYS`
+
+The key list of a delimiter preference's written form: the opening slot, the token and the facet slot.
+
+### `packages/model/src/node-model.ts::VALUE_KEYS_COVER`
+
+A compile-time proof that the two value variants' key lists together hold every member of `ValueShape`: a member added to the shape and listed in neither fails to compile here.
