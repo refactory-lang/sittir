@@ -7,12 +7,13 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
 use sittir_core::arena::side::{run_entries_decoded, RunEntry, SideRecord};
-use sittir_core::arena::{coordinate_cell, prepare_root, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, ListCell, RecordCells, RecordShape, RecordSink};
-use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
+use sittir_core::arena::{prepare_root, Address, ArenaRead, ArenaChunks, Cell, CellAt, RecordCells, RecordShape};
+use sittir_parity_tests::{coordinate_of, PlacedCell, Rebuilt as RebuiltRecord};
+use sittir_core::engine::{Engine, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::render::ThroughTemplates;
-use sittir_core::slot::{ChangedEdges, NodeCoordinate};
-use sittir_core::types::{KindId, NodeId, NodeIndex, Span, TreeId};
+use sittir_core::slot::ChangedEdges;
+use sittir_core::types::{KindId, NodeId};
 
 struct Peak;
 
@@ -76,35 +77,40 @@ struct Rendered {
     entries: u64,
 }
 
-/// The entries of the runs of the records under the record at `root`.
-fn run_entries(arena: &dyn ArenaRead, root: Address) -> u64 {
-    let (mut pending, mut entries) = (vec![root], 0);
-    while let Some(at) = pending.pop() {
-        let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
-        entries += side.run.len() as u64;
-        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
-    }
-    entries
+/// The children the records under the rust record at `root` hold: the
+/// entries of their runs, and the child records their cells name that their
+/// runs leave out.
+fn children(arena: &dyn ArenaRead, root: Address) -> u64 {
+    let shape = <RustNode as RecordCells>::shape;
+    sittir_parity_tests::records_under(arena, root, shape)
+        .into_iter()
+        .map(|at| {
+            let run = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record").run;
+            let in_run = |child: &Address| run.iter().any(|entry| matches!(entry, RunEntry::Record { at } if at == child));
+            (run.len() + sittir_parity_tests::cell_children(arena, at, shape).iter().filter(|child| !in_run(child)).count()) as u64
+        })
+        .sum()
 }
 
 /// One render of the rust `source`'s root, from its templates when
 /// `templates`: its peak heap above what it held before and above its
-/// output, and the run entries it decoded against those its records hold.
+/// output, and the run entries it decoded against the children its records
+/// hold.
 fn rendered(source: &str, templates: bool) -> Rendered {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let options = engine.options().clone();
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
     let built = engine.written().built();
-    let entries = run_entries(&*built, root);
+    let entries = children(&*built, root);
     let prepare_peak = {
         let trees = SourceRecords::new(&engine, &built, |_| Ok(()));
         let read = ReadSources::over(&trees);
         let through = ThroughTemplates(&read);
-        let kind = built.header_kind(root, sittir_rust::RustGrammar::KIND_BITS).expect("a kind");
+        let kind = built.header_kind(root).expect("a kind");
         let at = CellAt { cell: Cell::Child { kind, at: root, changed: ChangedEdges::default() }, node: Some(NodeId::record(root.0)), site: None };
         let before = LIVE.with(std::cell::Cell::get);
         HIGHEST.with(|highest| highest.set(before));
-        let prepared = prepare_root::<_, sittir_rust::render::node::AnyNode>(Some(&*built), &*built, engine.written(), at, &RenderContext::new(&options, &through), sittir_rust::RustGrammar::KIND_BITS).expect("a prepare");
+        let prepared = prepare_root::<_, sittir_rust::render::node::AnyNode>(Some(&*built), &*built, engine.written(), at, &RenderContext::new(&options, &through)).expect("a prepare");
         let held = HIGHEST.with(std::cell::Cell::get).saturating_sub(before);
         drop(prepared);
         held
@@ -113,7 +119,7 @@ fn rendered(source: &str, templates: bool) -> Rendered {
     HIGHEST.with(|highest| highest.set(before));
     let text = engine.render_at(&built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
     let (peak, decoded) = (HIGHEST.with(std::cell::Cell::get), run_entries_decoded() - decoded);
-    assert_eq!(text, source, "the render is the source");
+    assert_eq!(text, source.as_bytes(), "the render is the source");
     Rendered { above_output: peak.saturating_sub(before + text.capacity()), prepare_peak, decoded, entries }
 }
 
@@ -160,8 +166,8 @@ fn a_render_keeps_no_row_per_node() {
     }
 }
 
-/// The direct row reads a template render makes per ten run entries of a
-/// wide list. It only falls.
+/// The direct row reads a template render makes per ten children the
+/// records of a wide list hold. It only falls.
 const TEMPLATE_DECODES_PER_TEN_ENTRIES: u64 = 39;
 
 #[test]
@@ -170,7 +176,7 @@ fn a_wide_list_renders_in_linear_run_decodes() {
     assert!(plain[2] <= plain[0], "a plain render's run decodes grow with the list: {plain:?} at 100, 400 and 1600 items");
     for items in [100, 400, 1600] {
         let render = rendered(&wide_list(items), true);
-        assert!(render.decoded * 10 <= render.entries * TEMPLATE_DECODES_PER_TEN_ENTRIES, "{items} items: a template render decoded {} run entries of the {} the records hold", render.decoded, render.entries);
+        assert!(render.decoded * 10 <= render.entries * TEMPLATE_DECODES_PER_TEN_ENTRIES, "{items} items: a template render decoded {} run entries against the {} children the records hold", render.decoded, render.entries);
     }
 }
 
@@ -207,6 +213,10 @@ impl ArenaRead for CountedChunks<'_> {
         self.0.string_chunk(n)
     }
 
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
+        self.0.text_ref_chunk(n)
+    }
+
     fn parsed_chunk(&self, n: u32) -> bool {
         self.0.parsed_chunk(n)
     }
@@ -219,7 +229,7 @@ impl ArenaRead for CountedChunks<'_> {
 #[test]
 fn a_side_record_reads_its_fields_from_one_lookup_of_its_chunk() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
+    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("// c\nfn f() {}\n").expect("a parse").root.expect("a root");
     let built = engine.written().built();
     let side = Address(built.words(root, 2).expect("a header")[1]);
     let counted = CountedChunks(&*built, std::cell::Cell::new(0));
@@ -270,7 +280,7 @@ fn a_render_of_many_parsed_records_reads_their_read_s_list_once_a_call() {
         let built = engine.written().built();
         let before = engine.written().list_reads();
         let text = engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).expect("a render");
-        assert_eq!(text, source, "the render is the source");
+        assert_eq!(text, source.as_bytes(), "the render is the source");
         engine.written().list_reads() - before
     };
     let (few, many) = (reads(4), reads(64));
@@ -289,83 +299,26 @@ fn a_calls_records_read_the_engines_options_through_a_borrow() {
 }
 
 type RustNode = sittir_rust::render::AnyNode;
-type RustStore = sittir_core::trivia_store::TriviaStore<<sittir_rust::RustGrammar as EngineGrammar>::Trivia>;
 
 fn shape_of(built: &ArenaChunks, at: Address) -> RecordShape {
-    <RustNode as RecordCells>::shape(built.header_kind(at, sittir_rust::RustGrammar::KIND_BITS).expect("a kind")).expect("a shape")
-}
-
-fn coordinate(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
-    let mut coordinate = NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span).named(Some(name));
-    coordinate.kind = Some(kind);
-    coordinate
-}
-
-/// The parsed node `value`, item `item` of the cell `word` of the record at
-/// `holder`, as a built record links it.
-fn held(built: &ArenaChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
-    match value {
-        Cell::ParsedLeaf { kind, span, .. } => coordinate(kind, span, NodeId::leaf(holder.0, word, item)),
-        Cell::Child { kind, at, .. } => {
-            let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
-            coordinate(kind, side.at.expect("a parsed record's row").span, NodeId::record(at.0))
-        }
-        other => panic!("a cell holding {other:?}"),
-    }
-}
-
-fn linked(chunks: &mut ArenaChunks, store: &RustStore, coordinate: &NodeCoordinate) -> u32 {
-    let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
-    coordinate_cell(&mut RecordSink::built(chunks, store, &mut unlinked), coordinate).expect("a link").0
-}
-
-/// A built record of the kind of the parsed record at `at`, linking what
-/// each of its single cells holds, its list cells replaced by `list`.
-fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list: Option<&[u32]>) -> Address {
-    let shape = shape_of(chunks, at);
-    let mut words = vec![0; shape.built_words as usize];
-    let kind = chunks_kind(chunks, at);
-    words[0] = BuiltWriter::new(chunks).header(kind, 0).expect("a header");
-    for &cell in shape.cells {
-        if cell.run.is_some() {
-            if let Some(list) = list {
-                words[cell.built as usize] = BuiltWriter::new(chunks).run(list).expect("a run").0;
-            }
-            continue;
-        }
-        let arena: &ArenaChunks = chunks;
-        let parsed = Cell::decode_parsed(&arena.words(at, shape.words).expect("a record")[cell.word as usize..(cell.word + cell.width) as usize], cell, at, arena, sittir_rust::RustGrammar::KIND_BITS).expect("a cell");
-        if !matches!(parsed, Cell::Absent) {
-            let linked_at = held(chunks, at, cell.word, 0, parsed);
-            words[cell.built as usize] = linked(chunks, store, &linked_at);
-        }
-    }
-    BuiltWriter::new(chunks).record(&words, true).expect("a built record")
+    <RustNode as RecordCells>::shape(built.header_kind(at).expect("a kind")).expect("a shape")
 }
 
 fn chunks_kind(built: &ArenaChunks, at: Address) -> KindId {
-    built.header_kind(at, sittir_rust::RustGrammar::KIND_BITS).expect("a kind")
+    built.header_kind(at).expect("a kind")
 }
 
 /// The parsed records under `root` whose list holds `items` items, in
 /// document order, each with those items.
 fn lists_of(built: &ArenaChunks, root: Address, items: usize) -> Vec<(Address, Vec<Cell>)> {
-    let (mut pending, mut lists) = (vec![root], Vec::new());
-    while let Some(at) = pending.pop() {
-        let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
-        pending.extend(side.run.iter().rev().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
+    let mut lists = Vec::new();
+    for at in sittir_parity_tests::records_under(built, root, <RustNode as RecordCells>::shape) {
         let Some(shape) = <RustNode as RecordCells>::shape(chunks_kind(built, at)) else { continue };
         let words = built.words(at, shape.words).expect("a record");
-        for &cell in shape.cells {
-            let Some(width) = cell.run else { continue };
-            let word = words[cell.word as usize];
-            if word == 0 {
-                continue;
-            }
-            let list = ListCell::of_word(sittir_core::arena::CellWord(word), built).expect("a list");
-            if list.len as usize == items {
-                let held = list.items(built, width).expect("items").map(|item| Cell::decode_parsed(item, cell, at, built, sittir_rust::RustGrammar::KIND_BITS).expect("an item")).collect();
-                lists.push((at, held));
+        for &cell in shape.cells.iter().filter(|cell| cell.run) {
+            let held = sittir_parity_tests::slot_cells(built, words, cell);
+            if !held.is_empty() && held.len() == items {
+                lists.push((at, held.into_iter().map(|item| Cell::decode(item, built).expect("an item")).collect()));
             }
         }
     }
@@ -402,43 +355,25 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
         let mut chunks = engine.written().built_mut();
         let lists = lists_of(&chunks, root, items);
         let (first, first_items) = lists.first().expect("a list").clone();
-        let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run.is_some()).expect("a list cell").word;
-        let link = |chunks: &mut ArenaChunks, holder: Address, item: usize, value: Cell| {
-            let coordinate = held(chunks, holder, list_word, u32::try_from(item).expect("an item"), value);
-            linked(chunks, &store, &coordinate)
-        };
-        let mut cells = Vec::with_capacity(items * 2);
-        match shape {
-            Rebuilt::Reversed => {
-                for (item, &value) in first_items.iter().enumerate().rev() {
-                    cells.push(link(&mut chunks, first, item, value));
-                }
-            }
-            Rebuilt::CommentOnEveryItem => {
-                for (item, &value) in first_items.iter().enumerate() {
-                    cells.push(link(&mut chunks, first, item, value));
-                }
-            }
+        let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run).expect("a list cell").word;
+        let placed = |chunks: &ArenaChunks, holder: Address, item: usize, value: Cell| PlacedCell::Node(coordinate_of(chunks, holder, list_word, u32::try_from(item).expect("an item"), value));
+        let cells: Vec<PlacedCell> = match shape {
+            Rebuilt::Reversed => first_items.iter().enumerate().rev().map(|(item, &value)| placed(&chunks, first, item, value)).collect(),
+            Rebuilt::CommentOnEveryItem => first_items.iter().enumerate().map(|(item, &value)| placed(&chunks, first, item, value)).collect(),
             Rebuilt::Interleaved => {
                 let (second, second_items) = lists[1].clone();
-                for (item, (&one, &other)) in first_items.iter().zip(&second_items).enumerate() {
-                    cells.push(link(&mut chunks, first, item, one));
-                    cells.push(link(&mut chunks, second, item, other));
-                }
+                first_items.iter().zip(&second_items).enumerate().flat_map(|(item, (&one, &other))| [placed(&chunks, first, item, one), placed(&chunks, second, item, other)]).collect()
             }
-            Rebuilt::AlternatingWithCalls => {
-                for (item, &value) in first_items.iter().enumerate() {
-                    cells.push(match value {
-                        Cell::Child { at, .. } => {
-                            let call = rebuilt_record(&mut chunks, &store, at, None);
-                            sittir_core::arena::CellWord::of(call, ChangedEdges::default()).expect("a cell").0
-                        }
-                        value => link(&mut chunks, first, item, value),
-                    });
-                }
-            }
-        }
-        rebuilt_record(&mut chunks, &store, first, Some(&cells))
+            Rebuilt::AlternatingWithCalls => first_items
+                .iter()
+                .enumerate()
+                .map(|(item, &value)| match value {
+                    Cell::Child { at, .. } => PlacedCell::Rebuilt(RebuiltRecord::of(&*chunks, at, RustNode::shape, None)),
+                    value => placed(&chunks, first, item, value),
+                })
+                .collect(),
+        };
+        RebuiltRecord::of(&*chunks, first, RustNode::shape, Some(cells)).written(&mut chunks, &store)
     };
     (engine, at)
 }
@@ -450,7 +385,7 @@ fn decoded_rebuilding(shape: Rebuilt, items: usize) -> u64 {
     let options = engine.options().clone();
     let built = engine.written().built();
     let before = run_entries_decoded();
-    let text = engine.render_at(&built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render");
+    let text = sittir_parity_tests::rendered_text(engine.render_at(&built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"));
     let decoded = run_entries_decoded() - before;
     if matches!(shape, Rebuilt::CommentOnEveryItem) {
         assert_eq!(text.matches("/* c */").count(), items, "every item keeps its comment");
@@ -481,7 +416,7 @@ fn a_built_records_prepare_reads_its_words_and_sides_once() {
     let read = ReadSources::over(&trees);
     let kind = chunks_kind(&built, at);
     let root = CellAt { cell: Cell::Child { kind, at, changed: ChangedEdges::default() }, node: None, site: None };
-    drop(prepare_root::<_, RustNode>(Some(&counted), &counted, engine.written(), root, &RenderContext::new(&options, &read), sittir_rust::RustGrammar::KIND_BITS).expect("a prepare"));
+    drop(prepare_root::<_, RustNode>(Some(&counted), &counted, engine.written(), root, &RenderContext::new(&options, &read)).expect("a prepare"));
     let records = u32::try_from(items / 2 + 1).expect("a count");
     let lookups = counted.1.get();
     assert!(lookups <= records * PREPARE_LOOKUPS_A_BUILT_RECORD, "{lookups} chunk lookups preparing {records} built records, over {PREPARE_LOOKUPS_A_BUILT_RECORD} a record");

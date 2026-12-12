@@ -79,7 +79,7 @@ fn a_snapshot_s_trivia_placement_descends_from_the_root_as_often_at_any_depth() 
 fn the_trivia_walk_of_a_chain_folds_the_same_bounds_at_each_level() {
     let folds = [100, 200, 400].map(|levels| {
         let tree = parsed_rust(&tuple_chain(levels));
-        let folds = sittir_core::trivia_table::walk(&mut tree.nodes(), NodeIndex::ROOT, &tuple_chain(levels)).folds;
+        let folds = sittir_core::trivia_table::walk(&mut tree.nodes(), NodeIndex::ROOT, tuple_chain(levels).as_bytes()).folds;
         folds
     });
     let [one, two, four] = folds;

@@ -18,7 +18,7 @@ use sittir_parity_tests::fixture_sources;
 fn items_set_apart<G: EngineGrammar + Copy>(grammar: G, options: fn() -> sittir_core::options::ResolvedOptions, name: &str) -> usize {
     let mut apart = 0;
     for source in fixture_sources(name) {
-        let lines = sittir_core::points::LineTable::with_blank_rows(&source);
+        let lines = sittir_core::points::LineTable::with_blank_rows(source.as_bytes());
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Ok(tree) = engine.parse(&source, claim_tree_id().expect("a tree id")) else { continue };
         let mut nodes = tree.nodes();
@@ -28,7 +28,7 @@ fn items_set_apart<G: EngineGrammar + Copy>(grammar: G, options: fn() -> sittir_
             pending.extend(nodes.kids(index).iter().map(|kid| kid.index));
             let Some(routed) = grammar.slot_routes(&mut nodes, &holder) else { continue };
             let span = Span { start: holder.start, end: holder.end };
-            for (item, set_apart) in sittir_core::list_slots::list_items(&routed, &source) {
+            for (item, set_apart) in sittir_core::list_slots::list_items(&routed, source.as_bytes()) {
                 if set_apart.is_some() {
                     apart += 1;
                     assert_eq!(lines.holds_blank_line(span), Some(true), "{name}: item {item:?} of the holder at {span:?} in {source:?}");

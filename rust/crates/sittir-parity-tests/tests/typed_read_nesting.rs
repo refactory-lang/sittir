@@ -91,7 +91,7 @@ fn read_on_thread(probe: Probe, stack: usize, end: fn(RenderRoot)) -> usize {
         .stack_size(stack)
         .spawn(move || {
             let tree = parse(&source);
-            let mut ctx = ReadCtx::new(&source, sittir_core::types::TreeId(1), <sittir_rust::render::AnyNode as sittir_core::read::ReadNode>::decided_kind);
+            let mut ctx = ReadCtx::new(source.as_str(), sittir_core::types::TreeId(1), <sittir_rust::render::AnyNode as sittir_core::read::ReadNode>::decided_kind);
             end(RenderRoot::read_root(&mut tree.walk(), &mut ctx, Depth::All).unwrap());
             sittir_core::stack::segments_grown()
         })
@@ -132,7 +132,7 @@ fn root_height(probe: Probe) -> Option<u16> {
         .stack_size(FOUR_MIB)
         .spawn(move || {
             let tree = parse(&source);
-            let mut ctx = ReadCtx::new(&source, sittir_core::types::TreeId(1), <sittir_rust::render::AnyNode as sittir_core::read::ReadNode>::decided_kind);
+            let mut ctx = ReadCtx::new(source.as_str(), sittir_core::types::TreeId(1), <sittir_rust::render::AnyNode as sittir_core::read::ReadNode>::decided_kind);
             let root = RenderRoot::read_root(&mut tree.walk(), &mut ctx, Depth::All).unwrap();
             let height = Height::tallest(&root);
             release(root);

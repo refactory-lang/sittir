@@ -4,7 +4,7 @@
 //! which keeps it only when `sittir-core` is built with the arena.
 //!
 //! A struct writes its built record from its stamps alone: a boolean slot
-//! sets its bit, a count slot writes its count to its word, a slot writes its one-word cell at its built place, a list its
+//! sets its bit, a count slot writes its count to its word, a slot writes its one-word cell at its word, a list its
 //! run, a capture its text, and a print setting goes to the side record. A
 //! text leaf writes a leaf cell and no record of cells. A choice writes the
 //! cell of the variant it holds, and a unit arm its kind.
@@ -32,13 +32,12 @@ fn slot_write(field: &Field<'_>, slot: &SlotAttrs, capture: bool) -> syn::Result
     if let Some(bit) = slot.cell.bit {
         return Ok(quote!(__words[#at] |= u32::from(self.#name) << #bit;));
     }
-    let built = slot.cell.built.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its built cell (`built = …`)")))? as usize;
     let key = field.key.as_ref().ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its wire key")))?;
-    if slot.cell.run.is_some() {
-        return Ok(quote!(__words[#built] = ::sittir_core::arena::write_list(__sink, self.#name.iter(), #key)?.0;));
+    if slot.cell.run {
+        return Ok(quote!(__words[#at] = ::sittir_core::arena::write_list(__sink, self.#name.iter(), #key)?.0;));
     }
     if !capture {
-        return Ok(quote!(__words[#built] = ::sittir_core::arena::write_slot(__sink, &self.#name, #key)?.0;));
+        return Ok(quote!(__words[#at] = ::sittir_core::arena::write_slot(__sink, &self.#name, #key)?.0;));
     }
     let cell = if inner_of(field.ty, "Option").is_some() {
         quote! {
@@ -50,15 +49,14 @@ fn slot_write(field: &Field<'_>, slot: &SlotAttrs, capture: bool) -> syn::Result
     } else {
         quote!(::sittir_core::arena::captured_cell(__sink, &self.#name)?)
     };
-    Ok(quote!(__words[#built] = (#cell).0;))
+    Ok(quote!(__words[#at] = (#cell).0;))
 }
 
 /// A struct's record writer; none for a struct with no stamped record.
 pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
-    if attrs.words.is_none() {
+    let Some(words) = attrs.words else {
         return Ok(TokenStream::new());
-    }
-    let words = attrs.built_words.ok_or_else(|| syn::Error::new_spanned(ident, format!("`{ident}` has a record, so it states its built width: `#[node(built_words = …)]`")))?;
+    };
     let layout = fields
         .iter()
         .find(|field| matches!(field.role, Role::Layout))
@@ -271,7 +269,7 @@ mod tests {
     #[test]
     fn a_struct_writes_each_stamped_slot_at_its_word_and_its_settings_to_its_side_record() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::BLOCK, item = statements, words = 7, built_words = 5)]
+            #[node(kind = kind::BLOCK, item = statements, words = 5)]
             pub struct BlockNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -282,16 +280,16 @@ mod tests {
                 #[slot(presence = kind::ASYNC, word = 2, bit = 3)]
                 pub r#async: bool,
                 #[wire(key = "_label")]
-                #[slot(field = field::LABEL, word = 3, width = 3, forms = 1, built = 3)]
+                #[slot(field = field::LABEL, word = 3)]
                 pub label: Option<SlotValue<LabelNode>>,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 6, width = 1, run = 3, forms = 1, built = 4)]
+                #[slot(field = field::STATEMENTS, word = 4, run)]
                 pub statements: Vec<SlotValue<StatementNode>>,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
                 pub delimiter: Option<Delimiter>,
                 #[wire(key = "_statements_separator_space")]
-                #[space(slot = 6, side = after, site = options::SITE_X)]
+                #[space(slot = 4, side = after, site = options::SITE_X)]
                 pub statements_separator_space: Option<KindId>,
             }
         })
@@ -301,8 +299,8 @@ mod tests {
         assert!(has(&out, r#"__words[3usize] = ::sittir_core::arena::write_slot(__sink, &self.label, "_label")?.0;"#));
         assert!(has(&out, r#"__words[4usize] = ::sittir_core::arena::write_list(__sink, self.statements.iter(), "_statements")?.0;"#));
         assert!(has(&out, "__side.delimiter = self.delimiter;"));
-        assert!(has(&out, "__side.slot_mut(6u32).space_after = ::core::option::Option::Some(space);"));
-        assert!(has(&out, r#"|key: &str, item: u32| match (key, item) { ("_async", 0) => ::core::option::Option::Some((2u32, 3u32)), ("_label", item) => ::core::option::Option::Some((3u32, item)), ("_statements", item) => ::core::option::Option::Some((6u32, item)),"#));
+        assert!(has(&out, "__side.slot_mut(4u32).space_after = ::core::option::Option::Some(space);"));
+        assert!(has(&out, r#"|key: &str, item: u32| match (key, item) { ("_async", 0) => ::core::option::Option::Some((2u32, 3u32)), ("_label", item) => ::core::option::Option::Some((3u32, item)), ("_statements", item) => ::core::option::Option::Some((4u32, item)),"#));
         assert!(has(&out, "::sittir_core::arena::write_record(__sink, __kind, 5u32, __layout,"));
         assert!(has(&out, "self.__write_as(__sink, __KIND,"));
         assert!(!has(&out, "write_cell_shown"));
@@ -311,7 +309,7 @@ mod tests {
     #[test]
     fn an_envelope_over_a_list_writes_the_list_under_its_own_kind_and_layout() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::ELEMENT_BINDING, display, content = content, content_list, words = 5, built_words = 3, fields = BindingFields)]
+            #[node(kind = kind::ELEMENT_BINDING, display, content = content, content_list, words = 3, fields = BindingFields)]
             pub struct BindingNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -319,7 +317,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }
         })
@@ -332,7 +330,7 @@ mod tests {
     #[test]
     fn a_text_leaf_writes_a_leaf_cell() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::IDENTIFIER, text, words = 2, built_words = 2)]
+            #[node(kind = kind::IDENTIFIER, text, words = 2)]
             pub struct IdentifierNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -350,19 +348,19 @@ mod tests {
     #[test]
     fn a_token_interior_writes_each_capture_as_a_captured_string_at_its_built_word() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 8, built_words = 5)]
+            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 5)]
             pub struct DecimalNode {
                 #[wire(key = "$_layout")]
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole", word = 2, width = 2, forms = 4, built = 2)]
+                #[slot(capture = "whole", word = 2)]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix", word = 4, width = 2, forms = 4, built = 3)]
+                #[slot(capture = "suffix", word = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 6, width = 2, forms = 4, built = 4)]
+                #[slot(word = 4)]
                 pub verbatim: Option<String>,
             }
         })

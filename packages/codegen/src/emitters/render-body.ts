@@ -491,6 +491,12 @@ export type EdgePartSpec =
 	| { readonly cell: string; readonly kinds?: readonly string[] }
 	| { readonly guarded: string; readonly token: string; readonly kinds?: readonly string[] };
 
+export interface KindEdge {
+	readonly kindId: number;
+	readonly side: 'before' | 'after';
+	readonly flank?: boolean;
+}
+
 interface EdgeGuard {
 	readonly slot: string;
 	readonly kinds?: readonly string[];
@@ -653,7 +659,7 @@ export function liftGates(body: Body, viewOf: (name: string) => ViewKind): Lifte
 export interface RustBodyPrinter {
 	readonly field: (name: string) => string;
 	/** The kind id and side of a seam that is the kind's own edge, written from the node's base edges. */
-	readonly edge?: (name: string) => { readonly kindId: number; readonly side: 'before' | 'after' } | undefined;
+	readonly edge?: (name: string) => KindEdge | undefined;
 	/** The `options::SITE_*` constant of the seam site a body names. */
 	readonly site: (name: string) => string;
 	/** The Rust slice literal naming these kinds' ids, for a kind-gated arm. */
@@ -821,7 +827,8 @@ function printStatements(
 				const edge = printer.edge?.(node.field);
 				if (edge !== undefined) {
 					const side = edge.side === 'before' ? 'Before' : 'After';
-					lines.push(`${pad}w.edge(::sittir_core::types::KindId(${edge.kindId}), ::sittir_core::options::Side::${side}, ::sittir_core::layout::BodyLayout::edges(node.layout()).${edge.side});`);
+					const args = `::sittir_core::types::KindId(${edge.kindId}), ::sittir_core::options::Side::${side}, ::sittir_core::layout::BodyLayout::edges(node.layout()).${edge.side}`;
+					lines.push(`${pad}${edge.flank === undefined ? `w.edge(${args})` : `w.root_edge(${args}, ${edge.flank})`};`);
 				} else {
 					lines.push(`${pad}w.site_at(${printer.site(node.field)});`);
 				}

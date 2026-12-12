@@ -41,7 +41,7 @@ fn the_members_of_every_subtree_count_as_a_walk_of_it() {
         let mut parser = tree_sitter::Parser::new();
         parser.set_language(&sittir_python::language()).expect("the language");
         let tree = parser.parse(source, None).expect("a parse");
-        let members = DepthMembers::of(&mut sittir_core::nodes::TreeNodes::new(&tree, source, &sittir_core::layout::LayoutWorkCounter::default()), kinds);
+        let members = DepthMembers::of(&mut sittir_core::nodes::TreeNodes::new(&tree, source.as_bytes(), &sittir_core::layout::LayoutWorkCounter::default()), kinds);
         let count = sittir_core::read::descendant_count(&tree.root_node());
         assert_eq!(members.walked(), count, "{source:?}: the walk visits every node once");
         for index in 0..count {
@@ -91,7 +91,7 @@ fn rendered_root(tree: &sittir_core::engine::ParsedTree<sittir_python::PythonGra
     let options = sittir_python::render::options::defaults();
     let seating = tree.seating();
     let ctx = sittir_core::prepare::RenderContext::new(&options, &seating);
-    sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(coord), &ctx).expect("a render").1
+    String::from_utf8(sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(coord), &ctx).expect("a render").1).expect("a render writes UTF-8")
 }
 
 #[test]

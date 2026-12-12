@@ -116,11 +116,31 @@ impl<S: Slot> Slot for Option<S> {
     }
 }
 
-impl Slot for str {
+impl Slot for [u8] {
     fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
         write_literal(prefix, w)?;
-        w.text(self)?;
+        w.text_bytes(self)?;
         write_literal(suffix, w)
+    }
+
+    fn is_present(&self) -> bool {
+        true
+    }
+}
+
+impl Slot for crate::utf8::Text<'_> {
+    fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
+        self.as_bytes().write_slot(prefix, suffix, w)
+    }
+
+    fn is_present(&self) -> bool {
+        true
+    }
+}
+
+impl Slot for str {
+    fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
+        self.as_bytes().write_slot(prefix, suffix, w)
     }
 
     fn is_present(&self) -> bool {
@@ -130,7 +150,7 @@ impl Slot for str {
 
 impl Slot for String {
     fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
-        self.as_str().write_slot(prefix, suffix, w)
+        self.as_bytes().write_slot(prefix, suffix, w)
     }
 
     fn is_present(&self) -> bool {
@@ -406,12 +426,12 @@ mod presence_tests {
     }
 
     fn rendered(flag: bool) -> String {
-        let mut s = String::new();
+        let mut s = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut s, crate::spacing::WordMatcher::default_ident());
         let view = View::new(Presence::new(flag, Keyword), "{}");
         view.render(&mut w).unwrap();
         w.finish().unwrap();
-        s
+        String::from_utf8(s).unwrap()
     }
 
     #[test]

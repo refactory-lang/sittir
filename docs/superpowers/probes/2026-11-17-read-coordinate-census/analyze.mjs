@@ -107,12 +107,12 @@ for (const t of tallies) {
 	}
 	const NODE = 1, UNIT = 2, TEXT = 4;
 	let cellWordsToday = 0, cellWordsOneWord = 0;
-	for (const [key, { n, words }] of Object.entries(t.cell_shapes)) {
+	for (const [key, { n, words }] of Object.entries(t.cell_shapes ?? {})) {
 		const forms = Number(key.replace(/^item /, '').split('/')[0]);
 		cellWordsToday += words;
 		cellWordsOneWord += n * (forms & TEXT ? 2 : 1);
 	}
-	const total = t.chunk_words;
+	const total = t.live_words;
 	const template = Object.entries(roles).filter(([k]) => k.startsWith('template token')).reduce((a, [, v]) => a + v.words, 0);
 	const options = {
 		today: 0,

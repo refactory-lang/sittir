@@ -42,24 +42,23 @@ fn malformed(what: &'static str, word: u32) -> ArenaError {
 /// # Errors
 ///
 /// What the root's prepare refuses.
-pub fn prepare_root<T, N: PrepareRecord<T> + super::RecordCells>(reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<T>, root: CellAt, ctx: &RenderContext<'_>, bits: u32) -> Result<Prepared<T>, RenderError> {
+pub fn prepare_root<T, N: PrepareRecord<T> + super::RecordCells>(reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<T>, root: CellAt, ctx: &RenderContext<'_>) -> Result<Prepared<T>, RenderError> {
     let mut prepared = Prepared::new();
     prepared.set_root_facet(ctx.root_facet);
-    N::prepare_record(&mut RecordPrep::new(&mut prepared, reads, built, ctx.sources, store, bits), root, ctx)?;
+    N::prepare_record(&mut RecordPrep::new(&mut prepared, reads, built, ctx.sources, store), root, ctx)?;
     Ok(prepared)
 }
 
 /// What a record's prepare reads and writes besides the record: the overlay
 /// it fills, beside the built arena that holds the records reads left, the
 /// built arena, the render's trees and the store of written sides, which
-/// it only reads, and the bits the grammar's kind fields take.
+/// it only reads.
 pub struct RecordPrep<'r, T> {
     prepared: &'r mut Prepared<T>,
     reads: Option<&'r dyn ArenaRead>,
     built: &'r dyn ArenaRead,
     sources: &'r dyn SourceTable,
     store: &'r TriviaStore<T>,
-    bits: u32,
     /// The list of replaced ranges of the read last asked about, by its
     /// own side record (`RecordPrep::replaced`).
     replaced: std::cell::Cell<Option<(Address, super::CellWord)>>,
@@ -67,8 +66,8 @@ pub struct RecordPrep<'r, T> {
 
 impl<'r, T> RecordPrep<'r, T> {
     #[must_use]
-    pub fn new(prepared: &'r mut Prepared<T>, reads: Option<&'r dyn ArenaRead>, built: &'r dyn ArenaRead, sources: &'r dyn SourceTable, store: &'r TriviaStore<T>, bits: u32) -> Self {
-        Self { prepared, reads, built, sources, store, bits, replaced: std::cell::Cell::new(None) }
+    pub fn new(prepared: &'r mut Prepared<T>, reads: Option<&'r dyn ArenaRead>, built: &'r dyn ArenaRead, sources: &'r dyn SourceTable, store: &'r TriviaStore<T>) -> Self {
+        Self { prepared, reads, built, sources, store, replaced: std::cell::Cell::new(None) }
     }
 
     /// The list of replaced ranges of the read whose own side record is at
@@ -90,7 +89,7 @@ impl<'r, T> RecordPrep<'r, T> {
     /// The view context of the source `node` lies in, the built arena for
     /// none, over the overlay as prepare has filled it so far.
     fn view(&self, node: Option<NodeId>) -> Result<RecordCtx<'_, T>, ArenaError> {
-        RecordCtx::of(node, self.built, self.reads, self.sources, self.store, self.prepared, self.bits)
+        RecordCtx::of(node, self.built, self.reads, self.sources, self.store, self.prepared)
     }
 }
 
@@ -220,10 +219,7 @@ impl RecordKey {
                 let place = place_of(view, record)?;
                 Ok(Self { node: view.node(), at: Some(record), side_at, header: super::header_word(words), place })
             }
-            Cell::BuiltLeaf { kind, .. } if claims(kind) => Ok(Self { node: None, at: None, side_at: Address::NONE, header: 0, place: super::built_leaf_place(at.site)? }),
-            Cell::ReadLeaf { kind, at: record, name, .. } if claims(kind) => {
-                Ok(Self { node: None, at: Some(record), side_at: Address::NONE, header: 0, place: super::linked_leaf_place(view, record, name, at.site)? })
-            }
+            Cell::Leaf { kind, .. } if claims(kind) => Ok(Self { node: None, at: None, side_at: Address::NONE, header: 0, place: super::built_leaf_place(at.site)? }),
             Cell::NamedLeaf { kind, id, .. } if claims(kind) => {
                 let place = super::leaf_place(view, id, at.site)?;
                 Ok(Self { node: view.node(), at: None, side_at: Address::NONE, header: 0, place })
@@ -253,7 +249,7 @@ impl RecordKey {
 /// fill at its site starts from; none for a unit or a parsed node.
 fn stored_edges<T>(prep: &RecordPrep<'_, T>, at: CellAt) -> Edges {
     let record = match at.cell {
-        Cell::Child { kind, .. } | Cell::ReadLeaf { kind, .. } => RecordKey::of(prep, at, |named| named == kind).ok(),
+        Cell::Child { kind, .. } => RecordKey::of(prep, at, |named| named == kind).ok(),
         _ => None,
     };
     record.and_then(|key| key.side(prep).ok()).and_then(|side| side.edges).unwrap_or_default()
@@ -533,18 +529,17 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
         let view = prep.view(self.key.node)?;
         let word = self.shape.word;
         let record = self.key.at.ok_or(malformed("slot word", word))?;
-        let reach = if view.node().is_none() { self.shape.built + 1 } else { word + self.shape.width };
-        let words = view.words(record, reach)?;
+        let words = view.words(record, word + 1)?;
         let place = self.key.place;
         let item = |cell: Cell, item: u32| -> Result<Option<Item>, ArenaError> {
             let site = Site { holder: place, word, item: ItemIndex(item) };
             let unit = match cell {
-                Cell::Unit { kind, row: None } if view.node().is_some() && kind != KindId::BLANK => Some(kind),
+                Cell::Unit { kind } if view.node().is_some() && kind != KindId::BLANK => Some(kind),
                 _ => None,
             };
             let cell = match cell {
                 Cell::Absent => match prep.prepared.node(place).and_then(|node| node.slot(word)).and_then(|slot| slot.unit) {
-                    Some(kind) if self.shape.run.is_none() => Cell::Unit { kind, row: None },
+                    Some(kind) if !self.shape.run => Cell::Unit { kind },
                     _ => return Ok(None),
                 },
                 cell => cell,
@@ -552,13 +547,13 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
             let at = CellAt { cell, node: self.key.node, site: Some(site) };
             Ok(Some(Item { at, site, row: view.cell_row(cell)?, unit }))
         };
-        if self.shape.run.is_none() {
+        if !self.shape.run {
             return Ok(Items::One([item(view.slot_cell(words, record, self.shape)?, 0)?]));
         }
-        let (list, run) = view.slot_list(words, self.shape)?;
-        list.items(view.arena(), run)?
+        view.slot_list(words, self.shape)?
+            .cells(view.arena())?
             .zip(0..)
-            .map(|(words, at)| item(view.item_cell(words, record, self.shape, at)?, at))
+            .map(|(cell, at)| item(view.item_cell(cell, record, self.shape, at)?, at))
             .collect::<Result<_, _>>()
             .map(Items::Many)
     }
@@ -587,7 +582,7 @@ fn edge_item<T, N: PrepareRecord<T>>(prep: &RecordPrep<'_, T>, item: Item) -> Ed
 /// whitespace, so the item is the source between its outer whitespace.
 fn unit_edge<T>(prep: &RecordPrep<'_, T>, node: NodeId) -> EdgeItem<'static> {
     let Some(source) = prep.sources.source_of(NodeIdOrCoordinate::of(node)) else { return EdgeItem::Rebuilt };
-    let span = crate::types::Span { start: crate::types::narrow(source.len() - source.trim_start().len()), end: crate::types::narrow(source.trim_end().len()) };
+    let span = crate::types::Span { start: crate::types::narrow(source.len() - crate::utf8::trim_start(source).len()), end: crate::types::narrow(crate::utf8::trim_end(source).len()) };
     EdgeItem::Bytes { node: crate::slot::NodeIdOrOwnedCoordinate::NodeId(node), span }
 }
 
@@ -849,12 +844,12 @@ pub fn own_seat<T>(prep: &RecordPrep<'_, T>, at: CellAt, kind: KindId, table: &[
 }
 
 /// A wrapper record's seat through its content (`SeatTarget` of a wrapper):
-/// the content at the `width`-word slot at `word`, of node type `C`. A parsed
+/// the content at the slot at `word`, of node type `C`. A parsed
 /// content's seat (`coord_seat`) fills the wrapper's own edges; a built
 /// one's is its type's.
 #[must_use]
 pub fn seat_through<T, C: PrepareRecord<T>>(prep: &RecordPrep<'_, T>, at: CellAt, claims: fn(KindId) -> bool, cell: super::CellShape, table: &[Option<SiteId>], ctx: &RenderContext<'_>) -> Option<(Site<PrepPlace>, Edges, SiteId)> {
-    if cell.run.is_some() { return None; }
+    if cell.run { return None; }
     let key = RecordKey::of(prep, at, claims).ok()?;
     let slot = SlotAt::<T, C> { key, shape: cell, node: PhantomData };
     let content = *slot.present(prep).first()?;
@@ -908,7 +903,7 @@ mod tests {
     struct NoSources;
 
     impl SourceTable for NoSources {
-        fn source_of(&self, _: NodeIdOrCoordinate<'_>) -> Option<&str> { None }
+        fn source_of(&self, _: NodeIdOrCoordinate<'_>) -> Option<&[u8]> { None }
     }
 
     #[test]
@@ -919,7 +914,7 @@ mod tests {
         let arena = CountedArena { arena, reads: Counter::new(0) };
         let mut prepared = Prepared::<()>::new();
         let store = TriviaStore::new();
-        let prep = RecordPrep::new(&mut prepared, None, &arena, &NoSources, &store, crate::record::PARSED_KIND_BITS);
+        let prep = RecordPrep::new(&mut prepared, None, &arena, &NoSources, &store);
         let key = RecordKey::of(&prep, CellAt {
             cell: Cell::Child { kind, at, changed: crate::slot::ChangedEdges::default() },
             node: None,

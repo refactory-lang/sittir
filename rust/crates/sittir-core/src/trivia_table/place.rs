@@ -104,13 +104,13 @@ impl Tok {
 
 /// The text the walk leaves between `from` and `to` when it holds any but
 /// whitespace: a hidden token, trimmed.
-fn hidden(source: &str, from: u32, to: u32, key: impl FnOnce(u32, u32) -> Key) -> Option<Tok> {
+fn hidden(source: &[u8], from: u32, to: u32, key: impl FnOnce(u32, u32) -> Key) -> Option<Tok> {
     let text = source.get(from as usize..to as usize)?;
-    let trimmed = text.trim();
+    let trimmed = crate::utf8::trim(text);
     if trimmed.is_empty() {
         return None;
     }
-    let start = from + narrow(text.len() - text.trim_start().len());
+    let start = from + narrow(text.len() - crate::utf8::trim_start(text).len());
     let end = start + narrow(trimmed.len());
     Some(Tok { start, end, key: key(start, end) })
 }
@@ -526,7 +526,7 @@ struct Placer<'t, 's, 'n> {
 }
 
 impl<'t> Placer<'t, '_, '_> {
-    fn text(&self) -> &'t str {
+    fn text(&self) -> &'t [u8] {
         self.nodes.text()
     }
 

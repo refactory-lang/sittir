@@ -17,7 +17,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::source::Source;
+use sittir_core::arena::source;
 use sittir_core::arena::{HydrateNode, RunNodes, RunTable};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::Nodes;
@@ -42,7 +42,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
     let parse = engine.parse_records::<N>(source).expect("a parse");
     let Some(root) = parse.root else { return (Vec::new(), 0) };
     let built = engine.written().built();
-    let text = Source::read(&*built, parse.source).expect("its source entry").text;
+    let text = source::text(&*built, parse.source).expect("its source entry");
     let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
     let table = RunTable::default();
     let mut runs = RunNodes::holding(&*built, text, root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
@@ -327,7 +327,7 @@ fn a_placed_error_is_the_entry_a_built_side_holds_for_it() {
     let parse = engine.parse_records::<sittir_python::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");
     let built = engine.written().built();
-    let text = Source::read(&*built, parse.source).expect("its source entry").text;
+    let text = source::text(&*built, parse.source).expect("its source entry");
     let table = RunTable::default();
     let mut runs = RunNodes::holding(&*built, text, root, &table, <sittir_python::PythonGrammar as EngineGrammar>::read_shape()).expect("its root");
     let error = runs.kids(NodeIndex::ROOT).iter().find(|kid| kid.grammar == sittir_core::types::KindId::ERROR).copied().expect("the source's ERROR");

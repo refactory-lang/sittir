@@ -490,8 +490,6 @@ pub const _SIGNATURE_METHOD_DECLARATION: KindId = KindId(480);
 pub const ERROR: KindId = KindId(65535);
 pub const LET_CHAIN: KindId = KindId(477);
 
-/// The bits a packed kind field takes: the least that holds every kind id below all-ones, which is `ERROR`.
-pub const KIND_BITS: u32 = 9;
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.

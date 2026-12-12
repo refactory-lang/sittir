@@ -3322,6 +3322,11 @@ export function displayIdsOf(storageKindId: number | undefined, ctx: DisplayIdsC
 	return (aliasesByStorage(ctx.nodeMap).get(storageKindId ?? -1) ?? []).flatMap((alias) => (alias.kindId === undefined ? [] : [alias.kindId]));
 }
 
+export function admittedIdsOf(node: AssembledNode, ownId: number | undefined, ctx: DisplayIdsCtx): readonly number[] {
+	if (node.modelType === 'supertypeEnvelope') return [node.aliasTypeId];
+	return ownId === undefined ? [] : [ownId, ...displayIdsOf(node.kindId, ctx)];
+}
+
 export function aliasesByStorage(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<number, readonly AssembledAlias[]> {
 	const groups = new Map<number, AssembledAlias[]>();
 	for (const node of nodeMap.nodes.values()) {

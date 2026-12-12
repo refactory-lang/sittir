@@ -3,8 +3,8 @@ import { SEAM_DECLARED, edgeSitesOf, planRenderOptions, renderOptionsRs, seatTab
 import { deriveAddressTables, kindIdArmType } from '../options.ts';
 import { parseSpacingAddress } from '../../dsl/primitives/spacing.ts';
 import type { SitePreference } from '../../compiler/model/site-preferences.ts';
-import { makeSiteKindsNodeMap, displayFamilyNodeMap } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
+import { makeMinimalNodeMap, makeSiteKindsNodeMap, displayFamilyNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts
@@ -52,6 +52,34 @@ describe('planRenderOptions', () => {
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), joins, whitespaceText, undefined, 'rust');
 		expect(plan.kindFlags.find((row) => row.id === 21)?.flags).toBe(1 | 16);
 		expect(plan.kindFlags.find((row) => row.id === 22)?.flags).toBe(1);
+	});
+
+	it('flags each kind holding its own text, a text leaf or an interior, and no kind a walk enters', () => {
+		const OWN_TEXT = 8;
+		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
+		const entries = collectKindEntries(nodeMap, generatedIdTables);
+		const plan = planRenderOptions([], entries, nodeMap, NO_JOINS, new Map(), undefined, 'rust');
+		const ownText = (kind: string) => ((plan.kindFlags.find((row) => row.id === findKindEntry(entries, kind)?.id)?.flags ?? 0) & OWN_TEXT) !== 0;
+		expect(['identifier', 'kw_fn', 'operator', 'call_expression'].filter(ownText)).toEqual(['identifier', 'kw_fn', 'operator']);
+	});
+
+	it('refuses a kind id its read admits both for a kind holding its own text and for a kind a walk enters', () => {
+		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
+		const entries = collectKindEntries(nodeMap, generatedIdTables);
+		const shared = findKindEntry(entries, 'identifier')!.id;
+		const clashing = entries.map((entry) => (entry.kind === 'call_expression' ? { ...entry, id: shared } : entry));
+		expect(() => planRenderOptions([], clashing, nodeMap, NO_JOINS, new Map(), undefined, 'rust')).toThrow('own-text-id-shared');
+	});
+
+	it("carries the sides on which the grammar root's edges are flanks only, and no other kind's tight sides", () => {
+		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
+		nodeMap.nodes.get('call_expression')!.grammarRoot = true;
+		const tightSides = new Map<string, ReadonlySet<'before' | 'after'>>([
+			['identifier', new Set(['before', 'after'] as const)],
+			['call_expression', new Set(['after'] as const)]
+		]);
+		const plan = planRenderOptions([], collectKindEntries(nodeMap, generatedIdTables), nodeMap, NO_JOINS, new Map(), undefined, 'rust', [], tightSides);
+		expect(plan.rootFlanks).toEqual(['after']);
 	});
 
 	it('numbers spacing and flank sites densely, in canonical path order', () => {

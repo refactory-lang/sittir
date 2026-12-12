@@ -133,17 +133,17 @@ pub enum Owner {
 }
 
 /// Whether no line break lies between the bytes `a` and `b` of `source`.
-fn same_row(source: &str, a: u32, b: u32) -> bool {
+fn same_row(source: &[u8], a: u32, b: u32) -> bool {
     let (low, high) = (a.min(b) as usize, a.max(b) as usize);
-    !source.as_bytes()[low..high].contains(&b'\n')
+    !source[low..high].contains(&b'\n')
 }
 
 /// Whether bytes starting at `start` of `source` lie on the row a node
 /// ending at `end` ends on: no line break between them, and the node's text
 /// does not end in one, since a token whose text ends in a line break has
 /// ended its line (go's `\n` terminator takes a whole run of them).
-fn on_row_ending_at(source: &str, end: u32, start: u32) -> bool {
-    let ended = end > 0 && source.as_bytes().get(end as usize - 1) == Some(&b'\n');
+fn on_row_ending_at(source: &[u8], end: u32, start: u32) -> bool {
+    let ended = end > 0 && source.get(end as usize - 1) == Some(&b'\n');
     !ended && same_row(source, end, start)
 }
 
@@ -169,15 +169,15 @@ pub enum Before {
 /// line break the bytes end with as one of the gap's; none where no token
 /// follows them.
 #[must_use]
-pub fn line_breaks_beside(source: &str, span: Span, kind: crate::types::KindId) -> (Before, Option<LayoutKinds>) {
-    let bytes = source.as_bytes();
+pub fn line_breaks_beside(source: &[u8], span: Span, kind: crate::types::KindId) -> (Before, Option<LayoutKinds>) {
+    let bytes = source;
     let (start, end) = ((span.start as usize).min(bytes.len()), (span.end as usize).min(bytes.len()));
     let before = match bytes[..start].iter().rposition(|byte| !byte.is_ascii_whitespace()).map(|at| at + 1) {
         Some(token_end) if same_row(source, crate::types::narrow(token_end), span.start) => {
             if token_end == start { Before::Touching } else { Before::Spaced }
         }
         Some(token_end) => {
-            let breaks = if kind == crate::types::KindId::ERROR { 1 } else { source[token_end..start].matches('\n').count() };
+            let breaks = if kind == crate::types::KindId::ERROR { 1 } else { crate::line_endings::newlines(&source[token_end..start]) };
             Before::OwnRow(crate::classify::GeometryGap { breaks: crate::types::narrow(breaks), spaces: 0 }.kind())
         }
         None => Before::First,
@@ -187,7 +187,7 @@ pub fn line_breaks_beside(source: &str, span: Span, kind: crate::types::KindId) 
         return (before, None);
     }
     let own = usize::from(end > start && bytes[end - 1] == b'\n');
-    let newlines = gap.matches('\n').count();
+    let newlines = crate::line_endings::newlines(gap);
     let kind = crate::classify::GeometryGap { breaks: crate::types::narrow(own + newlines), spaces: crate::types::narrow(gap.len() - newlines) }.kind();
     (before, Some(kind))
 }
@@ -272,7 +272,7 @@ pub fn with_line_breaks<E>(side: TriviaSide, entries: impl IntoIterator<Item = (
 /// tokens between but writes it; and with no holder, to the `inner` side
 /// (`SurfaceKinds::places_inner`), which a rebuild carries as its source.
 #[must_use]
-pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], source: &str, inner: bool) -> Owner {
+pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], source: &[u8], inner: bool) -> Owner {
     let error = extra == KindId::ERROR;
     let holds = |sibling: &Sibling| sibling.holder && !sibling.count && !(error && sibling.fixed);
     let passed = |sibling: &Sibling| sibling.entry || (!sibling.holder && sibling.span.start == sibling.span.end);
@@ -549,7 +549,7 @@ pub fn is_empty(nodes: &mut dyn Nodes<'_>, index: NodeIndex, zero_width: &dyn Fn
 /// navigates. The walk's start has no edge tokens of its own: they would lie
 /// at its bounds.
 #[must_use]
-pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &str) -> Walk {
+pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Walk {
     struct Frame {
         index: NodeIndex,
         at: u32,
@@ -562,11 +562,11 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &str) -> Walk {
     let mut folds = 0;
     let hidden = |from: u32, to: u32| {
         let text = source.get(from as usize..to as usize)?;
-        let trimmed = text.trim();
+        let trimmed = crate::utf8::trim(text);
         if trimmed.is_empty() {
             return None;
         }
-        let start = from + crate::types::narrow(text.len() - text.trim_start().len());
+        let start = from + crate::types::narrow(text.len() - crate::utf8::trim_start(text).len());
         Some(Span { start, end: start + crate::types::narrow(trimmed.len()) })
     };
     let push = |tokens: &mut Vec<Span>, bounds: Option<&mut Bounds>, folds: &mut u32, token: Span| {
@@ -646,54 +646,54 @@ mod tests {
         let let_ = Sibling { fixed: true, ..sibling(0, 3, false) };
         let flag = |start, end| sibling(start, end, true);
         let source = "let mut /* c */ x";
-        assert_eq!(owner(&[let_, flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[sibling(16, 17, true)], source, false), Owner::Trailing { at: 1 });
+        assert_eq!(owner(&[let_, flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[sibling(16, 17, true)], source.as_bytes(), false), Owner::Trailing { at: 1 });
         let source = "let mut // c\n    x";
-        assert_eq!(owner(&[let_, flag(4, 7)], Span { start: 8, end: 12 }, COMMENT, &[sibling(17, 18, true)], source, false), Owner::Trailing { at: 1 });
+        assert_eq!(owner(&[let_, flag(4, 7)], Span { start: 8, end: 12 }, COMMENT, &[sibling(17, 18, true)], source.as_bytes(), false), Owner::Trailing { at: 1 });
         let static_ = Sibling { fixed: true, ..sibling(0, 6, false) };
         let source = "static /* c */ mut X";
-        assert_eq!(owner(&[static_], Span { start: 7, end: 14 }, COMMENT, &[flag(15, 18), sibling(19, 20, true)], source, false), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[static_], Span { start: 7, end: 14 }, COMMENT, &[flag(15, 18), sibling(19, 20, true)], source.as_bytes(), false), Owner::Leading { at: 0 });
         let source = "a?. /* c */ [0]";
-        assert_eq!(owner(&[sibling(0, 1, true), flag(1, 3)], Span { start: 4, end: 11 }, COMMENT, &[sibling(12, 15, true)], source, false), Owner::Trailing { at: 1 });
-        assert_eq!(owner(&[flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[], "let mut /* c */", false), Owner::Trailing { at: 0 });
+        assert_eq!(owner(&[sibling(0, 1, true), flag(1, 3)], Span { start: 4, end: 11 }, COMMENT, &[sibling(12, 15, true)], source.as_bytes(), false), Owner::Trailing { at: 1 });
+        assert_eq!(owner(&[flag(4, 7)], Span { start: 8, end: 15 }, COMMENT, &[], b"let mut /* c */", false), Owner::Trailing { at: 0 });
         let source = "static @ mut X";
-        assert_eq!(owner(&[static_], Span { start: 7, end: 8 }, KindId::ERROR, &[flag(9, 12), sibling(13, 14, true)], source, true), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[static_], Span { start: 7, end: 8 }, KindId::ERROR, &[flag(9, 12), sibling(13, 14, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
         let source = "let @ mut x";
-        assert_eq!(owner(&[let_], Span { start: 4, end: 5 }, KindId::ERROR, &[flag(6, 9), sibling(10, 11, true)], source, true), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[let_], Span { start: 4, end: 5 }, KindId::ERROR, &[flag(6, 9), sibling(10, 11, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
     }
 
     #[test]
     fn owner_passes_an_entry_forward_over_a_count_slot_s_keyword() {
         let count = |start, end| Sibling { count: true, ..sibling(start, end, true) };
         let source = "from . /* c */ . import x";
-        assert_eq!(owner(&[sibling(0, 4, false), count(5, 6)], Span { start: 7, end: 14 }, COMMENT, &[count(15, 16), sibling(17, 23, false), sibling(24, 25, true)], source, false), Owner::Leading { at: 2 });
+        assert_eq!(owner(&[sibling(0, 4, false), count(5, 6)], Span { start: 7, end: 14 }, COMMENT, &[count(15, 16), sibling(17, 23, false), sibling(24, 25, true)], source.as_bytes(), false), Owner::Leading { at: 2 });
     }
 
     #[test]
     fn owner_passes_over_an_empty_sibling_that_holds_nothing() {
         let source = "a: string // c\n  b: number";
         let (a, b) = (sibling(0, 9, true), sibling(17, 26, true));
-        assert_eq!(owner(&[a, sibling(10, 10, false)], Span { start: 10, end: 14 }, COMMENT, &[b], source, false), Owner::Trailing { at: 0 });
+        assert_eq!(owner(&[a, sibling(10, 10, false)], Span { start: 10, end: 14 }, COMMENT, &[b], source.as_bytes(), false), Owner::Trailing { at: 0 });
         let source = "a\n// c\nb";
-        assert_eq!(owner(&[sibling(0, 1, true)], Span { start: 2, end: 6 }, COMMENT, &[sibling(7, 7, false), sibling(7, 8, true)], source, false), Owner::Leading { at: 1 });
+        assert_eq!(owner(&[sibling(0, 1, true)], Span { start: 2, end: 6 }, COMMENT, &[sibling(7, 7, false), sibling(7, 8, true)], source.as_bytes(), false), Owner::Leading { at: 1 });
     }
 
     #[test]
     fn owner_gives_an_entry_after_a_holder_whose_text_ends_its_line_to_the_holder_after() {
         let source = "a\n\n/* c */\nb\n";
-        assert_eq!(owner(&[sibling(0, 3, true)], Span { start: 3, end: 10 }, COMMENT, &[sibling(11, 13, true)], source, false), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[sibling(0, 3, true)], Span { start: 3, end: 10 }, COMMENT, &[sibling(11, 13, true)], source.as_bytes(), false), Owner::Leading { at: 0 });
         let source = "a\n/* c */";
-        assert_eq!(owner(&[sibling(0, 2, true)], Span { start: 2, end: 9 }, COMMENT, &[], source, false), Owner::Trailing { at: 0 });
+        assert_eq!(owner(&[sibling(0, 2, true)], Span { start: 2, end: 9 }, COMMENT, &[], source.as_bytes(), false), Owner::Trailing { at: 0 });
         let source = "a /* c */\nb";
-        assert_eq!(owner(&[sibling(0, 1, true)], Span { start: 2, end: 9 }, COMMENT, &[sibling(10, 11, true)], source, false), Owner::Trailing { at: 0 });
+        assert_eq!(owner(&[sibling(0, 1, true)], Span { start: 2, end: 9 }, COMMENT, &[sibling(10, 11, true)], source.as_bytes(), false), Owner::Trailing { at: 0 });
     }
 
     #[test]
     fn owner_stops_at_a_separator_and_at_an_empty_sibling_that_holds_sides() {
         let source = "a, // c\n  b";
         let (a, b) = (sibling(0, 1, true), sibling(10, 11, true));
-        assert_eq!(owner(&[a, sibling(1, 2, false)], Span { start: 3, end: 7 }, COMMENT, &[b], source, false), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[a, sibling(1, 2, false)], Span { start: 3, end: 7 }, COMMENT, &[b], source.as_bytes(), false), Owner::Leading { at: 0 });
         let source = "a // c\n  b";
-        assert_eq!(owner(&[sibling(0, 1, true), sibling(2, 2, true)], Span { start: 2, end: 6 }, COMMENT, &[sibling(9, 10, true)], source, false), Owner::Trailing { at: 1 });
+        assert_eq!(owner(&[sibling(0, 1, true), sibling(2, 2, true)], Span { start: 2, end: 6 }, COMMENT, &[sibling(9, 10, true)], source.as_bytes(), false), Owner::Trailing { at: 1 });
     }
 
     /// A side's entries as `with_line_breaks` holds them: `s` a space
@@ -702,7 +702,7 @@ mod tests {
     fn held(source: &str, side: TriviaSide, comments: &[&str]) -> String {
         let entries = comments.iter().map(|comment| {
             let start = crate::types::narrow(source.find(comment).expect("the comment"));
-            ('c', line_breaks_beside(source, Span { start, end: start + crate::types::narrow(comment.len()) }, crate::types::KindId::BLANK))
+            ('c', line_breaks_beside(source.as_bytes(), Span { start, end: start + crate::types::narrow(comment.len()) }, crate::types::KindId::BLANK))
         });
         let mut out = Vec::new();
         let member = |kind: LayoutKinds| match kind {
@@ -787,19 +787,19 @@ mod tests {
         let fixed = |start, end| Sibling { fixed: true, ..sibling(start, end, true) };
         let at = |start, end| Span { start, end };
         let source = "& @ mut x";
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[count(4, 7), sibling(8, 9, true)], source, false), Owner::Leading { at: 1 });
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source, true), Owner::Inner);
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source, false), Owner::Leading { at: 1 });
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 7), sibling(8, 9, true)], source, true), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[count(4, 7), sibling(8, 9, true)], source.as_bytes(), false), Owner::Leading { at: 1 });
+        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), true), Owner::Inner);
+        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), false), Owner::Leading { at: 1 });
+        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
         let source = "&mut @ x";
-        assert_eq!(owner(&[sibling(0, 1, false), count(1, 4)], at(5, 6), KindId::ERROR, &[sibling(7, 8, true)], source, true), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[sibling(0, 1, false), count(1, 4)], at(5, 6), KindId::ERROR, &[sibling(7, 8, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
         let source = "& @ self";
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 8)], source, false), Owner::Inner);
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 8)], source, false), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 8)], source.as_bytes(), false), Owner::Inner);
+        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 8)], source.as_bytes(), false), Owner::Leading { at: 0 });
         let source = "(a, @ )";
         let before = [sibling(0, 1, false), sibling(1, 2, true), sibling(2, 3, false)];
-        assert_eq!(owner(&before, at(4, 5), KindId::ERROR, &[sibling(6, 7, false)], source, true), Owner::Inner);
-        assert_eq!(owner(&before, at(4, 5), KindId::ERROR, &[sibling(6, 7, false)], source, false), Owner::Trailing { at: 1 });
-        assert_eq!(owner(&before, at(4, 5), COMMENT, &[sibling(6, 7, false)], source, true), Owner::Trailing { at: 1 });
+        assert_eq!(owner(&before, at(4, 5), KindId::ERROR, &[sibling(6, 7, false)], source.as_bytes(), true), Owner::Inner);
+        assert_eq!(owner(&before, at(4, 5), KindId::ERROR, &[sibling(6, 7, false)], source.as_bytes(), false), Owner::Trailing { at: 1 });
+        assert_eq!(owner(&before, at(4, 5), COMMENT, &[sibling(6, 7, false)], source.as_bytes(), true), Owner::Trailing { at: 1 });
     }
 }

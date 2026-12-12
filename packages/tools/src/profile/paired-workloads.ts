@@ -119,6 +119,12 @@ interface ConstructionModule {
 	};
 }
 
+interface CommentedListModule {
+	readonly COMMENTED_LIST_ITEMS: readonly number[];
+	commentedListName(n: number): string;
+	commentedLists(engine: Engine): { timed(n: number): { buildMs: number; renderMs: number; sha256: string } };
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -301,6 +307,24 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 				return { values: memoryValues(sample.delta), identity: facts, facts };
 			}
 		};
+	if (request.kind === 'commented-list') {
+		const { COMMENTED_LIST_ITEMS, commentedListName, commentedLists } = await scriptModule<CommentedListModule>('scripts/ci/paired-refs/commented-list.mjs');
+		const lists = commentedLists(engine);
+		return {
+			calibrated: true,
+			warmup: () => void lists.timed(COMMENTED_LIST_ITEMS[0]!),
+			sample: () => {
+				const values: Record<string, number> = {};
+				const identity = COMMENTED_LIST_ITEMS.map((n) => {
+					const { buildMs, renderMs, sha256 } = lists.timed(n);
+					values[`${commentedListName(n)}.buildMs`] = buildMs;
+					values[`${commentedListName(n)}.renderMs`] = renderMs;
+					return { name: commentedListName(n), rendered: sha256 };
+				});
+				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
 	const edit = construction.parsedList(cases);
 	if (request.kind === 'list') {
 		const name = (list: ListSample) => `${list.items} parsed items`;

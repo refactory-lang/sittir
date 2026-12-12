@@ -12,6 +12,30 @@ use sittir_core::engine::Backing as _;
 use sittir_core::tree_sitter;
 use serde::Deserialize;
 
+/// A generated crate's `render_node_parts`: the source a node's render read
+/// and the bytes it wrote.
+pub type NativeRender<N> = fn(sittir_core::SlotValue<N>, &sittir_core::prepare::RenderContext<'_>) -> Result<(sittir_core::types::Source, Vec<u8>), sittir_core::render::RenderError>;
+
+/// A render's bytes as a `String`.
+///
+/// # Panics
+///
+/// When the bytes are not UTF-8: a render of UTF-8 text writes UTF-8.
+#[must_use]
+pub fn rendered_text(bytes: Vec<u8>) -> String {
+    String::from_utf8(bytes).expect("a render of UTF-8 text writes UTF-8")
+}
+
+/// A parsed tree's source, as the `str` the tree owns.
+///
+/// # Panics
+///
+/// Never: a parsed tree holds its source as a `str`.
+#[must_use]
+pub fn source_str<G: sittir_core::engine::EngineGrammar>(tree: &sittir_core::engine::ParsedTree<G>) -> &str {
+    tree.source().as_str().expect("a parsed tree owns its source as a str")
+}
+
 /// One entry in a grammar's `test-fixtures.json`. Discriminated by the
 /// `kind` tag (`"render"` / `"roundtrip"`) — matches the shape emitted
 /// by `packages/codegen/src/emitters/parity-fixtures.ts`.
@@ -178,6 +202,221 @@ pub fn edge_sources(name: &str) -> Vec<String> {
         sources.extend(MIXED_LISTS.iter().map(|source| (*source).to_owned()));
     }
     sources
+}
+
+/// Sources a grammar's parser recovers from, each holding an `ERROR` or a
+/// `MISSING` node.
+#[must_use]
+pub fn malformed_sources(name: &str) -> &'static [&'static str] {
+    match name {
+        "python" => &["def f(:\n    if a\n        return 1\n  x = 2\n", "class C:\npass\n", "x = (1,\n    2\ny = [\n", "if a:\n        b\n    c\n", "def f():\r\n    return (1,\r\n"],
+        "rust" => &["fn f() { let x = ; }\nstruct S { a: }\nimpl", "use a::{b,;\n", "fn f(a: u8, ,) -> {}\n", "fn f() {\r\n    let x = (1,\r\n"],
+        "typescript" => &["class C { m( { }\n", "let = ;\nfunction (", "x = {a: ,}\n", "type T = { a: string, , b: };\n", "if (a) {\r\n  b(\r\n"],
+        "regex" => &["(a|", "[a-", "a{,2}}", "(?<n"],
+        "scm" => &["(a (b)", "(a field:\n", "@@ ", "[(a) (b)\n"],
+        _ => &[],
+    }
+}
+
+/// A grammar's edge sources (`edge_sources`) and its malformed ones
+/// (`malformed_sources`), each once.
+///
+/// # Panics
+///
+/// As `edge_sources`.
+#[must_use]
+pub fn edge_and_malformed_sources(name: &str) -> Vec<String> {
+    let mut sources = edge_sources(name);
+    sources.extend(malformed_sources(name).iter().map(|source| (*source).to_owned()));
+    let mut seen = std::collections::HashSet::new();
+    sources.retain(|source| seen.insert(source.clone()));
+    sources
+}
+
+/// The cells the slot `cell` of a record whose words are `words` holds: its
+/// one cell, or each item's cell of the list its cell names, none for an
+/// empty list.
+///
+/// # Panics
+///
+/// On a list cell or run the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn slot_cells(arena: &dyn sittir_core::arena::ArenaRead, words: &[u32], cell: sittir_core::arena::CellShape) -> Vec<sittir_core::arena::CellWord> {
+    use sittir_core::arena::{CellWord, ListCell};
+    let held = CellWord(words[cell.word as usize]);
+    if !cell.run {
+        return vec![held];
+    }
+    ListCell::of_word(held, arena).expect("a list").cells(arena).expect("its items").collect()
+}
+
+/// The children the cells of the parsed record at `at` name, in its
+/// cells' order, list items in turn: `shape` lays out a record of each
+/// kind. None for a record of a kind with no shape.
+///
+/// # Panics
+///
+/// On a record or cell the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> Vec<sittir_core::arena::Address> {
+    use sittir_core::arena::{header_of, Cell};
+    let Some(shape) = shape(header_of(arena.words(at, 1).expect("a header")[0]).0) else { return Vec::new() };
+    let words = arena.words(at, shape.words).expect("a record");
+    let mut children = Vec::new();
+    for &cell in shape.cells {
+        for value in slot_cells(arena, words, cell) {
+            if let Cell::Child { at: child, .. } = Cell::decode(value, arena).expect("a cell") {
+                children.push(child);
+            }
+        }
+    }
+    children
+}
+
+/// The node `value`, item `item` of the cell at `word` of the record a read
+/// left at `holder`, as a coordinate named by its id: a leaf by its site, a
+/// record by its address.
+///
+/// # Panics
+///
+/// On a cell holding neither, or a `TextRef` or side record the arena
+/// refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn coordinate_of(arena: &dyn sittir_core::arena::ArenaRead, holder: sittir_core::arena::Address, word: u32, item: u32, value: sittir_core::arena::Cell) -> sittir_core::slot::NodeCoordinate {
+    use sittir_core::arena::side::SideRecord;
+    use sittir_core::arena::{text_span, Address, Cell};
+    use sittir_core::slot::NodeCoordinate;
+    use sittir_core::types::{NodeId, NodeIndex, TreeId};
+    let (kind, span, name) = match value {
+        Cell::Leaf { kind, text, .. } => (kind, text_span(arena.text_ref_at(text).expect("a TextRef")).expect("a read's slice"), NodeId::leaf(holder.0, word, item)),
+        Cell::Child { kind, at, .. } => {
+            let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
+            (kind, side.at.and_then(text_span).expect("a parsed record's span"), NodeId::record(at.0))
+        }
+        other => panic!("a cell holding {other:?}"),
+    };
+    NodeCoordinate { kind: Some(kind), ..NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span) }.named(Some(name))
+}
+
+/// A cell of a record built from the nodes of a read: a node placed by its
+/// coordinate, or a record rebuilt.
+#[cfg(feature = "arena")]
+pub enum PlacedCell {
+    Node(sittir_core::slot::NodeCoordinate),
+    Rebuilt(Rebuilt),
+}
+
+#[cfg(feature = "arena")]
+impl<T: Clone + sittir_core::heap::HeapBytes> sittir_core::arena::WriteCell<T> for PlacedCell {
+    fn write_cell(&self, sink: &mut sittir_core::arena::RecordSink<'_, T>) -> Result<sittir_core::arena::CellWord, sittir_core::arena::ArenaError> {
+        match self {
+            Self::Node(coordinate) => sittir_core::arena::coordinate_cell(sink, coordinate),
+            Self::Rebuilt(record) => record.write(sink),
+        }
+    }
+}
+
+/// A built record of `kind`, `words` wide, holding at each word of `singles`
+/// the node placed there and at the word of `list` the run of its items,
+/// written through the record writer with each slot named by its word, so
+/// a read's leaf's sides move to its site as a placement moves them.
+#[cfg(feature = "arena")]
+pub struct Rebuilt {
+    pub kind: sittir_core::types::KindId,
+    pub words: u32,
+    pub singles: Vec<(u32, sittir_core::slot::NodeCoordinate)>,
+    pub list: Option<(u32, Vec<PlacedCell>)>,
+}
+
+#[cfg(feature = "arena")]
+impl Rebuilt {
+    /// The record of the kind of the record a read left at `at`, placing
+    /// what each of its single cells holds, its list cell holding `list`'s
+    /// items, or nothing for none.
+    ///
+    /// # Panics
+    ///
+    /// On a kind with no shape, or a record or cell the arena refuses.
+    #[must_use]
+    pub fn of(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>, list: Option<Vec<PlacedCell>>) -> Self {
+        use sittir_core::arena::{header_of, Cell, CellWord};
+        let kind = header_of(arena.words(at, 1).expect("a header")[0]).0;
+        let shape = shape(kind).expect("a shape");
+        let words = arena.words(at, shape.words).expect("a record");
+        let singles = shape
+            .cells
+            .iter()
+            .filter(|cell| !cell.run)
+            .filter_map(|cell| match Cell::decode(CellWord(words[cell.word as usize]), arena).expect("a cell") {
+                Cell::Absent => None,
+                value => Some((cell.word, coordinate_of(arena, at, cell.word, 0, value))),
+            })
+            .collect();
+        let list = list.map(|items| (shape.cells.iter().find(|cell| cell.run).expect("a list cell").word, items));
+        Self { kind, words: shape.words, singles, list }
+    }
+
+    /// Writes the record into `sink` and answers its holder's cell.
+    ///
+    /// # Errors
+    ///
+    /// What the record writer refuses.
+    pub fn write<T: Clone + sittir_core::heap::HeapBytes>(&self, sink: &mut sittir_core::arena::RecordSink<'_, T>) -> Result<sittir_core::arena::CellWord, sittir_core::arena::ArenaError> {
+        use sittir_core::arena::{write_list, write_record, write_slot};
+        write_record(sink, self.kind, self.words, None, |slot, item| slot.parse().ok().map(|word| (word, item)), |sink, words, _| {
+            for (word, coordinate) in &self.singles {
+                words[*word as usize] = write_slot(sink, &PlacedCell::Node(coordinate.clone()), &word.to_string())?.0;
+            }
+            if let Some((word, items)) = &self.list {
+                words[*word as usize] = write_list(sink, items, &word.to_string())?.0;
+            }
+            Ok(())
+        })
+    }
+
+    /// Writes the record as a root into `chunks`, its sides kept in `store`,
+    /// and answers its address.
+    ///
+    /// # Panics
+    ///
+    /// On a node the record writer refuses.
+    pub fn written<T: Clone + sittir_core::heap::HeapBytes + sittir_core::arena::WriteCell<T>>(&self, chunks: &mut sittir_core::arena::ArenaChunks, store: &sittir_core::trivia_store::TriviaStore<T>) -> sittir_core::arena::Address {
+        use sittir_core::arena::{ArenaError, Cell, RecordSink};
+        let mut unlinked = |_: &sittir_core::slot::NodeCoordinate| Err(ArenaError::Unwritable("a node no read left"));
+        let cell = self.write(&mut RecordSink::built(chunks, store, &mut unlinked)).expect("a built record");
+        let Cell::Child { at, .. } = Cell::decode(cell, &*chunks).expect("a cell") else { panic!("a built record") };
+        at
+    }
+}
+
+/// Each record a read left under the parsed record at `root`, `root` first:
+/// the children each record's cells name (`cell_children`) and those its run
+/// names, the children no cell names.
+///
+/// # Panics
+///
+/// On a record, cell or run the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> Vec<sittir_core::arena::Address> {
+    use sittir_core::arena::side::{RunEntry, SideRecord};
+    use sittir_core::arena::Address;
+    let mut records = Vec::new();
+    let mut pending = vec![root];
+    let mut seen = std::collections::HashSet::new();
+    while let Some(at) = pending.pop() {
+        if !seen.insert(at) {
+            continue;
+        }
+        records.push(at);
+        pending.extend(cell_children(arena, at, shape));
+        let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
+        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at } = *entry { Some(at) } else { None }));
+    }
+    records
 }
 
 /// A named token a holder's render body writes, which navigation does not
@@ -491,7 +730,7 @@ macro_rules! edited_rendered {
         let sources = ::sittir_core::engine::ReadSources::new(&trees);
         let through = ::sittir_core::render::ThroughTemplates(&sources);
         let ctx = ::sittir_core::prepare::RenderContext::new(&options, &through);
-        $krate::render::render_node_parts(::sittir_core::SlotValue::Node(root), &ctx).expect("a render").1
+        $crate::rendered_text($krate::render::render_node_parts(::sittir_core::SlotValue::Node(root), &ctx).expect("a render").1)
     }};
 }
 
@@ -537,7 +776,7 @@ impl PlacedTrivia {
     pub fn of<G: sittir_core::engine::EngineGrammar>(tree: &tree_sitter::Tree, source: &str, grammar: G) -> Self {
         let placement = sittir_core::trivia_table::Placement::new(grammar.surface_kinds());
         let routes = |nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid| grammar.slot_routes(nodes, at);
-        placement.place_all(sittir_core::trivia_table::Source { nodes: &mut sittir_core::nodes::TreeNodes::new(tree, source, &sittir_core::layout::LayoutWorkCounter::default()), routes: &routes });
+        placement.place_all(sittir_core::trivia_table::Source { nodes: &mut sittir_core::nodes::TreeNodes::new(tree, source.as_bytes(), &sittir_core::layout::LayoutWorkCounter::default()), routes: &routes });
         let sides = placement.tables().flat_map(|table| table.sides().map(|(key, entries)| (key, entries.to_vec())).collect::<Vec<_>>()).collect();
         Self { placement, sides }
     }
@@ -710,7 +949,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         use sittir_core::trivia_store::Place;
         use sittir_core::types::NodeIndex;
         let mut engine = sittir_core::engine::Engine::new(grammar, options.clone()).expect("an engine");
-        let root = engine.parse_records::<N>(tree.source()).expect("a parse").root.expect("a root");
+        let root = engine.parse_records::<N>(source_str(tree)).expect("a parse").root.expect("a root");
         let mut units = Vec::new();
         let records = {
             let built = engine.written().built();
@@ -740,7 +979,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     /// rebuilt holder writes its tokens alone.
     #[must_use]
     pub fn apart_only_inside_a_unit(&self, tree: &sittir_core::engine::ParsedTree<G>, spelled: &str, written: &str) -> bool {
-        let source = tree.source();
+        let source = source_str(tree);
         let units: Vec<(&str, Vec<&str>)> = self
             .units
             .iter()
@@ -790,7 +1029,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     /// What the render refuses.
     pub fn render_at(&self, at: sittir_core::arena::Address, changed: sittir_core::slot::ChangedEdges, options: &sittir_core::options::ResolvedOptions, templates: bool) -> Result<String, sittir_core::render::RenderError> {
         let built = self.engine.written().built();
-        self.engine.render_at(&built, at, changed, options, templates, |_| Ok(()))
+        self.engine.render_at(&built, at, changed, options, templates, |_| Ok(())).map(rendered_text)
     }
 
     /// `node`, read from the tree, written into the engine's arena, its
@@ -807,7 +1046,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
             let store = self.engine.written().clone();
             let mut built = self.engine.written().built_mut();
             let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
-            match Cell::decode_built(word, &*built, G::KIND_BITS) {
+            match Cell::decode(word, &*built) {
                 Ok(Cell::Child { at, .. }) => at,
                 other => panic!("a built root: {other:?}"),
             }

@@ -3,7 +3,7 @@ import { CHOICE, PATTERN, STRING } from '../../types/rule-types.ts'; // @rule-ty
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledNonterminal, AssembledPattern, isPatternValue, isRequired, storageNodeOf, type AssembledNode, type InteriorMember } from './node-map.ts';
-import { lexedContentSlot, slotLiteralValues } from './shared.ts';
+import { isTextLeaf, lexedContentSlot, slotLiteralValues } from './shared.ts';
 import { anchoredLeafRegex } from './leaf-pattern.ts';
 import type { PortableDecimalParts } from '@sittir/types';
 import { asLexed, withoutCaptures } from '../../util/pattern-pieces.ts';
@@ -120,6 +120,10 @@ export function interiorNodesOf(node: AssembledNode): InteriorNode[] | undefined
 	const tree = nodeStorage.interiorTree;
 	if ('rootType' in tree) unsupported(node.kind, `its render rule is a ${tree.rootType}, not a sequence of literals and slots`);
 	return walkInterior(nodeStorage, tree);
+}
+
+export function isOwnText(node: AssembledNode): boolean {
+	return isTextLeaf(node) || interiorOf(node) !== undefined;
 }
 
 export function interiorOf(node: AssembledNode): NodeInterior | undefined {

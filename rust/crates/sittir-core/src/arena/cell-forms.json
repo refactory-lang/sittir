@@ -1,117 +1,76 @@
 {
-	"parsed": {
-		"kindBits": 9,
-		"holder": 16415,
-		"chunks": [{ "chunk": 1, "words": [21, 0, 14, 0, 27649, 20, 0, 30, 16384, 1140850707, 20, 1, 15, 2147483648, 16386, 1140850701, 3, 7, 0, 12, 268435471, 8, 8, 0, 67305488, 9, 12, 0, 2, 53, 17, 20, 16388, 17, 65648] }],
-		"cells": [
-			{ "forms": 1, "form": "absent", "words": [0] },
-			{ "forms": 1, "form": "child", "kind": 14, "at": 16386, "leading": false, "trailing": false, "words": [65544] },
-			{ "forms": 1, "form": "parsedLeaf", "kind": 20, "start": 0, "end": 30, "row": 1, "words": [5] },
-			{ "forms": 1, "form": "parsedLeaf", "kind": 12, "start": 3, "end": 7, "row": 4, "words": [17] },
-			{ "forms": 1, "form": "parsedLeaf", "kind": 16, "start": 9, "end": 12, "row": 13, "words": [53] },
-			{ "forms": 2, "form": "absent", "words": [0] },
-			{ "forms": 2, "form": "unit", "kind": 15, "row": null, "words": [60] },
-			{ "forms": 2, "form": "unit", "kind": 15, "row": 9, "words": [38] },
-			{ "forms": 18, "form": "unit", "kind": 0, "row": null, "words": [65532] },
-			{ "forms": 18, "form": "unit", "kind": 15, "row": 9, "words": [38] },
-			{ "forms": 4, "form": "absent", "words": [0, 0] },
-			{ "forms": 4, "form": "parsedText", "start": 3, "end": 7, "words": [19, 3] },
-			{ "forms": 4, "form": "parsedText", "start": 0, "end": 0, "words": [3, 0] },
-			{ "forms": 5, "form": "absent", "words": [0, 0] },
-			{ "forms": 5, "form": "parsedText", "start": 3, "end": 7, "words": [19, 3] },
-			{ "forms": 5, "form": "parsedLeaf", "kind": 12, "start": 3, "end": 7, "row": 4, "words": [17, 0] },
-			{ "forms": 3, "form": "unit", "kind": 15, "row": 9, "words": [38] },
-			{ "forms": 3, "form": "child", "kind": 14, "at": 16386, "leading": false, "trailing": false, "words": [65544] },
-			{ "forms": 3, "form": "unit", "kind": 15, "row": null, "words": [60] }
-		]
-	},
-	"built": {
-		"kindBits": 9,
-		"linkFlag": 1,
-		"linkWords": 5,
-		"chunks": [
-			{
-				"chunk": 1,
-				"bytes": [16, 8, 0, 0, 110, 97, 109, 101, 0, 4, 0, 0, 97, 98, 0, 0, 255, 3, 0, 0, 63, 0, 0, 0]
-			},
-			{
-				"chunk": 2,
-				"words": [14, 0, 65537, 2, 131072, 65568]
-			}
-		],
-		"cells": [
-			{ "form": "absent", "word": 0 },
-			{ "form": "unit", "kind": 15, "word": 60 },
-			{
-				"form": "child",
-				"kind": 14,
-				"at": 32768,
-				"leading": false,
-				"trailing": true,
-				"word": 131074
-			},
-			{
-				"form": "builtLeaf",
-				"kind": 16,
-				"offset": 16384,
-				"len": 4,
-				"leading": true,
-				"trailing": true,
-				"word": 65539
-			},
-			{
-				"form": "builtLeaf",
-				"kind": 65535,
-				"offset": 16400,
-				"len": 1,
-				"leading": false,
-				"trailing": false,
-				"word": 65600
-			},
-			{ "form": "builtText", "offset": 16392, "len": 2, "word": 65568 }
-		],
-		"lists": [
-			{ "word": 131084, "run": 32772, "len": 2 },
-			{ "word": 0, "run": 0, "len": 0 }
-		]
-	},
-	"links": [
-		{ "form": "linkedLeaf", "kind": 12, "at": 16419, "holder": 16415, "site": [2, 0], "start": 3, "spanEnd": 7, "leading": true, "trailing": false, "word": 65677, "words": [524, 16415, 2, 3, 7] },
-		{ "form": "linkedLeaf", "kind": 16, "at": 16424, "holder": 16415, "site": [3, 0], "start": 9, "spanEnd": 12, "leading": false, "trailing": false, "word": 65696, "words": [528, 16415, 3, 9, 12] },
-		{ "form": "linkedLeaf", "kind": 12, "at": 16429, "holder": 16415, "site": [3, 1], "start": 3, "spanEnd": 7, "leading": false, "trailing": false, "word": 65716, "words": [524, 16415, 35, 3, 7] },
-		{ "form": "linkedLeaf", "kind": 19, "at": 16434, "holder": 16415, "site": null, "start": 0, "spanEnd": 30, "leading": false, "trailing": true, "word": 65738, "words": [531, 16415, 0, 0, 30] }
+	"kindBits": 16,
+	"entries": [
+		{ "text": "fn name(ab) {}", "entry": 16384 },
+		{ "text": "name", "entry": 16404 },
+		{ "text": "ab", "entry": 16412 },
+		{ "text": "?", "entry": 16420 }
 	],
-	"linkLimits": {
-		"read": [
-			{ "holder": 1073741824, "site": null, "start": 0, "spanEnd": 30, "words": [524, 1073741824, 0, 0, 30] },
-			{ "holder": 1073741823, "site": [31, 262143], "start": 3, "spanEnd": 7, "words": [524, 1073741823, 8388607, 3, 7] }
-		],
-		"refused": [
-			{ "why": "names no holder", "words": [524, 0, 2, 3, 7] },
-			{ "why": "a holder past what a node's id holds", "words": [524, 1073741824, 2, 3, 7] },
-			{ "why": "a site at word 0", "words": [524, 16415, 32, 3, 7] },
-			{ "why": "an item past what a node's id holds", "words": [524, 16415, 8388610, 3, 7] },
-			{ "why": "ending before it starts", "words": [524, 16415, 2, 7, 3] }
-		]
-	},
+	"chunks": [
+		{ "chunk": 1, "bytes": [14, 0, 0, 0, 102, 110, 32, 110, 97, 109, 101, 40, 97, 98, 41, 32, 123, 125, 0, 0, 4, 0, 0, 0, 110, 97, 109, 101, 2, 0, 0, 0, 97, 98, 0, 0, 1, 0, 0, 0, 63, 0, 0, 0] },
+		{ "chunk": 2, "textRefs": [1114111, 16404, 65535, 16412, 4294967295, 16420, 786436, 16384, 3, 1048578, 16384, 8, 1114112, 16384, 13, 2, 16384, 0] },
+		{ "chunk": 3, "words": [14, 0, 131073, 2, 196608, 131080, 2, 131108, 131120, 20, 0, 131096, 196632, 131132] }
+	],
+	"cells": [
+		{ "name": "absent", "form": "absent", "word": 0 },
+		{ "name": "a unit", "form": "unit", "kind": 15, "word": 60 },
+		{ "name": "a blank arm", "form": "unit", "kind": 0, "word": 65532 },
+		{ "name": "a record", "form": "child", "kind": 14, "at": 49152, "leading": false, "trailing": true, "word": 196610 },
+		{ "name": "a whole leaf", "form": "leaf", "kind": 16, "text": 32768, "string": "name", "textRef": [1114111, 16404], "leading": true, "trailing": true, "word": 131075 },
+		{ "name": "a whole leaf of the ERROR kind", "form": "leaf", "kind": 65535, "text": 32772, "string": "?", "textRef": [4294967295, 16420], "leading": false, "trailing": false, "word": 131088 },
+		{ "name": "whole captured text", "form": "text", "text": 32770, "string": "ab", "textRef": [65535, 16412], "word": 131080 },
+		{ "name": "a slice leaf", "form": "leaf", "kind": 12, "text": 32774, "string": "name", "textRef": [786436, 16384, 3], "leading": false, "trailing": false, "word": 131096 },
+		{ "name": "a slice leaf in a list", "form": "leaf", "kind": 16, "text": 32777, "string": "ab", "textRef": [1048578, 16384, 8], "leading": false, "trailing": false, "word": 131108 },
+		{ "name": "a missing leaf: a zero-length slice at its position", "form": "leaf", "kind": 17, "text": 32780, "string": "", "textRef": [1114112, 16384, 13], "leading": false, "trailing": false, "word": 131120 },
+		{ "name": "captured text: a slice of the blank kind", "form": "text", "text": 32783, "string": "fn", "textRef": [2, 16384, 0], "word": 131132 }
+	],
+	"refused": [
+		{ "why": "a cell naming a pool entry", "word": 65536 },
+		{ "why": "a unit marking changed edges", "word": 61 },
+		{ "why": "captured text marking changed edges", "word": 131081 },
+		{ "why": "an address in no chunk", "word": 262144 }
+	],
+	"lists": [
+		{ "word": 196620, "run": 49156, "len": 2 },
+		{ "word": 196632, "run": 49159, "len": 2 },
+		{ "word": 0, "run": 0, "len": 0 }
+	],
+	"packedSites": [
+		{ "holder": 1073741824, "site": null, "packed": 0 },
+		{ "holder": 1073741823, "site": [31, 262143], "packed": 8388607 }
+	],
 	"sides": [
 		{
-			"row": { "kind": 4, "start": 3, "endByte": 8 },
+			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": 2,
 			"source": null,
 			"read": null,
-			"words": [143, 4, 3, 8, 0, 2147483679, 1, 2, 3, 0, 2, 5, 6, 10, 14, 2]
+			"words": [143, 5, 12, 3, 0, 2147483679, 1, 2, 3, 0, 2, 5, 6, 10, 14, 2]
 		},
-		{ "row": null, "delimiter": 0, "source": null, "read": null, "words": [128, 0] },
-		{ "row": { "kind": 4, "start": 3, "endByte": 8 }, "delimiter": null, "source": null, "read": null, "words": [1, 4, 3, 8] },
+		{ "span": null, "delimiter": 0, "source": null, "read": null, "words": [128, 0] },
+		{ "span": { "entry": 12, "start": 3, "endByte": 8 }, "delimiter": null, "source": null, "read": null, "words": [1, 5, 12, 3] },
 		{
-			"row": { "kind": 4, "start": 3, "endByte": 8 },
+			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": 2,
 			"source": null,
 			"read": 49161,
-			"words": [131209, 4, 3, 8, 2, 5, 6, 10, 14, 49161, 2]
+			"words": [131209, 5, 12, 3, 2, 5, 6, 10, 14, 49161, 2]
 		},
-		{ "row": null, "delimiter": null, "source": 3, "read": null, "words": [50335744, 0, 3, 0] }
+		{ "span": null, "delimiter": null, "source": 3, "read": null, "breaksLf": true, "words": [184553472, 0, 3, 0] },
+		{
+			"span": { "entry": 12, "start": 3, "endByte": 8 },
+			"delimiter": null,
+			"source": null,
+			"read": null,
+			"atSite": { "word": 4, "item": 0 },
+			"sites": [
+				{ "word": 4, "item": 0, "row": 1 },
+				{ "word": 2, "item": 0, "row": 2 },
+				{ "word": 3, "item": 1, "row": 6 }
+			],
+			"words": [268451841, 5, 12, 3, 13, 67108871, 3, 5, 2147483650, 67108871, 5, 8, 1073741825, 35, 67108871, 6, 7, 0, 4]
+		},
+		{ "span": { "entry": 12, "start": 0, "endByte": 70000 }, "delimiter": null, "source": null, "read": 49161, "words": [131073, 65534, 12, 0, 70000, 49161] }
 	],
 	"addresses": [
 		{ "chunk": 0, "word": 2, "address": 2 },

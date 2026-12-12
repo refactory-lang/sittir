@@ -1,13 +1,14 @@
 //! A record's side record: the layout facts beside its slots. Word 0 is a
 //! mask of the fields present, and the fields follow in a fixed order:
-//! `at` (kind, byte start, byte end), `edges`, `span`, `sides`, `source`,
-//! `delimiter`, `separator_kind`, `flanks`, `slots`. `changed` is two bits
-//! of the mask.
+//! `at` (the record's span, a `TextRef`), `edges`, `span`, `sides`,
+//! `source`, `delimiter`, `separator_kind`, `flanks`, `slots`. `changed` is
+//! two bits of the mask.
 //! The record's sides and its unit and leaf sites' are in a side record of
 //! rows (`RowFields`) written over it, which names it.
 
 use super::cell::CellWord;
-use super::{Address, ArenaError, ArenaRead, RecordSpace};
+use super::site::CellSite;
+use super::{Address, ArenaError, ArenaRead, RecordSpace, TextRef};
 use crate::options::{EdgeArm, Edges};
 use crate::points::{Point, PointSpan};
 use crate::slot::ChangedEdges;
@@ -17,15 +18,15 @@ use crate::types::{Delimiter, FieldId, KindId, NodeIndex, Span, TreeId};
 
 /// The fields a reader of a record finds before a list's delimiters
 /// setting, in the order the side record holds them after its mask word:
-/// each one's mask bit and the words it takes, then the list settings a
-/// builder writes, the delimiters and the chosen separator, one word each.
-/// The addon exports them: JavaScript reads a parsed record's row, its
-/// source and a list's delimiters setting through them, and writes a built list's
+/// each one's mask bit and the words it takes, the span's those of its
+/// `TextRef`, then the list settings a builder writes, the delimiters and
+/// the chosen separator, one word each. The addon exports them: JavaScript
+/// reads a parsed record's span, its source and a list's delimiters setting
+/// through them, and writes a built list's
 /// settings and the edges a copied leaf's one holder changed, two flags
 /// that take no words.
 pub mod field {
     pub const AT: u32 = super::mask::AT;
-    pub const AT_WORDS: u32 = 3;
     pub const EDGES: u32 = super::mask::EDGES;
     pub const EDGES_WORDS: u32 = 2;
     pub const SPAN: u32 = super::mask::SPAN;
@@ -62,6 +63,33 @@ pub mod field {
     pub const NODE_KIND_MASK: u32 = super::packed::KIND_MASK;
     pub const NODE_ALIASED: u32 = super::packed::ALIASED;
     pub const NODE_RECORD: u32 = super::packed::RECORD;
+    /// The field after a parsed node's run that holds the site of the cell
+    /// naming the record's own node, and the inner word's bits of a run row
+    /// that tell its site apart (`super::inner`).
+    pub const AT_SITE: u32 = super::mask::AT_SITE;
+    pub const AT_SITE_WORDS: u32 = 1;
+    pub const ROW_INNER_SITE: u32 = super::inner::SITE;
+    pub const ROW_INNER_COUNT_THEN_SITE: u32 = super::inner::COUNT_THEN_SITE;
+}
+
+/// What a run row's inner word holds above its value: the site of the cell
+/// the row describes, for a row holding no entries inside it; or the count
+/// of the entries inside it, a word after the row holding the site; or, with
+/// neither bit, that count alone.
+pub(crate) mod inner {
+    pub const SITE: u32 = 1 << 31;
+    pub const COUNT_THEN_SITE: u32 = 1 << 30;
+    pub const VALUE: u32 = COUNT_THEN_SITE - 1;
+}
+
+/// The word a run row or a side record holds a cell's site in: the site a
+/// node's id packs (`NodeId::packed_site`).
+fn site_word(site: CellSite) -> Result<u32, ArenaError> {
+    crate::types::NodeId::try_leaf(1, site.word, site.item).map(crate::types::NodeId::packed_site).ok_or(ArenaError::Unwritable("a cell site past what a node's id holds"))
+}
+
+fn read_site(word: u32) -> Result<CellSite, ArenaError> {
+    crate::types::NodeId::of_packed(1, word).and_then(crate::types::NodeId::site).map(|[word, item]| CellSite { word, item }).ok_or(malformed("cell site", word))
 }
 
 pub(crate) mod mask {
@@ -92,16 +120,18 @@ pub(crate) mod mask {
     pub const REPLACED: u32 = 1 << 24;
     pub const SPANS_AND_STARTS: u32 = 1 << 25;
     pub const TEXT_REFS: u32 = 1 << 26;
+    pub const BREAKS_LF: u32 = 1 << 27;
+    pub const AT_SITE: u32 = 1 << 28;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    pub const ALL: u32 = (1 << 27) - 1;
+    pub const ALL: u32 = (1 << 29) - 1;
 }
 
 /// A side record of rows: the side record it was written over, which holds
 /// the record's other side fields, and the record's rows, each the list cell
 /// of a run of the cells a list holds (a record cell for a comment record,
-/// a leaf entry's cell for a leaf comment, a unit cell for a layout member;
+/// a `TextRef`'s cell for a leaf comment, a unit cell for a layout member;
 /// 0 for an empty row): its leading, trailing and inner rows, and the rows
 /// of its unit and leaf sites, each by its key (`RowFields::site_key`), in
 /// key order. It holds a count of each run it names and of the side record
@@ -202,6 +232,21 @@ impl RowFields {
         Ok((header, side, Self::of_side(arena, side, mask)?))
     }
 
+    /// `of_record` for the unit or leaf at item `item` of the slot whose
+    /// stamped word is `word`: of the record's sites, only that one's rows,
+    /// found by a binary search of its site table (`read_site`).
+    ///
+    /// # Errors
+    ///
+    /// As `of_record`.
+    pub fn of_record_at_site(arena: &dyn ArenaRead, at: Address, word: u32, item: u32) -> Result<(u32, Address, Option<RowFields>), ArenaError> {
+        let (header, side, mask) = super::header_side_mask(arena, at)?;
+        if side == Address::NONE || mask.is_some_and(|mask| mask & mask::ROWS == 0) {
+            return Ok((header, side, None));
+        }
+        Ok((header, side, Self::read_site(arena, side, word, item)?))
+    }
+
     /// The rows of the side record at `side`, `mask` its mask when its
     /// caller read it: none for address 0 and for a side record of other
     /// fields, which `mask` tells without a read.
@@ -223,7 +268,7 @@ impl RowFields {
     ///
     /// What reading the run refuses.
     pub fn row_cells(arena: &dyn ArenaRead, cell: CellWord) -> Result<impl Iterator<Item = CellWord> + '_, ArenaError> {
-        Ok(super::ListCell::of_word(cell, arena)?.items(arena, 1)?.map(|item| CellWord(item[0])))
+        super::ListCell::of_word(cell, arena)?.cells(arena)
     }
 
     /// The row of `cells` placed through `space` as a run, held once by the
@@ -310,7 +355,9 @@ impl RowFields {
             writer.words_mut(side, u32::try_from(words.len()).map_err(|_| ArenaError::Full)?)?.copy_from_slice(&words);
             return writer.chunks_mut().release_batch(dropped.into_iter().map(|run| (Held::Run(run.address()), false)));
         }
-        for kept in rows.cells().filter(|&cell| cell.0 != 0 && old.cells().any(|was| was == cell)) {
+        let mut was: Vec<CellWord> = old.cells().collect();
+        was.sort_unstable_by_key(|cell| cell.0);
+        for kept in rows.cells().filter(|&cell| cell.0 != 0 && was.binary_search_by_key(&cell.0, |was| was.0).is_ok()) {
             writer.chunks_mut().hold(kept.address())?;
         }
         if let Some(next) = rows.next {
@@ -370,12 +417,27 @@ impl RowFields {
     /// fields, a row cell that marks changed edges, a `next` of address 0 or
     /// sites out of key order; and what reading its words refuses.
     pub fn read(arena: &dyn ArenaRead, at: Address) -> Result<Option<RowFields>, ArenaError> {
+        Self::read_keys(arena, at, None)
+    }
+
+    /// `read`, keeping of its sites only the rows of the unit or leaf at
+    /// item `item` of the slot whose stamped word is `word`, found by a
+    /// binary search of the site table, which is read no further.
+    ///
+    /// # Errors
+    ///
+    /// As `read`, for the rows it reads.
+    pub fn read_site(arena: &dyn ArenaRead, at: Address, word: u32, item: u32) -> Result<Option<RowFields>, ArenaError> {
+        Self::read_keys(arena, at, Some([Self::site_key(word, item, 0), Self::site_key(word, item, (1 << Self::SIDE_BITS) - 1)]))
+    }
+
+    fn read_keys(arena: &dyn ArenaRead, at: Address, keys: Option<[u32; 2]>) -> Result<Option<RowFields>, ArenaError> {
         let mut fields = Fields::of(arena, at);
         let [flags] = fields.array()?;
         if flags & mask::ROWS == 0 {
             return Ok(None);
         }
-        Self::read_after(&mut fields, flags, Vec::new()).map(Some)
+        Self::read_after(&mut fields, flags, Vec::new(), keys).map(Some)
     }
 
     /// The side record that the side record of rows whose mask is `flags`
@@ -395,8 +457,10 @@ impl RowFields {
     }
 
     /// The rows of the side record of rows whose mask is `flags`, from the
-    /// word after its mask, its site rows in `sites`, emptied first.
-    fn read_after(fields: &mut Fields<'_>, flags: u32, mut sites: Vec<(u32, CellWord)>) -> Result<RowFields, ArenaError> {
+    /// word after its mask, its site rows in `sites`, emptied first: every
+    /// site's, or with `keys` only those whose keys lie from its first to its
+    /// last.
+    fn read_after(fields: &mut Fields<'_>, flags: u32, mut sites: Vec<(u32, CellWord)>, keys: Option<[u32; 2]>) -> Result<RowFields, ArenaError> {
         sites.clear();
         let mut rows = RowFields { next: Self::next_after(fields, flags)?, sites, ..RowFields::default() };
         let row = |fields: &mut Fields<'_>| -> Result<CellWord, ArenaError> {
@@ -415,6 +479,14 @@ impl RowFields {
             let [count] = fields.array()?;
             let words = fields.take(count.checked_mul(field::SITE_WORDS).filter(|&words| words != 0).ok_or(malformed("side record site count", count))?)?;
             let (pairs, _) = words.as_chunks::<{ field::SITE_WORDS as usize }>();
+            let pairs = match keys {
+                None => pairs,
+                Some([first, last]) => {
+                    let start = pairs.partition_point(|&[key, _]| key < first);
+                    let end = start + pairs[start..].partition_point(|&[key, _]| key <= last);
+                    &pairs[start..end]
+                }
+            };
             for &[key, cell] in pairs {
                 if cell & 3 != 0 {
                     return Err(malformed("side record row cell", cell));
@@ -432,13 +504,14 @@ impl RowFields {
 /// The bits of a node's packed facts that hold its field id.
 pub const FIELD_BITS: u32 = 9;
 
-/// What a node's packed word holds: its grammar kind in its low 16 bits,
+/// What a node's packed word holds: its grammar kind in its low
+/// `KindId::BITS` bits,
 /// its field id above it, then its flags; the kind it is shown as follows
 /// in a word of its own when it is an alias. A run entry with `RECORD` set
 /// names a child's record, and holds nothing else.
 mod packed {
-    pub const KIND_MASK: u32 = 0xffff;
-    pub const FIELD_SHIFT: u32 = 16;
+    pub const KIND_MASK: u32 = (1 << crate::types::KindId::BITS) - 1;
+    pub const FIELD_SHIFT: u32 = crate::types::KindId::BITS;
     pub const FIELD_MASK: u32 = (1 << super::FIELD_BITS) - 1;
     pub const ABUTS_NEXT: u32 = 1 << 25;
     pub const NAMED: u32 = 1 << 26;
@@ -480,6 +553,16 @@ impl NodeFacts {
         self.alias.unwrap_or(self.kind)
     }
 
+    /// Whether the token spanning `span` of `text` abuts the next token as
+    /// the text alone tells it: the token has width and ends in a line
+    /// break, and the byte after it is no whitespace, a byte only the next
+    /// token starts at.
+    #[must_use]
+    pub fn abuts_next_in(text: &[u8], span: Span) -> bool {
+        let bytes = text;
+        span.start < span.end && bytes.get(span.end as usize - 1) == Some(&b'\n') && bytes.get(span.end as usize).is_some_and(|byte| !byte.is_ascii_whitespace())
+    }
+
     fn put(self, put: &mut dyn FnMut(u32)) -> Result<(), ArenaError> {
         put(self.word()?);
         if let Some(alias) = self.alias {
@@ -519,9 +602,10 @@ impl NodeFacts {
 pub enum RunEntry {
     /// A child with a record of its own, which holds its facts.
     Record { at: Address },
-    /// A node with no record: its facts and its bytes, and how many words
-    /// of the run after it hold the entries inside it.
-    Row { facts: NodeFacts, span: Span, inner: u32 },
+    /// A node with no record: its facts and its bytes, how many words of
+    /// the run after it hold the entries inside it, and the site of the cell
+    /// of its holder that names it, if one does.
+    Row { facts: NodeFacts, span: Span, inner: u32, site: Option<CellSite> },
 }
 
 /// The words a run entry takes: a record's two, a row's four, and one more
@@ -535,7 +619,7 @@ impl RunEntry {
     pub fn words(self) -> u32 {
         match self {
             RunEntry::Record { .. } => RUN_RECORD_WORDS,
-            RunEntry::Row { facts, .. } => RUN_ROW_WORDS + u32::from(facts.alias.is_some()),
+            RunEntry::Row { facts, inner, site, .. } => RUN_ROW_WORDS + u32::from(facts.alias.is_some()) + u32::from(inner != 0 && site.is_some()),
         }
     }
 
@@ -545,13 +629,24 @@ impl RunEntry {
                 put(packed::RECORD);
                 put(at.0);
             }
-            RunEntry::Row { facts, span, inner } => {
+            RunEntry::Row { facts, span, inner: count, site } => {
+                if count & !inner::VALUE != 0 {
+                    return Err(ArenaError::Unwritable("a row's inner count past what its inner word holds"));
+                }
+                let site = site.map(site_word).transpose()?;
                 put(facts.word()?);
                 put(span.start);
                 put(span.end);
-                put(inner);
+                put(match site {
+                    Some(site) if count == 0 => inner::SITE | site,
+                    Some(_) => inner::COUNT_THEN_SITE | count,
+                    None => count,
+                });
                 if let Some(alias) = facts.alias {
                     put(u32::from(alias.0));
+                }
+                if let Some(site) = site.filter(|_| count != 0) {
+                    put(site);
                 }
             }
         }
@@ -575,18 +670,20 @@ impl RunEntry {
         }
         let aliased = first & packed::ALIASED != 0;
         let alias = if aliased { Some(read_kind(*words.get(RUN_ROW_WORDS as usize).ok_or(malformed("run row alias", first))?)?) } else { None };
-        let entry = RunEntry::Row { facts: NodeFacts::of_word(first, alias), span: Span { start, end }, inner };
-        Ok((entry, RUN_ROW_WORDS as usize + usize::from(aliased)))
+        let mut taken = RUN_ROW_WORDS as usize + usize::from(aliased);
+        let (count, site) = match inner & !inner::VALUE {
+            inner::SITE => (0, Some(read_site(inner & inner::VALUE)?)),
+            inner::COUNT_THEN_SITE => {
+                let site = read_site(*words.get(taken).ok_or(malformed("run row site", inner))?)?;
+                taken += 1;
+                (inner & inner::VALUE, Some(site))
+            }
+            0 => (inner, None),
+            _ => return Err(malformed("run row inner word", inner)),
+        };
+        let entry = RunEntry::Row { facts: NodeFacts::of_word(first, alias), span: Span { start, end }, inner: count, site };
+        Ok((entry, taken))
     }
-}
-
-/// What a parsed node's coordinate names besides its record: its kind and
-/// its byte span, as its read stamped them, so a view of the record has its
-/// whole coordinate from the record alone.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Row {
-    pub kind: KindId,
-    pub span: Span,
 }
 
 /// The node a built node was rebuilt from: its tree, its subtree's rows and
@@ -732,8 +829,10 @@ const READ_SIDE_WORDS: u32 = 4;
 /// What a side record holds.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SideRecord {
-    /// A parsed node's coordinate kind and byte span.
-    pub at: Option<Row>,
+    /// A parsed record's span: a slice `TextRef` of the blank kind naming
+    /// its read's source entry, extended from 65,534 bytes. Its kind is its
+    /// record header's.
+    pub at: Option<TextRef>,
     pub edges: Option<Edges>,
     pub span: Option<PointSpan>,
     pub sides: Option<Sides>,
@@ -750,7 +849,9 @@ pub struct SideRecord {
     /// Whether a parsed record lies under an `ERROR`, whose interior no
     /// view names: navigation rooted at it is refused.
     pub held_by_error: bool,
-    /// A parsed node's navigation facts.
+    /// A parsed node's navigation facts; none where the slot naming its
+    /// record and its kind state them, as `RunNodes` then reads them from
+    /// the record's header, that slot and the kind.
     pub node: Option<NodeFacts>,
     /// A read's own side record: the address of its source's entry.
     pub source: Option<u32>,
@@ -787,6 +888,12 @@ pub struct SideRecord {
     /// The side record of a read's spans and starts: the `TextRef` chunks the
     /// read wrote into, each of which it holds one count of.
     pub text_refs: Vec<u32>,
+    /// A parsed node's record: the site of its cell that names the record's
+    /// own node, when one does.
+    pub at_site: Option<CellSite>,
+    /// A read's own side record: whether its source spells every line
+    /// break `\n`.
+    pub breaks_lf: bool,
 }
 
 /// The words of one slot entry: word, before, after, separator and the two
@@ -869,6 +976,13 @@ impl<'a> Fields<'a> {
         Ok(words)
     }
 
+    /// The word the cursor is at, the cursor left there.
+    fn head(&mut self) -> Result<u32, ArenaError> {
+        let [head] = self.array()?;
+        self.offset -= 1;
+        Ok(head)
+    }
+
     fn array<const N: usize>(&mut self) -> Result<[u32; N], ArenaError> {
         let n = u32::try_from(N).map_err(|_| ArenaError::Full)?;
         let words = self.take(n)?;
@@ -927,9 +1041,15 @@ impl SideRecord {
             flags |= mask::REPLACED;
             words(&[list.0]);
         }
-        if let Some(Row { kind, span }) = self.at {
+        if let Some(span) = self.at {
+            if !matches!(span, TextRef::Slice { kind: KindId::BLANK, .. }) {
+                return Err(ArenaError::Unwritable("a record's span that is not a slice of the blank kind"));
+            }
             flags |= mask::AT;
-            words(&[u32::from(kind.0), span.start, span.end]);
+            let mut held = [0; 4];
+            let held = &mut held[..span.words() as usize];
+            span.write(held);
+            words(held);
         }
         if let Some(edges) = self.edges {
             flags |= mask::EDGES;
@@ -959,6 +1079,9 @@ impl SideRecord {
         }
         if self.held_by_error {
             flags |= mask::HELD_BY_ERROR;
+        }
+        if self.breaks_lf {
+            flags |= mask::BREAKS_LF;
         }
         if let Some(delimiter) = self.delimiter {
             flags |= mask::DELIMITER;
@@ -1008,6 +1131,10 @@ impl SideRecord {
             for entry in &self.run {
                 entry.put(&mut |word| words(&[word]))?;
             }
+        }
+        if let Some(site) = self.at_site {
+            flags |= mask::AT_SITE;
+            words(&[site_word(site)?]);
         }
         if !self.spans.is_empty() {
             flags |= mask::SPANS;
@@ -1079,11 +1206,12 @@ impl SideRecord {
     }
 
     /// A read's own side record as the read opens: its source's entry
-    /// `source`, its empty list of replaced ranges, and the word its end
-    /// fills with the side record of its spans and starts.
+    /// `source`, whether the source spells every line break `\n`, its empty
+    /// list of replaced ranges, and the word its end fills with the side
+    /// record of its spans and starts.
     #[must_use]
-    pub fn of_read(source: Address) -> SideRecord {
-        SideRecord { replaced: Some(CellWord(0)), source: Some(source.0), spans_and_starts: Some(Address::NONE), ..SideRecord::default() }
+    pub fn of_read(source: Address, breaks_lf: bool) -> SideRecord {
+        SideRecord { replaced: Some(CellWord(0)), source: Some(source.0), spans_and_starts: Some(Address::NONE), breaks_lf, ..SideRecord::default() }
     }
 
     /// Fills the read's own side record at `read` (`SideRecord::of_read`)
@@ -1095,7 +1223,7 @@ impl SideRecord {
     /// and what reaching its words refuses.
     pub fn fill_spans_and_starts(arena: &mut dyn RecordSpace, read: Address, at: Address) -> Result<(), ArenaError> {
         let words = arena.words_mut(read, READ_SIDE_WORDS)?;
-        if words[0] != READ_SIDE_MASK || words[READ_SIDE_WORDS as usize - 1] != Address::NONE.0 {
+        if words[0] & !mask::BREAKS_LF != READ_SIDE_MASK || words[READ_SIDE_WORDS as usize - 1] != Address::NONE.0 {
             return Err(malformed("read side record", words[0]));
         }
         words[READ_SIDE_WORDS as usize - 1] = at.0;
@@ -1127,7 +1255,7 @@ impl SideRecord {
         let mut fields = Fields::of(arena, at);
         let flags = read_mask(&mut fields)?;
         if flags & mask::ROWS != 0 {
-            let rows = RowFields::read_after(&mut fields, flags, std::mem::take(&mut record.rows.sites))?;
+            let rows = RowFields::read_after(&mut fields, flags, std::mem::take(&mut record.rows.sites), None)?;
             let found = match rows.next {
                 Some(next) => record.read_into(arena, next, slots, entries)?,
                 None => ListsAt::default(),
@@ -1141,11 +1269,12 @@ impl SideRecord {
         let has = |bit: u32| flags & bit != 0;
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
         record.held_by_error = has(mask::HELD_BY_ERROR);
+        record.breaks_lf = has(mask::BREAKS_LF);
         let mut found = ListsAt::default();
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
             match field {
                 Field::Replaced(list) => record.replaced = Some(CellWord(list)),
-                Field::At(words) => record.at = Some(read_row(words)?),
+                Field::At(words) => record.at = Some(read_span(words)?),
                 Field::Edges([before, after]) => record.edges = Some(Edges { before: read_edge(before)?, after: read_edge(after)? }),
                 Field::Span([start_row, start_column, end_row, end_column]) => {
                     record.span = Some(PointSpan { start: Point { row: start_row, column: start_column }, end: Point { row: end_row, column: end_column } });
@@ -1186,6 +1315,7 @@ impl SideRecord {
                     }
                     found.run = Some(run);
                 }
+                Field::AtSite(word) => record.at_site = Some(read_site(word)?),
                 Field::Spans(spans) => found.spans = Some(spans),
                 Field::Starts(starts) => found.starts = Some(starts),
                 Field::SpansAndStarts(at) => record.spans_and_starts = Some(Address(at)),
@@ -1204,7 +1334,7 @@ impl SideRecord {
 /// facts of the side record under it.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(super) struct SideFacts {
-    pub at: Option<Row>,
+    pub at: Option<TextRef>,
     pub source: Option<u32>,
     pub read: Option<Address>,
     pub delimiter: Option<Delimiter>,
@@ -1213,6 +1343,7 @@ pub(super) struct SideFacts {
     pub held_by_error: bool,
     pub depth: i32,
     pub run: Option<RunAt>,
+    pub at_site: Option<CellSite>,
 }
 
 impl SideFacts {
@@ -1251,43 +1382,79 @@ impl SideFacts {
         Self::fixed_field(arena, at, mask::READ)?.map(|[read]| read_address(read)).transpose()
     }
 
-    /// The row of the side record at `at`, read from its words alone; none
+    /// The site of the cell naming its record's own node, of the side
+    /// record at `at`; none, read from its mask alone, when no cell names
+    /// it.
+    ///
+    /// # Errors
+    ///
+    /// What `SideFacts::read` refuses.
+    pub(super) fn at_site_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<CellSite>, ArenaError> {
+        let Some((mut fields, at, flags)) = Self::fields_at(arena, at)? else { return Ok(None) };
+        if flags & mask::AT_SITE == 0 {
+            return Ok(None);
+        }
+        Ok(Self::read_fields(&mut fields, at, flags)?.at_site)
+    }
+
+    /// The span of the side record at `at`, read from its words alone; none
     /// when it holds none.
     ///
     /// # Errors
     ///
-    /// What `SideFacts::read` refuses of its mask and its row, and what
+    /// What `SideFacts::read` refuses of its mask and its span, and what
     /// reading its words refuses.
-    pub(super) fn row_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<Row>, ArenaError> {
-        Self::fixed_field(arena, at, mask::AT)?.map(read_row).transpose()
+    pub(super) fn span_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<TextRef>, ArenaError> {
+        let Some((mut fields, _, flags)) = Self::fields_at(arena, at)? else { return Ok(None) };
+        if flags & mask::AT == 0 {
+            return Ok(None);
+        }
+        pass_fields_before(&mut fields, flags, mask::AT)?;
+        let head = fields.head()?;
+        read_span(fields.take(TextRef::words_of(head))?).map(Some)
     }
 
-    /// The kind and byte span of the row `row` of this side record's
-    /// record names, as a parsed cell names it: row 1 is the record's own
-    /// node, its row (`at`); any other row the row entry starting two words
-    /// before it in its run, its stamped kind.
+    /// The entry of this side record's run that starts at word `word` of
+    /// it, decoded alone; none for a record with no run and for a word past
+    /// the run's end. Under `read-debug-checks`, none too for a word inside
+    /// an entry, found by walking the run from its first entry.
     ///
     /// # Errors
     ///
-    /// `ArenaError::Malformed` for a row its record's run does not start,
-    /// and what reading the run refuses. Under `read-debug-checks`, a row
-    /// naming a word inside an entry is refused too, by walking the run from
-    /// its first entry.
-    pub(super) fn cell_row(&self, arena: &dyn ArenaRead, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
-        let outside = || malformed("a cell row its holder's run does not start", row.0);
-        match row.0 {
-            0 => Err(outside()),
-            1 => self.at.map(|at| (at.kind, at.span)).ok_or_else(outside),
-            word => {
-                let entries = self.run.ok_or_else(outside)?.in_place(arena)?;
-                if crate::read::DEBUG_READ_CHECKS && !starts_an_entry(entries.clone(), word - 2)? {
-                    return Err(outside());
-                }
-                match entries.at_word(word - 2).ok_or_else(outside)?.next() {
-                    Some(Ok(RunEntry::Row { facts, span, .. })) => Ok((facts.stamped_kind(), span)),
-                    Some(Err(refused)) => Err(refused),
-                    _ => Err(outside()),
-                }
+    /// What reading the run and decoding the entry refuse.
+    pub(super) fn run_entry(&self, arena: &dyn ArenaRead, word: u32) -> Result<Option<RunEntry>, ArenaError> {
+        let Some(run) = self.run else { return Ok(None) };
+        let entries = run.in_place(arena)?;
+        if crate::read::DEBUG_READ_CHECKS && !starts_an_entry(entries.clone(), word)? {
+            return Ok(None);
+        }
+        entries.at_word(word).and_then(|mut entries| entries.next()).transpose()
+    }
+
+    /// The row of this side record's record that describes the cell at
+    /// `site`, with its stamped kind and byte span: row 1, its own node's,
+    /// the kind `own` reads from its header and its span (`at`), when
+    /// `at_site` names the site; else the row entry of its run, from the one
+    /// starting at word `from` on, that records the site, two past the word
+    /// it starts at; none when no row from there does. With it, the word of
+    /// the run after the entries it read.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Malformed` for an `at_site` with no `at`, and what reading
+    /// the run's entries and `own` refuse.
+    pub(super) fn site_row(&self, arena: &dyn ArenaRead, site: CellSite, from: u32, own: impl FnOnce() -> Result<KindId, ArenaError>) -> Result<(Option<SiteRow>, u32), ArenaError> {
+        if self.at_site == Some(site) {
+            let span = self.at.and_then(super::text_span).ok_or(malformed("a site of a record's own node, which has no span", site.word))?;
+            return Ok((Some((NodeIndex(1), own()?, span)), from));
+        }
+        let Some(mut entries) = self.run.map(|run| run.in_place(arena)).transpose()?.and_then(|entries| entries.at_word(from)) else { return Ok((None, from)) };
+        loop {
+            let word = entries.word();
+            match entries.next().transpose()? {
+                None => return Ok((None, entries.word())),
+                Some(RunEntry::Row { facts, span, site: Some(held), .. }) if held == site => return Ok((Some((NodeIndex(word + 2), facts.stamped_kind(), span)), entries.word())),
+                Some(_) => {}
             }
         }
     }
@@ -1300,7 +1467,7 @@ impl SideFacts {
         if flags & bit == 0 {
             return Ok(None);
         }
-        fields.take(FIXED.iter().take_while(|&&(held, _)| held != bit).filter(|&&(held, _)| flags & held != 0).map(|&(_, words)| words).sum())?;
+        pass_fields_before(&mut fields, flags, bit)?;
         fields.array().map(Some)
     }
 
@@ -1330,7 +1497,7 @@ impl SideFacts {
         let mut facts = SideFacts { held_by_error: flags & mask::HELD_BY_ERROR != 0, ..SideFacts::default() };
         each_field(fields, at, flags, #[inline(always)] |field| {
             match field {
-                Field::At(words) => facts.at = Some(read_row(words)?),
+                Field::At(words) => facts.at = Some(read_span(words)?),
                 Field::Source(source) => facts.source = Some(source),
                 Field::Read(read) => facts.read = Some(read_address(read)?),
                 Field::Delimiter(word) => facts.delimiter = Some(read_delimiter(word)?),
@@ -1338,6 +1505,7 @@ impl SideFacts {
                 Field::Node(word, alias) => facts.node = Some(read_node(word, alias)?),
                 Field::Depth(word) => facts.depth = read_depth(word)?,
                 Field::Run(run) => facts.run = Some(run),
+                Field::AtSite(word) => facts.at_site = Some(read_site(word)?),
                 _ => {}
             }
             Ok(())
@@ -1346,40 +1514,92 @@ impl SideFacts {
     }
 }
 
-/// The rows the cells of the parsed record at `holder` name
-/// (`SideFacts::cell_row`), its side record's facts read on the first.
+/// The row that describes a cell's site: its number, its stamped kind and
+/// its byte span.
+pub(super) type SiteRow = (NodeIndex, KindId, Span);
+
+/// Where the searches of one holder's rows by site stand: its side record's
+/// facts once read, the word of its run after the entries the searches
+/// read, and, once a search set off past the run's start finds none, each
+/// row's site with its row, in site order.
+#[derive(Debug, Default)]
+pub(super) struct RowSearch {
+    facts: Option<SideFacts>,
+    after: u32,
+    listed: Option<Vec<(CellSite, u32)>>,
+}
+
+/// A row `HolderRows::find` found: by a search of the run, with its kind
+/// and byte span, or among the rows listed, by its number alone.
+enum Found {
+    Searched(Option<SiteRow>),
+    Listed(Option<NodeIndex>),
+}
+
+/// The rows of the parsed record at `holder`, by the site of the cell each
+/// describes, searched from where the last search stood (`RowSearch`): sites asked in
+/// the order the run holds their rows read each entry once, and sites asked
+/// in any other order read them once more.
 pub(super) struct HolderRows<'a> {
     arena: &'a dyn ArenaRead,
     holder: Address,
-    facts: Option<SideFacts>,
+    search: RowSearch,
 }
 
 impl<'a> HolderRows<'a> {
     pub(super) fn new(arena: &'a dyn ArenaRead, holder: Address) -> Self {
-        Self { arena, holder, facts: None }
+        Self::resume(arena, holder, RowSearch::default())
     }
 
-    /// The rows of a record whose side record's facts are `facts`.
-    pub(super) fn of_facts(arena: &'a dyn ArenaRead, holder: Address, facts: SideFacts) -> Self {
-        Self { arena, holder, facts: Some(facts) }
+    /// The rows of `holder`, searched on from where `search` stood.
+    pub(super) fn resume(arena: &'a dyn ArenaRead, holder: Address, search: RowSearch) -> Self {
+        Self { arena, holder, search }
     }
 
-    pub(super) fn arena(&self) -> &'a dyn ArenaRead {
-        self.arena
+    /// Where the searches stand, for `resume`.
+    pub(super) fn into_search(self) -> RowSearch {
+        self.search
     }
 
-    /// The kind and byte span of the row `row` names.
+    fn facts(&mut self) -> Result<SideFacts, ArenaError> {
+        match self.search.facts {
+            Some(facts) => Ok(facts),
+            None => Ok(*self.search.facts.insert(SideFacts::read(self.arena, super::side_of(self.arena, self.holder)?)?)),
+        }
+    }
+
+    /// The number of the row describing the cell at `site`: 1 for the
+    /// record's own node.
     ///
     /// # Errors
     ///
-    /// What reading the holder's side record and `SideFacts::cell_row`
-    /// refuse.
-    pub(super) fn row(&mut self, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
-        let facts = match self.facts {
-            Some(facts) => facts,
-            None => *self.facts.insert(SideFacts::read(self.arena, super::side_of(self.arena, self.holder)?)?),
-        };
-        facts.cell_row(self.arena, row)
+    /// What reading the holder's side record and its run refuses
+    /// (`SideFacts::site_row`).
+    pub(super) fn site_index(&mut self, site: CellSite) -> Result<Option<NodeIndex>, ArenaError> {
+        Ok(match self.find(site)? {
+            Found::Searched(found) => found.map(|(row, ..)| row),
+            Found::Listed(row) => row,
+        })
+    }
+
+    /// The row describing the cell at `site`: looked up among the rows once
+    /// they are listed; else looked for ahead of the entries searched so
+    /// far, the rows listed when a search set off past the run's start finds
+    /// none.
+    fn find(&mut self, site: CellSite) -> Result<Found, ArenaError> {
+        if let Some(listed) = &self.search.listed {
+            return Ok(Found::Listed(listed.binary_search_by_key(&site, |&(site, _)| site).ok().map(|at| NodeIndex(listed[at].1))));
+        }
+        let (arena, holder, after) = (self.arena, self.holder, self.search.after);
+        let (found, read) = self.facts()?.site_row(arena, site, after, || arena.header_kind(holder))?;
+        if found.is_some() || after == 0 {
+            self.search.after = read;
+            return Ok(Found::Searched(found));
+        }
+        let mut listed: Vec<(CellSite, u32)> = super::site::row_sites(arena, holder)?.into_iter().map(|(row, site)| (site, row)).collect();
+        listed.sort_unstable();
+        self.search.listed = Some(listed);
+        self.find(site)
     }
 }
 
@@ -1393,26 +1613,49 @@ fn read_mask(fields: &mut Fields<'_>) -> Result<u32, ArenaError> {
     Ok(flags)
 }
 
-/// The fields before a side record's slots, each of a fixed number of
-/// words, in the order it holds them: each one's mask bit and its words.
-const FIXED: [(u32, u32); 10] = [
-    (mask::REPLACED, 1),
-    (mask::AT, field::AT_WORDS),
-    (mask::EDGES, field::EDGES_WORDS),
-    (mask::SPAN, field::SPAN_WORDS),
-    (mask::SIDES, field::SIDES_WORDS),
-    (mask::SOURCE, 1),
-    (mask::READ, 1),
-    (mask::DELIMITER, 1),
-    (mask::SEPARATOR_KIND, 1),
-    (mask::FLANKS, 1),
+/// The words a field before a side record's slots takes: a fixed number,
+/// or those of the `TextRef` its first word heads.
+#[derive(Clone, Copy)]
+enum Width {
+    Words(u32),
+    TextRef,
+}
+
+/// The fields before a side record's slots, in the order it holds them:
+/// each one's mask bit and its width.
+const BEFORE_SLOTS: [(u32, Width); 10] = [
+    (mask::REPLACED, Width::Words(1)),
+    (mask::AT, Width::TextRef),
+    (mask::EDGES, Width::Words(field::EDGES_WORDS)),
+    (mask::SPAN, Width::Words(field::SPAN_WORDS)),
+    (mask::SIDES, Width::Words(field::SIDES_WORDS)),
+    (mask::SOURCE, Width::Words(1)),
+    (mask::READ, Width::Words(1)),
+    (mask::DELIMITER, Width::Words(1)),
+    (mask::SEPARATOR_KIND, Width::Words(1)),
+    (mask::FLANKS, Width::Words(1)),
 ];
+
+/// Moves `fields` past each field before the slots that comes before the
+/// field `bit` and that the mask `flags` holds.
+fn pass_fields_before(fields: &mut Fields<'_>, flags: u32, bit: u32) -> Result<(), ArenaError> {
+    for &(held, width) in BEFORE_SLOTS.iter().take_while(|&&(held, _)| held != bit) {
+        if flags & held != 0 {
+            let words = match width {
+                Width::Words(words) => words,
+                Width::TextRef => TextRef::words_of(fields.head()?),
+            };
+            fields.take(words)?;
+        }
+    }
+    Ok(())
+}
 
 /// A field of a side record of other fields than rows, as the words it
 /// takes hold it.
 enum Field<'a> {
     Replaced(u32),
-    At([u32; field::AT_WORDS as usize]),
+    At(&'a [u32]),
     Edges([u32; field::EDGES_WORDS as usize]),
     Span([u32; field::SPAN_WORDS as usize]),
     Sides([u32; field::SIDES_WORDS as usize]),
@@ -1426,6 +1669,7 @@ enum Field<'a> {
     Node(u32, Option<u32>),
     Depth(u32),
     Run(RunAt),
+    AtSite(u32),
     Spans(SpansAt),
     Starts(StartsAt),
     SpansAndStarts(u32),
@@ -1441,7 +1685,8 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
         visit(Field::Replaced(list))?;
     }
     if has(mask::AT) {
-        visit(Field::At(fields.array()?))?;
+        let head = fields.head()?;
+        visit(Field::At(fields.take(TextRef::words_of(head))?))?;
     }
     if has(mask::EDGES) {
         visit(Field::Edges(fields.array()?))?;
@@ -1503,6 +1748,10 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
         }
         visit(Field::Run(run))?;
     }
+    if has(mask::AT_SITE) {
+        let [site] = fields.array()?;
+        visit(Field::AtSite(site))?;
+    }
     if has(mask::SPANS) {
         let [len] = fields.array()?;
         let words = len.checked_mul(2).filter(|&words| words != 0).ok_or(malformed("side record spans", len))?;
@@ -1530,11 +1779,13 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
     Ok(())
 }
 
-fn read_row([kind, start, end]: [u32; field::AT_WORDS as usize]) -> Result<Row, ArenaError> {
-    if start > end {
-        return Err(malformed("side record span end", end));
+/// A record's span as its side record holds it: a slice `TextRef` of the
+/// blank kind whose end its offset and length reach.
+fn read_span(words: &[u32]) -> Result<TextRef, ArenaError> {
+    match TextRef::read(words)? {
+        span @ TextRef::Slice { kind: KindId::BLANK, .. } if super::text_span(span).is_some() => Ok(span),
+        _ => Err(malformed("side record span", words[0])),
     }
-    Ok(Row { kind: read_kind(kind)?, span: Span { start, end } })
 }
 
 fn read_address(word: u32) -> Result<Address, ArenaError> {
@@ -1629,6 +1880,16 @@ impl StartsAt {
 /// for a side record that names no source.
 pub fn read_source(arena: &dyn ArenaRead, read: Address) -> Result<Address, ArenaError> {
     SideFacts::source_at(arena, read)?.map(Address).ok_or(malformed("read side record source", read.0))
+}
+
+/// Whether the source of the read whose own side record is at `read`
+/// spells every line break `\n`: a bit of the side record's mask.
+///
+/// # Errors
+///
+/// What reading the side record's mask refuses.
+pub fn read_breaks_lf(arena: &dyn ArenaRead, read: Address) -> Result<bool, ArenaError> {
+    Ok(arena.word(read)? & mask::BREAKS_LF != 0)
 }
 
 /// The entry starts of the read whose own side record is at `read`: the
@@ -1743,7 +2004,7 @@ mod tests {
 
     fn full() -> SideRecord {
         SideRecord {
-            at: Some(Row { kind: KindId(4), span: Span { start: 3, end: 8 } }),
+            at: Some(TextRef::Slice { kind: KindId::BLANK, entry: Address(12), offset: 3, len: 5 }),
             edges: Some(Edges {
                 before: Some(EdgeArm { arm: KindId::BLANK, strength: None }),
                 after: Some(EdgeArm { arm: KindId(31), strength: Some(SeamStrength::Trivia) }),
@@ -1773,12 +2034,14 @@ mod tests {
             read: Some(Address(55)),
             depth: -2,
             run: vec![
-                RunEntry::Row { facts: plain(5), span: Span { start: 3, end: 4 }, inner: 0 },
+                RunEntry::Row { facts: plain(5), span: Span { start: 3, end: 4 }, inner: 0, site: Some(CellSite { word: 2, item: 0 }) },
                 RunEntry::Record { at: Address(90) },
-                RunEntry::Row { facts: NodeFacts { kind: KindId(6), field: Some(FieldId(1)), alias: Some(KindId(8)), named: true, extra: true, missing: true, holds_error: true, abuts_next: false }, span: Span { start: 6, end: 6 }, inner: 1 },
-                RunEntry::Row { facts: NodeFacts { named: true, ..plain(7) }, span: Span { start: 6, end: 6 }, inner: 0 },
+                RunEntry::Row { facts: NodeFacts { kind: KindId(6), field: Some(FieldId(1)), alias: Some(KindId(8)), named: true, extra: true, missing: true, holds_error: true, abuts_next: false }, span: Span { start: 6, end: 6 }, inner: 1, site: Some(CellSite { word: 3, item: 1 }) },
+                RunEntry::Row { facts: NodeFacts { named: true, ..plain(7) }, span: Span { start: 6, end: 6 }, inner: 0, site: None },
                 RunEntry::Record { at: Address(96) },
             ],
+            at_site: Some(CellSite { word: 4, item: 0 }),
+            breaks_lf: true,
             spans: vec![Address(5)..Address(40), Address(3 << crate::arena::CHUNK_SHIFT)..Address(5 << crate::arena::CHUNK_SHIFT)],
             starts: Some(vec![0, 4, 11]),
             rows: RowFields::default(),
@@ -1786,6 +2049,32 @@ mod tests {
             spans_and_starts: Some(Address(66)),
             text_refs: vec![4, 9],
         }
+    }
+
+    #[test]
+    fn a_kept_row_records_the_position_of_the_cell_it_describes() {
+        let site = CellSite { word: 3, item: 1 };
+        let row = |inner, site| RunEntry::Row { facts: NodeFacts { named: true, ..plain(7) }, span: Span { start: 3, end: 7 }, inner, site };
+        assert_eq!(row(0, Some(site)).words(), RUN_ROW_WORDS, "a row holding no entries inside it keeps its position in its inner word");
+        for entry in [row(0, Some(site)), row(0, Some(CellSite { word: 31, item: (1 << 18) - 1 })), row(0, None), row(2, None)] {
+            let mut words = Vec::new();
+            entry.put(&mut |word| words.push(word)).expect("a run entry");
+            assert_eq!(words.len(), entry.words() as usize, "{entry:?}");
+            assert_eq!(RunEntry::take(&words), Ok((entry, words.len())), "{entry:?}");
+        }
+    }
+
+    #[test]
+    fn a_row_holding_entries_inside_it_keeps_its_position_in_a_word_after_it() {
+        let site = CellSite { word: 3, item: 1 };
+        let entry = RunEntry::Row { facts: NodeFacts { alias: Some(KindId(8)), ..plain(6) }, span: Span { start: 6, end: 9 }, inner: 2, site: Some(site) };
+        assert_eq!(entry.words(), RUN_ROW_WORDS + 2, "its alias word, then its position");
+        let mut words = Vec::new();
+        entry.put(&mut |word| words.push(word)).expect("a run entry");
+        assert_eq!(words.last(), Some(&crate::types::NodeId::leaf(1, site.word, site.item).packed_site()));
+        assert_eq!(RunEntry::take(&words), Ok((entry, words.len())));
+        let RunEntry::Row { facts, span, site, .. } = entry else { unreachable!() };
+        assert!(RunEntry::Row { facts, span, inner: 1 << 30, site }.put(&mut |_| ()).is_err(), "an inner count reaching the bits that tell a position apart");
     }
 
     #[test]
@@ -1799,9 +2088,25 @@ mod tests {
     }
 
     #[test]
+    fn a_record_s_span_is_a_blank_slice_of_its_source_entry_extended_from_65_534_bytes() {
+        let mut arena = Arena::new();
+        for (len, words) in [(12, 3_u32), (65_533, 3), (65_534, 4), (70_000, 4)] {
+            let span = TextRef::Slice { kind: KindId::BLANK, entry: Address(12), offset: 9, len };
+            let record = SideRecord { at: Some(span), read: Some(Address(55)), parent: Some(Address(77)), run: vec![RunEntry::Record { at: Address(90) }], ..SideRecord::default() };
+            let at = record.write_in(&mut arena).expect("written");
+            let mut expected = vec![0; words as usize];
+            span.write(&mut expected);
+            assert_eq!(arena.words(at, 1 + words).expect("its words")[1..], expected[..], "a span of {len} bytes is the TextRef after the mask");
+            assert_eq!(SideRecord::read(&arena, at), Ok(record.clone()));
+            assert_eq!(SideFacts::read_at(&arena, at), Ok(Some(Address(55))), "the field after a span of {words} words");
+            assert_eq!(SideFacts::span_at(&arena, at), Ok(Some(span)));
+        }
+    }
+
+    #[test]
     fn a_read_s_own_side_record_takes_its_spans_and_starts_once_at_its_end() {
         let mut arena = Arena::new();
-        let read = SideRecord::of_read(Address(12)).write_in(&mut arena).expect("written");
+        let read = SideRecord::of_read(Address(12), true).write_in(&mut arena).expect("written");
         assert_eq!(SideRecord::spans_and_starts_of(&arena, read), Ok(Address::NONE));
         assert_eq!((read_spans(&arena, read), read_entry_starts(&arena, read)), (Ok(Vec::new()), Ok(None)), "none before the read's end");
         let written = SideRecord { spans: vec![Address(4)..Address(9)], starts: Some(vec![3]), ..SideRecord::default() }.write_in(&mut arena).expect("written");
@@ -1836,6 +2141,22 @@ mod tests {
         }
         let [at, key, offset, row] = Replaced { node: NodeId::record(40), side: TriviaSide::Leading, offset: 17, row: CellWord(0) }.words();
         assert!(Replaced::of_words([at, key | Replaced::SLOT, offset, row]).is_err(), "a slot, which no write replaces yet");
+    }
+
+    #[test]
+    fn one_site_s_rows_read_alone_are_the_ones_the_whole_read_holds_for_it() {
+        let mut arena = Arena::new();
+        let sites = (0..40).flat_map(|item| [(RowFields::site_key(3, item, 0), CellWord((100 + item) << 2)), (RowFields::site_key(3, item, 1), CellWord((200 + item) << 2))]).collect();
+        let rows = RowFields { leading: Some(CellWord(8 << 2)), sites, ..RowFields::default() };
+        let at = arena.push(&rows.words().expect("its words")).expect("room");
+        let whole = RowFields::read(&arena, at).expect("read").expect("its rows");
+        for item in [0, 17, 39] {
+            let alone = RowFields::read_site(&arena, at, 3, item).expect("read").expect("its rows");
+            assert_eq!(alone.leading, whole.leading);
+            assert_eq!(alone.sites, whole.sites.iter().copied().filter(|&(key, _)| RowFields::site_of(key).1 == item).collect::<Vec<_>>());
+        }
+        assert_eq!(RowFields::read_site(&arena, at, 3, 40).expect("read").expect("its rows").sites, Vec::new(), "an item past the rows kept has none");
+        assert_eq!(RowFields::read_site(&arena, at, 2, 0).expect("read").expect("its rows").sites, Vec::new(), "a slot no row is kept at has none");
     }
 
     #[test]
@@ -1892,7 +2213,7 @@ mod tests {
     }
 
     fn facts_of(record: &SideRecord, run: Option<RunAt>) -> SideFacts {
-        SideFacts { at: record.at, source: record.source, read: record.read, delimiter: record.delimiter, parent: record.parent, node: record.node, held_by_error: record.held_by_error, depth: record.depth, run }
+        SideFacts { at: record.at, source: record.source, read: record.read, delimiter: record.delimiter, parent: record.parent, node: record.node, held_by_error: record.held_by_error, depth: record.depth, run, at_site: record.at_site }
     }
 
     #[test]
@@ -1903,7 +2224,11 @@ mod tests {
         let edges = record.edges.expect("edges");
         let firsts = [
             record.replaced.expect("a list").0,
-            u32::from(record.at.expect("a row").kind.0),
+            {
+                let mut span = [0; 3];
+                record.at.expect("a span").write(&mut span);
+                span[0]
+            },
             edge_word(edges.before),
             record.span.expect("a span").start.row,
             record.sides.expect("sides").tree.0,
@@ -1913,7 +2238,7 @@ mod tests {
             u32::from(record.separator_kind.expect("a separator").0),
             record.flanks.word(),
         ];
-        for (&(bit, _), first) in FIXED.iter().zip(firsts) {
+        for (&(bit, _), first) in BEFORE_SLOTS.iter().zip(firsts) {
             assert_eq!(SideFacts::fixed_field::<1>(&arena, at, bit), Ok(Some([first])), "field {bit:#x}");
         }
     }
@@ -1931,14 +2256,14 @@ mod tests {
         for at in [under, over] {
             assert_eq!(SideFacts::source_at(&arena, at), Ok(whole.source));
             assert_eq!(SideFacts::read_at(&arena, at), Ok(whole.read));
-            assert_eq!(SideFacts::row_at(&arena, at), Ok(whole.at));
+            assert_eq!(SideFacts::span_at(&arena, at), Ok(whole.at));
         }
         let bare = SideRecord { source: Some(9), depth: 4, ..SideRecord::default() }.write(&mut |words| arena.push(words)).expect("room");
-        assert_eq!((SideFacts::source_at(&arena, bare), SideFacts::row_at(&arena, bare)), (Ok(Some(9)), Ok(None)), "a field the mask does not hold reads as none");
+        assert_eq!((SideFacts::source_at(&arena, bare), SideFacts::span_at(&arena, bare)), (Ok(Some(9)), Ok(None)), "a field the mask does not hold reads as none");
         let alone = arena.push(&RowFields { trailing: Some(CellWord(0)), ..RowFields::default() }.words().expect("its words")).expect("room");
         assert_eq!(SideFacts::read(&arena, alone), Ok(SideFacts::default()), "a side record of rows naming none holds no facts");
         assert_eq!(SideFacts::read(&arena, Address::NONE), Ok(SideFacts::default()));
-        for words in [vec![mask::NODE, packed::RECORD], vec![mask::AT, 4, 8, 3], vec![mask::PARENT, 0], vec![mask::DEPTH, 0], vec![mask::LEADING | mask::SOURCE, 0, 3], vec![mask::NEXT, 0], vec![mask::READ, 0], vec![1 << 31]] {
+        for words in [vec![mask::NODE, packed::RECORD], vec![mask::AT, 1 << 16 | 4, 12, 3], vec![mask::PARENT, 0], vec![mask::DEPTH, 0], vec![mask::LEADING | mask::SOURCE, 0, 3], vec![mask::NEXT, 0], vec![mask::READ, 0], vec![1 << 31]] {
             let at = arena.push(&words).expect("room");
             assert!(matches!(SideFacts::read(&arena, at), Err(ArenaError::Malformed { .. })), "{words:?}");
             assert_eq!(SideFacts::read(&arena, at).is_err(), SideRecord::read_facts(&arena, at).is_err(), "{words:?}: both reads refuse it");
@@ -1983,7 +2308,7 @@ mod tests {
             SideRecord { starts: whole.starts, ..SideRecord::default() },
             SideRecord { starts: Some(Vec::new()), ..SideRecord::default() },
             SideRecord { spans_and_starts: whole.spans_and_starts, ..SideRecord::default() },
-            SideRecord::of_read(Address(12)),
+            SideRecord::of_read(Address(12), true),
         ];
         let mut arena = Arena::new();
         for record in alone {
@@ -2016,22 +2341,34 @@ mod tests {
             fixture["sides"][n]["words"].as_array().expect("words").iter().map(|word| u32::try_from(word.as_u64().expect("a word")).expect("a word")).collect()
         };
         let every = SideRecord {
-            at: Some(Row { kind: KindId(4), span: Span { start: 3, end: 8 } }),
+            at: Some(TextRef::Slice { kind: KindId::BLANK, entry: Address(12), offset: 3, len: 5 }),
             edges: Some(Edges { before: None, after: Some(EdgeArm { arm: KindId(31), strength: None }) }),
             span: Some(PointSpan { start: Point { row: 1, column: 2 }, end: Point { row: 3, column: 0 } }),
             sides: Some(Sides { tree: TreeId(2), index: NodeIndex(5), end: NodeIndex(6), span: Span { start: 10, end: 14 } }),
             delimiter: Some(Delimiter::TRAILING),
             ..SideRecord::default()
         };
-        let row = every.at;
-        let parsed = SideRecord { at: row, sides: every.sides, read: Some(Address::new(3, 9).expect("an address")), delimiter: Some(Delimiter::TRAILING), ..SideRecord::default() };
-        for (n, record) in [every, SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() }, SideRecord { at: row, ..SideRecord::default() }, parsed, SideRecord::of_read(Address(3))].into_iter().enumerate() {
+        let span = every.at;
+        let parsed = SideRecord { at: span, sides: every.sides, read: Some(Address::new(3, 9).expect("an address")), delimiter: Some(Delimiter::TRAILING), ..SideRecord::default() };
+        let kept = |start, end, inner, site| RunEntry::Row { facts: NodeFacts { named: true, ..plain(7) }, span: Span { start, end }, inner, site };
+        let run = vec![kept(3, 5, 0, Some(CellSite { word: 2, item: 0 })), kept(5, 8, 1, Some(CellSite { word: 3, item: 1 })), kept(6, 7, 0, None)];
+        let sited = SideRecord { at: span, run, at_site: Some(CellSite { word: 4, item: 0 }), ..SideRecord::default() };
+        let extended = SideRecord { at: Some(TextRef::Slice { kind: KindId::BLANK, entry: Address(12), offset: 0, len: 70_000 }), read: Some(Address::new(3, 9).expect("an address")), ..SideRecord::default() };
+        for (n, record) in [every, SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() }, SideRecord { at: span, ..SideRecord::default() }, parsed, SideRecord::of_read(Address(3), true), sited, extended].into_iter().enumerate() {
             let mut arena = Arena::new();
             let at = record.write(&mut |words| arena.push(words)).expect("room");
             let expected = words_of(n);
             let len = u32::try_from(expected.len()).expect("a length");
             assert_eq!(arena.words(at, len).expect("its words"), expected.as_slice(), "side {n}");
             assert_eq!(SideRecord::read(&arena, at), Ok(record), "side {n}");
+            let side = &fixture["sides"][n];
+            assert_eq!(read_breaks_lf(&arena, at), Ok(side["breaksLf"].as_bool().unwrap_or(false)), "side {n}");
+            let facts = SideFacts::read(&arena, at).expect("its facts");
+            for site in side["sites"].as_array().into_iter().flatten() {
+                let number = |key: &str| u32::try_from(site[key].as_u64().expect("a number")).expect("a number");
+                let found = facts.site_row(&arena, CellSite { word: number("word"), item: number("item") }, 0, || Ok(KindId(4))).expect("its rows").0;
+                assert_eq!(found.map(|(row, ..)| row.0), Some(number("row")), "side {n}: {site}");
+            }
         }
     }
 
@@ -2105,9 +2442,12 @@ mod tests {
             vec![mask::FLANKS, 3],
             vec![mask::FLANKS, 1 << 16],
             vec![mask::AT],
-            vec![mask::AT, 1, 2],
-            vec![mask::AT, 1, 9, 4],
-            vec![mask::AT, 70_000, 1, 2],
+            vec![mask::AT, 9, 12],
+            vec![mask::AT, 0xFFFF, 12],
+            vec![mask::AT, 1 << 16 | 9, 12, 0],
+            vec![mask::AT, 9, 0, 0],
+            vec![mask::AT, 0xFFFE, 12, 0, 5],
+            vec![mask::AT, 0xFFFE, 12, u32::MAX, 70_000],
             vec![mask::EDGES, 5, 0],
             vec![mask::EDGES, EDGE_SET | 9 << 16, 0],
             vec![mask::SIDES, 1, 2, 3, 9, 4],

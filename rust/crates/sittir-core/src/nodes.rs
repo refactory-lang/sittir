@@ -141,7 +141,7 @@ pub fn shown_as_error(display: KindId) -> bool {
 /// reading every child.
 pub trait Nodes<'t> {
     /// The source text the nodes' bytes index.
-    fn text(&self) -> &'t str;
+    fn text(&self) -> &'t [u8];
     /// The node at `index`.
     fn kid(&mut self, index: NodeIndex) -> Kid;
     /// The children of the node at `index`, in order.
@@ -335,7 +335,7 @@ pub(crate) fn spelled_end(nodes: &mut dyn Nodes<'_>, holder: &Kid) -> Kid {
 /// (`LayoutWork::root_descents`).
 pub struct TreeNodes<'t> {
     tree: &'t tree_sitter::Tree,
-    text: &'t str,
+    text: &'t [u8],
     work: &'t LayoutWorkCounter,
     cursor: Option<tree_sitter::TreeCursor<'t>>,
 }
@@ -344,7 +344,7 @@ impl<'t> TreeNodes<'t> {
     /// Navigation over `tree`, parsed from `text`, its cursor made on its
     /// first move, its moves counted in `work`.
     #[must_use]
-    pub fn new(tree: &'t tree_sitter::Tree, text: &'t str, work: &'t LayoutWorkCounter) -> Self {
+    pub fn new(tree: &'t tree_sitter::Tree, text: &'t [u8], work: &'t LayoutWorkCounter) -> Self {
         Self { tree, text, work, cursor: None }
     }
 
@@ -385,7 +385,7 @@ impl<'t> TreeNodes<'t> {
 }
 
 impl<'t> Nodes<'t> for TreeNodes<'t> {
-    fn text(&self) -> &'t str {
+    fn text(&self) -> &'t [u8] {
         self.text
     }
 
@@ -532,7 +532,7 @@ impl<'t> Navigation<'t> {
 }
 
 impl<'t> Nodes<'t> for Navigation<'t> {
-    fn text(&self) -> &'t str {
+    fn text(&self) -> &'t [u8] {
         match self {
             Self::Tree(tree) => tree.text(),
             #[cfg(feature = "arena")]

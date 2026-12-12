@@ -4,7 +4,8 @@
 //! prepared overlay; every word it reads is bounds-checked, and a cell no
 //! writer writes renders as a record refusal (`RenderError::Record`).
 
-use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode, Sides, StringRef};
+use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode, Sides};
+use super::site::CellSite;
 use crate::layout::{list_units, render_framed, render_unit, BodyLayout, TriviaRole};
 use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink, SourceTable};
@@ -12,7 +13,7 @@ use crate::slot::{ChangedEdges, CoordinateEdges, NodeIdOrCoordinate, NodeIdOrOwn
 use crate::trivia::{NodeTrivia, TriviaSeam};
 use super::PrepPlace;
 use crate::trivia_store::{Place, Site, TriviaStore};
-use crate::types::{ItemIndex, KindId, NodeId, NodeIndex, Span};
+use crate::types::{ItemIndex, KindId, NodeId, Span};
 use crate::view::{KindOf, KindTest, Slot};
 
 /// The node a render's root record renders as: its own, for a parsed record
@@ -25,9 +26,9 @@ use crate::view::{KindOf, KindTest, Slot};
 ///
 /// `ArenaError::Malformed` for a root naming no arena of the render, or a
 /// parsed record whose source the render does not hold.
-pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<&dyn ArenaRead>, store: &TriviaStore<T>, sources: &dyn SourceTable, bits: u32) -> Result<Option<NodeIdOrCoordinate<'static>>, ArenaError> {
+pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<&dyn ArenaRead>, store: &TriviaStore<T>, sources: &dyn SourceTable) -> Result<Option<NodeIdOrCoordinate<'static>>, ArenaError> {
     let prepared = Prepared::new();
-    let ctx = RecordCtx::of(root.node, built, reads, sources, store, &prepared, bits)?;
+    let ctx = RecordCtx::of(root.node, built, reads, sources, store, &prepared)?;
     let Some(row) = ctx.cell_row(root.cell)? else { return Ok(None) };
     let at = row.at(None);
     sources.source_of(at).ok_or(malformed("record source", row.id.address()))?;
@@ -56,7 +57,6 @@ pub struct RecordCtx<'a, T> {
     sources: &'a dyn SourceTable,
     store: &'a TriviaStore<T>,
     prepared: &'a Prepared<T>,
-    bits: u32,
 }
 
 impl<T> Clone for RecordCtx<'_, T> {
@@ -72,11 +72,10 @@ fn malformed(what: &'static str, word: u32) -> ArenaError {
 }
 
 impl<'a, T> RecordCtx<'a, T> {
-    /// The context of the built arena, its kind fields `bits` bits: the
-    /// grammar's.
+    /// The context of the built arena.
     #[must_use]
-    pub fn built(arena: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>, bits: u32) -> Self {
-        Self { arena, node: None, reads, sources, store, prepared, bits }
+    pub fn built(arena: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Self {
+        Self { arena, node: None, reads, sources, store, prepared }
     }
 
     /// The context of the records a read left of the source `node` lies in,
@@ -85,9 +84,9 @@ impl<'a, T> RecordCtx<'a, T> {
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no such arena.
-    pub fn parsed(node: NodeId, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>, bits: u32) -> Result<Self, ArenaError> {
+    pub fn parsed(node: NodeId, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Result<Self, ArenaError> {
         let arena = reads.ok_or(malformed("record source", node.address()))?;
-        Ok(Self { arena, node: Some(node), reads, sources, store, prepared, bits })
+        Ok(Self { arena, node: Some(node), reads, sources, store, prepared })
     }
 
     /// The side record at `at`, the default for address 0.
@@ -102,28 +101,30 @@ impl<'a, T> RecordCtx<'a, T> {
         super::SideRecord::read_slots(self.arena, at)
     }
 
-    /// The cell the built word `word` holds.
-    fn built_cell(self, word: u32) -> Result<Cell, ArenaError> {
-        Cell::decode_built(CellWord(word), self.arena, self.bits)
+    /// The cell the word `word` holds.
+    fn cell(self, word: u32) -> Result<Cell, ArenaError> {
+        Cell::decode(CellWord(word), self.arena)
     }
 
-    /// `cell`, which the record at `holder` holds at `word` and `item`,
-    /// naming its node: a row of 1 is the holder's own node, any other row
-    /// the node of that cell's site.
+    /// `cell`, which the read's record at `holder` holds at `word` and
+    /// `item`, naming its node: the holder's own node when the holder's
+    /// side record says that cell names it, else the node of that cell's
+    /// site. A unit is named only where a kept row describes its cell.
     fn named(self, holder: Address, word: u32, item: u32, cell: Cell) -> Result<Cell, ArenaError> {
         if self.node.is_none() {
             return Ok(cell);
         }
-        let id = |row: NodeIndex| -> Result<NodeId, ArenaError> {
-            match row.0 {
-                0 => Err(malformed("cell row", 0)),
-                1 => Ok(NodeId::record(holder.0)),
-                _ => Ok(NodeId::leaf(holder.0, word, item)),
-            }
-        };
+        let site = CellSite { word, item };
+        let id = |own: bool| if own { NodeId::record(holder.0) } else { NodeId::leaf(holder.0, word, item) };
         Ok(match cell {
-            Cell::ParsedLeaf { kind, span, row } => Cell::NamedLeaf { kind, span, id: id(row)? },
-            Cell::Unit { kind, row: Some(row) } => Cell::NamedUnit { kind, id: id(row)? },
+            Cell::Leaf { kind, text, .. } => {
+                let own = super::side::SideFacts::at_site_at(self.arena, super::side_of(self.arena, holder)?)? == Some(site);
+                Cell::NamedLeaf { kind, text, id: id(own) }
+            }
+            Cell::Unit { kind } if kind != KindId::BLANK => match super::side::HolderRows::new(self.arena, holder).site_index(site)? {
+                Some(row) => Cell::NamedUnit { kind, id: id(row.0 == 1) },
+                None => cell,
+            },
             cell => cell,
         })
     }
@@ -134,21 +135,20 @@ impl<'a, T> RecordCtx<'a, T> {
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of `node`.
-    pub fn of(node: Option<NodeId>, built: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>, bits: u32) -> Result<Self, ArenaError> {
+    pub fn of(node: Option<NodeId>, built: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Result<Self, ArenaError> {
         match node {
-            None => Ok(Self::built(built, reads, sources, store, prepared, bits)),
-            Some(node) => Self::parsed(node, reads, sources, store, prepared, bits),
+            None => Ok(Self::built(built, reads, sources, store, prepared)),
+            Some(node) => Self::parsed(node, reads, sources, store, prepared),
         }
     }
 
-    /// The context of the source `node` lies in, which a link from this one
-    /// names.
+    /// The context of the source `node` lies in.
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of `node`.
-    pub fn linked(self, node: NodeId) -> Result<Self, ArenaError> {
-        Self::parsed(node, self.reads, self.sources, self.store, self.prepared, self.bits)
+    pub fn of_source(self, node: NodeId) -> Result<Self, ArenaError> {
+        Self::parsed(node, self.reads, self.sources, self.store, self.prepared)
     }
 
     /// The context the record a child cell names at `at` is read in: the
@@ -161,7 +161,7 @@ impl<'a, T> RecordCtx<'a, T> {
     /// record.
     pub fn child(self, at: Address) -> Result<Self, ArenaError> {
         if self.node.is_none() && self.arena.read_record(at) {
-            return self.linked(NodeId::record(at.0));
+            return self.of_source(NodeId::record(at.0));
         }
         Ok(self)
     }
@@ -179,40 +179,28 @@ impl<'a, T> RecordCtx<'a, T> {
     }
 
     /// The cell of the slot of shape `shape` in `words`, the words of the
-    /// record at `at`: its stamped parsed cell, or in the built arena its
-    /// one built word.
+    /// record at `at`: its stamped word's.
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` for a stamp past the record's words, else
     /// what decoding the cell refuses.
     pub fn slot_cell(self, words: &[u32], at: Address, shape: CellShape) -> Result<Cell, ArenaError> {
-        if self.node.is_none() {
-            let word = *words.get(shape.built as usize).ok_or(malformed("cell word", shape.built))?;
-            return self.built_cell(word);
-        }
-        let cell = words.get(shape.word as usize..(shape.word + shape.width) as usize).ok_or(malformed("cell word", shape.word))?;
-        self.named(at, shape.word, 0, Cell::decode_parsed(cell, shape, at, self.arena, self.bits)?)
+        let cell = self.cell(*words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?)?;
+        self.named(at, shape.word, 0, cell)
     }
 
-    /// The list of the slot of shape `shape` in `words`, and the words each
-    /// of its items' cells takes.
-    pub(super) fn slot_list(self, words: &[u32], shape: CellShape) -> Result<(ListCell, u32), ArenaError> {
-        if self.node.is_none() {
-            let word = *words.get(shape.built as usize).ok_or(malformed("cell word", shape.built))?;
-            return Ok((ListCell::of_word(CellWord(word), self.arena)?, 1));
-        }
+    /// The list of the slot of shape `shape` in `words`.
+    pub(super) fn slot_list(self, words: &[u32], shape: CellShape) -> Result<ListCell, ArenaError> {
         let word = *words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?;
-        Ok((ListCell::of_word(CellWord(word), self.arena)?, shape.run.ok_or(malformed("list run width", shape.word))?))
+        ListCell::of_word(CellWord(word), self.arena)
     }
 
     /// The cell item `at` of a list slot of shape `shape` of the record at
-    /// `holder` holds: its run's `item` words.
-    pub(super) fn item_cell(self, item: &[u32], holder: Address, shape: CellShape, at: u32) -> Result<Cell, ArenaError> {
-        if self.node.is_none() {
-            return self.built_cell(*item.first().ok_or(malformed("cell width", 0))?);
-        }
-        self.named(holder, shape.word, at, Cell::decode_parsed(item, shape, holder, self.arena, self.bits)?)
+    /// `holder` holds: its run's `item` word.
+    pub(super) fn item_cell(self, item: CellWord, holder: Address, shape: CellShape, at: u32) -> Result<Cell, ArenaError> {
+        let cell = self.cell(item.0)?;
+        self.named(holder, shape.word, at, cell)
     }
 
     #[must_use]
@@ -239,13 +227,13 @@ impl<'a, T> RecordCtx<'a, T> {
         self.arena.words(at, len)
     }
 
-    /// The string a built cell names in the string table.
+    /// The text the `TextRef` at `text` names (`ArenaRead::resolve_text`).
     ///
     /// # Errors
     ///
-    /// `ArenaError::BadString` for bytes the table never wrote as a string.
-    pub fn string(self, at: StringRef) -> Result<&'a str, ArenaError> {
-        self.arena.text(at)
+    /// What resolving the `TextRef` refuses.
+    pub fn text(self, text: Address) -> Result<&'a [u8], ArenaError> {
+        self.arena.resolve_text(text)
     }
 
     /// The text a parsed cell's span names in its tree's source.
@@ -254,9 +242,9 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// `ArenaError::Malformed` for a built arena, a node the render holds no
     /// source of, or a span that is no character range of it.
-    pub fn source_text(self, span: Span) -> Result<&'a str, ArenaError> {
+    pub fn source_text(self, span: Span) -> Result<&'a [u8], ArenaError> {
         let node = self.node.ok_or(malformed("parsed span in a built record", span.start))?;
-        let source: &'a str = self.sources.source_of(NodeIdOrCoordinate::of(node)).ok_or(malformed("record source", node.address()))?;
+        let source: &'a [u8] = self.sources.source_of(NodeIdOrCoordinate::of(node)).ok_or(malformed("record source", node.address()))?;
         source.get(span.range()).ok_or(malformed("cell span end", span.end))
     }
 
@@ -266,18 +254,16 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// `ArenaError::Malformed` for a cell that names no text, else what
     /// reading it refuses.
-    pub fn cell_text(self, cell: Cell) -> Result<&'a str, ArenaError> {
+    pub fn cell_text(self, cell: Cell) -> Result<&'a [u8], ArenaError> {
         match cell {
-            Cell::ParsedLeaf { span, .. } | Cell::NamedLeaf { span, .. } | Cell::ParsedText { span } => self.source_text(span),
-            Cell::BuiltLeaf { text, .. } | Cell::BuiltText { text } => self.string(text),
-            Cell::ReadLeaf { name, span, .. } => self.linked(name)?.source_text(span),
+            Cell::Leaf { text, .. } | Cell::NamedLeaf { text, .. } | Cell::Text { text } => self.text(text),
             _ => Err(malformed("text cell", 0)),
         }
     }
 
     /// The parsed node `cell` names, whatever cell names it: a parsed leaf
-    /// or unit, a link to a node a read left, or a parsed record, with the
-    /// edges a child cell marks changed; `None` for a built value.
+    /// or unit, or a parsed record, with the edges a child cell marks
+    /// changed; `None` for a built value.
     ///
     /// # Errors
     ///
@@ -285,7 +271,6 @@ impl<'a, T> RecordCtx<'a, T> {
     pub fn cell_row(self, cell: Cell) -> Result<Option<ParsedRow>, ArenaError> {
         Ok(match cell {
             Cell::NamedLeaf { kind, id, .. } | Cell::NamedUnit { kind, id } => Some(ParsedRow { id, kind, changed: ChangedEdges::default() }),
-            Cell::ReadLeaf { kind, name, changed, .. } => Some(ParsedRow { id: name, kind, changed }),
             Cell::Child { kind, at, changed } => {
                 let Some(ctx) = self.parsed_child(at, kind)? else { return Ok(None) };
                 row_of(ctx, at)?.map(|id| ParsedRow { id, kind, changed })
@@ -499,7 +484,7 @@ pub fn record_of<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: KindId) 
 ///
 /// As `record_of`, but for what reading the side record refuses.
 pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: KindId) -> Result<(&[u32], Address), ArenaError> {
-    let (found, side, words) = super::record_words(ctx.arena, at, len, ctx.bits)?;
+    let (found, side, words) = super::record_words(ctx.arena, at, len)?;
     if found != kind {
         return Err(malformed("record kind", u32::from(found.0)));
     }
@@ -522,11 +507,11 @@ pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: Kin
 ///
 /// What reading the record or decoding a cell refuses, and
 /// `ArenaError::Malformed` for a kind `shape` writes no record of.
-pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId) -> Option<super::RecordShape>, bits: u32) -> Result<Vec<(CellShape, u32, Cell)>, ArenaError> {
-    let kind = arena.header_kind(at, bits)?;
+pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId) -> Option<super::RecordShape>) -> Result<Vec<(CellShape, u32, Cell)>, ArenaError> {
+    let kind = arena.header_kind(at)?;
     let record = shape(kind).ok_or(malformed("record shape", u32::from(kind.0)))?;
     let mut cells = Vec::new();
-    super::cell::parsed_cell_walk(arena, at, record, bits, |walked| {
+    super::cell::parsed_cell_walk(arena, at, record, |walked| {
         if let super::cell::ParsedCell::Cell(shape, n, cell) = walked {
             cells.push((shape, n, cell));
         }
@@ -576,26 +561,6 @@ pub fn leaf_place<T>(ctx: RecordCtx<'_, T>, id: NodeId, site: Option<Site<PrepPl
     }
 }
 
-/// The place of the linked leaf whose link record is `record`, naming the
-/// parsed node `leaf`, held at `site`: its holder's content when the holder
-/// was rebuilt from the node the leaf names, since an envelope and its
-/// content share one node and that node's sides are the envelope's; else its
-/// link record.
-///
-/// # Errors
-///
-/// What reading the holder's header and side record refuses.
-pub fn linked_leaf_place<T>(ctx: RecordCtx<'_, T>, record: Address, leaf: NodeId, site: Option<Site<PrepPlace>>) -> Result<PrepPlace, ArenaError> {
-    let own: PrepPlace = Place::record(record).into();
-    let Some(Site { holder: PrepPlace::Stored(holder), word, item }) = site else { return Ok(own) };
-    let Some(at) = holder.as_record() else { return Ok(own) };
-    let rebuilt_from = ctx.side(super::side_of(ctx.arena, at)?)?.sides.and_then(Sides::name);
-    Ok(match rebuilt_from {
-        Some(from) if ctx.sources.same_node(from, leaf) => PrepPlace::Content(Site { holder, word, item }),
-        _ => own,
-    })
-}
-
 /// The edges whose neighbour changed for a record a cell holds: the ones
 /// its holder's cell marks, at a site; as a render root, the ones the render
 /// call marks with the ones its side record keeps.
@@ -626,7 +591,7 @@ pub fn built_leaf_place(site: Option<Site<PrepPlace>>) -> Result<PrepPlace, Aren
 /// node's text with its kind, as a record holds it (`VerbatimNode`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct VerbatimRecord<'a> {
-    pub text: &'a str,
+    pub text: &'a [u8],
     pub kind: KindId,
 }
 
@@ -637,8 +602,8 @@ impl<'a, T> RecordView<'a, T> for VerbatimRecord<'a> {
 
     fn from_cell(ctx: RecordCtx<'a, T>, cell: Cell, _: Option<Site<PrepPlace>>) -> Result<Self, ArenaError> {
         match cell {
-            Cell::BuiltText { text } => Ok(Self { text: ctx.string(text)?, kind: KindId::BLANK }),
-            Cell::BuiltLeaf { kind: KindId::ERROR, text, .. } => Ok(Self { text: ctx.string(text)?, kind: KindId::ERROR }),
+            Cell::Text { text } => Ok(Self { text: ctx.text(text)?, kind: KindId::BLANK }),
+            Cell::Leaf { kind: KindId::ERROR, text, .. } => Ok(Self { text: ctx.text(text)?, kind: KindId::ERROR }),
             _ => Err(malformed("verbatim cell", 0)),
         }
     }
@@ -692,7 +657,7 @@ impl<'a, T, V: RecordView<'a, T>, const ADJACENT: bool> RecordSlot<'a, T, V, ADJ
     fn of_cell(ctx: RecordCtx<'a, T>, site: Site<PrepPlace>, key: &'static str, decoded: Result<Cell, ArenaError>) -> Self {
         let cell = match decoded {
             Ok(Cell::Absent) => match ctx.prepared.node(site.holder).and_then(|node| node.slot(site.word)).and_then(|slot| slot.unit) {
-                Some(kind) => V::from_cell(ctx, Cell::Unit { kind, row: None }, Some(site)).map_or_else(SlotCell::Refused, SlotCell::View),
+                Some(kind) => V::from_cell(ctx, Cell::Unit { kind }, Some(site)).map_or_else(SlotCell::Refused, SlotCell::View),
                 None => SlotCell::Absent,
             },
             Ok(cell) => Self::cell(ctx, site, cell),
@@ -705,7 +670,7 @@ impl<'a, T, V: RecordView<'a, T>, const ADJACENT: bool> RecordSlot<'a, T, V, ADJ
         match ctx.cell_row(cell) {
             Ok(Some(row)) => SlotCell::Parsed(row, cell),
             Ok(None) => V::from_cell(ctx, cell, Some(site)).map_or_else(SlotCell::Refused, |view| match cell {
-                Cell::Unit { kind, row: None } if ctx.node.is_some() && kind != KindId::BLANK => SlotCell::Unit(kind, view),
+                Cell::Unit { kind } if ctx.node.is_some() && kind != KindId::BLANK => SlotCell::Unit(kind, view),
                 _ => SlotCell::View(view),
             }),
             Err(refused) => SlotCell::Refused(refused),
@@ -781,7 +746,6 @@ pub struct RecordItems<'a, T, V, const ADJACENT: bool = false> {
     holder: PrepPlace,
     record: Address,
     shape: CellShape,
-    run: u32,
     list: ListCell,
     view: std::marker::PhantomData<fn() -> V>,
 }
@@ -802,9 +766,9 @@ impl<'a, T, V, const ADJACENT: bool> RecordItems<'a, T, V, ADJACENT> {
     ///
     /// What decoding the list's cell or reaching its run refuses.
     pub fn of_shape(ctx: RecordCtx<'a, T>, holder: PrepPlace, record: Address, words: &[u32], shape: CellShape) -> Result<Self, ArenaError> {
-        let (list, run) = ctx.slot_list(words, shape)?;
-        let _run = list.items(ctx.arena, run)?;
-        Ok(Self { ctx, holder, record, shape, run, list, view: std::marker::PhantomData })
+        let list = ctx.slot_list(words, shape)?;
+        let _run = list.cells(ctx.arena)?;
+        Ok(Self { ctx, holder, record, shape, list, view: std::marker::PhantomData })
     }
 
     /// The list, refused when it holds no item: a `repeat1` slot of
@@ -831,7 +795,7 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> crate::view::Sl
     fn item(&self, index: usize) -> Option<Self::Item> {
         let item = u32::try_from(index).ok().filter(|&item| item < self.list.len)?;
         let site = Site { holder: self.holder, word: self.shape.word, item: ItemIndex(item) };
-        Some(match self.list.items(self.ctx.arena, self.run) {
+        Some(match self.list.cells(self.ctx.arena) {
             Ok(mut items) => RecordSlot::of_cell(self.ctx, site, self.shape.key, self.ctx.item_cell(items.nth(index)?, self.record, self.shape, item)),
             Err(refused) => RecordSlot { ctx: self.ctx, site, key: self.shape.key, cell: SlotCell::Refused(refused) },
         })
@@ -853,7 +817,7 @@ mod tests {
 
     /// A leaf's view, as the derive writes one: its text, from any text cell.
     #[derive(Clone, Copy)]
-    struct Word<'a>(&'a str);
+    struct Word<'a>(&'a [u8]);
 
     impl<'a, T> RecordView<'a, T> for Word<'a> {
         fn claims(kind: KindId) -> bool {
@@ -880,9 +844,9 @@ mod tests {
 
     struct Sources(HashMap<NodeId, Arc<str>>);
     impl SourceTable for Sources {
-        fn source_of(&self, at: NodeIdOrCoordinate<'_>) -> Option<&str> {
+        fn source_of(&self, at: NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
             let NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
-            self.0.get(&id).map(|source| &**source)
+            self.0.get(&id).map(|source| source.as_bytes())
         }
     }
 
@@ -899,8 +863,8 @@ mod tests {
         Site { holder: Place::record(Address(1)).into(), word: 2, item: ItemIndex(item) }
     }
 
-    const SLOT: CellShape = CellShape { word: 2, width: 3, run: None, forms: crate::record::form::NODE, built: 2, key: "_slot", ..CellShape::BARE };
-    const LIST: CellShape = CellShape { word: 2, width: 1, run: Some(3), forms: crate::record::form::NODE, built: 2, key: "_items", ..CellShape::BARE };
+    const SLOT: CellShape = CellShape { word: 2, run: false, key: "_slot", ..CellShape::BARE };
+    const LIST: CellShape = CellShape { word: 2, run: true, key: "_items", ..CellShape::BARE };
 
     fn holding(cell: u32) -> [u32; 3] {
         [0, 0, cell]
@@ -915,11 +879,18 @@ mod tests {
 
     impl Fixture {
         fn new() -> Self {
-            Self { arena: BuiltImage::new(9), sources: Sources(HashMap::new()), store: TriviaStore::new(), prepared: Prepared::new() }
+            Self { arena: BuiltImage::new(), sources: Sources(HashMap::new()), store: TriviaStore::new(), prepared: Prepared::new() }
         }
 
         fn ctx(&self) -> RecordCtx<'_, TriviaText> {
-            RecordCtx::built(&self.arena, None, &self.sources, &self.store, &self.prepared, 9)
+            RecordCtx::built(&self.arena, None, &self.sources, &self.store, &self.prepared)
+        }
+
+        /// The cell of captured text `text`: a whole `TextRef` of the blank
+        /// kind naming its pool entry.
+        fn text(&mut self, text: &str) -> u32 {
+            let entry = self.arena.entry(text);
+            built_cell(self.arena.text_ref(&crate::arena::TextRef::Whole { kind: KindId::BLANK, entry }), ChangedEdges::default())
         }
     }
 
@@ -972,20 +943,30 @@ mod tests {
     #[test]
     fn a_slot_renders_its_cell_s_view_and_an_absent_one_writes_nothing() {
         let mut fixture = Fixture::new();
-        let text = fixture.arena.entry(KindId::BLANK, "name");
+        let text = fixture.text("name");
         let ctx = fixture.ctx();
-        let present = WordSlot::of_shape(ctx, site(0), &holding(built_cell(text, ChangedEdges::default())), Address(1), SLOT);
+        let present = WordSlot::of_shape(ctx, site(0), &holding(text), Address(1), SLOT);
         assert!(present.is_present());
         assert_eq!(rendered(&present).expect("rendered"), "name");
         let absent = WordSlot::of_shape(ctx, site(0), &holding(0), Address(1), SLOT);
         assert!(!absent.is_present());
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE);
         assert!(present.kind_in(&w, &[WORD]));
         assert!(!absent.kind_in(&w, &[WORD]));
         absent.write_slot("(", ")", &mut w).expect("nothing to write");
         w.finish().expect("finished");
-        assert_eq!(out, "");
+        assert_eq!(String::from_utf8_lossy(&out), "");
+    }
+
+    #[test]
+    fn a_text_that_is_not_utf8_renders_each_bad_sequence_as_a_replacement_character() {
+        let mut fixture = Fixture::new();
+        let entry = fixture.arena.entry(b"a\xffb\xe2\x82");
+        let text = built_cell(fixture.arena.text_ref(&crate::arena::TextRef::Whole { kind: KindId::BLANK, entry }), ChangedEdges::default());
+        let ctx = fixture.ctx();
+        let slot = WordSlot::of_shape(ctx, site(0), &holding(text), Address(1), SLOT);
+        assert_eq!(rendered(&slot).expect("rendered, not refused"), "a\u{FFFD}b\u{FFFD}");
     }
 
     #[test]
@@ -1002,7 +983,7 @@ mod tests {
     #[test]
     fn a_list_hands_out_each_item_s_slot_at_its_site() {
         let mut fixture = Fixture::new();
-        let cells = ["a", "b"].map(|text| built_cell(fixture.arena.entry(KindId::BLANK, text), ChangedEdges::default()));
+        let cells = ["a", "b"].map(|text| fixture.text(text));
         let list = fixture.arena.run(&cells);
         let items = RecordItems::<TriviaText, Word<'_>>::of_shape(fixture.ctx(), Place::record(Address(1)).into(), Address(1), &holding(list), LIST).expect("a list");
         assert_eq!(items.count(), 2);
@@ -1014,7 +995,7 @@ mod tests {
     #[test]
     fn a_list_run_past_the_packed_word_boundary_keeps_all_its_items() {
         let mut fixture = Fixture::new();
-        let text = built_cell(fixture.arena.entry(KindId::BLANK, "x"), ChangedEdges::default());
+        let text = fixture.text("x");
         let len = crate::arena::CHUNK_WORDS + 2;
         let list = fixture.arena.run(&vec![text; len as usize]);
         let items = RecordItems::<TriviaText, Word<'_>>::of_shape(fixture.ctx(), Place::record(Address(1)).into(), Address(1), &holding(list), LIST).expect("a list");
@@ -1042,7 +1023,7 @@ mod tests {
         let ctx = fixture.ctx();
         assert!(matches!(ctx.source_text(Span { start: 4, end: 5 }), Err(ArenaError::Malformed { what: "parsed span in a built record", .. })));
         let parsed = RecordCtx { node: Some(NodeId::record(4)), ..ctx };
-        assert_eq!(parsed.cell_text(Cell::ParsedLeaf { kind: WORD, span: Span { start: 4, end: 5 }, row: NodeIndex(2) }), Ok("x"));
+        assert_eq!(parsed.source_text(Span { start: 4, end: 5 }), Ok(&b"x"[..]));
         assert!(matches!(parsed.source_text(Span { start: 4, end: 40 }), Err(ArenaError::Malformed { what: "cell span end", .. })));
     }
 }

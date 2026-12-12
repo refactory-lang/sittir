@@ -27,11 +27,16 @@ const remade = {
 	typedRender: 'Foo()'
 };
 
+const placedName = {
+	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, _content: { $type: TSKindId.BlockCommentRegular, $text: ' kept ' } }] } },
+	parsed: false
+};
+
 describe('a built view its arena makes anew once its builder is collected', () => {
 	it.each([
 		['objects', false],
 		['records', true]
-	])('is the node its builder made, on %s', (construction, records) => {
-		expect(released(construction)).toEqual({ ...remade, editedBuilt: records });
+	])('is the node its builder made, on %s, a parsed name with a side of its own a built leaf on records, its side copied to its site', (construction, records) => {
+		expect(released(construction)).toEqual(records ? { ...remade, ...placedName, editedBuilt: true } : { ...remade, editedBuilt: false });
 	}, 60_000);
 });

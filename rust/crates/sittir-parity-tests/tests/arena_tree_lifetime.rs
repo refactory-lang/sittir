@@ -6,8 +6,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::source::Source;
-use sittir_core::arena::{HydrateNode, RunNodes, RunTable, LINK_WORDS};
+use sittir_core::arena::{read_breaks_lf, source, HydrateNode, RunNodes, RunTable};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::{Nodes, Step, Visit};
 use sittir_core::options::ResolvedOptions;
@@ -21,12 +20,12 @@ use sittir_parity_tests::{fixture_sources, parsed};
 fn nodes_left<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, engine: &mut Engine<G>, source: &str, beside: Option<&sittir_core::engine::ParsedTree<G>>) -> u32 {
     let parse = engine.parse_records::<N>(source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"));
     let built = engine.written().built();
-    let entry = Source::read(&*built, parse.source).unwrap_or_else(|refusal| panic!("{name} {source:?}: its source entry: {refusal}"));
-    assert_eq!(entry.text, source, "{name}: the source reads back from its entry");
-    assert_eq!(entry.breaks_lf, !source.contains('\r'), "{name} {source:?}");
+    let text = source::text(&*built, parse.source).unwrap_or_else(|refusal| panic!("{name} {source:?}: its source entry: {refusal}"));
+    assert_eq!(text, source.as_bytes(), "{name}: the source reads back from its entry");
+    assert_eq!(read_breaks_lf(&*built, parse.read), Ok(!source.contains('\r')), "{name} {source:?}");
     let Some(root) = parse.root else { return 0 };
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, entry.text, root, &table, <G as EngineGrammar>::read_shape()).unwrap_or_else(|refusal| panic!("{name} {source:?}: its root: {refusal}"));
+    let mut nodes = RunNodes::holding(&*built, text, root, &table, <G as EngineGrammar>::read_shape()).unwrap_or_else(|refusal| panic!("{name} {source:?}: its root: {refusal}"));
     let mut met = 0;
     nodes.walk(NodeIndex::ROOT, &mut |step, _| {
         met += u32::from(step == Step::Meet);
@@ -101,11 +100,6 @@ fn a_deeply_nested_source_is_read_whole_at_parse() {
     for (name, nodes) in [("rust", rust), ("typescript", typescript), ("python", python)] {
         assert!(nodes as usize > NESTED, "{name}: {nodes} nodes for {NESTED} levels");
     }
-}
-
-#[test]
-fn a_link_record_takes_five_words() {
-    assert_eq!(LINK_WORDS, 5);
 }
 
 /// `text` with the id each `NodeIndex(…)` and `TreeId(…)` in it holds
@@ -231,7 +225,7 @@ fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(gram
     let Some(root) = engine.parse_records::<N>(source).expect("a parse").root else { return Vec::new() };
     let built = engine.written().built();
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source, root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
     let mut errors = Vec::new();
     nodes.walk(NodeIndex::ROOT, &mut |step, kid| {
         if step == Step::Meet && kid.grammar == sittir_core::types::KindId::ERROR {
@@ -270,7 +264,7 @@ fn a_source_that_parses_to_an_error_alone_has_its_error_s_record_for_a_root() {
     let root = parse.root.expect("a root");
     let built = engine.written().built();
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source, root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
     let kid = nodes.kid(NodeIndex::ROOT);
     assert_eq!((kid.grammar, kid.start, kid.end), (sittir_core::types::KindId::ERROR, 0, 55));
     let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);
@@ -433,6 +427,18 @@ fn two_backers_of_one_read_hold_one_source_and_a_second_read_of_its_text_another
 }
 
 #[test]
+fn two_reads_of_one_source_share_its_entry() {
+    let source = "fn f() {\n    g(1 + 2);\n}\n";
+    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    let first = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
+    let second = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a second parse of the text");
+    let other = engine.parse_records::<sittir_rust::render::AnyNode>("fn g() {}\n").expect("a parse of another text");
+    assert_ne!(first.read, second.read, "two reads");
+    assert_eq!(first.source, second.source, "one pool entry for one text");
+    assert_ne!(first.source, other.source, "another text, another entry");
+}
+
+#[test]
 fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
     use sittir_core::arena::NodeSite;
     use sittir_core::engine::{SourceRecords, Trees};
@@ -471,16 +477,18 @@ fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
 }
 
 /// How many nodes with no record of their own the records of `name`'s
-/// fixtures keep in a slot, each found from its site and its site from its
-/// row.
-fn sites_and_rows_agree<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
-    use sittir_core::arena::site::{row_sites, site_row};
-    use sittir_core::arena::NodeSite;
+/// fixtures keep in a slot, each found from its site and its site from where
+/// it is kept: a row from its site and its site from its row, and a leaf no
+/// row describes at its cell's site (`NodeSite::Leaf`), which names it.
+fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
+    use sittir_core::arena::site::{node_site, row_sites, site_name, site_row, CellSite, RowSites, SiteRows};
+    use sittir_core::arena::{ArenaRead, Cell, NodeSite};
     let mut kept = 0;
     for source in fixture_sources(name) {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some(root) = engine.parse_records::<N>(&source).expect("a parse").root else { continue };
         let built = engine.written().built();
+        let arena: &dyn ArenaRead = &*built;
         let tree = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
         let mut records = Vec::new();
         tree.nodes().walk(NodeIndex::ROOT, &mut |step, kid| {
@@ -491,13 +499,30 @@ fn sites_and_rows_agree<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateN
             }
             Visit::Enter
         });
+        let (mut asked, mut known) = (SiteRows::default(), RowSites::default());
         for holder in records {
-            let sites = row_sites(&*built, holder, G::shape, G::KIND_BITS).unwrap_or_else(|refusal| panic!("{name} {source:?}: the sites of the record at {}: {refusal}", holder.0));
-            for (row, site) in sites {
-                assert_eq!(site_row(&*built, holder, G::shape, G::KIND_BITS, site), Ok(row), "{name} {source:?}: {site:?} of the record at {}", holder.0);
+            let sites = row_sites(arena, holder).unwrap_or_else(|refusal| panic!("{name} {source:?}: the sites of the record at {}: {refusal}", holder.0));
+            for &(row, site) in &sites {
+                assert_eq!(site_row(arena, holder, site), Ok(row), "{name} {source:?}: {site:?} of the record at {}", holder.0);
                 let named = if row == 1 { NodeSite::Record(holder) } else { NodeSite::Row { holder, word: row - 2 } };
                 assert!(tree.index_at(named).is_some(), "{name} {source:?}: row {row} of the record at {} is a node of its run", holder.0);
                 kept += 1;
+            }
+            let shape = G::shape(arena.header_kind(holder).expect("a header")).expect("a record shape");
+            let words = arena.words(holder, shape.words).expect("a record");
+            for &cell in shape.cells {
+                for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
+                    let site = CellSite { word: cell.word, item };
+                    if sites.iter().any(|&(_, described)| described == site) || !matches!(Cell::decode(value, arena), Ok(Cell::Leaf { .. })) {
+                        continue;
+                    }
+                    let id = sittir_core::types::NodeId::leaf(holder.0, cell.word, item);
+                    let at = node_site(arena, G::shape, id, &mut asked).unwrap_or_else(|refusal| panic!("{name} {source:?}: {site:?} of the record at {}: {refusal}", holder.0));
+                    assert_eq!(at, NodeSite::Leaf(sittir_core::trivia_store::Site { holder, word: cell.word, item: sittir_core::types::ItemIndex(item) }), "{name} {source:?}: {site:?} of the record at {}", holder.0);
+                    assert!(tree.index_at(at).is_some(), "{name} {source:?}: the leaf at {site:?} of the record at {} is a node of its record", holder.0);
+                    assert_eq!(site_name(arena, at, &mut known), Ok(Some(id)), "{name} {source:?}: the leaf at {site:?} of the record at {} is named by its site", holder.0);
+                    kept += 1;
+                }
             }
         }
     }
@@ -505,13 +530,13 @@ fn sites_and_rows_agree<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateN
 }
 
 #[test]
-fn a_slot_s_site_and_its_node_s_row_are_found_from_each_other() {
+fn a_slot_s_site_and_its_node_are_found_from_each_other() {
     let kept = [
-        sites_and_rows_agree::<_, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults),
-        sites_and_rows_agree::<_, sittir_regex::render::AnyNode>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults),
-        sites_and_rows_agree::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults),
-        sites_and_rows_agree::<_, sittir_scm::render::AnyNode>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults),
-        sites_and_rows_agree::<_, sittir_typescript::render::AnyNode>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults),
+        sites_and_nodes_agree::<_, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults),
+        sites_and_nodes_agree::<_, sittir_regex::render::AnyNode>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults),
+        sites_and_nodes_agree::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults),
+        sites_and_nodes_agree::<_, sittir_scm::render::AnyNode>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults),
+        sites_and_nodes_agree::<_, sittir_typescript::render::AnyNode>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults),
     ];
     assert!(kept.iter().all(|&kept| kept > 0), "every grammar keeps some node in a slot with no record of its own: {kept:?}");
 }

@@ -19,9 +19,10 @@ pub(crate) enum Shape<'t> {
     OptionalChild,
     /// `Vec<…>` or `NonEmptyVec<…>`: the items of a list slot.
     Items,
-    /// `String`: text, handed out as `&str`.
+    /// `String`: text, handed out as a `str` native owns (`utf8::Text`),
+    /// as a record's view hands out its chunk's bytes.
     Text,
-    /// `Option<String>`: optional text, handed out as `Option<&str>`.
+    /// `Option<String>`: optional text, handed out as `Text` alike.
     OptionalText,
     /// Anything else: a `Copy` value handed out by value.
     Value,
@@ -103,8 +104,8 @@ pub fn fields_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>]) -> syn::R
                 quote!(&self.#ident),
             ),
             Shape::Items => gat(quote!(::sittir_core::view::SlotItems), quote!(&'a #ty), quote!(&self.#ident)),
-            Shape::Text => plain(quote!(&str), quote!(&self.#ident)),
-            Shape::OptionalText => plain(quote!(::core::option::Option<&str>), quote!(self.#ident.as_deref())),
+            Shape::Text => plain(quote!(::sittir_core::utf8::Text<'_>), quote!(::sittir_core::utf8::Text::Str(&self.#ident))),
+            Shape::OptionalText => plain(quote!(::core::option::Option<::sittir_core::utf8::Text<'_>>), quote!(self.#ident.as_deref().map(::sittir_core::utf8::Text::Str))),
             Shape::Value => plain(quote!(#ty), quote!(self.#ident)),
         };
         declared.push(decl);

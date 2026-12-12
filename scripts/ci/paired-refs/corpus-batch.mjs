@@ -175,15 +175,15 @@ export function builtBatch(engine, sources, nonAscii, built) {
 const BUILT_TEXT_STEPS = [['readMs', 'TextReadMs'], ['rereadMs', 'TextRereadMs']];
 const builtTextRow = (corpus, step) => `built${corpus}${step}`;
 
-const LEAF_KINDS = ['literal', 'placed', 'parsed', 'linked'];
+const LEAF_KINDS = ['literal', 'placed', 'parsed', 'edited'];
 const LEAF_STEPS = [['acquireMs', 'AcquireMs'], ['firstMs', 'FirstTextMs'], ['againMs', 'TextAgainMs'], ['queryMs', 'QueryMs']];
-const COORDINATE_KINDS = ['parsed', 'linked'];
+const COORDINATE_KINDS = ['parsed'];
 const leafStepsOf = (kind) => LEAF_STEPS.filter(([field]) => field !== 'queryMs' || COORDINATE_KINDS.includes(kind));
 const leafRowName = (corpus, kind) => (corpus === '' ? kind : `${corpus}${kind[0].toUpperCase()}${kind.slice(1)}`);
 
 // The leaf split's rows (built-text.mjs, leafSplit): per kind of leaf, the
-// time to get the leaves, their first $text and REREADS more, and for the
-// kinds a read gave a query facet of each, over the corpus and over the
+// time to get the leaves, their first $text and REREADS more, and for
+// parsed leaves a query facet of each, over the corpus and over the
 // non-ASCII sources (nonAscii...).
 export const LEAF_SPLIT_PHASES = ['', 'nonAscii'].flatMap((corpus) => LEAF_KINDS.flatMap((kind) => leafStepsOf(kind).map(([, step]) => `${leafRowName(corpus, kind)}${step}`)));
 

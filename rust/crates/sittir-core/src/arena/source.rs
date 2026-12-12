@@ -1,21 +1,18 @@
-//! A read's source text in a built arena's string chunks: one whole string
-//! an entry. An entry is `[len][found]` then the text's bytes padded to a
-//! word: `found`'s top bit is whether the source spells every line break
-//! `\n`, and the bit below it is set in every entry a writer wrote, so
-//! zeroed bytes hold none.
-//! An entry names no record and no read: a read's own side record names
-//! its entry (`SideRecord::of_read`), and each of the read's records names
-//! that side record.
-//! Small sources share a chunk the arena keeps open for them; a source too
-//! long for one takes a chunk of its own. A record names its source by its
-//! entry's address.
+//! The string pool: each text native code holds, a read's source or a
+//! built leaf's, is one entry in a built arena's string chunks, interned by
+//! its text: its length in bytes, a word, then its UTF-8 bytes padded to a
+//! word, with no kind. An entry names no record and no read: a read's own
+//! side record names its source's entry (`SideRecord::of_read`). Small
+//! entries share the string chunk the arena keeps open for them; an entry
+//! too long for one takes a chunk of its own. The pool forgets an entry when
+//! its chunk frees, and a built `TextRef` when its chunk or its entry's does.
 
-use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, ChunkMem, STRING_CHUNK_BYTES};
+use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, ChunkMem, TextRef, STRING_CHUNK_BYTES};
+use crate::types::KindId;
+use std::hash::BuildHasher;
 
-/// The bytes of an entry's head, `[len][found]`, before its text.
-pub const HEAD_BYTES: u32 = 8;
-const BREAKS_LF: u32 = 1 << 31;
-const WRITTEN: u32 = 1 << 30;
+/// The bytes of an entry's head, its text's length, before its text.
+pub const HEAD_BYTES: u32 = 4;
 
 fn malformed(what: &'static str, at: Address) -> ArenaError {
     ArenaError::Malformed { what, word: at.0 }
@@ -25,48 +22,23 @@ fn padded(len: u32) -> u32 {
     len.next_multiple_of(4)
 }
 
-/// A source as its entry holds it.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Source<'a> {
-    pub text: &'a str,
-    pub breaks_lf: bool,
-}
-
-struct Words<'a> {
-    bytes: &'a [u8],
-    at: Address,
-}
-
-impl<'a> Words<'a> {
-    fn take(&mut self, len: usize) -> Result<&'a [u8], ArenaError> {
-        let (taken, rest) = self.bytes.split_at_checked(len).ok_or(malformed("source entry", self.at))?;
-        self.bytes = rest;
-        Ok(taken)
+/// The bytes of the pool entry at `at` in `arena`, as written. No read
+/// checks them as UTF-8: a builder chunk JavaScript writes may hold any
+/// bytes, and whatever decodes the text replaces a bad sequence with U+FFFD.
+///
+/// # Errors
+///
+/// `ArenaError::Malformed` for an address in no string chunk or inside a
+/// word, or an entry past its chunk's bytes.
+pub fn text<A: ArenaRead + ?Sized>(arena: &A, at: Address) -> Result<&[u8], ArenaError> {
+    let chunk = arena.string_chunk(at.chunk()).ok_or(malformed("pool chunk", at))?;
+    let byte = at.word() as usize;
+    if !byte.is_multiple_of(HEAD_BYTES as usize) {
+        return Err(malformed("pool entry", at));
     }
-
-    fn word(&mut self) -> Result<u32, ArenaError> {
-        let bytes = self.take(4)?;
-        Ok(u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]))
-    }
-}
-
-impl<'a> Source<'a> {
-    /// The source whose entry is at `at` in `arena`.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Malformed` for an address no source entry is at, or an
-    /// entry no writer writes.
-    pub fn read<A: ArenaRead + ?Sized>(arena: &'a A, at: Address) -> Result<Source<'a>, ArenaError> {
-        let chunk = arena.string_chunk(at.chunk()).ok_or(malformed("source chunk", at))?;
-        let mut words = Words { bytes: chunk.get(at.word() as usize..).ok_or(malformed("source entry", at))?, at };
-        let (len, found) = (words.word()?, words.word()?);
-        if found & !BREAKS_LF != WRITTEN {
-            return Err(malformed("source entry", at));
-        }
-        let text = std::str::from_utf8(&words.take(padded(len) as usize)?[..len as usize]).map_err(|_| malformed("source text", at))?;
-        Ok(Source { text, breaks_lf: found & BREAKS_LF != 0 })
-    }
+    let head: [u8; 4] = chunk.get(byte..byte + HEAD_BYTES as usize).and_then(|head| head.try_into().ok()).ok_or(malformed("pool entry", at))?;
+    let start = byte + HEAD_BYTES as usize;
+    chunk.get(start..start + u32::from_le_bytes(head) as usize).ok_or(malformed("pool entry", at))
 }
 
 impl ArenaChunks {
@@ -77,16 +49,47 @@ impl ArenaChunks {
         }
     }
 
-    /// Writes `source` as one entry and answers its address: in the chunk
-    /// the arena keeps open for sources when it fits there, else in a chunk
-    /// of its own. The chunk the builders write is left as it is.
+    /// The pool entry of `text`, written once however often it is asked
+    /// for, with one count for its caller.
     ///
     /// # Errors
     ///
-    /// `ArenaError::Full` for a source past what a chunk holds, and what the
+    /// `ArenaError::Full` for a text past what a chunk holds, and what the
     /// arena refuses a new chunk for.
-    pub fn write_source(&mut self, source: &Source<'_>) -> Result<Address, ArenaError> {
-        let len = u32::try_from(source.text.len()).map_err(|_| ArenaError::Full)?;
+    pub fn intern(&mut self, text: &str) -> Result<Address, ArenaError> {
+        let at = self.pool_entry(text)?;
+        self.hold_text(at)?;
+        Ok(at)
+    }
+
+    /// The whole `TextRef` of `kind` naming the pool entry of `text`, written
+    /// once for each kind and entry, with one count of its chunk for the
+    /// cell that names it.
+    ///
+    /// # Errors
+    ///
+    /// What `intern` refuses, and what writing the `TextRef` refuses.
+    pub fn built_text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
+        let entry = self.pool_entry(text)?;
+        let at = if let Some(&at) = self.built_text_refs.get(&(kind, entry)) {
+            at
+        } else {
+            let at = self.write_text_ref(&TextRef::Whole { kind, entry })?;
+            self.built_text_refs.insert((kind, entry), at);
+            at
+        };
+        self.hold_text(at)?;
+        Ok(at)
+    }
+
+    /// The pool entry of `text`, written when the pool holds none, with no
+    /// count taken.
+    fn pool_entry(&mut self, text: &str) -> Result<Address, ArenaError> {
+        let hash = self.pool_hasher.hash_one(text.as_bytes());
+        if let Some(&at) = self.pool.find(hash, |&at| self.entry_text(at).is_ok_and(|entry| entry == text.as_bytes())) {
+            return Ok(at);
+        }
+        let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
         let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?;
         let (chunk, byte) = match self.sources {
             _ if size > STRING_CHUNK_BYTES => (self.alloc_parsed_bytes(size)?, 0),
@@ -101,16 +104,28 @@ impl ArenaChunks {
             }
         };
         let at = Address::new(chunk, byte).ok_or(ArenaError::Full)?;
-        self.hold_text(at)?;
         let mem = self.bytes_mem(chunk).ok_or(ArenaError::Full)?;
         // SAFETY: the arena's mutable borrow is held, so no other slice of
         // the chunk is live, and a native call runs no JavaScript.
         let out = unsafe { &mut mem.slice_mut()[byte as usize..(byte + size) as usize] };
-        out[..4].copy_from_slice(&len.to_le_bytes());
-        out[4..8].copy_from_slice(&(WRITTEN | if source.breaks_lf { BREAKS_LF } else { 0 }).to_le_bytes());
-        let text = HEAD_BYTES as usize;
-        out[text..text + len as usize].copy_from_slice(source.text.as_bytes());
+        out[..HEAD_BYTES as usize].copy_from_slice(&len.to_le_bytes());
+        out[HEAD_BYTES as usize..(HEAD_BYTES + len) as usize].copy_from_slice(text.as_bytes());
+        let mut pool = std::mem::take(&mut self.pool);
+        pool.insert_unique(hash, at, |&at| self.pool_hash(at));
+        self.pool = pool;
         Ok(at)
+    }
+
+    /// The hash the pool finds the entry at `at` by: its text's.
+    fn pool_hash(&self, at: Address) -> u64 {
+        self.pool_hasher.hash_one(self.entry_text(at).unwrap_or_default())
+    }
+
+    /// Forgets each pool entry and built `TextRef` that chunk `chunk`, now
+    /// freed, held, and each built `TextRef` naming an entry there.
+    pub(super) fn forget_pool(&mut self, chunk: u32) {
+        self.pool.retain(|at| at.chunk() != chunk);
+        self.built_text_refs.retain(|&(_, entry), at| at.chunk() != chunk && entry.chunk() != chunk);
     }
 
     fn alloc_parsed_bytes(&mut self, len: u32) -> Result<u32, ArenaError> {
@@ -125,49 +140,37 @@ mod tests {
     use super::*;
 
     fn chunks() -> ArenaChunks {
-        ArenaChunks::new(crate::record::PARSED_KIND_BITS, |_| None)
+        ArenaChunks::new(|_| None)
     }
 
     #[test]
-    fn a_source_reads_back_as_written_and_small_sources_share_a_chunk() {
+    fn texts_read_back_as_written_and_small_ones_share_a_chunk() {
         let mut arena = chunks();
-        let plain = Source { text: "fn f() {}\n", breaks_lf: true };
-        let found = Source { text: "a\r\n\tb é", breaks_lf: false };
-        let (first, second) = (arena.write_source(&plain).expect("room"), arena.write_source(&found).expect("room"));
-        assert_eq!(first.chunk(), second.chunk(), "two small sources share a chunk");
+        let (plain, found) = ("fn f() {}\n", "a\r\n\tb é");
+        let (first, second) = (arena.intern(plain).expect("room"), arena.intern(found).expect("room"));
+        assert_eq!(first.chunk(), second.chunk(), "two small texts share a chunk");
         assert_ne!(first, second);
-        assert_eq!(Source::read(&arena, first), Ok(plain));
-        assert_eq!(Source::read(&arena, second), Ok(found));
+        assert_eq!((text(&arena, first), text(&arena, second)), (Ok(plain.as_bytes()), Ok(found.as_bytes())));
     }
 
     #[test]
-    fn a_source_too_long_for_a_shared_chunk_takes_its_own() {
+    fn a_text_too_long_for_a_shared_chunk_takes_its_own() {
         let mut arena = chunks();
-        let small = Source { text: "x", breaks_lf: true };
-        let text = "y".repeat(STRING_CHUNK_BYTES as usize);
-        let long = Source { text: &text, breaks_lf: true };
-        let (first, own, after) = (arena.write_source(&small).expect("room"), arena.write_source(&long).expect("room"), arena.write_source(&small).expect("room"));
+        let long = "y".repeat(STRING_CHUNK_BYTES as usize);
+        let (first, own, after) = (arena.intern("x").expect("room"), arena.intern(&long).expect("room"), arena.intern("z").expect("room"));
         assert_ne!(own.chunk(), first.chunk());
         assert_eq!(own.word(), 0);
-        assert_eq!(after.chunk(), first.chunk(), "the shared chunk stays open past a long source");
-        assert_eq!(Source::read(&arena, own).map(|source| source.text.len()), Ok(text.len()));
+        assert_eq!(after.chunk(), first.chunk(), "the shared chunk stays open past a long text");
+        assert_eq!(text(&arena, own).map(<[u8]>::len), Ok(long.len()));
     }
 
     #[test]
-    fn a_source_is_written_after_the_last_one_of_the_open_chunk_is_released() {
+    fn a_text_is_written_again_after_the_last_count_of_its_chunk_is_released() {
         let mut arena = chunks();
-        let source = Source { text: "fn f() {}\n", breaks_lf: true };
-        let first = arena.write_source(&source).expect("room");
-        arena.release(crate::arena::count::Held::Text(first), false).expect("the source's one count");
-        let second = arena.write_source(&source).expect("a chunk to write in");
-        assert_eq!(Source::read(&arena, second), Ok(source));
-    }
-
-    #[test]
-    fn an_address_no_source_is_at_is_refused() {
-        let mut arena = chunks();
-        let at = arena.write_source(&Source { text: "x", breaks_lf: true }).expect("room");
-        assert!(Source::read(&arena, Address::new(at.chunk() + 1, 0).expect("an address")).is_err());
-        assert!(Source::read(&arena, Address::new(at.chunk(), STRING_CHUNK_BYTES - 8).expect("an address")).is_err(), "zeroed bytes hold no entry");
+        let first = arena.intern("fn f() {}\n").expect("room");
+        arena.release(crate::arena::count::Held::Text(first), false).expect("the text's one count");
+        let second = arena.intern("fn f() {}\n").expect("a chunk to write in");
+        assert_ne!(second.chunk(), first.chunk(), "the freed chunk's entry is forgotten");
+        assert_eq!(text(&arena, second), Ok("fn f() {}\n".as_bytes()));
     }
 }

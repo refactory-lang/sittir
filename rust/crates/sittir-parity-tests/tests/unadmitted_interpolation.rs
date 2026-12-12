@@ -16,7 +16,7 @@ fn through_templates(source: &str) -> Result<String, sittir_core::render::Render
     let sources = sittir_core::render::ThroughTemplates(&seating);
     let root = tree.row_coordinate(sittir_core::types::NodeIndex::ROOT).expect("a root coordinate");
     let options = sittir_python::render::options::defaults();
-    sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(root), &sittir_core::prepare::RenderContext::new(&options, &sources)).map(|(_, text)| text)
+    sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(root), &sittir_core::prepare::RenderContext::new(&options, &sources)).map(|(_, text)| String::from_utf8(text).expect("a render writes UTF-8"))
 }
 
 const SOURCES: [&str; 2] = ["print(f\"a\"'b {c}\")\n", "print(f\"Sorry, I couldn\"'t understand {command!r}\")\n"];

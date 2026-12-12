@@ -58,7 +58,7 @@ fn rendered(source: &str, depth: Depth, write: Write) -> String {
     let through = sittir_core::render::ThroughTemplates(&sources);
     let table: &dyn sittir_core::render::SourceTable = if matches!(write, Write::EveryNode) { &through } else { &sources };
     let ctx = RenderContext::new(&options, table);
-    render_node_parts(sittir_core::SlotValue::Node(root), &ctx).expect("a render").1
+    String::from_utf8(render_node_parts(sittir_core::SlotValue::Node(root), &ctx).expect("a render").1).expect("a render writes UTF-8")
 }
 
 /// `source` untouched renders as itself read one level down and read whole.

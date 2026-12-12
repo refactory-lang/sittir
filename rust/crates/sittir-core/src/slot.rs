@@ -273,15 +273,12 @@ impl<'c> NodeIdOrCoordinate<'c> {
     }
 
     /// The bytes this names, or why the table cannot give them.
-    pub fn resolve(self, sources: &dyn SourceTable) -> Result<&str, CoordinateError> {
+    pub fn resolve(self, sources: &dyn SourceTable) -> Result<&[u8], CoordinateError> {
         let source = sources.source_of(self).ok_or_else(|| self.unknown())?;
         let span = self.span(sources).ok_or_else(|| self.unknown())?;
-        let std::ops::Range { start, end } = span.range();
-        let in_range = start <= end && end <= source.len();
-        if !in_range || !source.is_char_boundary(start) || !source.is_char_boundary(end) {
-            return Err(self.refusal(format!("span {start}..{end} is not a character range of its source of {} bytes", source.len())));
-        }
-        Ok(&source[start..end])
+        crate::utf8::span(source, span.range()).ok_or_else(|| {
+            self.refusal(format!("span {}..{} is not a character range of its source of {} bytes", span.start, span.end, source.len()))
+        })
     }
 
     /// Write this node's bytes between its kind's edge seams and what the
@@ -325,7 +322,7 @@ struct UnitBytes<'w> {
 
 #[cfg(feature = "arena")]
 impl crate::render::RenderSink for UnitBytes<'_> {
-    fn text(&mut self, s: &str) -> crate::render::RenderResult {
+    fn text_bytes(&mut self, s: &[u8]) -> crate::render::RenderResult {
         self.wrote = true;
         self.w.unit_text(self.kind, s)
     }
@@ -340,6 +337,9 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     }
     fn edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>) {
         self.w.edge(kind, side, stamped);
+    }
+    fn root_edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>, flank: bool) {
+        self.w.root_edge(kind, side, stamped, flank);
     }
     fn seam(&mut self, _: crate::layout_kinds::LayoutKinds) {}
     fn indent(&mut self) {}
@@ -368,7 +368,7 @@ pub(crate) fn write_parsed_unit(kind: crate::types::KindId, edges: Option<Coordi
         let mut bytes = UnitBytes { w: &mut *w, kind, wrote: false };
         body(&mut bytes)?;
         if !bytes.wrote {
-            w.unit_text(kind, "")?;
+            w.unit_text(kind, b"")?;
         }
         w.unit_seam(kind);
         Ok(())
@@ -454,7 +454,7 @@ impl NodeCoordinate {
     }
 
     /// The bytes this coordinate names, or why the table cannot give them.
-    pub fn resolve<'s>(&self, sources: &'s dyn SourceTable) -> Result<&'s str, CoordinateError> {
+    pub fn resolve<'s>(&self, sources: &'s dyn SourceTable) -> Result<&'s [u8], CoordinateError> {
         NodeIdOrCoordinate::from(self).resolve(sources)
     }
 }
@@ -803,8 +803,8 @@ mod tests {
 
     struct Sources(HashMap<crate::types::TreeId, Arc<str>>);
     impl SourceTable for Sources {
-        fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
-            self.0.get(&at.tree()?).map(|source| &**source)
+        fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+            self.0.get(&at.tree()?).map(|source| source.as_bytes())
         }
     }
 
@@ -812,14 +812,14 @@ mod tests {
         value: &dyn Render,
         sources: &Sources,
     ) -> Result<String, crate::render::RenderError> {
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
             .with_table(&TABLE)
             .with_indent("    ")
             .with_sources(sources);
         value.render(&mut w)?;
         w.finish()?;
-        Ok(out)
+        Ok(String::from_utf8(out).unwrap())
     }
 
     #[test]
@@ -827,7 +827,7 @@ mod tests {
         let sources = Sources(HashMap::from([(crate::types::TreeId(3), Arc::from("let main() {}"))]));
         let coord = NodeCoordinate::new(crate::types::TreeId(3), crate::types::NodeIndex(0), crate::types::NodeIndex(1), Span { start: 4, end: 8 });
         assert_eq!(coord.handle(), encode_handle(crate::types::TreeId(3), crate::types::NodeIndex(0)));
-        assert_eq!(coord.resolve(&sources), Ok("main"));
+        assert_eq!(coord.resolve(&sources), Ok(&b"main"[..]));
         let slot: SlotValue<Word> = SlotValue::Coord(coord);
         assert_eq!(rendered_with(&slot, &sources).unwrap(), "main");
         assert!(slot.coord().is_some());
@@ -853,7 +853,7 @@ mod tests {
 
     struct Kinded(Sources);
     impl SourceTable for Kinded {
-        fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
+        fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
             self.0.source_of(at)
         }
         fn kind_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::KindId> {
@@ -892,7 +892,7 @@ mod tests {
             ));
             slot.prepare(&RenderContext::new(options, &sources))
             .unwrap();
-            let mut out = String::new();
+            let mut out = Vec::new();
             let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
                 .with_table(&EDGE_TABLE)
                 .with_sources(&sources);
@@ -900,7 +900,7 @@ mod tests {
             w.site_with(SPACE, held);
             slot.render(&mut w).unwrap();
             w.finish().unwrap();
-            out
+            String::from_utf8(out).unwrap()
         };
         let with_edges = ResolvedOptions {
             spacing: ResolvedOptions::default_spacing(&SITES),
@@ -955,7 +955,7 @@ mod tests {
             crate::types::NodeIndex(0), crate::types::NodeIndex(1),
             Span { start: 0, end: 1 },
         ));
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE);
         assert!(slot.render(&mut w).is_err());
     }
@@ -998,7 +998,7 @@ mod tests {
     fn a_slot_answers_a_kind_test_for_its_value_and_never_for_a_tree_it_cannot_ask() {
         use crate::view::KindTest;
         let sources = Sources(HashMap::from([(crate::types::TreeId(3), Arc::from("let main() {}"))]));
-        let mut out = String::new();
+        let mut out = Vec::new();
         let w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
             .with_table(&TABLE)
             .with_indent("    ")

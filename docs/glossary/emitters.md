@@ -2176,6 +2176,8 @@ The kind a node with `grammar` and `display` ids stamps.
 
 Also emits `RELAXED_KEYWORDS`, the token ids of the keywords the grammar relaxes into its word rule (`relaxedKeywordIds`, from the node map's `relaxedLiterals`), and `relaxes(grammar, display)`, true for a node displayed as the word rule whose grammar id is one of them. The generated engine grammar returns it from `EngineGrammar::relaxes`, and `ReadCtx::stamped_kind` stamps such a node as the word rule.
 
+It refuses a grammar whose largest kind id, `ERROR` aside, needs more bits than the 14 a unit cell holds its kind in (`UNIT_KIND_BITS`). A record header and a `TextRef` head hold a whole `KindId`, so no per-grammar kind width is emitted.
+
 ### `packages/codegen/src/emitters/kind-id-rust.ts::KindConstant`
 
 One `kind_ids.rs` constant: its name and the kind id it holds.
@@ -3960,6 +3962,11 @@ arms, so a gap prints once.
 
 A slot that can hold a unit (`RustBodyPrinter.unitSlot`) prints through
 `BodyLayout::render_unit(node.layout(), "<key>", 0, w, |w| <slot>.render(w))`.
+
+A seam that is a kind's own edge (`RustBodyPrinter.edge`, a `KindEdge`)
+prints as `w.edge(<kind>, <side>, <stamp>)`, and the grammar root's as
+`w.root_edge(<kind>, <side>, <stamp>, <flank>)`; any other seam prints as
+`w.site_at(<site>)`.
 
 ### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::unitSlot`
 
@@ -10139,7 +10146,7 @@ The value a parsed node's `$with` setter writes into its slot, through `admitSlo
 
 ### `packages/codegen/src/emitters/wrap.ts::cellArgs`
 
-Formats the canonical place as literal numeric arguments. A scalar carries word, width and inline capacity; a list carries word, width, run stride and optional scalar fallback capacity. Slot accessors, list lengths and owner views share this formatting and never consult layout descriptors at runtime. Presence bits use the separate flag helper.
+Formats a cell's place as the literal arguments a slot reader takes: its word, and for a list whether its cell names a run. Slot accessors, list lengths and owner views share this formatting and never consult layout descriptors at runtime. A presence bit or count is no cell and is refused here; their readers take the word and bit themselves.
 
 ### `packages/codegen/src/emitters/wrap.ts::listOptionSetters`
 
@@ -10162,6 +10169,18 @@ A display form also seats on its parent (`StructItemBrace` is the struct itself)
 ### `packages/codegen/src/emitters/wrap.ts::textWrapLines`
 
 The wrap function of a parsed node that holds text and no slots: the node as it crossed, with `$text` and the members every node has (`nodeMemberParts`, no accessors), and the given trivia sides. `finalize` writes one for each leaf wrap it uses, marked `leaf` so it takes no `$query` or `$snapshot`, and one for the error kind (`wrapError`), which keeps both.
+
+### `packages/codegen/src/emitters/wrap.ts::HandleListParts`
+
+The list surface of a record view (`emitRecordHandle`): the functions it hoists, the literal's fields and symbol members, the statements after the literal, and what the literal's `$cache` starts as. Only a list owner's view (`ownerListParts`) starts its cache from its position, which its builder fills with the list it stored (`Arena::view`); every other view, and a self list's, starts with none (`EMPTY_CACHE`).
+
+### `packages/codegen/src/emitters/wrap.ts::ownerListParts`
+
+The list surface of a list owner's record view: when it is created it reads its list slot (`ownerView` over `childSlot`), takes its length and list options from that list, and holds the list's items as its own elements. Its cache starts as its position's. A builder that made or was given the list fills that cache with it (`Arena::view`), so the owner holds that list's own items, as an object owner does, and makes no second view of the list. A view of a record a read left, or one `Arena.node` makes of a built record, starts with no cache and reads its list once.
+
+### `packages/codegen/src/emitters/wrap.ts::EMPTY_CACHE`
+
+What a record view's `$cache` starts as when no builder hands it one: none, typed as the cache a slot's first read makes (`cacheOf`).
 
 ### `packages/codegen/src/emitters/render-module.ts::module`
 
@@ -11436,6 +11455,8 @@ grouping whether a slot has seats.
 
 `indent` is the grammar's declared indent unit (`indentUnitOf`), empty for a grammar whose whitespace admits no indent characters. `renderOptionsRs` writes it into the generated `defaults()` as `indent: "<unit>".to_string()`, so the unit is the grammar's and core has no default of its own; an empty unit emits no line and `defaults()` keeps core's empty unit.
 
+`rootFlanks` is the sides on which the grammar root's edges are flanks only (`rootFlanksOf`). `options.rs` does not hold them: the root's generated render passes each side's to `RenderSink::root_edge` as `flank`.
+
 ### `packages/codegen/src/emitters/render-options-rs.ts::stampOf`
 
 The kind id a planned row carries for a kind, read from the node the model stamped, or nothing for a kind with no id. A spacing site stamps its source kind with it and a seated site stamps its seat, so neither re-resolves an id by name.
@@ -11664,7 +11685,7 @@ Per kind id, the leaf's `LeafEdges` packed into one cell: the leading set in the
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::kindFlagsOf`
 
-Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_ROOT` for the grammar root (`grammarRoot`), whose edges the writer writes at a render's two ends, `KIND_FLANK_BEFORE` and `KIND_FLANK_AFTER` on the root for each of its sides in `tightSides`, where a node of the root kind inside another node writes no edge, `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). The layout facts (line-terminated, line-break-terminated, root, flanks, terminator-only) and `KIND_JOINS_NEXT` are read under the entry's model kind (`modelKindOfEntry`), the name those predicates return and the join facts' `joinsNextKinds` holds, so an entry named apart from its model kind (typescript's `_empty_member`, python's `_suite_block_class_definition`) takes its model kind's flags. The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
+Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). The layout facts (line-terminated, line-break-terminated, terminator-only) and `KIND_JOINS_NEXT` are read under the entry's model kind (`modelKindOfEntry`), the name those predicates return and the join facts' `joinsNextKinds` holds, so an entry named apart from its model kind (typescript's `_empty_member`, python's `_suite_block_class_definition`) takes its model kind's flags. `KIND_OWN_TEXT` goes on every id the read admits a kind holding its own text by (`ownTextIdsOf`): a query walk returns a node of it but does not enter it. The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::EdgeSiteRow`
 
@@ -11892,9 +11913,12 @@ read at prepare time. Arm sites exist only where the compiler saw such a slot
 
 ### `packages/codegen/src/emitters/render-module.ts::kindEdgeWriterOf`
 
-The body printer's `edge` lookup for one struct: a seam name answers its
-kind id and side when it is the kind's own edge, nothing otherwise. A kind
-with edge sites resolves its id once, through `edgeIdOf`.
+The body printer's `edge` lookup for one struct (`KindEdge`): a seam name answers its
+kind id and side when it is the kind's own edge, nothing otherwise. On the
+grammar root's edges it also answers whether the side is a flank only (the
+plan's `rootFlanks`), so the printer writes them through
+`RenderSink::root_edge`. A kind with edge sites resolves its id once,
+through `edgeIdOf`.
 
 ### `packages/codegen/src/emitters/render-module.ts::edgeIdOf`
 
@@ -12224,6 +12248,10 @@ What a body can write first (`before`) or last (`after`), nearest the edge first
 ### `packages/codegen/src/emitters/render-body.ts::repeat`
 
 Builds a `RepeatNode`: `body` written once per occurrence the count slot `test` holds. The template emits one for a repeated literal whose slot's storage is count.
+
+### `packages/codegen/src/emitters/render-body.ts::KindEdge`
+
+A kind's own edge, as the body printer's `edge` lookup answers it for a seam name (`kindEdgeWriterOf`): the kind's id, the side, and on the grammar root's edges only `flank`, whether that side is a flank only. `printStatements` writes an edge that has a `flank` through `RenderSink::root_edge`, passing it, and any other through `RenderSink::edge`.
 
 ### `packages/codegen/src/emitters/factories.ts::slotGuardKey`
 
@@ -12787,9 +12815,10 @@ naming the site.
 ### `packages/codegen/src/emitters/render-module.ts::recordsTs`
 
 `records.ts` for a grammar: `RECORD_HEADER_WORDS` and `records`, each struct's
-words and its fields' places by Rust field name, the same numbers
-`node.rs` stamps. JavaScript reads a record through these literal offsets
-and never computes one.
+words and its fields' places by Rust field name (a cell's word, with
+`run: true` for a list's; a presence's word and bit; a count's word), the
+same numbers `node.rs` stamps. JavaScript reads a record through these
+literal offsets and never computes one.
 
 ### `packages/codegen/src/emitters/render-module.ts::prepareEdgesLine`
 
@@ -12872,7 +12901,7 @@ The canonical record layout of a compound, cached per assembled node map and sha
 
 ### `packages/codegen/src/emitters/render-module.ts::recordLayoutOfSlots`
 
-Places the struct's ordered storage slots using their canonical shape and arity. The enclosing node-layout pass supplies each scalar slot's proven bounded-child capacity; this helper formats those facts and delegates placement to recordLayoutOf. It performs no independent recursion analysis.
+Places a struct's printed storage slots, and the verbatim text of a node with an interior, through `recordLayoutOf`. Each slot's form comes from whether its shape is a presence and whether it repeats (`slotRecordForm`): a presence is a bit, a repeated one a count; any other slot is a one-word cell, a repeated one's naming a run.
 
 ### `packages/codegen/src/emitters/render-module.ts::recordLayouts`
 
@@ -12889,8 +12918,8 @@ A presence word holds 32 presence bits, one word of the `u32` arena.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordForm`
 
-What a slot needs in its record: a presence `bit`, a `count` word, or a `cell` of `width`
-words, with a `run` of words per item for a list.
+What a slot needs in its record: a presence `bit`, a `count` word, or a one-word
+`cell`, with `run` for a list's, which names the run of its items' cells.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordField`
 
@@ -12899,7 +12928,7 @@ form.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordPlace`
 
-A placed field's literal word and bit, its word alone for a count, or word and width with an optional list stride or bounded-child inline capacity. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and eager builders consume the same place.
+A placed field: a presence's word and bit, a count's word, or a cell's word with `run` saying whether it names a list's run. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and builders consume the same place.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordLayout`
 
@@ -12907,13 +12936,13 @@ A struct's record: its `words` and each placed slot.
 
 ### `packages/codegen/src/emitters/record-layout.ts::slotRecordForm`
 
-The physical slot form from its canonical shape, arity and optional proven child capacity. A presence is a bit; captured text takes four words; a generic node cell takes five. A list takes two words and a separate run. A bounded scalar reserves the inline header plus the largest admitted child record, with at least five words for the lazy-coordinate, leaf and parsed-link forms.
+A slot's form from whether it is a presence and whether it repeats: a presence is a bit, a repeated one a count word; any other slot takes a one-word cell, a repeated one's naming the run of its items' cells.
 
 ### `packages/codegen/src/emitters/record-layout.ts::recordLayoutOf`
 
 The one derivation of a struct's record layout. The presence bits fill words
 from `RECORD_HEADER_WORDS`, 32 to a word, each count slot takes the next
-word, and each cell follows in slot order. Codegen is the single source of every word, width and bit: Rust reads
+word, and each cell takes the next word, in slot order. Codegen is the single source of every word and bit: Rust reads
 them from each slot's `#[slot(…)]` and the struct's `#[node(words = …)]`,
 JavaScript from `records.ts`, and neither computes one. A slot's one
 attribute holds its read facts and its layout together.
@@ -12929,11 +12958,11 @@ in the cell that holds it. A field added later lands by the same split.
 
 ### `packages/codegen/src/emitters/record-layout.ts::recordArgs`
 
-Formats the canonical place as the derive reads it: word and bit for a presence, otherwise word and width, with a list's run stride or a bounded scalar's inline capacity. All values are stamps, and the derive only checks their fit.
+Formats a place as the derive reads it on a slot: word and bit for a presence, word and `count` for a count, otherwise the cell's word, with `run` for a list's. All values are stamps, and the derive only checks their fit.
 
-### `packages/codegen/src/emitters/record-layout.ts::parsedWidth`
+### `packages/codegen/src/emitters/record-layout.ts::firstCell`
 
-The words a parsed cell of `forms` takes: 2 when the forms hold captured text, whose cell keeps its length in the first word and its start in the second, and 1 for every other slot, whose cell is one word with its form in its low two bits. A list's run uses the same width for each item. The derive checks each stamped width against the Rust `record::parsed_width`, which gives the same answer, so a stamp that disagrees fails to compile.
+The word of a record's first cell, past its presence and count words; the record's words for a record with no cell. The record views table keeps it per kind (`BuiltViews.cells`).
 
 ### `packages/codegen/src/emitters/node-model-read.ts::module`
 
@@ -12965,11 +12994,11 @@ The shared helpers a record builder calls, imported into `records.ts` with the b
 
 ### `packages/codegen/src/emitters/record-construction.ts::RecordConstruction`
 
-What a record builder's tail is made from, the facts the object builder's literal is made from too: the node and its kind discriminant, the slots it stores, which list settings it chose, the `$with` setters and inner positions its row binds, the checks it runs on its result and the type it returns.
+What a record builder's tail is made from, the facts the object builder's literal is made from too: the node and its kind discriminant, the slots it stores, which list settings it chose, the `$with` setters and inner positions its row binds, the checks it runs on its result and the type it returns. For a list owner, `ownerStorage` names the slot it keeps its list in, the owner's seat plan's (`ListViewPlan.owner.storage`).
 
 ### `packages/codegen/src/emitters/record-construction.ts::slotStore`
 
-The store a slot's place takes: a presence bit sets its flag, a run writes a list, an inline place copies a bounded compound, and any other place writes one cell. The offset and the mask or stride are literals from the layout.
+The store a slot's place takes: a count writes its word, a presence bit sets its flag, a list writes its run and the cell naming it, and any other place writes one cell. The word and the mask are literals from the layout.
 
 ### `packages/codegen/src/emitters/factories.ts::Backend`
 
@@ -13001,7 +13030,23 @@ A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
-A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A kind without record places gets the refusal instead.
+A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word: the record builder the list it was given or made, the copying builder what `carriedSlot` answered (`ownedListPatch`). A kind without record places gets the refusal instead.
+
+### `packages/codegen/src/emitters/record-construction.ts::ownedListSlot`
+
+The slot a list owner's record keeps its list in, among the slots its builders place, found by the storage key the owner's seat plan names (`RecordConstruction.ownerStorage`); `undefined` for a kind that owns no list. A list owner keeps its list as one record named by one cell, so a key naming no placed slot, or a slot placed as a count, a flag or a run, is refused as the builders are emitted.
+
+### `packages/codegen/src/emitters/record-construction.ts::carriedValue`
+
+What a copying builder (`$patch`) stores in a cell slot: `carriedSlot` over the source's slot and the value given. It can answer an object other than the value given, a built record re-homed under the identity of the parsed node it replaces, so whatever must name the stored object takes this answer, not the value.
+
+### `packages/codegen/src/emitters/record-construction.ts::slotPatch`
+
+The lines a copying builder stores one slot with, by its place: a count's word, a flag's bit, a list's run (`patchList`), or one cell (`patchCell`) holding `carriedValue`. Each patch keeps the source's cell where the value is the one the source already holds. A list owner's list slot is stored by `ownedListPatch` instead.
+
+### `packages/codegen/src/emitters/record-construction.ts::ownedListPatch`
+
+The lines a copying builder stores a list owner's list slot with: it binds what `carriedSlot` answers (`carriedValue`) to `carried` and patches the cell with it, so the builder hands that same object to `arena.view` as the slot the owner's view reads when it is created (`Arena::view`). The owner's view then holds that list's items as its own and makes no second view of the list.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedImportLine`
 
@@ -13535,6 +13580,14 @@ The slot a stored accessor reads.
 
 The kind id of the delimiter site, when it has one.
 
+### `packages/codegen/src/emitters/render-options-rs.ts::ownTextIdsOf`
+
+The ids `KIND_OWN_TEXT` goes on: every id the read admits a kind holding its own text by (`isOwnText`, `admittedIdsOf`), over every kind of the model. A kind with no node struct of its own, such as an anonymous token, is flagged too and changes nothing, since it has no children to enter. An id the read also admits a kind the walk enters by halts with `own-text-id-shared`: one bit per id could not say whether to enter a node of it.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::rootFlanksOf`
+
+The sides on which the grammar root meets its neighbours tight (its entry in `tightSides`): on those sides its edges are flanks only, written at a render's start or end and nothing where a node of the root kind sits inside another node, since a space there would change the parse. It is the plan's `rootFlanks`, which `kindEdgeWriterOf` reads for the root's own edges; no other kind's tight sides reach it.
+
 ### `packages/codegen/src/emitters/emit.ts::EmitAllResult::builderNamespaceFiles`
 
 The builder namespace and builder module files the emit run wrote, by path.
@@ -13874,6 +13927,10 @@ The arm's text form.
 ### `packages/codegen/src/emitters/interior.ts::bareNumberShape`
 
 The number shape of the bare value a kind's loose entry takes as its whole text: the shape of its interior when the kind is a lexed leaf that takes a bare string, otherwise that of its sole numeric slot, `undefined` when it takes none. `numericInputRefusal` (the coercer's own refusal) and `numericSeatRefusal` (a seat's) both read it, so a bare number is judged one way wherever it is refused.
+
+### `packages/codegen/src/compiler/model/interior.ts::isOwnText`
+
+Whether a kind's node is one token, its own text, whether built or read: a text leaf (`isTextLeaf`) or an interior kind (`interiorOf`), the two the node struct's stamp writes as `text` and `interior` (`nodeArgs`). The kind flag table's `KIND_OWN_TEXT` comes from it (`ownTextIdsOf`), so a query walk returns such a node but does not enter what the parser nests inside it.
 
 ### `packages/codegen/src/types/diagnostics.ts::PickDiagnosticCode`
 

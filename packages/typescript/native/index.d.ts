@@ -108,6 +108,18 @@ export declare class SittirEngine {
 export declare const ARENA_CHUNK_SHIFT: number
 
 /**
+ * r" The words of an arena's first shared chunk
+ * r" (`arena::FIRST_CHUNK_WORDS`).
+ */
+export declare const ARENA_FIRST_CHUNK_WORDS: number
+
+/**
+ * r" The words at and past which a built run takes a chunk of its
+ * r" own (`arena::LONG_RUN_WORDS`).
+ */
+export declare const ARENA_LONG_RUN_WORDS: number
+
+/**
  * r" Takes `more` counts more of the built entry at `address`,
  * r" whose count saturated. Refuses an address no entry starts at
  * r" and a count that has not saturated.
@@ -156,7 +168,7 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
 /**
  * r" Releases each entry `batch` names, as pairs of its address,
  * r" a builder's or a read's, and its form: a record (`held` 0), a
- * r" run (1), a side record (2) or a leaf entry (3), with
+ * r" run (1), a side record (2) or a `TextRef` or pool entry (3), with
  * r" `HELD_DROPPED` set beside it when the caller already dropped
  * r" the entry's count to zero. Any other entry gives back one
  * r" count. An entry whose count reaches zero releases what it
@@ -223,6 +235,16 @@ export declare function arenaSnapshotLayouts(engine: object, node: number, holde
 export declare function arenaStoredLayout(engine: object, node: number): { slots: number }
 
 /**
+ * r" The `TextRef` chunk builders append their leaves' whole
+ * r" `TextRef`s to, with at least `least` words past those written
+ * r" into it: the open one while it has the room, else a new one.
+ * r" Answered as `arenaWords` answers a chunk of words; its meta
+ * r" holds the chunk's count, then the words written, where the
+ * r" next `TextRef` goes.
+ */
+export declare function arenaTextRefs(engine: object, least: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
+
+/**
  * r" A new chunk of `length` words of the built arena this
  * r" engine's builders write, zeroed: `{ chunk, data, meta,
  * r" freed, sealed }`, its number, a `Uint32Array` over its
@@ -230,12 +252,15 @@ export declare function arenaStoredLayout(engine: object, node: number): { slots
  * r" `Uint8Array` over its counts' meta (`count`), the chunks
  * r" freed since the last chunk was made, and the chunk this one
  * r" sealed with a `Uint8Array` over its meta, now sized for the
- * r" entries it holds, the old one detached. A trivia entry this
+ * r" entries it holds, the old one detached. `own`, a chunk one
+ * r" entry takes whole, which seals none and leaves the open one
+ * r" open (`ArenaChunks::alloc_own_words`). A trivia entry this
  * r" engine's store answers renders from it. Refuses an empty
- * r" chunk, an engine already disposed, and a runtime that does
- * r" not allow external array buffers.
+ * r" chunk, a shared one past a chunk's words, an engine already
+ * r" disposed, and a runtime that does not allow external array
+ * r" buffers.
  */
-export declare function arenaWords(engine: object, length: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+export declare function arenaWords(engine: object, length: number, own: boolean): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
 
 /**
  * r" Whether the records a read of `source` leaves answer its nodes
@@ -251,27 +276,6 @@ export declare function backerParity(engine: object, source: string): BackerPari
  * r" (`arena::cell::BLANK_UNIT`).
  */
 export declare const CELL_BLANK_UNIT: number
-
-export declare const CELL_FORM_BLANK: number
-
-/** r" The forms a slot's `forms` stamp names (`record::form`). */
-export declare const CELL_FORM_NODE: number
-
-export declare const CELL_FORM_TEXT: number
-
-export declare const CELL_FORM_UNIT: number
-
-/**
- * r" The low two bits of a parsed cell, which name its form
- * r" (`arena::cell::parsed_tag`).
- */
-export declare const CELL_TAG_BUILT: number
-
-export declare const CELL_TAG_LEAF: number
-
-export declare const CELL_TAG_MISSING: number
-
-export declare const CELL_TAG_TEXT: number
 
 /** A child's position under its parent as JavaScript holds it: a whole number. */
 export type ChildPosition = number
@@ -354,8 +358,8 @@ export declare const HELD_DROPPED: number
 
 /**
  * r" The tags `arenaRelease` reads (`count::held`): a record, a
- * r" run, a side record, a leaf entry, a read's list of replaced
- * r" ranges.
+ * r" run, a side record, a `TextRef` or pool entry, a read's list
+ * r" of replaced ranges.
  */
 export declare const HELD_RECORD: number
 
@@ -375,8 +379,8 @@ export declare const HELD_TEXT: number
 export declare function isEmpty(treeId: TreeId, index: NodeIndex): boolean
 
 /**
- * r" The bits a record header's or a leaf entry's kind field takes
- * r" in the built arena (`EngineGrammar::KIND_BITS`).
+ * r" The bits a kind takes in a record header and a `TextRef` head,
+ * r" the same in every grammar (`KindId::BITS`).
  */
 export declare const KIND_BITS: number
 
@@ -426,9 +430,6 @@ export declare function layoutWork(treeId: TreeId): LayoutWork
  */
 export declare function lineStartsInsideTokens(treeId: TreeId, index?: NodeIndex | undefined | null): Array<number>
 
-/** r" The words of a link record (`arena::cell::LINK_WORDS`). */
-export declare const LINK_RECORD_WORDS: number
-
 /**
  * Number of trees still held on this thread. Diagnostics only — the
  * boundary's disposal is driven by GC, so this is the way a test can
@@ -471,9 +472,10 @@ export type NodeIndex = number
  * r" leaves the source's text and every node's record in the
  * r" engine's built arena (`Engine::parse_records`), adopting the
  * r" source's style when `options` asks. As JSON `{ root, source,
- * r" errors }`: the address of the root's record, null when its
- * r" reader writes none; the address of the source's entry; and its
- * r" error regions. Refuses an engine in use, a parse that fails,
+ * r" length, read, errors }`: the address of the root's record, null
+ * r" when its reader writes none; the address of the source's entry
+ * r" and the bytes its text takes; the address of the read's own
+ * r" side record; and its error regions. Refuses an engine in use, a parse that fails,
  * r" and what the read or the arena refuses.
  */
 export declare function parseRecords(engine: object, source: string, options?: NativeParseOptions | undefined | null): string
@@ -498,6 +500,15 @@ export declare function planHolds(addresses: string, plan: string): Array<boolea
 export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | undefined | null): import('@sittir/types').WireNode
 
 /**
+ * r" The text of the entry at `entry` of the built arena, a read's
+ * r" or a builder's, as one string: V8 decodes its bytes, each
+ * r" sequence that is not UTF-8 read as U+FFFD (`boundary::js_string`).
+ * r" Refuses an engine already disposed and an address naming no
+ * r" entry the arena holds.
+ */
+export declare function readEntryText(engine: object, entry: number): string
+
+/**
  * r" The bytes of the unit the key `node` names, a site of a
  * r" record a read left, in that read's source, as `{ start, end }`.
  * r" Refuses an engine already disposed, a number that is no key,
@@ -509,10 +520,11 @@ export declare function readUnitSpan(engine: object, node: number): import('@sit
 /**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with
  * r" no copy: for a chunk of its records, `data`, a `Uint32Array`
- * r" over every word of it; for a chunk of its sources, `bytes`, a
- * r" `Uint8Array` over every byte of it; and `meta`, a `Uint8Array`
- * r" over its meta, as `arenaWords` answers a chunk. Null for a
- * r" chunk no read wrote. A chunk's memory never moves while the
+ * r" over every word of it; for a `TextRef` chunk, `refs`; and
+ * r" `meta`, a `Uint8Array` over its meta, as `arenaWords` answers a
+ * r" chunk. A chunk of its sources lends its meta alone: its text
+ * r" crosses through `readEntryText`. Null for a chunk no read
+ * r" wrote. A chunk's memory never moves while the
  * r" chunk lives, so a view taken once stays good and shows every
  * r" later write: the entries a later read appends past an earlier
  * r" one's in the open chunk they share, and a word written in
@@ -521,16 +533,13 @@ export declare function readUnitSpan(engine: object, node: number): import('@sit
  * r" the engine, detaches both. Refuses an engine already disposed
  * r" and a runtime that does not allow external array buffers.
  */
-export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | null
+export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | { meta: Uint8Array } | null
 
 /**
- * r" The bits a record header's flags take above its kind field;
- * r" its layout codes lie above them (`arena::cell::flag::BITS`).
+ * r" The bits above a record header's kind field that no writer
+ * r" sets; its layout codes lie above them (`arena::cell::flag::BITS`).
  */
 export declare const RECORD_FLAG_BITS: number
-
-/** r" The flag above a link record's kind field (`arena::cell::flag`). */
-export declare const RECORD_FLAG_LINK: number
 
 /**
  * r" The words of a record header (`record::HEADER_WORDS`), the
@@ -565,25 +574,25 @@ export declare function render(engine: object, node: import('@sittir/types').Wir
 export declare function renderAt(engine: object, treeId: number, index: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
 
 /**
- * r" The lone built leaf of `kind` whose leaf entry the built
- * r" arena `owner` holds at `entry`, rendered as a render root whose
+ * r" The lone built leaf of `kind` whose `TextRef` the built
+ * r" arena `owner` holds at `text`, rendered as a render root whose
  * r" `leading` and `trailing` edges have no neighbour, under
  * r" `options` over this engine's, with `sides`, the sides the
  * r" leaf holds (`{ leading?, trailing?, inner? }`), each the cells
  * r" its entries are kept as in `owner`'s arena, whose counts the
  * r" caller holds through the call: a root has no site in the
  * r" store. Refuses a kind no node of the grammar is written as,
- * r" an entry of another kind or outside the arena's strings, a
- * r" side by any other name, a cell that is no side's entry, and a
+ * r" a `TextRef` of another kind or naming no text the arena's pool
+ * r" holds, a side by any other name, a cell that is no side's entry, and a
  * r" leaf whose render refuses.
  */
-export declare function renderBuiltLeaf(engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null): string
+export declare function renderBuiltLeaf(engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null): string
 
 /**
  * r" `render_built_leaf`'s text written to `path`
  * r" (`save_rendered`), answering whether it wrote.
  */
-export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
+export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
 
 /**
  * `render`'s text written to `path` (`save_rendered`), answering
@@ -599,6 +608,12 @@ export declare const RUN_ROW_WORDS: number
  * r" one's mask bit and its words (`arena::side::field`).
  */
 export declare const SIDE_FIELD_AT: number
+
+/**
+ * r" The side field naming the site of the cell that names its
+ * r" record's own node (`arena::side::field`).
+ */
+export declare const SIDE_FIELD_AT_SITE: number
 
 export declare const SIDE_FIELD_CHANGED_LEADING: number
 
@@ -677,7 +692,7 @@ export declare const SIDE_SITE_SIDE_BITS: number
 
 export declare const SIDE_TRAILING: number
 
-export declare const SIDE_WORDS_AT: number
+export declare const SIDE_WORDS_AT_SITE: number
 
 export declare const SIDE_WORDS_EDGES: number
 

@@ -225,8 +225,6 @@ const NATIVE_RENDER_NODE_ABI: u32 = ${NATIVE_RENDER_NODE_ABI};
 pub struct ${v.Name}Grammar;
 
 impl EngineGrammar for ${v.Name}Grammar {
-    const KIND_BITS: u32 = render::KIND_BITS;
-
     fn configure_parser(self, parser: &mut tree_sitter::Parser) -> std::result::Result<(), String> {
         let language = crate::language();
         parser
@@ -303,7 +301,7 @@ sittir_core::records_codec! {
             built: &dyn sittir_core::arena::ArenaRead,
             store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>,
             ctx: &sittir_core::prepare::RenderContext<'_>,
-        ) -> std::result::Result<String, sittir_core::render::RenderError> {
+        ) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {
             render::node::render_record(root, reads, built, store, ctx)
         }
 
@@ -323,7 +321,7 @@ sittir_core::records_codec! {
             self,
             at: sittir_core::slot::NodeIdOrCoordinate<'_>,
             ctx: &sittir_core::prepare::RenderContext<'_>,
-        ) -> std::result::Result<String, sittir_core::render::RenderError> {
+        ) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {
             render::node::render_source_root(at, ctx)
         }
 

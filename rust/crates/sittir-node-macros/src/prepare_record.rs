@@ -112,9 +112,9 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], trivia:
         Some(content) => {
             let field = fields.iter().find(|field| field.ident == content).ok_or_else(|| syn::Error::new_spanned(content, format!("`{ident}` seats through `{content}`, which is none of its fields")))?;
             let Role::Slot(slot) = &field.role else { return Err(syn::Error::new_spanned(content, format!("`{content}` seats `{ident}`, so it is a slot"))) };
-            let (Some(_), Some(_), None) = (slot.cell.word, slot.cell.width, slot.cell.run) else {
+            if slot.cell.word.is_none() || slot.cell.is_presence() || slot.cell.run {
                 return Err(syn::Error::new_spanned(content, format!("`{content}` seats `{ident}`, so it is a single slot with its record cell")));
-            };
+            }
             let node = crate::views::held(field.ty).map(|(node, _)| node).ok_or_else(|| syn::Error::new_spanned(field.ty, "a wrapper's content holds a `SlotValue<…>`"))?;
             let shape = crate::views::cell_shape(field, slot)?;
             quote!(.or_else(|| ::sittir_core::arena::seat_through::<#trivia, #node>(prep, at, #accepts, #shape, table, ctx)))
@@ -290,7 +290,7 @@ mod tests {
     #[test]
     fn a_struct_prepares_its_record_through_its_body_and_seats_by_its_kind_then_its_content() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::EXPRESSION_STATEMENT, words = 5, built_words = 3, fields = StatementFields, prepare = StatementPrepare, view = StatementNodeRecord, prepare_fn = prepare_statement, seat_through = content)]
+            #[node(kind = kind::EXPRESSION_STATEMENT, words = 3, fields = StatementFields, prepare = StatementPrepare, view = StatementNodeRecord, prepare_fn = prepare_statement, seat_through = content)]
             pub struct StatementNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -298,7 +298,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(field = field::CONTENT, word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(field = field::CONTENT, word = 2)]
                 pub content: SlotValue<ExpressionNode>,
             }
         })
@@ -308,17 +308,17 @@ mod tests {
         let accepts = format!("<StatementNodeRecord<'_> as ::sittir_core::arena::RecordView<'_, {trivia}>>::accepts");
         assert!(has(&out, &format!("::sittir_core::arena::RecordAt::of(prep, at, {accepts}, |word, item| <Self as ::sittir_core::arena::PrepareRecord<{trivia}>>::slot_key(kind::EXPRESSION_STATEMENT, word, item))?; prepare_statement(&mut record, prep, ctx)")));
         assert!(has(&out, &format!("if !{accepts}(kind) {{ return ::core::option::Option::None; }} match (word, item) {{ (2u32, item) => ::core::option::Option::Some((\"_content\", item)), _ => ::core::option::Option::None, }}")));
-        assert!(has(&out, &format!("::sittir_core::arena::own_seat(prep, at, kind::EXPRESSION_STATEMENT, table).or_else(|| ::sittir_core::arena::seat_through::<{trivia}, ExpressionNode>(prep, at, {accepts}, ::sittir_core::arena::CellShape {{ word: 2u32, width: 3u32, run: ::core::option::Option::None, forms: 1u8, built: 2u32, key: \"_content\", listed: <ExpressionNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::CONTENT) }}, table, ctx))")));
+        assert!(has(&out, &format!("::sittir_core::arena::own_seat(prep, at, kind::EXPRESSION_STATEMENT, table).or_else(|| ::sittir_core::arena::seat_through::<{trivia}, ExpressionNode>(prep, at, {accepts}, ::sittir_core::arena::CellShape {{ word: 2u32, run: false, key: \"_content\", listed: <ExpressionNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::CONTENT) }}, table, ctx))")));
         assert!(has(&out, "::sittir_core::arena::view_kind_in::<<Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia, StatementNodeRecord<'_>>(prep, at, kinds)"));
         assert!(has(&out, "impl<'r> StatementPrepare for ::sittir_core::arena::RecordAt<'r, <Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia>"));
         assert!(has(&out, "type Content<'a> = ::sittir_core::arena::SlotAt<'r, <Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia, ExpressionNode, false> where Self: 'a;"));
-        assert!(has(&out, "StatementPrepareParts { layout: self.layout(), content: self.slot::<ExpressionNode, false>(::sittir_core::arena::CellShape { word: 2u32, width: 3u32, run: ::core::option::Option::None, forms: 1u8, built: 2u32, key: \"_content\", listed: <ExpressionNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::CONTENT) }), }"));
+        assert!(has(&out, "StatementPrepareParts { layout: self.layout(), content: self.slot::<ExpressionNode, false>(::sittir_core::arena::CellShape { word: 2u32, run: false, key: \"_content\", listed: <ExpressionNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::CONTENT) }), }"));
     }
 
     #[test]
     fn an_envelope_over_a_list_prepares_as_the_list_over_the_same_cell() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::ELEMENT_BINDING, display, content = content, content_list, words = 5, built_words = 3, fields = BindingFields, prepare = BindingPrepare, view = BindingNodeRecord, prepare_fn = prepare_binding)]
+            #[node(kind = kind::ELEMENT_BINDING, display, content = content, content_list, words = 3, fields = BindingFields, prepare = BindingPrepare, view = BindingNodeRecord, prepare_fn = prepare_binding)]
             pub struct BindingNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -326,7 +326,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(field = field::CONTENT, word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(field = field::CONTENT, word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }
         })
@@ -375,7 +375,7 @@ mod tests {
     fn a_struct_with_a_view_names_its_prepare_body_and_its_seat_slot_is_a_single_slot_of_it() {
         let struct_with = |stamps: proc_macro2::TokenStream| -> syn::DeriveInput {
             parse_quote! {
-                #[node(kind = kind::LIST, words = 3, built_words = 3, fields = ListFields, prepare = ListPrepare, view = ListNodeRecord, #stamps)]
+                #[node(kind = kind::LIST, words = 3, fields = ListFields, prepare = ListPrepare, view = ListNodeRecord, #stamps)]
                 pub struct ListNode {
                     #[wire(key = "$_layout")]
                     #[layout]
@@ -383,7 +383,7 @@ mod tests {
                     #[height]
                     height: u16,
                     #[wire(key = "_items")]
-                    #[slot(field = field::ITEMS, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+                    #[slot(field = field::ITEMS, word = 2, run)]
                     pub items: Vec<SlotValue<ItemNode>>,
                 }
             }
@@ -395,7 +395,7 @@ mod tests {
         let missing = expand(&struct_with(quote::quote!(prepare_fn = prepare_list, seat_through = body))).expect_err("refused").to_string();
         assert!(missing.contains("`ListNode` seats through `body`, which is none of its fields"), "{missing}");
         let out = expand(&struct_with(quote::quote!(prepare_fn = prepare_list))).expect("expands");
-        assert!(has(&out, r#"self.slot::<ItemNode, false>(::sittir_core::arena::CellShape { word: 2u32, width: 1u32, run: ::core::option::Option::Some(3u32), forms: 1u8, built: 2u32, key: "_items", listed: <ItemNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::ITEMS) })"#));
+        assert!(has(&out, r#"self.slot::<ItemNode, false>(::sittir_core::arena::CellShape { word: 2u32, run: true, key: "_items", listed: <ItemNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::ITEMS) })"#));
         assert!(has(&out, "::sittir_core::arena::own_seat(prep, at, kind::LIST, table) }"), "no content to seat through");
     }
 

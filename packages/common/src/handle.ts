@@ -21,7 +21,7 @@ export type LeafSite = number | readonly number[];
 export interface LeafHandle {
 	readonly $type: number;
 	readonly $tree: TreeHandle;
-	readonly $entry: BuiltText;
+	readonly $textRef: BuiltText;
 	readonly $site: LeafSite | undefined;
 	readonly $words: ChunkWords | undefined;
 	[RELEASE_COUNT]: number;
@@ -29,7 +29,7 @@ export interface LeafHandle {
 
 export const RELEASE_COUNT: unique symbol = Symbol('sittir.releaseCount');
 
-export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number) => object;
+export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 
@@ -63,7 +63,7 @@ export function callSetter(members: WithMembers, setter: string, args: readonly 
 	return node[WITH](node, setter, args);
 }
 
-export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$entry', '$site']);
+export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$textRef', '$site']);
 
 export function handleDispose(this: { readonly $tree: TreeHandle; readonly $at?: number }): void {
 	this.$tree.arena?.releaseHandle(this);
@@ -80,7 +80,7 @@ export function isRecordPosition(value: unknown): value is RecordPosition {
 }
 
 export function isLeafHandle(value: unknown): value is LeafHandle {
-	return typeof value === 'object' && value !== null && (value as { readonly $entry?: unknown }).$entry !== undefined && (value as { readonly $tree?: unknown }).$tree !== undefined;
+	return typeof value === 'object' && value !== null && (value as { readonly $textRef?: unknown }).$textRef !== undefined && (value as { readonly $tree?: unknown }).$tree !== undefined;
 }
 
 export const LEAF_TEXT: unique symbol = Symbol('sittir.leafText');

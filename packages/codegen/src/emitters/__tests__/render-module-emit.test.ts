@@ -20,6 +20,7 @@ import { ENVELOPE_PINS } from '../envelope-claims.ts';
 import { findKindEntryForLiteral } from '../kind-discriminant.ts';
 import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
 import { decidedKindOf } from '../kind-id-rust.ts';
+import { rootKindIds } from '../wrap.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { PATTERN, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
@@ -110,13 +111,13 @@ const _optionsRs = new Map<string, string>();
 
 const _models = new Map<string, ReturnType<typeof buildModel>>();
 
-async function buildModel(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
+async function buildModel(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex') {
 	const { raw, nodeMap, kindEntries, generatedIdTables, renderRules, joins } = await emitReadyModel(grammar);
 	const templates = runTemplateEmitter({ grammar, nodeMap, kindEntries, renderRules, joins });
 	return { raw, nodeMap, kindEntries, generatedIdTables, templates, renderRules, joins };
 }
 
-function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
+function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex') {
 	const cached = _models.get(grammar);
 	if (cached !== undefined) return cached;
 	const built = buildModel(grammar);
@@ -124,7 +125,7 @@ function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
 	return built;
 }
 
-async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'python'): Promise<string> {
+async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex'): Promise<string> {
 	const { raw, nodeMap, kindEntries, generatedIdTables, templates, renderRules, joins } = await modelFor(grammar);
 	if (grammar === 'rust') _rustKindEntries = kindEntries;
 	const emit = emitRenderModule(
@@ -136,6 +137,11 @@ async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'pyt
 	);
 	_optionsRs.set(grammar, emit.optionsRs.contents);
 	return emit.nodeRs.contents;
+}
+
+function kindFlagTable(optionsRs: string): number[] {
+	const table = /pub static KIND_FLAGS: &\[KindFlags\] = &\[([^\]]*)\];/.exec(optionsRs)![1]!;
+	return [...table.matchAll(/KindFlags\((\d+)\)/g)].map(([, bits]) => Number(bits));
 }
 
 async function getRustOptionsRs(): Promise<string> {
@@ -481,7 +487,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 			'fn render_function_item<N: FunctionItemFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {'
 		);
 		expect(nodeRs).toContain(
-			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<String, ::sittir_core::render::RenderError> {"
+			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
 		);
 		expect(nodeRs).toContain(
 			'::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources)'
@@ -552,7 +558,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(nodeRs).toMatch(/::sittir_core::prepare::Setting::fill\(&mut parts\.\w+, overlay, ctx\.options\.site_arm\(options::/);
 		expect(nodeRs).toContain('        prepare_function_item(self, &mut (), ctx)\n');
 		expect(nodeRs).toContain(
-			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<String, ::sittir_core::render::RenderError> {"
+			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
 		);
 		expect(nodeRs).toContain(
 			'::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources).with_options(ctx.options)'
@@ -919,9 +925,9 @@ describe('node attributes', () => {
 		const src = await getRustTemplatesRs();
 		expect(src).toContain('use super::{field_ids as field, kind_ids as kind};');
 		expect(src).toMatch(
-			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, built_words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
+			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
 		);
-		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 5, width = 1, forms = 1, built = 5\)\]\n    pub name: /);
+		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::sittir_core::types::Delimiter>,/);
 	});
 
@@ -1014,7 +1020,7 @@ describe('the wire codec facts', () => {
 		expect(src).toContain('use ::sittir_core::VerbatimNode;');
 		const item = extractStructBody(src, 'FunctionItemNode');
 		expect(item).toMatch(/    #\[wire\(key = "\$_layout"\)\]\n    #\[layout\]\n    pub layout: Option<Box<NodeLayout>>,/);
-		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 5, width = 1, forms = 1, built = 5\)\]\n    pub name: /);
+		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'IdentifierNode')).toMatch(/    #\[wire\(key = "\$text"\)\]\n    #\[text\]\n    pub text: String,/);
 	});
 
@@ -1152,5 +1158,41 @@ describe('closeUsedSupertypes', () => {
 		const used = closeUsedSupertypes(new Set([expression.typeName]), nodeMap);
 		expect(used.has(number.typeName)).toBe(true);
 		expect(used.has(literal.typeName)).toBe(false);
+	});
+});
+
+describe('the grammar root', () => {
+	const call = (root: number, side: 'before' | 'after', flank: boolean) =>
+		`w.root_edge(::sittir_core::types::KindId(${root}), ::sittir_core::options::Side::${side === 'before' ? 'Before' : 'After'}, ::sittir_core::layout::BodyLayout::edges(node.layout()).${side}, ${flank});`;
+
+	it('writes its edges through root_edge, a flank only on neither side when its edges meet nothing tight', async () => {
+		const nodeRs = await getRustTemplatesRs();
+		const [root] = rootKindIds((await modelFor('rust')).nodeMap);
+		expect(nodeRs).toContain(call(root!, 'before', false));
+		expect(nodeRs).toContain(call(root!, 'after', false));
+		expect(nodeRs).not.toContain(`w.edge(::sittir_core::types::KindId(${root}),`);
+	});
+
+	it('says of each side whether it is a flank only, from the sides on which the root meets its neighbours tight', async () => {
+		const { raw, nodeMap, generatedIdTables, templates, renderRules, joins } = await modelFor('regex');
+		const root = [...nodeMap.nodes.values()].find((node) => node.grammarRoot === true)!;
+		const tightSides = new Map<string, ReadonlySet<'before' | 'after'>>([...(renderRules.tightSides ?? []), [root.kind, new Set(['before'] as const)]]);
+		const nodeRs = emitRenderModule('regex', templates, nodeMap, generatedIdTables, {
+			...grammarRenderInputs('regex', { renderRules: { ...renderRules, tightSides }, renderAs: raw.renderAs, options: raw.options, joins }),
+			envelopePins: undefined
+		}).nodeRs.contents;
+		expect(nodeRs).toContain(call(root.kindId!, 'before', true));
+		expect(nodeRs).toContain(call(root.kindId!, 'after', false));
+	});
+});
+
+describe('the kind flag table', () => {
+	it('flags a kind holding its own text under every id its read admits it by', async () => {
+		const OWN_TEXT = 8;
+		await getNodeRsForGrammar('regex');
+		const flags = kindFlagTable(_optionsRs.get('regex')!);
+		const { kindEntries } = await modelFor('regex');
+		const ownText = (kind: string) => ((flags[kindEntries.find((entry) => entry.kind === kind)!.id!] ?? 0) & OWN_TEXT) !== 0;
+		expect(['unicode_property', '_unicode_property_name', 'control_escape', 'pattern'].filter(ownText)).toEqual(['unicode_property', '_unicode_property_name', 'control_escape']);
 	});
 });

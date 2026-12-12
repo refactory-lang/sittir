@@ -6,7 +6,9 @@ import rust from '../src/index.ts';
 
 const backend = getActiveBackend();
 if (backend.name !== 'native') throw new Error(`native backend unavailable: ${backend.reason}`);
-const CHUNK_WORDS = 2 ** cellFormatOf(backend.native)!.chunkShift;
+const format = cellFormatOf(backend.native)!;
+const CHUNK_WORDS = 2 ** format.chunkShift;
+const LONG_RUN_WORDS = format.longRunWords;
 
 const textOf = (n: number): string => Array.from({ length: n }, (_, at) => `x${at};\n`).join('');
 
@@ -39,5 +41,112 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
 		expect(rs.render(rs.build.sourceFile({ statements: [...read] })).toString()).toBe(text);
 		expect(rs.render(root.$with.statements(...read, rs.build.expressionStatement.withSemi(rs.build.identifier('tail')))).toString()).toBe(`${text}tail;\n`);
+	});
+});
+
+describe('a long run, in arena storage', () => {
+	const ITEMS = 2 * LONG_RUN_WORDS;
+	const DENSE_COPIES = 4;
+	const opened = async (): Promise<any> => createEngine(rust, { nodeStorage: 'arena' });
+	const memory = (rs: any): number => rs.diagnostics.arenaMemory().chunks;
+	const functions = (n: number, body = ''): string => Array.from({ length: n }, (_, at) => `fn f${at}() {${body}}\n`).join('');
+	const rename = (node: any): any => node.$with.name(node.name());
+	const shapes = {
+		edit: { source: functions(ITEMS), rebuild: (item: any): any => rename(item) },
+		nested: {
+			source: functions(ITEMS, ' fn g0() {} fn g1() {} '),
+			rebuild: (item: any, pass: number): any => {
+				const body = item.body();
+				const held = [...body.statements()];
+				held[pass % held.length] = rename(held[pass % held.length]);
+				return item.$with.body(body.$with.statements(...held));
+			}
+		}
+	};
+
+	const shuffled = (n: number, seed: number): number[] => {
+		const order = Array.from({ length: n }, (_, at) => at);
+		let state = seed;
+		for (let at = n - 1; at > 0; at--) {
+			state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+			const other = (state >>> 8) % (at + 1);
+			[order[at], order[other]] = [order[other]!, order[at]!];
+		}
+		return order;
+	};
+
+	const denseCopy = async (shape: keyof typeof shapes): Promise<number> => {
+		using rs = await opened();
+		const root = rs.parse(shapes[shape].source);
+		const read = [...root.statements()];
+		const start = memory(rs);
+		const held = Array.from({ length: DENSE_COPIES }, () => root.$with.statements(...read.map((item) => shapes[shape].rebuild(item, 0))));
+		expect(held.length).toBe(DENSE_COPIES);
+		return (memory(rs) - start) / DENSE_COPIES;
+	};
+
+	const peakOverTwoPasses = async (shape: keyof typeof shapes): Promise<number> => {
+		using rs = await opened();
+		let root = rs.parse(shapes[shape].source);
+		let first: number | undefined;
+		let peak = 0;
+		for (let pass = 0; pass < 2; pass++) {
+			for (const at of shuffled(ITEMS, pass + 1)) {
+				const items = [...root.statements()];
+				items[at] = shapes[shape].rebuild(items[at], pass);
+				const next = root.$with.statements(...items);
+				rs.release(root);
+				root = next;
+				first ??= memory(rs);
+				peak = Math.max(peak, memory(rs) - first);
+			}
+		}
+		expect(root.statements().length).toBe(ITEMS);
+		return peak;
+	};
+
+	const freshChunk = (rs: any, root: any): unknown[] => {
+		const item = root.statements()[0];
+		const kept: unknown[] = [];
+		while (kept.length < CHUNK_WORDS) {
+			const before = memory(rs);
+			kept.push(root.$with.statements(item));
+			if (memory(rs) - before > 3 * CHUNK_WORDS) return kept;
+		}
+		throw new Error('no full-size builder chunk opened');
+	};
+
+	const settlesNearOneCopy = async (shape: keyof typeof shapes): Promise<void> => {
+		const dense = await denseCopy(shape);
+		expect(await peakOverTwoPasses(shape)).toBeLessThan(4 * dense);
+	};
+
+	it('a long run rebuilt item by item settles near one copy', () => settlesNearOneCopy('edit'), 120_000);
+
+	it('a long run inside a list rebuilt item by item settles near one copy', () => settlesNearOneCopy('nested'), 120_000);
+
+	it('a short run stays in the open chunk', async () => {
+		using rs = await opened();
+		const root = rs.parse(functions(LONG_RUN_WORDS));
+		const read = [...root.statements()];
+		const kept = freshChunk(rs, root);
+		const before = memory(rs);
+		kept.push(root.$with.statements(...read.slice(0, LONG_RUN_WORDS - 2)));
+		expect(memory(rs)).toBe(before);
+		kept.push(root.$with.statements(...read.slice(0, LONG_RUN_WORDS - 1)));
+		expect(memory(rs)).toBeGreaterThan(before);
+	});
+
+	it("a long run's chunk is freed with its last holder", async () => {
+		using rs = await opened();
+		const root = rs.parse(functions(ITEMS));
+		const read = [...root.statements()];
+		const kept = freshChunk(rs, root);
+		const before = memory(rs);
+		const holder = root.$with.statements(...read);
+		expect(memory(rs)).toBeGreaterThan(before);
+		rs.release(holder);
+		expect(memory(rs)).toBe(before);
+		expect(kept.length).toBeGreaterThan(0);
 	});
 });
