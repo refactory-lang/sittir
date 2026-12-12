@@ -150,7 +150,7 @@ import type * as multilineStrings from './features/multiline-strings/index.ts';
 import type * as multipleInheritance from './features/methods/classes/multiple-inheritance/index.ts';
 import type * as multiwayBranch from './features/multiway-branch/index.ts';
 import type * as namedArguments from './features/named-arguments/index.ts';
-import type * as nonNullAssertions from './features/type-annotations/nullable-types/non-null-assertions/index.ts';
+import type * as nonNullAssertions from './features/type-annotations/non-null-assertions/index.ts';
 import type * as nullableTypes from './features/type-annotations/nullable-types/index.ts';
 import type * as objectPatterns from './features/destructuring/object-patterns/index.ts';
 import type * as openModules from './features/modules/module-declarations/open-modules/index.ts';

@@ -1,6 +1,6 @@
-import type { GrammarMap } from '../../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../../utils.ts';
-import type * as V from '../../../../index.ts';
+import type { GrammarMap } from '../../../map.ts';
+import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type * as V from '../../../index.ts';
 export namespace Declaration {
 	export namespace Member {
 		export namespace Field {

@@ -44574,7 +44574,6 @@ export const build: PortableBuildTable = {
 		'Modules',
 		'MultiwayBranch',
 		'NonNullAssertions',
-		'NullableTypes',
 		'ObjectOriented',
 		'ObjectPatterns',
 		'OptionalChaining',
