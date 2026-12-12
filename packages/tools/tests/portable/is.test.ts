@@ -494,11 +494,6 @@ describe('portable is: typescript', async () => {
 		expect(strings.map((node) => at('literal.string')(node))).toEqual([true, true, true]);
 	});
 
-	it('reads a maybe type as a nullable type', () => {
-		const maybe = find('let a: ?string;\n', 'flow_maybe_type');
-		expect(at('type.nullable')(maybe)).toBe(true);
-	});
-
 	it('reads an array pattern as the list pattern, and its rest as the rest pattern', () => {
 		const SOURCE = 'const [a, ...b] = c;\ntype T = [...U];\n';
 		const list = find(SOURCE, 'array_pattern');
@@ -596,13 +591,10 @@ describe('portable is: typescript', async () => {
 		expect(at('declaration.member.signature.index')(mapped)).toBe(false);
 	});
 
-	it('pins a typeof import by its keyword, and reads a type-only import as an import', () => {
-		const SOURCE = 'import type { A } from "a";\nimport typeof B from "b";\nimport { C } from "c";\n';
+	it('reads a type-only import as an import', () => {
+		const SOURCE = 'import type { A } from "a";\nimport { C } from "c";\n';
 		const type = find(SOURCE, 'import_statement');
-		const typeOf = find(SOURCE, 'import_statement', undefined, 1);
-		const plain = find(SOURCE, 'import_statement', undefined, 2);
-		expect(at('statement.import.typeof')(type)).toBe(false);
-		expect(at('statement.import.typeof')(typeOf)).toBe(true);
+		const plain = find(SOURCE, 'import_statement', undefined, 1);
 		expect(at('statement.import')(type)).toBe(true);
 		expect(at('statement.import')(plain)).toBe(true);
 	});
@@ -628,22 +620,16 @@ describe('portable is: typescript', async () => {
 		expect(froms.map((n) => at('statement.export.typeOnly')(n))).toEqual([true, true, false]);
 	});
 
-	it('pins a typeof specifier by its keyword, and reads a type-only specifier as a specifier', () => {
-		const SOURCE = 'import { type A, typeof B, C, type D as E, typeof F as G, H as I } from "a";\nexport { type J, typeof K, L } from "b";\n';
+	it('reads a type-only specifier as a specifier', () => {
+		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
 		for (const form of ['import_specifier_name', 'import_specifier_as']) {
 			const type = find(SOURCE, form);
-			const typeOf = find(SOURCE, form, undefined, 1);
-			const plain = find(SOURCE, form, undefined, 2);
-			expect(at('clause.import.specifier.typeof')(type), form).toBe(false);
-			expect(at('clause.import.specifier.typeof')(typeOf), form).toBe(true);
+			const plain = find(SOURCE, form, undefined, 1);
 			expect(at('clause.import.specifier')(type), form).toBe(true);
 			expect(at('clause.import.specifier')(plain), form).toBe(true);
 		}
 		const typeExport = find(SOURCE, 'export_specifier');
-		const typeofExport = find(SOURCE, 'export_specifier', undefined, 1);
-		const plainExport = find(SOURCE, 'export_specifier', undefined, 2);
-		expect(at('clause.export.specifier.typeof')(typeExport)).toBe(false);
-		expect(at('clause.export.specifier.typeof')(typeofExport)).toBe(true);
+		const plainExport = find(SOURCE, 'export_specifier', undefined, 1);
 		expect(at('clause.export.specifier')(typeExport)).toBe(true);
 		expect(at('clause.export.specifier')(plainExport)).toBe(true);
 	});
@@ -744,16 +730,10 @@ describe('portable is: typescript', async () => {
 		expect(at('type.primitive.unchecked')(unknown)).toBe(false);
 	});
 
-	it('reads a unique symbol, a kind id, as a symbol', () => {
+	it('reads a unique symbol, a kind id, as the unique type operator', () => {
 		const unique = find('declare const s: unique symbol;\n', 'unique');
-		expect(at('type.primitive.symbol')(unique)).toBe(true);
-	});
-
-	it.skip('reads a unique symbol by its flag (pending: `unique` is a flag of type.primitive.symbol, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
-		const unique = find('declare const s: unique symbol;\n', 'unique');
-		const plain = find('let s: symbol;\n', 'symbol_keyword');
-		expect(at('type.primitive.symbol.unique')(unique)).toBe(true);
-		expect(at('type.primitive.symbol.unique')(plain)).toBe(false);
+		expect(at('type.operator.unique')(unique)).toBe(true);
+		expect(at('type.primitive.symbol')(unique)).toBe(false);
 	});
 });
 

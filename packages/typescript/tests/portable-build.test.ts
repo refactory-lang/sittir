@@ -62,12 +62,12 @@ describe('the portable build through the strict table', () => {
 
 	it('takes the export form whose slot seats the clause given: a namespace export through the namespace form', () => {
 		const source = { $path: 'literal.string', elements: ['m'] };
-		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'clause.export.namespace', moduleExportName: 'ns' }, source }))).toBe('export * as ns from "m";');
+		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'clause.export.namespace', name: 'ns' }, source }))).toBe('export * as ns from "m";');
 	});
 
 	it('builds an export from a module through the form that takes the clause and the source together, in either order, and refuses the source alone', () => {
 		const source = { $path: 'literal.string', elements: ['m'] };
-		const exportClause = { $path: 'clause.export', exportSpecifiers: [{ $path: 'clause.export.specifier', name: 'a' }] };
+		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'clause.export.specifier', name: 'a' }] };
 		for (const structure of [{ $path: 'statement.export', source, exportClause }, { $path: 'statement.export', exportClause, source }]) {
 			const built = runtime.build(structure);
 			expect(render(built)).toBe('export { a } from "m";');

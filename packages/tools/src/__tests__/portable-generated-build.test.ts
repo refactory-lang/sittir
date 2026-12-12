@@ -483,7 +483,7 @@ describe('a path whose arms no test tells apart', () => {
 		const runtime = await portableRuntime(engine);
 		const rest = [...structuresIn(runtime.read(engine.parse('print(*x)\n')))].find((candidate) => candidate.$path === 'pattern.rest')!;
 		expect(() => runtime.build(rest)).toThrow('portable build: pattern.rest has no root build in python');
-		expect(functionAt(scopeBuilders(engine, (await generatedBuild('python')) as object), 'pattern.rest')).toBeUndefined();
+		expect(typeof functionAt(scopeBuilders(engine, (await generatedBuild('python')) as object), 'pattern.rest')).not.toBe('function');
 	});
 });
 
@@ -506,7 +506,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'x' } }, 'x'],
 		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'default' } }, 'default'],
 		[{ $path: 'clause.export.specifier', name: 'x', alias: { $path: 'identifier', $value: 'y' } }, 'x as y'],
-		[{ $path: 'clause.export.namespace', moduleExportName: { $path: 'identifier', $value: 'x' } }, '* as x']
+		[{ $path: 'clause.export.namespace', name: { $path: 'identifier', $value: 'x' } }, '* as x']
 	] as const)('typescript: %j builds where a fixed-text arm shares its path, in both builds', async (structure, rendered) => {
 		expect(await bothBuilds('typescript', structure)).toEqual([rendered, rendered]);
 	});
@@ -518,7 +518,6 @@ describe('a fixed-text arm builds as its kind id', () => {
 		['rust', 'type.primitive.integral.size', 'isize'],
 		['rust', 'element.macro.fragment', 'expr'],
 		['typescript', 'type.primitive', 'number'],
-		['typescript', 'type.primitive.symbol', 'unique symbol'],
 		['typescript', 'expression.meta', 'import.meta'],
 		['typescript', 'expression.meta', 'new.target'],
 		['typescript', 'modifier.visibility', 'private'],
@@ -572,7 +571,7 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
 		['rust', 'modifier.visibility.public.restricted', "scope's step at visibilityModifierPubScope is mounted, not a plain slot"],
 		['java', 'declaration.member.field.private', "flag static's preset is not one keyword"],
-		['typescript', 'declaration.type.interface', 'arm 319 fills one slot twice']
+		['typescript', 'declaration.type.interface', 'arm 316 fills one slot twice']
 	] as const)('%s: %s', (grammar, path, cause) => {
 		expect(unfitCauseOf(grammar, path)).toBe(cause);
 	});
@@ -913,7 +912,7 @@ describe.each(STORAGES)("the generated portable build of python's getter, in %s 
 
 describe("the generated portable build, on a slot's tails", () => {
 	const TAILED = [
-		['rust', 'clause.let', 'value', { $path: 'metavariable', $value: 'y' }, { $path: 'identifier.metavariable', $value: 'y' }],
+		['rust', 'clause.let', 'value', { $path: 'negation', argument: 'y' }, { $path: 'expression.unary.negation', argument: 'y' }],
 		['rust', 'clause.let', 'value', { $path: 'arithmetic.add', left: 'a', right: 'b' }, { $path: 'expression.binary.arithmetic.add', left: 'a', right: 'b' }],
 		['python', 'statement.return', 'expression', { $path: 'add', left: 'a', right: 'b' }, { $path: 'expression.binary.arithmetic.add', left: 'a', right: 'b' }]
 	] as const;

@@ -37,10 +37,11 @@ describe('the portable read', () => {
 	});
 
 	it('reads a metavariable as its path with its name as the value, and builds the $ back', () => {
-		expect(readFirst('struct S<$t>;\n')).toMatchObject({ $path: 'declaration.type.struct.unit', typeParameters: [{ $path: 'identifier.metavariable', $value: 't' }] });
+		const source = 'macro_rules! m {($t:ty) => {$t}}\n';
+		expect(readFirst(source)).toMatchObject({ rules: [{ right: { tokens: [{ $path: 'identifier.metavariable', $value: 't' }] } }] });
 		expect(runtime.build({ $path: 'identifier.metavariable', $value: 'x' } as never)).toBeDefined();
 		expect(String(runtime.engine.render(runtime.build({ $path: 'identifier.metavariable', $value: 'x' } as never) as never))).toBe('$x');
-		expect(roundTrip('struct S<$t>;\n')).toBe('struct S<$t>;\n');
+		expect(roundTrip(source)).toBe(source);
 	});
 
 	const visibilities = [
@@ -86,7 +87,7 @@ describe('the portable read', () => {
 
 	it('reads a value no path claims as its node, which builds back as it is', () => {
 		const statement = statementsOf('impl !Send for S {}')[0]!;
-		expect((runtime.read(statement) as Read).traitClause).toBe((statement as unknown as { traitClause(): unknown }).traitClause());
+		expect((runtime.read(statement) as Read).trait).toBe((statement as unknown as { trait(): unknown }).trait());
 		expect(roundTrip('impl !Send for S {}')).toBe('impl !Send for S {}\n');
 	});
 
@@ -141,7 +142,7 @@ describe('the portable read', () => {
 	it('reads a `self` parameter with a type as the receiver with no name, and builds the `self` back', () => {
 		const source = 'fn f(self: Box<Self>, x: u8) {}\n';
 		const receiver = readFirst(source).receiver;
-		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.generic', type: 'Box' } });
+		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.generic', name: 'Box' } });
 		expect(receiver).not.toHaveProperty('name');
 		expect(roundTrip(source)).toBe(source);
 	});
