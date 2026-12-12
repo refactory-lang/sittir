@@ -155,12 +155,14 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 	};
 	const holds = (seat: PortableSeat, value: unknown): boolean =>
 		fits(seat, value, table.folds) && !(hasKind(value) && seat.refined?.includes(value.$type) === true && classify(value) === undefined);
+	const isSeatsContainer = (value: unknown, pending: readonly Pending[], seat: PortableSeat): boolean =>
+		hasKind(value) && pending.some((other) => other.seat === seat && other.containers[0]?.sets?.kind === value.$type);
 	const resolve = (value: unknown, pending: readonly Pending[]): { readonly found: unknown; readonly many: boolean } | undefined => {
 		if (Array.isArray(value)) {
 			const parts = value.map((item) => resolve(item, pending) ?? { found: item, many: false });
 			return { found: parts.flatMap((part) => [part.found].flat()), many: parts.some((part) => part.many) };
 		}
-		for (const { seat, containers } of pending) if (containers.length === 0 && holds(seat, value)) return { found: value, many: seat.many === true };
+		for (const { seat, containers } of pending) if (containers.length === 0 && holds(seat, value) && !isSeatsContainer(value, pending, seat)) return { found: value, many: seat.many === true };
 		if (!hasKind(value)) return undefined;
 		const keys = [...new Set(pending.flatMap(({ containers }) => (containers.length === 0 ? [] : [containers[0]!.key])))];
 		let empty = false;
