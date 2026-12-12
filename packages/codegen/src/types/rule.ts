@@ -18,10 +18,11 @@ import {
 } from './rule-types.ts';
 import type { SpacingAddress } from './spacing.ts';
 import type { RuleAnnotations } from './rule-annotations-brand.ts';
+import type { Multiplicity } from '@sittir/common/multiplicity';
+
+export { guaranteesOne, isRepeatedMultiplicity, isSingle, type Multiplicity } from '@sittir/common/multiplicity';
 
 export type RuleId = string;
-
-export type Multiplicity = 'optional' | 'single' | 'array' | 'nonEmptyArray';
 
 export type PhaseName = 'evaluate' | 'link' | 'normalize' | 'simplify';
 

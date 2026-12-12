@@ -137,6 +137,43 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
 ] as const;
 
+const FUNCTION_QUALIFIERS_PRODUCTION =
+	'Rust reference FunctionQualifiers: `const`? `async`? ItemSafety? ( `extern` Abi? )?, after the `default` rustc takes on an item in an impl. Each qualifier is written once, in that order; rustc rejects `unsafe async fn` with "expected one of `extern` or `fn`, found keyword `async`", `extern "C" unsafe fn` with "expected `fn`, found keyword `unsafe`", and `async default fn` in an impl with "non-item in item list"';
+
+const FUNCTION_ITEM_FORM = [{ symbol: 'function_modifiers' }, 'fn', { symbol: 'identifier' }, { symbol: 'parameters' }, { symbol: 'block' }] as const;
+
+const FUNCTION_QUALIFIER_WITNESSES = [
+	{ text: 'unsafe async fn f() {}\n', form: FUNCTION_ITEM_FORM, kind: 'function_item', production: FUNCTION_QUALIFIERS_PRODUCTION },
+	{ text: 'unsafe const fn f() {}\n', form: FUNCTION_ITEM_FORM, kind: 'function_item', production: FUNCTION_QUALIFIERS_PRODUCTION },
+	{ text: 'extern "C" unsafe fn f() {}\n', form: FUNCTION_ITEM_FORM, kind: 'function_item', production: FUNCTION_QUALIFIERS_PRODUCTION },
+	{ text: 'impl T for S { async default fn f() {} }\n', form: FUNCTION_ITEM_FORM, kind: 'function_item', production: FUNCTION_QUALIFIERS_PRODUCTION }
+] as const;
+
+const FUNCTION_SIGNATURE_FORM = [{ symbol: 'function_modifiers' }, 'fn', { symbol: 'identifier' }, { symbol: 'parameters' }, ';'] as const;
+
+const FUNCTION_SIGNATURE_QUALIFIER_WITNESSES = [
+	{ text: 'trait T { unsafe async fn f(); }\n', form: FUNCTION_SIGNATURE_FORM, kind: 'function_signature_item', production: FUNCTION_QUALIFIERS_PRODUCTION },
+	{ text: 'trait T { extern "C" unsafe fn f(); }\n', form: FUNCTION_SIGNATURE_FORM, kind: 'function_signature_item', production: FUNCTION_QUALIFIERS_PRODUCTION }
+] as const;
+
+const FUNCTION_TYPE_QUALIFIERS_PRODUCTION =
+	'Rust reference FunctionTypeQualifiers: `unsafe`? ( `extern` Abi? )?. An `fn` pointer type takes only `unsafe`, then `extern`; rustc rejects `async fn()` and `const fn()` with "an `fn` pointer type cannot be `async`" and "... `const`", `default fn()` with "expected one of `!`, `(`, `+`, `::`, `;`, `<`, or `where`, found keyword `fn`", and `extern "C" unsafe fn()` with "expected `fn`, found keyword `unsafe`"';
+
+const FUNCTION_TYPE_FORM = [{ symbol: 'function_modifiers' }, 'fn', { symbol: 'parameters' }] as const;
+
+const FUNCTION_TYPE_QUALIFIER_WITNESSES = [
+	{ text: 'type F = async fn();\n', form: FUNCTION_TYPE_FORM, kind: 'function_type', production: FUNCTION_TYPE_QUALIFIERS_PRODUCTION },
+	{ text: 'type F = const fn();\n', form: FUNCTION_TYPE_FORM, kind: 'function_type', production: FUNCTION_TYPE_QUALIFIERS_PRODUCTION },
+	{ text: 'type F = default fn();\n', form: FUNCTION_TYPE_FORM, kind: 'function_type', production: FUNCTION_TYPE_QUALIFIERS_PRODUCTION },
+	{ text: 'type F = extern "C" unsafe fn();\n', form: FUNCTION_TYPE_FORM, kind: 'function_type', production: FUNCTION_TYPE_QUALIFIERS_PRODUCTION }
+] as const;
+
+const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
+	[optional(field('unsafe', 'unsafe')), optional(field('extern', $.extern_modifier))] as const;
+
+const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
+	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($)] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
@@ -241,7 +278,6 @@ export default grammar(enrich(base), wire({
 		visibility_modifier_pub_scope: { before: preference('tight') },
 		self_parameter: { 'reference:/after': preference('tight') },
 		variadic_parameter: { '"..."/before': preference('space') },
-		function_modifiers: { 'modifier:/separator': preference('space') },
 		closure_parameters: {
 			'"|"/after': preference('tight'),
 			'"|"/before': preference('tight'),
@@ -466,10 +502,6 @@ export default grammar(enrich(base), wire({
 			{ '3/0/0/0': arm.default },
 			{ '6/0': variant('body'), '6/1': variant('semi') }
 		],
-
-		function_modifiers: {
-			_: field('modifier')
-		},
 
 		visibility_modifier: [
 			// `pub(self)` is `pub(in self)`: its `self` is a path root, the
@@ -709,6 +741,14 @@ export default grammar(enrich(base), wire({
 		captured_pattern: reauthored('accepts-invalid-syntax', CAPTURED_TOP_ALT_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_no_top_alt))),
 
 		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
+
+		function_item: reauthored('accepts-invalid-syntax', FUNCTION_QUALIFIER_WITNESSES, ($, original) => seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2))),
+
+		function_signature_item: reauthored('accepts-invalid-syntax', FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ($, original) =>
+			seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2))
+		),
+
+		function_type: reauthored('accepts-invalid-syntax', FUNCTION_TYPE_QUALIFIER_WITNESSES, ($, original) => replace(original, '1/0/1/0', seq(...fnPointerQualifiers($)))),
 
 		struct_pattern: reauthored('rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))

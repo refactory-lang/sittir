@@ -20640,7 +20640,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_body']
 		],
 		162: [
-			[2, 0],
+			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, false, '_iterable'],
 			[5, false, '_body'],
@@ -20658,19 +20658,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_finally_clause']
 		],
 		165: [
-			[2, 0],
+			[2, 0, '_group'],
 			[3, false, '_exception'],
 			[4, false, '_body']
 		],
 		166: [[2, false, '_body']],
 		167: [
-			[2, 0],
+			[2, 0, '_async'],
 			[3, false, '_resources'],
 			[4, false, '_body']
 		],
 		169: [[2, false, '_value']],
 		170: [
-			[2, 0],
+			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_parameters'],
@@ -20739,7 +20739,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_arguments']
 		],
 		197: [
-			[2, 0],
+			[2, 0, '_sign'],
 			[3, false, '_real'],
 			[4, false, '_operator'],
 			[5, false, '_imaginary']
@@ -20875,7 +20875,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		249: [
-			[2, 0],
+			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, true, '_iterables'],
 			[5, false, '_trailing_comma']
@@ -20895,7 +20895,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		254: [[2, true, '_elements']],
 		255: [
 			[3, false, '_expression'],
-			[2, 0],
+			[2, 0, '_debug'],
 			[4, false, '_type_conversion'],
 			[5, false, '_format_specifier']
 		],
@@ -21012,7 +21012,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: [[2, false, '_name']],
 		316: [[2, false, '_name']],
 		317: [
-			[2, 0],
+			[2, 0, '_async'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_return_type'],
@@ -21027,12 +21027,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		357: [[2, false, '_content']],
 		358: [
 			[3, false, '_expression'],
-			[2, 0],
+			[2, 0, '_debug'],
 			[4, false, '_type_conversion'],
 			[5, false, '_format_specifier']
 		],
 		359: [
-			[2, 0],
+			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_parameters'],

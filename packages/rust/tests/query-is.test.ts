@@ -26,14 +26,10 @@ describe('c.is(flag) in a where condition', () => {
 		expect([...fns().where((c) => c.is('const').or(c.name.eq('b')))].map(nameOf)).toEqual(['b', 'c']);
 	});
 
-	it('selects natively what the read holds: the modifier keywords of each function', () => {
-		const KEYWORD = { async: TSKindId.AsyncKeyword, const: TSKindId.ConstKeyword, unsafe: TSKindId.UnsafeKeyword } as const;
-		const modifiers = (fn: unknown): readonly unknown[] => {
-			const held = (fn as { functionModifiers(): { modifiers(): readonly unknown[] } | undefined }).functionModifiers();
-			return held === undefined ? [] : held.modifiers();
-		};
-		for (const [flag, keyword] of Object.entries(KEYWORD) as [keyof typeof KEYWORD, number][]) {
-			const reference = [...fns()].filter((fn) => modifiers(fn).includes(keyword)).map(nameOf);
+	it("selects natively what the read holds: each function's keyword slots", () => {
+		const holds = (fn: unknown, flag: string): boolean => (fn as Readonly<Record<string, () => unknown>>)[flag]!() === true;
+		for (const flag of ['async', 'const', 'unsafe'] as const) {
+			const reference = [...fns()].filter((fn) => holds(fn, flag)).map(nameOf);
 			expect([...fns().where((c) => c.is(flag))].map(nameOf)).toEqual(reference);
 		}
 	});

@@ -3,7 +3,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
-import { findEntryForKindName } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, modelKindOfEntry } from '../dsl/symbol-table.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { AssembledLeaf, admittedIdsOf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isOwnText } from '../compiler/model/interior.ts';
@@ -144,12 +144,13 @@ function kindFlagsOf(kindEntries: readonly IdEntry[], nodeMap: NodeMap, joins: J
 	const flags = new Map<number, number>();
 	for (const entry of kindEntries) {
 		if (entry.id === undefined) continue;
+		const model = modelKindOfEntry(entry, kindEntries);
 		const bits =
 			(entry.anon === true ? KIND_ANON : 0) |
-			(lineTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_TERMINATED : 0) |
-			(lineBreakTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_BREAK_TERMINATED : 0) |
-			([entry.kind, entry.symbolName, entry.parseName].some((name) => name !== undefined && joins.joinsNextKinds.has(name)) ? KIND_JOINS_NEXT : 0) |
-			(terminatorOnlyKinds(nodeMap).has(entry.kind) ? KIND_TERMINATOR_ONLY : 0);
+			(lineTerminatedKinds(nodeMap).has(model) ? KIND_LINE_TERMINATED : 0) |
+			(lineBreakTerminatedKinds(nodeMap).has(model) ? KIND_LINE_BREAK_TERMINATED : 0) |
+			(joins.joinsNextKinds.has(model) ? KIND_JOINS_NEXT : 0) |
+			(terminatorOnlyKinds(nodeMap).has(model) ? KIND_TERMINATOR_ONLY : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
 	}
 	for (const id of ownTextIdsOf(kindEntries, nodeMap)) flags.set(id, (flags.get(id) ?? 0) | KIND_OWN_TEXT);

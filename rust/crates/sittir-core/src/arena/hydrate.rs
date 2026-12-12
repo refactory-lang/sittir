@@ -192,10 +192,12 @@ struct Beside {
     span: Span,
     /// Whether its holder keeps the node as a fixed token or a presence
     /// slot's keyword (`Route::keeps_as_fixed_token_or_presence`), which has
-    /// no cell: no side is placed on it.
+    /// no cell or row of its own.
     fixed_token_or_presence: bool,
-    /// Whether that node is a presence slot's keyword (`Route::is_presence`).
-    presence: bool,
+    /// How the presence slot whose keyword the node is is kept: a flag's
+    /// keyword holds the flag's sides, kept by its site; a count slot's
+    /// holds none.
+    presence: Option<crate::read::Presence>,
     /// Whether its row is written. A record always is (`OpenRun::writes`).
     kept: bool,
     /// Whether a leaf cell of its holder states every fact its row holds:
@@ -562,6 +564,15 @@ impl OpenRun {
         self.beside[entry].holder && (self.writes(entry) || self.dropped_unit(entry))
     }
 
+    /// The word and bit of the flag whose keyword the entry at `entry` is,
+    /// which keeps the flag's sides by its site.
+    fn flag_of(&self, entry: usize) -> Option<(u32, u8)> {
+        match self.beside[entry].presence? {
+            crate::read::Presence::Flag { word, bit } => Some((word, bit)),
+            crate::read::Presence::Count => None,
+        }
+    }
+
     /// `site`, whose row of this run an open run names by its entry, as the
     /// written run names it: a row by the word it starts at, a leaf a cell
     /// states in its place and a unit by its cell's site, and none for a
@@ -705,6 +716,9 @@ impl OpenRun {
     /// on is kept: the entry's own node, or the item its list passes the
     /// extra to.
     fn target(&self, entry: usize, leading: bool, kinds: Option<crate::trivia_table::SurfaceKinds>) -> super::NodeSite {
+        if let Some((word, bit)) = self.flag_of(entry) {
+            return super::NodeSite::Flag { holder: self.at, word, bit };
+        }
         if let Some(&(_, (lead, trail))) = self.passes.iter().find(|&&(passing, _)| passing == entry) {
             return if leading { lead } else { trail };
         }
@@ -736,7 +750,7 @@ impl OpenRun {
     /// named child with width holds sides whether or not its row is written
     /// (`Kid::holder`).
     fn read_siblings(&self, children: &[usize], siblings: &[crate::trivia_table::Sibling]) -> Vec<crate::trivia_table::Sibling> {
-        children.iter().zip(siblings).map(|(&child, &sibling)| crate::trivia_table::Sibling { holder: self.beside[child].holder, ..sibling }).collect()
+        children.iter().zip(siblings).map(|(&child, &sibling)| crate::trivia_table::Sibling { holder: self.beside[child].holder || self.flag_of(child).is_some(), ..sibling }).collect()
     }
 
     /// The facts of the row at `holder`, or of the record's node for none.
@@ -756,7 +770,8 @@ impl OpenRun {
     /// node that side is kept on its `target`, or the `inner` of the node
     /// that holds it, where the surface places it there
     /// (`SurfaceKinds::places_inner`), or where the node has an inside and a
-    /// tree read places it there too (`read_siblings`).
+    /// tree read places it there too (`read_siblings`). A flag's keyword is
+    /// one child, as a dropped unit is, whatever tokens its node holds.
     fn placed(&self, kinds: Option<crate::trivia_table::SurfaceKinds>, text: &[u8], out: &mut Vec<Placed>) {
         use crate::trivia_table::{owner, Owner, Sibling, TriviaSide};
         if self.within || self.beside.iter().all(|beside| beside.extra.is_none()) {
@@ -768,7 +783,7 @@ impl OpenRun {
                 .iter()
                 .map(|&child| {
                     let beside = &self.beside[child];
-                    Sibling { span: beside.span, holder: self.seats(child), entry: beside.aside, presence: beside.presence, fixed: beside.fixed_token_or_presence }
+                    Sibling { span: beside.span, holder: self.seats(child) || self.flag_of(child).is_some(), entry: beside.aside, count: beside.presence == Some(crate::read::Presence::Count), fixed: beside.fixed_token_or_presence && beside.presence.is_none() }
                 })
                 .collect();
             let inner = kinds.is_none_or(|kinds| self.holder_facts(holder).is_none_or(|facts| kinds.holds_inner(facts.kind, facts.stamped_kind())));
@@ -814,7 +829,7 @@ impl OpenRun {
             }
             let inner = if let RunEntry::Row { inner, .. } = *entry { inner as usize } else { 0 };
             if !self.writes(at) && inner > 0 {
-                if self.dropped_unit(at) {
+                if self.dropped_unit(at) || self.flag_of(at).is_some() {
                     skip_to = at + 1 + inner;
                 } else {
                     continue;
@@ -1133,7 +1148,7 @@ impl<'a> Hydration<'a> {
         let depth = self.depth_of(kid.grammar);
         let aside = kid.entry();
         let kind = if kid.error() { KindId::ERROR } else { facts.stamped_kind() };
-        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: false, kept: true, stated: false, in_cell: false };
+        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: None, kept: true, stated: false, in_cell: false };
         if let Some(open) = self.open.last_mut() {
             open.meet(&kid, facts, depth, beside);
         }
@@ -1152,13 +1167,13 @@ impl<'a> Hydration<'a> {
     /// (`Route::keeps_as_fixed_token_or_presence`, the holder's presence
     /// slots `presences`) has no cell, so no side is placed on it.
     /// No row is written for that node or for a separator.
-    pub fn role(&mut self, route: crate::read::Route, presences: &[bool]) {
+    pub fn role(&mut self, route: crate::read::Route, presences: &[Option<crate::read::Presence>]) {
         let Some(open) = self.open.last_mut() else { return };
         let fixed = route.keeps_as_fixed_token_or_presence(presences);
         if fixed {
             if let Some(beside) = open.beside.last_mut() {
                 beside.fixed_token_or_presence = true;
-                beside.presence = route.is_presence(presences);
+                beside.presence = route.presence(presences);
             }
         }
         if fixed || matches!(route, crate::read::Route::Separator { .. }) {

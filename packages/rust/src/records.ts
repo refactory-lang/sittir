@@ -77,27 +77,34 @@ export const records = {
 		trailing_where_clause: { word: 7 }
 	},
 	FunctionItemNode: {
-		words: 10,
-		visibility_modifier: { word: 2 },
-		function_modifiers: { word: 3 },
-		name: { word: 4 },
-		type_parameters: { word: 5 },
-		parameters: { word: 6 },
-		return_type: { word: 7 },
-		where_clause: { word: 8 },
-		body: { word: 9 }
+		words: 11,
+		visibility_modifier: { word: 3 },
+		defaultness: { word: 2, bit: 0 },
+		const_: { word: 2, bit: 1 },
+		async_: { word: 2, bit: 2 },
+		unsafe_: { word: 2, bit: 3 },
+		extern_: { word: 4 },
+		name: { word: 5 },
+		type_parameters: { word: 6 },
+		parameters: { word: 7 },
+		return_type: { word: 8 },
+		where_clause: { word: 9 },
+		body: { word: 10 }
 	},
 	FunctionSignatureItemNode: {
-		words: 9,
-		visibility_modifier: { word: 2 },
-		function_modifiers: { word: 3 },
-		name: { word: 4 },
-		type_parameters: { word: 5 },
-		parameters: { word: 6 },
-		return_type: { word: 7 },
-		where_clause: { word: 8 }
+		words: 10,
+		visibility_modifier: { word: 3 },
+		defaultness: { word: 2, bit: 0 },
+		const_: { word: 2, bit: 1 },
+		async_: { word: 2, bit: 2 },
+		unsafe_: { word: 2, bit: 3 },
+		extern_: { word: 4 },
+		name: { word: 5 },
+		type_parameters: { word: 6 },
+		parameters: { word: 7 },
+		return_type: { word: 8 },
+		where_clause: { word: 9 }
 	},
-	FunctionModifiersNode: { words: 3, modifier: { word: 2, run: true } },
 	WhereClauseNode: { words: 3, where_predicates: { word: 2 } },
 	WherePredicateNode: { words: 4, left: { word: 2 }, bounds: { word: 3 } },
 	TraitItemNode: {
@@ -327,11 +334,12 @@ export const records = {
 		return_type: { word: 5 }
 	},
 	FunctionTypeFnFormNode: {
-		words: 6,
-		for_lifetimes: { word: 2 },
-		function_modifiers: { word: 3 },
-		parameters: { word: 4 },
-		return_type: { word: 5 }
+		words: 7,
+		for_lifetimes: { word: 3 },
+		unsafe_: { word: 2, bit: 0 },
+		extern_: { word: 4 },
+		parameters: { word: 5 },
+		return_type: { word: 6 }
 	},
 	ModItemExternalNode: { words: 4, visibility_modifier: { word: 2 }, name: { word: 3 } },
 	ModItemInlineNode: { words: 5, visibility_modifier: { word: 2 }, name: { word: 3 }, body: { word: 4 } },

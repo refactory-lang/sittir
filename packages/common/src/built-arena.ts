@@ -307,14 +307,20 @@ export type BuiltWith = (node: object, name: string, args: readonly unknown[]) =
 
 export type BuiltPlaceRow =
 	| readonly [word: number]
-	| readonly [word: number, bit: number]
+	| readonly [word: number, bit: number, storageKey: string]
 	| readonly [side: 'side', delimiter: boolean, separator: boolean]
 	| readonly [word: number, run: boolean, storageKey: string];
 
-type CellPlaceRow = Extract<BuiltPlaceRow, readonly [number, boolean, string]>;
+type CellPlace = Extract<BuiltPlaceRow, readonly [number, boolean, string]>;
 
-function isCellPlace(row: BuiltPlaceRow): row is CellPlaceRow {
-	return row.length === 3 && row[0] !== 'side';
+function isCellPlace(row: BuiltPlaceRow): row is CellPlace {
+	return row.length === 3 && typeof row[0] === 'number' && typeof row[1] === 'boolean';
+}
+
+type FlagPlace = Extract<BuiltPlaceRow, readonly [number, number, string]>;
+
+export function isFlagPlace(place: BuiltPlaceRow): place is FlagPlace {
+	return place.length === 3 && typeof place[1] === 'number';
 }
 
 export interface BuiltViews {
@@ -993,7 +999,7 @@ export class Arena {
 			storeCount(record.data, record.base + place[0], recordCount(source, place[0]));
 			return;
 		}
-		if (place.length === 2) {
+		if (isFlagPlace(place)) {
 			const [word, bit] = place;
 			if (recordFlag(source, word, bit)) storeFlag(record.data, record.base + word, 2 ** bit);
 			return;
@@ -1286,10 +1292,10 @@ export class Arena {
 	/** Gives the units the built record at `at` holds the sides `units` gives, in place of every unit side it had. For a record a read left, each side `units` gives is written as a read node's side is, and every other side of its units stays. */
 	writeUnitSides(at: number, units: readonly UnitSidesWire[]): void {
 		const kind = this.kindAt(at);
-		const placed = units.map((unit) => ({ unit, word: this.#slotWord(kind, unit.slot) }));
+		const placed = units.map((unit) => ({ unit, ...this.#slotSite(kind, unit.slot, unit.item) }));
 		if (this.parsed(at)) {
-			for (const { unit, word } of placed) {
-				const key = coordinateIndex({ $node: at, $site: [word, unit.item] } as unknown as NodeCoordinate, this.format.nodeId);
+			for (const { unit, word, item } of placed) {
+				const key = coordinateIndex({ $node: at, $site: [word, item] } as unknown as NodeCoordinate, this.format.nodeId);
 				for (const side of TRIVIA_SIDE_NAMES) {
 					const entries = unit[side];
 					if (entries !== undefined) this.writeSide(key, side, entries);
@@ -1298,10 +1304,10 @@ export class Arena {
 			return;
 		}
 		for (const { unit } of placed) if (unit.inner !== undefined && unit.inner.length > 0) throw new Error(NO_INSIDE);
-		const sides = placed.flatMap(({ unit, word }) =>
+		const sides = placed.flatMap(({ unit, word, item }) =>
 			SITE_SIDE_NAMES.flatMap((side) => {
 				const entries = unit[side];
-				return entries === undefined ? [] : [{ key: siteKey(word, unit.item, side, this.format)!, entries }];
+				return entries === undefined ? [] : [{ key: siteKey(word, item, side, this.format)!, entries }];
 			})
 		);
 		this.#writeSites(at, this.#keptSites(sides), (key) => this.#siteHoldsUnit(at, kind, key));
@@ -1547,17 +1553,25 @@ export class Arena {
 		return counts[index]! & this.format.countSaturated;
 	}
 
-	/** The stamped word of the cell a record of `kind` holds `slot` in. */
-	#slotWord(kind: number, slot: string): number {
-		const place = this.#placesOf(kind).find((row): row is CellPlaceRow => isCellPlace(row) && row[2] === slot);
-		if (place === undefined) throw new Error(`a record writer does not write slot ${slot}, which a record of kind ${kind} has no cell for`);
-		return place[0];
+	/** The site a record of `kind` holds item `item` of `slot` at: a cell's word and the item; a flag's word and bit, for its one item. */
+	#slotSite(kind: number, slot: string, item: number): { readonly word: number; readonly item: number } {
+		const place = this.#placesOf(kind).find((row): row is CellPlace | FlagPlace => (isCellPlace(row) || isFlagPlace(row)) && row[2] === slot);
+		if (place === undefined) throw new Error(`a record writer does not write slot ${slot}, which a record of kind ${kind} has no cell or flag for`);
+		return isFlagPlace(place) ? { word: place[0], item: place[1] } : { word: place[0], item };
 	}
 
-	/** Whether the site key `key` of the built record at `at`, of `kind`, names a unit's cell. */
+	/** The place of the slot a record of `kind` holds the site `word`, `item` of, the slot's key and its item there: a cell's at its word, the item kept; a flag's at its word and bit, its item 0. */
+	#sitePlace(kind: number, word: number, item: number): { readonly place: CellPlace | FlagPlace; readonly slot: string; readonly item: number } {
+		const place = this.#placesOf(kind).find((row): row is CellPlace | FlagPlace => (isCellPlace(row) && row[0] === word) || (isFlagPlace(row) && row[0] === word && row[1] === item));
+		if (place === undefined) throw new Error(`a kind ${kind} record holds no cell or flag at word ${word}, item ${item}, so a site there names no unit`);
+		return { place, slot: place[2], item: isFlagPlace(place) ? 0 : item };
+	}
+
+	/** Whether the site key `key` of the built record at `at`, of `kind`, names a unit's cell or a set flag. */
 	#siteHoldsUnit(at: number, kind: number, key: number): boolean {
 		const { word, item } = siteOfKey(key, this.format);
-		return this.#holdsUnit(at, this.#cellPlace(kind, word), item);
+		const { place, item: held } = this.#sitePlace(kind, word, item);
+		return this.#holdsUnit(at, place, held);
 	}
 
 	/** `side` of the node `key` names (`keyName`), as its wires: for a node a read left, the row its read's list of replaced ranges holds for the side, else what its record holds, each record its read left for a node that renders as its source named by that node (`#parsePlaced`); for a built record, what it holds, `undefined` when it holds neither. What a record holds is the gap kinds its header keeps for a side of its own, then the row its record's rows hold. */
@@ -1610,9 +1624,9 @@ export class Arena {
 		let last: { readonly word: number; readonly item: number } | undefined;
 		for (const [key, cell] of rows) {
 			const { word, item, side } = siteOfKey(key, this.format);
-			const place = this.#cellPlace(kind, word);
-			if (!this.#holdsUnit(node, place, item)) continue;
-			if (last?.word !== word || last.item !== item) units.push({ slot: place[2], item });
+			const { place, slot, item: held } = this.#sitePlace(kind, word, item);
+			if (!this.#holdsUnit(node, place, held)) continue;
+			if (last?.word !== word || last.item !== item) units.push({ slot, item: held });
 			last = { word, item };
 			units[units.length - 1]![side] = cell === 0 ? [] : this.#rowEntries(cell);
 		}
@@ -1655,7 +1669,7 @@ export class Arena {
 	}
 
 	/** The cell `place` names in the record at `at`, at `item` of a list; none past the list's items. */
-	#cellAt(at: number, place: CellPlaceRow, item: number): RecordCell | undefined {
+	#cellAt(at: number, place: CellPlace, item: number): RecordCell | undefined {
 		const [word, run] = place;
 		const cell = this.words(at, word + 1)[wordOf(at, this.format) + word]!;
 		if (!run) return item === 0 ? decodeCell(this, cell) : undefined;
@@ -1802,14 +1816,15 @@ export class Arena {
 	}
 
 	/** The place row of the cell a record of `kind` holds at the stamped word `word`. */
-	#cellPlace(kind: number, word: number): CellPlaceRow {
-		const place = this.#placesOf(kind).find((row): row is CellPlaceRow => isCellPlace(row) && row[0] === word);
+	#cellPlace(kind: number, word: number): CellPlace {
+		const place = this.#placesOf(kind).find((row): row is CellPlace => isCellPlace(row) && row[0] === word);
 		if (place === undefined) throw new Error(`a kind ${kind} record holds no cell at word ${word}, so a site there names no unit`);
 		return place;
 	}
 
-	/** Whether the cell `place` names in the record at `at`, at `item` of a list, is a unit's. */
-	#holdsUnit(at: number, place: CellPlaceRow, item: number): boolean {
+	/** Whether the cell `place` names in the record at `at`, at `item` of a list, is a unit's; for a flag's place, whether its bit is set. */
+	#holdsUnit(at: number, place: CellPlace | FlagPlace, item: number): boolean {
+		if (isFlagPlace(place)) return ((this.words(at, place[0] + 1)[wordOf(at, this.format) + place[0]]! >>> place[1]) & 1) === 1;
 		return this.#cellAt(at, place, item)?.form === 'unit';
 	}
 

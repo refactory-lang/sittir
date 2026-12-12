@@ -34,13 +34,12 @@ struct Methods {
     snapshot: TokenStream,
     kind_in: TokenStream,
     slot_key: TokenStream,
-    slot_word: TokenStream,
 }
 
 /// The impl of `PrepareRecord<trivia>` for `ty`, under `generics` and the
 /// where clause `bounds`.
 fn implementation(ty: &Ident, trivia: &TokenStream, generics: &TokenStream, bounds: &TokenStream, methods: &Methods) -> TokenStream {
-    let Methods { claims, prepare, takes_gaps, seat, snapshot, kind_in, slot_key, slot_word } = methods;
+    let Methods { claims, prepare, takes_gaps, seat, snapshot, kind_in, slot_key } = methods;
     let prep = quote!(::sittir_core::arena::RecordPrep<'_, #trivia>);
     let at = quote!(::sittir_core::arena::CellAt);
     let ctx = quote!(&::sittir_core::prepare::RenderContext<'_>);
@@ -74,15 +73,29 @@ fn implementation(ty: &Ident, trivia: &TokenStream, generics: &TokenStream, boun
                 #kind_in
             }
             #[allow(unused_variables, reason = "a type with no slot of its own names none")]
-            fn slot_key(kind: ::sittir_core::types::KindId, word: u32) -> ::core::option::Option<&'static str> {
+            fn slot_key(kind: ::sittir_core::types::KindId, word: u32, item: u32) -> ::core::option::Option<(&'static str, u32)> {
                 #slot_key
             }
-            #[allow(unused_variables, reason = "a type with no slot of its own names none")]
-            fn slot_word(kind: ::sittir_core::types::KindId, key: &str) -> ::core::option::Option<u32> {
-                #slot_word
-            }
+
         }
     })
+}
+
+/// Each slot's arms of the lookup between its storage key and its site in a
+/// record of its kind, `(word, item) => (key, item)` and the inverse: a slot
+/// is at its word with the item asked; a flag is at its word and bit, its
+/// one item 0.
+pub(crate) fn slot_sites(fields: &[Field<'_>]) -> (Vec<TokenStream>, Vec<TokenStream>) {
+    fields
+        .iter()
+        .filter_map(|field| match (&field.role, &field.key) {
+            (Role::Slot(slot), Some(key)) => slot.cell.word.map(|word| match (slot.cell.bit, slot.cell.count) {
+                (Some(bit), false) => (quote!((#word, #bit) => ::core::option::Option::Some((#key, 0)),), quote!((#key, 0) => ::core::option::Option::Some((#word, #bit)),)),
+                _ => (quote!((#word, item) => ::core::option::Option::Some((#key, item)),), quote!((#key, item) => ::core::option::Option::Some((#word, item)),)),
+            }),
+            _ => None,
+        })
+        .unzip()
 }
 
 /// A struct's: none for a struct with no record view; a struct with one
@@ -94,15 +107,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], trivia:
     };
     let claims = quote!(<#view<'_> as ::sittir_core::arena::RecordView<'_, #trivia>>::claims);
     let accepts = quote!(<#view<'_> as ::sittir_core::arena::RecordView<'_, #trivia>>::accepts);
-    let slots: Vec<(u32, &syn::LitStr)> = fields
-        .iter()
-        .filter_map(|field| match (&field.role, &field.key) {
-            (Role::Slot(slot), Some(key)) => slot.cell.word.map(|word| (word, key)),
-            _ => None,
-        })
-        .collect();
-    let keys = slots.iter().map(|(word, key)| quote!(#word => ::core::option::Option::Some(#key),));
-    let words = slots.iter().map(|(word, key)| quote!(#key => ::core::option::Option::Some(#word),));
+    let (keys, _) = slot_sites(fields);
     let through = match &attrs.seat_through {
         Some(content) => {
             let field = fields.iter().find(|field| field.ident == content).ok_or_else(|| syn::Error::new_spanned(content, format!("`{ident}` seats through `{content}`, which is none of its fields")))?;
@@ -122,7 +127,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], trivia:
         Methods {
             claims: quote!(#claims(kind)),
             prepare: quote! {
-                let mut record = ::sittir_core::arena::RecordAt::of(prep, at, #accepts, |word| <Self as ::sittir_core::arena::PrepareRecord<#trivia>>::slot_key(#kind, word))?;
+                let mut record = ::sittir_core::arena::RecordAt::of(prep, at, #accepts, |word, item| <Self as ::sittir_core::arena::PrepareRecord<#trivia>>::slot_key(#kind, word, item))?;
                 #prepare_fn(&mut record, prep, ctx)
             },
             takes_gaps: quote!(true),
@@ -133,20 +138,12 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], trivia:
                 if !#accepts(kind) {
                     return ::core::option::Option::None;
                 }
-                match word {
+                match (word, item) {
                     #(#keys)*
                     _ => ::core::option::Option::None,
                 }
             },
-            slot_word: quote! {
-                if !#accepts(kind) {
-                    return ::core::option::Option::None;
-                }
-                match key {
-                    #(#words)*
-                    _ => ::core::option::Option::None,
-                }
-            },
+
         }
     };
     Ok(implementation(ident, trivia, &TokenStream::new(), &TokenStream::new(), &methods))
@@ -168,8 +165,7 @@ fn shared_record_methods(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>],
         seat: quote!(::sittir_core::arena::own_seat(prep, at, #kind, table)),
         snapshot: quote!(#list::snapshot_edge(prep, at)),
         kind_in: quote!(::sittir_core::arena::view_kind_in::<#trivia, #view<'_>>(prep, at, kinds)),
-        slot_key: quote!(#list::slot_key(kind, word)),
-        slot_word: quote!(#list::slot_word(kind, key)),
+        slot_key: quote!(#list::slot_key(kind, word, item)),
     })
 }
 
@@ -213,8 +209,7 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
     let payload_gaps = dispatch(quote!(takes_gaps(cell)));
     let payload_seats = dispatch(quote!(seat_record(prep, at, table, ctx)));
     let snapshots = dispatch(quote!(snapshot_edge(prep, at)));
-    let slot_keys = dispatch(quote!(slot_key(kind, word)));
-    let slot_words = dispatch(quote!(slot_word(kind, key)));
+    let slot_keys = dispatch(quote!(slot_key(kind, word, item)));
     let refused = refused("choice cell");
     let owner = ident.to_string();
     let name = crate::codec::kind_name_of(variants, &quote!(kind));
@@ -260,10 +255,7 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
             #(#slot_keys)*
             ::core::option::Option::None
         },
-        slot_word: quote! {
-            #(#slot_words)*
-            ::core::option::Option::None
-        },
+
     };
     let view_bound = quote!(for<'__a> <Self as ::sittir_core::arena::HasRecord>::Record<'__a>: ::sittir_core::arena::RecordView<'__a, __T> + ::sittir_core::view::KindOf,);
     implementation(ident, &quote!(__T), &quote!(<__T>), &quote!(where #(#bounds)* #view_bound), &methods)
@@ -279,7 +271,6 @@ pub fn members(ident: &Ident) -> TokenStream {
         snapshot: quote!(::core::option::Option::None),
         kind_in: quote!(::sittir_core::arena::view_kind_in::<__T, Self>(prep, at, kinds)),
         slot_key: quote!(::core::option::Option::None),
-        slot_word: quote!(::core::option::Option::None),
     };
     implementation(ident, &quote!(__T), &quote!(<__T>), &TokenStream::new(), &methods)
 }
@@ -315,9 +306,8 @@ mod tests {
         assert!(has(&out, "::sittir_core::arena::PrepareRecord<<Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia> for StatementNode"));
         let trivia = "<Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia";
         let accepts = format!("<StatementNodeRecord<'_> as ::sittir_core::arena::RecordView<'_, {trivia}>>::accepts");
-        assert!(has(&out, &format!("::sittir_core::arena::RecordAt::of(prep, at, {accepts}, |word| <Self as ::sittir_core::arena::PrepareRecord<{trivia}>>::slot_key(kind::EXPRESSION_STATEMENT, word))?; prepare_statement(&mut record, prep, ctx)")));
-        assert!(has(&out, &format!("if !{accepts}(kind) {{ return ::core::option::Option::None; }} match word {{ 2u32 => ::core::option::Option::Some(\"_content\"), _ => ::core::option::Option::None, }}")));
-        assert!(has(&out, &format!("if !{accepts}(kind) {{ return ::core::option::Option::None; }} match key {{ \"_content\" => ::core::option::Option::Some(2u32), _ => ::core::option::Option::None, }}")));
+        assert!(has(&out, &format!("::sittir_core::arena::RecordAt::of(prep, at, {accepts}, |word, item| <Self as ::sittir_core::arena::PrepareRecord<{trivia}>>::slot_key(kind::EXPRESSION_STATEMENT, word, item))?; prepare_statement(&mut record, prep, ctx)")));
+        assert!(has(&out, &format!("if !{accepts}(kind) {{ return ::core::option::Option::None; }} match (word, item) {{ (2u32, item) => ::core::option::Option::Some((\"_content\", item)), _ => ::core::option::Option::None, }}")));
         assert!(has(&out, &format!("::sittir_core::arena::own_seat(prep, at, kind::EXPRESSION_STATEMENT, table).or_else(|| ::sittir_core::arena::seat_through::<{trivia}, ExpressionNode>(prep, at, {accepts}, ::sittir_core::arena::CellShape {{ word: 2u32, run: false, key: \"_content\", listed: <ExpressionNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::CONTENT) }}, table, ctx))")));
         assert!(has(&out, "::sittir_core::arena::view_kind_in::<<Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia, StatementNodeRecord<'_>>(prep, at, kinds)"));
         assert!(has(&out, "impl<'r> StatementPrepare for ::sittir_core::arena::RecordAt<'r, <Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia>"));
@@ -345,8 +335,7 @@ mod tests {
         assert!(has(&out, &format!("{list}::prepare_record(prep, at, ctx)")));
         assert!(has(&out, &format!("{list}::takes_gaps(cell)")));
         assert!(has(&out, &format!("{list}::snapshot_edge(prep, at)")));
-        assert!(has(&out, &format!("{list}::slot_key(kind, word)")));
-        assert!(has(&out, &format!("{list}::slot_word(kind, key)")));
+        assert!(has(&out, &format!("{list}::slot_key(kind, word, item)")));
         assert!(has(&out, "::sittir_core::arena::own_seat(prep, at, kind::ELEMENT_BINDING, table)"));
         assert!(!has(&out, "prepare_binding(&mut record"));
     }

@@ -1217,6 +1217,9 @@ pub struct Records<'a, G: EngineGrammar> {
     work: crate::layout::LayoutWorkCounter,
     /// Renders a unit of a kind on its own.
     render_unit: fn(&Self, KindId) -> Option<Vec<u8>>,
+    /// The wire key and item of the slot a record of a kind holds a site of
+    /// (`RecordGrammar::slot_key`).
+    slot_key: fn(KindId, u32, u32) -> Option<(&'static str, u32)>,
     /// The text of each unit kind the call asked about.
     unit_texts: PerCall<HashMap<KindId, Option<Vec<u8>>, crate::heap::IndexState>>,
     /// The read's list of replaced ranges, read on the call's first ask
@@ -1235,7 +1238,10 @@ impl<'a, G: EngineGrammar> Records<'a, G> {
         let mut starts = stored.to_vec();
         let mut runs = crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape);
         for (site, _) in written {
-            let held = if let crate::arena::NodeSite::Unit(unit) = site { crate::arena::NodeSite::Record(unit.holder) } else { site };
+            let held = match site {
+                crate::arena::NodeSite::Unit(crate::trivia_store::Site { holder, .. }) | crate::arena::NodeSite::Flag { holder, .. } => crate::arena::NodeSite::Record(holder),
+                site => site,
+            };
             if let Some(index) = runs.index_at(held) {
                 starts.push(runs.kid(index).start);
             }
@@ -1335,13 +1341,19 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     /// A record's units are named by their sites, which keep their items
-    /// around a list's holes where no separator is left to count them.
+    /// around a list's holes where no separator is left to count them; a
+    /// flag's site is its word and bit, the flag its slot's item 0.
     fn unit_sides(&self, index: NodeIndex) -> Vec<crate::layout::UnitSides<G::Trivia>> {
         let Some(crate::arena::NodeSite::Record(at)) = self.table.site(index) else { return Vec::new() };
-        let (shape, _) = self.shape;
-        let Some(record) = crate::arena::ArenaRead::header_kind(self.built, at).ok().and_then(shape) else { return Vec::new() };
+        let Ok(kind) = crate::arena::ArenaRead::header_kind(self.built, at) else { return Vec::new() };
         let units = self.store.units_with(at, self.replaced_list(), self.built).unwrap_or_default();
-        units.into_iter().filter_map(|(word, item, trivia)| Some(crate::layout::UnitSides { slot: record.cells.iter().find(|cell| cell.word == word)?.key.to_owned(), item, trivia })).collect()
+        units
+            .into_iter()
+            .filter_map(|(word, item, trivia)| {
+                let (slot, item) = (self.slot_key)(kind, word, item.0)?;
+                Some(crate::layout::UnitSides { slot: slot.to_owned(), item: crate::types::ItemIndex(item), trivia })
+            })
+            .collect()
     }
 
     fn count_cached<V: HeapBytes>(&self, _: &V, _: Option<&V>) {}
@@ -1463,7 +1475,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
 
     fn named(&self, name: crate::types::NodeId) -> Option<crate::arena::NodeSite> {
         let (shape, _) = self.shape;
-        self.sites.with(|sites| crate::arena::site::node_site(self.built, shape, name, sites)).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_)))
+        self.sites.with(|sites| crate::arena::site::node_site(self.built, shape, name, sites)).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_) | crate::arena::NodeSite::Flag { .. }))
     }
 
     fn cover_side<'t>(&'t self, _: &mut Navigation<'t>, _: NodeIndex, _: TriviaSide) -> Option<&'t crate::trivia_table::Table> {
@@ -1528,6 +1540,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             store: engine.written.clone(),
             work: crate::layout::LayoutWorkCounter::default(),
             render_unit: Self::rendered_unit,
+            slot_key: G::slot_key,
             unit_texts: PerCall::default(),
             replaced: std::cell::OnceCell::new(),
         })

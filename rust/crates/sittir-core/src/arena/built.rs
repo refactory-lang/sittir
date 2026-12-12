@@ -36,8 +36,8 @@ impl<G: RecordGrammar> Engine<G> {
     /// when it returns, finds the node with `holder`'s span and kinds, told
     /// from a node sharing its bytes by its kinds; its children are routed
     /// to slots as its read routes them (`Router::Children`), and the unit
-    /// is the child the slot at the site's word (`RecordGrammar::slot_key`)
-    /// holds at the site's item.
+    /// is the child the slot the site names (`RecordGrammar::slot_key`)
+    /// holds at its item.
     ///
     /// # Errors
     ///
@@ -48,7 +48,7 @@ impl<G: RecordGrammar> Engine<G> {
         let Some([word, item]) = name.site() else { return Ok(holder.span()) };
         let malformed = |what| ArenaError::Malformed { what, word: name.address() };
         let kind = self.written().built().readable()?.header_kind(Address(name.address()))?;
-        let key = G::slot_key(kind, word).ok_or(malformed("unit slot word"))?;
+        let (key, item) = G::slot_key(kind, word, item).ok_or(malformed("unit slot word"))?;
         let Some(crate::read::Router::Children(_, _, routes)) = self.grammar().router(holder.grammar, holder.display) else { return Err(malformed("unit holder routes")) };
         let mut parser = crate::tree_sitter::Parser::new();
         self.grammar().configure_parser(&mut parser).map_err(|_| malformed("unit parser"))?;

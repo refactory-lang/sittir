@@ -62,7 +62,7 @@ describe('a view after its record is released, arena storage, its chunk held liv
 		expect(() => released[1]!.body()).toThrow(RELEASED);
 		expect(() => name.$text()).toThrow(RELEASED);
 		expect(() => released[0]!.$query()).toThrow(RELEASED);
-		expect(() => name.$query()).toThrow(RELEASED);
+		expect(() => rs.query(name)).toThrow(RELEASED);
 	});
 
 	it("a released record's trivia refuses, read or written", async () => {
@@ -84,7 +84,7 @@ describe('a view after its record is released, arena storage, its chunk held liv
 		expect(() => name.$trivia.leading()).toThrow(RELEASED);
 		expect(() => name.$trivia.trailing('// c')).toThrow(RELEASED);
 		expect(() => String(name.$render())).toThrow(RELEASED);
-		expect(() => name.$query()).toThrow(RELEASED);
+		expect(() => rs.query(name)).toThrow(RELEASED);
 	});
 
 	it("a record held elsewhere keeps its source's text once its parse's root is released and the arena has freed and reused chunks", async () => {
@@ -187,7 +187,7 @@ describe('a view after its chunk is freed, arena storage', () => {
 		expect(recordOf(fresh)).toBe(at);
 		expect(() => staleName.$trivia.leading()).toThrow(RELEASED);
 		expect(() => String(staleName.$render())).toThrow(RELEASED);
-		expect(() => staleName.$query()).toThrow(RELEASED);
+		expect(() => rs.query(staleName)).toThrow(RELEASED);
 	}, 120_000);
 
 	it('a stale view is not $equals the record at its reused address, and two views of a live record are', async () => {

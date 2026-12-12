@@ -325,12 +325,8 @@ sittir_core::records_codec! {
             render::node::render_source_root(at, ctx)
         }
 
-        fn slot_key(kind: sittir_core::types::KindId, word: u32) -> Option<&'static str> {
-            <AnyNode as sittir_core::arena::PrepareRecord<Self::Trivia>>::slot_key(kind, word)
-        }
-
-        fn slot_word(kind: sittir_core::types::KindId, key: &str) -> Option<u32> {
-            <AnyNode as sittir_core::arena::PrepareRecord<Self::Trivia>>::slot_word(kind, key)
+        fn slot_key(kind: sittir_core::types::KindId, word: u32, item: u32) -> Option<(&'static str, u32)> {
+            <AnyNode as sittir_core::arena::PrepareRecord<Self::Trivia>>::slot_key(kind, word, item)
         }
     }
 }

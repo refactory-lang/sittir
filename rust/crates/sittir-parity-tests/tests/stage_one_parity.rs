@@ -152,9 +152,23 @@ fn edge_levels_agree_from_render_bodies() {
     fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {
         let chains = edge_chains::<G, N>(name, grammar, options, &edge_sources(name));
         assert!(!chains.compared.is_empty(), "{name}: some edge level compared");
-        eprintln!("{name}: {} edge levels equal, {} chains place the same, {} chains listed", chains.compared.len(), chains.same_placed.len(), chains.listed.len());
+        eprintln!("{name}: {} edge levels equal, {} chains place the same, {} chains listed, {} chains reordered", chains.compared.len(), chains.same_placed.len(), chains.listed.len(), chains.reordered.len());
+        let reordered: Vec<String> = chains.reordered.iter().map(|chain| format!("{:?} {:?}", chain.side, chain.source)).collect();
+        assert_eq!(reordered.len(), reordered_chains(name), "{name}: the chains that end in another set flag than the body writes first: {reordered:#?}");
     }
     each_grammar!(check);
+}
+
+/// How many edge chains of `name`'s sources end, in the source, in another
+/// of one holder's set flags than its body writes first, as many as the
+/// fixtures the validators count as rendering their flags in the body's
+/// order: typescript's `readonly abstract` field, written `abstract
+/// readonly`, at the edge of the member and of the field.
+fn reordered_chains(name: &str) -> usize {
+    match name {
+        "typescript" => 4,
+        _ => 0,
+    }
 }
 
 #[test]
@@ -436,7 +450,8 @@ fn a_token_read_by_its_interior_keeps_the_lines_inside_it() {
 
 /// What holds a placed side: its kind and span, for a leaf no row describes
 /// its `TextRef`'s, and no span for a unit, which a read without rows knows
-/// by its cell alone.
+/// by its cell alone, or for a flag's keyword, which it knows by its
+/// holder's bit.
 fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: NodeSite) -> (KindId, Option<Span>) {
     match site {
         NodeSite::Record(at) => {
@@ -468,7 +483,16 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
                 unit => (unit.kind().expect("a unit's kind"), None),
             }
         }
-        NodeSite::Flag { .. } | NodeSite::Count { .. } => panic!("a side is placed on a presence slot"),
+        NodeSite::Flag { holder, word, bit } => {
+            let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
+            let shape = N::shape(kind).expect("a record shape");
+            let keyword = shape.order.iter().find_map(|part| match *part {
+                BodySlot::Flag { word: at, bit: held, tokens, .. } if at == word && held == bit => tokens.first().copied(),
+                _ => None,
+            });
+            (keyword.expect("the flag's keyword"), None)
+        }
+        NodeSite::Count { .. } => panic!("a side is placed on a count slot's keyword"),
     }
 }
 
@@ -498,15 +522,15 @@ fn rendered<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -
 }
 
 #[test]
-fn a_comment_beside_a_flag_stays_on_its_neighbour() {
+fn a_comment_beside_a_flag_is_the_flag_s_side() {
     type N = sittir_rust::render::AnyNode;
     let (grammar, options) = (sittir_rust::RustGrammar, sittir_rust::render::options::defaults as fn() -> ResolvedOptions);
     let source = "fn f(x: & /* c */ mut T) {}";
     assert_eq!(rendered::<_, N>(grammar, options, source), source);
     let (sides, placed) = placed_sides::<_, N>(grammar, options, source);
-    assert!(!placed.iter().any(|one| matches!(one.site, NodeSite::Flag { .. })), "no side is keyed to the flag");
+    assert!(placed.iter().any(|one| matches!(one.site, NodeSite::Flag { .. }) && one.side == TriviaSide::Leading), "the comment leads the flag's keyword, at its site: {placed:?}");
     let at = u32::try_from(source.find('T').expect("the type")).expect("an offset");
-    assert!(sides.iter().any(|side| side.1 == Some(Span { start: at, end: at + 1 }) && side.2 == TriviaSide::Leading), "the comment leads `T`: {sides:?}");
+    assert!(!sides.iter().any(|side| side.1 == Some(Span { start: at, end: at + 1 })), "no side is placed on `T`: {sides:?}");
 }
 
 #[test]

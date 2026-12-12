@@ -3,7 +3,7 @@
 		"source": "519a11d95fdb782867ed62ca34eeb227028c21fbc9ed247e46feb36f26a1b66e",
 		"wasm": "31752f845944fae4dd14cd4f4bebe21f1b9dc159620e4aed6dc5e2546b9b35d3"
 	},
-	"inputs": "461d9d32427a990fc83b21e1ab351f1624260a68d41cd6e7cf290e2d53582080",
+	"inputs": "761750b60d86c70e11179b72bbf1270ed7044d01ace15022bc8fd0e5cf040982",
 	"seams": [
 		{"seam":"_argument_list_optional1:members.0","next":"proven"},
 		{"seam":"_argument_list_optional1:members.1/content/members.1","next":"proven"},
@@ -106,8 +106,8 @@
 		{"pair":"--","proof":"proven"}
 	],
 	"joinsNextKinds": [
-		"+",
-		"-"
+		"dash",
+		"plus"
 	],
 	"blocked": [],
 	"tight": [

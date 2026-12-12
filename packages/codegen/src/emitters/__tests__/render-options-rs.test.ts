@@ -48,7 +48,7 @@ const whitespaceText = new Map([
 
 describe('planRenderOptions', () => {
 	it('flags a kind whose last token can join what follows from the join facts, and no other', () => {
-		const joins = { ...NO_JOINS, joinsNextKinds: new Set(['(']) };
+		const joins = { ...NO_JOINS, joinsNextKinds: new Set(['lparen']) };
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), joins, whitespaceText, undefined, 'rust');
 		expect(plan.kindFlags.find((row) => row.id === 21)?.flags).toBe(1 | 16);
 		expect(plan.kindFlags.find((row) => row.id === 22)?.flags).toBe(1);

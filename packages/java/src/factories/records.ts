@@ -19494,7 +19494,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		203: [[2, false, '_switch_label_arm']],
 		204: [[2, false, '_content']],
 		205: [
-			[2, 0],
+			[2, 0, '_final'],
 			[3, false, '_type'],
 			[4, false, '_name']
 		],
@@ -19581,7 +19581,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		240: [[2, false, '_element_values']],
 		242: [
 			[3, true, '_annotations'],
-			[2, 0],
+			[2, 0, '_reflective'],
 			[4, false, '_name'],
 			[5, false, '_body']
 		],
@@ -19608,7 +19608,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_name']
 		],
 		252: [
-			[2, 0],
+			[2, 0, '_static'],
 			[3, false, '_argument']
 		],
 		253: [[2, false, '_path']],

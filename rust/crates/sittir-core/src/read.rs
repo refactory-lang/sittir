@@ -545,7 +545,8 @@ impl<'s> ReadCtx<'s> {
     }
 
     /// `layout`, holding the rows of the node's unit children and the sides
-    /// of those that have any (`units`).
+    /// of those that have any (`units`), then the sides of its flags'
+    /// keywords (`flags`).
     #[must_use]
     pub fn layout_with_units<T: crate::trivia::FromTriviaText + 'static>(
         &mut self,
@@ -553,10 +554,11 @@ impl<'s> ReadCtx<'s> {
         at: Origin,
         held: bool,
         units: Vec<UnitRead<T>>,
+        flags: impl IntoIterator<Item = crate::layout::UnitSides<T>>,
     ) -> Box<NodeLayout<T>> {
         let mut layout = self.layout(index, at, held);
         layout.unit_rows = units.iter().map(|unit| crate::layout::UnitRow { slot: unit.slot, item: unit.item, row: unit.row }).collect();
-        layout.units = units.into_iter().filter_map(|unit| unit.trivia.map(|trivia| crate::layout::UnitSides { slot: unit.slot.to_owned(), item: unit.item, trivia })).collect();
+        layout.units = units.into_iter().filter_map(|unit| unit.trivia.map(|trivia| crate::layout::UnitSides { slot: unit.slot.to_owned(), item: unit.item, trivia })).chain(flags).collect();
         layout
     }
 
@@ -570,6 +572,15 @@ impl<'s> ReadCtx<'s> {
         if !self.reads_leaf_inline(depth) {
             return None;
         }
+        self.child_sides(index)
+    }
+
+    /// The sides of the child at `index`, leading and trailing, as this
+    /// context seats them: `None` when it seats none or the child has none.
+    /// A flag's keyword, never a coordinate, has its sides read so at any
+    /// depth.
+    #[must_use]
+    pub fn child_sides<T: crate::trivia::FromTriviaText + 'static>(&self, index: NodeIndex) -> Option<NodeTrivia<T>> {
         let leading = self.side(index, TriviaSide::Leading);
         let trailing = self.side(index, TriviaSide::Trailing);
         (leading.is_some() || trailing.is_some()).then_some(NodeTrivia { leading, trailing, inner: None })
@@ -950,20 +961,39 @@ impl Route {
     /// kind's own template writes, or the keyword of a slot `presences`
     /// marks a presence slot, by its number.
     #[must_use]
-    pub fn keeps_as_fixed_token_or_presence(self, presences: &[bool]) -> bool {
+    pub fn keeps_as_fixed_token_or_presence(self, presences: &[Option<Presence>]) -> bool {
         self == Self::Layout || self.is_presence(presences)
     }
 
     /// Whether a child routed here is the keyword of a slot `presences`
     /// marks a presence slot, by its number: a boolean slot, which its
     /// holder's record keeps in a bit, or a count slot, which it keeps in a
-    /// word. Either way the keyword has no cell of its own, so it has no
-    /// site, no side is kept on it, and no query yields it. A bitflag slot
-    /// is not a presence slot.
+    /// word. Either way the keyword has no cell of its own, and no query
+    /// yields it. A flag's keyword holds its flag's sides, kept by the
+    /// flag's site (`Presence::Flag`); a count slot's keeps none. A bitflag
+    /// slot is not a presence slot.
     #[must_use]
-    pub fn is_presence(self, presences: &[bool]) -> bool {
-        matches!(self, Self::Slot { slot, scalar: _ } if presences.get(slot.index()).copied().unwrap_or(false))
+    pub fn is_presence(self, presences: &[Option<Presence>]) -> bool {
+        self.presence(presences).is_some()
     }
+
+    /// How the presence slot whose keyword a child routed here is is kept,
+    /// by `presences`; none for any other child.
+    #[must_use]
+    pub fn presence(self, presences: &[Option<Presence>]) -> Option<Presence> {
+        match self {
+            Self::Slot { slot, scalar: _ } => presences.get(slot.index()).copied().flatten(),
+            _ => None,
+        }
+    }
+}
+
+/// How a presence slot is kept: a flag, the bit `bit` of its holder's
+/// record word `word`, or a count, in a word of its own.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Presence {
+    Flag { word: u32, bit: u8 },
+    Count,
 }
 
 /// Why a read failed. Each names the node's kind and its index.
@@ -1136,14 +1166,14 @@ pub enum Router {
 /// A node's children as its read routes them: each child (`survey`), the
 /// route it takes (`Route`), and, by each slot's number, its wire key,
 /// whether it is an elided list (`ReadSlot::ELIDED`) and whether it is a
-/// presence slot (`Route::is_presence`), whose keyword has no cell.
+/// presence slot and how it is kept (`Presence`), whose keyword has no cell.
 #[derive(Debug, Clone)]
 pub struct Routed {
     pub children: Vec<Kid>,
     pub routes: Vec<Route>,
     pub keys: &'static [&'static str],
     pub elided: &'static [bool],
-    pub presences: &'static [bool],
+    pub presences: &'static [Option<Presence>],
 }
 
 impl HeapBytes for Routed {
@@ -1163,11 +1193,12 @@ impl Routed {
         self.route(child).is_some_and(|route| route.keeps_as_fixed_token_or_presence(self.presences))
     }
 
-    /// Whether the child at `child` is the keyword of a presence slot
-    /// (`Route::is_presence`); false for a node that is no child of it.
+    /// How the presence slot whose keyword the child at `child` is is kept
+    /// (`Route::presence`); none for any other child and for a node that is
+    /// no child of it.
     #[must_use]
-    pub fn is_presence(&self, child: NodeIndex) -> bool {
-        self.route(child).is_some_and(|route| route.is_presence(self.presences))
+    pub fn presence(&self, child: NodeIndex) -> Option<Presence> {
+        self.route(child).and_then(|route| route.presence(self.presences))
     }
 
     fn route(&self, child: NodeIndex) -> Option<Route> {
@@ -1244,7 +1275,8 @@ pub fn unit_items(routes: &[Route], elided: &[bool]) -> Vec<Option<ItemIndex>> {
 
 /// The sides of each unit child `routed` names, a child its slot stores as a
 /// bare kind, by its slot's key and its item there (`unit_items`), as `ctx`
-/// seats them (`ReadCtx::unit_sides`): only those that have any.
+/// seats them (`ReadCtx::unit_sides`): only those that have any. Then the
+/// sides of its set flags' keywords (`flags_of`).
 #[must_use]
 pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx: &ReadCtx<'_>) -> Vec<crate::layout::UnitSides<T>> {
     unit_items(&routed.routes, routed.elided)
@@ -1255,6 +1287,51 @@ pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx
             let item = ctx.names.and_then(|names| names.name(routed.children[at].index)).and_then(crate::types::NodeId::site).map_or(item, |[_, item]| ItemIndex(item));
             let trivia = ctx.unit_sides(routed.children[at].index, Depth::ONE)?;
             Some(crate::layout::UnitSides { slot: routed.keys[slot.index()].to_owned(), item, trivia })
+        })
+        .chain(flags_of(&routed.routes, &routed.children, routed.keys, routed.presences, ctx))
+        .collect()
+}
+
+/// Holds in `units` the unit child at `row`, at its item `item` of the slot
+/// keyed `key`, when its slot stores it as a bare kind (`item` is some), with
+/// its sides read at `depth` as `ctx` seats them (`ReadCtx::unit_sides`).
+pub fn push_unit<T: crate::trivia::FromTriviaText + 'static>(
+    units: &mut Vec<UnitRead<T>>,
+    item: Option<ItemIndex>,
+    key: &'static str,
+    row: NodeIndex,
+    depth: Depth,
+    ctx: &ReadCtx<'_>,
+) {
+    if let Some(item) = item {
+        units.push(UnitRead { slot: key, item, row, trivia: ctx.unit_sides(row, depth) });
+    }
+}
+
+/// The sides of each set flag's keyword among `children`, by its slot's key
+/// in `keys` and at the slot's item 0, as `ctx` seats them
+/// (`ReadCtx::child_sides`): only those that have any, and none unless
+/// `routes` hold an extra, the only place an entry of a flag's sides comes
+/// from. A record lists its flags and its rowless units before the trivia
+/// between its cells, so the extra need not be listed beside the flag it
+/// sits beside.
+#[must_use]
+pub fn flags_of<T: crate::trivia::FromTriviaText + 'static>(
+    routes: &[Route],
+    children: &[Kid],
+    keys: &[&'static str],
+    presences: &[Option<Presence>],
+    ctx: &ReadCtx<'_>,
+) -> Vec<crate::layout::UnitSides<T>> {
+    if !routes.iter().any(|route| matches!(route, Route::Trivia)) {
+        return Vec::new();
+    }
+    routes
+        .iter()
+        .zip(children)
+        .filter_map(|(&route, child)| {
+            let (Route::Slot { slot, .. }, Some(Presence::Flag { .. })) = (route, route.presence(presences)) else { return None };
+            Some(crate::layout::UnitSides { slot: keys[slot.index()].to_owned(), item: ItemIndex(0), trivia: ctx.child_sides(child.index)? })
         })
         .collect()
 }

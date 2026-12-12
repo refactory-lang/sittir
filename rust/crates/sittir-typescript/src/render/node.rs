@@ -49969,7 +49969,7 @@ fn render_using_declaration<N: UsingDeclarationFields + ?Sized>(node: &N, w: &mu
     let terminator = View::new(node.terminator(), "{}");
     w.edge(::sittir_core::types::KindId(208), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_USING_DECLARATION_ASYNC_AFTER);
     }
     w.site_at(options::SITE_USING_DECLARATION_DISPOSABLE_BEFORE);
@@ -50100,7 +50100,7 @@ fn render_for_in_statement<N: ForInStatementFields + ?Sized>(node: &N, w: &mut d
     w.site_at(options::SITE_FOR_IN_STATEMENT_FOR_KEYWORD_AFTER);
     if async_.is_present() {
         w.site_at(options::SITE_FOR_IN_STATEMENT_ASYNC_BEFORE);
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FOR_IN_STATEMENT_ASYNC_AFTER);
     }
     w.site_at(options::SITE_FOR_IN_STATEMENT_LPAREN_BEFORE);
@@ -50586,7 +50586,7 @@ fn render_function_expression<N: FunctionExpressionFields + ?Sized>(node: &N, w:
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(247), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FUNCTION_EXPRESSION_ASYNC_AFTER);
     }
     w.site_at(options::SITE_FUNCTION_EXPRESSION_FUNCTION_KEYWORD_BEFORE);
@@ -50611,7 +50611,7 @@ fn render_function_declaration<N: FunctionDeclarationFields + ?Sized>(node: &N, 
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(248), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FUNCTION_DECLARATION_ASYNC_AFTER);
     }
     w.site_at(options::SITE_FUNCTION_DECLARATION_FUNCTION_KEYWORD_BEFORE);
@@ -50636,7 +50636,7 @@ fn render_generator_function<N: GeneratorFunctionFields + ?Sized>(node: &N, w: &
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(249), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_GENERATOR_FUNCTION_ASYNC_AFTER);
     }
     w.site_at(options::SITE_GENERATOR_FUNCTION_FUNCTION_KEYWORD_BEFORE);
@@ -50664,7 +50664,7 @@ fn render_generator_function_declaration<N: GeneratorFunctionDeclarationFields +
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(250), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_GENERATOR_FUNCTION_DECLARATION_ASYNC_AFTER);
     }
     w.site_at(options::SITE_GENERATOR_FUNCTION_DECLARATION_FUNCTION_KEYWORD_BEFORE);
@@ -50689,7 +50689,7 @@ fn render_arrow_function<N: ArrowFunctionFields + ?Sized>(node: &N, w: &mut dyn 
     let content = node.content();
     w.edge(::sittir_core::types::KindId(251), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_ARROW_FUNCTION_ASYNC_AFTER);
     }
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
@@ -50754,7 +50754,7 @@ fn render_subscript_expression<N: SubscriptExpressionFields + ?Sized>(node: &N, 
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     if optional_chain.is_present() {
         w.site_at(options::SITE_SUBSCRIPT_EXPRESSION_QMARK_DOT_BEFORE);
-        optional_chain.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_optional_chain", ::sittir_core::types::ItemIndex(0), w, |w| optional_chain.render(w))?;
         w.site_at(options::SITE_SUBSCRIPT_EXPRESSION_QMARK_DOT_AFTER);
     }
     w.site_at(options::SITE_SUBSCRIPT_EXPRESSION_LBRACK_BEFORE);
@@ -51154,7 +51154,7 @@ fn render_function_signature<N: FunctionSignatureFields + ?Sized>(node: &N, w: &
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(302), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FUNCTION_SIGNATURE_ASYNC_AFTER);
     }
     w.site_at(options::SITE_FUNCTION_SIGNATURE_FUNCTION_KEYWORD_BEFORE);
@@ -51443,7 +51443,7 @@ fn render_enum_declaration<N: EnumDeclarationFields + ?Sized>(node: &N, w: &mut 
     let name = node.name();
     w.edge(::sittir_core::types::KindId(321), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if const_.is_present() {
-        const_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_const", ::sittir_core::types::ItemIndex(0), w, |w| const_.render(w))?;
         w.site_at(options::SITE_ENUM_DECLARATION_CONST_AFTER);
     }
     w.site_at(options::SITE_ENUM_DECLARATION_ENUM_KEYWORD_BEFORE);
@@ -51532,12 +51532,12 @@ fn render_required_parameter<N: RequiredParameterFields + ?Sized>(node: &N, w: &
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
     if override_.is_present() {
         w.site_at(options::SITE_REQUIRED_PARAMETER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_REQUIRED_PARAMETER_OVERRIDE_AFTER);
     }
     if readonly.is_present() {
         w.site_at(options::SITE_REQUIRED_PARAMETER_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_REQUIRED_PARAMETER_READONLY_AFTER);
     }
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
@@ -51580,12 +51580,12 @@ fn render_optional_parameter<N: OptionalParameterFields + ?Sized>(node: &N, w: &
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
     if override_.is_present() {
         w.site_at(options::SITE_OPTIONAL_PARAMETER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_OPTIONAL_PARAMETER_OVERRIDE_AFTER);
     }
     if readonly.is_present() {
         w.site_at(options::SITE_OPTIONAL_PARAMETER_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_OPTIONAL_PARAMETER_READONLY_AFTER);
     }
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
@@ -51746,7 +51746,7 @@ fn render_constructor_type<N: ConstructorTypeFields + ?Sized>(node: &N, w: &mut 
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(344), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if abstract_.is_present() {
-        abstract_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_abstract", ::sittir_core::types::ItemIndex(0), w, |w| abstract_.render(w))?;
         w.site_at(options::SITE_CONSTRUCTOR_TYPE_ABSTRACT_AFTER);
     }
     w.site_at(options::SITE_CONSTRUCTOR_TYPE_NEW_KEYWORD_BEFORE);
@@ -51902,7 +51902,7 @@ fn render_type_query_subscript_expression<N: TypeQuerySubscriptExpressionFields 
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     if optional_chain.is_present() {
         w.site_at(options::SITE_TYPE_QUERY_SUBSCRIPT_EXPRESSION_QMARK_DOT_BEFORE);
-        optional_chain.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_optional_chain", ::sittir_core::types::ItemIndex(0), w, |w| optional_chain.render(w))?;
         w.site_at(options::SITE_TYPE_QUERY_SUBSCRIPT_EXPRESSION_QMARK_DOT_AFTER);
     }
     w.site_at(options::SITE_TYPE_QUERY_SUBSCRIPT_EXPRESSION_LBRACK_BEFORE);
@@ -52091,24 +52091,24 @@ fn render_property_signature<N: PropertySignatureFields + ?Sized>(node: &N, w: &
     }
     if static_.is_present() {
         w.site_at(options::SITE_PROPERTY_SIGNATURE_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_PROPERTY_SIGNATURE_STATIC_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_PROPERTY_SIGNATURE_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_PROPERTY_SIGNATURE_OVERRIDE_AFTER);
     }
     if readonly.is_present() {
         w.site_at(options::SITE_PROPERTY_SIGNATURE_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_PROPERTY_SIGNATURE_READONLY_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     if optional.is_present() {
         w.site_at(options::SITE_PROPERTY_SIGNATURE_OPTIONAL_BEFORE);
         if optional.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-        optional.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_optional", ::sittir_core::types::ItemIndex(0), w, |w| optional.render(w))?;
         w.site_at(options::SITE_PROPERTY_SIGNATURE_OPTIONAL_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
@@ -52135,7 +52135,7 @@ fn render_type_parameter<N: TypeParameterFields + ?Sized>(node: &N, w: &mut dyn 
     let name = node.name();
     w.edge(::sittir_core::types::KindId(372), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if const_.is_present() {
-        const_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_const", ::sittir_core::types::ItemIndex(0), w, |w| const_.render(w))?;
         w.site_at(options::SITE_TYPE_PARAMETER_CONST_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
@@ -52178,7 +52178,7 @@ fn render_construct_signature<N: ConstructSignatureFields + ?Sized>(node: &N, w:
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(375), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if abstract_.is_present() {
-        abstract_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_abstract", ::sittir_core::types::ItemIndex(0), w, |w| abstract_.render(w))?;
         w.site_at(options::SITE_CONSTRUCT_SIGNATURE_ABSTRACT_AFTER);
     }
     w.site_at(options::SITE_CONSTRUCT_SIGNATURE_NEW_KEYWORD_BEFORE);
@@ -52781,7 +52781,7 @@ fn render_index_signature_colon<N: IndexSignatureColonFields + ?Sized>(node: &N,
     }
     if readonly.is_present() {
         w.site_at(options::SITE_INDEX_SIGNATURE_COLON_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_INDEX_SIGNATURE_COLON_READONLY_AFTER);
     }
     w.site_at(options::SITE_INDEX_SIGNATURE_COLON_LBRACK_BEFORE);
@@ -52813,7 +52813,7 @@ fn render_index_signature_mapped_type_clause<N: IndexSignatureMappedTypeClauseFi
     }
     if readonly.is_present() {
         w.site_at(options::SITE_INDEX_SIGNATURE_MAPPED_TYPE_CLAUSE_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_INDEX_SIGNATURE_MAPPED_TYPE_CLAUSE_READONLY_AFTER);
     }
     w.site_at(options::SITE_INDEX_SIGNATURE_MAPPED_TYPE_CLAUSE_LBRACK_BEFORE);
@@ -53093,7 +53093,7 @@ fn render_export_statement_default_from<N: ExportStatementDefaultFromFields + ?S
     w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_EXPORT_KEYWORD_AFTER);
     if type_only.is_present() {
         w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_BEFORE);
-        type_only.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_only", ::sittir_core::types::ItemIndex(0), w, |w| type_only.render(w))?;
         w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_TYPE_ONLY_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
@@ -53253,7 +53253,7 @@ fn render_for_declaration_using_kind<N: ForDeclarationUsingKindFields + ?Sized>(
     let terminator = View::new(node.terminator(), "{}");
     w.edge(::sittir_core::types::KindId(447), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FOR_DECLARATION_USING_KIND_ASYNC_AFTER);
     }
     w.site_at(options::SITE_FOR_DECLARATION_USING_KIND_DISPOSABLE_BEFORE);
@@ -53329,7 +53329,7 @@ fn render_for_initializer_using_kind<N: ForInitializerUsingKindFields + ?Sized>(
     };
     w.edge(::sittir_core::types::KindId(450), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FOR_INITIALIZER_USING_KIND_ASYNC_AFTER);
     }
     w.site_at(options::SITE_FOR_INITIALIZER_USING_KIND_DISPOSABLE_BEFORE);
@@ -53381,12 +53381,12 @@ fn render_setter_parameter<N: SetterParameterFields + ?Sized>(node: &N, w: &mut 
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
     if override_.is_present() {
         w.site_at(options::SITE_SETTER_PARAMETER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_SETTER_PARAMETER_OVERRIDE_AFTER);
     }
     if readonly.is_present() {
         w.site_at(options::SITE_SETTER_PARAMETER_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_SETTER_PARAMETER_READONLY_AFTER);
     }
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
@@ -53416,34 +53416,34 @@ fn render_method_definition_plain<N: MethodDefinitionPlainFields + ?Sized>(node:
     }
     if static_.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_STATIC_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_OVERRIDE_AFTER);
     }
     if readonly.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_READONLY_AFTER);
     }
     if async_.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_ASYNC_BEFORE);
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_ASYNC_AFTER);
     }
     if generator.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_GENERATOR_BEFORE);
-        generator.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_generator", ::sittir_core::types::ItemIndex(0), w, |w| generator.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_GENERATOR_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     if optional.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_OPTIONAL_BEFORE);
         if optional.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-        optional.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_optional", ::sittir_core::types::ItemIndex(0), w, |w| optional.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_OPTIONAL_AFTER);
     }
     if type_parameters.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
@@ -53469,12 +53469,12 @@ fn render_method_definition_getter<N: MethodDefinitionGetterFields + ?Sized>(nod
     }
     if static_.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_GETTER_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_GETTER_STATIC_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_GETTER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_GETTER_OVERRIDE_AFTER);
     }
     w.site_at(options::SITE_METHOD_DEFINITION_GETTER_ACCESSOR_KIND_BEFORE);
@@ -53502,12 +53502,12 @@ fn render_method_definition_setter<N: MethodDefinitionSetterFields + ?Sized>(nod
     }
     if static_.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_SETTER_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_SETTER_STATIC_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_METHOD_DEFINITION_SETTER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_SETTER_OVERRIDE_AFTER);
     }
     w.site_at(options::SITE_METHOD_DEFINITION_SETTER_ACCESSOR_KIND_BEFORE);
@@ -53539,34 +53539,34 @@ fn render_method_signature_plain<N: MethodSignaturePlainFields + ?Sized>(node: &
     }
     if static_.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_STATIC_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_OVERRIDE_AFTER);
     }
     if readonly.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_READONLY_AFTER);
     }
     if async_.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_ASYNC_BEFORE);
-        async_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_ASYNC_AFTER);
     }
     if generator.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_GENERATOR_BEFORE);
-        generator.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_generator", ::sittir_core::types::ItemIndex(0), w, |w| generator.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_GENERATOR_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     if optional.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_OPTIONAL_BEFORE);
         if optional.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-        optional.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_optional", ::sittir_core::types::ItemIndex(0), w, |w| optional.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_OPTIONAL_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::sittir_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
@@ -53589,12 +53589,12 @@ fn render_method_signature_getter<N: MethodSignatureGetterFields + ?Sized>(node:
     }
     if static_.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_GETTER_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_GETTER_STATIC_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_GETTER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_GETTER_OVERRIDE_AFTER);
     }
     w.site_at(options::SITE_METHOD_SIGNATURE_GETTER_ACCESSOR_KIND_BEFORE);
@@ -53620,12 +53620,12 @@ fn render_method_signature_setter<N: MethodSignatureSetterFields + ?Sized>(node:
     }
     if static_.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_SETTER_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_SETTER_STATIC_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_METHOD_SIGNATURE_SETTER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_SETTER_OVERRIDE_AFTER);
     }
     w.site_at(options::SITE_METHOD_SIGNATURE_SETTER_ACCESSOR_KIND_BEFORE);
@@ -53656,19 +53656,19 @@ fn render_abstract_method_signature_plain<N: AbstractMethodSignaturePlainFields 
     w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_PLAIN_ABSTRACT_KEYWORD_AFTER);
     if override_.is_present() {
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_PLAIN_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_PLAIN_OVERRIDE_AFTER);
     }
     if generator.is_present() {
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_PLAIN_GENERATOR_BEFORE);
-        generator.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_generator", ::sittir_core::types::ItemIndex(0), w, |w| generator.render(w))?;
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_PLAIN_GENERATOR_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     if optional.is_present() {
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_PLAIN_OPTIONAL_BEFORE);
         if optional.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-        optional.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_optional", ::sittir_core::types::ItemIndex(0), w, |w| optional.render(w))?;
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_PLAIN_OPTIONAL_AFTER);
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::sittir_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
@@ -53693,7 +53693,7 @@ fn render_abstract_method_signature_getter<N: AbstractMethodSignatureGetterField
     w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_GETTER_ABSTRACT_KEYWORD_AFTER);
     if override_.is_present() {
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_GETTER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_GETTER_OVERRIDE_AFTER);
     }
     w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_GETTER_ACCESSOR_KIND_BEFORE);
@@ -53721,7 +53721,7 @@ fn render_abstract_method_signature_setter<N: AbstractMethodSignatureSetterField
     w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_SETTER_ABSTRACT_KEYWORD_AFTER);
     if override_.is_present() {
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_SETTER_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_SETTER_OVERRIDE_AFTER);
     }
     w.site_at(options::SITE_ABSTRACT_METHOD_SIGNATURE_SETTER_ACCESSOR_KIND_BEFORE);
@@ -53761,7 +53761,7 @@ fn render_public_field_definition_plain<N: PublicFieldDefinitionPlainFields + ?S
     decorator.render(w)?;
     if declare.is_present() {
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_DECLARE_BEFORE);
-        declare.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_declare", ::sittir_core::types::ItemIndex(0), w, |w| declare.render(w))?;
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_DECLARE_AFTER);
     }
     if accessibility_modifier.is_present() {
@@ -53769,10 +53769,24 @@ fn render_public_field_definition_plain<N: PublicFieldDefinitionPlainFields + ?S
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_ACCESSIBILITY_MODIFIER_AFTER);
     }
-    static_.render(w)?;
-    abstract_.render(w)?;
-    override_.render(w)?;
-    readonly.render(w)?;
+    if static_.is_present() {
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
+        w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_STATIC_AFTER);
+    }
+    if abstract_.is_present() {
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_abstract", ::sittir_core::types::ItemIndex(0), w, |w| abstract_.render(w))?;
+        w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_ABSTRACT_AFTER);
+    }
+    if override_.is_present() {
+        w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_OVERRIDE_BEFORE);
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
+        w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_OVERRIDE_AFTER);
+    }
+    if readonly.is_present() {
+        w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_READONLY_BEFORE);
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
+        w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_READONLY_AFTER);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     if optionality.is_present() {
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_PLAIN_OPTIONALITY_BEFORE);
@@ -53821,17 +53835,17 @@ fn render_public_field_definition_accessor<N: PublicFieldDefinitionAccessorField
     }
     if static_.is_present() {
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_ACCESSOR_STATIC_BEFORE);
-        static_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_static", ::sittir_core::types::ItemIndex(0), w, |w| static_.render(w))?;
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_ACCESSOR_STATIC_AFTER);
     }
     if abstract_.is_present() {
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_ACCESSOR_ABSTRACT_BEFORE);
-        abstract_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_abstract", ::sittir_core::types::ItemIndex(0), w, |w| abstract_.render(w))?;
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_ACCESSOR_ABSTRACT_AFTER);
     }
     if override_.is_present() {
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_ACCESSOR_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_ACCESSOR_OVERRIDE_AFTER);
     }
     w.site_at(options::SITE_PUBLIC_FIELD_DEFINITION_ACCESSOR_ACCESSOR_BEFORE);
@@ -53905,12 +53919,12 @@ fn render_receiver_parameter_declaration<N: ReceiverParameterDeclarationFields +
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
     if override_.is_present() {
         w.site_at(options::SITE_RECEIVER_PARAMETER_DECLARATION_OVERRIDE_BEFORE);
-        override_.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_override", ::sittir_core::types::ItemIndex(0), w, |w| override_.render(w))?;
         w.site_at(options::SITE_RECEIVER_PARAMETER_DECLARATION_OVERRIDE_AFTER);
     }
     if readonly.is_present() {
         w.site_at(options::SITE_RECEIVER_PARAMETER_DECLARATION_READONLY_BEFORE);
-        readonly.render(w)?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::sittir_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_RECEIVER_PARAMETER_DECLARATION_READONLY_AFTER);
     }
     w.site_at(options::SITE_RECEIVER_PARAMETER_DECLARATION_NAME_BEFORE);

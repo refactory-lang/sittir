@@ -25,9 +25,9 @@
 // is an accessor of a kind that returned a leaf, and only a leaf, over the
 // trees `classify` was given; the split never calls one before its timed
 // acquire, and finds a tree's leaf slots through the records' other accessors.
-// Parsed leaves are also each asked for a query facet ($query), which resolves
-// the leaf by its coordinate, as a query's where step does for every item it
-// visits. Each kind's loops are
+// Parsed leaves are also each asked for a query facet (engine.query), which
+// resolves the leaf by its coordinate, as a query's where step does for every
+// item it visits. Each kind's loops are
 // compiled on their own (`kindLoops`), so a loop's call sites see that kind's
 // leaves alone; each kind's source ends in its name, as V8 compiles an
 // identical `new Function` source once and its functions share one feedback
@@ -49,7 +49,7 @@ const LOOPS = `return {
   build(builders, texts) { const leaves = new Array(texts.length); for (let i = 0; i < texts.length; i++) leaves[i] = builders[i](texts[i]); return leaves; },
   first(leaves) { let length = 0; for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; },
   again(leaves, passes) { let length = 0; for (let pass = 0; pass < passes; pass++) for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; },
-  query(leaves) { let facets = 0; for (let i = 0; i < leaves.length; i++) if (leaves[i].$query() !== undefined) facets++; return facets; }
+  query(engine, leaves) { let facets = 0; for (let i = 0; i < leaves.length; i++) if (engine.query(leaves[i]) !== undefined) facets++; return facets; }
 };`;
 export const kindLoops = (kind) => new Function(`${LOOPS}\n// ${kind}`)();
 
@@ -250,7 +250,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     if (again !== REREADS * length) throw new Error('built text: a leaf read again gave other text');
     if (!coordinates) return { values, leaves, row: { acquireMs, firstMs, againMs, count: leaves.length, length } };
     start = performance.now();
-    const facets = loop.query(leaves);
+    const facets = loop.query(engine, leaves);
     const queryMs = performance.now() - start;
     if (facets !== leaves.length) throw new Error('built text: a leaf a read gave answered no query facet');
     return { values, leaves, row: { acquireMs, firstMs, againMs, queryMs, count: leaves.length, length } };

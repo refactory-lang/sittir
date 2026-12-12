@@ -28,6 +28,7 @@ import {
 	unresolvedEnumTexts
 } from './node-map.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
+import { isRepeatedMultiplicity } from '../../types/rule.ts';
 
 export function classifyValueStorage(value: NodeOrTerminal, nodeMap: NodeMap): ValueStorage | undefined {
 	if (isTerminalValue(value)) {
@@ -89,7 +90,7 @@ export function keywordPresenceKind(field: AssembledNonterminal, nodeMap: NodeMa
 
 	const literals: string[] = [];
 	for (const v of field.values) {
-		if (v.multiplicity !== 'array' && v.multiplicity !== 'nonEmptyArray') return null;
+		if (!isRepeatedMultiplicity(v.multiplicity)) return null;
 		const lit = resolveEntryLiteral(v, nodeMap);
 		if (lit === undefined) return null;
 		literals.push(lit);

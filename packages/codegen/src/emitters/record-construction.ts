@@ -265,7 +265,7 @@ export class BuiltViewTable {
 
 function placeRow(place: RecordPlace, storageKey: string): string {
 	if ('count' in place) return `[${place.word}]`;
-	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.run}, ${asciiJson(storageKey)}]`;
+	return 'bit' in place ? `[${place.word}, ${place.bit}, ${asciiJson(storageKey)}]` : `[${place.word}, ${place.run}, ${asciiJson(storageKey)}]`;
 }
 
 function viewKindId(node: ViewKind): number {

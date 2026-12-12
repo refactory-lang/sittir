@@ -25,7 +25,7 @@
 ## PRs and status
 
 - **Tasks 1 to 4** merged from `perf/dedup-phase3` on 2026-12-08 as cc66efb49, and **the parity records (Tasks 7 and 10)** from master the same day as cdacd30ab, by sittir-implement. The parity records are recorded through the reader APIs, so every later task runs against them.
-- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11, 12, 15, 17 and 18, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase). Task 15 joined on 2026-12-11: the user picked "Fold it in" over its own PR after this one, so the final gate, Codex's review and the paired session run once for both, the paired session taking Task 15's threshold rows. Task 17 joined the same day, the user taking care of its render gap in this PR rather than the next, its rows in the same paired session. Task 18, the same list's build gap, joined on 2026-12-12, the user picking "This PR".
+- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11, 12, 15, 17 and 18, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase). Task 15 joined on 2026-12-11: the user picked "Fold it in" over its own PR after this one, so the final gate, Codex's review and the paired session run once for both, the paired session taking Task 15's threshold rows. Task 17 joined the same day, the user taking care of its render gap in this PR rather than the next, its rows in the same paired session. Task 18, the same list's build gap, joined on 2026-12-12, the user picking "This PR"; it lands what this PR can, and Task 19 continues it in the next PR.
 - **The gates run once, on the PR's final head:** the full suite, validate history, the ARM64 paired runs, the census and Codex's review. Until then each task's commits stay green on the task's targeted tests, CI's cargo tests (navigation parity included) and the commit hooks (the user, 2026-12-09, replacing a gate per task). Each task's Status line names its branch, its head and what is left; the PR updates it as it pushes.
 - **Two renames ride the PR** (the user, 2026-12-09): the handle field `$entry` becomes `$textRef`, and `Arena.placeEntry` becomes `placeTextRef`, since each holds a TextRef now.
 - **Task 15 lands ahead of the transforms plan's list tasks** (the user, 2026-12-10: "dedupe plan rather").
@@ -324,4 +324,22 @@ Building Task 17's list in arena storage takes about 7× object storage's time, 
   - Object storage's whole build is 1.34 ms, about 1 ms of it that shared coercion.
 
   The round trip changes nothing the copy keeps: a read's comment is its own record, and either way that record is held once more. The fix copies a side's row cells, as the native copy does (`LeafSides::Copied`), and holds them once more in `view`. The read and its list of replaced ranges are read once per leaf. No work is added on the success path.
-- [ ] **Step 3: Fix.** Arena's build is at most 1× object storage's within the A/A floor at every N, on the PR's paired session. The commits stay green on the row's targeted checks; the PR's final gate takes the rest.
+- [ ] **Step 3: Fix what this PR can.** Placing a leaf copies its side rows' cells rather than decoding and encoding them, which adds no work on the success path. That takes the build from 7.8× object storage's time on master to about 4.5× at 6,400 items, measured on a loaded machine; the PR's paired session gives the clean figures. The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the gain, continue next"), the second fill of a list's items among it, since removing that fill adds work to every build. The commits stay green on the row's targeted checks; the PR's final gate takes the rest.
+
+### Task 19: The commented list's build, continued
+
+**Status:** not started; the next PR from master after the deduplication PR merges (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
+
+After Task 18, arena's build of Task 17's list is still about 4.5× object storage's at 6,400 items, on a loaded machine. A profile of 120 such builds (882 ms with the coercion both storages share) names what is left:
+
+- the list's own item fill, 152 ms, which the user's ruling of 2026-10-29 requires when the list node is created ("Lists keep index access through own elements written when the list node is created, with length in the literal");
+- a second fill of the same items, 154 ms. The owner's view (`array_expression`'s, for one) starts with an empty child cache (`$cache: undefined`), so it reads its list slot through a new view of the list. That view fills every item again before the owner copies them;
+- `leafTextRef`, 194 ms;
+- the site writes, `#writeSites` and `#holdSites`, 129 ms.
+
+- [ ] **Step 1: A design note before any code,** each option with its measured success-path cost and the ratio it reaches. The user picks.
+  - The second fill goes if the builder seeds its parent's child cache with the handle it was given. That adds a property write per child slot holding a built handle, on every build, through every grammar's wrap module. A built child read through its parent becomes the handle the builder was given (`outer.elements() === inner`, `built.body() === bodyPassedIn`), as object storage answers today (not checked): a public behavior change, so an API row. A parent then keeps its built children's handles alive through its cache (not checked).
+  - Items filled lazily remove both fills, and reverse the 2026-10-29 ruling.
+  - A cheaper per-leaf text reference.
+  - Fewer site writes.
+- [ ] **Step 2 onward** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.

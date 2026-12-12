@@ -126,12 +126,11 @@ pub trait PrepareRecord<T>: Sized {
     fn snapshot_edge(prep: &RecordPrep<'_, T>, at: CellAt) -> Option<SnapshotEdge>;
     /// `KindOf::kind_in`.
     fn kind_in(prep: &RecordPrep<'_, T>, at: CellAt, kinds: &[KindId]) -> bool;
-    /// The storage key of the slot whose cell a record of `kind` holds at
-    /// `word`, `None` for any other word or kind.
-    fn slot_key(kind: KindId, word: u32) -> Option<&'static str>;
-    /// The word a record of `kind` holds the cell of the slot `key` at,
-    /// `None` for any other slot or kind. The inverse of `slot_key`.
-    fn slot_word(kind: KindId, key: &str) -> Option<u32>;
+    /// The storage key of the slot a record of `kind` holds the site
+    /// `word`, `item` of, and its item there: a slot's site is its word and
+    /// item; a flag's is its word and bit, at its one item 0. `None` for any
+    /// other site or kind.
+    fn slot_key(kind: KindId, word: u32, item: u32) -> Option<(&'static str, u32)>;
 }
 
 impl<T, N: PrepareRecord<T>> PrepareRecord<T> for Box<N> {
@@ -159,12 +158,8 @@ impl<T, N: PrepareRecord<T>> PrepareRecord<T> for Box<N> {
         N::kind_in(prep, at, kinds)
     }
 
-    fn slot_key(kind: KindId, word: u32) -> Option<&'static str> {
-        N::slot_key(kind, word)
-    }
-
-    fn slot_word(kind: KindId, key: &str) -> Option<u32> {
-        N::slot_word(kind, key)
+    fn slot_key(kind: KindId, word: u32, item: u32) -> Option<(&'static str, u32)> {
+        N::slot_key(kind, word, item)
     }
 }
 
@@ -195,11 +190,7 @@ impl<T> PrepareRecord<T> for crate::verbatim::VerbatimNode {
         false
     }
 
-    fn slot_key(_: KindId, _: u32) -> Option<&'static str> {
-        None
-    }
-
-    fn slot_word(_: KindId, _: &str) -> Option<u32> {
+    fn slot_key(_: KindId, _: u32, _: u32) -> Option<(&'static str, u32)> {
         None
     }
 }
@@ -268,20 +259,20 @@ fn stored_edges<T>(prep: &RecordPrep<'_, T>, at: CellAt) -> Edges {
 /// `RecordPrep` its every operation takes.
 pub struct RecordAt<'r, T> {
     key: RecordKey,
-    /// Each slot's wire key, by its stamped word.
-    keys: fn(u32) -> Option<&'static str>,
+    /// Each slot's wire key and item, by its site (`PrepareRecord::slot_key`).
+    keys: fn(u32, u32) -> Option<(&'static str, u32)>,
     overlay: Marker<'r, T>,
 }
 
 impl<'r, T> RecordAt<'r, T> {
     /// The record `at` names, of a kind `claims` claims; `keys` gives each
-    /// slot's wire key by its stamped word.
+    /// slot's wire key and item by its site (`PrepareRecord::slot_key`).
     ///
     /// # Errors
     ///
     /// `CoordinateError::Record` for a cell of another kind or a record no
     /// writer writes.
-    pub fn of(prep: &RecordPrep<'r, T>, at: CellAt, claims: fn(KindId) -> bool, keys: fn(u32) -> Option<&'static str>) -> Result<Self, RenderError> {
+    pub fn of(prep: &RecordPrep<'r, T>, at: CellAt, claims: fn(KindId) -> bool, keys: fn(u32, u32) -> Option<(&'static str, u32)>) -> Result<Self, RenderError> {
         Ok(Self { key: RecordKey::of(prep, at, claims)?, keys, overlay: PhantomData })
     }
 
@@ -345,7 +336,7 @@ fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> R
 /// layout is its envelope's.
 pub struct LayoutAt<'r, T> {
     key: RecordKey,
-    keys: fn(u32) -> Option<&'static str>,
+    keys: fn(u32, u32) -> Option<(&'static str, u32)>,
     overlay: Marker<'r, T>,
 }
 
@@ -377,12 +368,14 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         let own = if let Some(at) = self.at(prep)? {
             prep.sources.slot_layouts(at)
         } else {
-            let key_of = |word: u32| (self.keys)(word).ok_or(malformed("slot word", word));
             let side = self.key.side(prep)?;
             side.slots
                 .iter()
                 .filter(|slot| slot.before.is_some() || slot.after.is_some() || slot.separator.is_some())
-                .map(|slot| Ok(SlotLayout { slot: key_of(slot.word)?.to_owned(), before: slot.before, after: slot.after, separator: slot.separator }))
+                .map(|slot| {
+                    let (key, _) = (self.keys)(slot.word, 0).ok_or(malformed("slot word", slot.word))?;
+                    Ok(SlotLayout { slot: key.to_owned(), before: slot.before, after: slot.after, separator: slot.separator })
+                })
                 .collect::<Result<_, ArenaError>>()?
         };
         Ok(slots_or_source(own, self.rebuilt_from(prep)?.as_ref().map(NodeIdOrOwnedCoordinate::at), prep.sources))
@@ -397,10 +390,15 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         }
         let side = self.key.side(prep)?;
         let units = |id: crate::types::NodeId| -> Result<Vec<UnitSides<T>>, ArenaError> {
-            let key_of = |word: u32| (self.keys)(word).ok_or(malformed("slot word", word));
             let holder = Address(id.address());
             let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.replaced(side.read)?, prep.built)? } else { prep.store.units(holder, prep.built)? };
-            units.into_iter().map(|(word, item, trivia)| Ok(UnitSides { slot: key_of(word)?.to_owned(), item, trivia })).collect()
+            units
+                .into_iter()
+                .map(|(word, item, trivia)| {
+                    let (key, item) = (self.keys)(word, item.0).ok_or(malformed("slot word", word))?;
+                    Ok(UnitSides { slot: key.to_owned(), item: crate::types::ItemIndex(item), trivia })
+                })
+                .collect()
         };
         let (mut trivia, units) = match (self.at(prep)?, self.key.place) {
             (Some(at), PrepPlace::Stored(Place::Node(id))) if id.site().is_none() => (source_sides(prep, at), units(id)?),

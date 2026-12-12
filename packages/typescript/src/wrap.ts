@@ -29289,8 +29289,6 @@ function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
@@ -29311,6 +29309,26 @@ function wrapInteriorLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: releaseNothing
+	};
+	return node;
+}
+
+function wrapError(data: _UntypedNode, _tree: TreeHandle): object {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$text: objectText,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
@@ -29320,6 +29338,7 @@ function wrapInteriorLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 		[INPUT]: data,
 		[Symbol.dispose]: releaseNothing
 	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -29628,7 +29647,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.HtmlComment]: (d, t) => wrapInteriorLeaf(d, t),
 	[TSKindId.JsxText]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.TemplateChars]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.Error]: (d, t) => wrapLeaf(d, t)
+	[TSKindId.Error]: (d, t) => wrapError(d, t)
 };
 
 const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => object> = {

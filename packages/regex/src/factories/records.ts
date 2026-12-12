@@ -3279,10 +3279,10 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_pattern']
 		],
 		58: [
-			[2, 0],
-			[2, 1],
+			[2, 0, '_negation'],
+			[2, 1, '_leading'],
 			[3, true, '_class_atoms'],
-			[2, 2]
+			[2, 2, '_trailing']
 		],
 		59: [[2, false, '_posix_class_name']],
 		61: [
@@ -3296,12 +3296,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_pattern']
 		],
 		64: [[2, false, '_pattern']],
-		67: [[2, 0]],
-		68: [[2, 0]],
-		69: [[2, 0]],
+		67: [[2, 0, '_lazy']],
+		68: [[2, 0, '_lazy']],
+		69: [[2, 0, '_lazy']],
 		70: [
 			[3, false, '_content'],
-			[2, 0]
+			[2, 0, '_lazy']
 		],
 		71: [[2, false, '_group_name']],
 		72: [[2, false, '_group_name']],
