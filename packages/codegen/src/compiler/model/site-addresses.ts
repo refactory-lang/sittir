@@ -9,7 +9,7 @@ import {
 import { findEntryForKindName, type KindEntryLike } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
 import { displayNameOf } from './display-name.ts';
-import { writtenWordOf } from './node-map.ts';
+import { AbstractAssembledCompound, AssembledSupertype, storageNodeOf, writtenWordOf, type AssembledNonterminal } from './node-map.ts';
 import type { AddressLabel, PathDeclaration } from '../../dsl/wire/options-block.ts';
 import type { SupertypeMembers } from './supertype-members.ts';
 import type { SeamOrigin } from '../../types/rule.ts';
@@ -113,9 +113,25 @@ function anonTokenText(kindEntries: readonly KindEntryLike[], token: string): st
 export function matchAddress<T extends SiteAddressInput>(
 	address: readonly PreferenceSegment[],
 	sites: readonly AddressedSite<T>[],
-	membersOf: SupertypeMembers
+	membersOf: SupertypeMembers,
+	optionSlot?: OptionSlot
 ): AddressedSite<T>[] {
-	return matchAddressWith(address, sites, membersOf).map((hit) => hit.site);
+	return matchAddressWith(address, sites, membersOf, optionSlot).map((hit) => hit.site);
+}
+
+export type OptionSlot = (kind: string, field: string) => boolean;
+
+export function optionTargetOf(nodeMap: NodeMap, site: { readonly kind: string; readonly slot: string }): AssembledSupertype | AssembledNonterminal | undefined {
+	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
+	if (nodeStorage instanceof AssembledSupertype) return nodeStorage;
+	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.name === site.slot) : undefined;
+}
+
+export function optionSlotsOf(nodeMap: NodeMap): OptionSlot {
+	return (kind, slot) => {
+		const target = optionTargetOf(nodeMap, { kind, slot });
+		return target !== undefined && !(target instanceof AssembledSupertype) && target.registeredOption !== undefined;
+	};
 }
 
 export interface AddressHit<T extends SiteAddressInput> {
@@ -127,7 +143,8 @@ export interface AddressHit<T extends SiteAddressInput> {
 export function matchAddressWith<T extends SiteAddressInput>(
 	address: readonly PreferenceSegment[],
 	sites: readonly AddressedSite<T>[],
-	membersOf: SupertypeMembers
+	membersOf: SupertypeMembers,
+	optionSlot?: OptionSlot
 ): AddressHit<T>[] {
 	const out: AddressHit<T>[] = [];
 	const cascades = isWildcardHead(address);
@@ -139,7 +156,10 @@ export function matchAddressWith<T extends SiteAddressInput>(
 			if (token >= 0) out.push({ site, cascade: true, token });
 		}
 	}
-	return out;
+	if (process.env.DBG12 && JSON.stringify(address).includes('"end"')) console.error('MATCH', address.map((s) => ('name' in s ? s.name : s.kind)).join('/'), out.length, out.map(({ site }) => `${site.kind}:${site.path.map((s) => ('name' in s ? s.name : 'text' in s ? s.text : s.kind)).join('/')}${site.spacing === undefined ? '' : '(sp)'}`).join(' ; '));
+	const field = address.at(-1);
+	if (optionSlot === undefined || field?.kind !== 'fieldName') return out;
+	return out.filter(({ site }) => site.path.length === address.length || !optionSlot(site.kind, field.name));
 }
 
 function isWildcardHead(address: readonly PreferenceSegment[]): boolean {
@@ -193,7 +213,8 @@ export function resolveLabels(
 	labels: readonly AddressLabel[],
 	sites: readonly AddressedSite[],
 	membersOf: SupertypeMembers,
-	requireHit: boolean = true
+	requireHit: boolean = true,
+	optionSlot?: OptionSlot
 ): Map<number, { readonly arm: string; readonly origin: PreferenceOrigin; readonly address: string }> {
 	const indexOf = new Map(sites.map((site, i) => [site, i]));
 	const armOfLabel = new Map(declarations.map((declaration) => [declaration.path, declaration.arm]));
@@ -202,7 +223,7 @@ export function resolveLabels(
 	const hitsOf = (address: string): { hits: Set<number>; cascaded: Map<number, number> } => {
 		const hits = new Set<number>();
 		const cascaded = new Map<number, number>();
-		for (const { site, cascade, token } of matchAddressWith(addressSegments(address), sites, membersOf)) {
+		for (const { site, cascade, token } of matchAddressWith(addressSegments(address), sites, membersOf, optionSlot)) {
 			const index = indexOf.get(site)!;
 			hits.add(index);
 			if (cascade) cascaded.set(index, token!);

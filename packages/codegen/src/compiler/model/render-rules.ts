@@ -13,7 +13,7 @@ import { resolveFieldStorageInfo } from './field-storage.ts';
 
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import { lineTerminatedKinds, triviaKinds } from './trivia.ts';
-import { addressSites, resolveLabels, type PreferenceOrigin } from './site-addresses.ts';
+import { addressSites, optionSlotsOf, resolveLabels, type PreferenceOrigin } from './site-addresses.ts';
 import type { PreferenceSegment } from '../../dsl/primitives/preference-path.ts';
 import { readOptionsBlock, type OptionsConfig } from '../../dsl/wire/options-block.ts';
 import { defaultWhitespaceKindOf, lineBreakingKinds, rootEdgeKinds, whitespaceKindsOf, layoutKindsOf, layoutSymbolsOf } from './layout-kinds.ts';
@@ -653,10 +653,8 @@ function literalSlotOf(rule: RenderRule, kind: string, config: RenderRulesConfig
 	if (!texts.some((text) => text.trim() !== '')) return undefined;
 	const punctuated = texts.some((text) => text.trim() !== '' && !matchesWordShape(text, config.nodeMap.wordMatcher));
 	if (!punctuated && isOptionalRule(rule)) return undefined;
-	if (slotWrittenAt(rule, { owned: config.nodeMap.slotByRuleId.get(kind) })?.registeredOption === 'choice') {
-		const spellings = new Set(texts.filter((text) => text.trim() !== ''));
-		return spellings.size === 1 ? tokenNameOfText([...spellings][0]!, config.kindEntries) : undefined;
-	}
+	const spellings = new Set(texts.filter((text) => text.trim() !== ''));
+	if (spellings.size === 1 && slotWrittenAt(rule, { owned: config.nodeMap.slotByRuleId.get(kind) })?.registeredOption === 'choice') return tokenNameOfText([...spellings][0]!, config.kindEntries);
 	const [field] = fields;
 	return field;
 }
@@ -1171,7 +1169,7 @@ export function declaredOptionArms(
 	if (declarations.length === 0) return undefined;
 	const addressed = addressSites(sites, config.kindEntries, config.nodeMap);
 	const arms = new Map<string, DeclaredArm>();
-	for (const [index, { arm, origin }] of resolveLabels(declarations, labels, addressed, supertypeMembersByDisplayName(config.nodeMap), false)) {
+	for (const [index, { arm, origin }] of resolveLabels(declarations, labels, addressed, supertypeMembersByDisplayName(config.nodeMap), false, optionSlotsOf(config.nodeMap))) {
 		const site = addressed[index]!;
 		arms.set(declaredKey(site.kind, site.address), { arm, origin });
 	}

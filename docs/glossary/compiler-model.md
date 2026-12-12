@@ -3408,11 +3408,13 @@ Such a member joins a seam like a punctuation literal, named by the slot
 instead of the token. A fielded string that renders as plain text is a
 token, not a slot, and keeps its token seam.
 
-A slot registered as a choice (`registeredOption === 'choice'`) is named by its
-one literal's token kind, not by its field: the arms it chooses between write
-the token's own `<token>_before` sites, so the member joins the token seam and
-the field name stays free of any collision with a token's. A registered slot
-that holds more than one literal spelling is not a literal slot.
+A slot registered as a choice (`registeredOption === 'choice'`) with one literal
+spelling is named by that literal's token kind, not by its field: the arms it
+chooses between write the token's own `<token>_before` sites, so the member
+joins the token seam and the field name stays free of any collision with a
+token's. A registered slot of several spellings is named by its field, as an
+unregistered one is, so its spacing sites are `x:/before` and `x:/after`; the
+bare field address names the option (`matchAddress`).
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::armSeamName`
 
@@ -3868,6 +3870,8 @@ supertype matches every site whose segment names one of its members, through
 the members' sites the way the flat `Members` fan-out did; a site path itself
 always names the concrete kind.
 
+An address that ends at a field names, on a kind whose field is a slot registered as an option (`optionSlot`, from `optionSlotsOf`), that option alone: the spacing sites beneath the field are reached only through `x:/before` and `x:/after`, so no one declaration names both an option and its own spacing sites. A caller that passes no predicate, such as a test over hand-built sites, matches by prefix alone.
+
 `matchAddressWith` is the form that says how each hit was reached: through
 the site's own path, or through one of its `cascadePaths` (the hit then names
 the token index). Only an address whose
@@ -4125,6 +4129,18 @@ rule across every comma-separated list in a grammar, and every list has a
 different kind and slot, so the token is the only thing they share. With the
 token in the path, `_/_/separator/","/before` is that rule and a longer path
 under one kind is an exception to it, ranked by the ordinary subset test.
+
+### `packages/codegen/src/compiler/model/site-addresses.ts::optionTargetOf`
+
+The model object a choice site's registration stamps, found through the kind's storage node: the supertype itself for a variant choice, otherwise the compound's slot the site names. `registerOptions` stamps it (`registerSlot`), and `optionSlotsOf` reads the stamp back.
+
+### `packages/codegen/src/compiler/model/site-addresses.ts::OptionSlot`
+
+Whether a kind's field is a slot registered as an option. `matchAddress` takes it so that a bare field address on such a slot names the option alone.
+
+### `packages/codegen/src/compiler/model/site-addresses.ts::optionSlotsOf`
+
+The `OptionSlot` a node map answers: a field whose slot carries `registeredOption`, the stamp `registerOptions` writes (`optionTargetOf`). A supertype's variant choice is not a field and never answers true. Every production resolution passes it: `resolveSitePreferences`, the render rules' `declaredOptionArms` and the options emitter's `deriveAddressTables`. Each of these sees a different set of sites, and the stamp is the one fact all of them read, so a bare field address names the same thing in each.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::SiteCandidate`
 
@@ -5023,6 +5039,8 @@ Everything after assemble reads this stamp: the grammar diagnostics, the render 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`
 
 The code of the emit-time refusal of an `options:` declaration or label whose address names both a choice candidate and a spacing site. The candidate's registration was resolved at compile time without the spacing sites (`registerOptions`); the emitter's resolution ranks declarations by how many sites each names, spacing sites included, so a declaration that names both could rank differently in the two and leave the registration and the emitter's choice site with different arms. One record per such declaration, all in one halt, owned by the candidate's kind; the fix is two declarations, one naming only the option and one the spacing site.
+
+A bare field address never reaches the spacing sites of a slot registered as an option (`matchAddress`), so the refusal is met only where the spacing site belongs to another slot, such as another kind's field under a wildcard.
 
 A declaration whose arm is a candidate's arm and that names a spacing site is usually refused earlier, by the render rules (`option-arm-invalid`), since a candidate's arm is never a layout. It reaches this refusal only when more specific declarations take every spacing site it names.
 

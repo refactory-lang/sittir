@@ -22,7 +22,7 @@ import {
 } from './node-map.ts';
 import { spacingSitesOf, type EdgeArm, type RenderRules, type SeatedChild } from './render-rules.ts';
 import { readOptionsBlock, type OptionsConfig } from '../../dsl/wire/options-block.ts';
-import { addressSegments, addressSites, matchAddress, resolveLabels } from './site-addresses.ts';
+import { addressSegments, addressSites, matchAddress, optionSlotsOf, optionTargetOf, resolveLabels } from './site-addresses.ts';
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import type { PreferenceSegment } from '../../dsl/primitives/preference-path.ts';
 import type { SpacingAddress } from '../../types/spacing.ts';
@@ -163,12 +163,6 @@ function listOf(nodeMap: NodeMap, site: Pick<SiteCandidate, 'kind'>): AssembledL
 	return nodeStorage instanceof AssembledList ? nodeStorage : undefined;
 }
 
-function optionTargetOf(nodeMap: NodeMap, site: Pick<SiteCandidate, 'kind' | 'slot'>): AssembledSupertype | AssembledNonterminal | undefined {
-	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
-	if (nodeStorage instanceof AssembledSupertype) return nodeStorage;
-	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.name === site.slot) : undefined;
-}
-
 function ownsLayout(node: AssembledNode | undefined): boolean {
 	return node === undefined || layoutNodeOf(node) === node;
 }
@@ -268,6 +262,7 @@ function withDeclaredArms(
 		config.nodeMap
 	);
 	const membersOf = supertypeMembersByDisplayName(config.nodeMap);
+	const optionSlot = optionSlotsOf(config.nodeMap);
 
 	const armOfLabel = new Map(declarations.map((declaration) => [declaration.path, declaration.arm]));
 	const mixed: EmitShapeFailure[] = [];
@@ -275,7 +270,7 @@ function withDeclaredArms(
 		...declarations.map((declaration) => ({ address: declaration.path, arm: declaration.arm })),
 		...labels.map((label) => ({ address: label.address, arm: armOfLabel.get(label.label)! }))
 	]) {
-		const hits = matchAddress(addressSegments(address), addressed, membersOf);
+		const hits = matchAddress(addressSegments(address), addressed, membersOf, optionSlot);
 		if (hits.length > 0 && !hits.some((site) => admitsArm(site, arm))) {
 			throw emitShapeFailure({ code: 'option-site-invalid', message: 
 				`options: '${address}' is '${arm}', which no site it names admits (${[...new Set(hits.flatMap((site) => site.arms.map((a) => a.value)))].join(', ')})`
@@ -290,7 +285,7 @@ function withDeclaredArms(
 	const out = [...sites];
 	const registrations: OptionRegistration[] = [];
 	const addresses = new Map<string, string>();
-	for (const [index, { arm, origin, address: declaredAt }] of resolveLabels(declarations, labels, addressed, membersOf, requireHit)) {
+	for (const [index, { arm, origin, address: declaredAt }] of resolveLabels(declarations, labels, addressed, membersOf, requireHit, optionSlot)) {
 		const site = addressed[index]!;
 		addresses.set(siteIdOf(site), declaredAt);
 		if (!admitsArm(site, arm)) continue;
