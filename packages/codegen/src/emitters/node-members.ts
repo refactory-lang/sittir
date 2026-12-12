@@ -79,6 +79,7 @@ export interface NodeMemberSpec {
 	readonly shapes?: true;
 	readonly root?: boolean;
 	readonly text?: true;
+	readonly leaf?: true;
 }
 
 function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string, slot: AssembledNonterminal, from = 0): string {
@@ -216,7 +217,7 @@ export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 		'    toJSON: refuseJSON,',
 		'    $equals: nodeEquals,',
 		...(spec.trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
-		...(spec.parsed && spec.text !== true
+		...(spec.parsed && spec.leaf !== true
 			? [
 					'    $query: handle && indexOf(data) !== undefined ? objectQuery : undefined,',
 					'    $snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,'

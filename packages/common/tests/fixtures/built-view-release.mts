@@ -5,7 +5,7 @@
 // the statement's call is a node, its function leaf, what the call's `$with`
 // builds, and a side written on the call. Then a parsed name, with a comment of
 // its own, that only a built call names: its structure, whether it is still the
-// parsed node, whether it still snapshots, and the call's render. Then a parsed
+// parsed node, and the call's render. Then a parsed
 // type name only a built call names: its kind and text, and the call's render.
 // A child process, because a collection can only be forced under `--expose-gc`.
 import { arenaRefOf } from '../../src/built-ref.ts';
@@ -81,7 +81,6 @@ console.log(
 			return structureOf(snapshotOf(name));
 		}),
 		parsed: isParsedNode(named.function()),
-		snapshots: typeof (named.function() as { $snapshot?: unknown }).$snapshot === 'function',
 		namedRender: attempt(() => rs.render(named).toString()),
 		typeName: attemptValue(() => {
 			const name = typed.function();

@@ -7,6 +7,14 @@ type Snapshotted = { $snapshot(): unknown };
 
 describe('an ERROR root', () => {
 	for (const nodeStorage of ['object', 'arena'] as const) {
+		it(`${nodeStorage}: answers $query and $snapshot, since ERROR is the parser's error kind and not a leaf`, async () => {
+			using rs = await createEngine(rust, { nodeStorage });
+			const root = rs.parse('{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}');
+			expect(isErrorNode(root)).toBe(true);
+			expect(typeof (root as { $query?: unknown }).$query).toBe('function');
+			expect(typeof (root as { $snapshot?: unknown }).$snapshot).toBe('function');
+		});
+
 		it(`${nodeStorage}: renders as its source, untouched and as a snapshot`, async () => {
 			using rs = await createEngine(rust, { nodeStorage });
 			for (const source of ['{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}']) {

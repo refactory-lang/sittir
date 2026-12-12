@@ -2983,6 +2983,29 @@ function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 	return node;
 }
 
+function wrapError(data: _UntypedNode, _tree: TreeHandle): object {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$text: objectText,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node;
+}
+
 const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => object> = {
 	[TSKindId.Pattern]: (d, t) => wrapPattern(d as unknown as T.Pattern, t),
 	[TSKindId.Alternation]: (d, t) => wrapAlternation(d as unknown as T.Alternation, t),
@@ -3033,7 +3056,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GroupName]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.DecimalDigits]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.UnicodePropertyName]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.Error]: (d, t) => wrapLeaf(d, t)
+	[TSKindId.Error]: (d, t) => wrapError(d, t)
 };
 
 const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => object> = {

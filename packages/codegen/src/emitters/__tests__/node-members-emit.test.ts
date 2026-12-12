@@ -161,15 +161,17 @@ describe('the grammar root saves itself, and a parsed root carries its errors', 
 });
 
 describe('the parsed-only members, $query and $snapshot', () => {
-	const members = (spec: { readonly parsed?: true; readonly text?: true }): string => nodeMemberParts({ members: 'objectNode', accessors: [], trivia: undefined, ...spec }).members.join('\n');
+	const members = (spec: { readonly parsed?: true; readonly text?: true; readonly leaf?: true }): string => nodeMemberParts({ members: 'objectNode', accessors: [], trivia: undefined, ...spec }).members.join('\n');
 
-	it('a parsed node with structure has both', () => {
-		expect(members({ parsed: true })).toMatch(/^ {4}\$query: /m);
-		expect(members({ parsed: true })).toMatch(/^ {4}\$snapshot: /m);
+	it('a parsed node with structure has both, and so does a parsed text node that is no leaf (an ERROR)', () => {
+		for (const spec of [{ parsed: true }, { parsed: true, text: true }] as const) {
+			expect(members(spec)).toMatch(/^ {4}\$query: /m);
+			expect(members(spec)).toMatch(/^ {4}\$snapshot: /m);
+		}
 	});
 
 	it('a parsed leaf has neither, and a built node has neither', () => {
-		expect(members({ parsed: true, text: true })).not.toMatch(/\$query|\$snapshot/);
+		expect(members({ parsed: true, text: true, leaf: true })).not.toMatch(/\$query|\$snapshot/);
 		expect(members({ text: true })).not.toMatch(/\$query|\$snapshot/);
 	});
 });
