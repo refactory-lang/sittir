@@ -226,18 +226,20 @@ Its own PR, gated as a pin bump.
 **Interfaces:**
 - Produces: `PinnedBuild.rust`, which later tasks use for `@sittir/rust`'s pinned engine.
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
   - `bootstrapSteps(sha, dir)` includes `pnpm -C packages/rust run build` and `pnpm -C rust/crates/sittir-rust run build`.
   - `isBootstrapped(dir)` is false for a marker naming only `scm typescript`.
   - In `pinned.test.ts`, the probe loads `pinned.rust`.
-- [ ] **Step 2: Run them.** `pnpm exec vitest run packages/codegen/src/bootstrap`. Expected: FAIL on all three.
-- [ ] **Step 3: Implement the package list and `PinnedBuild.rust`.**
-- [ ] **Step 4: Build and check.**
+- [x] **Step 2: Run them.** `pnpm exec vitest run packages/codegen/src/bootstrap`. Expected: FAIL on all three.
+- [x] **Step 3: Implement the package list and `PinnedBuild.rust`.**
+- [x] **Step 4: Build and check.**
   - `pnpm exec tsx packages/cli/src/cli.ts bootstrap`: it builds the new pin.
   - The bootstrap tests pass.
   - `pnpm exec vitest run packages/codegen/src/bindings` passes. The bindings read to the same facts, patterns and round trip.
   - `SITTIR_REGEN_FORCE=1 pnpm run regen:all` leaves `git status --porcelain -- packages rust` empty.
-- [ ] **Step 5: Commit and PR.** `build(bootstrap): the pin moves to master and holds @sittir/rust`. Removing the old pin's tree under `scratchpad/bootstrap/` is the user's call. Say so in the PR body.
+- [x] **Step 5: Commit and PR.** `build(bootstrap): the pin moves to master and holds @sittir/rust`. Removing the old pin's tree under `scratchpad/bootstrap/` is the user's call. Say so in the PR body.
+
+**Status:** done, in its PR. The pin is 7a088b4923bada884603e9a60a7b281b460d28fc. Its generated surface reads a list slot as its items and renames some kinds and slots, so the pinned vocabulary and facts readers and the portable emitter follow it in this change; a forced regeneration leaves every generated file unchanged.
 
 ### Task 3: Census of pinned gaps
 
