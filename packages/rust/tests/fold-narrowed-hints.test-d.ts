@@ -1,0 +1,23 @@
+/**
+ * Type-level pins for a slot's hints: they take the element type its read
+ * gives, a fold's narrowing included.
+ *
+ * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ */
+
+import rust from '../src/index.ts';
+import { createEngine } from '@sittir/common';
+
+const rs = await createEngine(rust);
+
+export function aUsePathTakesOnlyTheFoldMemberItsReadGives(): void {
+	const list = rs.build.useList(rs.build.identifier('a'));
+	const usePath = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'y' });
+	const typePath = rs.build.qualifiedIdentifier({ qualifier: rs.build.genericType({ type: 'Vec', typeArguments: 'T' }), name: 'y' });
+	rs.build.scopedUseList({ path: usePath, list });
+	rs.build.scopedUseList({ path: 'x', list: [usePath] });
+	// @ts-expect-error a path qualified by a generic type is a type path, which no use path is
+	rs.build.scopedUseList({ path: typePath, list });
+	// @ts-expect-error a use list's item is a use path, which no type path is
+	rs.build.scopedUseList({ path: 'x', list: [typePath] });
+}

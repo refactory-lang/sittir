@@ -3971,7 +3971,7 @@ export interface AugmentedAssignment {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression
 			| ExpressionList
-			| BareTuplePattern
+			| PatternList
 			| Yield;
 	};
 	readonly __slotHints__?: {
@@ -4777,7 +4777,7 @@ export interface Interpolation {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression
 			| ExpressionList
-			| BareTuplePattern
+			| PatternList
 			| Yield;
 		readonly debug?: BaseBooleanKeyword<'='>;
 	};
@@ -5678,7 +5678,7 @@ export interface AssignmentEq {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression
 			| ExpressionList
-			| BareTuplePattern
+			| PatternList
 			| Yield
 			| Assignment;
 	};
@@ -5731,7 +5731,7 @@ export interface AssignmentTyped {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression
 			| ExpressionList
-			| BareTuplePattern
+			| PatternList
 			| Yield;
 	};
 	readonly __wrapperHints__?: {
@@ -6345,7 +6345,7 @@ export interface FormatExpression {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression
 			| ExpressionList
-			| BareTuplePattern
+			| PatternList
 			| Yield;
 		readonly debug?: BaseBooleanKeyword<'='>;
 	};

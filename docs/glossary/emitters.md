@@ -5309,6 +5309,14 @@ A kind with a construction surface narrows `BuildArgs` and `LooseArgs` (typed `r
  */
 ```
 
+### `packages/codegen/src/emitters/types.ts::slotTypeParts`
+
+A slot's type parts, one per distinct component in the order `fieldTypeComponents` walks them, before and after fold narrowing (`narrowedParts`). A node kind is written by `nodeTypeText`, a kind with no node by its type name, registered in `missingKindTypes`, and a literal by `literalPart`. The read and the hints write their slot types from this one walk: `fieldTypeExpr` spells a literal as its text, `mixedEnumStorageTypeExpr` as its kind id, and `fieldInputHintTypeExpr` leaves literals and missing kinds out, since its `KindEnum` takes them. So an input hint names the fold member its read gives (rust's `ScopedUseList` path takes `ScopedIdentifier`, not the whole `QualifiedIdentifier` fold).
+
+### `packages/codegen/src/emitters/types.ts::LiteralComponent`
+
+The literal component of a slot's type, as `fieldTypeComponents` gives it: its text and the kind id it resolves to, if any.
+
 ### `packages/codegen/src/emitters/types.ts::fieldTypeExpr`
 
 ```text

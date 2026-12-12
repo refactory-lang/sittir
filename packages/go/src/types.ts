@@ -2350,13 +2350,23 @@ export interface FieldDeclaration {
 		readonly _tag: 'tag';
 	};
 	readonly __inputHints__?: {
-		readonly field_declaration_arm?: PointerType | Identifier | QualifiedType | GenericType | undefined;
+		readonly field_declaration_arm?:
+			| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+			| Identifier
+			| QualifiedType
+			| GenericType
+			| undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly field_declaration_arm: FieldDeclarationArm;
 	};
 	readonly __looseHints__?: {
-		readonly field_declaration_arm?: readonly (PointerType | Identifier | QualifiedType | GenericType)[];
+		readonly field_declaration_arm?: readonly (
+			| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+			| Identifier
+			| QualifiedType
+			| GenericType
+		)[];
 	};
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;

@@ -3671,7 +3671,7 @@ export interface Attribute {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<NonNullable<T.Attribute.Config>['path']>;
@@ -4659,7 +4659,7 @@ export interface WherePredicate {
 			  >
 			| Lifetime
 			| Identifier
-			| QualifiedIdentifier
+			| ScopedTypeIdentifier
 			| GenericType
 			| ReferenceType
 			| PointerType
@@ -5313,7 +5313,7 @@ export interface UseDeclaration {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier
+			| ScopedIdentifier
 			| UseAsClause
 			| UseList
 			| ScopedUseList
@@ -5356,14 +5356,14 @@ export interface ScopedUseList {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 		readonly list: readonly (
 			| TSKindId.SelfModule
 			| Metavariable
 			| TSKindId.Super
 			| TSKindId.Crate
 			| Identifier
-			| QualifiedIdentifier
+			| ScopedIdentifier
 			| UseAsClause
 			| UseList
 			| ScopedUseList
@@ -5381,7 +5381,7 @@ export interface ScopedUseList {
 					| 'super'
 					| 'crate'
 					| Identifier
-					| QualifiedIdentifier
+					| ScopedIdentifier
 					| UseAsClause
 					| UseList
 					| ScopedUseList
@@ -5444,7 +5444,7 @@ export interface UseList {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| Identifier
-					| QualifiedIdentifier
+					| ScopedIdentifier
 					| UseAsClause
 					| UseList
 					| ScopedUseList
@@ -5463,7 +5463,7 @@ export interface UseList {
 					| 'super'
 					| 'crate'
 					| Identifier
-					| QualifiedIdentifier
+					| ScopedIdentifier
 					| UseAsClause
 					| UseList
 					| ScopedUseList
@@ -5531,7 +5531,7 @@ export interface UseAsClause {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.UseAsClause.Config>['name']>;
@@ -5559,7 +5559,7 @@ export interface UseWildcard {
 			| 'self'
 			| 'super'
 			| 'crate'
-			| readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | QualifiedIdentifier)[];
+			| readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
 	};
 	readonly __slotHints__?: {
 		readonly useWildcardGroup: SlotHint<T.UseWildcardGroup, true>;
@@ -6866,7 +6866,7 @@ export interface CallExpression {
 			| YieldExpression
 			| Literal
 			| Identifier
-			| QualifiedIdentifier
+			| ScopedIdentifier
 			| GenericFunction
 			| AwaitExpression
 			| FieldExpression
@@ -8417,7 +8417,7 @@ export interface UseWildcardGroup {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
@@ -9277,7 +9277,7 @@ export interface VisibilityModifierPubScopeInPath {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
@@ -10364,7 +10364,7 @@ export interface RangePatternUpperBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.RangePatternUpperBounded.Config>['operator']>;
@@ -10419,7 +10419,7 @@ export interface RangePatternBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 		readonly operator: KindEnum<'...' | '..=' | '..', TSKindId.DotDotDot | TSKindId.DotDotEq | TSKindId.DotDot>;
 		readonly end:
 			| KindEnum<
@@ -10434,7 +10434,7 @@ export interface RangePatternBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<NonNullable<T.RangePatternBounded.Config>['start']>;
@@ -10487,7 +10487,7 @@ export interface RangePatternLowerBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier;
+			| ScopedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<
@@ -10779,7 +10779,7 @@ export interface AttributedParameter {
 		readonly attribute_item: AttributeItem;
 	};
 	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | QualifiedIdentifier)[];
+		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItem: SlotHint<NonNullable<T.AttributedParameter.Config>['attributeItem'], true>;
@@ -11230,7 +11230,7 @@ export interface AttributedParameterReceiver {
 		readonly attribute_item: AttributeItem;
 	};
 	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | QualifiedIdentifier)[];
+		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItem: SlotHint<NonNullable<T.AttributedParameterReceiver.Config>['attributeItem'], true>;
@@ -11326,7 +11326,7 @@ export interface QualifiedIdentifier {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| QualifiedIdentifier
+			| ScopedIdentifier
 			| BracketedType
 			| GenericTypeWithTurbofish
 			| GenericType;
