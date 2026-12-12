@@ -14,6 +14,7 @@ import {
 	delimiterMembersFor,
 	isNodeRef,
 	isRequired,
+	isFixedTextLeaf,
 	isTerminalValue,
 	storageKindOfRef,
 	type AssembledNode,
@@ -31,6 +32,7 @@ import { displayNameOf, displayNameOfEntry, displayOfParserName, displayedKinds 
 const UNDECLARED_ARM = '';
 export const BLANK_ARM = 'blank';
 export const OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE = 'option-declaration-candidate-and-spacing-site';
+export const OPTION_ARM_HOLDS_CONTENT = 'option-arm-holds-content';
 
 export function admitsArm(site: { readonly arms: readonly PreferenceArm[] }, arm: string): boolean {
 	return site.arms.some((candidate) => candidate.value === arm);
@@ -97,6 +99,7 @@ interface ResolvedPreferences {
 
 export function registerOptions(config: SitePreferencesConfig): void {
 	const { sites, registrations } = resolveSitePreferences(config, false);
+	for (const { site, mode } of registrations) if (mode === 'choice') refuseArmHoldingContent(config.nodeMap, site);
 	for (const { site, arm, mode } of registrations) registerSlot(config.nodeMap, site, arm, mode);
 	for (const site of sites) {
 		const list = listOf(config.nodeMap, site);
@@ -311,6 +314,25 @@ function candidateAndSpacingSite(address: string, candidate: SiteCandidate, spac
 		proposal: `Write a declaration that names only ${choice}, and another for the spacing site.`,
 		details: { address, option: choice, spacingSite: spacing.address }
 	};
+}
+
+function refuseArmHoldingContent(nodeMap: NodeMap, site: SiteCandidate): void {
+	const target = optionTargetOf(nodeMap, site);
+	if (target === undefined || target instanceof AssembledSupertype) return;
+	const at = target.values.findIndex((value) => {
+		const node = isNodeRef(value) ? nodeMap.nodes.get(storageKindOfRef(value.node)) : undefined;
+		return node !== undefined && !isFixedTextLeaf(node);
+	});
+	if (at < 0) return;
+	const option = `${displayNameOf(site.kind, nodeMap)}.${site.slot}`;
+	const arm = site.arms[at]?.value;
+	throw emitShapeFailure({
+		code: OPTION_ARM_HOLDS_CONTENT,
+		ownerKind: site.kind,
+		message: `options: ${option} chooses ${arm}, which holds content; an option chooses among spellings, and no default can be written for a node that holds content`,
+		proposal: `Declare no option on ${option}; its arms are forms of their own.`,
+		details: { option, arm }
+	});
 }
 
 function registerSlot(nodeMap: NodeMap, site: SiteCandidate, arm: string, mode: 'spelling' | 'choice'): void {

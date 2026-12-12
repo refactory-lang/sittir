@@ -12,6 +12,8 @@ import { resolveRenderRules, whitespaceTextOf } from '../render-rules.ts';
 import { NO_JOINS } from '../join-seams/index.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
 import { stampStaticSpacing } from '../../../emitters/templates.ts';
+import { buildUnsurfacedNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
+import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts';
 
 const rule = { type: 'SEQ', members: [] } as unknown as RenderRule;
 
@@ -135,5 +137,30 @@ describe('collectSitePreferences — a registered slot of several spellings', ()
 			['sign_after', 'spacing', 'tight'],
 			['sign', 'choice', 'blank']
 		]);
+	});
+});
+
+describe('registerOptions — a choice whose arm holds content', () => {
+	const RULES = {
+		program: { type: REPEAT, content: { type: SYMBOL, name: 'member' } },
+		member: {
+			type: SEQ,
+			members: [
+				{ type: FIELD, name: 'name', content: { type: SYMBOL, name: 'identifier' } },
+				{ type: FIELD, name: 'type', content: { type: CHOICE, members: [{ type: SYMBOL, name: 'colon_type' }, { type: SYMBOL, name: 'optional_type' }] } },
+				{ type: STRING, value: ';' }
+			]
+		},
+		colon_type: { type: SEQ, members: [{ type: STRING, value: ':' }, { type: FIELD, name: 'type', content: { type: SYMBOL, name: 'identifier' } }] },
+		optional_type: { type: SEQ, members: [{ type: STRING, value: '?:' }, { type: FIELD, name: 'type', content: { type: SYMBOL, name: 'identifier' } }] },
+		identifier: { type: PATTERN, value: '[a-z]+' }
+	} as never;
+	const register = (arm: string) => {
+		const { nodeMap, generatedIdTables } = buildUnsurfacedNodeMap(RULES);
+		registerOptions({ nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables), options: { member: { 'type:': preference(arm) } } as never });
+	};
+
+	it('is refused, naming the slot and the arm that holds content', () => {
+		expect(() => register('colon_type')).toThrow(/option-arm-holds-content: options: member\.type chooses colon_type, which holds content/);
 	});
 });
