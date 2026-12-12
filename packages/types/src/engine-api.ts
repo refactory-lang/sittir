@@ -390,8 +390,18 @@ export type BuilderMode = Exclude<ApiSurface, 'portable'>;
 /** The builder namespace an engine of mode `M` builds with; a portable engine has none. */
 export type BuildSurface<API extends LanguageAPI, M extends ApiSurface> = M extends BuilderMode ? API['build'][M] : never;
 
-/** The facet `engine.query` returns: the node's own `$query` result, or a leaf's empty facet. */
-export type FacetOf<N> = N extends { readonly $query: () => infer F } ? F : QueryFacet<N, {}>;
+type QueriedFacet<N> = N extends { readonly $query: () => infer F } ? F : never;
+
+/**
+ * The facet `engine.query` returns: the node's own `$query` result, or a leaf's empty facet. Over a union of node types, the
+ * facets of its members; when the union holds a leaf and a node with structure, one facet with only `$children` and
+ * `$descendants`, the views every member with structure shares, since a leaf has no slot and adds no node to either view.
+ */
+export type FacetOf<N> = [Exclude<N, { readonly $query: () => unknown }>] extends [never]
+	? QueriedFacet<N>
+	: [QueriedFacet<N>] extends [never]
+		? QueryFacet<N, {}>
+		: { readonly [K in '$children' | '$descendants']: QueriedFacet<N>[K & keyof QueriedFacet<N>] };
 
 type ExactEmptyForm<Entries, N> = Entries extends { readonly node: infer Node; readonly empty: infer Empty }
 	? IsExactly<N, Node> extends true
