@@ -29,9 +29,5 @@ export namespace Statement {
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 			readonly value?: Slot<G, K, 'value', V.Identifier.Any<G>>;
 		}
-		export interface Typeof<G extends GrammarMap, K extends Under<'statement.import.typeof'> = 'statement.import.typeof'> extends SubKindOf<V.Statement.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-		}
 	}
 }

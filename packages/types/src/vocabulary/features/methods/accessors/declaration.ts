@@ -24,7 +24,7 @@ export namespace Declaration {
 				readonly $path: K;
 				readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
 				// p only
-				readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G> | string>[];
+				readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithPattern<G> | string>[];
 				readonly returnType?: Slot<
 					G,
 					K,

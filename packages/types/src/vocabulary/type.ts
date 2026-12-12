@@ -12,7 +12,6 @@ export interface TypeSynonyms {
 	readonly float64: 'double';
 	readonly int16: 'short';
 	readonly int8: 'byte';
-	readonly nullable: 'maybe';
 	readonly receiver: 'self' | 'this';
 	readonly reference: 'borrow';
 	readonly rest: 'splat' | 'unpack';

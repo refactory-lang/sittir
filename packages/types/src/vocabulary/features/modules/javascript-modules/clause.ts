@@ -5,7 +5,7 @@ export namespace Clause {
 	export interface Export<G extends GrammarMap, K extends Under<'clause.export'> = 'clause.export'> extends SubKindOf<V.Clause<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly specifiers?: Slot<G, K, 'specifiers', V.Clause.Export.Specifier.Any<G>>[];
+		readonly specifiers?: Slot<G, K, 'specifiers', V.Clause.Export.Specifier<G>>[];
 	}
 	export namespace Export {
 		export interface Namespace<G extends GrammarMap, K extends Under<'clause.export.namespace'> = 'clause.export.namespace'> extends SubKindOf<V.Clause.Export<G, K>> {
@@ -18,12 +18,6 @@ export namespace Clause {
 			readonly $path: K;
 			readonly alias?: Slot<G, K, 'alias', V.Identifier.Any<G> | V.Literal.String<G>>;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G>>;
-		}
-		export namespace Specifier {
-			export interface Typeof<G extends GrammarMap, K extends Under<'clause.export.specifier.typeof'> = 'clause.export.specifier.typeof'> extends SubKindOf<V.Clause.Export.Specifier<G, K>> {
-				// claimed by t
-				readonly $path: K;
-			}
 		}
 	}
 	export namespace Import {
@@ -46,7 +40,7 @@ export namespace Clause {
 				K,
 				'specifiers',
 				| V.Clause.Import.Namespace<G>
-				| V.Clause.Import.Specifier.Any<G>
+				| V.Clause.Import.Specifier<G>
 			>[];
 			readonly default?: Slot<G, K, 'default', V.Identifier.Any<G>>;
 		}
@@ -60,12 +54,6 @@ export namespace Clause {
 			readonly $path: K;
 			readonly alias?: Slot<G, K, 'alias', V.Identifier.Any<G> | string>;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G> | string>;
-		}
-		export namespace Specifier {
-			export interface Typeof<G extends GrammarMap, K extends Under<'clause.import.specifier.typeof'> = 'clause.import.specifier.typeof'> extends SubKindOf<V.Clause.Import.Specifier<G, K>> {
-				// claimed by t
-				readonly $path: K;
-			}
 		}
 	}
 }

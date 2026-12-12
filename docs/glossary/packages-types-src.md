@@ -786,10 +786,6 @@ The synonym that stands for the canonical `int16` in this vocabulary: 'short'.
 
 The synonym that stands for the canonical `int8` in this vocabulary: 'byte'.
 
-### `packages/types/src/vocabulary/type.ts::TypeSynonyms::nullable`
-
-The synonym that stands for the canonical `nullable` in this vocabulary: 'maybe'.
-
 ### `packages/types/src/vocabulary/type.ts::TypeSynonyms::reference`
 
 The synonym that stands for the canonical `reference` in this vocabulary: 'borrow'.
@@ -2208,14 +2204,6 @@ The alias `type.macro`, of `expression.call.macro`: a macro call stands as a typ
 
 The alias associated-types adds beneath `declaration.member`: an associated type in a trait or impl body.
 
-### `packages/types/src/vocabulary/features/type-annotations/nullable-types/non-null-assertions/pattern.ts::Pattern`
-
-The non-null-assertions pattern of the vocabulary.
-
-### `packages/types/src/vocabulary/features/type-annotations/nullable-types/non-null-assertions/pattern.ts::Pattern::NonNull`
-
-The alias `pattern.non_null`, of `expression.cast.non_null`: typescript's `a! = 1` assigns through one.
-
 ### `packages/types/src/vocabulary/features/type-annotations/python-type-forms/type.ts::Type::AnyWithExpression`
 
 The union a python annotation takes: a type, or, where the map composes python type forms, an expression, since a python annotation is an expression. Elsewhere the expression arm is `Missing`, so the other languages' annotations stay types. A type parameter's bounds and a generic's type arguments take it too.
@@ -2403,14 +2391,6 @@ The alias `pattern.identifier`, of `identifier`: a binding or assignment target 
 ### `packages/types/src/vocabulary/pattern.ts::Pattern::Literal`
 
 The alias `pattern.literal`, of `literal`: rust's patterns and python's case patterns hold a literal, and a target slot narrows it.
-
-### `packages/types/src/vocabulary/pattern.ts::Pattern::Member`
-
-The alias `pattern.member`, of `expression.member`: typescript's and python's assignment targets hold one, and rust's map narrows it.
-
-### `packages/types/src/vocabulary/pattern.ts::Pattern::Subscript`
-
-The alias `pattern.subscript`, of `expression.subscript`: typescript's and python's assignment targets hold one, and rust's map narrows it.
 
 ### `packages/types/src/vocabulary/pattern.ts::Pattern::AnyWithExpression`
 
@@ -3099,3 +3079,11 @@ The declarations disposable declarations add flags to: `Declaration.Variable`, w
 ### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/declaration.ts::Declaration::Variable`
 
 The variable declaration's flags under disposable declarations. `disposable` marks a `using` binding and is set on every one; `async` marks `await using`, which is disposable too (tsc's `AwaitUsing = Const | Using`). Each flag sits on the token that says it, so `using x` reads `[disposable]` and `await using x` reads `[disposable, async]`, in a statement, a `for…of` head and a counted loop's initializer alike.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type`
+
+The generic-signatures type namespace: the type kinds the generic-signatures feature adds slots to.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type::Function`
+
+A function type's `typeParameters`: the type parameters and lifetimes a generic function type declares. The slot sits in generic-signatures rather than parametric-polymorphism, so a grammar that composes parametric polymorphism without generic signatures, as python does, holds no such slot.
