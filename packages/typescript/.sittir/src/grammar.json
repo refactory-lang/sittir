@@ -9066,9 +9066,9 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_declaration_without_ambient",
+              "name": "_declaration_after_declare",
               "annotations": {
-                "variant": "declaration_without_ambient",
+                "variant": "declaration_after_declare",
                 "variantOf": "ambient_declaration",
                 "definedBy": "enrich"
               }
@@ -17925,7 +17925,7 @@
         }
       ]
     },
-    "_declaration_without_ambient": {
+    "_declaration_after_declare": {
       "type": "CHOICE",
       "members": [
         {
@@ -17972,15 +17972,6 @@
               "name": "variable_declaration",
               "annotations": {
                 "variant": "variable",
-                "variantOf": "declaration",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "using_declaration",
-              "annotations": {
-                "variant": "using",
                 "variantOf": "declaration",
                 "definedBy": "enrich"
               }
@@ -22629,7 +22620,7 @@
     "_case_clause_statement",
     "_case_clause_declaration",
     "_declaration_without_using",
-    "_declaration_without_ambient",
+    "_declaration_after_declare",
     "_declaration_after_default",
     "_single_statement",
     "_if_consequence",

@@ -8097,9 +8097,8 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	309: {
 		content: {
 			abstract: { types: [310], kinds: [] },
-			async: { types: [], kinds: [205, 245, 247, 299] },
+			async: { types: [], kinds: [245, 247, 299] },
 			const: { types: [], kinds: [318] },
-			disposable: { types: [205], kinds: [] },
 			generator: { types: [247], kinds: [] }
 		}
 	},
@@ -8751,7 +8750,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly types: 'abstract' };
 	}
 	interface AmbientDeclaration {
-		readonly __slotFlags__?: { readonly content: 'abstract' | 'async' | 'const' | 'disposable' | 'generator' };
+		readonly __slotFlags__?: { readonly content: 'abstract' | 'async' | 'const' | 'generator' };
 	}
 	interface EnumAssignment {
 		readonly __slotFlags__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };

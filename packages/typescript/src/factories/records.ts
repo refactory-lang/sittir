@@ -11447,11 +11447,17 @@ function withImplementsClause(node: object, setter: string, args: readonly unkno
 
 export function buildAmbientDeclaration<
 	V extends Admit<
-		Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+		| T.AmbientDeclarationGlobal
+		| T.AmbientDeclarationModule
 	>
 >(value: V & RefuseUndeclared<V>): T.AmbientDeclaration.Bound;
 export function buildAmbientDeclaration(
-	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<
+		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+		| T.AmbientDeclarationGlobal
+		| T.AmbientDeclarationModule
+	>
 ): T.AmbientDeclaration.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -11468,7 +11474,11 @@ export function buildAmbientDeclaration(
 
 function buildAmbientDeclaration$patch(
 	source: object,
-	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<
+		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+		| T.AmbientDeclarationGlobal
+		| T.AmbientDeclarationModule
+	>
 ): T.AmbientDeclaration.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -11490,7 +11500,9 @@ function withAmbientDeclaration(node: object, setter: string, args: readonly unk
 				args,
 				(
 					value: Admit<
-						Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+						| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+						| T.AmbientDeclarationGlobal
+						| T.AmbientDeclarationModule
 					>
 				) => rebuilt(node, handle, () => buildAmbientDeclaration$patch(node, value))
 			);

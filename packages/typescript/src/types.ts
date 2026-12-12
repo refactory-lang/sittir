@@ -5822,17 +5822,22 @@ export interface ImplementsClause {
 
 export interface AmbientDeclaration {
 	readonly $type: TSKindId.AmbientDeclaration;
-	readonly _content: Exclude<Declaration, AmbientDeclaration> | AmbientDeclarationGlobal | AmbientDeclarationModule;
+	readonly _content:
+		| Exclude<Declaration, AmbientDeclaration | UsingDeclaration>
+		| AmbientDeclarationGlobal
+		| AmbientDeclarationModule;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
-			Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+			| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+			| T.AmbientDeclarationGlobal
+			| T.AmbientDeclarationModule
 		>;
 	};
 	readonly content: () =>
-		| Exclude<Declaration, AmbientDeclaration>
+		| Exclude<Declaration, AmbientDeclaration | UsingDeclaration>
 		| AmbientDeclarationGlobal
 		| AmbientDeclarationModule;
 }
@@ -22031,7 +22036,11 @@ export namespace AmbientDeclaration {
 	export type Loose = LooseFor<TSKindId.AmbientDeclaration>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AmbientDeclaration>;
 	export type BuildArgs = [
-		value: Admit<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+		value: Admit<
+			| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+			| T.AmbientDeclarationGlobal
+			| T.AmbientDeclarationModule
+		>
 	];
 	export type LooseArgs = [value: T.AmbientDeclaration.Loose];
 	export type Kind = TSKindId.AmbientDeclaration;

@@ -1912,9 +1912,6 @@ type clause_case_switch$226_statements$Item =
 	| BuildInput<TypeScriptMap, 'declaration.type.type_alias'>
 	| TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>
 	| TypeScriptMap['nodes']['declaration.type.type_alias']
-	| BuildInput<TypeScriptMap, 'declaration.variable'>
-	| TailInput<TypeScriptMap, 'declaration.variable', 'variable'>
-	| TypeScriptMap['nodes']['declaration.variable']
 	| BuildInput<TypeScriptMap, 'declaration.variable.constant'>
 	| TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>
 	| TypeScriptMap['nodes']['declaration.variable.constant']
@@ -2311,7 +2308,7 @@ const clause_case_switch$226_statements = (value: clause_case_switch$226_stateme
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [205, 314, 395, 396])) return b.ambientDeclaration(value);
+		if (seated(value, [314, 395, 396])) return b.ambientDeclaration(value);
 		return unseated('clause.case.switch.statements', value);
 	}
 	switch (value.$path) {
@@ -2365,12 +2362,6 @@ const clause_case_switch$226_statements = (value: clause_case_switch$226_stateme
 			if ((value.$flags ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$321(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
-		}
-		case 'variable':
-		case 'declaration.variable': {
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
@@ -2848,9 +2839,6 @@ type clause_case_switch$227_statements$Item =
 	| BuildInput<TypeScriptMap, 'declaration.type.type_alias'>
 	| TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>
 	| TypeScriptMap['nodes']['declaration.type.type_alias']
-	| BuildInput<TypeScriptMap, 'declaration.variable'>
-	| TailInput<TypeScriptMap, 'declaration.variable', 'variable'>
-	| TypeScriptMap['nodes']['declaration.variable']
 	| BuildInput<TypeScriptMap, 'declaration.variable.constant'>
 	| TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>
 	| TypeScriptMap['nodes']['declaration.variable.constant']
@@ -3247,7 +3235,7 @@ const clause_case_switch$227_statements = (value: clause_case_switch$227_stateme
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [205, 314, 395, 396])) return b.ambientDeclaration(value);
+		if (seated(value, [314, 395, 396])) return b.ambientDeclaration(value);
 		return unseated('clause.case.switch.statements', value);
 	}
 	switch (value.$path) {
@@ -3301,12 +3289,6 @@ const clause_case_switch$227_statements = (value: clause_case_switch$227_stateme
 			if ((value.$flags ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$321(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
-		}
-		case 'variable':
-		case 'declaration.variable': {
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
@@ -5097,12 +5079,8 @@ const declaration_member_constructor$476_statements$item = (
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -6170,12 +6148,8 @@ const declaration_member_constructor_private$476_statements$item = (
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -7243,12 +7217,8 @@ const declaration_member_constructor_protected$476_statements$item = (
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -8316,12 +8286,8 @@ const declaration_member_constructor_public$476_statements$item = (
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -11679,12 +11645,8 @@ const declaration_member_static_block$286_statements$item = (
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -12716,12 +12678,8 @@ const declaration_module$312_statements$item = (value: declaration_module$312_st
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -13755,12 +13713,8 @@ const declaration_module_external$311_statements$item = (
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -14750,12 +14704,8 @@ const declaration_module_global$395_statements$item = (value: declaration_module
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -104216,12 +104166,8 @@ const statement_block$207_statements = (value: statement_block$207_statements$It
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -105457,9 +105403,6 @@ type statement_export$430_declaration$Item =
 	| BuildInput<TypeScriptMap, 'declaration.type.type_alias'>
 	| TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>
 	| TypeScriptMap['nodes']['declaration.type.type_alias']
-	| BuildInput<TypeScriptMap, 'declaration.variable'>
-	| TailInput<TypeScriptMap, 'declaration.variable', 'variable'>
-	| TypeScriptMap['nodes']['declaration.variable']
 	| BuildInput<TypeScriptMap, 'declaration.variable.constant'>
 	| TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>
 	| TypeScriptMap['nodes']['declaration.variable.constant']
@@ -105481,7 +105424,7 @@ const statement_export$430_declaration = (value: statement_export$430_declaratio
 	}
 	if (isNode(value)) {
 		if (seated(value, [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321])) return value;
-		if (seated(value, [205, 395, 396])) return b.ambientDeclaration(value);
+		if (seated(value, [395, 396])) return b.ambientDeclaration(value);
 		return unseated('statement.export.declaration', value);
 	}
 	switch (value.$path) {
@@ -105536,12 +105479,6 @@ const statement_export$430_declaration = (value: statement_export$430_declaratio
 			if ((value.$flags ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_type_alias$321(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.type_alias: no seat of declaration's seats sets the flags it states");
-		}
-		case 'variable':
-		case 'declaration.variable': {
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of declaration's seats sets the flags it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
@@ -106138,12 +106075,8 @@ const statement_if$209_alternative$item = (value: statement_if$209_alternative$i
 			throw new Error("declaration.type.type_alias: no seat of alternative's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of alternative's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -107172,12 +107105,8 @@ const statement_if$209_statements$item = (value: statement_if$209_statements$ite
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -111063,12 +110992,8 @@ const statement_loop_counted$211_statements$item = (value: statement_loop_counte
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -112109,12 +112034,8 @@ const statement_loop_do_while$215_statements$item = (value: statement_loop_do_wh
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -113781,12 +113702,8 @@ const statement_loop_for_each$212_statements$item = (value: statement_loop_for_e
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -115557,12 +115474,8 @@ const statement_loop_for_each_enumerate$212_statements$item = (
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -116705,12 +116618,8 @@ const statement_loop_while$214_statements$item = (value: statement_loop_while$21
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -119891,12 +119800,8 @@ const statement_try$216_finalizer$item = (value: statement_try$216_finalizer$ite
 			throw new Error("declaration.type.type_alias: no seat of finalizer's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of finalizer's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -120908,12 +120813,8 @@ const statement_try$216_statements$item = (value: statement_try$216_statements$i
 			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the flags it states");
 		}
 		case 'variable':
-		case 'declaration.variable': {
-			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable$205(value);
-			if ((value.$flags ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_variable$205(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.variable: no seat of statements's seats sets the flags it states");
-		}
+		case 'declaration.variable':
+			return declaration_variable$205(value);
 		case 'constant':
 		case 'declaration.variable.constant': {
 			if (!(value.$flags ?? []).includes('ambient')) return declaration_variable_constant$204(value);
@@ -131450,7 +131351,6 @@ const declaration_variable$205 = (
 ): ReturnType<typeof b.usingDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable', 'ambient');
 	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	return b.usingDeclaration({
 		declarators: nonEmpty(
@@ -131465,7 +131365,6 @@ const declaration_variable$398 = (
 ): ReturnType<typeof b.forBinding> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable', 'ambient');
 	if ((input.$flags ?? []).includes('async')) return unflagged('declaration.variable', 'async');
 	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	if ((input.$flags ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
@@ -131478,7 +131377,6 @@ const declaration_variable$436 = (
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable', 'ambient');
 	if ((input.$flags ?? []).includes('async')) return unflagged('declaration.variable', 'async');
 	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	if ((input.$flags ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
@@ -131493,7 +131391,6 @@ const declaration_variable$437 = (
 ): ReturnType<typeof b.variableDeclaratorDefinite> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable', 'ambient');
 	if ((input.$flags ?? []).includes('async')) return unflagged('declaration.variable', 'async');
 	if ((input.$flags ?? []).includes('disposable')) return unflagged('declaration.variable', 'disposable');
 	return b.variableDeclaratorDefinite({
@@ -131506,7 +131403,6 @@ const declaration_variable$442 = (
 ): ReturnType<typeof b.forDeclarationUsingKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable', 'ambient');
 	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	const declarators$only = declaration_variable$442_declarators$only(input.declarators);
 	if (declarators$only !== undefined)
@@ -131518,7 +131414,6 @@ const declaration_variable$445 = (
 ): ReturnType<typeof b.forInitializerUsingKind> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
-	if ((input.$flags ?? []).includes('ambient')) return unflagged('declaration.variable', 'ambient');
 	if ((input.$flags ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	return b.forInitializerUsingKind({
 		declarators: nonEmpty(

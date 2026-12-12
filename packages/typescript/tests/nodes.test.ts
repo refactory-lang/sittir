@@ -2001,22 +2001,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.VariableDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('using builds the parent', () => {
-			const node = ir.ambientDeclaration.using(
-				{
-					declarators: [
-						{
-							$type: TSKindId.VariableDeclaratorPlain,
-							name: { $type: TSKindId.Identifier, text: 'test' } as never
-						} as never
-					]
-				},
-				{ terminator: TSKindId.AutomaticSemicolon }
-			);
-			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.UsingDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('functionSignature builds the parent', () => {
 			const node = ir.ambientDeclaration.functionSignature(
 				{
@@ -4502,24 +4486,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						$type: TSKindId.VariableDeclaratorPlain,
 						name: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.using builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.using({
-				content: [
-					{
-						declarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					},
-					{ terminator: TSKindId.AutomaticSemicolon }
 				]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);

@@ -617,7 +617,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -783,7 +783,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -1000,7 +1000,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -2225,7 +2225,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -2597,7 +2597,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -3044,7 +3044,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -3199,7 +3199,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -3364,7 +3364,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -3529,7 +3529,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -6881,7 +6881,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -7386,7 +7386,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -7901,7 +7901,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -8416,7 +8416,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -12103,7 +12103,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -12421,7 +12421,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -12749,7 +12749,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -13077,7 +13077,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -14175,7 +14175,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -14444,7 +14444,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -14723,7 +14723,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -15002,7 +15002,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -18895,7 +18895,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -19048,7 +19048,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -19206,7 +19206,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -19339,7 +19339,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -24380,8 +24380,7 @@ export const build: PortableBuildTable = {
 					],
 					holders: [
 						[186, 'statements'],
-						[207, 'statements'],
-						[309, 'content']
+						[207, 'statements']
 					],
 					options: ['terminator']
 				},
@@ -32092,7 +32091,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -32461,7 +32460,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -33114,7 +33113,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -34685,7 +34684,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -36961,7 +36960,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -37281,7 +37280,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -37765,7 +37764,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -37886,7 +37885,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -38830,7 +38829,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -39079,7 +39078,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -39387,7 +39386,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -39719,7 +39718,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -39993,7 +39992,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -40552,7 +40551,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',
@@ -40672,7 +40671,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [309, 'content'],
-									kinds: [203, 204, 205, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
+									kinds: [203, 204, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396],
 									within: [
 										{
 											builder: 'ambientDeclaration',

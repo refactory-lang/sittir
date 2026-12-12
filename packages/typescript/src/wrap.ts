@@ -22442,7 +22442,9 @@ function viewImplementsClause(data: RecordPosition, tree: TreeHandle): T.Impleme
 
 function viewAmbientDeclaration$content(this: RecordHandle) {
 	return viewSlot<
-		Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+		| T.AmbientDeclarationGlobal
+		| T.AmbientDeclarationModule
 	>(this, 2, 1, 1, 2);
 }
 function viewAmbientDeclaration(data: RecordPosition, tree: TreeHandle): T.AmbientDeclaration.Parsed {

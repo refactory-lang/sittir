@@ -468,7 +468,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		415, 419, 420, 421, 422, 423, 424, 425, 438, 439
 	]),
 	decorator_parenthesized_expression: new Set([1, 282, 283]),
-	ambient_declaration: new Set([203, 204, 205, 207, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396]),
+	ambient_declaration: new Set([203, 204, 207, 242, 245, 247, 299, 310, 311, 312, 314, 316, 318, 321, 395, 396]),
 	enum_body: new Set([
 		1, 108, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 233, 234, 238, 241, 244, 246, 248, 253,
 		254, 255, 256, 258, 260, 264, 266, 268, 270, 272, 275, 276, 277, 278, 279, 293, 296, 301, 302, 303, 304, 320, 378,
@@ -1907,7 +1907,6 @@ const _K46: readonly string[] = [
 	'class_declaration',
 	'lexical_declaration',
 	'variable_declaration',
-	'using_declaration',
 	'function_signature',
 	'abstract_class_declaration',
 	'module',
@@ -5809,7 +5808,9 @@ export function resolveAmbientDeclaration_content(
 	value: T.AmbientDeclaration.LooseConfig['content']
 ): Admit<T.AmbientDeclaration['_content']> {
 	return _resolveOne<
-		Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+		| T.AmbientDeclarationGlobal
+		| T.AmbientDeclarationModule
 	>(value, _K2, _K46);
 }
 
@@ -5824,7 +5825,11 @@ export function coerceToAmbientDeclaration(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.AmbientDeclaration))
 		currentHandle()?.admit?.(TSKindId.AmbientDeclaration, [input], undefined, true);
 	return F.buildAmbientDeclaration(
-		_resolveOne<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>(
+		_resolveOne<
+			| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+			| T.AmbientDeclarationGlobal
+			| T.AmbientDeclarationModule
+		>(
 			configFieldOr(input, 'content', () => input, TSKindId.AmbientDeclaration),
 			_K2,
 			_K46

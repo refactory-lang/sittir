@@ -922,7 +922,7 @@
       "container": {
         "slot": "content",
         "kinds": [
-          "_declaration_without_ambient",
+          "_declaration_after_declare",
           "ambient_declaration_global",
           "ambient_declaration_module"
         ],

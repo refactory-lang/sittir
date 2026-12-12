@@ -8597,11 +8597,17 @@ export function objectImplementsClause$with$types(this: WithMembers, ...args: un
 
 export function buildAmbientDeclaration<
 	V extends Admit<
-		Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+		| T.AmbientDeclarationGlobal
+		| T.AmbientDeclarationModule
 	>
 >(value: V & RefuseUndeclared<V>): T.AmbientDeclaration.Bound;
 export function buildAmbientDeclaration(
-	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<
+		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+		| T.AmbientDeclarationGlobal
+		| T.AmbientDeclarationModule
+	>
 ): T.AmbientDeclaration.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -8636,7 +8642,9 @@ function buildAmbientDeclaration$with(node: Held, setter: string, args: readonly
 				args,
 				(
 					value: Admit<
-						Exclude<T.Declaration, T.AmbientDeclaration> | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule
+						| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
+						| T.AmbientDeclarationGlobal
+						| T.AmbientDeclarationModule
 					>
 				) => rebuilt(node, handle, () => buildAmbientDeclaration(value))
 			);

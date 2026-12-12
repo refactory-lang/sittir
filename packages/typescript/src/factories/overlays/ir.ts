@@ -473,10 +473,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.ambientDeclaration$lexical(F.buildAmbientDeclaration, $at('buildLexicalDeclaration'));
 	const ambientDeclaration$variable: Overlay.Routes<Builders>['ambientDeclaration$variable'] =
 		K.ambientDeclaration$variable(F.buildAmbientDeclaration, $at('buildVariableDeclaration'));
-	const ambientDeclaration$using: Overlay.Routes<Builders>['ambientDeclaration$using'] = K.ambientDeclaration$using(
-		F.buildAmbientDeclaration,
-		$at('buildUsingDeclaration')
-	);
 	const ambientDeclaration$functionSignature: Overlay.Routes<Builders>['ambientDeclaration$functionSignature'] =
 		K.ambientDeclaration$functionSignature(F.buildAmbientDeclaration, $at('buildFunctionSignature'));
 	const ambientDeclaration$abstractClass: Overlay.Routes<Builders>['ambientDeclaration$abstractClass'] =
@@ -504,7 +500,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			class: ambientDeclaration$class,
 			lexical: ambientDeclaration$lexical,
 			variable: ambientDeclaration$variable,
-			using: ambientDeclaration$using,
 			functionSignature: ambientDeclaration$functionSignature,
 			abstractClass: ambientDeclaration$abstractClass,
 			internalModule: ambientDeclaration$internalModule,
@@ -801,11 +796,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildExportStatementDefaultDeclaration'),
 			ambientDeclaration.variable
 		);
-	const exportStatementDefaultDeclaration$ambient$using: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$using'] =
-		K.exportStatementDefaultDeclaration$ambient$using(
-			$at('buildExportStatementDefaultDeclaration'),
-			ambientDeclaration.using
-		);
 	const exportStatementDefaultDeclaration$ambient$functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$functionSignature'] =
 		K.exportStatementDefaultDeclaration$ambient$functionSignature(
 			$at('buildExportStatementDefaultDeclaration'),
@@ -914,7 +904,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 						class: exportStatementDefaultDeclaration$ambient$class,
 						lexical: exportStatementDefaultDeclaration$ambient$lexical,
 						variable: exportStatementDefaultDeclaration$ambient$variable,
-						using: exportStatementDefaultDeclaration$ambient$using,
 						functionSignature: exportStatementDefaultDeclaration$ambient$functionSignature,
 						abstractClass: exportStatementDefaultDeclaration$ambient$abstractClass,
 						internalModule: exportStatementDefaultDeclaration$ambient$internalModule,

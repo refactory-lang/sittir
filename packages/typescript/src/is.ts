@@ -353,7 +353,6 @@ export interface KindMembers {
 		| TSKindId.ClassDeclaration
 		| TSKindId.LexicalDeclaration
 		| TSKindId.VariableDeclaration
-		| TSKindId.UsingDeclaration
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.Module
@@ -1801,7 +1800,7 @@ const _supertype_452_ids = new Set<number>([
 ]);
 const _supertype_453_ids = new Set<number>([245, 247, 242, 204, 203, 299, 310, 311, 312, 321, 318, 316, 309]);
 const _supertype_454_ids = new Set<number>([245, 247, 242, 204, 203, 299, 310, 311, 312, 321, 318, 316, 314, 309]);
-const _supertype_455_ids = new Set<number>([245, 247, 242, 204, 203, 205, 299, 310, 311, 312, 321, 318, 316, 314]);
+const _supertype_455_ids = new Set<number>([245, 247, 242, 204, 203, 299, 310, 311, 312, 321, 318, 316, 314]);
 const _supertype_456_ids = new Set<number>([245, 247, 242, 299, 310, 316]);
 const _supertype_457_ids = new Set<number>([
 	220, 202, 245, 247, 242, 203, 299, 310, 318, 207, 209, 210, 211, 212, 214, 215, 216, 217, 218, 219, 221, 222, 223, 224

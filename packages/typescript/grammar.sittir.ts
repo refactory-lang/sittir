@@ -163,6 +163,8 @@ const EXPORTED_USING_WITNESSES = [
 	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
 ] as const;
 const DOUBLED_DECLARE_WITNESSES = [{ text: 'declare declare const x: number;\n', form: ['declare', { symbol: 'ambient_declaration' }], kind: 'ambient_declaration', production: DOUBLED_DECLARE }] as const;
+const DECLARE_USING = "TypeScript modifiers: a using declaration takes no `declare` (tsc TS1491)";
+const DECLARE_USING_WITNESSES = [{ text: 'declare using y = f();\n', form: ['declare', { symbol: 'using_declaration' }], kind: 'ambient_declaration', production: DECLARE_USING }] as const;
 const exportedDefault = (text: string, declared: string) => ({ text, form: ['export', 'default', { symbol: declared }], kind: 'export_statement', production: EXPORTED_DEFAULT_DECLARATION });
 const EXPORTED_DEFAULT_DECLARATION_WITNESSES = [
 	exportedDefault('export default const x = 1;\n', 'lexical_declaration'),
@@ -844,9 +846,9 @@ export default grammar(enrich(base), wire({
 		_case_clause_declaration: vocabulary(() =>
 			edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration'), match('import_alias')) })
 		),
-		ambient_declaration: reauthored('accepts-invalid-syntax', DOUBLED_DECLARE_WITNESSES, ($, original) => edit(original, { '1/0': $._declaration_without_ambient })),
+		ambient_declaration: reauthored('accepts-invalid-syntax', [...DOUBLED_DECLARE_WITNESSES, ...DECLARE_USING_WITNESSES], ($, original) => edit(original, { '1/0': $._declaration_after_declare })),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
-		_declaration_without_ambient: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_ambient' }), { '.': narrow.except(match('ambient_declaration')) })),
+		_declaration_after_declare: vocabulary(() => edit(copy('declaration', { name: '_declaration_after_declare' }), { '.': narrow.except(match('ambient_declaration'), match('using_declaration')) })),
 		_declaration_after_default: vocabulary(() =>
 			edit(copy('declaration', { name: '_declaration_after_default' }), {
 				'.': narrow.except(match('lexical_declaration'), match('variable_declaration'), match('using_declaration'), match('enum_declaration'), match('type_alias_declaration'), match('internal_module'), match('module'), match('import_alias'), match('ambient_declaration'))

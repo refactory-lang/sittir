@@ -372,7 +372,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
@@ -35030,7 +35029,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
@@ -41484,7 +41482,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type.interface': 'ambient';
 		readonly 'declaration.type.type_alias': 'ambient';
 		readonly 'declaration.type_parameter': 'const';
-		readonly 'declaration.variable': 'ambient' | 'async' | 'definite' | 'disposable';
+		readonly 'declaration.variable': 'async' | 'definite' | 'disposable';
 		readonly 'declaration.variable.constant': 'ambient';
 		readonly 'declaration.variable.pattern': never;
 		readonly 'declaration.variable.reassignable': 'ambient';
@@ -42056,7 +42054,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
 				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
@@ -66618,7 +66615,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
 				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';

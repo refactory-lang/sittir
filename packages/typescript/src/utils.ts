@@ -2278,7 +2278,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'AmbientDeclaration.content',
-				'a built Exclude<Declaration, AmbientDeclaration> / AmbientDeclarationGlobal / AmbientDeclarationModule',
+				'a built Exclude<Declaration, AmbientDeclaration | UsingDeclaration> / AmbientDeclarationGlobal / AmbientDeclarationModule',
 				[395, 396, 455]
 			]
 		],
