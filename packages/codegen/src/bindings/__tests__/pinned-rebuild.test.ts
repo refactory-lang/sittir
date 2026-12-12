@@ -8,8 +8,20 @@ describe('the pinned child rebuilds the items of a file through the pinned build
 		expect(items.map((item) => item.result)).toEqual([{ rendered: 'type T = Foo<Bar>;' }, { rendered: 'type U = string;' }]);
 	}, 120_000);
 
-	it('answers a refusal, naming the kind, for an item the pinned builders cannot rebuild', async () => {
+	it('rebuilds a kind the builders have no entry for as the tagged bag its parent builder resolves', async () => {
 		const [item] = await runPinned('rebuildFile', { language: 'typescript', source: 'import a from "b";\n' });
-		expect(item?.result).toEqual({ refused: expect.stringMatching(/^no builder for /) });
+		expect(item?.result).toEqual({ rendered: 'import a from "b";' });
+		const [pub] = await runPinned('rebuildFile', { language: 'rust', source: 'pub fn f(a: i32) {}\n' });
+		expect(pub?.result).toEqual({ rendered: 'pub fn f(a: i32) {}' });
+	}, 120_000);
+
+	it('rebuilds a kind whose only slot is text from that text', async () => {
+		const [item] = await runPinned('rebuildFile', { language: 'typescript', source: 'const a = "x\\n";\n' });
+		expect(item?.result).toEqual({ rendered: 'const a = "x\\n";' });
+	}, 120_000);
+
+	it('answers a refusal for an item whose text the pinned builder refuses', async () => {
+		const [item] = await runPinned('rebuildFile', { language: 'typescript', source: 'const a = `the $type tag`;\n' });
+		expect(item?.result).toEqual({ refused: expect.stringMatching(/^_template_chars: text does not match pattern/) });
 	}, 120_000);
 });
