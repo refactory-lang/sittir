@@ -1096,7 +1096,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return undefined;
 	};
 
-	const slotValue = (owner: string, arm: PortableBuildArm, route: PortableSlotRoute, value: Primary, owned = false, stated = false): Expression => {
+	const slotValue = (owner: string, arm: PortableBuildArm, route: PortableSlotRoute, value: Primary, owned = false, stated = false, taker?: PortableSlotRoute): Expression => {
 		plainRoute(route);
 		if (route.requires !== undefined) return fail(`${route.name} requires other slots`);
 		if (buildsOnlyItem(route)) return id(onlyItemName(route));
@@ -1141,7 +1141,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const { empty, items } = split(slot.name, either ? paren(ternary(isList(), given, t.array())) : listOf(given), item);
 			return ternary(empty, omitted(), wrapList(seat.within!, items));
 		};
-		return either ? ternary(isList(), listed(), single()) : listed();
+		const opened = (): Expression => {
+			if (taker === undefined) return listed();
+			const first = call(id(slotFunction(owner, arm, throughSteps({ ...taker, steps: taker.steps.slice(route.steps.length - 1) }), 0)), dot(value, taker.name));
+			return ternary(binary(dot(value, taker.name), '===', id('undefined')), listed(), wrapList(seat.within!, { first, rest: call(dot(listOf(given), 'map'), id(item)) }));
+		};
+		return either ? ternary(isList(), opened(), single()) : opened();
 	};
 
 	const numberBody = (path: string, arm: PortableBuildArm, input: () => Built<B['identifier']>): Statement[] => {
@@ -1313,17 +1318,26 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [...statements, refused];
 	};
 
-	const slotEntries = (path: string, arm: PortableBuildArm, slots: readonly PortableSlotRoute[], input: () => Built<B['identifier']>, stated: ReadonlySet<string> = new Set()): [string, Expression][] => {
+	const slotEntries = (
+		path: string,
+		arm: PortableBuildArm,
+		slots: readonly PortableSlotRoute[],
+		input: () => Built<B['identifier']>,
+		stated: ReadonlySet<string> = new Set(),
+		takers: ReadonlyMap<PortableSlotRoute, PortableSlotRoute> = new Map()
+	): [string, Expression][] => {
 		const groups = new Map<string, PortableSlotRoute[]>();
 		for (const slot of slots) {
 			const key = slot.steps[0]?.key ?? slot.name;
 			groups.set(key, [...(groups.get(key) ?? []), slot]);
 		}
 		return [...groups].map(([key, routes]): [string, Expression] => {
-			if (routes.length === 1) return [key, slotValue(path, arm, routes[0]!, input(), false, stated.has(routes[0]!.name))];
+			if (routes.length === 1) return [key, slotValue(path, arm, routes[0]!, input(), false, stated.has(routes[0]!.name), takers.get(routes[0]!))];
 			routes.forEach(plainRoute);
 			const step = routes[0]!.steps[0]!;
 			const sharing = routes.map((route) => route.name).join(' and ');
+			const opening = routes.find((route) => takers.has(route));
+			if (opening !== undefined) return fail(`${key}, which ${sharing} share, holds the ${opening.name} list whose first item ${takers.get(opening)!.name} takes`);
 			if (routes.some((route) => route.steps.length === 1)) return fail(`arm ${arm.kind} fills one slot twice`);
 			if (routes.some((route) => route.steps[0]!.builder !== step.builder)) return fail(`arm ${arm.kind} builds ${key} through two builders`);
 			if (step.builder === undefined) return fail(`${key}, which ${sharing} share, has no builder`);
@@ -1360,7 +1374,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			seen.add(slot.name);
 		}
 		const branch = branchRoutes(builder, arm, filled);
-		const entries = [...lead, ...slotEntries(path, arm, filled, input, new Set(branch === undefined ? [] : [branch.needed.name]))];
+		const takers = new Map(
+			filled.flatMap((route) => {
+				const taker = route.anchored === undefined ? undefined : filled.find((other) => other.name === route.anchored);
+				return taker === undefined ? [] : [[route, taker] as const];
+			})
+		);
+		const taking = new Set(takers.values());
+		const entries = [...lead, ...slotEntries(path, arm, filled.filter((route) => !taking.has(route)), input, new Set(branch === undefined ? [] : [branch.needed.name]), takers)];
 		for (const preset of arm.presets) {
 			const leaf = preset.text !== undefined && preset.builder !== undefined && shapeOf(preset.builder) === 'text' ? preset.builder : undefined;
 			const where = preset.steps.map((step) => step.key).join('.');

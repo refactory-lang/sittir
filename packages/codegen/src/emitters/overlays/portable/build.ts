@@ -168,7 +168,24 @@ const buildsThrough = (whole: PortableSlotRoute, last: PortableSlotStep, deeper:
 			(seat.within ?? []).length === 0
 	);
 
+function takesFirstItem(list: PortableSlotRoute, taker: PortableSlotRoute): boolean {
+	const end = list.steps.length - 1;
+	if (taker === list || end < 0 || !(list.multiple || list.list === true) || taker.steps.length <= end + 1 || taker.steps[end]!.anchor === undefined) return false;
+	if (!list.steps.every((step, i) => step.key === taker.steps[i]!.key && step.stored === taker.steps[i]!.stored && (i === end || sameSlotStep(step, taker.steps[i]!)))) return false;
+	const [outer, ...inner] = taker.steps.slice(end).filter((step) => step.many === true);
+	if (outer!.anchor !== 'first' || inner.some((step) => step.anchor !== 'first' && step.anchor !== 'only'))
+		throw new Error(`portable build: ${taker.name}'s anchored route takes an item of the ${list.name} list other than its first`);
+	return true;
+}
+
+const anchoredIn = (routes: readonly PortableSlotRoute[]) => (list: PortableSlotRoute): PortableSlotRoute => {
+	const takers = routes.filter((taker) => takesFirstItem(list, taker));
+	if (takers.length > 1) throw new Error(`portable build: ${takers.map(({ name }) => name).join(' and ')} each take the first item of the ${list.name} list`);
+	return takers.length === 0 ? list : { ...list, anchored: takers[0]!.name };
+};
+
 function conflicts(a: PortableSlotRoute, b: PortableSlotRoute): boolean {
+	if (takesFirstItem(a, b) || takesFirstItem(b, a)) return false;
 	const x = builtSteps(a.steps);
 	const y = builtSteps(b.steps);
 	for (const [i, step] of x.slice(0, y.length).entries()) {
@@ -646,7 +663,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				...(builder === undefined && next !== undefined && seatedAs('tuples', step.owner, step.slot, next.owner) ? { seated: shapeOf(next.owner) } : {}),
 				...(next !== undefined && isMultiple(slot) ? { many: true as const } : {}),
 				...(kinds === undefined ? {} : { kinds }),
-				...(empty === undefined ? {} : { empty })
+				...(empty === undefined ? {} : { empty }),
+				...(next !== undefined && isMultiple(slot) && step.anchor !== undefined ? { anchor: step.anchor } : {})
 			});
 		}
 		return steps;
@@ -1354,6 +1372,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			if (unread !== undefined)
 				throw new Error(`portable build: ${kind}'s ${unread.route.name} reads only some of the items its step ${unread.route.steps[unread.step]!.key} holds, and no other route of ${entry.vocab} reads the rest; route the other items, or read their holder whole`);
 			const owners = ownersOf(armSlots);
+			const anchoring = anchoredIn([...armSlots, ...readOnly]);
 			const unfilled = mount === undefined && directBuilderUnfilled(builder === undefined ? undefined : builders.get(builder), { slots: armSlots, presets: deepest, flags: flagSteps, scalar, content }, storageNodeOf(node).slots.some(isRequired));
 			for (const [i, a] of owners.entries())
 				for (const b of owners.slice(i + 1)) {
@@ -1383,8 +1402,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 						...(scientific ? { scientific } : {}),
 						...(digits === undefined ? {} : { digits }),
 						...(literals.has(kind) ? { literal: declaredValues.has(kind) ? { value: declaredValues.get(kind)! } : {} } : {}),
-						slots: armSlots,
-						...(readOnly.length === 0 ? {} : { readOnly }),
+						slots: armSlots.map(anchoring),
+						...(readOnly.length === 0 ? {} : { readOnly: readOnly.map(anchoring) }),
 						...(owners.length > 1 ? { owners } : {}),
 						presets: deepest,
 						flags: flagSteps,

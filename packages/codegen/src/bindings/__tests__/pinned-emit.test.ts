@@ -359,6 +359,63 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).not.toContain('const listed');
 	}, 60_000);
 
+	it('writes the first item an anchored route takes ahead of its list when the slot is given, and the list alone when it is not', async () => {
+		const { text, diagnostics } = await runPinned('portableBuild', {
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { functionDefinition: 'config', block: 'elements', expressionStatement: 'direct' },
+				paths: {
+					'declaration.function': {
+						root: true,
+						arms: [
+							{
+								kind: 1,
+								builder: 'functionDefinition',
+								when: [],
+								slots: [
+									{ name: 'statements', steps: [{ key: 'body', builder: 'block' }, { key: 'statements' }], multiple: false, list: true, anchored: 'doc', seats: [{ at: [2, 'statements'], kinds: [7], many: true }] },
+									{
+										name: 'doc',
+										steps: [{ key: 'body', builder: 'block' }, { key: 'statements', builder: 'expressionStatement', optional: true, many: true, kinds: [3], anchor: 'first' }, { key: 'content' }],
+										multiple: false,
+										list: false,
+										seats: [{ at: [3, 'content'], kinds: [8] }]
+									}
+								],
+								presets: [],
+								flags: {}
+							}
+						]
+					}
+				}
+			},
+			slots: {
+				'declaration.function': {
+					statements: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] },
+					doc: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] }
+				}
+			},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain(
+			'body: input.doc === undefined ? b.block(...(input.statements ?? []).map(declaration_function$1_statements$item)) : b.block(declaration_function$1_doc(input.doc), ...(input.statements ?? []).map(declaration_function$1_statements$item))'
+		);
+		expect(text).toContain('return b.expressionStatement(value);');
+	}, 60_000);
+
 	it('places a token in its seat\'s containers, and refuses a text no token, leaf or text seat takes, whatever the slot\'s type admits', async () => {
 		const { text, diagnostics } = await runPinned('portableBuild', {
 			grammar: 'python',

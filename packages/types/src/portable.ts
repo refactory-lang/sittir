@@ -1,4 +1,5 @@
-import type { QueryFlags, QueryPlan, QuerySlots, QuerySubject, SlotSubject, StepAnchor } from './query.ts';
+import type { QueryFlags, QueryPlan, QuerySlots, QuerySubject, SlotSubject } from './query.ts';
+import type { StepAnchor } from './portable-build.ts';
 
 export type * from './portable-build.ts';
 

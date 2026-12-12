@@ -201,7 +201,10 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 	};
 	const configOf = (frame: Frame): Record<string, unknown> =>
 		Object.fromEntries(
-			Object.entries(frame.config).map(([key, value]) => [key, value instanceof Frame ? (value.listed ? [materialize(value)] : materialize(value)) : value])
+			Object.entries(frame.config).map(([key, value]) => [
+				key,
+				value instanceof Frame ? (value.listed ? [materialize(value)] : materialize(value)) : Array.isArray(value) ? value.map((item) => (item instanceof Frame ? materialize(item) : item)) : value
+			])
 		);
 	const shapeOf = (frame: Frame): PortableCallShape | undefined => (frame.builder === undefined ? (frame.form?.seats ?? frame.seated) : table.builders[frame.builder]);
 	const inputFrom = (frame: Frame, config: Readonly<Record<string, unknown>>): unknown => (shapeOf(frame) === 'config' ? config : sole(config));
@@ -648,10 +651,13 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				set(owner, key, value, path);
 				return false;
 			}
+			const item = slot.anchored !== undefined && held instanceof Frame && held.listed ? held : undefined;
+			if (item !== undefined) delete owner.config[key];
 			const placed = valueOf(value, slot, path, delimiter);
 			if (placed.host !== undefined) build(placed.host.structure, placed.host.seats, owner);
 			else if (placed.mount !== undefined) mountOn(owner, placed, path);
 			else setPlaced(owner, placed.key ?? key, placed, path);
+			if (item !== undefined) owner.config[key] = [item, ...listOf(owner.config[key])];
 			return placed.delimited === true;
 		};
 		const takesMany = (route: PortableSlotRoute): boolean => route.multiple || route.seats.some((seat) => seat.many === true && !holdsOne(route, seat));
@@ -830,7 +836,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const owner = ownerFor(arm, values, unmet, structure.$path);
 			const delimitedFlags = new Set<string>();
 			const filledFlags = new Set<string>();
-			for (const [name, all] of [...routed].sort(([, a], [, b]) => a.length - b.length)) {
+			const anchoring = new Set(arm.slots.flatMap((route) => route.anchored ?? []));
+			for (const [name, all] of [...routed].sort(([x, a], [y, b]) => Number(anchoring.has(y)) - Number(anchoring.has(x)) || a.length - b.length)) {
 				const value = values.get(name);
 				const routes = all.filter((route) => (owner === undefined || owner.has(route)) && unmet(route).length === 0);
 				if (routes.length === 0 && owner !== undefined && emptyList(value)) continue;

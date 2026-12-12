@@ -1,3 +1,6 @@
+/** Which of the nodes a step's slot holds it reaches: the first, the last, or the one node when the slot holds exactly one. */
+export type StepAnchor = 'first' | 'last' | 'only';
+
 /** Where a read found a fact its container spells: the index of its item among the container's items, and the item's spelling as read. */
 export interface PortablePlace {
 	readonly index: number;
@@ -41,7 +44,8 @@ export type PortableMount =
  * the kind built for the next step is the one element of it. A step with `kinds` enters one form of the kinds its grammar slot holds: a read takes
  * only a node of those kinds there, and refuses the route for a node of another kind. A step with `empty` names the builder of the form of its
  * grammar slot that holds nothing, beside the form the step enters: an empty list, or an absent one that reads as empty, builds that form at the
- * step and nothing past it, as python's `def f():` holds `suite_empty`.
+ * step and nothing past it, as python's `def f():` holds `suite_empty`. A `many` step with an `anchor` enters only the first, the last or the
+ * only one of the nodes its slot holds, as the bindings' `.` anchors pin them.
  */
 export interface PortableSlotStep {
 	readonly key: string;
@@ -54,6 +58,7 @@ export interface PortableSlotStep {
 	readonly mounted?: PortableMount;
 	readonly kinds?: readonly number[];
 	readonly empty?: string;
+	readonly anchor?: StepAnchor;
 }
 
 /**
@@ -117,7 +122,9 @@ export interface PortableSeat {
  * `takers` names, for each scalar type, the path a bare number of that type builds through here: of the paths whose `builds` arm for that
  * type sits in one of the slot's seats, the one inside none of the others. A safe integer is an `integer`, any other number a `float`. In a
  * slot with takers a number is always a number, never a kind id. Its `true` and `false` name the path a bare boolean builds through, the
- * same way, from the paths whose every arm is a literal arm that reads that value.
+ * same way, from the paths whose every arm is a literal arm that reads that value. A list route is `anchored` by the slot of its arm whose
+ * anchored route reads the list's first item, as python's `doc` reads the string that opens a body: when that slot holds a value, the list
+ * leaves its first item out, and a build writes that slot's item before the list's items.
  */
 export interface PortableSlotRoute {
 	readonly name: string;
@@ -130,6 +137,7 @@ export interface PortableSlotRoute {
 	readonly requires?: readonly (readonly string[])[];
 	readonly reads?: readonly number[];
 	readonly takers?: Readonly<Partial<Record<NonNullable<PortableBuildArm['scalar']> | 'true' | 'false', string>>>;
+	readonly anchored?: string;
 }
 
 /** A value an arm or a flag sets at the end of its steps: a fixed literal's kind id (with `presence`, a keyword alone in a presence slot, which a builder takes as `true`), a token's text (with `builder`, the leaf builder that builds that text where the slot holds a leaf node; with `among`, the canonical texts a read may hold there without contradicting it, of which `text` is the one built), or the builder that builds the value there; a preset whose last step is mounted sets only that mount. A preset builder takes the slot routed to those steps, or the slots routed beneath them, as its input, and no input when no slot reaches them. */

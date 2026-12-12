@@ -1,4 +1,4 @@
-import type { ErrorRegion, NodeTrivia, PortableBuildArm, PortableBuildTable, PortableContainer, PortableDecimalParts, PortableSlotRoute, PortablePreset, PortableSeat, PortableSlotStep, UnitSidesWire } from '@sittir/types';
+import type { ErrorRegion, NodeTrivia, PortableBuildArm, PortableBuildTable, PortableContainer, PortableDecimalParts, PortableSlotRoute, PortablePreset, PortableSeat, PortableSlotStep, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { integerValue } from '../number.ts';
 import { isErrorNode } from '../utils.ts';
@@ -6,7 +6,7 @@ import { spelledMember } from '../spelled.ts';
 import { hasKind, type FlagHolder, type HoldingFact, type PortableClassifier } from './classify.ts';
 import { containerSlots, isNumberSlots, leafSeatOf, readableFlags, seatHolds, spelledValueOf, textBuilt, tokenText } from './facts.ts';
 import { setsOn } from '@sittir/model/portable-seats';
-import { slotItems } from '../query-holds.ts';
+import { anchored, slotItems } from '../query-holds.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { slotReader } from '../record-view.ts';
 import { storedSlotRead } from '../stored-slot.ts';
@@ -74,11 +74,12 @@ interface Hop {
 	readonly stored: string | undefined;
 	readonly builds: string | undefined;
 	readonly kinds: readonly number[] | undefined;
+	readonly anchor: StepAnchor | undefined;
 }
 
 const readRoutesOf = (arm: PortableBuildArm): readonly PortableSlotRoute[] => (arm.readOnly === undefined ? arm.slots : [...arm.slots, ...arm.readOnly]);
 
-const stepHops = (steps: readonly PortableSlotStep[]): readonly Hop[] => steps.map((step) => ({ key: step.key, stored: step.stored, builds: step.builder, kinds: step.kinds }));
+const stepHops = (steps: readonly PortableSlotStep[]): readonly Hop[] => steps.map((step) => ({ key: step.key, stored: step.stored, builds: step.builder, kinds: step.kinds, anchor: step.anchor }));
 
 
 const kindOfValue = (value: unknown): number | undefined => (typeof value === 'number' ? value : hasKind(value) ? value.$type : undefined);
@@ -128,10 +129,10 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 			if (Array.isArray(at)) return walk(at, hops.slice(i));
 			if (!hasKind(at)) return undefined;
 			const kinds = hops[i]!.kinds;
-			const reached = accessed(at, hops[i]!.key, hops[i]!.stored);
+			const accessedValue = accessed(at, hops[i]!.key, hops[i]!.stored);
+			const reached = Array.isArray(accessedValue) ? anchored(accessedValue, hops[i]!.anchor) : accessedValue;
 			const next = kinds === undefined ? reached : Array.isArray(reached) ? reached.filter((item) => kinds.includes(kindOfValue(item) ?? -1)) : kinds.includes(kindOfValue(reached) ?? -1) ? reached : undefined;
 			if (next === undefined || next === null) return undefined;
-			if (Array.isArray(next) && hops[i]!.builds !== undefined) i++;
 			at = next;
 		}
 		return at;
@@ -404,7 +405,8 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 			const pick = chosen.get(name);
 			if (pick === undefined) continue;
 			if (pick.extra !== undefined) touch(node).extra ??= pick.extra;
-			structure[name] = read(pick.value, carried, pick.route.seats);
+			const firstTaken = pick.route.anchored !== undefined && chosen.has(pick.route.anchored) && Array.isArray(pick.value);
+			structure[name] = read(firstTaken ? (pick.value as readonly unknown[]).slice(1) : pick.value, carried, pick.route.seats);
 		}
 		const taken = (slot: PortableSlotRoute, items: unknown): unknown => {
 			const indices = new Set(placed.flatMap(({ fact, index }) => (fact.slot === slot.name ? [index] : [])));

@@ -486,9 +486,9 @@ Each kind's vocabulary flags by stamped kind id, each the plan that tests the fl
 
 Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for each flag a kind the slot can hold declares, a `SlotFlagTest`, the types of the kinds that always carry it, which a slot's `is` tests by membership, and the ids of the kinds that carry it by their own slots, whose plans it runs on the node the slot holds; or a `SlotFlagRefusal` naming the kind that declares it through its context, which no plan of the slot's owner can read. A slot that holds a kind-id leaf, an enum member whose fixed text spells the flag, is how the flag is reached at all: the leaf is no node a view returns.
 
-### `packages/types/src/query.ts::StepAnchor`
+### `packages/types/src/portable-build.ts::StepAnchor`
 
-The one anchor vocabulary shared by a portable read test's `via` step and a plan's `child` step: `first`, `last`, or `only`, which reaches the node only when the slot holds exactly one.
+The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared beside the table so the pinned emitter's input imports nothing: `first`, `last`, or `only`, which reaches the node only when the slot holds exactly one.
 
 ### `packages/types/src/query.ts::SlotSubject`
 
@@ -1615,6 +1615,14 @@ The build table stamps it under the builder's key (`PortableBuildTable::branches
 ### `packages/types/src/portable-build.ts::PortableBuildTable::branches`
 
 The optional branch of each builder whose config holds one (`PortableBranch`), by name.
+
+### `packages/types/src/portable-build.ts::PortableSlotStep::anchor`
+
+The anchor a binding's `.` pins on a step that holds a list: `first`, `last` or `only`. The walk takes that item of the list (`anchored`, none for `only` unless the list holds exactly one) before the step's `kinds` filter, so python's `doc` reads the string that opens a body: `def f():⏎    "s"⏎    x` reads `doc: "s"`, and `def f():⏎    x⏎    "s"` reads none, because the first statement is not a string and the filter does not look past it. The table stamps it only on a `many` step that another step follows; a step that ends its route reads the whole list. Where an anchored route takes the first item of a list route of the same arm, that list route is `anchored` (`PortableSlotRoute::anchored`).
+
+### `packages/types/src/portable-build.ts::PortableSlotRoute::anchored`
+
+The slot of the same arm whose anchored route reads this list route's first item, decided when the table is emitted: the other route walks this route's steps and anchors `first` at the step where this route ends, and every later list step it passes anchors `first` or `only`. Python's function, method, property and class bodies carry it on `statements` or `members`, naming `doc`. The read leaves the list's first item out when the named slot read a value, so a docstring is read once, as `doc`. Both builds write the named slot's item first and the list's items after it in one list: the interpreter splices the frame the anchored route built ahead of the list, and the generated build passes it as the list builder's first argument when the slot is given. The two routes share an owner (`conflicts` does not separate them), so a structure states both together. An anchored route that takes any other item of a list route fails the table emitter.
 
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 

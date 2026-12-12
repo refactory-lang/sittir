@@ -27,7 +27,6 @@ export type {
 	SlotNameOf,
 	SlotRef,
 	SlotSubject,
-	StepAnchor,
 	View
 } from './query.ts';
 export type {
@@ -64,7 +63,8 @@ export type {
 	PortableStep,
 	PortableSurface,
 	PortableTable,
-	PortableTemplate
+	PortableTemplate,
+	StepAnchor
 } from './portable.ts';
 import type { Admit, HoldsSource } from './node-surface.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
