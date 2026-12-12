@@ -19,9 +19,9 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, reachApart, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
-import { flagContainersOf, readsWhole } from '@sittir/model/portable-seats';
+import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -756,6 +756,20 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const apart = parts.every(([route], i) => parts.slice(0, i).every(([other]) => reachApart(other, route)));
 			return parts.length > 1 && apart && parts.every(([route, held]) => listFits(route, held)) ? parts : undefined;
 		};
+		const splitAt = (
+			routes: readonly PortableSlotRoute[],
+			divided: PortableSlotRoute,
+			value: readonly unknown[],
+			count: number,
+			path: string,
+			name: string
+		): readonly (readonly [PortableSlotRoute, readonly unknown[]])[] => {
+			const leading = routes.find((route) => route !== divided)!;
+			const parts = [[leading, value.slice(0, count)] as const, [divided, value.slice(count)] as const].filter(([, items]) => items.length > 0);
+			const unfit = parts.find(([route, items]) => !admits(route, items));
+			if (unfit !== undefined) refuseValue(path, name, unfit[1], [unfit[0]]);
+			return parts;
+		};
 		const routesOf = (arm: PortableBuildArm, name: string): readonly PortableSlotRoute[] =>
 			builtSlots(arm).filter((slot, i, slots) => slot.name === name && !slots.slice(0, i).some((other) => other.name === name && sameSteps(other, slot)));
 		const spelledBy = (arm: PortableBuildArm, structure: PortableStructure): boolean =>
@@ -849,10 +863,18 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (arm.content !== undefined && text === undefined) throw new Error(`portable build: ${structure.$path} takes its ${nameOf(arm.kind)} as a text $value`);
 			if (text !== undefined && arm.content === undefined) frame.input = text;
 			if (text !== undefined && arm.content !== undefined && (text !== '' || !arm.content.steps.some((step) => step.optional === true))) placeSlot(frame, arm.content, text, structure.$path);
-			const routed = [...values.keys()].map((name) => {
+			const routed = [...values.keys()].flatMap((name) => {
 				const routes = routesOf(arm, name);
-				if (routes.length === 0) refuseKey(structure.$path, arm, name);
-				return [name, routes] as const;
+				if (routes.length > 0) return [[name, routes] as const];
+				const divided = arm.slots.find((route) => route.split === name);
+				if (divided === undefined) return refuseKey(structure.$path, arm, name);
+				const count = values.get(name);
+				const held = values.get(divided.name);
+				const length = Array.isArray(held) ? held.length : 0;
+				if (typeof count !== 'number' || !Number.isInteger(count) || count < 0 || count > length)
+					throw new Error(`portable build: ${structure.$path}'s ${name} ${String(count)} counts no place in ${divided.name}, which holds ${length} items`);
+				values.delete(name);
+				return [];
 			});
 			const unfilled = (name: string): boolean => emptyList(values.get(name)) && routesOf(arm, name).every((route) => route.nonEmpty === true);
 			const present = (other: string): boolean => !unfilled(other) && (structure[other] !== undefined || values.has(other) || (structure.$flags ?? []).includes(other));
@@ -872,9 +894,15 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 					return reach === undefined ? [] : [{ candidate, reached: reach.reached }];
 				});
 				if (open.length === 0) throw new Error(`portable build: ${structure.$path}: ${name} has no route beside the other slots`);
-				const whole = furthest(open.filter(({ candidate }) => admits(candidate, value)))?.candidate;
 				const offered = open.map(({ candidate }) => candidate);
-				const parts = whole === undefined ? (splitAcross(offered, value) ?? refuseValue(structure.$path, name, value, offered)) : [[whole, value] as const];
+				const divided = offered.length > 1 ? offered.find((route) => route.split !== undefined && structure[route.split] !== undefined) : undefined;
+				const whole = divided === undefined ? furthest(open.filter(({ candidate }) => admits(candidate, value)))?.candidate : undefined;
+				const parts =
+					divided !== undefined
+						? splitAt(offered, divided, value as readonly unknown[], structure[divided.split!] as number, structure.$path, name)
+						: whole === undefined
+							? (splitAcross(offered, value) ?? refuseValue(structure.$path, name, value, offered))
+							: [[whole, value] as const];
 				for (const [route, items] of parts) {
 					const lists = listed.filter(([, steps]) => sameRoute(steps.list!, route.steps));
 					const delimiter = lists.length === 0 ? undefined : lists.reduce((bits, [, steps]) => bits | steps.delimiter!, 0);

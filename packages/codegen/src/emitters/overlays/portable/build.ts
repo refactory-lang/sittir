@@ -26,7 +26,8 @@ import type {
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { flagFormOf } from '@sittir/model/portable-forms';
-import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
+import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
+import { builtSlots, builtSteps, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
@@ -115,6 +116,7 @@ export interface PortableBuildInput {
 	readonly readTest: (entry: ReadEntry) => readonly PortableCondition[];
 	readonly flagsOf: (path: string) => readonly string[];
 	readonly valueScalarOf: (path: string) => VocabularyScalar | undefined;
+	readonly declares: (path: string, slot: string) => boolean;
 	readonly bodies: ReadonlyMap<string, Body>;
 }
 
@@ -188,6 +190,24 @@ const anchoredIn = (routes: readonly PortableSlotRoute[]) => (list: PortableSlot
 	return takers.length === 0 ? list : { ...list, anchored: takers[0]!.name };
 };
 
+const SPLIT = 'split';
+
+const sharesKind = (a: PortableSlotRoute, b: PortableSlotRoute): boolean => a.seats.some((seat) => seat.kinds.some((kind) => b.seats.some((other) => other.kinds.includes(kind))));
+
+const splitIn = (slots: readonly PortableSlotRoute[], owners: readonly (readonly number[])[], path: string, declares: (path: string, slot: string) => boolean) => {
+	const divided = new Set<PortableSlotRoute>();
+	const together = (i: number, j: number): boolean => owners.some((owner) => owner.includes(i) && owner.includes(j));
+	for (const name of new Set(slots.map((route) => route.name))) {
+		const lists = [...slots.keys()].filter((i) => slots[i]!.name === name && slots[i]!.anchored === undefined && holdsList(slots[i]!));
+		const shared = lists.filter((i) => lists.some((j) => j !== i && together(i, j) && reachApart(slots[i]!, slots[j]!) && sharesKind(slots[i]!, slots[j]!)));
+		if (shared.length === 0) continue;
+		if (shared.length > 2) throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${path}'s ${name} reaches ${shared.length} places that hold one kind, and a ${SPLIT} count divides a list between two` });
+		if (!declares(path, SPLIT)) throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${path}'s ${name} reaches two places that hold one kind, so only a ${SPLIT} count tells an item's place, and ${path} declares no ${SPLIT}` });
+		divided.add(slots[shared[1]!]!);
+	}
+	return (route: PortableSlotRoute): PortableSlotRoute => (divided.has(route) ? { ...route, split: SPLIT } : route);
+};
+
 function conflicts(a: PortableSlotRoute, b: PortableSlotRoute): boolean {
 	if (takesFirstItem(a, b) || takesFirstItem(b, a)) return false;
 	const x = builtSteps(a.steps);
@@ -237,11 +257,9 @@ function ownersOf(slots: readonly PortableSlotRoute[]): readonly (readonly numbe
 	return owners;
 }
 
-const takesList = (slot: PortableSlotRoute): boolean => slot.multiple || slot.seats.some((seat) => seat.many === true);
-
 const shapesOf = (slot: PortableSlotRoute): ReadonlySet<string> =>
 	new Set([
-		...(takesList(slot) ? slot.seats.flatMap((seat) => [...(seat.text ? ['list text'] : []), ...seat.kinds.map((kind) => `list ${kind}`)]) : []),
+		...(holdsList(slot) ? slot.seats.flatMap((seat) => [...(seat.text ? ['list text'] : []), ...seat.kinds.map((kind) => `list ${kind}`)]) : []),
 		...(slot.multiple ? [] : slot.seats.filter((seat) => seat.many !== true).flatMap((seat) => [...(seat.text ? ['one text'] : []), ...seat.kinds.map((kind) => `one ${kind}`)]))
 	]);
 
@@ -305,7 +323,7 @@ const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)
 const disjoint = (sets: readonly ReadonlySet<number>[]): boolean =>
 	sets.every((a, i) => sets.every((b, j) => i === j || [...a].every((id) => !b.has(id))));
 
-export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPlans, features, factOf, readTest, flagsOf, valueScalarOf, bodies }: PortableBuildInput): PortableBuildOutput {
+export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPlans, features, factOf, readTest, flagsOf, valueScalarOf, declares, bodies }: PortableBuildInput): PortableBuildOutput {
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
@@ -1386,6 +1404,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				throw new Error(`portable build: ${kind}'s ${unread.route.name} reads only some of the items its step ${unread.route.steps[unread.step]!.key} holds, and no other route of ${entry.vocab} reads the rest; route the other items, or read their holder whole`);
 			const owners = ownersOf(armSlots);
 			const anchoring = anchoredIn([...armSlots, ...readOnly]);
+			const anchoredSlots = armSlots.map(anchoring);
+			const splitting = splitIn(anchoredSlots, owners, entry.vocab, declares);
 			const unfilled = mount === undefined && directBuilderUnfilled(builder === undefined ? undefined : builders.get(builder), { slots: armSlots, presets: deepest, flags: flagSteps, scalar, content }, storageNodeOf(node).slots.some(isRequired));
 			for (const [i, a] of owners.entries())
 				for (const b of owners.slice(i + 1)) {
@@ -1415,7 +1435,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 						...(scientific ? { scientific } : {}),
 						...(digits === undefined ? {} : { digits }),
 						...(literals.has(kind) ? { literal: declaredValues.has(kind) ? { value: declaredValues.get(kind)! } : {} } : {}),
-						slots: armSlots.map(anchoring),
+						slots: anchoredSlots.map(splitting),
 						...(readOnly.length === 0 ? {} : { readOnly: readOnly.map(anchoring) }),
 						...(owners.length > 1 ? { owners } : {}),
 						presets: deepest,

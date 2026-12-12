@@ -13945,6 +13945,10 @@ The kind-enum entries.
 
 The query plans for each flag path, by holder kind.
 
+### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildInput::declares`
+
+Whether the vocabulary declares a slot on a path. The table emitter asks it for the `split` count that a list slot needs when two of its routes reach places that hold one kind.
+
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildOutput`
 
 The portable build table and the diagnostics raised while building it.
@@ -13973,7 +13977,7 @@ A slot of one value is not required, though the steps to it are, when every seat
 
 A path whose arms no pick test tells apart builds each arm at the holder slots that take it alone. An arm only one seat takes (one holder kind and slot) is that seat's own form, reached only from its holder. Of the group's arms that more than one seat takes, the one whose built slots include every other's is the path's root build, the arm a structure with no holder builds; when no one arm covers the rest, the path has none. An arm that alone is taken by several seats covers itself. An arm every seat of which is a slot of the path's own kinds never stands alone, so it is no candidate: python's `elif`, which sits only in an `if`'s or another `elif`'s alternative, leaves the `if` to build at the root. So typescript's `f<T>` builds at the root as its instantiation expression and the form `typeof f<T>` holds only at the type query's seat, python's bare tuple builds at the root as its expression list, typescript's destructuring declarator builds at the root over the for binding, whose one `name` it also holds, an identifier builds at the root as the word that takes its text over the alias forms that take none, and python's `*x`, whose two forms each sit in several seats and hold the same slot, has no root build. The rule reads which seats take an arm's kind, never how the grammar layer wrote the rule.
 
-A step that holds a list and is followed by another step carries the bindings' anchor (`PortableSlotStep::anchor`). A list route whose first item another route of the arm takes through an anchored step is stamped `anchored` with that route's name (`takesFirstItem`): the other route follows the list route's steps, anchors `first` where the list route ends, and anchors `first` or `only` at every list step after it. The two routes do not conflict, so one owner holds both, and python's `def` builds `doc` and `statements` through one form. An anchored route that takes any other item of a list route, or two routes that each take a list's first item, fail the emitter.
+A step that holds a list and is followed by another step carries the bindings' anchor (`PortableSlotStep::anchor`). A list route whose first item another route of the arm takes through an anchored step is stamped `anchored` with that route's name (`takesFirstItem`): the other route follows the list route's steps, anchors `first` where the list route ends, and anchors `first` or `only` at every list step after it. The two routes do not conflict, so one owner holds both, and python's `def` builds `doc` and `statements` through one form. An anchored route that takes any other item of a list route, or two routes that each take a list's first item, fail the emitter. Of two routes of one list slot that the arm builds together (one owner holds both), that reach apart (`reachApart`) and that seat a kind in common, the second is stamped `split`, naming the holder's count slot, since no item's kind tells its place; the emitter fails when the path's vocabulary declares no `split` (`PortableBuildInput::declares`), and when more than two routes of the slot hold one kind.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::emitPortableBuild`
 

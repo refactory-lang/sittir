@@ -14,7 +14,7 @@ import type {
 } from '../../../../../../types/src/portable-build.ts';
 import type { PinnedBuilders } from './engine.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
-import { flagContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
+import { buildsOnlyItem, flagContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../../../../bindings/portable-emit-input.ts';
 
 type B = PinnedBuilders;
@@ -77,10 +77,6 @@ export const pinnedGapsOf = <T extends object>(builders: T, pin: string): T => {
 };
 
 const identifierOf = (path: string): string => path.replace(/\./g, '_');
-
-const holdsList = (route: PortableSlotRoute): boolean => route.multiple || route.seats.some((seat) => seat.many === true);
-
-const buildsOnlyItem = (route: PortableSlotRoute): boolean => route.list === true && !holdsList(route);
 
 const sorted = <T>(items: Iterable<T>, key: (item: T) => string): T[] => [...items].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
 

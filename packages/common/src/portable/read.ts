@@ -4,8 +4,8 @@ import { integerValue } from '../number.ts';
 import { isErrorNode } from '../utils.ts';
 import { spelledMember } from '../spelled.ts';
 import { hasKind, type FlagHolder, type HoldingFact, type PortableClassifier } from './classify.ts';
-import { containerSlots, isNumberSlots, leafSeatOf, reachApart, readableFlags, seatHolds, spelledValueOf, textBuilt, tokenText } from './facts.ts';
-import { setsOn } from '@sittir/model/portable-seats';
+import { containerSlots, isNumberSlots, leafSeatOf, readableFlags, seatHolds, spelledValueOf, textBuilt, tokenText } from './facts.ts';
+import { reachApart, setsOn } from '@sittir/model/portable-seats';
 import { anchored, slotItems } from '../query-holds.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { slotReader } from '../record-view.ts';
@@ -424,10 +424,14 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 			const parts = joined(name, pick);
 			readRoutes.push(...parts);
 			const firstTaken = pick.route.anchored !== undefined && chosen.has(pick.route.anchored) && Array.isArray(pick.value);
-			structure[name] =
-				parts.length > 1
-					? parts.flatMap((part) => read(part.value, carried, part.route.seats) as readonly unknown[])
-					: read(firstTaken ? (pick.value as readonly unknown[]).slice(1) : pick.value, carried, pick.route.seats);
+			if (parts.length === 1 && pick.route.split === undefined) {
+				structure[name] = read(firstTaken ? (pick.value as readonly unknown[]).slice(1) : pick.value, carried, pick.route.seats);
+				continue;
+			}
+			const items = parts.map((part) => read(part.value, carried, part.route.seats));
+			structure[name] = items.flat();
+			const counted = parts.findIndex((part) => part.route.split !== undefined);
+			if (counted !== -1) structure[parts[counted]!.route.split!] = items.slice(0, counted).reduce<number>((count, part) => count + (Array.isArray(part) ? part.length : 1), 0);
 		}
 		const taken = (slot: PortableSlotRoute, items: unknown): unknown => {
 			const indices = new Set(placed.flatMap(({ fact, index }) => (fact.slot === slot.name ? [index] : [])));

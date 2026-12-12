@@ -21,3 +21,12 @@ export const flagContainersOf = <C extends Parameters<typeof setsOn>[0] & { read
 	}
 	return [...chains.values()];
 };
+
+type ListRoute = { readonly multiple: boolean; readonly list?: boolean; readonly seats: readonly { readonly many?: boolean }[] };
+
+export const holdsList = <R extends ListRoute>(route: R): boolean => route.multiple || route.seats.some((seat) => seat.many === true);
+
+export const buildsOnlyItem = <R extends ListRoute>(route: R): boolean => route.list === true && !holdsList(route);
+
+export const reachApart = (a: { readonly steps: readonly { readonly key: string }[] }, b: { readonly steps: readonly { readonly key: string }[] }): boolean =>
+	a.steps.some((step, i) => i < b.steps.length && step.key !== b.steps[i]!.key);
