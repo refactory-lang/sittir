@@ -78,6 +78,13 @@ describe('the bootstrap build', () => {
 		expect(steps.slice(1).every((s) => s.cwd === '/cache/x')).toBe(true);
 	});
 
+	it('builds the rust package and its native crate with the others', () => {
+		const built = steps.map((s) => s.args.join(' '));
+		expect(BOOTSTRAP_PACKAGES).toEqual(['scm', 'typescript', 'rust']);
+		expect(built).toContain('-C packages/rust run build');
+		expect(built).toContain('-C rust/crates/sittir-rust run build');
+	});
+
 	it('builds the model before common when the pinned checkout holds it', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'sittir-pin-model-'));
 		mkdirSync(join(dir, 'packages', 'model'), { recursive: true });
@@ -111,6 +118,12 @@ describe('a finished build', () => {
 		expect(isBootstrapped(dir)).toBe(false);
 		markBootstrapped(dir, SHA);
 		expect(isBootstrapped(dir)).toBe(true);
+	});
+
+	it('is not finished when its marker names only the packages from before rust joined', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'sittir-pin-old-'));
+		writeFileSync(join(dir, '.complete'), `${SHA}\nscm typescript\n`);
+		expect(isBootstrapped(dir)).toBe(false);
 	});
 });
 

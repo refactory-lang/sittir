@@ -92,7 +92,7 @@ interface Facts {
 }
 
 function stringValue(node: QueryString.Parsed | ImmediateString.Parsed): string {
-	return (node.stringContent()?.contents() ?? [])
+	return (node.stringContent() ?? [])
 		.map((piece) => (piece.$type === K.EscapeSequence ? piece.content() : leafText(piece)))
 		.join('');
 }
@@ -337,7 +337,7 @@ function readPattern(top: PatternNode, inherited: readonly ListElement.Parsed[],
 
 function templateOf(predicate: Predicate.Parsed): Omit<TemplateFact, 'vocabs'> | null {
 	if (predicate.prefix() !== K.Pound || predicate.type() !== K.Qmark || leafText(predicate.name()) !== 'match') return null;
-	const [target, regex] = predicate.parameters()?.elements() ?? [];
+	const [target, regex] = predicate.parameters() ?? [];
 	if (target?.$type !== K.Capture || regex?.$type !== K.String) return null;
 	const rx = stringValue(regex);
 	const holes = [...rx.matchAll(/\(\?<(\w+)>/g)].map((m) => m[1] ?? '');
@@ -347,7 +347,7 @@ function templateOf(predicate: Predicate.Parsed): Omit<TemplateFact, 'vocabs'> |
 
 function predicateFact(predicate: Predicate.Parsed): Omit<PredicateFact, 'subject'> | null {
 	if (predicate.prefix() !== K.Pound || predicate.type() !== K.Qmark) return null;
-	const parameters = predicate.parameters()?.elements() ?? [];
+	const parameters = predicate.parameters() ?? [];
 	const [subject] = parameters;
 	const tested = subject?.$type === K.Capture ? leafText(subject.name()) : null;
 	return {
@@ -666,7 +666,7 @@ function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<stri
 	const out = new Map<string, string | true>();
 	for (const predicate of predicates) {
 		if (leafText(predicate.name()) !== 'set' || predicate.type() !== K.Bang) continue;
-		const [key, value] = predicate.parameters()?.elements() ?? [];
+		const [key, value] = predicate.parameters() ?? [];
 		if (key?.$type !== K.Identifier || out.has(leafText(key))) continue;
 		out.set(leafText(key), value?.$type === K.String ? stringValue(value) : value?.$type === K.Identifier ? leafText(value) : true);
 	}
