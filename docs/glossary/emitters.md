@@ -1088,6 +1088,8 @@ the declared default where nothing is stored (`declaredSeparatorDefault`,
 through `listOptionDefaults`), and the render fills it from the options,
 whose own default is the same declaration.
 
+A single-field kind's `elements` pass `checkedSlotInput` on its canonical slot before `aliasContentAdmission`, so the list refuses what a slot of the same type refuses. Those refusals are holes, keyword text, reserved words, and the words a placed fold member reserves. A multi-field kind's flat `elements` are not checked: no one slot's facts govern them all. An element that goes through a wrapper (`toElement`) is checked by the wrapper's own builder.
+
 ### `packages/codegen/src/emitters/factories.ts::withLeadingOptions`
 
 A parameter list with the options parameter put first, typed `ListOptions<options>` so a node is never taken as the options. List builders and spread builders with registered slots share it.
@@ -12254,7 +12256,7 @@ Wraps a slot's stored value in `admitAliasContent` with one row per alias the sl
 
 ### `packages/codegen/src/emitters/factories.ts::admittedSlotInput`
 
-A slot input's admissions in order: a list slot with optional elements refuses an `undefined` hole (`admitHoles`), a spliced envelope is taken as its content (`splicedEnvelopeAdmission`), keyword text and the slot's reserved words are refused (`keywordTextRejection`), so are the words a placed fold member reserves beyond its fold (`foldReservedRejection`), then alias content is built into its alias (`aliasContentAdmission`). The typed admissions take the slot's stored type (`storedSlotType`). Shared by config slots, the positional value, and spread children.
+A slot input's admissions: the refusals of `checkedSlotInput`, then alias content is built into its alias (`aliasContentAdmission`). The typed admissions take the slot's stored type (`storedSlotType`). Shared by config slots, the positional value, and spread children.
 
 ### `packages/codegen/src/emitters/factories.ts::constructionFieldElementType`
 
@@ -14459,6 +14461,16 @@ The reserved-word checks a slot owes to the fold members it places. For each fol
 ### `packages/codegen/src/emitters/factories.ts::reservedBeyondFold`
 
 For a folded member, the `[accessor, wordset const]` pairs of its slots that carry reserved words where the fold's slot of the same name carries none or a different set (compared by `slotReservedConstName`). A kind that folds into nothing gets an empty list.
+
+### `packages/codegen/src/emitters/factories.ts::checkedSlotInput`
+
+The refusals a slot's input passes before alias content is built, in order:
+1. a list slot with optional elements refuses an `undefined` hole (`admitHoles`);
+2. a spliced envelope is taken as its content (`splicedEnvelopeAdmission`);
+3. keyword text and the slot's reserved words are refused (`keywordTextRejection`);
+4. the words a placed fold member reserves beyond its fold are refused (`foldReservedRejection`).
+
+`admittedSlotInput` runs them on every config slot, positional value and spread children. A single-field separated list runs them on its canonical slot, before its own `aliasContentAdmission`. That way, a list refuses what a slot of the same type refuses.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

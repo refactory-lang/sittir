@@ -694,10 +694,13 @@ function admittedSlotInput(
 	kindEntries: readonly KindEnumEntry[],
 	typeName: string
 ): string {
+	return aliasContentAdmission(f, checkedSlotInput(f, expr, nodeMap, kindEntries, typeName), nodeMap, kindEntries, storedSlotType(f, typeName));
+}
+
+function checkedSlotInput(f: AssembledNonterminal, expr: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], typeName: string): string {
 	const holed = isMultiple(f) && hasOptionalElements(f) ? `admitHoles(${expr}, '${typeName}.${f.propertyName}')` : expr;
 	const unspliced = splicedEnvelopeAdmission(f, holed, nodeMap, kindEntries, typeName);
-	const admitted = foldReservedRejection(f, keywordTextRejection(f, unspliced, nodeMap, kindEntries, typeName), nodeMap, kindEntries, typeName);
-	return aliasContentAdmission(f, admitted, nodeMap, kindEntries, storedSlotType(f, typeName));
+	return foldReservedRejection(f, keywordTextRejection(f, unspliced, nodeMap, kindEntries, typeName), nodeMap, kindEntries, typeName);
 }
 
 function foldReservedRejection(f: AssembledNonterminal, expr: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], typeName: string): string {
@@ -3589,7 +3592,8 @@ function emitSeparatedListFactory(
 		contentHead.push(`  const _mapped = elements.map((e): T.${w.typeName} => toElement(e, { ${listElementFields(listElementFacts(node, nodeMap, kindEntries)!, '', false)} }) as T.${w.typeName});`);
 		contentHead.push(`  const ${contentStorageKey} = _mapped;`);
 	} else {
-		const admitted = aliasContentAdmission(buildSeparatedListContentSlot(nodeStorage), 'elements', nodeMap, kindEntries, surface.storageElementsType);
+		const checked = canonical === undefined ? 'elements' : checkedSlotInput(canonical, 'elements', nodeMap, kindEntries, node.typeName);
+		const admitted = aliasContentAdmission(buildSeparatedListContentSlot(nodeStorage), checked, nodeMap, kindEntries, surface.storageElementsType);
 		contentHead.push(`  const ${contentStorageKey} = ${admitted};`);
 	}
 	const sideHead: string[] = [];

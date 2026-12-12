@@ -15227,7 +15227,7 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -15490,7 +15490,7 @@ function _buildTupleTypeMembers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
-	const _item = elements;
+	const _item = rejectReservedText(elements, 'TupleTypeMembers.items', TSKindId.Identifier, _reservedWordset_global);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();

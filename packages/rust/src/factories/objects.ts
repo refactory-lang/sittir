@@ -13536,7 +13536,7 @@ function _buildUseClauses(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.UseClauses.Bound {
 	currentHandle()?.admit?.(TSKindId.UseClauses, elements);
-	const _item = elements;
+	const _item = rejectKeywordText(elements, 'UseClauses.items', TSKindId.Identifier, ['self', 'super', 'crate']);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();

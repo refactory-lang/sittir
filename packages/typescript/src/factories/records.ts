@@ -19917,7 +19917,7 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -19938,7 +19938,7 @@ function _buildTypes$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -19973,7 +19973,7 @@ function _buildTypes$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
 			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
 		}
 		case 'delimiter': {
@@ -20194,7 +20194,7 @@ function _buildTupleTypeMembers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
-	const _item = elements;
+	const _item = rejectReservedText(elements, 'TupleTypeMembers.items', TSKindId.Identifier, _reservedWordset_global);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_members', { items: _item });
@@ -20215,7 +20215,7 @@ function _buildTupleTypeMembers$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
-	const _item = elements;
+	const _item = rejectReservedText(elements, 'TupleTypeMembers.items', TSKindId.Identifier, _reservedWordset_global);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_members', { items: _item });
@@ -20260,7 +20260,12 @@ function _buildTupleTypeMembers$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectReservedText(
+				elements,
+				'TupleTypeMembers.items',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.TupleTypeMembers as const,

@@ -16437,7 +16437,7 @@ function _buildUseClauses(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.UseClauses.Bound {
 	currentHandle()?.admit?.(TSKindId.UseClauses, elements);
-	const _item = elements;
+	const _item = rejectKeywordText(elements, 'UseClauses.items', TSKindId.Identifier, ['self', 'super', 'crate']);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_clauses', { items: _item });
@@ -16471,7 +16471,7 @@ function _buildUseClauses$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.UseClauses.Bound {
 	currentHandle()?.admit?.(TSKindId.UseClauses, elements);
-	const _item = elements;
+	const _item = rejectKeywordText(elements, 'UseClauses.items', TSKindId.Identifier, ['self', 'super', 'crate']);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_clauses', { items: _item });
@@ -16540,7 +16540,7 @@ function _buildUseClauses$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectKeywordText(elements, 'UseClauses.items', TSKindId.Identifier, ['self', 'super', 'crate']);
 			return setSlot(
 				source,
 				TSKindId.UseClauses as const,
