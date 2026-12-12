@@ -27,7 +27,7 @@ const complexIn = (value: unknown): Read | undefined => {
 
 describe.each(STORAGES)("a complex pattern's leading minus is a flag, in %s", (_storage, storage) => {
 	const engineOf = () => createEngine(python, { api: 'strict', ...storage });
-	const sign = (is: unknown): Guard => (is as { pattern: { complex: { sign: Guard } } }).pattern.complex.sign;
+	const negative = (is: unknown): Guard => (is as { pattern: { complex: { negative: Guard } } }).pattern.complex.negative;
 
 	it('holds on a parsed pattern that writes the minus, and not on one that does not', async () => {
 		using engine = await engineOf();
@@ -37,16 +37,16 @@ describe.each(STORAGES)("a complex pattern's leading minus is a flag, in %s", (_
 				.$query()
 				.$descendants.ofType(python.kinds.ComplexPattern)
 		];
-		expect(patterns(caseOf('-1+2j')).map(sign(runtime.is))).toEqual([true]);
-		expect(patterns(caseOf('1+2j')).map(sign(runtime.is))).toEqual([false]);
+		expect(patterns(caseOf('-1+2j')).map(negative(runtime.is))).toEqual([true]);
+		expect(patterns(caseOf('1+2j')).map(negative(runtime.is))).toEqual([false]);
 	});
 
 	it('reads the minus as a flag of the pattern', async () => {
 		using engine = await engineOf();
 		const runtime = await portableRuntime(engine);
 		const read = (pattern: string): Read | undefined => complexIn(runtime.read(runtime.engine.parse(caseOf(pattern))));
-		expect(read('-1+2j')).toMatchObject({ $path: 'pattern.complex.add', $flags: ['sign'] });
-		expect(read('-1-2j')).toMatchObject({ $path: 'pattern.complex.subtract', $flags: ['sign'] });
+		expect(read('-1+2j')).toMatchObject({ $path: 'pattern.complex.add', $flags: ['negative'] });
+		expect(read('-1-2j')).toMatchObject({ $path: 'pattern.complex.subtract', $flags: ['negative'] });
 		expect(read('1+2j')).toMatchObject({ $path: 'pattern.complex.add' });
 		expect(read('1+2j')).not.toHaveProperty('$flags');
 	});

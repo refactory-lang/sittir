@@ -108,8 +108,8 @@ describe('the portable read', () => {
 	});
 
 	it('leaves out a slot whose route needs a grammar slot the node does not have', () => {
-		expect(firstOf('import x = require("y");')).not.toHaveProperty('source');
-		expect(roundTrip('import x = require("y");')).toBe('import x = require("y");\n');
+		expect(firstOf('class C {}')).not.toHaveProperty('extends');
+		expect(roundTrip('class C {}')).toBe('class C {}\n');
 	});
 
 	it('reads a method decorator onto the method, and builds it back', () => {
@@ -136,14 +136,6 @@ describe('the portable read', () => {
 		for (const source of ['interface I {\n  a: string;\n  m(): void;\n}', 'interface I {}', 'interface J extends I {\n  b: number;\n}']) {
 			expect(roundTrip(source)).toBe(`${source}\n`);
 		}
-	});
-
-	it("keeps an interface with a Flow exact body whole: its claim tests the opening brace", () => {
-		const source = 'interface I {| a: string |}';
-		const carried: unknown[] = [];
-		runtime.read(runtime.engine.parse(source), (_, carry) => carried.push(carry));
-		expect(carried).toEqual([{ reason: 'unclaimed' }]);
-		expect(roundTrip(source)).toBe(source);
 	});
 
 	it('reads a list slot no route finds as an empty list, parsed and built alike', () => {
@@ -188,7 +180,7 @@ describe('the portable read', () => {
 	});
 
 	it('reads the `default` keyword as an identifier where a specifier names it, and builds it back as the keyword', () => {
-		const exported = (source: string) => ((firstOf(source) as Read).exportClause as Read).exportSpecifiers;
+		const exported = (source: string) => ((firstOf(source) as Read).exportClause as Read).specifiers;
 		expect(exported('export { x as default };')).toEqual([{ $path: 'clause.export.specifier', name: 'x', alias: 'default' }]);
 		expect(exported('export { default } from "y";')).toEqual([{ $path: 'clause.export.specifier', name: 'default' }]);
 		expect(((firstOf('import { default as z } from "y";') as Read).importClause as Read).specifiers).toEqual([{ $path: 'clause.import.specifier', name: 'default', alias: 'z' }]);

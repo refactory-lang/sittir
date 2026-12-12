@@ -79,7 +79,7 @@ describe('the portable read', () => {
 				{ $path: 'literal.string.escape', $value: '{{' },
 				{ $path: 'literal.string.text', $value: 'b' },
 				{ $path: 'literal.string.escape', $value: 'n' },
-				{ $path: 'expression.interpolation', expression: 'c', formatSpecifier: { $path: 'expression.interpolation.format', elements: ['>3'] } }
+				{ $path: 'expression.interpolation', expression: 'c', formatSpec: { $path: 'expression.interpolation.format', elements: ['>3'] } }
 			]
 		});
 		expect(roundTrip(source)).toBe(`${source}\n`);
@@ -274,14 +274,14 @@ describe('the portable read', () => {
 	});
 
 	it('reads a print statement\'s destination and arguments, and its trailing comma as a flag', () => {
-		expect(firstOf('print a, b,')).toEqual({ $path: 'statement.print', arguments: ['a', 'b'], $flags: ['trailingComma'] });
+		expect(firstOf('print a, b,')).toEqual({ $path: 'statement.print', arguments: ['a', 'b'], $flags: ['suppressNewline'] });
 		expect(firstOf('print >> f')).toEqual({ $path: 'statement.print', destination: 'f', arguments: [] });
-		expect(firstOf('print >> f, a,')).toEqual({ $path: 'statement.print', destination: 'f', arguments: ['a'], $flags: ['trailingComma'] });
+		expect(firstOf('print >> f, a,')).toEqual({ $path: 'statement.print', destination: 'f', arguments: ['a'], $flags: ['suppressNewline'] });
 	});
 
 	it('refuses a print statement\'s trailing comma after no arguments', () => {
-		expect(() => runtime.build({ $path: 'statement.print', destination: 'f', arguments: [], $flags: ['trailingComma'] } as never)).toThrow(
-			/trailingComma is the trailing separator of the list at arguments, which holds nothing/
+		expect(() => runtime.build({ $path: 'statement.print', destination: 'f', arguments: [], $flags: ['suppressNewline'] } as never)).toThrow(
+			/suppressNewline is the trailing separator of the list at arguments, which holds nothing/
 		);
 	});
 
@@ -293,7 +293,7 @@ describe('the portable read', () => {
 		const render = (flags: readonly string[], options?: object): string =>
 			String(runtime.engine.render(runtime.build({ $path: 'statement.print', arguments: ['a'], $flags: flags } as never) as never, options as never));
 		expect(render([])).toBe('print a');
-		expect(render(['trailingComma'])).toBe('print a,');
-		expect(render(['trailingComma'], { printArguments: { item: { delimiter: Delimiter.None } } })).toBe('print a,');
+		expect(render(['suppressNewline'])).toBe('print a,');
+		expect(render(['suppressNewline'], { printArguments: { item: { delimiter: Delimiter.None } } })).toBe('print a,');
 	});
 });

@@ -6,7 +6,7 @@ const ts = await typescript.createEngine();
 export function rebuildFormatLoose() {
 	return ts.build.program({
 		statements: [ts.build.importStatement.clauseFrom({
-			typeKeyword: ts.kinds.TypeKeyword,
+			typeKeyword: true,
 			importClause: ts.build.namedImports(ts.build.importSpecifierName({
 				name: "FormatRecord",
 			}), ts.build.importSpecifierName({
@@ -260,7 +260,7 @@ export function rebuildFormatLoose() {
 					name: "delta",
 					type: ts.kinds.NumberKeyword,
 				})),
-				returnType: ts.build.typeAnnotation("FormatRecord"),
+				returnType: ts.build.identifier("FormatRecord"),
 				body: [ts.build.lexicalDeclaration({
 					kind: ts.kinds.ConstKeyword,
 					declarators: [ts.build.variableDeclaratorPlain({

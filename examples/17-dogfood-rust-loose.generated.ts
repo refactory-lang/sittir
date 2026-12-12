@@ -49,7 +49,7 @@ export function rebuildSpliceLoose() {
 				})),
 			}).$trivia.leading(rs.build.lineComment.docOuter(" `start_pos` or `end_pos` isn't a UTF-8 char boundary.\n"))],
 		}), rs.build.implItemBody.positiveClause({
-			traitClause: rs.build.qualifiedIdentifier({
+			trait: rs.build.qualifiedIdentifier({
 				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: "std",
 					name: "fmt",
@@ -68,7 +68,7 @@ export function rebuildSpliceLoose() {
 						type: rs.build.referenceType({
 							exclusive: true,
 							type: rs.build.genericType({
-								type: rs.build.qualifiedIdentifier({
+								name: rs.build.qualifiedIdentifier({
 									qualifier: rs.build.qualifiedIdentifier({
 										qualifier: "std",
 										name: "fmt",
@@ -156,7 +156,7 @@ export function rebuildSpliceLoose() {
 				}),
 			}),
 		}), rs.build.implItemBody.positiveClause({
-			traitClause: rs.build.qualifiedIdentifier({
+			trait: rs.build.qualifiedIdentifier({
 				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: "std",
 					name: "error",
@@ -177,12 +177,12 @@ export function rebuildSpliceLoose() {
 				mutable: true,
 				name: "edits",
 				type: rs.build.genericType({
-					type: "Vec",
+					name: "Vec",
 					typeArguments: "Edit",
 				}),
 			})),
 			returnType: rs.build.genericType({
-				type: "Result",
+				name: "Result",
 				typeArguments: ["String", "SpliceError"],
 			}),
 			body: rs.build.block({

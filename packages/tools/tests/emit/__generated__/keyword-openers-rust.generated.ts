@@ -13,7 +13,7 @@ export function rebuildKeywordOpenersRustGenerated() {
 			parameters: rs.build.parameters(rs.build.parametersElements(rs.build.parameter({
 				name: rs.build.identifier("a"),
 				type: rs.build.genericType({
-					type: rs.build.identifier("Vec"),
+					name: rs.build.identifier("Vec"),
 					typeArguments: rs.build.typeArguments(rs.build.identifier("T")),
 				}),
 			}), rs.build.parameter({
@@ -25,7 +25,7 @@ export function rebuildKeywordOpenersRustGenerated() {
 				}),
 			}))),
 			returnType: rs.build.genericType({
-				type: rs.build.identifier("Option"),
+				name: rs.build.identifier("Option"),
 				typeArguments: rs.build.typeArguments(rs.build.tupleType(rs.build.identifier("Foo"), rs.build.identifier("Foo"))),
 			}),
 			body: rs.build.block({

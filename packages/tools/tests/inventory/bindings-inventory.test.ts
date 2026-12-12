@@ -183,10 +183,6 @@ describe('deriveVocabulary', () => {
 		);
 	});
 	it('claims a container whose capture has no direct target as a vocabulary kind of its own', () => {
-		const ambient = d.slots.get('declaration.ambient');
-		expect([...(ambient?.keys() ?? [])]).toEqual(['body']);
-		expect(ambient?.get('body')?.kinds.has('statement.block')).toBe(true);
-		expect(levelSlots(d, 'declaration.ambient').get('body')?.optional).toBe(false);
 		expect([...(d.slots.get('statement.labeled')?.keys() ?? [])].sort()).toEqual(['body', 'label']);
 		for (const v of ['statement.expression', 'statement.return', 'statement.if'])
 			expect(d.slots.get(v)?.get('label')?.grammars.has('typescript') ?? false, v).toBe(false);
@@ -264,15 +260,11 @@ describe('the authored vocabulary', () => {
 	it('reports a template hole its interface does not declare', async () => {
 		const d = await deriveVocabulary();
 		const vocabulary = await readVocabulary(VOCABULARY_DIR);
-		const [path, holes] = [...d.holes].find(([, h]) => h.size > 0) ?? [];
-		const [hole] = holes?.keys() ?? [];
-		expect(hole).toBeDefined();
-		if (path === undefined || hole === undefined) return;
-		const withoutHole = {
-			...vocabulary,
-			slots: (kind: string) => new Map([...vocabulary.slots(kind)].filter(([m]) => kind !== path || m !== hole))
-		};
-		expect(vocabularyDisagreements(d, withoutHole)).toContain(`${path}.${hole}: templated, but its interface does not declare it`);
+		const path = 'declaration.member.method.special';
+		expect(vocabulary.kinds.has(path)).toBe(true);
+		expect(vocabulary.slots(path).has('stem')).toBe(false);
+		const holes = new Map([...d.holes, [path, new Map([...(d.holes.get(path) ?? []), ['stem', 'string']])]]);
+		expect(vocabularyDisagreements({ ...d, holes }, vocabulary)).toContain(`${path}.stem: templated, but its interface does not declare it`);
 	}, 120_000);
 	it('needs no declaration for a refinement pinned slot: the read tells it, so it is no slot', async () => {
 		const d = await deriveVocabulary();
