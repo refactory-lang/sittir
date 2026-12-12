@@ -251,6 +251,15 @@ way — shallow paths applied before deep ones, last write wins.
 An address naming no site is an error, at load time and at runtime. A typo must
 not resolve to a silent no-op.
 
+**A bare field address on an option names the option alone.** On a slot
+registered as an option, `sign:` names the option, and its spacing sites are
+reached only as `sign:/before` and `sign:/after`, so no declaration names both
+an option and a spacing site, and registration and emit resolve it alike. A
+choice field that is not registered keeps its seams under a bare `x:`. A
+registered choice of several spellings is named by its field: the sign of
+typescript's mapped-type modifiers takes `sign:/after`, and its spellings `"-"/after` and
+`"+"/after` still address their own seams.
+
 ## Storing: sorted numbering, runs, one dense vector
 
 Sites are **numbered by canonical sorted path order**, which makes the flat
