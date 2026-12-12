@@ -1,6 +1,7 @@
 import { createInterface } from 'node:readline';
 import { BindingsSyntaxError } from './facts.ts';
 import { bindingPatternsInProcess, readBindingsInProcess, roundTripBindingsInProcess } from './pinned-reader.ts';
+import { rebuildFileInProcess } from './pinned-rebuild.ts';
 import { exportedStringsInProcess } from './pinned-typescript.ts';
 import { vocabularyDeclaredInProcess, vocabularyFeatureIndexInProcess } from './pinned-vocabulary.ts';
 import type { PortableBuildTable } from '@sittir/types';
@@ -18,6 +19,7 @@ const READS: { readonly [M in PinnedReaderMode]: (input: PinnedInput<M>) => Prom
 	vocabularyDeclared: vocabularyDeclaredInProcess,
 	vocabularyFeatureIndex: vocabularyFeatureIndexInProcess,
 	exportedStrings: exportedStringsInProcess,
+	rebuildFile: rebuildFileInProcess,
 	portableBuild: async (input) => ((await import(EMITTER_ENTRY.href)) as PortableEmitter).emitPortableBuildInProcess(input)
 };
 
