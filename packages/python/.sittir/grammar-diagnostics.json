@@ -754,7 +754,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.resource: arm 169 builds value through more than one form"
+    "message": "element.resource: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",

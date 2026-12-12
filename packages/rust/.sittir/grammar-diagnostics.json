@@ -988,7 +988,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function: arm 208 builds parameters through more than one form"
+    "message": "declaration.function: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -996,7 +996,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.private: arm 208 builds parameters through more than one form"
+    "message": "declaration.function.private: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1004,7 +1004,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public: arm 208 builds parameters through more than one form"
+    "message": "declaration.function.public: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1012,7 +1012,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public.internal: arm 208 builds parameters through more than one form"
+    "message": "declaration.function.public.internal: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1020,7 +1020,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public.parent: arm 208 builds parameters through more than one form"
+    "message": "declaration.function.public.parent: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1028,7 +1028,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.public.restricted: arm 208 builds parameters through more than one form"
+    "message": "declaration.function.public.restricted: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1036,7 +1036,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature: arm 209 builds parameters through more than one form"
+    "message": "declaration.function.signature: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1044,7 +1044,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature.private: arm 209 builds parameters through more than one form"
+    "message": "declaration.function.signature.private: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1052,7 +1052,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature.public: arm 209 builds parameters through more than one form"
+    "message": "declaration.function.signature.public: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1060,7 +1060,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature.public.internal: arm 209 builds parameters through more than one form"
+    "message": "declaration.function.signature.public.internal: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1068,7 +1068,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature.public.parent: arm 209 builds parameters through more than one form"
+    "message": "declaration.function.signature.public.parent: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1076,7 +1076,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature.public.restricted: arm 209 builds parameters through more than one form"
+    "message": "declaration.function.signature.public.restricted: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1220,7 +1220,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1228,7 +1228,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.private: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1236,7 +1236,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1244,7 +1244,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1252,7 +1252,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1260,7 +1260,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1268,7 +1268,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1276,7 +1276,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1284,7 +1284,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1292,7 +1292,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1300,7 +1300,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1308,7 +1308,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1748,7 +1748,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call: arm 275 builds function through more than one form"
+    "message": "expression.call: a container at expression with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1756,7 +1756,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.member: arm 275 builds function through more than one form"
+    "message": "expression.call.member: a container at expression with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -1764,7 +1764,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.qualified: arm 275 builds function through more than one form"
+    "message": "expression.call.qualified: a container at expression with no builder of its own"
   },
   {
     "scope": "grammar",

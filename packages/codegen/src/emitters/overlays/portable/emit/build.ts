@@ -13,6 +13,7 @@ import type {
 	PortableSpelledFact
 } from '../../../../../../types/src/portable-build.ts';
 import type { PinnedBuilders } from './engine.ts';
+import { flagFormOf } from '@sittir/model/portable-forms';
 import { flagContainersOf, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../../../../bindings/portable-emit-input.ts';
 
@@ -1248,6 +1249,92 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		];
 	};
 
+	const presentOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand => {
+		const routes = arm.slots.filter((route) => route.name === name);
+		const flag = (rowOf(path)?.flags ?? []).includes(name) ? [flagged(value, name)] : [];
+		const given = dot(value, name);
+		const stated = binary(given, '!==', id('undefined'));
+		const filled = routes.every((route) => route.nonEmpty === true) ? and([stated, not(paren(and([call(dot(id('Array'), 'isArray'), given), binary(dot(given, 'length'), '===', num(0))])!))])! : stated;
+		return or([...(routes.length === 0 ? [] : [paren(filled)]), ...flag]) ?? t.false;
+	};
+	const requiresMet = (path: string, arm: PortableBuildArm, route: PortableSlotRoute, value: Primary): Operand =>
+		and((route.requires ?? []).map((group) => paren(or(group.map((name) => presentOf(path, arm, name, value)))!)))!;
+	const met = (route: PortableSlotRoute): PortableSlotRoute => (route.requires === undefined ? route : { ...route, requires: undefined });
+	const besideGuards = (path: string, arm: PortableBuildArm, value: Primary): Statement[] =>
+		arm.slots.flatMap((route) =>
+			route.requires === undefined
+				? []
+				: [when(and([not(paren(absent(route, value))), not(paren(requiresMet(path, arm, route, value)))])!, raise(str(`portable build: ${path}: ${route.name} builds only beside ${route.requires.map((group) => group.join(' or ')).join(' and ')}`)))]
+		);
+	const seatedPaths = (route: PortableSlotRoute): readonly string[] => Object.keys(table.paths).filter((at) => fittingOf(at, route.seats).length > 0).sort();
+	const seatsOnlyNodes = (route: PortableSlotRoute): boolean =>
+		!route.multiple &&
+		route.list !== true &&
+		route.takers === undefined &&
+		route.seats.every((seat) => seat.leaf === undefined && seat.text !== true && seat.many !== true && seat.texts === undefined && seat.tokens === undefined && seat.pattern === undefined && seat.count !== true && seat.contents === undefined);
+	const seatedApart = (left: PortableSlotRoute, right: PortableSlotRoute): boolean => {
+		const kinds = new Set(left.seats.flatMap((seat) => seat.kinds));
+		const paths = new Set(seatedPaths(left));
+		return seatsOnlyNodes(left) && seatsOnlyNodes(right) && !right.seats.some((seat) => seat.kinds.some((kind) => kinds.has(kind))) && !seatedPaths(right).some((at) => paths.has(at));
+	};
+	const seated = (path: string, route: PortableSlotRoute, value: Primary): Operand => {
+		const paths = seatedPaths(route);
+		const tails = input.tails?.[path]?.[route.name] ?? {};
+		const spellings = [...paths, ...paths.flatMap((at) => tails[at] ?? [])];
+		const decided = input.decided[path]?.[route.name];
+		const structure = or([
+			call(dot(t.array(...spellings.map(str)), 'includes'), dot(value, '$path')),
+			...(decided !== undefined && paths.includes(decided) ? [binary(dot(value, '$path'), '===', id('undefined'))] : [])
+		])!;
+		return or([
+			paren(and([binary(dot(value, '$type'), '===', id('undefined')), paren(structure)])!),
+			call(dot(t.array(...[...new Set(route.seats.flatMap((seat) => seat.kinds))].sort((a, b) => a - b).map(num)), 'includes'), kindOf(value))
+		])!;
+	};
+	const formChoiceOf = (path: string, arm: PortableBuildArm): { readonly undecided?: string; readonly tested: ReadonlySet<PortableSlotRoute> } => {
+		const flags = new Set(rowOf(path)?.flags ?? []);
+		const tested = new Set<PortableSlotRoute>();
+		const routeIn = (owner: readonly number[], name: string): PortableSlotRoute | undefined => owner.map((i) => arm.slots[i]!).find((route) => route.name === name && !buildsOnlyItem(route));
+		const owners = arm.owners ?? [];
+		for (const [at, a] of owners.entries())
+			for (const b of owners.slice(at + 1)) {
+				const names = new Set(a.map((i) => arm.slots[i]!.name).filter((name) => b.some((j) => arm.slots[j]!.name === name)));
+				for (const name of names) {
+					const [left, right] = [routeIn(a, name), routeIn(b, name)];
+					if (left === undefined || right === undefined || left === right) continue;
+					const [l, r] = [flagFormOf(left.steps, arm.flags), flagFormOf(right.steps, arm.flags)];
+					if (l !== undefined && r !== undefined && l.flag === r.flag && l.set !== r.set) names.delete(name);
+					else if (seatedApart(left, right)) {
+						names.delete(name);
+						tested.add(left).add(right);
+					}
+				}
+				for (let shrunk = true; shrunk; ) {
+					shrunk = false;
+					for (const name of names)
+						if ([routeIn(a, name), routeIn(b, name)].some((route) => (route?.requires ?? []).some((group) => !group.some((other) => names.has(other) || flags.has(other))))) {
+							names.delete(name);
+							shrunk = true;
+						}
+				}
+				const undecided = [...names].find((name) => {
+					const [left, right] = [routeIn(a, name), routeIn(b, name)];
+					return left !== undefined && right !== undefined && left !== right;
+				});
+				if (undecided !== undefined) return { undecided, tested };
+			}
+		return { tested };
+	};
+	const formTests = (path: string, arm: PortableBuildArm, route: PortableSlotRoute, value: Primary, tested: ReadonlySet<PortableSlotRoute>): Operand[] => {
+		const flag = flagFormOf(route.steps, arm.flags);
+		const tests = [
+			...(route.requires === undefined ? [] : [paren(requiresMet(path, arm, route, value))]),
+			...(flag === undefined ? [] : [flag.set ? flagged(value, flag.flag) : not(flagged(value, flag.flag))]),
+			...(tested.has(route) ? [paren(seated(path, route, dot(value, route.name)))] : [])
+		];
+		return tests.length === 0 ? [] : [paren(or([paren(absent(route, value)), paren(and(tests)!)])!)];
+	};
+
 	const armBody = (path: string, arm: PortableBuildArm, input: () => Built<B['identifier']>): Statement[] => {
 		if (arm.builder === undefined && arm.seated === undefined) {
 			if (arm.slots.length > 0 || arm.presets.length > 0 || Object.keys(arm.flags).length > 0 || arm.content !== undefined) return fail(`fixed-text arm ${arm.kind} takes slots`);
@@ -1286,28 +1373,28 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const onlyItems = (routes: readonly PortableSlotRoute[]): Statement[] => routes.map((route) => constant(onlyItemName(route), call(id(onlyItemFunction(path, arm, route)), dot(input(), route.name))));
 		const refused = raise(str(`${path}: no form of arm ${arm.kind} takes the slots it states together`));
 		if (arm.owners === undefined) {
-			const built = ret(formBuilt(path, arm, arm.builder, arm.slots, input));
+			const built = ret(formBuilt(path, arm, arm.builder, arm.slots.map(met), input));
+			const guards = besideGuards(path, arm, input());
 			const items = arm.slots.filter(buildsOnlyItem);
-			if (items.length === 0) return [built];
+			if (items.length === 0) return [...guards, built];
 			const taken = (route: PortableSlotRoute): Operand => {
 				const only = binary(id(onlyItemName(route)), '!==', id('undefined'));
 				return route.steps[0]?.optional === true ? or([only, absent(route, input())])! : only;
 			};
-			return [...onlyItems(items), when(and(items.map(taken))!, built), refused];
+			return [...guards, ...onlyItems(items), when(and(items.map(taken))!, built), refused];
 		}
 		const onlyItem = (i: number): boolean => buildsOnlyItem(arm.slots[i]!);
-		const routes = new Map<string, number>();
-		for (const i of arm.owners.flat()) {
-			if (onlyItem(i)) continue;
-			const name = arm.slots[i]!.name;
-			if ((routes.get(name) ?? i) !== i) return fail(`arm ${arm.kind} builds ${name} through more than one form`);
-			routes.set(name, i);
-		}
+		const { undecided, tested } = formChoiceOf(path, arm);
+		if (undecided !== undefined) return fail(`arm ${arm.kind} builds ${undecided} through more than one form`);
 		const statements: Statement[] = [];
 		for (const owner of [...arm.owners.filter((owner) => owner.some(onlyItem)), ...arm.owners.filter((owner) => !owner.some(onlyItem))]) {
-			const held = new Set(owner.map((i) => arm.slots[i]!.name));
-			const built = ret(formBuilt(path, arm, arm.builder, owner.map((i) => arm.slots[i]!), input));
-			const condition = and(arm.slots.filter((slot, i, slots) => !held.has(slot.name) && slots.findIndex((other) => other.name === slot.name) === i).map((slot) => absent(slot, input())));
+			const routes = owner.map((i) => arm.slots[i]!);
+			const held = new Set(routes.map((route) => route.name));
+			const built = ret(formBuilt(path, arm, arm.builder, routes.map(met), input));
+			const condition = and([
+				...arm.slots.filter((slot, i, slots) => !held.has(slot.name) && slots.findIndex((other) => other.name === slot.name) === i).map((slot) => absent(slot, input())),
+				...routes.flatMap((route) => formTests(path, arm, route, input(), tested))
+			]);
 			const items = owner.filter(onlyItem).map((i) => arm.slots[i]!);
 			const taken =
 				items.length === 0
