@@ -4284,7 +4284,6 @@ const declaration_function$170_decorators = (value: declaration_function$170_dec
 	}
 };
 type declaration_function$170_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -4358,57 +4357,23 @@ type declaration_function$170_doc$Item =
 	  };
 const declaration_function$170_doc = (value: declaration_function$170_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-		return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+		return untexted('declaration.function.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-			)
-		);
+		return unbuilt('declaration.function.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-				)
-			);
+			return unbuilt('declaration.function.doc', { $path: 'literal.number.integer' });
 		}
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-			)
-		);
+		return unbuilt('declaration.function.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-				)
-			);
-		if (value === false)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-				)
-			);
+		if (value === true) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-					213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252,
-					253, 260, 261, 262, 292, 293, 294, 295, 296, 303, 304, 305, 306
-				]
-			)
-		)
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
+		if (seated(value, [253])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.function.doc', value);
 	}
 	switch (value.$path) {
@@ -4473,69 +4438,33 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === false)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value }))
-						)
-					);
+				if (value.$value === false) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === true)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value }))
-						)
-					);
+				if (value.$value === true) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.function.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.function.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.function.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.function.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(
-							literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-						)
-					)
-				);
+				return unbuilt('declaration.function.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		default:
@@ -8548,7 +8477,6 @@ const declaration_member_property_getter$359_decorators = (
 	}
 };
 type declaration_member_property_getter$359_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -8622,57 +8550,23 @@ type declaration_member_property_getter$359_doc$Item =
 	  };
 const declaration_member_property_getter$359_doc = (value: declaration_member_property_getter$359_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-		return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+		return untexted('declaration.member.property.getter.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-			)
-		);
+		return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-				)
-			);
+			return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer' });
 		}
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-			)
-		);
+		return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-				)
-			);
-		if (value === false)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-				)
-			);
+		if (value === true) return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-					213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252,
-					253, 260, 261, 262, 292, 293, 294, 295, 296, 303, 304, 305, 306
-				]
-			)
-		)
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
+		if (seated(value, [253])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.member.property.getter.doc', value);
 	}
 	switch (value.$path) {
@@ -8738,68 +8632,34 @@ const declaration_member_property_getter$359_doc = (value: declaration_member_pr
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value }))
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === true)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value }))
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(
-							literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		default:
@@ -10497,7 +10357,6 @@ const declaration_member_property_setter$359_decorators = (
 	}
 };
 type declaration_member_property_setter$359_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -10571,57 +10430,23 @@ type declaration_member_property_setter$359_doc$Item =
 	  };
 const declaration_member_property_setter$359_doc = (value: declaration_member_property_setter$359_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-		return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+		return untexted('declaration.member.property.setter.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-			)
-		);
+		return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-				)
-			);
+			return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer' });
 		}
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-			)
-		);
+		return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-				)
-			);
-		if (value === false)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-				)
-			);
+		if (value === true) return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-					213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252,
-					253, 260, 261, 262, 292, 293, 294, 295, 296, 303, 304, 305, 306
-				]
-			)
-		)
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
+		if (seated(value, [253])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.member.property.setter.doc', value);
 	}
 	switch (value.$path) {
@@ -10687,68 +10512,34 @@ const declaration_member_property_setter$359_doc = (value: declaration_member_pr
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value }))
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === true)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value }))
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(
-							literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		default:
@@ -15869,7 +15660,6 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$179
 	}
 };
 type declaration_type_class$179_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -15943,57 +15733,23 @@ type declaration_type_class$179_doc$Item =
 	  };
 const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
-		return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))));
+		return untexted('declaration.type.class.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-			)
-		);
+		return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-				)
-			);
+			return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer' });
 		}
-		return b.simpleStatements(
-			b.simpleStatementsElements(
-				b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-			)
-		);
+		return unbuilt('declaration.type.class.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-				)
-			);
-		if (value === false)
-			return b.simpleStatements(
-				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-				)
-			);
+		if (value === true) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-					213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252,
-					253, 260, 261, 262, 292, 293, 294, 295, 296, 303, 304, 305, 306
-				]
-			)
-		)
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
+		if (seated(value, [253])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.type.class.doc', value);
 	}
 	switch (value.$path) {
@@ -16058,69 +15814,33 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === false)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value }))
-						)
-					);
+				if (value.$value === false) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === true)
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value }))
-						)
-					);
+				if (value.$value === true) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.type.class.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(
-								literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-							)
-						)
-					);
+					return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer' });
 				}
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-					)
-				);
+				return unbuilt('declaration.type.class.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(
-							literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-						)
-					)
-				);
+				return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		default:

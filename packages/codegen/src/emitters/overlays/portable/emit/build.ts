@@ -347,6 +347,21 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const rowOf = (path: string): PortableBuildPath | undefined => (Object.hasOwn(table.paths, path) ? table.paths[path] : undefined);
 	const seatsFor = (arm: PortableBuildArm, seats: readonly PortableSeat[]): readonly PortableSeat[] =>
 		seats.filter((seat) => (arm.holders === undefined || arm.holders.some(([holder, slot]) => holder === seat.at[0] && slot === seat.at[1])) && seat.kinds.includes(arm.kind));
+	const keptSeat =
+		(reads: readonly number[]) =>
+		(seat: PortableSeat): PortableSeat => {
+			if (seat.within !== undefined) return seat;
+			const { leaf, texts, pattern, text: _text, tokens, ...rest } = seat;
+			const leafKept = leaf !== undefined && texts !== undefined && texts.length > 0 && texts.every((kind) => reads.includes(kind));
+			const keptTokens = Object.entries(tokens ?? {}).filter(([, kind]) => reads.includes(kind));
+			return {
+				...rest,
+				kinds: seat.kinds.filter((kind) => reads.includes(kind)),
+				...(leafKept ? { leaf, texts, ...(pattern === undefined ? {} : { pattern }) } : {}),
+				...(keptTokens.length === 0 ? {} : { tokens: Object.fromEntries(keptTokens) })
+			};
+		};
+	const readSeated = (slot: PortableSlotRoute): PortableSlotRoute => (slot.reads === undefined ? slot : { ...slot, seats: slot.seats.map(keptSeat(slot.reads)) });
 	const fittingOf = (path: string, seats: readonly PortableSeat[]): readonly Fitting[] =>
 		(rowOf(path)?.arms ?? []).flatMap((arm) => {
 			const fitting = seatsFor(arm, seats);
@@ -854,7 +869,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const slotFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, seats = slot.seats): string => {
 		const name = `${slotFunctionStem(owner, arm, slot)}${skip === 0 ? '' : '$item'}`;
-		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, { ...slot, seats }, skip, arm.slots.filter((route) => route.name === slot.name).flatMap((route) => route.seats))));
+		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, readSeated({ ...slot, seats }), skip, arm.slots.filter((route) => route.name === slot.name).flatMap((route) => route.seats))));
 	};
 
 	const exactSlotOf = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute) => {
@@ -1007,7 +1022,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (known !== undefined) throw known;
 		slotFunctions.set(name, []);
 		try {
-			return uses(tracked(name, () => kindFunctionOf(name, owner, arm, slot)));
+			return uses(tracked(name, () => kindFunctionOf(name, owner, arm, readSeated(slot))));
 		} catch (error) {
 			slotFunctions.delete(name);
 			if (error instanceof Unfit) {
@@ -1064,7 +1079,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const absent = (slot: PortableSlotRoute, value: Primary): Operand =>
 		isListed(slot) && slot.emptyContainer !== true ? binary(dot(listOf(dot(value, slot.name)), 'length'), '===', num(0)) : binary(dot(value, slot.name), '===', id('undefined'));
 
-	const throughSteps = (slot: PortableSlotRoute): PortableSlotRoute => {
+	const throughSteps = (route: PortableSlotRoute): PortableSlotRoute => {
+		const slot = readSeated(route);
 		const { steps } = slot;
 		if (steps.length === 1) return slot;
 		const links = steps.slice(1).map((step, i): PortableContainer => {

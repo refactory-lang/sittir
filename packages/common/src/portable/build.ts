@@ -669,7 +669,13 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				: typeof item === 'string'
 					? tokenKind(item, offered) !== undefined || offered.some((seat) => (seat.leaf !== undefined || seat.text === true) && spells(seat, item))
 					: !hasKind(item) || offered.some((seat) => seatHolds(seat, item.$type, table.folds));
-		const seats = (route: PortableSlotRoute, item: unknown): boolean => seatsIn(route.seats, item);
+		const readKeeps = (route: PortableSlotRoute, item: unknown): boolean => {
+			const { reads } = route;
+			if (reads === undefined) return true;
+			const kind = kindOf(item, route);
+			return kind !== undefined && (reads.includes(kind) || route.seats.some((seat) => seat.within !== undefined && seatHolds(seat, kind, table.folds)));
+		};
+		const seats = (route: PortableSlotRoute, item: unknown): boolean => seatsIn(route.seats, item) && readKeeps(route, item);
 		const listFits = (route: PortableSlotRoute, value: readonly unknown[]): boolean =>
 			takesList(route) && (takesMany(route) || value.length <= 1) && value.every((item) => seats(route, item));
 		const admits = (route: PortableSlotRoute, value: unknown): boolean => (Array.isArray(value) ? listFits(route, value) : seats(route, value));
@@ -678,8 +684,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (Array.isArray(value) && !routes.some(takesList)) throw new Error(`portable build: ${path}'s ${name} holds one value, not a list`);
 			if (Array.isArray(value) && value.length > 1 && !routes.some(takesMany)) throw new Error(`portable build: ${path}'s ${name} holds one value in ${language}, not ${value.length}`);
 			const item = listOf(value).find((candidate) => !routes.some((route) => seats(route, candidate)));
-			if (isStructure(item)) refuse(item, builtPathOf(item), offered);
-			const what = typeof item === 'string' ? `the text "${item}"` : hasKind(item) ? `a ${nameOf(item.$type)}` : 'these values';
+			if (isStructure(item) && !seatsIn(offered, item)) refuse(item, builtPathOf(item), offered);
+			const what = typeof item === 'string' ? `the text "${item}"` : isStructure(item) ? item.$path : hasKind(item) ? `a ${nameOf(item.$type)}` : 'these values';
 			throw new Error(`portable build: ${path}'s ${name} has no route that seats ${what}; it sits in ${slotsOf(offered)}`);
 		};
 		const refuseUnmet = (path: string, name: string, routes: readonly PortableSlotRoute[], unmet: (route: PortableSlotRoute) => readonly (readonly string[])[]): never => {

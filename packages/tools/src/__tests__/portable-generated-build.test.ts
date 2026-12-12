@@ -585,6 +585,21 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 	});
 });
 
+describe("a route's generated build places only what its read keeps", () => {
+	it.each([['a bare text', 'x'], ['an expression', { $path: 'expression.call', function: 'f', arguments: [] }]] as const)(
+		"python declaration.function refuses %s in its docstring, as the interpreter does",
+		async (_, doc) => {
+			using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+			const runtime = await portableRuntime(engine);
+			const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+			const structure = { $path: 'declaration.function', name: 'f', parameters: [], doc, statements: [] } as unknown as PortableStructure;
+			const run = functionAt(generated, 'declaration.function') as PathFunction;
+			expect(outcomeOf(() => engine.render(run(structure) as never).toString())).toHaveProperty('error');
+			expect(outcomeOf(() => engine.render(runtime.build(structure) as never).toString())).toHaveProperty('error');
+		}
+	);
+});
+
 describe('rust value blocks hold statements and a tail value', () => {
 	it.each([
 		['fn f() { unsafe { a; b } }\n', 'statement.block.unsafe', { statements: ['a'], trailingExpression: 'b' }, 'unsafe {\n    a;\n    b\n}'],
