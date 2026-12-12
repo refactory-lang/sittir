@@ -1088,7 +1088,7 @@ the declared default where nothing is stored (`declaredSeparatorDefault`,
 through `listOptionDefaults`), and the render fills it from the options,
 whose own default is the same declaration.
 
-A single-field kind's `elements` first refuse a bare value where `listElementsExpectation` says the slot takes built nodes. They then pass `checkedSlotInput` on its canonical slot before `aliasContentAdmission`, so the list refuses what a slot of the same type refuses. Those refusals are holes, keyword text, reserved words, and the words a placed fold member reserves. A multi-field kind's flat `elements` are not checked: no one slot's facts govern them all. An element that goes through a wrapper (`toElement`) is checked by the wrapper's own builder.
+A single-field kind's `elements` first refuse a bare value where the slot takes built nodes (`bareElementRejection`). They then pass `checkedSlotInput` on its canonical slot before `aliasContentAdmission`, so the list refuses what a slot of the same type refuses. Those refusals are holes, keyword text, reserved words, and the words a placed fold member reserves. A multi-field kind's flat `elements` are not checked: no one slot's facts govern them all. An element that goes through a wrapper (`toElement`) is checked by the wrapper's own builder.
 
 ### `packages/codegen/src/emitters/factories.ts::withLeadingOptions`
 
@@ -14472,9 +14472,13 @@ The refusals a slot's input passes before alias content is built, in order:
 
 `admittedSlotInput` runs them on every config slot, positional value and spread children. A single-field separated list runs them on its canonical slot, before its own `aliasContentAdmission`. That way, a list refuses what a slot of the same type refuses.
 
-### `packages/codegen/src/emitters/factories.ts::listElementsExpectation`
+### `packages/codegen/src/emitters/factories.ts::positionalElementSlot`
 
-What a single-field separated list's builder expects of each element in place of a bare value: its canonical slot's `strictNodeExpectation`. When that is defined, the builder refuses a string or an object with no `$type` among its elements at build (`rejectBareText`), naming the builder's slot and the expected kind. So python's strict `expressionList({ items })` refuses at build in both storages, and the positional `expressionList(a, b)` still builds. It is undefined for a list whose elements go through a wrapper, since the wrapper's builder takes their bare content, and for a multi-field list, whose flat elements no one slot governs. The factory emitter and the import collector both ask it, so the check and its import agree.
+The slot a builder fills from items given positionally. For a builder of spread children it is the spread slot (`factoryArgumentsOf`'s `spreadFacts`). For a single-field separated list it is the canonical slot (`canonicalSeparatedListField`). It is undefined otherwise, including for a list whose elements go through a wrapper (the wrapper's builder takes their bare content) and for a multi-field list, whose flat elements no one slot governs. The import collector asks it whether a grammar's builders call `rejectBareText`, the same question each builder answers for itself (`bareElementRejection`), so the check and its import agree.
+
+### `packages/codegen/src/emitters/factories.ts::bareElementRejection`
+
+Wraps a builder's positional items in `rejectBareText(items, '<Kind>.<propertyName>', <expected>)` where the slot's `strictNodeExpectation` says it takes built nodes. The builder then refuses, at build and in both storages, a string or an object with no `$type` among them, naming its slot and what it expects. So python's strict `expressionList({ items })` and `globalStatement({ names })` are refused, while `expressionList(a, b)` and `globalStatement(a, b)` still build. The separated-list builder applies it to `elements` before `checkedSlotInput`; the builder of spread children applies it to `children` before `admittedSlotInput`.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

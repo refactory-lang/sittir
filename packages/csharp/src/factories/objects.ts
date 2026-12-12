@@ -687,7 +687,11 @@ export function buildAttributeArgumentList<A extends Admit<T.AttributeArgument[]
 ): T.AttributeArgumentList.Bound;
 export function buildAttributeArgumentList(...children: Admit<T.AttributeArgument[]>): T.AttributeArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.AttributeArgumentList, children);
-	const _attribute_argument = children;
+	const _attribute_argument = rejectBareText(
+		children,
+		'AttributeArgumentList.attributeArguments',
+		'a built AttributeArgument'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'attribute_argument_list', { attributeArguments: _attribute_argument });
@@ -2479,7 +2483,7 @@ export function buildTypeParameterList<A extends NonEmptyArray<Admit<T.TypeParam
 ): T.TypeParameterList.Bound;
 export function buildTypeParameterList(...children: NonEmptyArray<Admit<T.TypeParameter>>): T.TypeParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterList, children);
-	const _type_parameter = children;
+	const _type_parameter = rejectBareText(children, 'TypeParameterList.typeParameters', 'a built TypeParameter');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_list', { typeParameters: _type_parameter });
 	const node = {
@@ -3272,7 +3276,7 @@ export function buildDeclarationList<A extends Admit<T.Declaration[]>>(
 ): T.DeclarationList.Bound;
 export function buildDeclarationList(...children: Admit<T.Declaration[]>): T.DeclarationList.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationList, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(children, 'DeclarationList.declarations', 'a built Declaration');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'declaration_list', { declarations: _declarations });
 	const node = {
@@ -4377,7 +4381,11 @@ export function buildAccessorList<A extends Admit<T.AccessorDeclaration[]>>(
 ): T.AccessorList.Bound;
 export function buildAccessorList(...children: Admit<T.AccessorDeclaration[]>): T.AccessorList.Bound {
 	currentHandle()?.admit?.(TSKindId.AccessorList, children);
-	const _accessor_declaration = children;
+	const _accessor_declaration = rejectBareText(
+		children,
+		'AccessorList.accessorDeclarations',
+		'a built AccessorDeclaration'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'accessor_list', { accessorDeclarations: _accessor_declaration });
 	const node = {
@@ -4810,7 +4818,7 @@ export function buildBracketedParameterList(
 	...children: Admit<(T.Parameter | T.ParameterArray)[]>
 ): T.BracketedParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.BracketedParameterList, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'BracketedParameterList.elements', 'a built Parameter / ParameterArray');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bracketed_parameter_list', { elements: _element });
 	const node = {
@@ -5096,7 +5104,7 @@ export function buildParameterList<A extends Admit<(T.Parameter | T.ParameterArr
 ): T.ParameterList.Bound;
 export function buildParameterList(...children: Admit<(T.Parameter | T.ParameterArray)[]>): T.ParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterList, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'ParameterList.elements', 'a built Parameter / ParameterArray');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_list', { elements: _element });
 	const node = {
@@ -5484,7 +5492,7 @@ export function buildArgumentList<A extends Admit<T.Argument[]>>(
 ): T.ArgumentList.Bound;
 export function buildArgumentList(...children: Admit<T.Argument[]>): T.ArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentList, children);
-	const _argument = children;
+	const _argument = rejectBareText(children, 'ArgumentList.arguments', 'a built Argument');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list', { arguments: _argument });
 	const node = {
@@ -5531,7 +5539,7 @@ export function buildTuplePattern<A extends NonEmptyArray<Admit<T.TuplePatternEl
 ): T.TuplePattern.Bound;
 export function buildTuplePattern(...children: NonEmptyArray<Admit<T.TuplePatternElement>>): T.TuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePattern, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'TuplePattern.elements', 'a built TuplePatternElement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern', { elements: _element });
 	const node = {
@@ -5658,7 +5666,7 @@ export function buildBlock(): T.EmptyBlock;
 export function buildBlock<A extends Admit<T.Statement[]>>(...children: A & RefuseUndeclared<A>): T.Block.Bound;
 export function buildBlock(...children: Admit<T.Statement[]>): T.Block.Bound {
 	currentHandle()?.admit?.(TSKindId.Block, children);
-	const _statements = children;
+	const _statements = rejectBareText(children, 'Block.statements', 'a built Statement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block', { statements: _statements });
 	const node = {
@@ -6598,7 +6606,10 @@ export function buildArrayRankSpecifier<A extends Admit<(T.Expression | null)[]>
 ): T.ArrayRankSpecifier.Bound;
 export function buildArrayRankSpecifier(...children: Admit<(T.Expression | null)[]>): T.ArrayRankSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayRankSpecifier, children);
-	const _expressions = admitHoles(children, 'ArrayRankSpecifier.expressions');
+	const _expressions = admitHoles(
+		rejectBareText(children, 'ArrayRankSpecifier.expressions', 'a built Expression'),
+		'ArrayRankSpecifier.expressions'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { expressions: _expressions });
 	const node = {
@@ -7317,7 +7328,7 @@ export function buildTupleType<A extends NonEmptyArray<Admit<T.TupleElement>>>(
 ): T.TupleType.Bound;
 export function buildTupleType(...children: NonEmptyArray<Admit<T.TupleElement>>): T.TupleType.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleType, children);
-	const _tuple_element = children;
+	const _tuple_element = rejectBareText(children, 'TupleType.tupleElements', 'a built TupleElement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type', { tupleElements: _tuple_element });
 	const node = {
@@ -8053,7 +8064,7 @@ export function buildSwitchBody<A extends Admit<T.SwitchSection[]>>(
 ): T.SwitchBody.Bound;
 export function buildSwitchBody(...children: Admit<T.SwitchSection[]>): T.SwitchBody.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, children);
-	const _switch_section = children;
+	const _switch_section = rejectBareText(children, 'SwitchBody.switchSections', 'a built SwitchSection');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_body', { switchSections: _switch_section });
 	const node = {
@@ -10434,7 +10445,7 @@ export function buildPositionalPatternClause<A extends Admit<T.Subpattern[]>>(
 ): T.PositionalPatternClause.Bound;
 export function buildPositionalPatternClause(...children: Admit<T.Subpattern[]>): T.PositionalPatternClause.Bound {
 	currentHandle()?.admit?.(TSKindId.PositionalPatternClause, children);
-	const _subpattern = children;
+	const _subpattern = rejectBareText(children, 'PositionalPatternClause.subpatterns', 'a built Subpattern');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'positional_pattern_clause', { subpatterns: _subpattern });
 	const node = {
@@ -11083,7 +11094,7 @@ export function buildParenthesizedVariableDesignation(
 	currentHandle()?.admit?.(TSKindId.ParenthesizedVariableDesignation, children);
 	const _variable_designation = rejectKeywordText(
 		admitSplicedEnvelope<NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>>(
-			children,
+			rejectBareText(children, 'ParenthesizedVariableDesignation.variableDesignations', 'buildIdentifier(\u2026)'),
 			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
 			'ParenthesizedVariableDesignation.variableDesignations'
 		),
@@ -11980,7 +11991,7 @@ export function buildOrderByClause<A extends NonEmptyArray<Admit<T.Ordering>>>(
 ): T.OrderByClause.Bound;
 export function buildOrderByClause(...children: NonEmptyArray<Admit<T.Ordering>>): T.OrderByClause.Bound {
 	currentHandle()?.admit?.(TSKindId.OrderByClause, children);
-	const _orderings = children;
+	const _orderings = rejectBareText(children, 'OrderByClause.orderings', 'a built Ordering');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'order_by_clause', { orderings: _orderings });
 	const node = {
@@ -16275,7 +16286,7 @@ export function buildTupleExpression<A extends NonEmptyArray<Admit<T.Argument>>>
 ): T.TupleExpression.Bound;
 export function buildTupleExpression(...children: NonEmptyArray<Admit<T.Argument>>): T.TupleExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleExpression, children);
-	const _argument = children;
+	const _argument = rejectBareText(children, 'TupleExpression.arguments', 'a built Argument');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression', { arguments: _argument });
 	const node = {
@@ -16955,7 +16966,7 @@ export function buildPreprocElse<A extends Admit<T.Declaration[]>>(
 ): T.PreprocElse.Bound;
 export function buildPreprocElse(...children: Admit<T.Declaration[]>): T.PreprocElse.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElse, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(children, 'PreprocElse.declarations', 'a built Declaration');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'preproc_else', { declarations: _declarations });
 	const node = {
@@ -17268,7 +17279,11 @@ export function buildPreprocElseInTopLevel(
 	>
 ): T.PreprocElseInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElseInTopLevel, children);
-	const _elements = children;
+	const _elements = rejectBareText(
+		children,
+		'PreprocElseInTopLevel.elements',
+		'a built ExternAliasDirective / UsingDirective / GlobalAttribute / PreprocIfInTopLevel / NamespaceDeclaration / TypeDeclaration / FileScopedNamespaceDeclaration / Statement'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'preproc_else_in_top_level', { elements: _elements });
 	const node = {
@@ -20822,7 +20837,11 @@ export function buildForStatementConditionsInitializer(
 	...children: NonEmptyArray<Admit<T.VariableDeclaration | T.Expression>>
 ): T.ForStatementConditionsInitializer.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatementConditionsInitializer, children);
-	const _content = children;
+	const _content = rejectBareText(
+		children,
+		'ForStatementConditionsInitializer.contents',
+		'a built VariableDeclaration / Expression'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'for_statement_conditions_initializer', { contents: _content });
 	const node = {
@@ -22426,12 +22445,12 @@ export function buildCallingConventionArm(
 	>
 ): T.CallingConventionArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CallingConventionArm, children);
-	const _element = rejectKeywordText(children, 'CallingConventionArm.elements', TSKindId.Identifier, [
-		'Cdecl',
-		'Stdcall',
-		'Thiscall',
-		'Fastcall'
-	]);
+	const _element = rejectKeywordText(
+		rejectBareText(children, 'CallingConventionArm.elements', 'buildIdentifier(\u2026)'),
+		'CallingConventionArm.elements',
+		TSKindId.Identifier,
+		['Cdecl', 'Stdcall', 'Thiscall', 'Fastcall']
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'calling_convention_arm', { elements: _element });
 	const node = {
@@ -23758,7 +23777,7 @@ export function buildTypeArgumentListBound<A extends NonEmptyArray<Admit<T.Type>
 ): T.TypeArgumentListBound.Bound;
 export function buildTypeArgumentListBound(...children: NonEmptyArray<Admit<T.Type>>): T.TypeArgumentListBound.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgumentListBound, children);
-	const _type = children;
+	const _type = rejectBareText(children, 'TypeArgumentListBound.types', 'a built Type');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_argument_list_bound', { types: _type });
 	const node = {
@@ -23807,7 +23826,7 @@ export function buildRecordBaseNames(
 	...children: NonEmptyArray<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
 ): T.RecordBaseNames.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordBaseNames, children);
-	const _name = children;
+	const _name = rejectBareText(children, 'RecordBaseNames.names', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'record_base_names', { names: _name });
 	const node = {

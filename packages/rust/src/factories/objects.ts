@@ -1287,7 +1287,7 @@ export function buildDeclarationList<A extends Admit<T.DeclarationStatement[]>>(
 ): T.DeclarationList.Bound;
 export function buildDeclarationList(...children: Admit<T.DeclarationStatement[]>): T.DeclarationList.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationList, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(children, 'DeclarationList.declarations', 'a built DeclarationStatement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'declaration_list', { declarations: _declarations });
 	const node = {
@@ -4599,7 +4599,7 @@ export function buildTraitBounds(
 	...children: NonEmptyArray<Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>>
 ): T.TraitBounds.Bound {
 	currentHandle()?.admit?.(TSKindId.TraitBounds, children);
-	const _bounds = children;
+	const _bounds = rejectBareText(children, 'TraitBounds.bounds', 'a built Type / Lifetime / HigherRankedTraitBound');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'trait_bounds', { bounds: _bounds });
 	const node = {
@@ -10504,15 +10504,18 @@ export function buildClosureParameters(
 	...children: Admit<((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]>
 ): T.ClosureParameters.Bound {
 	currentHandle()?.admit?.(TSKindId.ClosureParameters, children);
-	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(children, [
+	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(
+		rejectBareText(children, 'ClosureParameters.parameters', 'a built ClosureParameter / Parameter'),
 		[
 			[
-				331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318, 323,
-				316, 324, 325, 320, 321, 299, 258, 434, 420, 421, 419, 386, 387
-			],
-			(v: unknown) => buildClosureParameter(v as never)
+				[
+					331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318,
+					323, 316, 324, 325, 320, 321, 299, 258, 434, 420, 421, 419, 386, 387
+				],
+				(v: unknown) => buildClosureParameter(v as never)
+			]
 		]
-	]);
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'closure_parameters', { parameters: _parameters });
 	const node = {
@@ -19567,7 +19570,11 @@ export function buildTokenTreePatternParen(
 	>
 ): T.TokenTreePatternParen.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenTreePatternParen, children);
-	const _token_patterns = children;
+	const _token_patterns = rejectBareText(
+		children,
+		'TokenTreePatternParen.tokenPatterns',
+		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_paren', { tokenPatterns: _token_patterns });
 	const node = {
@@ -19626,7 +19633,11 @@ export function buildTokenTreePatternBracket(
 	>
 ): T.TokenTreePatternBracket.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenTreePatternBracket, children);
-	const _token_patterns = children;
+	const _token_patterns = rejectBareText(
+		children,
+		'TokenTreePatternBracket.tokenPatterns',
+		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_bracket', { tokenPatterns: _token_patterns });
 	const node = {
@@ -19685,7 +19696,11 @@ export function buildTokenTreePatternBrace(
 	>
 ): T.TokenTreePatternBrace.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenTreePatternBrace, children);
-	const _token_patterns = children;
+	const _token_patterns = rejectBareText(
+		children,
+		'TokenTreePatternBrace.tokenPatterns',
+		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_brace', { tokenPatterns: _token_patterns });
 	const node = {
@@ -19740,7 +19755,11 @@ export function buildTokenTreeParen(
 	...children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
 ): T.TokenTreeParen.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenTreeParen, children);
-	const _tokens = children;
+	const _tokens = rejectBareText(
+		children,
+		'TokenTreeParen.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'token_tree_paren', { tokens: _tokens });
 	const node = {
@@ -19790,7 +19809,11 @@ export function buildTokenTreeBracket(
 	...children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
 ): T.TokenTreeBracket.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenTreeBracket, children);
-	const _tokens = children;
+	const _tokens = rejectBareText(
+		children,
+		'TokenTreeBracket.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'token_tree_bracket', { tokens: _tokens });
 	const node = {
@@ -19840,7 +19863,11 @@ export function buildTokenTreeBrace(
 	...children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
 ): T.TokenTreeBrace.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenTreeBrace, children);
-	const _tokens = children;
+	const _tokens = rejectBareText(
+		children,
+		'TokenTreeBrace.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'token_tree_brace', { tokens: _tokens });
 	const node = {
@@ -19890,7 +19917,11 @@ export function buildDelimTokenTreeParen(
 	...children: Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>
 ): T.DelimTokenTreeParen.Bound {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeParen, children);
-	const _delim_tokens = children;
+	const _delim_tokens = rejectBareText(
+		children,
+		'DelimTokenTreeParen.delimTokens',
+		'a built NonSpecialToken / DelimTokenTree'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_paren', { delimTokens: _delim_tokens });
 	const node = {
@@ -19940,7 +19971,11 @@ export function buildDelimTokenTreeBracket(
 	...children: Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>
 ): T.DelimTokenTreeBracket.Bound {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBracket, children);
-	const _delim_tokens = children;
+	const _delim_tokens = rejectBareText(
+		children,
+		'DelimTokenTreeBracket.delimTokens',
+		'a built NonSpecialToken / DelimTokenTree'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_bracket', { delimTokens: _delim_tokens });
 	const node = {
@@ -19990,7 +20025,11 @@ export function buildDelimTokenTreeBrace(
 	...children: Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>
 ): T.DelimTokenTreeBrace.Bound {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBrace, children);
-	const _delim_tokens = children;
+	const _delim_tokens = rejectBareText(
+		children,
+		'DelimTokenTreeBrace.delimTokens',
+		'a built NonSpecialToken / DelimTokenTree'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_brace', { delimTokens: _delim_tokens });
 	const node = {
@@ -22196,7 +22235,7 @@ export function buildMatchBlockArms(
 	...children: [...Admit<T.MatchArm>[], Admit<T.LastMatchArm>]
 ): T.MatchBlockArms.Bound {
 	currentHandle()?.admit?.(TSKindId.MatchBlockArms, children);
-	const _arms = children;
+	const _arms = rejectBareText(children, 'MatchBlockArms.arms', 'a built MatchArm / LastMatchArm');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'match_block_arms', { arms: _arms });
 	const node = {
@@ -22793,7 +22832,11 @@ export function buildTraitInterfaceDeclarationBody(
 	>
 ): T.TraitInterfaceDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.TraitInterfaceDeclarationBody, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(
+		children,
+		'TraitInterfaceDeclarationBody.declarations',
+		'a built (Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem> | MethodDeclaration | SignatureMethodDeclaration)'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'trait_interface_declaration_body', { declarations: _declarations });
 	const node = {
@@ -22852,7 +22895,11 @@ export function buildExtensionDeclarationBody(
 	...children: Admit<(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[]>
 ): T.ExtensionDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtensionDeclarationBody, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(
+		children,
+		'ExtensionDeclarationBody.declarations',
+		'a built (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extension_declaration_body', { declarations: _declarations });
 	const node = {

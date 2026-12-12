@@ -1305,7 +1305,7 @@ export function buildVariableDeclaration(...args: unknown[]): T.VariableDeclarat
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.VariableDeclaration.Options;
 	const children = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.VariableDeclarator>>;
 	currentHandle()?.admit?.(TSKindId.VariableDeclaration, args);
-	const _declarators = children;
+	const _declarators = rejectBareText(children, 'VariableDeclaration.declarators', 'a built VariableDeclarator');
 	const _terminator = coerceKindEnumStorage<NonNullable<T.VariableDeclaration['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
@@ -1334,7 +1334,7 @@ function buildVariableDeclaration$patch(source: object, ...args: unknown[]): T.V
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.VariableDeclaration.Options;
 	const children = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.VariableDeclarator>>;
 	currentHandle()?.admit?.(TSKindId.VariableDeclaration, args);
-	const _declarators = children;
+	const _declarators = rejectBareText(children, 'VariableDeclaration.declarators', 'a built VariableDeclarator');
 	const _terminator = coerceKindEnumStorage<NonNullable<T.VariableDeclaration['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
@@ -1374,7 +1374,7 @@ function buildVariableDeclaration$set(
 	switch (slot) {
 		case 'declarators': {
 			const children = input;
-			const _declarators = children;
+			const _declarators = rejectBareText(children, 'VariableDeclaration.declarators', 'a built VariableDeclarator');
 			return setSlot(
 				source,
 				TSKindId.VariableDeclaration as const,
@@ -1720,7 +1720,7 @@ export function buildStatementBlock(...args: unknown[]): T.StatementBlock.Bound 
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.StatementBlock.Options;
 	const children = (_optsFirst ? args.slice(1) : args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.StatementBlock, args);
-	const _statements = children;
+	const _statements = rejectBareText(children, 'StatementBlock.statements', 'a built Statement');
 	const _terminator = coerceKindEnumStorage<NonNullable<T.StatementBlock['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
@@ -1749,7 +1749,7 @@ function buildStatementBlock$patch(source: object, ...args: unknown[]): T.Statem
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.StatementBlock.Options;
 	const children = (_optsFirst ? args.slice(1) : args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.StatementBlock, args);
-	const _statements = children;
+	const _statements = rejectBareText(children, 'StatementBlock.statements', 'a built Statement');
 	const _terminator = coerceKindEnumStorage<NonNullable<T.StatementBlock['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
@@ -1787,7 +1787,7 @@ function buildStatementBlock$set(
 	switch (slot) {
 		case 'statements': {
 			const children = input;
-			const _statements = children;
+			const _statements = rejectBareText(children, 'StatementBlock.statements', 'a built Statement');
 			return setSlot(
 				source,
 				TSKindId.StatementBlock as const,
@@ -3767,7 +3767,7 @@ export function buildSwitchBody<A extends Admit<(T.SwitchCase | T.SwitchDefault)
 ): T.SwitchBody.Bound;
 export function buildSwitchBody(...children: Admit<(T.SwitchCase | T.SwitchDefault)[]>): T.SwitchBody.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, children);
-	const _cases = children;
+	const _cases = rejectBareText(children, 'SwitchBody.cases', 'a built SwitchCase / SwitchDefault');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_body', { cases: _cases });
 	const arena = engineArenaOf(handle);
@@ -3785,7 +3785,7 @@ function buildSwitchBody$patch(
 	...children: Admit<(T.SwitchCase | T.SwitchDefault)[]>
 ): T.SwitchBody.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, children);
-	const _cases = children;
+	const _cases = rejectBareText(children, 'SwitchBody.cases', 'a built SwitchCase / SwitchDefault');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_body', { cases: _cases });
 	const arena = engineArenaOf(handle);
@@ -3929,7 +3929,11 @@ export function buildSwitchDefault(
 	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
 ): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
-	const _statements = children;
+	const _statements = rejectBareText(
+		children,
+		'SwitchDefault.statements',
+		'a built Exclude<Statement, ExportStatement | ImportAlias | ImportStatement | UsingDeclaration>'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_default', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -3947,7 +3951,11 @@ function buildSwitchDefault$patch(
 	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
 ): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
-	const _statements = children;
+	const _statements = rejectBareText(
+		children,
+		'SwitchDefault.statements',
+		'a built Exclude<Statement, ExportStatement | ImportAlias | ImportStatement | UsingDeclaration>'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_default', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -4257,7 +4265,7 @@ export function buildObject(
 ): T.Object.Bound {
 	currentHandle()?.admit?.(TSKindId.Object, children);
 	const _properties = rejectReservedText(
-		admitHoles(children, 'Object.properties'),
+		admitHoles(rejectBareText(children, 'Object.properties', 'buildIdentifier(\u2026)'), 'Object.properties'),
 		'Object.properties',
 		TSKindId.Identifier,
 		_reservedWordset_global
@@ -4280,7 +4288,7 @@ function buildObject$patch(
 ): T.Object.Bound {
 	currentHandle()?.admit?.(TSKindId.Object, children);
 	const _properties = rejectReservedText(
-		admitHoles(children, 'Object.properties'),
+		admitHoles(rejectBareText(children, 'Object.properties', 'buildIdentifier(\u2026)'), 'Object.properties'),
 		'Object.properties',
 		TSKindId.Identifier,
 		_reservedWordset_global
@@ -4316,7 +4324,10 @@ export function buildObjectPattern(
 ): T.ObjectPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectPattern, children);
 	const _properties = rejectReservedText(
-		admitHoles(children, 'ObjectPattern.properties'),
+		admitHoles(
+			rejectBareText(children, 'ObjectPattern.properties', 'buildIdentifier(\u2026)'),
+			'ObjectPattern.properties'
+		),
 		'ObjectPattern.properties',
 		TSKindId.Identifier,
 		_reservedWordset_global
@@ -4339,7 +4350,10 @@ function buildObjectPattern$patch(
 ): T.ObjectPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectPattern, children);
 	const _properties = rejectReservedText(
-		admitHoles(children, 'ObjectPattern.properties'),
+		admitHoles(
+			rejectBareText(children, 'ObjectPattern.properties', 'buildIdentifier(\u2026)'),
+			'ObjectPattern.properties'
+		),
 		'ObjectPattern.properties',
 		TSKindId.Identifier,
 		_reservedWordset_global
@@ -4614,7 +4628,7 @@ export function buildArray<A extends Admit<((T.Expression | T.SpreadElement) | n
 export function buildArray(...children: Admit<((T.Expression | T.SpreadElement) | null)[]>): T.Array.Bound {
 	currentHandle()?.admit?.(TSKindId.Array, children);
 	const _elements = rejectReservedText(
-		admitHoles(children, 'Array.elements'),
+		admitHoles(rejectBareText(children, 'Array.elements', 'a built Expression / SpreadElement'), 'Array.elements'),
 		'Array.elements',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
@@ -4637,7 +4651,7 @@ function buildArray$patch(
 ): T.Array.Bound {
 	currentHandle()?.admit?.(TSKindId.Array, children);
 	const _elements = rejectReservedText(
-		admitHoles(children, 'Array.elements'),
+		admitHoles(rejectBareText(children, 'Array.elements', 'a built Expression / SpreadElement'), 'Array.elements'),
 		'Array.elements',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
@@ -4672,7 +4686,10 @@ export function buildArrayPattern(
 	...children: Admit<((T.Pattern | T.AssignmentPattern) | null)[]>
 ): T.ArrayPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayPattern, children);
-	const _elements = admitHoles(children, 'ArrayPattern.elements');
+	const _elements = admitHoles(
+		rejectBareText(children, 'ArrayPattern.elements', 'a built Pattern / AssignmentPattern'),
+		'ArrayPattern.elements'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -4690,7 +4707,10 @@ function buildArrayPattern$patch(
 	...children: Admit<((T.Pattern | T.AssignmentPattern) | null)[]>
 ): T.ArrayPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayPattern, children);
-	const _elements = admitHoles(children, 'ArrayPattern.elements');
+	const _elements = admitHoles(
+		rejectBareText(children, 'ArrayPattern.elements', 'a built Pattern / AssignmentPattern'),
+		'ArrayPattern.elements'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -8386,7 +8406,7 @@ export function buildSequenceExpression<A extends NonEmptyArray<Admit<T.Expressi
 export function buildSequenceExpression(...children: NonEmptyArray<Admit<T.Expression>>): T.SequenceExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.SequenceExpression, children);
 	const _expression = rejectReservedText(
-		children,
+		rejectBareText(children, 'SequenceExpression.expressions', 'a built Expression'),
 		'SequenceExpression.expressions',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
@@ -8409,7 +8429,7 @@ function buildSequenceExpression$patch(
 ): T.SequenceExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.SequenceExpression, children);
 	const _expression = rejectReservedText(
-		children,
+		rejectBareText(children, 'SequenceExpression.expressions', 'a built Expression'),
 		'SequenceExpression.expressions',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
@@ -8596,7 +8616,7 @@ export function buildTemplateString(
 	...children: Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateSubstitution)[]>
 ): T.TemplateString.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateString, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'TemplateString.elements', 'buildTemplateChars(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_string', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -8614,7 +8634,7 @@ function buildTemplateString$patch(
 	...children: Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateSubstitution)[]>
 ): T.TemplateString.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateString, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'TemplateString.elements', 'buildTemplateChars(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_string', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -8969,7 +8989,10 @@ export function buildArguments<A extends Admit<((T.Expression | T.SpreadElement)
 export function buildArguments(...children: Admit<((T.Expression | T.SpreadElement) | null)[]>): T.Arguments.Bound {
 	currentHandle()?.admit?.(TSKindId.Arguments, children);
 	const _elements = rejectReservedText(
-		admitHoles(children, 'Arguments.elements'),
+		admitHoles(
+			rejectBareText(children, 'Arguments.elements', 'a built Expression / SpreadElement'),
+			'Arguments.elements'
+		),
 		'Arguments.elements',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
@@ -8992,7 +9015,10 @@ function buildArguments$patch(
 ): T.Arguments.Bound {
 	currentHandle()?.admit?.(TSKindId.Arguments, children);
 	const _elements = rejectReservedText(
-		admitHoles(children, 'Arguments.elements'),
+		admitHoles(
+			rejectBareText(children, 'Arguments.elements', 'a built Expression / SpreadElement'),
+			'Arguments.elements'
+		),
 		'Arguments.elements',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
@@ -9482,7 +9508,7 @@ export function buildClassBody<A extends Admit<T.ClassBodyMember[]>>(
 ): T.ClassBody.Bound;
 export function buildClassBody(...children: Admit<T.ClassBodyMember[]>): T.ClassBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassBody, children);
-	const _members = children;
+	const _members = rejectBareText(children, 'ClassBody.members', 'a built ClassBodyMember');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_body', { members: _members });
 	const arena = engineArenaOf(handle);
@@ -9497,7 +9523,7 @@ export function buildClassBody(...children: Admit<T.ClassBodyMember[]>): T.Class
 
 function buildClassBody$patch(source: object, ...children: Admit<T.ClassBodyMember[]>): T.ClassBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassBody, children);
-	const _members = children;
+	const _members = rejectBareText(children, 'ClassBody.members', 'a built ClassBodyMember');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_body', { members: _members });
 	const arena = engineArenaOf(handle);
@@ -11197,7 +11223,7 @@ export function buildExtendsClause<A extends NonEmptyArray<Admit<T.ExtendsClause
 ): T.ExtendsClause.Bound;
 export function buildExtendsClause(...children: NonEmptyArray<Admit<T.ExtendsClauseSingle>>): T.ExtendsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsClause, children);
-	const _types = children;
+	const _types = rejectBareText(children, 'ExtendsClause.types', 'a built ExtendsClauseSingle');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extends_clause', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -11215,7 +11241,7 @@ function buildExtendsClause$patch(
 	...children: NonEmptyArray<Admit<T.ExtendsClauseSingle>>
 ): T.ExtendsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsClause, children);
-	const _types = children;
+	const _types = rejectBareText(children, 'ExtendsClause.types', 'a built ExtendsClauseSingle');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extends_clause', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -11405,7 +11431,12 @@ export function buildImplementsClause<A extends NonEmptyArray<Admit<T.Type>>>(
 ): T.ImplementsClause.Bound;
 export function buildImplementsClause(...children: NonEmptyArray<Admit<T.Type>>): T.ImplementsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ImplementsClause, children);
-	const _type = rejectReservedText(children, 'ImplementsClause.types', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(
+		rejectBareText(children, 'ImplementsClause.types', 'a built Type'),
+		'ImplementsClause.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'implements_clause', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -11423,7 +11454,12 @@ function buildImplementsClause$patch(
 	...children: NonEmptyArray<Admit<T.Type>>
 ): T.ImplementsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ImplementsClause, children);
-	const _type = rejectReservedText(children, 'ImplementsClause.types', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(
+		rejectBareText(children, 'ImplementsClause.types', 'a built Type'),
+		'ImplementsClause.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'implements_clause', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -12486,7 +12522,12 @@ export function buildExtendsTypeClause(
 	...children: NonEmptyArray<Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>
 ): T.ExtendsTypeClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, children);
-	const _type = rejectReservedText(children, 'ExtendsTypeClause.types', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(
+		rejectBareText(children, 'ExtendsTypeClause.types', 'buildIdentifier(\u2026)'),
+		'ExtendsTypeClause.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extends_type_clause', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -12504,7 +12545,12 @@ function buildExtendsTypeClause$patch(
 	...children: NonEmptyArray<Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>
 ): T.ExtendsTypeClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, children);
-	const _type = rejectReservedText(children, 'ExtendsTypeClause.types', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(
+		rejectBareText(children, 'ExtendsTypeClause.types', 'buildIdentifier(\u2026)'),
+		'ExtendsTypeClause.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extends_type_clause', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -15135,7 +15181,7 @@ export function buildTemplateLiteralType(
 	...children: Admit<(T.TemplateChars | T.TemplateType)[]>
 ): T.TemplateLiteralType.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'TemplateLiteralType.elements', 'buildTemplateChars(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_literal_type', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -15153,7 +15199,7 @@ function buildTemplateLiteralType$patch(
 	...children: Admit<(T.TemplateChars | T.TemplateType)[]>
 ): T.TemplateLiteralType.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'TemplateLiteralType.elements', 'buildTemplateChars(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_literal_type', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -25548,7 +25594,7 @@ export function buildStringDouble(
 	...children: Admit<(T.UnescapedDoubleStringFragment | T.EscapeSequence)[]>
 ): T.StringDouble.Bound {
 	currentHandle()?.admit?.(TSKindId.StringDouble, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'StringDouble.elements', 'buildUnescapedDoubleStringFragment(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_double', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -25566,7 +25612,7 @@ function buildStringDouble$patch(
 	...children: Admit<(T.UnescapedDoubleStringFragment | T.EscapeSequence)[]>
 ): T.StringDouble.Bound {
 	currentHandle()?.admit?.(TSKindId.StringDouble, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'StringDouble.elements', 'buildUnescapedDoubleStringFragment(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_double', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -25596,7 +25642,7 @@ export function buildStringSingle(
 	...children: Admit<(T.UnescapedSingleStringFragment | T.EscapeSequence)[]>
 ): T.StringSingle.Bound {
 	currentHandle()?.admit?.(TSKindId.StringSingle, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'StringSingle.elements', 'buildUnescapedSingleStringFragment(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_single', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -25614,7 +25660,7 @@ function buildStringSingle$patch(
 	...children: Admit<(T.UnescapedSingleStringFragment | T.EscapeSequence)[]>
 ): T.StringSingle.Bound {
 	currentHandle()?.admit?.(TSKindId.StringSingle, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'StringSingle.elements', 'buildUnescapedSingleStringFragment(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_single', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -27972,7 +28018,7 @@ export function buildForInitializerVarKind(
 	...children: NonEmptyArray<Admit<T.VariableDeclarator>>
 ): T.ForInitializerVarKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerVarKind, children);
-	const _declarators = children;
+	const _declarators = rejectBareText(children, 'ForInitializerVarKind.declarators', 'a built VariableDeclarator');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'for_initializer_var_kind', { declarators: _declarators });
 	const arena = engineArenaOf(handle);
@@ -27990,7 +28036,7 @@ function buildForInitializerVarKind$patch(
 	...children: NonEmptyArray<Admit<T.VariableDeclarator>>
 ): T.ForInitializerVarKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerVarKind, children);
-	const _declarators = children;
+	const _declarators = rejectBareText(children, 'ForInitializerVarKind.declarators', 'a built VariableDeclarator');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'for_initializer_var_kind', { declarators: _declarators });
 	const arena = engineArenaOf(handle);

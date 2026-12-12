@@ -2556,7 +2556,7 @@ export function buildExpressionList<A extends NonEmptyArray<Admit<T.Expression>>
 ): T.ExpressionList.Bound;
 export function buildExpressionList(...children: NonEmptyArray<Admit<T.Expression>>): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, children);
-	const _expression = children;
+	const _expression = rejectBareText(children, 'ExpressionList.expressions', 'a built Expression');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { expressions: _expression });
 	const arena = engineArenaOf(handle);
@@ -2574,7 +2574,7 @@ function buildExpressionList$patch(
 	...children: NonEmptyArray<Admit<T.Expression>>
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, children);
-	const _expression = children;
+	const _expression = rejectBareText(children, 'ExpressionList.expressions', 'a built Expression');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { expressions: _expression });
 	const arena = engineArenaOf(handle);
@@ -3758,7 +3758,7 @@ export function buildTypeElem<A extends NonEmptyArray<Admit<T.Type>>>(
 ): T.TypeElem.Bound;
 export function buildTypeElem(...children: NonEmptyArray<Admit<T.Type>>): T.TypeElem.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeElem, children);
-	const _type = children;
+	const _type = rejectBareText(children, 'TypeElem.types', 'a built Type');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_elem', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -3773,7 +3773,7 @@ export function buildTypeElem(...children: NonEmptyArray<Admit<T.Type>>): T.Type
 
 function buildTypeElem$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.TypeElem.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeElem, children);
-	const _type = children;
+	const _type = rejectBareText(children, 'TypeElem.types', 'a built Type');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_elem', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -6448,7 +6448,7 @@ export function buildSelectStatement(
 	...children: Admit<(T.CommunicationCase | T.DefaultCase)[]>
 ): T.SelectStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.SelectStatement, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'SelectStatement.elements', 'a built CommunicationCase / DefaultCase');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'select_statement', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -6466,7 +6466,7 @@ function buildSelectStatement$patch(
 	...children: Admit<(T.CommunicationCase | T.DefaultCase)[]>
 ): T.SelectStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.SelectStatement, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'SelectStatement.elements', 'a built CommunicationCase / DefaultCase');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'select_statement', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -8762,7 +8762,11 @@ export function buildInterpretedStringLiteral(
 	...children: Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>
 ): T.InterpretedStringLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.InterpretedStringLiteral, children);
-	const _elements = children;
+	const _elements = rejectBareText(
+		children,
+		'InterpretedStringLiteral.elements',
+		'buildInterpretedStringLiteralContent(\u2026)'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'interpreted_string_literal', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -8780,7 +8784,11 @@ function buildInterpretedStringLiteral$patch(
 	...children: Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>
 ): T.InterpretedStringLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.InterpretedStringLiteral, children);
-	const _elements = children;
+	const _elements = rejectBareText(
+		children,
+		'InterpretedStringLiteral.elements',
+		'buildInterpretedStringLiteralContent(\u2026)'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'interpreted_string_literal', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -15112,7 +15120,7 @@ export function buildTypeConstraint<A extends NonEmptyArray<Admit<T.Type>>>(
 ): T.TypeConstraint.Bound;
 export function buildTypeConstraint(...children: NonEmptyArray<Admit<T.Type>>): T.TypeConstraint.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeConstraint, children);
-	const _type = children;
+	const _type = rejectBareText(children, 'TypeConstraint.types', 'a built Type');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_constraint', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -15127,7 +15135,7 @@ export function buildTypeConstraint(...children: NonEmptyArray<Admit<T.Type>>): 
 
 function buildTypeConstraint$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.TypeConstraint.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeConstraint, children);
-	const _type = children;
+	const _type = rejectBareText(children, 'TypeConstraint.types', 'a built Type');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_constraint', { types: _type });
 	const arena = engineArenaOf(handle);
