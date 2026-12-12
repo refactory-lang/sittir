@@ -297,7 +297,8 @@ pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], 
 /// first (leading) or last (trailing) holder child among `kids`, the
 /// list's children, when that child lies at the list's edge and is not a
 /// unit kind; none for a node the surface does not expose in its place
-/// (`SurfaceKinds::exposes_in_place`), and then `kids` is never asked.
+/// (`SurfaceKinds::exposes_in_place`), and then `kids` is never asked, and
+/// none for a node with no children, which its listing at the edge finds.
 pub fn edge_item(nodes: &mut dyn Nodes<'_>, list: &Kid, kinds: SurfaceKinds, side: TriviaSide) -> Option<Kid> {
     edge_item_from(list, kinds, side, || {
         let leading = side == TriviaSide::Leading;
@@ -319,7 +320,7 @@ pub(crate) fn edge_item_of(kids: &[Kid], list: &Kid, kinds: SurfaceKinds, side: 
 }
 
 fn edge_item_from(list: &Kid, kinds: SurfaceKinds, side: TriviaSide, holder: impl FnOnce() -> Option<Kid>) -> Option<Kid> {
-    if list.leaf() || list.entry() || !kinds.exposes_in_place(list.grammar) {
+    if list.entry() || !kinds.exposes_in_place(list.grammar) {
         return None;
     }
     let item = holder()?;

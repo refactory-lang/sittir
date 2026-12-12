@@ -123,7 +123,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
     for &(level, kid) in &walked {
         let stamped = ctx.stamped_kind(kid.grammar, kid.display);
         let (missing, holds_error) = (nodes.missing(kid.index), nodes.holds_error(kid.index));
-        let _ = writeln!(text_nodes, "{}{} count={} missing={missing} error={holds_error} unit={}", "  ".repeat(level), kid_text::<G>(language, &kid, stamped), kid.count, nodes.is_unit(kid.index));
+        let _ = writeln!(text_nodes, "{}{} count={} missing={missing} error={holds_error} unit={}", "  ".repeat(level), kid_text::<G>(language, &kid, stamped), nodes.counted(kid).count, nodes.is_unit(kid.index));
         let at = format!("{}{}", "  ".repeat(level), kind_text::<G>(stamped));
         if let Some(id) = id_of(kid.index) {
             let place = NodeIdOrCoordinate::of(id);

@@ -46,6 +46,8 @@ struct Met {
     facts: NodeFacts,
     parent: Parent,
     kids: Option<Kids>,
+    /// Whether a record met with no count has children, once a reader asked.
+    children: Option<bool>,
 }
 
 #[derive(Default)]
@@ -166,6 +168,19 @@ impl Listed {
             RunEntry::Row { facts, span, inner, .. } => Listed::Row { holder, word, facts, span, inner },
         }
     }
+}
+
+/// The count a record is met with: none, so a reader that needs whether
+/// it has children asks (`Nodes::has_children`).
+const UNCOUNTED: u32 = 0;
+
+/// The count a node with no children is met with: itself.
+const CHILDLESS: u32 = 1;
+
+/// The count a row is met with: itself alone when it holds no entry
+/// (`inner` 0), else more than itself.
+const fn row_count(inner: u32) -> u32 {
+    if inner == 0 { CHILDLESS } else { CHILDLESS + 1 }
 }
 
 fn malformed(what: &'static str, at: Address) -> ArenaError {
@@ -435,7 +450,7 @@ impl<'a> Walk<'a> {
         }
         let word = row.checked_sub(2).ok_or(malformed("cell row", holder))?;
         let (facts, span, inner, _) = self.row_at(holder, word, "cell row")?;
-        Ok(self.meet(NodeSite::Row { holder, word }, facts, span, inner == 0, Parent::Unknown))
+        Ok(self.meet(NodeSite::Row { holder, word }, facts, span, row_count(inner), Parent::Unknown))
     }
 
     /// The id of the leaf its holder's cell at `site` names, which no row
@@ -452,7 +467,7 @@ impl<'a> Walk<'a> {
             return Err(malformed("a leaf's site", holder));
         };
         let span = Self::leaf_span(self.arena, text)?;
-        Ok(self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, cell.field, cell.shows_named(kind, named)), span, true, Parent::Unknown))
+        Ok(self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, cell.field, cell.shows_named(kind, named)), span, CHILDLESS, Parent::Unknown))
     }
 
     /// The byte span the leaf `TextRef` at `text` names.
@@ -514,6 +529,23 @@ impl<'a> Walk<'a> {
         Ok(run.is_none() && !self.names_child(at, own)?)
     }
 
+    /// Whether the node at `index` has children: its count where it was met
+    /// with one, else, for a record, the answer a listing of it gave or, with
+    /// none listed, `childless`'s, kept once asked.
+    fn has_children(&mut self, index: NodeIndex) -> Result<bool, ArenaError> {
+        let met = self.table.met.get(index.0 as usize).ok_or(ArenaError::Malformed { what: "node id", word: index.0 })?;
+        if met.kid.count != UNCOUNTED {
+            return Ok(met.kid.count > 1);
+        }
+        if let Some(children) = met.children.or_else(|| met.kids.as_ref().map(|kids| !kids.is_empty())) {
+            return Ok(children);
+        }
+        let NodeSite::Record(at) = met.site else { return Err(ArenaError::Malformed { what: "a node met with no count that has no record", word: index.0 }) };
+        let children = !self.childless(at)?;
+        self.table.met[index.0 as usize].children = Some(children);
+        Ok(children)
+    }
+
     /// Whether a cell or set flag of the record at `at` names a unit, a leaf
     /// other than the record's own node, the one its cell at `own` names, or
     /// a record, stopping at the first: what makes a record with no run hold
@@ -560,7 +592,7 @@ impl<'a> Walk<'a> {
         Ok(false)
     }
 
-    fn meet(&mut self, site: NodeSite, facts: NodeFacts, span: Span, childless: bool, parent: Parent) -> NodeIndex {
+    fn meet(&mut self, site: NodeSite, facts: NodeFacts, span: Span, count: u32, parent: Parent) -> NodeIndex {
         let table = &mut *self.table;
         if let Some(&index) = table.ids.get(&site) {
             let known = &mut table.met[index.0 as usize].parent;
@@ -570,8 +602,8 @@ impl<'a> Walk<'a> {
             return index;
         }
         let index = NodeIndex(crate::types::narrow(table.met.len()));
-        let kid = Kid { index, start: span.start, end: span.end, count: if childless { 1 } else { 2 }, grammar: facts.kind, display: facts.stamped_kind(), field: facts.field, named: facts.named, extra: facts.extra };
-        table.met.push(Met { site, kid, facts, parent, kids: None });
+        let kid = Kid { index, start: span.start, end: span.end, count, grammar: facts.kind, display: facts.stamped_kind(), field: facts.field, named: facts.named, extra: facts.extra };
+        table.met.push(Met { site, kid, facts, parent, kids: None, children: None });
         table.ids.insert(site, index);
         index
     }
@@ -597,8 +629,7 @@ impl<'a> Walk<'a> {
             };
             (NodeFacts { kind, field, alias: None, named: named(kind), extra: false, missing: false, holds_error: false, abuts_next: false }, listed)
         };
-        let childless = self.childless(at)?;
-        let index = self.meet(NodeSite::Record(at), facts, span, childless, parent);
+        let index = self.meet(NodeSite::Record(at), facts, span, UNCOUNTED, parent);
         if listed {
             let met = &mut self.table.met[index.0 as usize];
             (met.facts.field, met.kid.field) = (facts.field, facts.field);
@@ -865,11 +896,11 @@ impl<'a> Walk<'a> {
         let named = self.shape.1;
         let kid = match one {
             Listed::Record { at, cell } => self.record(at, Parent::Node(parent), cell)?,
-            Listed::Row { holder, word, facts, span, inner } => self.meet(NodeSite::Row { holder, word }, facts, span, inner == 0, Parent::Node(parent)),
-            Listed::Leaf { site, kind, span, field, named } => self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, field, named), span, true, Parent::Node(parent)),
+            Listed::Row { holder, word, facts, span, inner } => self.meet(NodeSite::Row { holder, word }, facts, span, row_count(inner), Parent::Node(parent)),
+            Listed::Leaf { site, kind, span, field, named } => self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, field, named), span, CHILDLESS, Parent::Node(parent)),
             Listed::Unit { site, kind, alias, field, listed } => {
                 let facts = NodeFacts { kind, field, alias, named: listed || named(alias.unwrap_or(kind)), extra: false, missing: false, holds_error: false, abuts_next: false };
-                self.meet(site, facts, Span { start: at, end: at }, true, Parent::Node(parent))
+                self.meet(site, facts, Span { start: at, end: at }, CHILDLESS, Parent::Node(parent))
             }
         };
         Ok(self.table.met[kid.0 as usize].kid)
@@ -1294,6 +1325,13 @@ impl<'t> Nodes<'t> for RunNodes<'t> {
 
     fn is_unit(&mut self, index: NodeIndex) -> bool {
         self.answering(|walk| matches!(walk.site(index), Some(NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. })))
+    }
+
+    fn has_children(&mut self, index: NodeIndex) -> bool {
+        self.answering(|walk| {
+            let children = walk.has_children(index);
+            walk.answer(children, false)
+        })
     }
 
     fn child_past(&mut self, index: NodeIndex, byte: u32) -> Option<Kid> {

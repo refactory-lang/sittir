@@ -12,7 +12,9 @@ use crate::types::{FieldId, KindId, NodeIndex, Span};
 use std::sync::Arc;
 
 /// What navigation reads of a node: its descendant index, numbered from the
-/// tree's root; its bytes; the nodes under it, counting itself; the kind it
+/// tree's root; its bytes; the nodes under it, counting itself, which a
+/// backer that meets a node with no count gives as 0 and answers whether it
+/// has children when asked (`Nodes::has_children`); the kind it
 /// has in the grammar and the kind the parser shows it as; the field it
 /// fills in its parent; and whether it is named or an extra. Whether it is
 /// an `ERROR` follows from the kind it is shown as (`Kid::error`). A read
@@ -68,7 +70,9 @@ impl Kid {
         self.extra || self.error()
     }
 
-    /// Whether the node is a leaf: no entry, and no node under it.
+    /// Whether the node is a leaf: no entry, and no node under it, read from
+    /// its count, so a node met with none (count 0) is never one here: its
+    /// backer answers whether it has children (`Nodes::has_children`).
     #[must_use]
     pub fn leaf(&self) -> bool {
         !self.entry() && self.count == 1
@@ -246,6 +250,21 @@ pub trait Nodes<'t> {
         let _ = index;
         false
     }
+    /// Whether the node at `index` has a child: a node under it its listing
+    /// gives (`kids`). A tree reads it from the node's count; a backer that
+    /// meets a node with no count (`Kid::count` 0) answers it when asked.
+    fn has_children(&mut self, index: NodeIndex) -> bool {
+        self.kid(index).count > 1
+    }
+
+    /// `kid` with a count: its own, or for a node met with none, itself
+    /// alone where it has no children and more than itself where it has.
+    fn counted(&mut self, kid: Kid) -> Kid {
+        if kid.count != 0 {
+            return kid;
+        }
+        Kid { count: if self.has_children(kid.index) { 2 } else { 1 }, ..kid }
+    }
 
     /// The node after the node at `index` among its parent's children.
     fn next(&mut self, index: NodeIndex) -> Option<Kid> {
@@ -297,7 +316,7 @@ pub fn for_each_edge_part(
             return;
         };
         let stamp = stamped(child.grammar, child.display);
-        if let Some(member) = (child.count > 1).then(|| unit(nodes, &holder, &child)).flatten().filter(|&member| member != stamp) {
+        if let Some(member) = nodes.has_children(child.index).then(|| unit(nodes, &holder, &child)).flatten().filter(|&member| member != stamp) {
             visit(crate::render::EdgeLevel { stamp: stamped(member, member), grammar: member, display: member, field: None });
             return;
         }
@@ -565,6 +584,10 @@ impl<'t> Nodes<'t> for Navigation<'t> {
     }
     fn is_unit(&mut self, index: NodeIndex) -> bool {
         self.nodes().is_unit(index)
+    }
+
+    fn has_children(&mut self, index: NodeIndex) -> bool {
+        self.nodes().has_children(index)
     }
 
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex> {

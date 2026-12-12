@@ -699,6 +699,22 @@ macro_rules! each_grammar {
     };
 }
 
+/// What `$check` answers for each of the five grammars, by name, called as
+/// `each_grammar!` calls it and given the type of the grammar's nodes, which
+/// a read into records takes.
+#[macro_export]
+macro_rules! each_grammar_read {
+    ($check:ident) => {
+        [
+            ("python", $check::<_, ::sittir_python::render::AnyNode>("python", ::sittir_python::PythonGrammar, ::sittir_python::render::options::defaults)),
+            ("regex", $check::<_, ::sittir_regex::render::AnyNode>("regex", ::sittir_regex::RegexGrammar, ::sittir_regex::render::options::defaults)),
+            ("rust", $check::<_, ::sittir_rust::render::AnyNode>("rust", ::sittir_rust::RustGrammar, ::sittir_rust::render::options::defaults)),
+            ("scm", $check::<_, ::sittir_scm::render::AnyNode>("scm", ::sittir_scm::ScmGrammar, ::sittir_scm::render::options::defaults)),
+            ("typescript", $check::<_, ::sittir_typescript::render::AnyNode>("typescript", ::sittir_typescript::TypeScriptGrammar, ::sittir_typescript::render::options::defaults)),
+        ]
+    };
+}
+
 /// `tree` read whole into plain data that names no tree: each node with its
 /// span measured from the source's start, and each side's extras and
 /// `ERROR`s as their text.

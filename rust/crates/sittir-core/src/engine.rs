@@ -880,7 +880,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// done.
     fn advance(nodes: &mut Navigation<'_>, start: Kid, levels: &mut Vec<(crate::nodes::Kids, usize)>, depth: usize, own_text: impl Fn(&Kid) -> bool) -> Option<Kid> {
         let current = levels.last().map_or(start, |(kids, at)| kids[*at]);
-        if levels.len() < depth && !current.extra && current.count > 1 && !own_text(&current) {
+        if levels.len() < depth && !current.extra && nodes.has_children(current.index) && !own_text(&current) {
             let kids = nodes.kids(current.index);
             let first = kids[0];
             levels.push((kids, 0));
@@ -1785,7 +1785,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
         let items = found
             .into_iter()
             .map(|item| match item {
-                Descendant::Node(kid) => QueryItem::Node(QueryCoordinate::from(ctx.coordinate_of(&kid))),
+                Descendant::Node(kid) => QueryItem::Node(QueryCoordinate::from(ctx.coordinate_of(&nodes.counted(kid)))),
                 Descendant::Unit(kind) => QueryItem::Unit(kind),
             })
             .collect();
@@ -2084,6 +2084,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// (`ReadCtx::coordinate_of`); `None` past its last node.
     fn coordinate(&mut self, index: NodeIndex) -> Option<NodeCoordinate> {
         let kid = self.kid(index)?;
+        let kid = self.nodes.counted(kid);
         Some(self.tree.read_ctx().coordinate_of(&kid))
     }
 
@@ -2356,7 +2357,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
                     let text = TriviaText::of_source(kid.grammar, tree.source(), kid.span(), None);
                     return Some((SideEntry::Source { kind: kid.grammar, span: kid.span(), entry: entry(SlotValue::Node(G::Trivia::from_text(text))) }, breaks));
                 }
-                let coord = ctx.coordinate_of(&kid);
+                let coord = ctx.coordinate_of(&self.nodes.counted(kid));
                 Some((SideEntry::Source { kind: coord.kind?, span: coord.span, entry: entry(SlotValue::Coord(coord)) }, breaks))
             })
             .collect();
