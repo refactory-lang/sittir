@@ -1,22 +1,5 @@
-import {
-	isChoiceType,
-	isFieldType,
-	isPrecLike,
-	isPrecWrapper,
-	patternAcceptsEmpty,
-	realizesEmpty,
-	isRepeatType,
-	isSeqType,
-	isStringType,
-	isSymbolType,
-	isTokenWrapperType,
-	typeEq,
-	type EmptinessCtx,
-	type Peeled,
-	type PrecWrapperLike,
-	type PrecWrappersOf,
-	type RuntimeRule
-} from '../types/runtime-shapes.ts';
+import { isChoiceType, isFieldType, isPrecLike, isPrecWrapper, patternAcceptsEmpty, realizesEmpty, isRepeatType, isSeqType, isStringType, isSymbolType, isTokenWrapperType, typeEq, type EmptinessCtx, type Peeled, type PrecWrapperLike, type PrecWrappersOf } from '../types/runtime-shapes.ts';
+import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { escapeRegexLiteral, matchesWordShape, ruleToRegexSource, wordCharClass } from '../util/word-matcher.ts';
 import { compileAnchoredPattern } from '../types/runtime-shapes.ts';
 import { patternLiteral } from '../util/pattern-pieces.ts';
@@ -45,7 +28,7 @@ import type {
 	PatternRule as GrammarPatternRule,
 	StringRule as GrammarStringRule,
 	SymbolRule as GrammarSymbolRule
-} from '../grammar-shapes/grammar-json.ts';
+} from '@sittir/model/grammar-json';
 import { assertNever } from '../polymorph-variant.ts';
 import { RuleWalker } from './rule-walker.ts';
 

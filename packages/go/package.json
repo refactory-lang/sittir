@@ -51,6 +51,7 @@
 		"@sittir/common": "workspace:*"
 	},
 	"devDependencies": {
+		"@sittir/model": "workspace:*",
 		"@types/node": "^25.6.0",
 		"tree-sitter-go": "^0.25.0"
 	},

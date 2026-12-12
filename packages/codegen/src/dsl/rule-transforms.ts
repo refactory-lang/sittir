@@ -11,8 +11,9 @@ import {
 	SYMBOL,
 	TOKEN
 } from '../types/rule-types.ts'; // @rule-type-consts
-import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
-import { isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
+import { isPrecWrapperType, isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
 import { guaranteesOne, isRepeatedMultiplicity } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';

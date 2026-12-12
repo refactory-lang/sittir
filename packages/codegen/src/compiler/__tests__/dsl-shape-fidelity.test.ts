@@ -7,7 +7,7 @@ import { evaluateDsl } from '../../dsl/evaluate.ts';
 import { resolveGrammarJsPath } from '../../dsl/resolve-grammar.ts';
 import { rulesEqual } from '../../dsl/rule-patterns.ts';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 
 describe('the DSL builds the rule shapes tree-sitter builds', () => {
 	it.each(['python', 'rust', 'typescript', 'scm', 'regex'])('%s matches the grammar.json tree-sitter generates from its entry', async (grammar) => {

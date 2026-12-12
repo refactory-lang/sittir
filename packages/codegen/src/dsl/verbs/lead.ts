@@ -1,5 +1,5 @@
 import type { AnyRule, Rule } from '../../types/rule.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { withHoistedAnnotation } from '../annotations.ts';
 import { collapseSingletonMintOrdinals, visibleGroupSynthName } from '../automatic-groups.ts';
 import {

@@ -88,6 +88,30 @@ function reExportsOfModel(file: string): string[] {
 	return found;
 }
 
+const RULE_MODEL = ['rule', 'rule-types'];
+
+const namesRuleModel = (from: string, specifier: string): boolean =>
+	RULE_MODEL.some((name) => specifier === `${MODEL}/${name}` || (specifier.startsWith('.') && resolve(dirname(from), specifier) === join(PACKAGES, 'codegen', 'src', 'types', `${name}.ts`)));
+
+function ruleModelImportsOfGrammar(pkgDir: string): string[] {
+	const entry = join(pkgDir, 'grammar.sittir.ts');
+	const seen = new Set<string>();
+	const found: string[] = [];
+	const visit = (file: string): void => {
+		if (seen.has(file) || !existsSync(file)) return;
+		seen.add(file);
+		for (const statement of parse(file).statements) {
+			if (!ts.isImportDeclaration(statement) && !ts.isExportDeclaration(statement)) continue;
+			const specifier = specifierOf(statement);
+			if (specifier === undefined) continue;
+			if (namesRuleModel(file, specifier)) found.push(`${relative(REPO, file)}: ${specifier}`);
+			else if (specifier.startsWith('.') && resolve(dirname(file), specifier).startsWith(pkgDir)) visit(resolve(dirname(file), specifier));
+		}
+	};
+	visit(entry);
+	return found;
+}
+
 describe('the scan of the packages', () => {
 	it('skips the scratch directories other tests write to and clear while this one runs', () => {
 		const scratch = join(PACKAGES, 'tools', 'tests', '__scratch__');
@@ -151,6 +175,14 @@ describe('@sittir/model', () => {
 		const forwarded = forwardedSubpaths(MODEL, join(PACKAGES, 'common', 'src'));
 		expect(Object.keys(manifest().publishConfig?.exports ?? {}).sort()).toEqual(forwarded);
 		expect(unforwardedExportGaps(['./arms', './render-body'], forwarded)).toEqual(['./render-body: published but forwarded by nothing']);
+	});
+
+	it('is the only model a grammar file and the files it imports from its own package import', () => {
+		const grammars = readdirSync(PACKAGES).filter((name) => existsSync(join(PACKAGES, name, 'grammar.sittir.ts')));
+		expect(grammars.length).toBeGreaterThan(0);
+		expect(grammars.flatMap((name) => ruleModelImportsOfGrammar(join(PACKAGES, name)))).toEqual([]);
+		expect(namesRuleModel(join(PACKAGES, 'go', 'grammar.sittir.ts'), '../codegen/src/types/rule.ts')).toBe(true);
+		expect(namesRuleModel(join(PACKAGES, 'go', 'grammar.sittir.ts'), '@sittir/model/rule')).toBe(true);
 	});
 
 	it('reads a forward however it is written', () => {

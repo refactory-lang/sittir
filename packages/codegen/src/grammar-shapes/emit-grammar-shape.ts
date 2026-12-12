@@ -51,7 +51,7 @@ export async function emitGrammarShapeSource(pkg: GrammarPackage): Promise<strin
 	const slim = { name: gj.name, rules: gj.rules, supertypes: gj.supertypes ?? [] };
 	const constName = `${pkg.name}GrammarShape`;
 	const typeName = `${pkg.name.charAt(0).toUpperCase()}${pkg.name.slice(1)}GrammarShape`;
-	const source = `import type { GrammarJson } from './grammar-json.ts';\n\nexport const ${constName} = ${asciiJson(slim, 1)} as const satisfies GrammarJson;\n\nexport type ${typeName} = typeof ${constName};\n`;
+	const source = `import type { GrammarJson } from '@sittir/model/grammar-json';\n\nexport const ${constName} = ${asciiJson(slim, 1)} as const satisfies GrammarJson;\n\nexport type ${typeName} = typeof ${constName};\n`;
 	const path = grammarShapeFile(pkg.name);
 	const formatted = await oxfmtFormat(path, source, OXFMT_EFFECTIVE_CONFIG);
 	if (formatted.errors.length > 0) throw new Error(`oxfmt failed to format ${path}`);
