@@ -1277,6 +1277,7 @@ export interface RecordFacts {
 	readonly elementSeats: readonly Seat[] | undefined;
 	readonly layout: boolean;
 	readonly anon: boolean;
+	readonly admitsOnlyWhitespace: boolean;
 }
 
 export abstract class SurfacedNode {
@@ -1343,6 +1344,10 @@ export abstract class SurfacedNode {
 
 	get anon(): boolean {
 		return this.recorded().anon;
+	}
+
+	get admitsOnlyWhitespace(): boolean {
+		return this.recorded().admitsOnlyWhitespace;
 	}
 
 	get elementSeats(): readonly Seat[] | undefined {
@@ -1555,6 +1560,7 @@ export function mergeSourceRuleIds(...groups: readonly (readonly RuleId[] | unde
 export interface SlotFactoryFacts {
 	readonly valueSource: boolean;
 	readonly blank: boolean;
+	readonly registered: boolean;
 }
 
 export class AssembledNonterminal implements SlotShape {
@@ -1576,6 +1582,10 @@ export class AssembledNonterminal implements SlotShape {
 
 	get blank(): boolean {
 		return this.factoryFacted().blank;
+	}
+
+	get registered(): boolean {
+		return this.factoryFacted().registered;
 	}
 
 	private chainFact: { readonly chain: SlotChain | undefined } | undefined;

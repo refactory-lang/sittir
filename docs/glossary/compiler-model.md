@@ -7913,10 +7913,6 @@ A registered slot's default as the factory takes it: the spelling text for a spe
 
 Writes each slot's factory facts from the factory map. A slot held by two kinds is written once, holding a fact when either kind's factory reads it. A kind with factory slots and no factory shape is an error.
 
-### `packages/codegen/src/emitters/node-model.ts::separatorDefaultOf`
-
-The record's `separator` of a list's item slot: the declared separator arm as a kind id, an empty object when none is declared, undefined for every other slot.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::shownAs`
 
 The display names a node of this kind is shown as besides its own, sorted, undefined when it has none. Throws before the surface pass.
@@ -8157,3 +8153,7 @@ The parse kind names of the list's elements.
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::name`
 
 The storage kind name of a node reference whose storage kind differs from its parse kind's; undefined otherwise. The last pass stamps it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registered`
+
+Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.

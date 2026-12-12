@@ -280,10 +280,6 @@ The grammar's wrapped read, built from the generated wrap module's `wrapNode` an
  */
 ```
 
-### `packages/tools/src/validate/common.ts::ParsedNodeModel`
-
-The shape of a parsed `node-model.json5`, only the fields the validators read. Each slot carries its own factory flags (`registered`, `optionDefault`); the record has no top-level factory-slot table.
-
 ### `packages/tools/src/validate/common.ts::parseNodeModel`
 
 Projects a node model's text into the validators' tables; `loadNodeModel` reads the grammar's file and parses it here, so a test can build the tables from a literal model. `renamedFrom` and `splitFrom` collect each node's provenance by kind. What the record leaves out it fills through codegen's reader (`node-model-read.ts`): each slot's kinds and default value names, and the factory slots of every kind with a factory shape. `displayUnions` comes through as stored. `slotAccessors` maps each kind's slots, by storage key, to the accessor that reads them (`storageKeyOf`, `slotPropertyName`), with `{}` for a kind that has none.

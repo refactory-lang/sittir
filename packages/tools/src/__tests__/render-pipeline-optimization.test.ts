@@ -15,7 +15,7 @@ import { emitRenderModule } from '../../../codegen/src/emitters/render-module.ts
 import { emittedTemplates } from '../../../codegen/src/emitters/__tests__/support/emitted-templates.ts';
 import { concat, gate, slot, text } from '../../../codegen/src/emitters/render-body.ts';
 import { fixturesOutputPath } from '../validate/parity-fixtures.ts';
-import { makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
+import { FIXTURE_LINE_ENDINGS, makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
 import { nativeCrateRelDir, stableGrammars } from '../../../codegen/src/grammars.ts';
 
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url)).replace(/\/$/, '');
@@ -45,7 +45,9 @@ function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap
 		nodes,
 		normalizedRules: { function_item: nameRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -67,7 +69,9 @@ function makeRequiredChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { required_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -94,7 +98,9 @@ function makeOptionalChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { optional_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -121,7 +127,9 @@ function makeRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -151,7 +159,9 @@ function makeOptionalRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKind
 		nodes,
 		normalizedRules: { optional_repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -170,7 +180,9 @@ function makeTokenOnlyChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[]
 		nodes,
 		normalizedRules: { token_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 

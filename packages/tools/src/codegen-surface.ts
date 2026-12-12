@@ -226,7 +226,6 @@ export type Compilation = Awaited<ReturnType<CodegenSurface['compile']['compileG
 export type GrammarDiagnostic =
 	import('../../codegen/src/compiler/diagnostics/grammar-diagnostics.ts').GrammarDiagnostic;
 export type FactorySlotMeta = import('../../codegen/src/compiler/model/factory-map.ts').FactorySlotMeta;
-export type SerializedNodeModel = import('../../codegen/src/emitters/node-model.ts').SerializedNodeModel;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;
 

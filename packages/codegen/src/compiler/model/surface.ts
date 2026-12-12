@@ -11,6 +11,7 @@ import { interiorOf } from './interior.ts';
 import { chainReadsAsList, wrapperChainOfSlot } from './wrapper-chain.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
+import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
@@ -78,9 +79,9 @@ function stampSlotFactoryFacts(nodeMap: NodeMap, { factoryShapes, factorySlots }
 			throw new Error(`surface: '${kind}' has factory slots but no factory shape, so its readers cannot tell it has a factory`);
 		}
 		for (const slot of storageNodeOf(node).slots) {
-			const own = { valueSource: metas?.[slot.name]?.valueSource === true, blank: metas?.[slot.name]?.blank === true };
+			const own = { valueSource: metas?.[slot.name]?.valueSource === true, blank: metas?.[slot.name]?.blank === true, registered: metas?.[slot.name]?.registered === true };
 			const held = facts.get(slot);
-			facts.set(slot, { valueSource: own.valueSource || held?.valueSource === true, blank: own.blank || held?.blank === true });
+			facts.set(slot, { valueSource: own.valueSource || held?.valueSource === true, blank: own.blank || held?.blank === true, registered: own.registered || held?.registered === true });
 		}
 	}
 	for (const [slot, own] of facts) slot.stampFactoryFacts(own);
@@ -148,7 +149,8 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			shownAs: shownAs.get(kind),
 			elementSeats: elementSeatsOf(node, seatAt),
 			layout: nodeMap.layout.has(kind),
-			anon: findKindEntry(kindEntries, kind)?.anon === true
+			anon: findKindEntry(kindEntries, kind)?.anon === true,
+			admitsOnlyWhitespace: node.modelType === 'pattern' && node.pattern !== undefined && admitsOnlyWhitespace(node.pattern, lineEndingsOf(nodeMap).whitespace)
 		});
 	}
 	stampSlotFactoryFacts(nodeMap, factory);

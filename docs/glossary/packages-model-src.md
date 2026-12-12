@@ -319,7 +319,7 @@ A slot's storage. The written form replaces it with its kind.
 
 ### `packages/model/src/node-model.ts::DelimiterPreferenceShape`
 
-A compound's delimiter preference: the slot that opens the delimited run, the token that spells it and the facet slot that holds the choice. The written form names each of the three.
+A compound's delimiter preference: the slot that opens the delimited run, the token that spells it and the facet slot that holds the choice. The written form names the opening slot and the token, and writes the facet slot whole: the facet is no slot of the node, so its property name and option default are held there once.
 
 ### `packages/model/src/node-model.ts::Written`
 
@@ -335,7 +335,7 @@ What a slot's value holds that the record writes: its multiplicity, the storage 
 
 ### `packages/model/src/node-model.ts::SlotShape`
 
-What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, its storage, registered option, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it.
+What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it.
 
 ### `packages/model/src/node-model.ts::NodeShape`
 
@@ -409,10 +409,6 @@ Builds a shape's key list from the keys it is given, and refuses at compile time
 
 The keys of `NodeMapShape`.
 
-### `packages/model/src/node-model.ts::VALUE_KEYS`
-
-The keys of `ValueShape`.
-
 ### `packages/model/src/node-model.ts::SLOT_KEYS`
 
 The keys of `SlotShape`.
@@ -452,3 +448,23 @@ The keys of `ListShape`.
 ### `packages/model/src/node-model.ts::ALIAS_KEYS`
 
 The keys of `AliasShape`.
+
+### `packages/model/src/node-model.ts::KeyList`
+
+The keys a shape's written form holds: those every written entry carries (`required`) and those it carries only when the node holds the fact (`optional`). `keysOf` checks both lists against the shape at compile time, so a member added to a shape fails to compile until it is listed.
+
+### `packages/model/src/node-model.ts::NodeRefValueShape`
+
+The value shape of a slot value that refers to a node: the `ValueShape` members a node reference holds. Its written form is the `node-ref` arm of `NodeModelValue`.
+
+### `packages/model/src/node-model.ts::TerminalValueShape`
+
+The value shape of a slot value that is terminal text: the `ValueShape` members a terminal holds. Its written form is the `terminal` arm of `NodeModelValue`.
+
+### `packages/model/src/node-model.ts::NODE_REF_VALUE_KEYS`
+
+The key list of a node-reference value's written form.
+
+### `packages/model/src/node-model.ts::TERMINAL_VALUE_KEYS`
+
+The key list of a terminal value's written form.

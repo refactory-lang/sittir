@@ -1243,13 +1243,9 @@ Whether a predicate compares the claimed node's own text: an `eq` or `match` who
 
 Whether a claim's tests of the node's own text admit `text`: each token equals it, each `eq` (`comparesOwnText`) equals it, and each `match` finds it as tree-sitter's `#match?` does (an unanchored JavaScript regular expression).
 
-### `packages/codegen/src/bindings/input.ts::NodeModelRecord`
-
-The part of a node-model record the bindings read: each node's kind, model type, base kind when the grammar bindings renamed it, slots (with each slot's terminal values), subtypes, element kinds, enum values, an enum's members (each member's kind and text), text and pattern. The record `buildNodeModel` returns and the parsed `node-model.json5` both fit it.
-
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`accessor`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and its copies, which `routes.ts::formsOf` reaches through `splitFrom`), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and its copies, which `routes.ts::formsOf` reaches through `splitFrom`), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -1262,18 +1258,6 @@ The layout slots of a grammar: each slot an options block's `_labels` address na
 ### `packages/codegen/src/bindings/input.ts::grammarInput`
 
 A grammar's `GrammarInput`, or `undefined` when it ships no `bindings.scm`: its facts read by the pinned reader, bound to the record's kind names and with flags resolved against the vocabulary (`vocabulary.ts::resolveFlags`; the authored vocabulary unless one is passed), the record's slot model, the grammar's minted text tokens, and its layout slots.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelValue`
-
-One admitted value of a serialized slot: its kind (`terminal` for literal text) and the text, or for a node reference the kind the parser shows at that site (`parseKind`), its grammar kind (`name`) where that differs, and its multiplicity.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelSlot`
-
-A slot as `node-model.json5` serializes it: its name and its accessor, the name the wrap emits its accessor under, and every other fact optional. The record writes no kind list; `slotModelOf` derives it.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode`
-
-A kind as `node-model.json5` serializes it, including the base name it was renamed from.
 
 ### `packages/codegen/src/bindings/input.ts::nodesOf`
 
@@ -1804,14 +1788,6 @@ The kind this node was split from, when the bindings split it.
 
 The position in the pattern the reference sits at.
 
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::aliasStorage`
-
-The storage the node model records for the node's alias envelope.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::splitFrom`
-
-The kind the node model records this node as split from.
-
 ### `packages/codegen/src/bindings/routes.ts::aliasContentSlot`
 
 The slot an alias envelope's content lands in.
@@ -1978,14 +1954,6 @@ The namespaces a bound name leaves out: each of `vocabularyNamespaces` whose eve
 
 Whether the model node is a unit.
 
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::unit`
-
-Whether the node model entry is a unit.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::shownAs`
-
-The names the node is shown under, when they differ from its kind.
-
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::value`
 
 The value the claim states with `#set! value`: a boolean or a number.
@@ -2009,54 +1977,6 @@ The portable call the mount makes.
 ### `packages/codegen/src/bindings/facts.ts::ModelMount::nested`
 
 The nested calls of the mount, by name.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelValue::seat`
-
-The seat of a node-model value: the call shape its builder takes.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::defaultSubtype`
-
-The subtype the node defaults to, when it has one.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::layout`
-
-`true` when the node is a layout node.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::seated`
-
-`true` when the node is seated.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::anon`
-
-`true` when the kind catalog lists the kind as anonymous, the form a query's quoted token matches.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::separator`
-
-The separator token of the node's list, when the list has one.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::singleElementNeedsTrailing`
-
-`true` when a list node with one element still takes a trailing separator.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::trailingDelimiter`
-
-The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelNode::spelledFields`
-
-The fields the node's form spells as one fixed word, by the kind that spells each, as the node model writes them.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelRecord::reservedWordsets`
-
-The serialized model's reserved wordsets (`SerializedNodeModel::reservedWordsets`); the bindings read the global one.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelAlias`
-
-An alias entry of node-model.json5: its identity and the kind of its storage, with no shape of its own.
-
-### `packages/codegen/src/bindings/input.ts::NodeModelEntry`
-
-An entry of node-model.json5 as written: a node with its shape, or an alias.
 
 ### `packages/codegen/src/bindings/input.ts::resolvedModelNodes`
 
@@ -2429,3 +2349,7 @@ The fixed texts each enum slot of a token's interior admits, keyed by the holder
 ### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
 Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs, as the interpreter's do.
+
+### `packages/codegen/src/bindings/input.ts::ResolvedModelNode`
+
+A node of the record as the bindings read it: the written node, with an alias entry spread into a node that keeps its `storageNode`, so a reader finds an alias by its own kind and the node that stores it.

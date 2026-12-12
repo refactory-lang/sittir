@@ -34,14 +34,16 @@ export interface StorageKind {
 export interface DelimiterPreferenceShape {
 	readonly open: SlotReference;
 	readonly token: NodeReference;
-	readonly facet: SlotReference;
+	readonly facet: SlotShape;
 }
 
 type Scalar = string | number | boolean | null | undefined;
 
 type WrittenValue<T> = T extends Scalar
 	? T
-	: T extends RegExp
+	: [T] extends [ValueShape]
+		? NodeModelValue
+		: T extends RegExp
 		? string
 		: T extends UnresolvedRef
 			? T['name']
@@ -108,7 +110,7 @@ export interface SlotShape {
 	readonly multiple: boolean;
 	readonly nonEmpty: boolean;
 	readonly storageInfo?: StorageKind;
-	readonly registeredOption?: 'spelling' | 'choice';
+	readonly registered?: boolean;
 	readonly valueSource?: boolean;
 	readonly blank?: boolean;
 	readonly optionDefaultArm?: string | number;
@@ -123,7 +125,7 @@ export interface NodeShape {
 	readonly modelType: Exclude<ModelType, 'alias'>;
 	readonly typeName: string;
 	readonly irKey?: string;
-	readonly exported: boolean;
+	readonly exported?: boolean;
 	readonly builderPath?: readonly string[];
 	readonly builderPathAlternates?: readonly (readonly string[])[];
 	readonly seated?: boolean;
@@ -142,7 +144,7 @@ export interface NodeShape {
 	readonly bareAccepts?: ReadonlySet<string>;
 	readonly textLeavesThrough?: readonly string[];
 	readonly shownAs?: readonly string[];
-	readonly leaf: boolean;
+	readonly leaf?: boolean;
 }
 
 export interface CompoundShape extends NodeShape {
@@ -163,6 +165,7 @@ export interface PatternShape extends NodeShape {
 	readonly pattern?: string;
 	readonly leafPattern?: string;
 	readonly fixedLiteralText?: string;
+	readonly admitsOnlyWhitespace?: boolean;
 }
 
 export interface KeywordShape extends NodeShape {
@@ -197,6 +200,7 @@ export interface ListShape extends NodeShape {
 	readonly defaultDelimiter: string;
 	readonly separator?: string;
 	readonly separatorCandidateKindNames?: readonly string[];
+	readonly resolvedSeparatorArm?: string | number;
 	readonly elementKinds: readonly string[];
 	readonly elementSeats?: readonly Seat[];
 	readonly templateLayout?: unknown;
@@ -209,7 +213,7 @@ export interface AliasShape {
 	readonly modelType: 'alias';
 	readonly typeName: string;
 	readonly irKey?: string;
-	readonly exported: boolean;
+	readonly exported?: boolean;
 	readonly builderPath?: readonly string[];
 	readonly builderPathAlternates?: readonly (readonly string[])[];
 	readonly seated?: boolean;
@@ -235,77 +239,102 @@ export type NodeModelAlias = Written<AliasShape>;
 export type NodeModelSlot = Written<SlotShape>;
 export type NodeModelEntry = NodeModelNode | NodeModelAlias;
 
-export type NodeModelValue =
-	| ({ readonly kind: 'node-ref' } & Written<Pick<ValueShape, 'multiplicity' | 'name' | 'parseKind' | 'seat' | 'default' | 'relaxedKeywords' | 'reservedWordsets'>>)
-	| ({ readonly kind: 'terminal' } & Written<Pick<ValueShape, 'multiplicity' | 'parseKind' | 'value' | 'canonical' | 'readOnly'>>);
+export type NodeModelValue = ({ readonly kind: 'node-ref' } & Written<NodeRefValueShape>) | ({ readonly kind: 'terminal' } & Written<TerminalValueShape>);
 
-type ExactKeys<S, K extends readonly (keyof S)[]> = Exclude<keyof S, K[number]> extends never ? K : never;
+type OptionalKeys<S> = { [K in keyof S]-?: {} extends Pick<S, K> ? K : never }[keyof S];
+
+type RequiredKeys<S> = Exclude<keyof S, OptionalKeys<S>>;
+
+type ExactKeys<All, Listed extends readonly unknown[]> = Exclude<All, Listed[number]> extends never ? Listed : never;
+
+export interface KeyList<S> {
+	readonly required: readonly RequiredKeys<S>[];
+	readonly optional: readonly OptionalKeys<S>[];
+}
 
 export const keysOf =
 	<S>() =>
-	<const K extends readonly (keyof S)[]>(keys: ExactKeys<S, K>): K =>
-		keys as K;
+	<const R extends readonly RequiredKeys<S>[], const O extends readonly OptionalKeys<S>[]>(lists: {
+		readonly required: ExactKeys<RequiredKeys<S>, R>;
+		readonly optional: ExactKeys<OptionalKeys<S>, O>;
+	}): { readonly required: R; readonly optional: O } =>
+		lists as { readonly required: R; readonly optional: O };
 
-export const NODE_MAP_KEYS = keysOf<NodeMapShape>()(['name', 'root', 'polymorphVariants', 'fieldAliasMap', 'displayUnions', 'spelledTrivia', 'fixedNameLiterals', 'reservedWordsets', 'relaxedKeywords', 'nodes']);
+export const NODE_MAP_KEYS = keysOf<NodeMapShape>()({
+	required: ['name', 'root', 'polymorphVariants', 'fieldAliasMap', 'displayUnions', 'spelledTrivia', 'fixedNameLiterals', 'reservedWordsets', 'relaxedKeywords', 'nodes'],
+	optional: []
+});
 
-export const VALUE_KEYS = keysOf<ValueShape>()(['multiplicity', 'name', 'parseKind', 'value', 'canonical', 'readOnly', 'seat', 'default', 'relaxedKeywords', 'reservedWordsets']);
+export type NodeRefValueShape = Pick<ValueShape, 'multiplicity' | 'name' | 'parseKind' | 'seat' | 'default' | 'relaxedKeywords' | 'reservedWordsets'>;
 
-export const SLOT_KEYS = keysOf<SlotShape>()(['name', 'propertyName', 'required', 'multiple', 'nonEmpty', 'storageInfo', 'registeredOption', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'values', 'chain', 'spellings']);
+export type TerminalValueShape = Pick<ValueShape, 'multiplicity' | 'parseKind' | 'value' | 'canonical' | 'readOnly'>;
 
-export const NODE_KEYS = keysOf<NodeShape>()([
-	'kind',
-	'modelType',
-	'typeName',
-	'irKey',
-	'exported',
-	'builderPath',
-	'builderPathAlternates',
-	'seated',
-	'unit',
-	'layout',
-	'anon',
-	'renamedFrom',
-	'splitFrom',
-	'foldedKinds',
-	'kindId',
-	'variantOf',
-	'factoryShape',
-	'forwardsTo',
-	'forwardsArguments',
-	'factoryFields',
-	'bareAccepts',
-	'textLeavesThrough',
-	'shownAs',
-	'leaf'
-]);
+export const NODE_REF_VALUE_KEYS = keysOf<NodeRefValueShape>()({
+	required: ['multiplicity'],
+	optional: ['name', 'parseKind', 'seat', 'default', 'relaxedKeywords', 'reservedWordsets']
+});
 
-export const COMPOUND_KEYS = keysOf<CompoundShape>()([...NODE_KEYS, 'slots', 'fullForm', 'interiorPart', 'delimiterOf', 'spelledFields', 'delimiterPreference', 'templateLayout', 'flagTokens', 'slotDefaults']);
+export const TERMINAL_VALUE_KEYS = keysOf<TerminalValueShape>()({
+	required: ['multiplicity'],
+	optional: ['parseKind', 'value', 'canonical', 'readOnly']
+});
 
-export const PATTERN_KEYS = keysOf<PatternShape>()([...NODE_KEYS, 'pattern', 'leafPattern', 'fixedLiteralText']);
+export const SLOT_KEYS = keysOf<SlotShape>()({
+	required: ['name', 'propertyName', 'required', 'multiple', 'nonEmpty', 'values'],
+	optional: ['storageInfo', 'registered', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'chain', 'spellings']
+});
 
-export const KEYWORD_KEYS = keysOf<KeywordShape>()([...NODE_KEYS, 'text']);
+export const NODE_KEYS = keysOf<NodeShape>()({
+	required: ['kind', 'modelType', 'typeName'],
+	optional: [
+		'exported',
+		'leaf',
+		'irKey',
+		'builderPath',
+		'builderPathAlternates',
+		'seated',
+		'unit',
+		'layout',
+		'anon',
+		'renamedFrom',
+		'splitFrom',
+		'foldedKinds',
+		'kindId',
+		'variantOf',
+		'factoryShape',
+		'forwardsTo',
+		'forwardsArguments',
+		'factoryFields',
+		'bareAccepts',
+		'textLeavesThrough',
+		'shownAs'
+	]
+});
 
-export const PUNCTUATION_KEYS = keysOf<PunctuationShape>()([...NODE_KEYS, 'text', 'unbuildable']);
+export const COMPOUND_KEYS = keysOf<CompoundShape>()({
+	required: [...NODE_KEYS.required, 'slots'],
+	optional: [...NODE_KEYS.optional, 'fullForm', 'interiorPart', 'delimiterOf', 'spelledFields', 'delimiterPreference', 'templateLayout', 'flagTokens', 'slotDefaults']
+});
 
-export const ENUM_KEYS = keysOf<EnumShape>()([...NODE_KEYS, 'members']);
+export const PATTERN_KEYS = keysOf<PatternShape>()({
+	required: NODE_KEYS.required,
+	optional: [...NODE_KEYS.optional, 'pattern', 'leafPattern', 'fixedLiteralText', 'admitsOnlyWhitespace']
+});
 
-export const SUPERTYPE_KEYS = keysOf<SupertypeShape>()([...NODE_KEYS, 'subtypes', 'defaultVariantSubtype']);
+export const KEYWORD_KEYS = keysOf<KeywordShape>()({ required: [...NODE_KEYS.required, 'text'], optional: NODE_KEYS.optional });
 
-export const LIST_KEYS = keysOf<ListShape>()([
-	...NODE_KEYS,
-	'slots',
-	'nonEmpty',
-	'leadingDelimiter',
-	'trailingDelimiter',
-	'singleElementNeedsTrailing',
-	'defaultDelimiter',
-	'separator',
-	'separatorCandidateKindNames',
-	'elementKinds',
-	'elementSeats',
-	'templateLayout',
-	'flagTokens',
-	'slotDefaults'
-]);
+export const PUNCTUATION_KEYS = keysOf<PunctuationShape>()({ required: [...NODE_KEYS.required, 'text'], optional: [...NODE_KEYS.optional, 'unbuildable'] });
 
-export const ALIAS_KEYS = keysOf<AliasShape>()(['kind', 'modelType', 'typeName', 'irKey', 'exported', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'variantOf', 'storageNode']);
+export const ENUM_KEYS = keysOf<EnumShape>()({ required: [...NODE_KEYS.required, 'members'], optional: NODE_KEYS.optional });
+
+export const SUPERTYPE_KEYS = keysOf<SupertypeShape>()({ required: [...NODE_KEYS.required, 'subtypes'], optional: [...NODE_KEYS.optional, 'defaultVariantSubtype'] });
+
+export const LIST_KEYS = keysOf<ListShape>()({
+	required: [...NODE_KEYS.required, 'slots', 'nonEmpty', 'leadingDelimiter', 'trailingDelimiter', 'defaultDelimiter', 'elementKinds'],
+	optional: [...NODE_KEYS.optional, 'singleElementNeedsTrailing', 'separator', 'separatorCandidateKindNames', 'resolvedSeparatorArm', 'elementSeats', 'templateLayout', 'flagTokens', 'slotDefaults']
+});
+
+export const ALIAS_KEYS = keysOf<AliasShape>()({
+	required: ['kind', 'modelType', 'typeName', 'storageNode'],
+	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'variantOf']
+});

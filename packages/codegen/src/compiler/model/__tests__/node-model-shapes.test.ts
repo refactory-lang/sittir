@@ -57,19 +57,21 @@ const classesHoldTheirShapes: [
 	Holds<NodeMap, NodeMapShape>
 ] = [true, true, true, true, true, true, true, true, true, true, true, true, true];
 
+const listed = (list: { readonly required: readonly string[]; readonly optional: readonly string[] }): readonly string[] => [...list.required, ...list.optional];
+
 const keysByModelType: Record<string, readonly string[]> = {
-	branch: COMPOUND_KEYS,
-	lexedPattern: COMPOUND_KEYS,
-	envelope: COMPOUND_KEYS,
-	polymorph: COMPOUND_KEYS,
-	supertypeEnvelope: COMPOUND_KEYS,
-	pattern: PATTERN_KEYS,
-	keyword: KEYWORD_KEYS,
-	punctuation: PUNCTUATION_KEYS,
-	enum: ENUM_KEYS,
-	supertype: SUPERTYPE_KEYS,
-	list: LIST_KEYS,
-	alias: ALIAS_KEYS
+	branch: listed(COMPOUND_KEYS),
+	lexedPattern: listed(COMPOUND_KEYS),
+	envelope: listed(COMPOUND_KEYS),
+	polymorph: listed(COMPOUND_KEYS),
+	supertypeEnvelope: listed(COMPOUND_KEYS),
+	pattern: listed(PATTERN_KEYS),
+	keyword: listed(KEYWORD_KEYS),
+	punctuation: listed(PUNCTUATION_KEYS),
+	enum: listed(ENUM_KEYS),
+	supertype: listed(SUPERTYPE_KEYS),
+	list: listed(LIST_KEYS),
+	alias: listed(ALIAS_KEYS)
 };
 
 describe('the node model classes hold their shapes', () => {
@@ -80,11 +82,11 @@ describe('the node model classes hold their shapes', () => {
 	it('holds every member of its shape on each node, slot and map python compiles', async () => {
 		const { nodeMap } = await compileGrammar({ package: grammarPackage('python') });
 		const missing: string[] = [];
-		for (const key of NODE_MAP_KEYS) if (!(key in nodeMap)) missing.push(`map.${key}`);
+		for (const key of listed(NODE_MAP_KEYS)) if (!(key in nodeMap)) missing.push(`map.${key}`);
 		for (const node of nodeMap.nodes.values()) {
 			for (const key of keysByModelType[node.modelType]!) if (!(key in node)) missing.push(`${node.kind}.${key}`);
 			if (node.modelType === 'alias') continue;
-			for (const slot of node.slots) for (const key of SLOT_KEYS) if (!(key in slot)) missing.push(`${node.kind}.${slot.name}.${key}`);
+			for (const slot of node.slots) for (const key of listed(SLOT_KEYS)) if (!(key in slot)) missing.push(`${node.kind}.${slot.name}.${key}`);
 		}
 		expect(missing).toEqual([]);
 	});
