@@ -1,4 +1,5 @@
 import type { RenderRule } from '../../types/rule.ts';
+import type { ModelTrees, RenderTable } from './delimited.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { isSoleEnumContent } from '../token-interior.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
@@ -55,7 +56,7 @@ function isTextContent(member: RenderRule, node: AbstractAssembledCompound, form
 	if (member.type === SYMBOL) return forms.isPattern(member.name);
 	if (isEnumContent(member)) return true;
 	if (member.type !== CHOICE || !(node instanceof AssembledPolymorph)) return false;
-	const arms = new Set(node.arms.flatMap((arm) => (arm.type === SYMBOL ? [arm.name] : [])));
+	const arms = new Set(node.arms);
 	return member.members.every((arm) => arm.type === SYMBOL && arms.has(arm.name) && forms.isText(arm.name));
 }
 
@@ -124,8 +125,9 @@ function stampDecided(affix: FullFormAffix, side: keyof FullForm, content: strin
 }
 
 function fullFormOf(node: AbstractAssembledCompound, forms: FullForms): FullForm | undefined {
-	if (node.renderRule.type !== SEQ) return undefined;
-	const members = node.renderRule.members;
+	const rule = forms.rules[node.kind]!;
+	if (rule.type !== SEQ) return undefined;
+	const members = rule.members;
 	const affixes = enumContentAsText(members.map((member) => affixOf(member, forms)));
 	let start = 0;
 	while (start < members.length && affixes[start] !== undefined) start++;
@@ -147,8 +149,10 @@ class FullForms {
 	private readonly forms = new Map<string, FullForm | undefined>();
 	private readonly nodes: ReadonlyMap<string, AssembledNode>;
 	readonly edges: EdgeClassCtx;
-	constructor(nodes: ReadonlyMap<string, AssembledNode>, wordMatcher: RegExp | undefined) {
+	readonly rules: RenderTable;
+	constructor({ nodes, rules }: ModelTrees, wordMatcher: RegExp | undefined) {
 		this.nodes = nodes;
+		this.rules = rules;
 		this.edges = { nodes, isWordChar: wordCharPredicate(wordMatcher) };
 	}
 
@@ -181,9 +185,9 @@ class FullForms {
 	}
 }
 
-export function stampFullForms(nodes: ReadonlyMap<string, AssembledNode>, wordMatcher: RegExp | undefined): void {
-	const forms = new FullForms(nodes, wordMatcher);
-	for (const node of nodes.values()) {
+export function stampFullForms(trees: ModelTrees, wordMatcher: RegExp | undefined): void {
+	const forms = new FullForms(trees, wordMatcher);
+	for (const node of trees.nodes.values()) {
 		if (node.modelType === 'alias') continue;
 		if (node instanceof AbstractAssembledCompound) node.fullForm = forms.of(node);
 	}

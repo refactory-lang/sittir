@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot, type Body } from '../render-body.ts';
+import { slot } from '../render-body.ts';
+import { type Body } from '@sittir/model/render-body';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';

@@ -1,0 +1,62 @@
+import { fileURLToPath } from 'node:url';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+const SCRIPT = fileURLToPath(new URL('../../../scripts/ci/paired-refs/list-rebuild.mjs', import.meta.url));
+const { rebuiltList } = (await import(SCRIPT)) as {
+	rebuiltList(engine: object, shape: 'flat' | 'nested'): Promise<{ items: number; steps: number; sha256: string; arenaChunkBytes?: number }>;
+};
+
+interface Item {
+	name(): string;
+	body(): Body;
+	readonly $with: { name(name: string): Item; body(body: Body): Item };
+}
+
+interface Body {
+	statements(): Item[];
+	readonly $with: { statements(...items: Item[]): Body };
+}
+
+const item = (name: string, inner: Item[], drop: boolean): Item => {
+	const made: Item = {
+		name: () => name,
+		body: () => body(inner, drop),
+		$with: {
+			name: (next) => (drop ? made : item(next, inner, drop)),
+			body: (next) => (drop ? made : item(name, next.statements(), drop))
+		}
+	};
+	return made;
+};
+
+const body = (items: Item[], drop: boolean): Body => ({ statements: () => items, $with: { statements: (...next) => body(next, drop) } });
+
+const engineOf = (drop: boolean) => ({
+	parse: (source: string) =>
+		body(
+			source
+				.split('\n')
+				.filter(Boolean)
+				.map((line) => item(/fn (\w+)\(\)/.exec(line)![1]!, [...line.matchAll(/fn (g\d+)\(\)/g)].map((inner) => item(inner[1]!, [], drop)), drop)),
+			drop
+		),
+	release: () => undefined,
+	render: (root: Body) => ({ toString: () => root.statements().map((each) => `${each.name()}${each.body().statements().map((inner) => inner.name()).join(',')}`).join('\n') })
+});
+
+describe('the list rebuild', () => {
+	beforeAll(() => {
+		(globalThis as { gc?: () => void }).gc ??= () => undefined;
+	});
+
+	it.each(['flat', 'nested'] as const)('leaves the names its %s rebuilds gave, and the same render for the same rebuilds', async (shape) => {
+		const first = await rebuiltList(engineOf(false), shape);
+		const again = await rebuiltList(engineOf(false), shape);
+		expect(first.sha256).toBe(again.sha256);
+		expect(first.arenaChunkBytes).toBeUndefined();
+	});
+
+	it.each(['flat', 'nested'] as const)('refuses an engine whose %s rebuilds do not take effect', async (shape) => {
+		await expect(rebuiltList(engineOf(true), shape)).rejects.toThrow(/holds .*, not the names its rebuilds left/);
+	});
+});

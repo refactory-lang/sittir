@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@sittir/model/delimiter';
 import { languageByName } from '../../languages.ts';
 import {
 	loadStorageKindNameFromId,

@@ -7,8 +7,8 @@ import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { bareAcceptClosure } from '../from.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import { bareAcceptClosure } from '../../compiler/model/from.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 /**
  * Mirrors typescript's `function_declaration.return_type`: the slot admits

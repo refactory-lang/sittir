@@ -199,12 +199,9 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     /// What resolving the node's bytes or writing them refuses.
     fn render_source(self, at: crate::slot::NodeIdOrCoordinate<'_>, ctx: &RenderContext<'_>) -> Result<String, RenderError>;
 
-    /// The storage key of the slot a record of `kind` holds at `word`
-    /// (`PrepareRecord::slot_key` of the grammar's node).
-    fn slot_key(kind: KindId, word: u32) -> Option<&'static str>;
-
-    /// The word a record of `kind` holds the slot `key` at
-    /// (`PrepareRecord::slot_word` of the grammar's node).
-    fn slot_word(kind: KindId, key: &str) -> Option<u32>;
+    /// The storage key and item of the slot a record of `kind` holds the
+    /// site `word`, `item` of (`PrepareRecord::slot_key` of the grammar's
+    /// node).
+    fn slot_key(kind: KindId, word: u32, item: u32) -> Option<(&'static str, u32)>;
 }
 

@@ -1,10 +1,11 @@
 // A parse ERROR is source content: wherever the parse puts it, the portable
 // read carries the node that holds it, and that node builds back as its
-// source, in both storages. An ERROR before a flag's keyword is passed to the
-// slot the flag qualifies, so every render writes it. A side written inside
-// its holder renders the holder's source around the side, so the ERROR stays
-// where the source has it, while a rebuild writes it after the keyword. A
-// comment is trivia and keeps its own placement.
+// source, in both storages. An ERROR beside a flag's keyword is the flag's
+// side, so a rebuild writes it where the source has it. One between fixed
+// tokens is passed to the slot after them: a side written inside its holder
+// renders the holder's source around the side, so the ERROR stays where the
+// source has it, while a rebuild writes it after the tokens. A comment is
+// trivia and keeps its own placement.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { portableRuntime, type PortableCarry, type PortableRuntime } from '@sittir/common/engine';
@@ -31,13 +32,17 @@ const ROWS: readonly (readonly [Grammar, string, number])[] = [
 	['typescript', "let x = import @ ('a');\n", typescript.kinds.CallExpressionCall],
 	['typescript', 'let x = a ?. @ b;\n', typescript.kinds.MemberExpression],
 	['typescript', 'for (let x of xs) { @ f(x); }\n', typescript.kinds.ForInStatement],
-	['typescript', 'function g() { @ ; }\n', typescript.kinds.FunctionDeclaration]
+	['typescript', 'function g() { @ ; }\n', typescript.kinds.FunctionDeclaration],
+	['rust', 'fn f() {\n    let @ mut x = 1;\n}\n', rust.kinds.LetDeclaration],
+	['rust', 'static @ mut X: i32 = 1;\n', rust.kinds.StaticItem]
 ];
 
-const MOVED: readonly (readonly [string, string, string, string])[] = [
-	['fn f() {\n    let y = & @ mut x;\n}\n', 'x', 'fn f() {\n    let y = &mut @ x;\n}\n', 'fn f() {\n    let y = & @ mut x /* r */;\n}\n'],
-	['fn f() {\n    let @ mut x = 1;\n}\n', 'x', 'fn f() {\n    let mut @ x = 1;\n}\n', 'fn f() {\n    let @ mut x /* r */ = 1;\n}\n'],
-	['static @ mut X: i32 = 1;\n', 'X', 'static mut @ X: i32 = 1;\n', 'static @ mut X /* r */: i32 = 1;\n']
+const MOVED: readonly (readonly [string, string, string])[] = [['fn f() {\n    let y = & @ mut x;\n}\n', 'x', 'fn f() {\n    let y = &mut @ x;\n}\n']];
+
+const COMMENTED_AFTER: readonly (readonly [string, string, string])[] = [
+	['fn f() {\n    let y = & @ mut x;\n}\n', 'x', 'fn f() {\n    let y = & @ mut x /* r */;\n}\n'],
+	['fn f() {\n    let @ mut x = 1;\n}\n', 'x', 'fn f() {\n    let @ mut x /* r */ = 1;\n}\n'],
+	['static @ mut X: i32 = 1;\n', 'X', 'static @ mut X /* r */: i32 = 1;\n']
 ];
 
 const BLOCK_COMMENTED: readonly (readonly [string, string])[] = [
@@ -71,11 +76,11 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		expect(built).toBe(source);
 	});
 
-	it.each(MOVED)('%j carries the identifier the flag qualifies, and builds the ERROR back after the keyword', (source, _name, built) => {
+	it.each(MOVED)('%j carries the identifier after the fixed tokens, and builds the ERROR back after them', (source, _name, built) => {
 		expect(roundTrip.rust(source)).toEqual({ carried: [[rust.kinds.Identifier, { reason: 'error' }]], built });
 	});
 
-	it.each(MOVED)('%j keeps the ERROR when a comment is written after %s', (source, name, _built, edited) => {
+	it.each(COMMENTED_AFTER)('%j keeps the ERROR when a comment is written after %s', (source, name, edited) => {
 		const root = rs.engine.parse(source);
 		const slot = [...root.$query().$descendants.ofType(rust.kinds.Identifier)].find((node) => typeof node === 'object' && node.$text() === name);
 		if (slot === undefined || typeof slot !== 'object') throw new Error(`expected the identifier ${name}`);

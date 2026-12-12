@@ -3328,6 +3328,16 @@
     "type": "function_item",
     "named": true,
     "fields": {
+      "async": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "async",
+            "named": false
+          }
+        ]
+      },
       "body": {
         "multiple": false,
         "required": true,
@@ -3338,12 +3348,32 @@
           }
         ]
       },
-      "function_modifiers": {
+      "const": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "function_modifiers",
+            "type": "const",
+            "named": false
+          }
+        ]
+      },
+      "defaultness": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "default",
+            "named": false
+          }
+        ]
+      },
+      "extern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "extern_modifier",
             "named": true
           }
         ]
@@ -3385,6 +3415,16 @@
           {
             "type": "type_parameters",
             "named": true
+          }
+        ]
+      },
+      "unsafe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unsafe",
+            "named": false
           }
         ]
       },
@@ -3411,47 +3451,45 @@
     }
   },
   {
-    "type": "function_modifiers",
-    "named": true,
-    "fields": {
-      "modifier": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "async",
-            "named": false
-          },
-          {
-            "type": "const",
-            "named": false
-          },
-          {
-            "type": "default",
-            "named": false
-          },
-          {
-            "type": "extern_modifier",
-            "named": true
-          },
-          {
-            "type": "unsafe",
-            "named": false
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "function_signature_item",
     "named": true,
     "fields": {
-      "function_modifiers": {
+      "async": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "function_modifiers",
+            "type": "async",
+            "named": false
+          }
+        ]
+      },
+      "const": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "const",
+            "named": false
+          }
+        ]
+      },
+      "defaultness": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "default",
+            "named": false
+          }
+        ]
+      },
+      "extern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "extern_modifier",
             "named": true
           }
         ]
@@ -3493,6 +3531,16 @@
           {
             "type": "type_parameters",
             "named": true
+          }
+        ]
+      },
+      "unsafe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unsafe",
+            "named": false
           }
         ]
       },
@@ -3522,6 +3570,16 @@
     "type": "function_type_fn_form",
     "named": true,
     "fields": {
+      "extern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "extern_modifier",
+            "named": true
+          }
+        ]
+      },
       "parameters": {
         "multiple": false,
         "required": true,
@@ -3551,17 +3609,17 @@
             "named": true
           }
         ]
+      },
+      "unsafe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unsafe",
+            "named": false
+          }
+        ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "function_modifiers",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -4857,6 +4915,16 @@
     "type": "method_declaration",
     "named": true,
     "fields": {
+      "async": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "async",
+            "named": false
+          }
+        ]
+      },
       "body": {
         "multiple": false,
         "required": true,
@@ -4867,12 +4935,32 @@
           }
         ]
       },
-      "function_modifiers": {
+      "const": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "function_modifiers",
+            "type": "const",
+            "named": false
+          }
+        ]
+      },
+      "defaultness": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "default",
+            "named": false
+          }
+        ]
+      },
+      "extern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "extern_modifier",
             "named": true
           }
         ]
@@ -4914,6 +5002,16 @@
           {
             "type": "type_parameters",
             "named": true
+          }
+        ]
+      },
+      "unsafe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unsafe",
+            "named": false
           }
         ]
       },
@@ -6100,12 +6198,42 @@
     "type": "signature_method_declaration",
     "named": true,
     "fields": {
-      "function_modifiers": {
+      "async": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "function_modifiers",
+            "type": "async",
+            "named": false
+          }
+        ]
+      },
+      "const": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "const",
+            "named": false
+          }
+        ]
+      },
+      "defaultness": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "default",
+            "named": false
+          }
+        ]
+      },
+      "extern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "extern_modifier",
             "named": true
           }
         ]
@@ -6147,6 +6275,16 @@
           {
             "type": "type_parameters",
             "named": true
+          }
+        ]
+      },
+      "unsafe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unsafe",
+            "named": false
           }
         ]
       },

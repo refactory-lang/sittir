@@ -16,10 +16,15 @@ export function withAnnotations<R>(rule: R, extra: RuleAnnotationsShape): R {
 	return { ...(node as object), annotations: { ...node.annotations, ...extra } } as R;
 }
 
-export function annotationsOf(rule: unknown): RuleAnnotationsShape | undefined {
-	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotationsShape } | undefined;
-	if (node?.type === 'ALIAS') return node.content !== null && typeof node.content === 'object' ? (node.content as { annotations?: RuleAnnotationsShape }).annotations : undefined;
-	return node?.annotations;
+export interface AnnotatedRule {
+	readonly type?: unknown;
+	readonly annotations?: unknown;
+}
+
+export function annotationsOf(rule: AnnotatedRule | undefined): RuleAnnotationsShape | undefined {
+	if (rule?.type !== ALIAS) return readAnnotations(rule);
+	const { content } = rule as { readonly content?: unknown };
+	return typeof content === 'object' && content !== null ? readAnnotations(content) : undefined;
 }
 
 let mintedEmptyChoices = 0;
@@ -33,8 +38,8 @@ export function emptyChoiceIdentity(choice: object): string {
 	return minted;
 }
 
-export function emptyChoicesAt(rule: unknown): readonly string[] {
-	return (rule as { annotations?: RuleAnnotationsShape } | null | undefined)?.annotations?.emptyChoices ?? [];
+export function emptyChoicesAt(rule: AnnotatedRule | null | undefined): readonly string[] {
+	return readAnnotations(rule)?.emptyChoices ?? [];
 }
 
 export function withoutEmptyChoices(annotations: RuleAnnotationsShape | undefined): RuleAnnotationsShape | undefined {
@@ -84,8 +89,8 @@ export function withHoistedAnnotation<T>(rule: T): T {
 	return withAnnotations(rule, { hoisted: true });
 }
 
-export function readAnnotations(rule: unknown): RuleAnnotationsShape | undefined {
-	return (rule as { readonly annotations?: RuleAnnotationsShape } | null | undefined)?.annotations;
+export function readAnnotations(rule: AnnotatedRule | null | undefined): RuleAnnotationsShape | undefined {
+	return rule?.annotations as RuleAnnotationsShape | undefined;
 }
 
 type Bag = RuleAnnotations | RuleAnnotationsShape | undefined;
@@ -123,21 +128,21 @@ export function withOwnAnnotations<R extends object>(rule: R, extra: RuleAnnotat
 	return { ...rule, annotations: { ...(rule as { annotations?: RuleAnnotationsShape }).annotations, ...extra } };
 }
 
-export function placementOf(rule: unknown): Placement | undefined {
+export function placementOf(rule: AnnotatedRule | undefined): Placement | undefined {
 	return readAnnotations(rule)?.placement;
 }
 
-export function foldOf(rule: unknown): readonly string[] | undefined {
+export function foldOf(rule: AnnotatedRule | undefined): readonly string[] | undefined {
 	return readAnnotations(rule)?.fold;
 }
 
-export function isVisibleGroupAlias(rule: unknown): boolean {
-	return (rule as { readonly type?: unknown } | null | undefined)?.type === ALIAS && readAnnotations(rule)?.aliasSource === 'visible-group';
+export function isVisibleGroupAlias(rule: AnnotatedRule | undefined): boolean {
+	return rule?.type === ALIAS && readAnnotations(rule)?.aliasSource === 'visible-group';
 }
 
-export function isGroupLiftReference(rule: unknown): boolean {
+export function isGroupLiftReference(rule: AnnotatedRule | undefined): boolean {
 	const annotations = readAnnotations(rule);
-	return (rule as { readonly type?: unknown } | null | undefined)?.type === SYMBOL && annotations?.symbolSource === 'group-lift' && annotations.variant === undefined;
+	return rule?.type === SYMBOL && annotations?.symbolSource === 'group-lift' && annotations.variant === undefined;
 }
 
 export function groupLiftNames(rules: Readonly<Record<string, unknown>>): ReadonlySet<string> {

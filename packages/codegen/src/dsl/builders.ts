@@ -38,7 +38,7 @@ import type {
 	SymbolRule,
 	TokenRule,
 } from '../types/rule.ts';
-import { sym } from '../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity, sym } from '../types/rule.ts';
 import { isSpliceableBareMember, withoutBlankMembers } from './rule-patterns.ts';
 import { combineMultiplicity, type LeafMultiplicity } from './rule-transforms.ts';
 import { absorbIds, withAttrsFrom, withId } from './rule-attrs.ts';
@@ -209,7 +209,7 @@ function buildSeq(input: { members: Built[]; multiplicity?: LeafMultiplicity }):
 		const combined = combineMultiplicity(multToPush, m.multiplicity);
 		if (combined === undefined) return m;
 		if (!coOptional) return { ...m, multiplicity: combined };
-		const required = m.multiplicity === undefined || m.multiplicity === 'single' || m.multiplicity === 'nonEmptyArray';
+		const required = guaranteesOne(m.multiplicity);
 		return { ...m, multiplicity: combined, coOptional: { required } };
 	});
 	const hasBareLiteral = rawMembers.some((m) => m.type === STRING || m.type === PATTERN);
@@ -277,7 +277,7 @@ function repeatCombine(input: {
 	const { contentMult, native } = input;
 	if (contentMult === 'optional') return native;
 	const combined = combineMultiplicity(contentMult, native);
-	return combined === 'array' || combined === 'nonEmptyArray' ? combined : native;
+	return isRepeatedMultiplicity(combined) ? combined : native;
 }
 
 function buildRepeatLike(input: { content: Built; native: 'array' | 'nonEmptyArray' }): Built {

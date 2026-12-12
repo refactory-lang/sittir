@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { Delimiter, recordOf, slotValuesOf } from '@sittir/common/utils';
+import { recordOf, slotValuesOf } from '@sittir/common/utils';
+import { Delimiter } from '@sittir/model/delimiter';
 import rust from '../../../rust/src/index.ts';
 import { separatedListFactoryOptions, type SlotAccessorOf } from '../../src/validate/common.ts';
 

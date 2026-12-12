@@ -404,15 +404,19 @@ A `Decision` as a row words it: a row measured in bytes says `larger` and `small
 
 ### `packages/tools/src/profile/paired-kinds.ts::WorkerKind`
 
-One workload a paired worker measures, in a process of its own: `corpus` (parse, render, edit, release, query, whole read and the leaf-text phases), `built` (the built side's batch), `construction` (the Rust construction cases, then the parsed long list after them), `list` (the parsed long list alone), `render` (every parity render fixture's input), `hydration` (each corpus entry parsed into arena records and its root rendered, through the addon), `memory` (the retained population), `held-read`, `held-unread`, `held-dropped` (every corpus entry parsed and held, read or not, or read and dropped), `validation` (a pass of each validation bucket by the version's own validators) and `library` (the resident set after loading one grammar, then every grammar).
+One workload a paired worker measures, in a process of its own: `corpus` (parse, render, edit, release, query, whole read and the leaf-text phases), `built` (the built side's batch), `construction` (the Rust construction cases, then the parsed long list after them), `list` (the parsed long list alone), `render` (every parity render fixture's input), `hydration` (each corpus entry parsed into arena records and its root rendered, through the addon), `memory` (the retained population), `held-read`, `held-unread`, `held-dropped` (every corpus entry parsed and held, read or not, or read and dropped), `rebuilt-flat`, `rebuilt-nested` (one parsed list rebuilt item by item, at the root or inside one item's body as well), `validation` (a pass of each validation bucket by the version's own validators) and `library` (the resident set after loading one grammar, then every grammar).
 
 ### `packages/tools/src/profile/paired-kinds.ts::HeldMode`
 
 How a held-tree kind holds its trees, as `held-trees.mjs` names the modes.
 
+### `packages/tools/src/profile/paired-kinds.ts::RebuiltShape`
+
+Which of `list-rebuild.mjs`'s shapes a rebuilt kind rebuilds.
+
 ### `packages/tools/src/profile/paired-kinds.ts::KindTraits`
 
-What the run loop needs to know of a kind: the one grammar it measures if it measures only one, whether it times a calibrated window of batches or takes one measurement, whether it forces collection (and so stays out of a run unless asked for), the unit of its rows, for a held-tree kind its mode, whether it runs only when named, whether its rows are steps named `<kind>:<step>`, the fixed rows it reports, and, for a kind measured by each version's own sampler, the label its rows carry.
+What the run loop needs to know of a kind: the one grammar it measures if it measures only one, whether it times a calibrated window of batches or takes one measurement, whether it forces collection (and so stays out of a run unless asked for), the unit of its rows, for a held-tree kind its mode, for a rebuilt kind its shape, whether it runs only when named, whether its rows are steps named `<kind>:<step>`, the fixed rows it reports, and, for a kind measured by each version's own sampler, the label its rows carry.
 
 ### `packages/tools/src/profile/paired-kinds.ts::KINDS`
 
@@ -492,7 +496,7 @@ The worker kinds a run's rows need, in `KINDS` order: a step row's kind (`stepKi
 
 ### `packages/tools/src/profile/paired-workloads.ts::workload`
 
-The workload of a request's kind, over the batch modules (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `held-trees.mjs`). The corpus kind skips the renders and edits no named row times (`corpusPhasesOf`). The corpus kind with forced collection, when it renders, times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`) unless rows are named; its entries are the cases and that list. The render kind renders every parity render fixture's input with the version's engine, the inputs' digest among the facts versions must agree on. The hydration kind parses each corpus entry into arena records through the version's addon, on a fresh native engine each batch, and renders its root; the entries that refuse are left out once, before the window. The validation kind runs the version's own validation sampler from its `dist`, one pass of each bucket a batch, each bucket's `bucketFingerprint` as its entry and the corpus digest among the facts. The library kind reads the resident set after a collection, first with its grammar's engine loaded and a sample parsed and rendered, then with every stable grammar's. Memory and held kinds report heap used, external and resident-set deltas in bytes, heap and external apart. The engine is created on first use, so a kind that needs none creates none.
+The workload of a request's kind, over the batch modules (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `held-trees.mjs`, `list-rebuild.mjs`). The corpus kind skips the renders and edits no named row times (`corpusPhasesOf`). The corpus kind with forced collection, when it renders, times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`) unless rows are named; its entries are the cases and that list. The render kind renders every parity render fixture's input with the version's engine, the inputs' digest among the facts versions must agree on. The hydration kind parses each corpus entry into arena records through the version's addon, on a fresh native engine each batch, and renders its root; the entries that refuse are left out once, before the window. The validation kind runs the version's own validation sampler from its `dist`, one pass of each bucket a batch, each bucket's `bucketFingerprint` as its entry and the corpus digest among the facts. The library kind reads the resident set after a collection, first with its grammar's engine loaded and a sample parsed and rendered, then with every stable grammar's. Memory, held and rebuilt kinds report heap used, external and resident-set deltas in bytes, heap and external apart. A rebuilt kind, under arena storage, also reports the bytes of arena chunks its rebuilds added, and its facts hold the render of the last root, so two versions must rebuild the same list. The engine is created on first use, so a kind that needs none creates none.
 
 ### `packages/tools/src/profile/paired-workloads.ts::TreeRequest`
 
@@ -637,3 +641,39 @@ The reference summary as Markdown: what was measured and how, the output differe
 ### `packages/tools/src/profile/reference-summary.ts::summarizeReference`
 
 Summarizes the copies into the Markdown file named and `summary.json` beside it, prints the Markdown and appends it to `$GITHUB_STEP_SUMMARY` when that is set; 1 when any output difference was found, else 0. The script's entry point, `<out.md> <copy dir>...`, which the corpus reference workflow runs from the built tools package.
+
+### `packages/tools/src/profile/paired-memory.ts::ARENA_CLASSES`
+
+The classes of arena chunk the held rows report, each with the row it is reported as, the field of `arenaMemory()` it is read from, the multiple of the source bytes the design expects of it, and its ceiling. A ceiling is a multiple of the corpus's source bytes, the same for every grammar. It is set from the first measurement of the class counters, rounded up, and only comes down. A measurement past its expectation is a finding with an owner, never a reason to raise the expectation. An engine that counts no such class adds no row.
+
+### `packages/tools/src/profile/paired-memory.ts::CHUNK_ALLOWANCE_BYTES`
+
+What every bound adds for the one chunk of a class that is partly filled.
+
+### `packages/tools/src/profile/paired-memory.ts::arenaReadings`
+
+One reading for each held kind, grammar, version and class: the largest figure that version's workers read. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports and a ceiling must apply to a class the base does not count.
+
+### `packages/tools/src/profile/paired-memory.ts::arenaSection`
+
+The summary's table of those readings.
+
+### `packages/tools/src/profile/paired-memory.ts::ArenaClass`
+
+One class of arena chunk as the held rows report it (see `ARENA_CLASSES`).
+
+### `packages/tools/src/profile/paired-memory.ts::arenaClassValues`
+
+The held rows' values for the classes an engine's `arenaMemory()` reports; object storage reports none.
+
+### `packages/tools/src/profile/paired-memory.ts::classBound`
+
+A multiple of the source bytes plus the chunk allowance.
+
+### `packages/tools/src/profile/paired-memory.ts::ArenaReading`
+
+One version's figure for one class, against its expectation and ceiling.
+
+### `packages/tools/src/profile/paired-memory.ts::ArenaMeasurement`
+
+One worker's rows with the source bytes it parsed.

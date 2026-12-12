@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';

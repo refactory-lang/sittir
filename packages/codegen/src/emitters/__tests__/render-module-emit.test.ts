@@ -17,16 +17,18 @@ import { closeUsedSupertypes, emitRenderModule, grammarRenderInputs, holderArmSe
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
 import { ENVELOPE_PINS } from '../envelope-claims.ts';
-import { collectKindEntries, findKindEntry, findKindEntryForLiteral } from '../kind-discriminant.ts';
+import { findKindEntryForLiteral } from '../kind-discriminant.ts';
+import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
 import { decidedKindOf } from '../kind-id-rust.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { PATTERN, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { runTemplateEmitter } from '../templates.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { generatedFieldIds, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { listViewOwners, wrappedItemLists } from '../factories.ts';
-import { isTextLeaf, slotAliases } from '../shared.ts';
+import { slotAliases } from '../shared.ts';
+import { isTextLeaf } from '../../compiler/model/shared.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledLexedPattern,
@@ -657,7 +659,7 @@ describe('node read facts', () => {
 	it('reads a layout token from its stamp and refuses one with none', () => {
 		const n = node('UseBoundsNode');
 		expect(() => nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots)).not.toThrow();
-		const unstamped = { kind: 'use_bounds', renderRule: { type: 'STRING', value: '<' } };
+		const unstamped = { kind: 'use_bounds', templateTokens: [{ type: 'STRING', within: [], value: '<' }] };
 		expect(() => layoutTokenIds(unstamped as unknown as AbstractAssembledCompound, ctx, [])).toThrow(
 			/'use_bounds' layout token "<" has no stamped kind id/
 		);
@@ -812,9 +814,9 @@ describe('node read facts', () => {
 	});
 
 	it('refuses an own-text leaf whose interior is not its affixes around its one slot', () => {
-		const leaf = node('EscapeSequenceSimpleNode') as AssembledNode & { readonly renderRule: { readonly members: readonly unknown[] } };
+		const leaf = node('EscapeSequenceSimpleNode') as AssembledNode & { readonly interiorTree: readonly unknown[] };
 		const widened = Object.assign(Object.create(Object.getPrototypeOf(leaf) as object) as object, leaf, {
-			renderRule: { ...leaf.renderRule, members: [...leaf.renderRule.members, { type: STRING, value: '!' }] }
+			interiorTree: [...leaf.interiorTree, { lit: '!' }]
 		}) as AssembledNode;
 		expect(() => nodeArgs(widened, ownId(leaf), ctx, (widened as AbstractAssembledCompound).slots)).toThrow('own-text-interior-not-affixed');
 	});
@@ -917,9 +919,9 @@ describe('node attributes', () => {
 		const src = await getRustTemplatesRs();
 		expect(src).toContain('use super::{field_ids as field, kind_ids as kind};');
 		expect(src).toMatch(
-			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 10, built_words = 10, order = \[visibility_modifier, function_modifiers, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(function_modifiers\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
+			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, built_words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
 		);
-		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 4, width = 1, forms = 1, built = 4\)\]\n    pub name: /);
+		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 5, width = 1, forms = 1, built = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::sittir_core::types::Delimiter>,/);
 	});
 
@@ -997,7 +999,7 @@ describe('every string a kind writes is stamped', () => {
 				const nodeStorage = storageNodeOf(node);
 				if (nodeStorage instanceof AbstractAssembledCompound && !(nodeStorage instanceof AssembledLexedPattern)) compounds.push(nodeStorage);
 			}
-			const unstamped = compounds.flatMap((node) => [...unstampedStrings(node.renderRule)].filter((text) => !RENDER_ONLY.has(text)).map((text) => `${node.kind} ${JSON.stringify(text)}`));
+			const unstamped = compounds.flatMap((node) => [...unstampedStrings(nodeMap.normalizedRules[node.kind]!)].filter((text) => !RENDER_ONLY.has(text)).map((text) => `${node.kind} ${JSON.stringify(text)}`));
 			expect(unstamped).toEqual([]);
 		}, 120_000);
 	}
@@ -1012,7 +1014,7 @@ describe('the wire codec facts', () => {
 		expect(src).toContain('use ::sittir_core::VerbatimNode;');
 		const item = extractStructBody(src, 'FunctionItemNode');
 		expect(item).toMatch(/    #\[wire\(key = "\$_layout"\)\]\n    #\[layout\]\n    pub layout: Option<Box<NodeLayout>>,/);
-		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 4, width = 1, forms = 1, built = 4\)\]\n    pub name: /);
+		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 5, width = 1, forms = 1, built = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'IdentifierNode')).toMatch(/    #\[wire\(key = "\$text"\)\]\n    #\[text\]\n    pub text: String,/);
 	});
 

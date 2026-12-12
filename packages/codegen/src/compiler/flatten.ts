@@ -16,6 +16,7 @@ import {
 	TOKEN,
 } from '../types/rule-types.ts'; // @rule-type-consts
 import type { ChoiceRule, RenderRule, Rule, RuleId, RuleSeparator, SeqRule } from '../types/rule.ts';
+import { isSingle } from '../types/rule.ts';
 import { fuseHeadRepeatLists } from '../dsl/rule-transforms.ts';
 import { selfReferentialFoldOf, collectFixedLiteral } from '../dsl/rule-patterns.ts';
 import { runToFixpoint } from './fixpoint.ts';
@@ -135,7 +136,7 @@ function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp
 		if (
 			rule.type === SYMBOL &&
 			rule.nonterminal === true &&
-			isSingle(rule) &&
+			isSingle(rule.multiplicity) &&
 			(rule.literal !== undefined || isLiteralRule(rule.name))
 		)
 			return { ...rule, nonterminal: false };
@@ -145,13 +146,12 @@ function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp
 		}
 		if (rule.type === CHOICE) {
 			const labels = (field: string): number => rule.members.filter((m) => m.fieldName === field).length;
-			const labelled = (m: RenderRule): boolean => m.type === SYMBOL && m.nonterminal === false && m.fieldName !== undefined && isSingle(m) && labels(m.fieldName) === 1;
+			const labelled = (m: RenderRule): boolean => m.type === SYMBOL && m.nonterminal === false && m.fieldName !== undefined && isSingle(m.multiplicity) && labels(m.fieldName) === 1;
 			const seated = rule.members.some(labelled) ? { ...rule, members: rule.members.map((m) => (labelled(m) ? { ...m, nonterminal: true } : m)) } : rule;
-			return isSingle(seated) && hasLiteralBesideTextArm(seated) ? { ...seated, literalArmIsText: true } : seated;
+			return isSingle(seated.multiplicity) && hasLiteralBesideTextArm(seated) ? { ...seated, literalArmIsText: true } : seated;
 		}
 		return rule;
 	};
-	const isSingle = (rule: RenderRule): boolean => rule.multiplicity === undefined || rule.multiplicity === 'single';
 	const layoutMembers = supertypeArmsOf([LAYOUT_SUPERTYPE], rules);
 	const isLayoutBody = (rule: RenderRule): boolean => rule.type === SYMBOL && layoutMembers.has(rule.name);
 	const out: Record<string, RenderRule> = {};
@@ -270,9 +270,8 @@ function foldPermutationArms(rule: RenderRule): RenderRule {
 	if (seqArms.length < 2 || seqArms.length !== rule.members.length || !armsCanFactor(rule, seqArms)) return rule;
 	const len = seqArms[0]!.members.length;
 	if (len < 2 || !seqArms.every((arm) => arm.members.length === len)) return rule;
-	const isSingle = (m: RenderRule): boolean => m.multiplicity === undefined || m.multiplicity === 'single';
 	const isOptional = (m: RenderRule): boolean => m.multiplicity === 'optional';
-	if (!seqArms.every((arm) => arm.members.every((m) => isSingle(m) || isOptional(m)))) return rule;
+	if (!seqArms.every((arm) => arm.members.every((m) => isSingle(m.multiplicity) || isOptional(m)))) return rule;
 	const first = seqArms[0]!;
 	const keys = first.members.map(permutationKey);
 	if (new Set(keys).size !== len) return rule;
@@ -285,7 +284,7 @@ function foldPermutationArms(rule: RenderRule): RenderRule {
 	const members = first.members.map((m, i) => {
 		const key = keys[i]!;
 		const occurrences = seqArms.map((arm) => arm.members[arm.members.findIndex((x) => permutationKey(x) === key)]!);
-		const requiredEverywhere = occurrences.every(isSingle);
+		const requiredEverywhere = occurrences.every((occurrence) => isSingle(occurrence.multiplicity));
 		const base = { ...m, multiplicity: undefined } as RenderRule;
 		delete (base as { multiplicity?: unknown }).multiplicity;
 		return requiredEverywhere ? base : b.optional(base);

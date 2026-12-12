@@ -3,8 +3,9 @@ import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isRequired, type AssembledAlias, type AssembledList, type AssembledNonterminal, type AuthoredCompound } from '../compiler/model/node-map.ts';
-import { chainWrapExpr, wrapperChainFor, type WrapperChain } from './surface/wrapper-chain.ts';
-import { kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
+import { chainWrapExpr, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { kindDiscriminantExpr } from './kind-discriminant.ts';
+import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { spelledReadExpr } from './shared.ts';
 import type { GroupSeatHint, ListViewPlan, SeatPlan } from './factories.ts';
 
@@ -78,6 +79,7 @@ export interface NodeMemberSpec {
 	readonly shapes?: true;
 	readonly root?: boolean;
 	readonly text?: true;
+	readonly leaf?: true;
 }
 
 function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string, slot: AssembledNonterminal, from = 0): string {
@@ -215,7 +217,7 @@ export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 		'    toJSON: refuseJSON,',
 		'    $equals: nodeEquals,',
 		...(spec.trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
-		...(spec.parsed
+		...(spec.parsed && spec.leaf !== true
 			? [
 					'    $query: handle && indexOf(data) !== undefined ? objectQuery : undefined,',
 					'    $snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,'

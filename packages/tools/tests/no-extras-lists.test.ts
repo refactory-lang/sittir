@@ -7,7 +7,7 @@ import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { displayNameOf } from '../../codegen/src/compiler/model/display-name.ts';
 import { ParseOracle } from '../../codegen/src/compiler/model/join-seams/oracle.ts';
 import { mixedSeamChoices, spaceRenderRules, type RenderRules } from '../../codegen/src/compiler/model/render-rules.ts';
-import { collectKindEntries } from '../../codegen/src/emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../../codegen/src/compiler/model/kind-discriminant.ts';
 import type { ParsedTree } from '../../codegen/src/engine-loader.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';

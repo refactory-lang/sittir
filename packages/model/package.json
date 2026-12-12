@@ -1,0 +1,82 @@
+{
+	"name": "@sittir/model",
+	"version": "0.1.0",
+	"description": "The model facts sittir's codegen shares with its runtime",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/refactory-lang/sittir.git",
+		"directory": "packages/model"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"exports": {
+		"./arms": {
+			"types": "./src/arms.ts",
+			"import": "./src/arms.ts",
+			"default": "./src/arms.ts"
+		},
+		"./blank-arm": {
+			"types": "./src/blank-arm.ts",
+			"import": "./src/blank-arm.ts",
+			"default": "./src/blank-arm.ts"
+		},
+		"./conflict-resolutions": {
+			"types": "./src/conflict-resolutions.ts",
+			"import": "./src/conflict-resolutions.ts",
+			"default": "./src/conflict-resolutions.ts"
+		},
+		"./delimiter": {
+			"types": "./src/delimiter.ts",
+			"import": "./src/delimiter.ts",
+			"default": "./src/delimiter.ts"
+		},
+		"./error-kind": {
+			"types": "./src/error-kind.ts",
+			"import": "./src/error-kind.ts",
+			"default": "./src/error-kind.ts"
+		},
+		"./render-body": {
+			"types": "./src/render-body.ts",
+			"import": "./src/render-body.ts",
+			"default": "./src/render-body.ts"
+		}
+	},
+	"engines": {
+		"node": ">=24.12.0"
+	},
+	"scripts": {
+		"build": "tsrs --build tsconfig.build.json",
+		"clean": "rm -rf dist tsconfig.build.tsbuildinfo tsconfig.tsbuildinfo",
+		"type-check": "tsrs --noEmit"
+	},
+	"dependencies": {
+		"@sittir/types": "workspace:*"
+	},
+	"publishConfig": {
+		"exports": {
+			"./arms": {
+				"types": "./dist/arms.d.ts",
+				"import": "./dist/arms.js",
+				"default": "./dist/arms.js"
+			},
+			"./blank-arm": {
+				"types": "./dist/blank-arm.d.ts",
+				"import": "./dist/blank-arm.js",
+				"default": "./dist/blank-arm.js"
+			},
+			"./delimiter": {
+				"types": "./dist/delimiter.d.ts",
+				"import": "./dist/delimiter.js",
+				"default": "./dist/delimiter.js"
+			},
+			"./error-kind": {
+				"types": "./dist/error-kind.d.ts",
+				"import": "./dist/error-kind.js",
+				"default": "./dist/error-kind.js"
+			}
+		}
+	}
+}

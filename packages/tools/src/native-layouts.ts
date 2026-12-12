@@ -76,7 +76,7 @@ export function packLayouts(bindings: string, out: string): LayoutPacks {
 		for (const grammar of LAYOUT_GRAMMARS) declareNativePackages(grammarNapiPackage(grammar));
 		const platforms = packPlatforms(shipped, join(out, SHIP));
 		const packages = Object.fromEntries(
-			['types', 'common', ...LAYOUT_GRAMMARS].map((name) => [`@sittir/${name}`, relative(out, packWorkspacePackage(join(PACKAGES_DIR, name), join(out, SHIP)))])
+			['types', 'model', 'common', ...LAYOUT_GRAMMARS].map((name) => [`@sittir/${name}`, relative(out, packWorkspacePackage(join(PACKAGES_DIR, name), join(out, SHIP)))])
 		);
 		const skewed = packPlatforms(assembleNativePackages(grammarNapiPackage(SECOND), join(bindings, SKEW)), join(out, SKEW));
 		const packs: LayoutPacks = { packages, platforms, skewed, stamps };
@@ -151,7 +151,7 @@ function targetShell(container: string | undefined, mounts: readonly string[]): 
 		const volumes = mounts.flatMap((mount) => ['--volume', `${mount}:${mount}`]);
 		return run('docker', ['run', '--rm', '--user', user, '--env', 'HOME=/tmp', ...volumes, '--workdir', cwd, container, ...command], cwd, false);
 	};
-	const pnpm = ['npx', '--yes', pinnedPnpm()];
+	const pnpm = [...(container === undefined ? ['pnpm', 'dlx'] : ['npx', '--yes']), pinnedPnpm()];
 	return {
 		node: (cwd) => (args) => exec([container === undefined ? process.execPath : 'node', ...args], cwd, false),
 		install: (layout, cwd) => {

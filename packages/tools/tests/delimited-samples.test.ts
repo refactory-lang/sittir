@@ -34,7 +34,7 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 			if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
 			const delimited = nodeStorage.delimited;
 			if (delimited === undefined) continue;
-			const members = (nodeStorage.renderRule as { members: unknown[] }).members;
+			const members = (nodeMap.normalizedRules[nodeStorage.kind] as { members: unknown[] }).members;
 			const text = `${sampleOf(delimited.open, members[0])}test${sampleOf(delimited.close, members.at(-1))}`;
 			const template = hostTemplateFor(kind, REPARSE_HOSTS, supertypes, { root: nodeMap.root }) ?? '$r';
 			const hosted = applyHost(template, text);

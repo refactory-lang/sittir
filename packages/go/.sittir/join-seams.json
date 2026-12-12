@@ -3,7 +3,7 @@
 		"source": "f303924f716ca3d6ea7d10cb13bcda0806b37b6dafae207da21d20ac0d7d0a41",
 		"wasm": "4af3c7d11ca878d1401d1dae4962dc1c40f28b7caa57aff6f0e64b1dc3297fcc"
 	},
-	"inputs": "2da1234b66a5dcafe4b5e4fae6801d7f0a6ebccdbea9c940b3c47c6eae50275c",
+	"inputs": "bef7ef3a35fb56a670dbd7380213a4851dee21e503162f4c68c790548a4b8a9b",
 	"seams": [
 		{"seam":"binary_expression:members.0/members.1","next":"proven"},
 		{"seam":"binary_expression:members.0/members.1/members.5","next":"proven"},
@@ -25,10 +25,10 @@
 		{"pair":"<<","proof":"proven"}
 	],
 	"joinsNextKinds": [
-		"&",
-		"+",
-		"-",
-		"<"
+		"amp",
+		"dash",
+		"lt",
+		"plus"
 	],
 	"blocked": [],
 	"tight": [

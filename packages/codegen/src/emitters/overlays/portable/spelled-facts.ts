@@ -3,7 +3,7 @@ import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics
 import type { SlotModel } from '../../../bindings/facts.ts';
 import { camel } from '../../../bindings/names.ts';
 import { shownSlots, slotFor, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
-import type { Body } from '../../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 import type { PortableFactRecord } from './read-tests.ts';
 
 interface Spelled {

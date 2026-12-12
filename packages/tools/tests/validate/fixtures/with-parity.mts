@@ -14,7 +14,7 @@
 // per process, and link records name them.
 import { createHash } from 'node:crypto';
 import { createEngine } from '@sittir/common';
-import { armsRequireSlot } from '@sittir/common/engine';
+import { armsRequireSlot } from '@sittir/model/arms';
 import type { StructureTable } from '@sittir/types';
 import { loadCorpusEntries } from '../../../src/validate/common.ts';
 

@@ -30,11 +30,26 @@ fn slot_words(words: &[u32], cell: CellShape) -> Result<&[u32], ArenaError> {
     words.get(cell.word as usize..(cell.word + cell.width) as usize).ok_or(malformed("cell word", cell.word))
 }
 
+/// The bit of the flag a record of shape `record` keeps at `site`: a
+/// flag's site is its word, its bit standing as the item. None for any
+/// other site.
+fn flag_bit(record: &RecordShape, site: CellSite) -> Option<u8> {
+    record.order.iter().find_map(|slot| match *slot {
+        super::BodySlot::Flag { word, bit, .. } if word == site.word && u32::from(bit) == site.item => Some(bit),
+        _ => None,
+    })
+}
+
 /// The words of the cell at `site` of the read's record at `holder`, and
 /// its slot's shape, the record's shape found by `shape`; none for an item
 /// past the end of the list there.
 fn cell_words(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<(&[u32], CellShape)>, ArenaError> {
     let (shape, words) = shape_of(arena, holder, shape, bits)?;
+    cell_words_in(arena, shape, words, site)
+}
+
+/// `cell_words`, the record's shape `shape` and its words `words` read.
+fn cell_words_in<'a>(arena: &'a dyn ArenaRead, shape: RecordShape, words: &'a [u32], site: CellSite) -> Result<Option<(&'a [u32], CellShape)>, ArenaError> {
     let cell = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("cell site word", site.word))?;
     match cell.run {
         None if site.item == 0 => Ok(Some((slot_words(words, cell)?, cell))),
@@ -74,17 +89,22 @@ pub fn site_row(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Opt
 /// Whether the child the record at `holder` holds at `site` is a unit: the
 /// cell there, a read's record's parsed cell or a built record's cell,
 /// the record's shape found by `shape`; false for an item past the end of
-/// the list there, which holds no child.
+/// the list there, which holds no child. At a flag's site, whether its bit
+/// is set: its keyword is then the child there.
 ///
 /// # Errors
 ///
 /// What reading the record refuses, and `ArenaError::Malformed` for a site
-/// no cell of the record is at.
+/// no cell or flag of the record is at.
 pub fn holds_unit(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<bool, ArenaError> {
-    if arena.parsed_chunk(holder.chunk()) {
-        return Ok(matches!(parsed_form(arena, holder, shape, bits, site)?, Some(ParsedForm::Held(Cell::Unit { .. }) | ParsedForm::Missing(_))));
+    let (record, words) = shape_of(arena, holder, shape, bits)?;
+    if let Some(bit) = flag_bit(&record, site) {
+        return Ok(words.get(site.word as usize).ok_or(malformed("flag word", site.word))? >> bit & 1 == 1);
     }
-    let (record, _) = shape_of(arena, holder, shape, bits)?;
+    if arena.parsed_chunk(holder.chunk()) {
+        let form = cell_words_in(arena, record, words, site)?.map(|(words, cell)| Cell::parsed_form(words, cell, arena, bits)).transpose()?;
+        return Ok(matches!(form, Some(ParsedForm::Held(Cell::Unit { .. }) | ParsedForm::Missing(_))));
+    }
     if !record.cells.iter().any(|cell| cell.word == site.word) {
         return Err(malformed("cell site word", site.word));
     }
@@ -114,7 +134,8 @@ pub fn site_name(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>
         super::NodeSite::Record(at) => return Ok(Some(crate::types::NodeId::record(at.0))),
         super::NodeSite::Row { holder, word } => (holder, word + 2),
         super::NodeSite::Unit(site) => return Ok(Some(crate::types::NodeId::leaf(site.holder.0, site.word, site.item.0))),
-        super::NodeSite::Flag { .. } | super::NodeSite::Count { .. } => return Ok(None),
+        super::NodeSite::Flag { holder, word, bit } => return Ok(Some(crate::types::NodeId::leaf(holder.0, word, u32::from(bit)))),
+        super::NodeSite::Count { .. } => return Ok(None),
     };
     let sites = match known.entry(holder) {
         std::collections::hash_map::Entry::Occupied(sites) => sites.into_mut(),
@@ -181,7 +202,8 @@ pub fn row_sites(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Op
 
 /// The name of the node kept at `site`, read from its holder's cells in
 /// place, with no list of them kept; none for a row no cell of its holder
-/// names, and for a flag.
+/// names, and for a count slot's keyword. A flag is named by its word and
+/// its bit, the bit where a unit's item stands.
 ///
 /// # Errors
 ///
@@ -191,7 +213,8 @@ pub(crate) fn site_name_in_place(arena: &dyn ArenaRead, shape: fn(KindId) -> Opt
         super::NodeSite::Record(at) => return Ok(Some(crate::types::NodeId::record(at.0))),
         super::NodeSite::Row { holder, word } => (holder, word + 2),
         super::NodeSite::Unit(site) => return Ok(Some(crate::types::NodeId::leaf(site.holder.0, site.word, site.item.0))),
-        super::NodeSite::Flag { .. } | super::NodeSite::Count { .. } => return Ok(None),
+        super::NodeSite::Flag { holder, word, bit } => return Ok(Some(crate::types::NodeId::leaf(holder.0, word, u32::from(bit)))),
+        super::NodeSite::Count { .. } => return Ok(None),
     };
     let found = visit_row_sites(arena, holder, shape, bits, |row, site| if row == named { std::ops::ControlFlow::Break(site) } else { std::ops::ControlFlow::Continue(()) })?;
     Ok(match found {
@@ -200,9 +223,9 @@ pub(crate) fn site_name_in_place(arena: &dyn ArenaRead, shape: fn(KindId) -> Opt
     })
 }
 
-/// Where the node `name` names is kept: its own record, or the row of its
-/// record's run that the cell at its site names, a cell row of 1 being the
-/// record's own node.
+/// Where the node `name` names is kept: its own record, a flag's keyword
+/// at its holder's flag site, or the row of its record's run that the cell
+/// at its site names, a cell row of 1 being the record's own node.
 ///
 /// # Errors
 ///
@@ -210,7 +233,11 @@ pub(crate) fn site_name_in_place(arena: &dyn ArenaRead, shape: fn(KindId) -> Opt
 pub fn node_site(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>, bits: u32, name: crate::types::NodeId) -> Result<super::NodeSite, ArenaError> {
     let holder = Address(name.address());
     let Some([word, item]) = name.site() else { return Ok(super::NodeSite::Record(holder)) };
-    let form = parsed_form(arena, holder, shape, bits, CellSite { word, item })?.ok_or(malformed("cell site item", item))?;
+    let (record, words) = shape_of(arena, holder, shape, bits)?;
+    if let Some(bit) = flag_bit(&record, CellSite { word, item }) {
+        return Ok(super::NodeSite::Flag { holder, word, bit });
+    }
+    let form = cell_words_in(arena, record, words, CellSite { word, item })?.map(|(words, cell)| Cell::parsed_form(words, cell, arena, bits)).transpose()?.ok_or(malformed("cell site item", item))?;
     if matches!(form, ParsedForm::Held(Cell::Unit { row: None, .. })) {
         return Ok(super::NodeSite::Unit(crate::trivia_store::Site { holder, word, item: crate::types::ItemIndex(item) }));
     }

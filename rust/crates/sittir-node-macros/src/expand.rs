@@ -740,7 +740,7 @@ fn common_inits(fields: &[Field<'_>], skip: Option<&Ident>, units: bool) -> Vec<
         .filter_map(|field| {
             let name = field.ident;
             match field.role {
-                Role::Layout if units => Some(quote!(#name: Some(ctx.layout_with_units(index, __at, false, __units)),)),
+                Role::Layout if units => Some(quote!(#name: Some(ctx.layout_with_units(index, __at, false, __units, __flags)),)),
                 Role::Layout => Some(quote!(#name: Some(ctx.layout(index, __at, false)),)),
                 Role::Space(_) | Role::Text => Some(quote!(#name: ::core::default::Default::default(),)),
                 Role::Kind => Some(quote!(#name: __stored_kind(&__node),)),
@@ -1025,7 +1025,18 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
     }
 
     let accs: Vec<Ident> = slots.iter().map(|(i, ..)| format_ident!("__acc{}", i)).collect();
-    let presences: Vec<bool> = slots.iter().map(|(_, _, slot)| slot.cell.is_presence()).collect();
+    let presences = slots
+        .iter()
+        .map(|(_, field, slot)| match (slot.cell.count, slot.cell.word, slot.cell.bit) {
+            (true, ..) => Ok(quote!(::core::option::Option::Some(__rt::Presence::Count))),
+            (false, Some(word), Some(bit)) => {
+                let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(field.ident, "a flag's bit fits in a word"))?;
+                Ok(quote!(::core::option::Option::Some(__rt::Presence::Flag { word: #word, bit: #bit })))
+            }
+            (false, None, Some(_)) => Err(syn::Error::new_spanned(field.ident, "a flag's bit states its `word`")),
+            (false, _, None) => Ok(quote!(::core::option::Option::None)),
+        })
+        .collect::<syn::Result<Vec<TokenStream>>>()?;
     let tys: Vec<&Type> = slots.iter().map(|(_, field, _)| field.ty).collect();
     let idxs: Vec<TokenStream> = slots.iter().map(|&(i, ..)| slot_id(i)).collect();
     let names: Vec<&Ident> = slots.iter().map(|(_, field, _)| field.ident).collect();
@@ -1036,6 +1047,11 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
         .iter()
         .map(|(_, field, _)| field.key.as_ref().ok_or_else(|| syn::Error::new_spanned(field.ident, "a slot crosses the wire under a key: `#[wire(key = \"…\")]`")))
         .collect::<syn::Result<_>>()?;
+    let flags = if slots.iter().any(|(_, _, slot)| slot.cell.bit.is_some() && !slot.cell.count) {
+        quote!(let __flags = __rt::flags_of(&routes, &children, __KEYS, __PRESENCES, ctx);)
+    } else {
+        quote!(let __flags = ::core::iter::empty();)
+    };
     let mut inits = common_inits(fields, None, true);
     for (((name, ty), acc), label) in names.iter().zip(&tys).zip(&accs).zip(&labels) {
         inits.push(quote!(#name: <#ty as __rt::ReadSlot>::finish(#acc, __rt::SlotSite { kind: __KIND, slot: #label, index })?,));
@@ -1062,7 +1078,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                 }
                 let children = nodes.kids(at.index).to_vec();
                 let routes = children.iter().map(__route).collect::<::core::result::Result<::std::vec::Vec<__rt::Route>, __rt::ReadError>>().ok()?;
-                ::core::option::Option::Some(__rt::Routed { children, routes, keys: &[#(#keys),*], elided: __ELIDED, presences: __PRESENCES })
+                ::core::option::Option::Some(__rt::Routed { children, routes, keys: __KEYS, elided: __ELIDED, presences: __PRESENCES })
             }
             fn router(grammar: __Kind, display: __Kind) -> ::core::option::Option<__rt::Router> {
                 <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Children(__route, __unit, <Self as __rt::ReadNode>::routes))
@@ -1070,8 +1086,9 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
             #delimiter
         },
         items: quote! {
+            const __KEYS: &[&str] = &[#(#keys),*];
             const __ELIDED: &[bool] = &[#(<#tys as __rt::ReadSlot>::ELIDED),*];
-            const __PRESENCES: &[bool] = &[#(#presences),*];
+            const __PRESENCES: &[::core::option::Option<__rt::Presence>] = &[#(#presences),*];
             #[allow(unused_variables)]
             fn __unit(slot: ::sittir_core::types::SlotId, nodes: &mut dyn __rt::Nodes<'_>, at: &__rt::Kid) -> ::core::option::Option<__Kind> {
                 match slot {
@@ -1115,9 +1132,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                                 #depths,
                                 __rt::SlotSite { kind: __KIND, slot: #labels, index },
                             )?;
-                            if let (true, ::core::option::Option::Some(__item)) = (scalar, __unit_items.get(i).copied().flatten()) {
-                                __units.push(__rt::UnitRead { slot: #keys, item: __item, row: __child, trivia: ctx.unit_sides(__child, #depths) });
-                            }
+                            __rt::push_unit(&mut __units, if scalar { __unit_items.get(i).copied().flatten() } else { ::core::option::Option::None }, #keys, __child, #depths, ctx);
                         })*
                         #(__rt::Route::Separator { slot: #idxs, tagged } => <#tys as __rt::ReadSlot>::separator(&mut #accs, tagged),)*
                         _ => {}
@@ -1129,6 +1144,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                 }
                 cursor.goto_parent();
             }
+            #flags
             ::core::result::Result::Ok(#built)
         },
     })

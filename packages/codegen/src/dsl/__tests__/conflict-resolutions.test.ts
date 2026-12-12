@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { EMPTY_CONFLICT_RESOLUTIONS, type ConflictResolutionsFile } from '../conflict-resolutions.ts';
+import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
+import { type ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
 
 const require = createRequire(import.meta.url);

@@ -6,7 +6,7 @@ import { resolveRoutes, type ReadEntry } from '../../../codegen/src/bindings/rou
 import { compileGrammar } from '../../../codegen/src/compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../../codegen/src/compiler/generated-metadata.ts';
 import { collectGeneratedKindEntries, findEntryForKindName } from '../../../codegen/src/dsl/symbol-table.ts';
-import { collectKindEntries } from '../../../codegen/src/emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../../../codegen/src/compiler/model/kind-discriminant.ts';
 import { PORTABLE_NODE_MODEL_FILE, grammarPackage, nodeModelPath } from '../../../codegen/src/grammars.ts';
 import { familyCoverageOf } from '../../../codegen/src/emitters/overlays/portable/covered.ts';
 import { distinctReadEntries } from '../../../codegen/src/emitters/overlays/portable/read-tests.ts';

@@ -6,7 +6,7 @@ import { evaluate } from '../../dsl/evaluate.ts';
 import { collectGeneratedKindEntries, predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { emitKindIdRust, relaxedWordTokenIds } from '../kind-id-rust.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { relaxedKeywordsOf } from '../../compiler/model/reserved-wordsets.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { grammarPackage, type GrammarName } from '../../grammars.ts';

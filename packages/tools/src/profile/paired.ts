@@ -37,6 +37,7 @@ import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type 
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { hostAddonStamp, hostInstallSize } from '../native-pack.ts';
+import { arenaReadings, arenaSection, type ArenaMeasurement, type ArenaReading } from './paired-memory.ts';
 import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { TRAJECTORY_BATCHES, WARMUP_MS, type BatchReading, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { kindsOfRows } from './paired-workloads.ts';
@@ -158,6 +159,7 @@ export interface PairedSummary {
 	readonly profiles: readonly { readonly version: string; readonly kind: WorkerKind; readonly grammar: string; readonly at: string }[];
 	readonly trajectories: readonly TrajectorySummary[];
 	readonly calls: readonly CallsRun[];
+	readonly arena: readonly ArenaReading[];
 	readonly moved: readonly string[];
 }
 
@@ -326,6 +328,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	let last: Conditions | undefined;
 	let machine: Pick<WorkerResult, 'cpuModel' | 'node' | 'v8'> | undefined;
 	const keep = (kind: WorkerKind, row: string): boolean => named === undefined || named.includes(rowName(kind, row));
+	const arenaMeasured: ArenaMeasurement[] = [];
 	const requestOf = (version: Version, kind: WorkerKind, grammar: string, count: number | null, at: string): WorkerRequest => ({
 		tree: version.tree,
 		kind,
@@ -359,6 +362,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
 		machine ??= measured;
 		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts, inputs: measured.inputs });
+		if (KINDS[kind].held !== undefined) arenaMeasured.push({ kind, grammar, version: version.name, rows: measured.rows, sourceBytes: Number(measured.facts['sourceBytes']) });
 		return { measured, reasons };
 	};
 
@@ -613,6 +617,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	}
 	if (!bases.some((version) => moved.includes(version.name))) appendNoiseHistory(historyPath, measuredNoise);
 	const { mismatches, ...verdict } = judgeIdentity(versions, identity, runs);
+	const arena = arenaReadings(arenaMeasured);
 	const summary: PairedSummary = {
 		cpu: machine?.cpuModel ?? 'unknown',
 		node: machine?.node ?? process.version,
@@ -633,12 +638,14 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		profiles,
 		trajectories,
 		calls: callsRuns,
+		arena,
 		moved
 	};
 	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 	writeFileSync(join(out, 'summary.md'), summaryMarkdown(summary));
 	for (const name of moved) process.stderr.write(`paired-refs: ${name}'s tree changed during the run\n`);
-	return mismatches.length || moved.length ? 1 : 0;
+	for (const over of arena.filter((reading) => reading.overCeiling)) process.stderr.write(`paired-refs: ${over.kind} ${over.grammar} of ${over.version}: ${over.row} is over its ceiling\n`);
+	return mismatches.length || moved.length || arena.some((reading) => reading.overCeiling) ? 1 : 0;
 }
 
 const SHOWN_APART = 10;
@@ -720,7 +727,7 @@ export function summaryMarkdown(summary: PairedSummary): string {
 			);
 		lines.push('');
 	}
-	lines.push(...byGrammar(summary, 'ms'), ...byGrammar(summary, 'bytes'));
+	lines.push(...byGrammar(summary, 'ms'), ...byGrammar(summary, 'bytes'), ...arenaSection(summary.arena));
 	if (summary.control.length) {
 		lines.push('## A/A control', '', '| version | grammar | row | clean pairs | contaminated pairs | noise floor |', '|---|---|---|---|---|---|');
 		for (const c of summary.control)

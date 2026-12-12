@@ -203,6 +203,7 @@ async function gatedCompilation(pkg: GrammarPackage, allowDiagnostics: ReadonlyS
 			return { records: compilation.grammarDiagnostics, blocked, compilation };
 		},
 		(error: unknown): GatedCompilation => {
+			if (error instanceof EmitHaltedError) writeGrammarDiagnosticsJson([...error.records, ...error.blocking], join(sittirDirOf(pkg), 'grammar-diagnostics.json'));
 			if (!(error instanceof GrammarDiagnosticError)) throw error;
 			const { grammarDiagnostics, blocked } = surfaceDiagnosis({ grammarDiagnostics: error.records, blocked: error.diagnostics, assembled: error.assembled }, allowDiagnostics);
 			return { records: grammarDiagnostics, blocked };

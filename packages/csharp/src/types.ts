@@ -15795,6 +15795,8 @@ export namespace Parameter {
 			readonly inKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly outKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly refKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly scopedKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly thisKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -17141,6 +17143,7 @@ export namespace LambdaExpression {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
+			readonly asyncKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly attributeLists?: {
 				readonly attributeList?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
@@ -17150,6 +17153,7 @@ export namespace LambdaExpression {
 			};
 			readonly before?: LayoutKindId;
 			readonly eqGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly staticKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }

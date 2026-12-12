@@ -39,7 +39,7 @@ const COPIED: Record<string, readonly string[]> = {
 		'if a:\n  b\n  # one\n  # two\n\nif c:\n  d\n    # three\n      # four\n\ndef a():\n    if b:\n        b # comment\n    b # comment\n\n# five\n',
 		'len("a") \\\nor len("aa")\n'
 	],
-	rust: ['ok! {\n  // one\n  /* two */\n}\n', "impl Foo {\n  const default fn bar() -> i32 {\n    // Make 'default' still works as an identifier\n    default.bar();\n  }\n}\n"],
+	rust: ['ok! {\n  // one\n  /* two */\n}\n', "impl Foo {\n  default const fn bar() -> i32 {\n    // Make 'default' still works as an identifier\n    default.bar();\n  }\n}\n"],
 	typescript: ['function foo()\n  // above is a signature\nfoo();\n\nfunction bar()\n  // above is a function declaration\n{}\n\nfunction foo()\n  : number;\n']
 };
 

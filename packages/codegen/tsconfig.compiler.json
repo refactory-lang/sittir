@@ -6,7 +6,7 @@
 		"rootDir": "..",
 		"tsBuildInfoFile": "./tsconfig.compiler.tsbuildinfo"
 	},
-	"include": ["src", "../common/src", "../types/src"],
+	"include": ["src", "../common/src", "../types/src", "../model/src"],
 	"exclude": [
 		"**/__tests__", "**/*.test.ts", "**/*.test-d.ts",
 		"src/emitters",

@@ -7,7 +7,7 @@ import { build as rustTable } from '../../../rust/src/portable/table.ts';
 import { build as typescriptTable } from '../../../typescript/src/portable/table.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
 import { resolveRoutes } from '../../../codegen/src/bindings/routes.ts';
-import type { Body } from '../../../codegen/src/emitters/render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 import { portableSpellingOf } from '../../../codegen/src/emitters/overlays/portable/spelled-facts.ts';
 import { loadInputs } from '../../src/inventory/index.ts';
 import { languageByName } from '../../src/languages.ts';

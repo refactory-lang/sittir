@@ -25,6 +25,12 @@ export const loadSittir = async (tree, grammar, nodeStorage) => (await loadLangu
 
 export const loadNative = (tree, grammar) => createRequire(path.join(tree, 'packages', grammar, 'package.json'))('./native/index.cjs');
 
+// The id of the parsed tree a node holds, which the addon's disposeTree takes.
+export async function loadTreeIdOf(tree) {
+  const { treeTokenOf } = await import(pathToFileURL(path.join(tree, 'packages/common/dist/tree-token.js')).href);
+  return (node) => treeTokenOf(node).treeId;
+}
+
 const packageOf = (tree, name) => {
   const require = createRequire(path.join(tree, 'package.json'));
   const manifest = require.resolve(`${name}/package.json`);

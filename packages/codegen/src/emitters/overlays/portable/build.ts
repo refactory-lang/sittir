@@ -23,20 +23,19 @@ import type {
 	QuerySubject
 } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
-import { Delimiter } from '@sittir/common/delimiter';
+import { Delimiter } from '@sittir/model/delimiter';
 import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, SlotStep } from '../../../bindings/routes.ts';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
-import type { Body } from '../../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 import { nodeSlotShapeOf } from '../../render-module.ts';
 import type { ModelMount, ModelSlot, SlotModel, TemplateFact } from '../../../bindings/facts.ts';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
-import { forwardedTargetKind } from '../../shared.ts';
-import { SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
-import type { RenderRule } from '../../../types/rule.ts';
+import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
+import { CHOICE, SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
 import {
 	AbstractAssembledCompound,
 	AssembledLexedPattern,
@@ -62,17 +61,19 @@ import {
 	type AssembledNonterminal,
 	type NodeRef
 } from '../../../compiler/model/node-map.ts';
-import { wrapperChainFor } from '../../surface/wrapper-chain.ts';
-import { buildFactoryMap } from '../../factory-map.ts';
+import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
-import { slotResolverKinds, transparentEnvelopeTextLeaves } from '../../from.ts';
-import { DECIMAL_PARTS, interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, kindNumberShape, numberSlotsSpellValue, numberSpelling, numericSlotShape, readsEveryInteger, slotPattern, wholeTextPattern, wholeTextShape, type NumberShape } from '../../interior.ts';
+import { slotResolverKinds } from '../../../compiler/model/from.ts';
+import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
+import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
 import { leafReDeclaration } from '../../factories.ts';
-import { findKindEntry, fixedTextKinds, type KindEnumEntry } from '../../kind-discriminant.ts';
+import { fixedTextKinds } from '../../kind-discriminant.ts';
+import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
-import { finalSeatOf, lexedContentSlot, registeredSlots } from '../../shared.ts';
+import { finalSeatOf } from '../../shared.ts';
+import { registeredSlots } from '../../../compiler/model/shared.ts';
+import { lexedContentSlot } from '../../../compiler/model/shared.ts';
 import type { PickDiagnosticCode } from '../../../types/diagnostics.ts';
-import { irSurfaceOf, surfaceOf } from '../../surface/surface.ts';
 import { resolveFieldStorageInfo } from '../../../compiler/model/field-storage.ts';
 
 const CARRIES_NODE_FLAGS: Readonly<Record<string, readonly string[]>> = { 'expression.interpolation': ['debug'] };
@@ -282,7 +283,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
-	const shapes = buildFactoryMap(nodeMap, kindEntries).factoryShapes;
+	const factoryShapeOf = (kind: string): PortableCallShape | undefined => nodeMap.nodes.get(kind)?.factoryShape;
 	const fixedText = new Map(fixedTextKinds(nodeMap, kindEntries));
 	const builders = new Map<string, PortableCallShape>();
 	const optionKeys = new Map<string, readonly string[]>();
@@ -336,12 +337,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		return key;
 	};
 	const builtNodeOf = (kind: string): AssembledNode | undefined => surfaceNodeOf(nodeOf(kind));
-	const shapeOf = (kind: string): PortableCallShape => shapes[builtNodeOf(kind)?.kind ?? kind] ?? 'constant';
+	const shapeOf = (kind: string): PortableCallShape => factoryShapeOf(builtNodeOf(kind)?.kind ?? kind) ?? 'constant';
 	const plainBuilderOf = (kind: string): string | undefined => {
 		const node = builtNodeOf(kind);
-		const path = node === undefined ? undefined : surfaceOf(node).builderPath;
+		const path = node === undefined ? undefined : node.builderPath;
 		if (node === undefined || path === undefined || fixedText.has(node.kind)) return undefined;
-		const shape = shapes[node.kind];
+		const shape = node.factoryShape;
 		if (shape === undefined) throw new Error(`portable build: ${kind} has a builder path but no call shape`);
 		const key = register(path.join('.'), shape);
 		const storage = storageNodeOf(node);
@@ -412,7 +413,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const textLeaf = (kind: string): boolean => {
 		const node = nodeOf(kind);
 		const storage = node === undefined ? undefined : storageNodeOf(node);
-		return storage instanceof AssembledPattern || storage instanceof AssembledLexedPattern || (node !== undefined && transparentEnvelopeTextLeaves(node, nodeMap).length > 0);
+		return storage instanceof AssembledPattern || storage instanceof AssembledLexedPattern || (node !== undefined && node.textLeavesThrough.length > 0);
 	};
 	const requiredSlot = (owner: string, slot: string): boolean => modelSlot(owner, slot)?.required === true;
 	const optional = (owner: string, slot: AssembledNonterminal): { readonly optional?: true } => (requiredSlot(owner, slot.name) ? {} : { optional: true });
@@ -579,7 +580,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const textLeavesOf = (kind: string): readonly string[] => {
 			const node = nodeOf(kind);
 			const storage = node === undefined ? undefined : storageNodeOf(node);
-			return node === undefined || storage instanceof AssembledPattern ? [kind] : transparentEnvelopeTextLeaves(node, nodeMap);
+			return node === undefined || storage instanceof AssembledPattern ? [kind] : node.textLeavesThrough;
 		};
 		const reached = [...leafKinds, ...branchKinds].filter((kind) => nodeOf(kind)?.kindId === undefined || admitted.has(kind));
 		const leaves = [...new Set(reached.flatMap(textLeavesOf))].filter((kind) => {
@@ -1005,16 +1006,18 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		return reaching.every(fills) ? only.name : undefined;
 	};
 	const tokenText = (token: AbstractAssembledCompound, input: string | null, preferred: string | null): string => {
-		const part = (rule: RenderRule): string => {
-			if (rule.type === SEQ) return rule.members.map(part).join('');
-			const slot = rule.fieldName === undefined ? undefined : token.slots.find((candidate) => candidate.fieldName === rule.fieldName);
-			if (slot?.delimiterRole === 'input') return input ?? '';
-			if (slot?.delimiterRole === 'preferred') return preferred ?? '';
-			if (slot !== undefined) return '';
-			if (rule.type === STRING) return rule.value;
-			return 'content' in rule && rule.content !== undefined ? part(rule.content as RenderRule) : '';
+		const part = (layout: unknown): string => {
+			const node = layout as { readonly slot?: string } & Readonly<Record<string, unknown>>;
+			if (node.slot !== undefined) {
+				const role = token.slots.find((candidate) => candidate.fieldName === node.slot)?.delimiterRole;
+				return role === 'input' ? (input ?? '') : role === 'preferred' ? (preferred ?? '') : '';
+			}
+			const [type, held] = Object.entries(node).find(([key]) => key !== 'multiplicity' && key !== 'separator')!;
+			if (type === SEQ) return (held as readonly unknown[]).map(part).join('');
+			if (type === STRING) return held as string;
+			return type !== CHOICE && Array.isArray(held) && held.length === 1 ? part(held[0]) : '';
 		};
-		return part(token.renderRule);
+		return part(token.templateLayout);
 	};
 	const spelledReadsOf = (kind: string) => {
 		const node = nodeOf(kind);
@@ -1168,7 +1171,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const builder = mount?.builder ?? builderOf(kind);
 		const builds = storageName(kind);
 		const builtId = id;
-		const seated = builder === undefined && !fixedText.has(node.kind) ? shapes[node.kind] : undefined;
+		const seated = builder === undefined && !fixedText.has(node.kind) ? node.factoryShape : undefined;
 		const shape = kindNumberShape(node.kind, node);
 		const combos = product(bareFormSlotsOf(kind, claimed).map(({ slot, forms, bare }) => [...bare, null].map((choice) => ({ slot, forms, bare, choice }))));
 		if (combos.length > FORM_PRODUCT_LIMIT) formDiagnostics.push({ code: 'portable-form-product', path: entry.vocab, kinds: [kind], arms: combos.length });
@@ -1370,7 +1373,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 						kind: builtId,
 						...(builder === undefined || unfilled ? {} : { builder }),
 						...(mount === undefined ? {} : { mounted: mount.mounted }),
-						...(unfilled ? { seated: shapes[node.kind] } : seated === undefined ? {} : { seated }),
+						...(unfilled ? { seated: node.factoryShape } : seated === undefined ? {} : { seated }),
 						...(numeric === undefined ? {} : { numeric }),
 						...(scientific ? { scientific } : {}),
 						...(digits === undefined ? {} : { digits }),
@@ -1635,7 +1638,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const holderKind = holderSlots.find(({ holder }) => holder.kindId === holderId)?.holder.kind;
 			return holderSlots.flatMap(({ holder, slot, kinds }) => {
 				const at = `${holder.kindId} ${slot.propertyName}`;
-				return holderKind !== undefined && irSurfaceOf(nodeMap).splicedEnvelopes.get(slot) === holderKind && kinds.has(arm.builds) && !sites.has(at) && seated.has(`${at} ${arm.arm.kind}`) ? [[holder.kindId!, slot.propertyName] as const] : [];
+				return holderKind !== undefined && nodeMap.irSurface.splicedEnvelopes.get(slot) === holderKind && kinds.has(arm.builds) && !sites.has(at) && seated.has(`${at} ${arm.arm.kind}`) ? [[holder.kindId!, slot.propertyName] as const] : [];
 			});
 		};
 		const admittedAt = (arm: Arm): readonly (readonly [number, string])[] =>

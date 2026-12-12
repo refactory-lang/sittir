@@ -136,7 +136,8 @@ describe('joinInputsHash', () => {
 		whitespace: CharSet.EMPTY,
 		lineEnds: new Set(['a', 'b']),
 		corpus: ['a b'],
-		tokenRules: new Map<number, GrammarRule>([[1, { type: 'STRING', value: '"' }]])
+		tokenRules: new Map<number, GrammarRule>([[1, { type: 'STRING', value: '"' }]]),
+		kindEntries: [{ kind: 'quote', id: 1, literalText: '"', anon: true }]
 	};
 
 	it('does not depend on the order its maps and sets were filled in', () => {
@@ -157,6 +158,12 @@ describe('joinInputsHash', () => {
 
 	it('moves with the rule a parser token stands for', () => {
 		expect(joinInputsHash({ ...inputs, tokenRules: new Map([[1, { type: 'SYMBOL', name: 'string_content' }]]) })).not.toBe(
+			joinInputsHash(inputs)
+		);
+	});
+
+	it('moves with the model kind a parser symbol is read as', () => {
+		expect(joinInputsHash({ ...inputs, kindEntries: [{ kind: 'double_quote', id: 1, literalText: '"', anon: true }] })).not.toBe(
 			joinInputsHash(inputs)
 		);
 	});

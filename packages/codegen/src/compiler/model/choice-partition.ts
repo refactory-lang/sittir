@@ -2,6 +2,7 @@ import { isBlank } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type { Multiplicity, RenderRule, RuleId } from '../../types/rule.ts';
+import { guaranteesOne } from '../../types/rule.ts';
 import type { EmitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { concreteKindsOf, isFixedTextLeaf, isMultiple, slotWrittenAt, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 import { isSeamChoice } from './render-rules.ts';
@@ -134,7 +135,7 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 	const multiplicityOf = (rule: RenderRule): Multiplicity | undefined => (rule as { multiplicity?: Multiplicity }).multiplicity;
 	const requiredParts = (rule: RenderRule): readonly (readonly string[])[] => {
 		const multiplicity = multiplicityOf(rule);
-		if (isSeamChoice(rule) || multiplicity === 'optional' || multiplicity === 'array') return [];
+		if (isSeamChoice(rule) || !guaranteesOne(multiplicity)) return [];
 		if (rule.type === SEQ) return rule.members.flatMap((member) => requiredParts(member as RenderRule));
 		if (rule.type !== SYMBOL && rule.type !== CHOICE) return [];
 		const slot = slotOf(rule);
@@ -188,7 +189,7 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 	const slotSetsOf = (rule: RenderRule): ReadonlySet<string> | undefined => {
 		const multiplicity = multiplicityOf(rule);
 		const orAbsent = (sets: ReadonlySet<string> | undefined): ReadonlySet<string> | undefined =>
-			sets === undefined || (multiplicity !== 'optional' && multiplicity !== 'array') ? sets : new Set([...sets, '']);
+			sets === undefined || guaranteesOne(multiplicity) ? sets : new Set([...sets, '']);
 		if (isSeamChoice(rule)) return new Set(['']);
 		const slot = rule.type === SEQ ? undefined : slotOf(rule);
 		if (slot !== undefined) return orAbsent(new Set([slotNameInBody(slot)]));

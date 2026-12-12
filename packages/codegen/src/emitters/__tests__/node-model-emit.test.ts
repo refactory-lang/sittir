@@ -10,6 +10,7 @@ import {
 	type SeparatedListElementRule
 } from '../../compiler/model/node-map.ts';
 import type { RenderRule, SeqRule, SimplifiedRule } from '../../types/rule.ts';
+import type { NodeMap } from '../../compiler/types.ts';
 import { buildNodeModel, emitNodeModel, printNodeModel } from '../node-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables, withParseName, type NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
@@ -17,12 +18,15 @@ import { admittedLineEndings } from '../../compiler/model/line-endings.ts';
 import { clauseNodeMap, comparisonNodeMap, twoChoiceSlotsNodeMap } from '../../compiler/model/__tests__/sub-factories.test.ts';
 
 describe('node-model emitter', () => {
-	const patternNodes = (kinds: readonly string[]) =>
+	const patternNodes = (kinds: readonly string[], displayUnions?: NodeMap['displayUnions']) =>
 		withGeneratedIdTables((kindEntries) =>
-			makeNodeMapWith(
-				new Map<string, AssembledNode>(
-					kinds.map((kind) => [kind, new AssembledPattern(kind, { type: PATTERN, value: '[a-z]+' }, { kindEntries })])
-				)
+			Object.assign(
+				makeNodeMapWith(
+					new Map<string, AssembledNode>(
+						kinds.map((kind) => [kind, new AssembledPattern(kind, { type: PATTERN, value: '[a-z]+' }, { kindEntries })])
+					)
+				),
+				{ displayUnions }
 			)
 		);
 	it("stamps a pattern leaf that admits only the grammar's whitespace, and no other", () => {
@@ -48,19 +52,15 @@ describe('node-model emitter', () => {
 		expect(buildNodeModel(withFamily, generatedIdTables)).toHaveProperty('displayUnions', { string_content: family });
 	});
 	it('stamps shownAs on a storage that never parses under its own name, and only there', () => {
-		const { nodeMap, generatedIdTables } = patternNodes([
-			'string_content',
-			'_string_chars',
-			'raw_string_literal_content'
-		]);
 		const family = ['string_content', '_string_chars', 'raw_string_literal_content'].map((storage) => ({
 			storage,
 			literal: false
 		}));
-		const model = buildNodeModel(
-			{ ...nodeMap, displayUnions: new Map([['string_content', family]]) },
-			generatedIdTables
+		const { nodeMap, generatedIdTables } = patternNodes(
+			['string_content', '_string_chars', 'raw_string_literal_content'],
+			new Map([['string_content', family]])
 		);
+		const model = buildNodeModel(nodeMap, generatedIdTables);
 		const shownAs = Object.fromEntries(model.nodes.map((node) => [node.kind, 'shownAs' in node ? node.shownAs : undefined]));
 		expect(shownAs).toEqual({
 			string_content: undefined,

@@ -8,7 +8,8 @@ import { stableGrammars } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
-import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type WorkerKind } from './paired-kinds.ts';
+import { arenaClassValues } from './paired-memory.ts';
+import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type RebuiltShape, type WorkerKind } from './paired-kinds.ts';
 import { collectGarbage } from './storage-common.ts';
 
 export interface EntryHashes {
@@ -124,7 +125,14 @@ interface HeldModule {
 		engine: Engine,
 		entries: readonly { readonly source: string }[],
 		mode: HeldMode
-	): Promise<{ entries: number; nodes: number; leaves: number; delta: Readonly<Record<string, number>>; release(): void }>;
+	): Promise<{ entries: number; nodes: number; leaves: number; sourceBytes: number; arena?: Readonly<Record<string, number>>; delta: Readonly<Record<string, number>>; release(): void }>;
+}
+
+interface RebuildModule {
+	rebuiltList(
+		engine: Engine,
+		shape: RebuiltShape
+	): Promise<{ items: number; steps: number; sha256: string; delta: Readonly<Record<string, number>>; arenaChunkBytes?: number; release(): void }>;
 }
 
 export interface WorkloadRequest extends TreeRequest {
@@ -348,8 +356,21 @@ async function heldWorkload(request: WorkloadRequest, engine: Engine, mode: Held
 		calibrated: false,
 		measure: async () => {
 			const held = await heldTrees(engine, corpusEntries(request.grammar), mode);
-			const facts = { entries: String(held.entries), nodes: String(held.nodes), leaves: String(held.leaves) };
-			return { values: memoryValues(held.delta), identity: facts, facts, release: () => held.release() };
+			const facts = { entries: String(held.entries), nodes: String(held.nodes), leaves: String(held.leaves), sourceBytes: String(held.sourceBytes) };
+			return { values: { ...memoryValues(held.delta), ...arenaClassValues(held.arena) }, identity: facts, facts, release: () => held.release() };
+		}
+	};
+}
+
+async function rebuiltWorkload(engine: Engine, shape: RebuiltShape): Promise<Workload> {
+	const { rebuiltList } = await scriptModule<RebuildModule>('scripts/ci/paired-refs/list-rebuild.mjs');
+	return {
+		calibrated: false,
+		measure: async () => {
+			const run = await rebuiltList(engine, shape);
+			const facts = { items: String(run.items), rebuilds: String(run.steps), rendered: run.sha256 };
+			const values = { ...memoryValues(run.delta), ...(run.arenaChunkBytes !== undefined && { arenaChunkBytes: run.arenaChunkBytes }) };
+			return { values, identity: facts, facts, release: () => run.release() };
 		}
 	};
 }
@@ -494,8 +515,9 @@ async function libraryWorkload(request: WorkloadRequest): Promise<Workload> {
 }
 
 export async function workload(request: WorkloadRequest, engine: () => Promise<Engine>): Promise<Workload> {
-	const { held, grammar } = KINDS[request.kind];
+	const { held, rebuilt, grammar } = KINDS[request.kind];
 	if (held !== undefined) return heldWorkload(request, await engine(), held);
+	if (rebuilt !== undefined) return rebuiltWorkload(await engine(), rebuilt);
 	if (grammar === 'rust') return rustWorkload(request, await engine());
 	switch (request.kind) {
 		case 'built':

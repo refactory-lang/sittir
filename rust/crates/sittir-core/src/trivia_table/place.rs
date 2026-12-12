@@ -29,6 +29,7 @@
 //! stays under the lock.
 
 use super::{owner, Assigned, Owner, Place, Sibling, SurfaceKinds, TriviaSide};
+use crate::read::Presence;
 use crate::nodes::{Kid, Nodes};
 use crate::read::Routed;
 use crate::heap::{btree_allocation, CountedMap, HeapBytes, IndexState, ARC_COUNTS};
@@ -166,11 +167,13 @@ struct Plan {
 
 /// A node's segments as `trivia_table::owner` reads them: `before` as the
 /// siblings ahead of a gap, whose end edges count, and `after` as those past
-/// it, whose start edges count.
+/// it, whose start edges count; and, by segment, the node of each flag's
+/// keyword, which holds its flag's sides however its kid reads.
 #[derive(Debug)]
 struct Siblings {
     before: Vec<Sibling>,
     after: Vec<Sibling>,
+    flags: Vec<Option<NodeIndex>>,
 }
 
 /// A gap by its owner and the segment after it.
@@ -1036,7 +1039,7 @@ impl<'t> Placer<'t, '_, '_> {
         let left = shape.left(gap);
         let from = left.map_or(0, |token| token.end);
         let entries = &shape.entries[shape.entry_gaps.partition_point(|&at| (at as usize) < gap)..shape.entry_gaps.partition_point(|&at| at as usize <= gap)];
-        let default = self.place(shape, gap);
+        let default = self.place(shape, gap, siblings);
         let mut placed = Vec::with_capacity(entries.len());
         for entry in entries {
             placed.push((!self.kinds.layout.contains(&entry.grammar)).then(|| self.owned(shape, gap, entry, siblings)));
@@ -1064,19 +1067,28 @@ impl<'t> Placer<'t, '_, '_> {
 
     /// Where a layout member of the gap goes when no extra or `ERROR` beside
     /// it places it: leading the child after the gap, else trailing the one
-    /// before it, each at its edge of the gap; the owner's `inner` when no
-    /// child holds sides; else no side.
-    fn place(&mut self, shape: &Shape, gap: usize) -> Place {
+    /// before it, each at its edge of the gap, a flag's keyword holding its
+    /// flag's sides as a child does; the owner's `inner` when no child holds
+    /// sides; else no side.
+    fn place(&mut self, shape: &Shape, gap: usize, siblings: &mut Option<Siblings>) -> Place {
         let owner = shape.node.index;
         if !shape.holds {
             return Place::Side(owner, TriviaSide::Inner);
         }
-        let after = shape.segments.get(gap).copied().and_then(|segment| self.side_holder(shape, segment.kid, false, TriviaSide::Leading, segment.first.start));
-        let before = || gap.checked_sub(1).map(|at| shape.segments[at]);
-        match after {
-            Some(after) => Place::Side(after, TriviaSide::Leading),
-            None => before().and_then(|segment| self.side_holder(shape, segment.kid, false, TriviaSide::Trailing, segment.last.end)).map_or(Place::Unowned, |before| Place::Side(before, TriviaSide::Trailing)),
+        let after = shape.segments.get(gap).copied().and_then(|segment| self.side_holder(shape, segment.kid, false, TriviaSide::Leading, segment.first.start)).or_else(|| self.flag_at(shape, gap, siblings));
+        if let Some(after) = after {
+            return Place::Side(after, TriviaSide::Leading);
         }
+        let Some(at) = gap.checked_sub(1) else { return Place::Unowned };
+        let segment = shape.segments[at];
+        self.side_holder(shape, segment.kid, false, TriviaSide::Trailing, segment.last.end).or_else(|| self.flag_at(shape, at, siblings)).map_or(Place::Unowned, |before| Place::Side(before, TriviaSide::Trailing))
+    }
+
+    /// The keyword of the flag the segment `at` of `shape` is, which holds
+    /// the flag's sides (`Siblings::flags`); none for any other segment.
+    fn flag_at(&mut self, shape: &Shape, at: usize, siblings: &mut Option<Siblings>) -> Option<NodeIndex> {
+        shape.segments.get(at)?.kid?;
+        siblings.get_or_insert_with(|| self.siblings(shape)).flags[at]
     }
 
     /// Where `entry`, an extra or `ERROR` of the gap, goes (`trivia_table::owner`),
@@ -1092,6 +1104,8 @@ impl<'t> Placer<'t, '_, '_> {
         let siblings = siblings.get_or_insert_with(|| self.siblings(shape));
         let kid = |at: usize| shape.segments[at].kid.map(|kid| shape.kids[kid]);
         match owner(&siblings.before[..gap], entry.span(), entry.display, &siblings.after[gap..], self.text(), self.kinds.holds_inner(shape.node.grammar, shape.node.display)) {
+            Owner::Trailing { at } if siblings.flags[at].is_some() => siblings.flags[at].map_or(Place::Unowned, |flag| Place::Side(flag, TriviaSide::Trailing)),
+            Owner::Leading { at } if siblings.flags[gap + at].is_some() => siblings.flags[gap + at].map_or(Place::Unowned, |flag| Place::Side(flag, TriviaSide::Leading)),
             Owner::Trailing { at } => {
                 let segment = shape.segments[at];
                 let node = if at + 1 == gap {
@@ -1118,21 +1132,23 @@ impl<'t> Placer<'t, '_, '_> {
     /// once: a placement of the node asks once however many entries its
     /// gaps hold.
     fn siblings(&mut self, shape: &Shape) -> Siblings {
-        let mut kept: Vec<(NodeIndex, bool)> = (self.routes)(&mut *self.nodes, &shape.node).map_or_else(Vec::new, |routed| {
-            routed.children.iter().zip(&routed.routes).filter(|(_, route)| route.keeps_as_fixed_token_or_presence(routed.presences)).map(|(kid, route)| (kid.index, route.is_presence(routed.presences))).collect()
+        let mut kept: Vec<(NodeIndex, Option<Presence>)> = (self.routes)(&mut *self.nodes, &shape.node).map_or_else(Vec::new, |routed| {
+            routed.children.iter().zip(&routed.routes).filter(|(_, route)| route.keeps_as_fixed_token_or_presence(routed.presences)).map(|(kid, route)| (kid.index, route.presence(routed.presences))).collect()
         });
-        kept.sort_unstable();
+        kept.sort_unstable_by_key(|&(index, _)| index);
         let kept_as = |kid: usize| kept.binary_search_by_key(&shape.kids[kid].index, |&(index, _)| index).ok().map(|at| kept[at].1);
+        let flag = |segment: &Segment| segment.kid.filter(|&kid| matches!(kept_as(kid), Some(Some(Presence::Flag { .. })))).map(|kid| shape.kids[kid].index);
         let sibling = |segment: &Segment, edge: fn(&Kid, &Segment) -> bool| Sibling {
             span: Span { start: segment.first.start, end: segment.last.end },
-            holder: segment.kid.is_some_and(|kid| shape.kids[kid].holder() && edge(&shape.kids[kid], segment)),
+            holder: flag(segment).is_some() || segment.kid.is_some_and(|kid| shape.kids[kid].holder() && edge(&shape.kids[kid], segment)),
             entry: false,
-            presence: segment.kid.and_then(kept_as).unwrap_or(false),
-            fixed: segment.kid.and_then(kept_as).is_some(),
+            count: segment.kid.and_then(kept_as) == Some(Some(Presence::Count)),
+            fixed: segment.kid.and_then(kept_as) == Some(None),
         };
         Siblings {
             before: shape.segments.iter().map(|segment| sibling(segment, |kid, segment| kid.end == segment.last.end)).collect(),
             after: shape.segments.iter().map(|segment| sibling(segment, |kid, segment| kid.start == segment.first.start)).collect(),
+            flags: shape.segments.iter().map(flag).collect(),
         }
     }
 

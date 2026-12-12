@@ -39,7 +39,8 @@ function patternsIn(root: unknown, found: Set<string>): void {
 async function grammarPatterns(grammar: string): Promise<Set<string>> {
 	const found = new Set<string>();
 	patternsIn(JSON.parse(readFileSync(join(sittirDirOf(grammarPackage(grammar)), 'src', 'grammar.json'), 'utf8')).rules, found);
-	for (const node of (await nodeMapOf(grammar)).nodes.values()) patternsIn(storageNodeOf(node).diagnosticRule, found);
+	const nodeMap = await nodeMapOf(grammar);
+	for (const node of nodeMap.nodes.values()) patternsIn(nodeMap.normalizedRules[storageNodeOf(node).kind], found);
 	return found;
 }
 

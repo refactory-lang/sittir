@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 /**
  * refine-emit.test.ts — unit tests for ADR-0010 phase 2b emitters.
  *
@@ -12,7 +13,7 @@
  */
 
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import { deriveSurface } from '../surface/surface.ts';
+import { deriveSurface } from '../../compiler/model/surface.ts';
 import { describe, it, expect } from 'vitest';
 import type { Rule } from '../../types/rule.ts';
 import type { LinkedGrammar, RawGrammar, RefineForm } from '../../compiler/types.ts';
@@ -340,6 +341,7 @@ function runPipelineRaw(raw: RawGrammar) {
 	const linked = linkPredicted(raw);
 	const normalized = normalizeGrammar(linked);
 	const nodeMap = assemble(AssembleCtx.from(normalized));
+	stampConfigFacts(nodeMap.nodes.values());
 	const generatedIdTables = normalized.generatedIdTables;
 	deriveSurface({ nodeMap, generatedIdTables });
 	return {
@@ -393,6 +395,7 @@ describe('types emitter — per-form namespace sugar', () => {
 		const linked = linkPredicted(noRefine);
 		const normalized = normalizeGrammar(linked);
 		const nodeMap = assemble(AssembleCtx.from(normalized));
+		stampConfigFacts(nodeMap.nodes.values());
 		const generatedIdTables = normalized.generatedIdTables;
 		deriveSurface({ nodeMap, generatedIdTables });
 		const src = emitTypes({
@@ -449,6 +452,7 @@ describe('factories emitter — per-form factory emission', () => {
 		);
 		const normalized = normalizeGrammar(linkPredicted(raw, { generatedIdTables: withFixtureLexicalRanks(rawIdTablesOf(raw)) }));
 		const nodeMap = assemble(AssembleCtx.from(normalized));
+		stampConfigFacts(nodeMap.nodes.values());
 		deriveSurface({ nodeMap: nodeMap, generatedIdTables: normalized.generatedIdTables });
 		const { factories } = emitAll({ generatedIdTables: normalized.generatedIdTables, grammar: 'synth', nodeMap, joins: NO_JOINS });
 		expect(factories).toMatch(/export function buildIfaceBodyCurly\(/);

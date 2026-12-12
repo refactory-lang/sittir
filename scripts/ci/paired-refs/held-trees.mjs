@@ -27,9 +27,11 @@ export async function heldTrees(engine, entries, mode) {
   if (mode === 'dropped') held = undefined;
   await settle();
   const after = process.memoryUsage();
+  const arena = engine.diagnostics?.arenaMemory?.();
+  const sourceBytes = entries.reduce((sum, entry) => sum + Buffer.byteLength(entry.source), 0);
   const release = () => {
     for (const tree of held ?? []) tree[Symbol.dispose]?.();
     held = undefined;
   };
-  return { entries: trees, nodes, leaves, baseline, after, delta: Object.fromEntries(Object.keys(after).map((key) => [key, after[key] - baseline[key]])), sink, release };
+  return { entries: trees, nodes, leaves, sourceBytes, arena, baseline, after, delta: Object.fromEntries(Object.keys(after).map((key) => [key, after[key] - baseline[key]])), sink, release };
 }

@@ -33474,9 +33474,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		254: [[2, 2, 1, 3, 0, '_statement']],
 		255: [[2, 2, 1, 1, 0, '_name']],
 		256: [
-			[2, 0],
-			[2, 1],
-			[2, 2],
+			[2, 0, '_global'],
+			[2, 1, '_static'],
+			[2, 2, '_unsafe'],
 			[3, 3, 1, 1, 0, '_content']
 		],
 		257: [
@@ -33512,7 +33512,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		269: [
 			[3, 3, 1, 1, 1, '_attribute_lists'],
 			[4, 4, 1, 2, 1, '_modifier'],
-			[2, 0],
+			[2, 0, '_ref'],
 			[5, 5, 1, 1, 0, '_name'],
 			[6, 6, 1, 1, 1, '_elements'],
 			[7, 7, 1, 1, 1, '_type_parameter_constraints_clause'],
@@ -33575,7 +33575,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 2, 1, '_modifier'],
 			[5, 5, 1, 3, 0, '_type'],
 			[6, 6, 1, 1, 0, '_explicit_interface_specifier'],
-			[2, 0],
+			[2, 0, '_checked'],
 			[7, 7, 1, 2, 0, '_operator'],
 			[8, 8, 1, 1, 0, '_parameters'],
 			[9, 9, 1, 1, 0, '_body']
@@ -33605,7 +33605,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		298: [
 			[3, 3, 1, 1, 1, '_attribute_lists'],
-			[2, 0],
+			[2, 0, '_extern'],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 1, 0, '_body']
@@ -33663,8 +33663,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		308: [[2, 2, 1, 1, 1, '_element']],
 		309: [
 			[3, 3, 1, 1, 1, '_attribute_lists'],
-			[2, 0],
-			[2, 1],
+			[2, 0, '_this'],
+			[2, 1, '_scoped'],
 			[4, 4, 1, 2, 0, '_mode'],
 			[5, 5, 1, 3, 0, '_type'],
 			[6, 6, 1, 1, 0, '_name'],
@@ -33736,7 +33736,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 3, 0, '_type']
 		],
 		341: [
-			[2, 0],
+			[2, 0, '_readonly'],
 			[3, 3, 1, 3, 0, '_type']
 		],
 		343: [[2, 2, 1, 1, 0, '_type']],
@@ -33793,12 +33793,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		368: [[2, 2, 1, 1, 0, '_block']],
 		369: [[2, 2, 1, 1, 0, '_block']],
 		370: [
-			[2, 0],
+			[2, 0, '_await'],
 			[3, 3, 1, 3, 0, '_content'],
 			[4, 4, 1, 3, 0, '_body']
 		],
 		371: [
-			[2, 0],
+			[2, 0, '_await'],
 			[3, 3, 1, 3, 0, '_content'],
 			[4, 4, 1, 3, 0, '_right'],
 			[5, 5, 1, 3, 0, '_body']
@@ -33821,8 +33821,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 3, 0, '_body']
 		],
 		377: [
-			[2, 0],
-			[2, 1],
+			[2, 0, '_await'],
+			[2, 1, '_using'],
 			[3, 3, 1, 2, 1, '_modifier'],
 			[4, 4, 1, 1, 0, '_variable_declaration']
 		],
@@ -34019,8 +34019,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		449: [[2, 2, 1, 3, 0, '_lvalue_expression']],
 		450: [
 			[3, 3, 1, 1, 1, '_attribute_lists'],
-			[2, 0],
-			[2, 1],
+			[2, 0, '_static'],
+			[2, 1, '_async'],
 			[4, 4, 1, 3, 0, '_type'],
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 3, 0, '_body']
@@ -34030,8 +34030,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_initializer_expression']
 		],
 		454: [
-			[2, 0],
-			[2, 1],
+			[2, 0, '_static'],
+			[2, 1, '_async'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_block']
 		],

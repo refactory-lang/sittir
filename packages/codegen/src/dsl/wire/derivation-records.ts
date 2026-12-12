@@ -3,7 +3,7 @@ import { readAnnotations } from '../annotations.ts';
 import type { AnyRule } from '../../types/rule.ts';
 import { upstreamConflictSets, upstreamSymbolNames } from './wire.ts';
 import { liftRenames, type LiftName } from './lift-names.ts';
-import type { ConflictResolutionRecord } from '../conflict-resolutions.ts';
+import type { ConflictResolutionRecord } from '@sittir/model/conflict-resolutions';
 import { baseRulesOf } from '../shared.ts';
 
 export interface DerivationRecords {

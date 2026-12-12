@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { diagnoseGrammar, type Compilation } from '../compiler/compile.ts';
+import { completeNodeMap, diagnoseGrammar, type Compilation } from '../compiler/compile.ts';
 import { surfaceCompilation, surfaceDiagnosis } from '../emitters/surface/diagnostics.ts';
-import { deriveSurface } from '../emitters/surface/surface.ts';
 import { evaluateTempGrammar } from './helpers/temp-grammar.ts';
 import { grammarPackage } from '../grammars.ts';
 import { predictedIdTablesOf } from '../dsl/symbol-table.ts';
@@ -19,6 +18,7 @@ async function compilationOf(config: string): Promise<Compilation> {
 	const evaluated = await evaluateTempGrammar(UPSTREAM, config);
 	const diagnosis = diagnoseGrammar({ grammar: 'demo', evaluated, generatedIdTables: predictedIdTablesOf(evaluated), allowDiagnostics: new Set(['indent-undeclared']) });
 	if (!diagnosis.passed) throw new Error(`blocked: ${diagnosis.blocked.map((d) => d.code).join(', ')}`);
+	completeNodeMap(diagnosis.assembled.collected, 'demo');
 	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 	return {
 		grammar: 'demo',
@@ -89,13 +89,6 @@ describe('the render-as-entry records', () => {
 		expect(fromCopy.blocked).toEqual(first.blocked);
 		expect(again.compilation.grammarDiagnostics).toEqual(first.compilation.grammarDiagnostics);
 		expect(fromCopy.compilation.grammarDiagnostics).toEqual(first.compilation.grammarDiagnostics);
-	}, 60_000);
-
-	it('block when the surface was derived elsewhere first', async () => {
-		const compilation = await compilationOf('');
-		deriveSurface({ nodeMap: compilation.nodeMap, generatedIdTables: compilation.generatedIdTables });
-		expect(surfaceCompilation(compilation).blocked.map((d) => d.ownerKind).sort()).toEqual(['tok_close', 'tok_open']);
-		expect(surfaceCompilation(compilation, new Set(['render-as-entry-missing'])).blocked).toEqual([]);
 	}, 60_000);
 
 	it('are collected from the assembled model when a compiler diagnostic already blocks', async () => {

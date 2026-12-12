@@ -16,7 +16,7 @@ const opened = async (grammar: keyof typeof grammars) => (await createEngine(gra
 const released = { chunks: 0, counts: 0, live: 0 };
 
 describe.each([
-	['rust', 'const default'],
+	['rust', '{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}'],
 	['regex', ')']
 ] as const)('a parse whose root is an ERROR (%s %j) holds its memory until it is released', (grammar, source) => {
 	it('through the engine', async () => {

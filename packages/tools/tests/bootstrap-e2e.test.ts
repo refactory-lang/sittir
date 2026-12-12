@@ -8,7 +8,7 @@ import { transpileOverrides } from '../../codegen/src/transpile/transpile-overri
 import { runTreeSitterGenerate } from '../../codegen/src/run-codegen.ts';
 import { buildParserWasm } from '../../codegen/src/transpile/compile-parser.ts';
 import { conflictResolutionsPath, ensureConflictResolutions } from '../../codegen/src/transpile/conflict-resolutions-file.ts';
-import type { ConflictResolutionsFile } from '../../codegen/src/dsl/conflict-resolutions.ts';
+import type { ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
 import { loadPackageIdTables } from '../../codegen/src/compiler/generated-metadata.ts';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { evaluatePackage } from '../../codegen/src/dsl/evaluate-package.ts';

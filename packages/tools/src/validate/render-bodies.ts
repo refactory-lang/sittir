@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
 import type { TemplateRule } from '@sittir/types';
-import { load, type RenderBody } from '../codegen-surface.ts';
+import type { Body } from '@sittir/model/render-body';
+import { load } from '../codegen-surface.ts';
 
 const { INDENT_TEXT, DEDENT_TEXT } = await load('spacing');
 
@@ -10,10 +11,10 @@ export function renderBodiesPath(grammar: string): string {
 	return join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'render-bodies.json');
 }
 
-export function loadRenderBodies(grammar: string): Map<string, RenderBody> {
+export function loadRenderBodies(grammar: string): Map<string, Body> {
 	const path = renderBodiesPath(grammar);
 	if (!existsSync(path)) throw new Error(`render-bodies: no catalog at ${path} — regenerate with \`sittir gen\``);
-	const parsed = JSON.parse(readFileSync(path, 'utf8')) as Record<string, RenderBody>;
+	const parsed = JSON.parse(readFileSync(path, 'utf8')) as Record<string, Body>;
 	return new Map(Object.entries(parsed));
 }
 
@@ -21,9 +22,9 @@ export function deriveRuleKinds(grammar: string): Set<string> {
 	return new Set(loadRenderBodies(grammar).keys());
 }
 
-export function bodyToLegacyRule(body: RenderBody): TemplateRule {
+export function bodyToLegacyRule(body: Body): TemplateRule {
 	const clauses: Record<string, string> = {};
-	const legacy = (nodes: RenderBody): string => {
+	const legacy = (nodes: Body): string => {
 		let out = '';
 		for (const node of nodes) {
 			switch (node.kind) {

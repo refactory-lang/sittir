@@ -10,30 +10,14 @@ import type { AssembledNode } from '../compiler/model/node-map.ts';
 import { storedTextKinds } from './built-from-text.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaInnerImports, triviaPositionsOf, listReadLines, listReadPostlude, listSelfViewParts, nodeMemberParts, ownerViewParts, receivedMembers, seatedSetters, triviaSides, type HeldLocal, type SetterEntry, type TriviaPositions } from './node-members.ts';
-import {
-	DELIMITER_IMPORT,
-	collectAliasTargetToSourceMap,
-	isMultiple,
-	finalSeatOf,
-	slotListTypeOf,
-	isRequired,
-	classifyWrapEmission,
-	isSlotBearingCompound,
-	canonicalSeparatedListField,
-	reportSkippedParserSymbol,
-	aliasEnvelopesOf,
-	aliasEnvelopeIds,
-	pruneUnusedImports,
-	blankFromInput,
-	blankArmImports,
-	blankForRead,
-	spelledReadExpr,
-	spelledReadImports
-} from './shared.ts';
+import { DELIMITER_IMPORT, collectAliasTargetToSourceMap, isMultiple, finalSeatOf, slotListTypeOf, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, spelledReadExpr, spelledReadImports } from './shared.ts';
+import { isSlotBearingCompound } from '../compiler/model/shared.ts';
 import { formDefinedProperties } from './refine-emit.ts';
-import { chainReadsAsList, wrapperChainFor } from './surface/wrapper-chain.ts';
-import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
-import { collectKindEntries, errorKindEntry, kindEnumEntryOf, kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
+import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
+import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
+import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
+import { errorKindEntry, kindEnumEntryOf, kindIdRef } from './kind-discriminant.ts';
+import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
@@ -712,6 +696,24 @@ function listOptionSetters(node: AssembledList | AssembledAlias<AssembledList>, 
 
 const LEAF_WRAPS: Readonly<Record<'wrapLeaf' | 'wrapInteriorLeaf', TriviaPositions | undefined>> = { wrapLeaf: { inner: false }, wrapInteriorLeaf: undefined };
 
+const ERROR_WRAP = 'wrapError';
+
+function textWrapLines(name: string, trivia: TriviaPositions | undefined, leaf: boolean): string[] {
+	const members = nodeMemberParts({ members: name, accessors: [], parsed: true, trivia, text: true, ...(leaf ? { leaf: true as const } : {}) });
+	return [
+		`function ${name}(data: _UntypedNode, _tree: TreeHandle): object {`,
+		'  const handle = currentHandle();',
+		'  const node = {',
+		'    ...data,',
+		...members.members.map((line) => line.slice(2)),
+		'  };',
+		...members.after,
+		'  return node;',
+		'}',
+		''
+	];
+}
+
 export class WrapEmitter implements CodegenEmitter<string> {
 	readonly #ctx: EmitWrapConfig;
 	readonly #kindEntries: readonly KindEnumEntry[];
@@ -850,8 +852,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			table.set(leafEntry.member, `  [${kindIdRef(leafEntry)}]: (d, t) => ${leaf}(d, t),`);
 		}
 		const error = errorKindEntry(this.#kindEntries, 'wrap dispatch');
-		this.#leafWraps.add('wrapLeaf');
-		table.set(error.member, `  [${kindIdRef(error)}]: (d, t) => wrapLeaf(d, t),`);
+		table.set(error.member, `  [${kindIdRef(error)}]: (d, t) => ${ERROR_WRAP}(d, t),`);
 		return { wraps: table, views, natives };
 	}
 
@@ -926,21 +927,9 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		for (const source of this.#views) lines.push(source, '');
 		if (this.#views.length > 0) lines.push(...handleSharedLines(this.#shared), '');
 		for (const [leaf, trivia] of Object.entries(LEAF_WRAPS) as [keyof typeof LEAF_WRAPS, TriviaPositions | undefined][]) {
-			if (!this.#leafWraps.has(leaf)) continue;
-			const leafMembers = nodeMemberParts({ members: leaf, accessors: [], parsed: true, trivia, text: true });
-			lines.push(
-				`function ${leaf}(data: _UntypedNode, _tree: TreeHandle): object {`,
-				'  const handle = currentHandle();',
-				'  const node = {',
-				'    ...data,',
-				...leafMembers.members.map((line) => line.slice(2)),
-				'  };',
-				...leafMembers.after,
-				'  return node;',
-				'}',
-				''
-			);
+			if (this.#leafWraps.has(leaf)) lines.push(...textWrapLines(leaf, trivia, true));
 		}
+		lines.push(...textWrapLines(ERROR_WRAP, LEAF_WRAPS.wrapLeaf, false));
 		lines.push(
 			'const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => object> = {',
 			...rows.values(),

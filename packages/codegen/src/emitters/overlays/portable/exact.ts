@@ -4,7 +4,8 @@ import { type ModelNode, type ModelSlot, type SlotModel } from '../../../binding
 import { derive, levelSlots, type Derivation, type Scalar } from '../../../bindings/derive.ts';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, readEntriesLookup, valueTokensOf, type ReadEntry, type SlotStep } from '../../../bindings/routes.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { findKindEntry, fixedTextKinds } from '../../kind-discriminant.ts';
+import { fixedTextKinds } from '../../kind-discriminant.ts';
+import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { foldNarrowingsOf } from '../../types.ts';
 import type { PortableTypedInput } from './typed.ts';
 

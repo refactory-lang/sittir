@@ -453,7 +453,7 @@ export function realignedUnits(units: readonly UnitSidesWire[], before: object, 
 			moved.set(unit.slot, aligned);
 		}
 		const item = aligned.get(unit.item);
-		if (item !== undefined && typeof itemsAfter(unit.slot)[item] === 'number') carried.push({ ...unit, item });
+		if (item !== undefined && isUnitItem(itemsAfter(unit.slot)[item])) carried.push({ ...unit, item });
 	}
 	return carried;
 }
@@ -470,8 +470,13 @@ function itemsOf(value: unknown): readonly unknown[] {
 	return list ? [...(value as Iterable<unknown>)] : [value];
 }
 
+function isUnitItem(item: unknown): boolean {
+	return typeof item === 'number' || item === true;
+}
+
 function itemIdentity(item: unknown): unknown {
 	if (typeof item === 'number') return `kind:${item}`;
+	if (item === true) return 'flag';
 	if (!isRecord(item)) return undefined;
 	const handle = sourceHandleOf(item);
 	return handle === undefined ? item : `node:${handle}`;
@@ -491,7 +496,7 @@ function alignedItems(before: readonly unknown[], after: readonly unknown[]): Re
 	let run = -1;
 	after.forEach((item, j) => {
 		const identity = itemIdentity(item);
-		if (typeof item !== 'number') {
+		if (!isUnitItem(item)) {
 			if (identity !== undefined) nodeAt.set(identity, j);
 			run = j;
 			return;
@@ -509,7 +514,7 @@ function alignedItems(before: readonly unknown[], after: readonly unknown[]): Re
 	let counts = new Map<unknown, number>();
 	before.forEach((item, i) => {
 		const identity = itemIdentity(item);
-		if (typeof item !== 'number') {
+		if (!isUnitItem(item)) {
 			const kept = identity === undefined ? undefined : nodeAt.get(identity);
 			if (kept !== undefined) {
 				anchor = kept;
@@ -528,14 +533,14 @@ function alignedItems(before: readonly unknown[], after: readonly unknown[]): Re
 	const free = new Map<unknown, { readonly items: number[]; next: number }>();
 	after.forEach((item, j) => {
 		const identity = itemIdentity(item);
-		if (identity === undefined || typeof item !== 'number' || placed.has(j)) return;
+		if (identity === undefined || !isUnitItem(item) || placed.has(j)) return;
 		const open = free.get(identity);
 		if (open === undefined) free.set(identity, { items: [j], next: 0 });
 		else open.items.push(j);
 	});
 	before.forEach((item, i) => {
 		const identity = itemIdentity(item);
-		const open = identity === undefined || typeof item !== 'number' || aligned.has(i) ? undefined : free.get(identity);
+		const open = identity === undefined || !isUnitItem(item) || aligned.has(i) ? undefined : free.get(identity);
 		const j = open?.items[open.next];
 		if (open === undefined || j === undefined) return;
 		aligned.set(i, j);

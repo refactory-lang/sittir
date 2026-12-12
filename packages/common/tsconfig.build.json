@@ -11,7 +11,7 @@
 		"tsBuildInfoFile": "./tsconfig.build.tsbuildinfo",
 		"paths": {}
 	},
-	"references": [{ "path": "../types/tsconfig.build.json" }],
+	"references": [{ "path": "../types/tsconfig.build.json" }, { "path": "../model/tsconfig.build.json" }],
 	"include": ["src"],
 	"exclude": ["node_modules", "dist", "src/testing.ts"]
 }

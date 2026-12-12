@@ -310,22 +310,26 @@ pub struct DifferingChain {
 
 /// What comparing a read's edge chains found: the levels of the chains
 /// that are equal or place the same, the chains that differ but place the
-/// same marks, seams and line holds, and the chains listed, which end, in
-/// the source, in a list's separator other than the list's resolved
-/// separator.
+/// same marks, seams and line holds, the chains listed, which end, in the
+/// source, in a list's separator other than the list's resolved separator,
+/// and the chains reordered, which end, in the source, in another of one
+/// holder's set flags than the one its body writes first: a record keeps a
+/// flag as a bit, not where it stood among its holder's flags.
 #[cfg(feature = "arena")]
 #[derive(Debug, Default)]
 pub struct EdgeChains {
     pub compared: Vec<sittir_core::render::EdgeLevel>,
     pub same_placed: Vec<DifferingChain>,
     pub listed: Vec<DifferingChain>,
+    pub reordered: Vec<DifferingChain>,
 }
 
 #[cfg(feature = "arena")]
 impl EdgeChains {
-    /// The source of each chain that differs, placing the same or listed.
+    /// The source of each chain that differs, placing the same, listed or
+    /// reordered.
     pub fn differing(&self) -> impl Iterator<Item = &str> {
-        self.same_placed.iter().chain(&self.listed).map(|chain| chain.source.as_str())
+        self.same_placed.iter().chain(&self.listed).chain(&self.reordered).map(|chain| chain.source.as_str())
     }
 }
 
@@ -368,6 +372,17 @@ fn placed(options: &sittir_core::options::ResolvedOptions, table: &sittir_core::
     out
 }
 
+/// Whether `from_body` ends in another of its holder's flags than
+/// `in_source` does, every level above it the same.
+#[cfg(feature = "arena")]
+fn another_set_flag<G: sittir_core::engine::EngineGrammar>(in_source: &[sittir_core::render::EdgeLevel], from_body: &[sittir_core::render::EdgeLevel]) -> bool {
+    use sittir_core::arena::BodySlot;
+    let (Some((last, above)), Some((written, written_above))) = (in_source.split_last(), from_body.split_last()) else { return false };
+    let Some(shape) = above.last().filter(|_| above == written_above).and_then(|holder| <G as sittir_core::engine::EngineGrammar>::shape(holder.grammar)) else { return false };
+    let flag = |level: &sittir_core::render::EdgeLevel| shape.order.iter().any(|part| matches!(*part, BodySlot::Flag { kind, tokens, .. } if kind == level.grammar || tokens.contains(&level.grammar)));
+    last.grammar != written.grammar && flag(last) && flag(written)
+}
+
 /// The levels at the `side` edge of `kid` found by position alone.
 #[cfg(feature = "arena")]
 fn levels_by_position<G: sittir_core::engine::EngineGrammar + Copy, B: sittir_core::engine::Backing<G>>(grammar: G, tree: &B, kid: &sittir_core::nodes::Kid, side: sittir_core::options::Side) -> Vec<sittir_core::render::EdgeLevel> {
@@ -408,6 +423,10 @@ pub fn edge_chains<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::
                 seating.for_each_edge_level(sittir_core::slot::NodeIdOrCoordinate::of(id), side, &mut |level| from_body.push(level));
                 if from_body == in_source {
                     chains.compared.extend(in_source);
+                    continue;
+                }
+                if another_set_flag::<G>(&in_source, &from_body) {
+                    chains.reordered.push(DifferingChain { source: source.clone(), side, in_source, from_body });
                     continue;
                 }
                 let (last, above) = in_source.split_last().expect("a chain holds its node");

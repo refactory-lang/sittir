@@ -1,20 +1,13 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import type { SlotBearingCompound, StorageNode, AssembledAlias } from '../compiler/model/node-map.ts';
-import { CHOICE, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
+import type { TaggedLiteral, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import {
 	AssembledSupertypeEnvelope,
 	storageNodeOf,
 	concreteKindsOf,
-	type FullFormAffix,
-	isWordOrBuilderTextLeaf,
-	isBuilderTextLeaf,
-	suppliesNoContent,
 	isBuilderlessPunctuationLeaf,
-	isHiddenPresenceMarker,
-	isDelimiterToken,
 	spelledReadOf,
 	storageKindIdByNameOf
 } from '../compiler/model/node-map.ts';
@@ -30,7 +23,6 @@ import {
 	isAuthoredCompound,
 	isDeclaredSupertype,
 	isSupertypeCopy,
-	isNamelessCopy,
 	AssembledKeyword,
 	AssembledPunctuation,
 	AssembledEnum,
@@ -47,9 +39,9 @@ import {
 	storageKindOfRef,
 	storageTargetOf,
 	isSurfaceHiddenIn,
-	AbstractAssembledCompound, AssembledLexedPattern,
+	AbstractAssembledCompound,
+	AssembledLexedPattern,
 	AssembledLeaf,
-	AssembledPattern,
 	AssembledList,
 	canonicalSeparatedListField,
 	isFixedTextLeaf,
@@ -68,21 +60,9 @@ import {
 	valueStorageOf
 } from '../compiler/model/field-storage.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
-import type { DelimiterMode, RenderRule } from '../types/rule.ts';
-
-export function isSlotBearingCompound(node: StorageNode): node is SlotBearingCompound;
-export function isSlotBearingCompound(node: AssembledNode): node is SlotBearingCompound | AssembledAlias<SlotBearingCompound>;
-export function isSlotBearingCompound(node: AssembledNode): boolean {
-	return storageNodeOf(node) instanceof AbstractAssembledCompound;
-}
+import type { DelimiterMode } from '../types/rule.ts';
 
 export { isAuthoredCompound, canonicalSeparatedListField };
-
-export function isTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation | AssembledPattern | AssembledEnum;
-export function isTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledPattern | AssembledEnum | AssembledAlias<AssembledKeyword | AssembledPunctuation | AssembledPattern | AssembledEnum>;
-export function isTextLeaf(node: AssembledNode): boolean {
-	return isBuilderTextLeaf(node) || storageNodeOf(node) instanceof AssembledPattern || storageNodeOf(node) instanceof AssembledEnum;
-}
 
 export interface ListDelimiters {
 	readonly separator: string;
@@ -109,38 +89,16 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 	}
 	return delimiters;
 }
-import type { KindEnumEntry } from './kind-discriminant.ts';
-import {
-	findKindEntry,
-	kindIdRef,
-	findKindEntryForLiteral,
-	hasCatalogEntry,
-	kindDiscriminantExpr,
-	kindDiscriminantExprForId,
-	kindDiscriminantExprForLiteral
-} from './kind-discriminant.ts';
+import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { kindIdRef, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
+import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
+import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, lexedContentSlot, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
+import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
+import { classifyKindsForResolver } from '../compiler/model/shared.ts';
+import { classifyChildFactorySurface, soleSlotFacts } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
-
-export function collectAliasSourceKinds(nodeMap: NodeMap): Set<string> {
-	const out = new Set<string>();
-	for (const [, n] of nodeMap.nodes) {
-		const nStorage = storageNodeOf(n);
-		if (nStorage instanceof AssembledSupertype) {
-			for (const name of Object.keys(nStorage.subtypeParseNames ?? {}))
-				if (nodeMap.nodes.get(name)?.surfaceHidden === true) out.add(name);
-		}
-		for (const slot of nStorage.slots) {
-			for (const v of slot.values) {
-				if (!isNodeRef(v)) continue;
-				const name = storageKindOfRef(v.node);
-				if (nodeMap.nodes.get(name)?.surfaceHidden === true) out.add(name);
-			}
-		}
-	}
-	return out;
-}
 
 export function collectAliasTargetToSourceMap(nodeMap: NodeMap): Map<string, string> {
 	const out = new Map<string, string>();
@@ -206,10 +164,6 @@ export function holdsOwnKind(node: AssembledNode | undefined, nodeMap: NodeMap):
 		const element = takesItsElements ? childStorage.soleSlot : undefined;
 		return element !== undefined && heldBy(element).includes(node.kind);
 	});
-}
-
-export function slotLiteralValues(slot: { values: readonly NodeOrTerminal[] }): string[] {
-	return slot.values.filter(isTerminalValue).map((v) => v.value);
 }
 
 export function resolveHiddenKeywordLeaf(
@@ -330,10 +284,6 @@ export function kindEnumAltIdPairs(
 	return out;
 }
 
-export type ClassifiedFactoryShape = 'config' | 'spread' | 'text' | 'constant' | 'nullary' | 'direct' | 'elements' | 'forwarded';
-export type FactoryShape = ClassifiedFactoryShape;
-export type ChildFactorySurface = 'direct' | 'spread';
-
 export function stringConstructibleTexts(kind: string, nodeMap: NodeMap): string[] {
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined) return [];
@@ -378,15 +328,6 @@ export function wordConstructibleText(node: AssembledNode, nodeMap: NodeMap): st
 	if (!isAuthoredCompound(nodeStorage)) return undefined;
 	const text = nodeStorage.keywordConstructibleText ?? keywordAliasContent(node, nodeMap)?.text;
 	return text !== undefined && matchesWordShape(text, nodeMap.wordMatcher) ? text : undefined;
-}
-
-export function transparentWrapperContentSlot(kind: string, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !isSlotBearingCompound(node) || node.rawFactoryName === undefined) return undefined;
-	if (storageNodeOf(node).slots.length < 2) return undefined;
-	const required = storageNodeOf(node).slots.filter((f) => isRequired(f));
-	if (required.length !== 1 || isMultiple(required[0]!)) return undefined;
-	return required[0];
 }
 
 export function listOptionsParam(optionsType: string): string {
@@ -437,48 +378,6 @@ export function listRestParamType(
 	return optionsRequired ? withOptions : `[${elements}] | ${withOptions}`;
 }
 
-export function transparentContentKindNames(kinds: readonly string[], nodeMap: NodeMap): string[] {
-	if (kinds.length !== 1) return [...kinds];
-	const content = transparentWrapperContentSlot(kinds[0]!, nodeMap);
-	return content === undefined ? [...kinds] : [...kinds, ...slotKindNames(content)];
-}
-
-export function resolveSingleFieldFactorySlot(
-	node: AssembledNode,
-	nodeMap: NodeMap
-): AssembledNonterminal | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage)) return undefined;
-	if (node.surfaceHidden && !node.userFacing) return undefined;
-	const slot = nodeStorage.soleSlot;
-	if (slot === undefined || isMultiple(slot)) return undefined;
-	return keywordPresenceKind(slot, nodeMap) === null ? slot : undefined;
-}
-
-export function resolveDirectFactorySlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	return resolveSingleFieldFactorySlot(node, nodeMap);
-}
-
-export function forwardedTargetKind(node: AssembledNode, nodeMap: NodeMap): string | null {
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage)) return null;
-	if (node.modelType === 'supertypeEnvelope') return null;
-	const slot = nodeStorage.soleSlot;
-	if (slot === undefined || isMultiple(slot)) return null;
-	if (slotLiteralValues(slot).length > 0) return null;
-	const kinds = slotKindNames(slot);
-	if (kinds.length !== 1) return null;
-	if (storageNodeOf(node).slots.some((f) => f.trailingDelimiter === 'optional' || f.leadingDelimiter === 'optional')) return null;
-	const target = nodeMap.nodes.get(kinds[0]!);
-	if (!target?.rawFactoryName) return null;
-	if (storageNodeOf(target) instanceof AssembledEnum) return null;
-	return kinds[0]!;
-}
-
-export function forwardsTargetArguments(node: AssembledNode, nodeMap: NodeMap): boolean {
-	return forwardedTargetKind(node, nodeMap) !== null && registeredSlots(storageNodeOf(node)).length === 0;
-}
-
 export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
 	if (!forwardsTargetArguments(node, nodeMap)) return undefined;
 	const target = nodeMap.nodes.get(forwardedTargetKind(node, nodeMap)!)!;
@@ -486,40 +385,6 @@ export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): A
 	const shape = classifyFactoryShape(target, nodeMap);
 	return shape === 'spread' || shape === 'elements' ? undefined : target;
 }
-
-export function resolveFactoryFieldNames(node: AssembledNode): readonly string[] | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (nodeStorage instanceof AbstractAssembledCompound) {
-		if (nodeStorage.slots.length === 0) return undefined;
-		return nodeStorage.configSlots.map((field) => field.name);
-	}
-	if (nodeStorage instanceof AssembledList) return [canonicalSeparatedListField(nodeStorage).name];
-	return undefined;
-}
-
-function classifyChildFactorySurface(node: AssembledNode, nodeMap: NodeMap): ChildFactorySurface | null {
-	if (!(storageNodeOf(node) instanceof AbstractAssembledCompound)) return null;
-	const shape = classifyFactoryShape(node, nodeMap);
-	if (shape === 'spread') return 'spread';
-	if (shape !== 'direct' && shape !== 'forwarded') return null;
-	const directSlot = resolveDirectFactorySlot(node, nodeMap);
-	if (
-		directSlot !== undefined &&
-		slotKindNames(directSlot).every((k) => {
-			const kindNode = nodeMap.nodes.get(k);
-			return kindNode !== undefined && storageNodeOf(kindNode) instanceof AssembledEnum;
-		})
-	) {
-		return null;
-	}
-	return 'direct';
-}
-
-export function factoryTakesSpreadChildren(node: AssembledNode, nodeMap: NodeMap): boolean {
-	return classifyChildFactorySurface(node, nodeMap) === 'spread';
-}
-
-export type FromBareInput = 'value' | 'elements';
 
 export interface BooleanLeafKinds {
 	readonly trueKind: string;
@@ -556,55 +421,10 @@ export function scalarLeafKinds(nodeMap: NodeMap): ScalarLeafKinds {
 	return { boolean: booleanLeafKinds(nodeMap) };
 }
 
-export function lexedContentSlot(node: AssembledNode): AssembledNonterminal | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledLexedPattern) || isDelimiterToken(nodeStorage)) return undefined;
-	const text = nodeStorage.slots.filter((slot) => slot.values.every(isPatternValue));
-	return text.length === 1 && isRequired(text[0]!) ? text[0] : undefined;
-}
-
-export interface OwnTextLeaf {
-	readonly slot: AssembledNonterminal;
-	readonly open: string;
-	readonly close: string;
-	readonly spelledType: string;
-}
-
-export function ownTextLeaf(node: AssembledNode | undefined): OwnTextLeaf | undefined {
-	if (node === undefined) return undefined;
-	const slot = lexedContentSlot(node);
-	const nodeStorage = storageNodeOf(node);
-	if (slot === undefined || !(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.slots.length !== 1) return undefined;
-	const form = nodeStorage.fullForm;
-	if (form === undefined) return undefined;
-	const fixed = (affix: FullFormAffix): string => {
-		const [text] = affix.texts;
-		if (text === undefined || affix.texts.length !== 1 || affix.slot !== undefined) {
-			throw emitShapeFailure({ code: 'leaf-affix-not-one-text', message: `'${node.kind}' is a leaf whose affix is not one fixed text, so its spelled form has no type` });
-		}
-		return text;
-	};
-	const open = fixed(form.open);
-	const close = fixed(form.close);
-	const literal = (text: string): string => asciiJson(text).slice(1, -1).replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
-	return { slot, open, close, spelledType: `\`${literal(open)}\${string}${literal(close)}\`` };
-}
-
 export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
 	if (node === undefined || lexedContentSlot(node) === undefined) return false;
-	const rule = (storageNodeOf(node) as AbstractAssembledCompound).renderRule;
-	return rule.type === SEQ && rule.members.some((member) => member.type === STRING && member.fieldName === undefined);
-}
-
-export function bareValueSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	return resolveDirectFactorySlot(node, nodeMap) ?? lexedContentSlot(node);
-}
-
-export function fromBareInput(node: AssembledNode, nodeMap: NodeMap): FromBareInput | null {
-	if (storageNodeOf(node) instanceof AssembledList) return 'elements';
-	const shape = classifyFactoryShape(node, nodeMap);
-	if (shape === 'direct' || shape === 'forwarded') return 'value';
-	return lexedContentSlot(node) === undefined ? null : 'value';
+	const tree = (storageNodeOf(node) as AssembledLexedPattern).interiorTree;
+	return !('rootType' in tree) && tree.some((member) => 'lit' in member);
 }
 
 export function fromEmitsChildrenCoercer(node: AssembledNode, nodeMap: NodeMap): boolean {
@@ -617,21 +437,6 @@ export function fromForwardsToChildFactory(node: AssembledNode, nodeMap: NodeMap
 
 export function testConstructsWithChildren(node: AssembledNode, nodeMap: NodeMap): boolean {
 	return classifyChildFactorySurface(node, nodeMap) !== null;
-}
-
-export interface SoleSlotFacts {
-	readonly slot: AssembledNonterminal;
-	readonly multiple: boolean;
-	readonly required: boolean;
-	readonly nonEmpty: boolean;
-}
-
-export function soleSlotFacts(node: AssembledNode, nodeMap: NodeMap): SoleSlotFacts | null {
-	const nodeStorage = storageNodeOf(node);
-	if (!isSlotBearingCompound(nodeStorage)) return null;
-	const slot = nodeStorage.soleSlot;
-	if (slot === undefined) return null;
-	return { slot, multiple: isListStorage(slot, nodeMap), required: isRequired(slot), nonEmpty: isNonEmpty(slot) };
 }
 
 export interface KindEnumTextEntry {
@@ -760,15 +565,6 @@ export function assertOmittedSlotsFilled(
 	}
 }
 
-export function registeredSlots(node: {
-	readonly slots: readonly AssembledNonterminal[];
-	readonly configSlots?: readonly AssembledNonterminal[];
-}): readonly AssembledNonterminal[] {
-	if (node.configSlots === undefined) return node.slots.filter((slot) => slot.registeredOption !== undefined);
-	const config = new Set(node.configSlots);
-	return node.slots.filter((slot) => !config.has(slot));
-}
-
 export function optionKeysOf(node: {
 	readonly slots: readonly AssembledNonterminal[];
 	readonly configSlots?: readonly AssembledNonterminal[];
@@ -817,48 +613,6 @@ export function leadingOptionsOf(node: AssembledNode, nodeMap: NodeMap): Leading
 		: { type: `T.${node.typeName}.Options`, keys: registered.map((slot) => slot.propertyName) };
 }
 
-export function isListStorage(f: AssembledNonterminal, nodeMap: NodeMap): boolean {
-	return isMultiple(f) && !resolveFieldStorageInfo(f, nodeMap).collapsesMultiplicity;
-}
-
-export function classifyFactoryShape(
-	node: AssembledNode,
-	nodeMap: NodeMap,
-	options?: { includeTokenText?: boolean }
-): ClassifiedFactoryShape | null {
-	const nodeStorage = storageNodeOf(node);
-	if (suppliesNoContent(node)) return nodeStorage instanceof AbstractAssembledCompound ? 'nullary' : 'constant';
-	if (nodeStorage instanceof AssembledPattern || nodeStorage instanceof AssembledEnum || isWordOrBuilderTextLeaf(node)) return 'text';
-	if (isBuilderlessPunctuationLeaf(node)) return options?.includeTokenText ? 'text' : null;
-	if (nodeStorage instanceof AssembledList) return 'elements';
-	if (nodeStorage instanceof AbstractAssembledCompound) {
-		const slot = nodeStorage.soleSlot;
-		if (slot !== undefined) {
-			if (isListStorage(slot, nodeMap)) return 'spread';
-			if (!resolveDirectFactorySlot(node, nodeMap)) return 'config';
-			return forwardedTargetKind(node, nodeMap) !== null ? 'forwarded' : 'direct';
-		}
-		return 'config';
-	}
-	return null;
-}
-
-export interface ParserSymbolDispatchContext {
-	kindEntries: readonly KindEnumEntry[];
-	inlineKinds?: readonly string[];
-	synthesizedKinds?: ReadonlySet<string>;
-}
-
-export type ParserSymbolEmission = 'emit' | 'skip-inline-kind' | 'skip-synthesized-kind' | 'skip-missing-parser-symbol';
-
-export function classifyParserSymbolEmission(kind: string, context: ParserSymbolDispatchContext): ParserSymbolEmission {
-	const { kindEntries, inlineKinds, synthesizedKinds } = context;
-	if (hasCatalogEntry(kindEntries, kind)) return 'emit';
-	if (inlineKinds?.includes(kind)) return 'skip-inline-kind';
-	if (synthesizedKinds?.has(kind)) return 'skip-synthesized-kind';
-	return 'skip-missing-parser-symbol';
-}
-
 export function reportSkippedParserSymbol(
 	kind: string,
 	emitter: 'factory' | 'wrap',
@@ -871,22 +625,6 @@ export function reportSkippedParserSymbol(
 			`Future: map to decomposition.`
 	);
 }
-
-function isHiddenStructuralFactoryKind(kind: string, node: AssembledNode): boolean {
-	return node.surfaceHidden && (!(storageNodeOf(node) instanceof AssembledPunctuation) || isBuilderTextLeaf(node));
-}
-
-export interface FactoryDispatchContext extends ParserSymbolDispatchContext {
-	nodeMap: NodeMap;
-}
-
-export type FactoryEmission =
-	| 'emit'
-	| Exclude<ParserSymbolEmission, 'emit'>
-	| 'skip-non-surface-kind'
-	| 'skip-nameless-copy'
-	| 'skip-hidden-keyword-literal'
-	| 'skip-no-factory-name';
 
 export function enumMemberDiscriminant(node: AssembledEnum, kindEntries: readonly KindEnumEntry[]): string {
 	const members: string[] = [];
@@ -923,19 +661,6 @@ export interface WireRoutes {
 	readonly kinds: readonly string[];
 }
 
-export function classifyFactoryEmission(
-	kind: string,
-	node: AssembledNode,
-	context: FactoryDispatchContext
-): FactoryEmission {
-	if (!node.userFacing && !isHiddenStructuralFactoryKind(kind, node)) return 'skip-non-surface-kind';
-	if (isNamelessCopy(node)) return 'skip-nameless-copy';
-	if (isHiddenPresenceMarker(node)) return 'skip-hidden-keyword-literal';
-	const parserSymbolEmission = classifyParserSymbolEmission(kind, context);
-	if (parserSymbolEmission !== 'emit') return parserSymbolEmission;
-	return node.rawFactoryName ? 'emit' : 'skip-no-factory-name';
-}
-
 export function emitsPlainBuiltAlias(kind: string, node: AssembledNode, context: FactoryDispatchContext): boolean {
 	if (classifyFactoryEmission(kind, node, context) !== 'emit') return false;
 	return storageNodeOf(node) instanceof AbstractAssembledCompound || storageNodeOf(node) instanceof AssembledList;
@@ -945,28 +670,6 @@ export function emitsBuildArgsAlias(kind: string, node: AssembledNode, context: 
 	if (classifyFactoryEmission(kind, node, context) !== 'emit') return false;
 	if (isBuilderlessPunctuationLeaf(node) || storageNodeOf(node) instanceof AssembledSupertype) return false;
 	return true;
-}
-
-export interface FromDispatchContext {
-	nodeMap: NodeMap;
-	kindEntries: readonly KindEnumEntry[];
-}
-
-export type FromEmission =
-	| 'emit'
-	| Exclude<ParserSymbolEmission, 'emit'>
-	| 'skip-hidden-kind'
-	| 'skip-delimiter-token'
-	| 'skip-no-raw-factory'
-	| 'skip-no-from-surface';
-
-export function classifyFromEmission(kind: string, node: AssembledNode, context: FromDispatchContext): FromEmission {
-	if (node.surfaceHidden && !node.userFacing) return 'skip-hidden-kind';
-	if (isDelimiterToken(node)) return 'skip-delimiter-token';
-	if (classifyFactoryEmission(kind, node, context) !== 'emit') return 'skip-no-raw-factory';
-	const parserSymbolEmission = classifyParserSymbolEmission(kind, { kindEntries: context.kindEntries });
-	if (parserSymbolEmission !== 'emit') return parserSymbolEmission;
-	return node.rawFactoryName && node.fromFunctionName ? 'emit' : 'skip-no-from-surface';
 }
 
 export function emitsFieldResolvers(
@@ -1297,31 +1000,6 @@ export function seatDeclaration(ctx: InnerSideCtx, kind: string, name: string, t
 		: `export const ${name}: EmptyForm<T.${empty.typeName}, ${type}> = withEmptyForm(${expr});`;
 }
 
-export function classifyKindsForResolver(
-	expanded: string[],
-	nodeMap: NodeMap
-): { leafKinds: string[]; branchKinds: string[]; tokenKinds: string[] } {
-	const leafKinds: string[] = [];
-	const branchKinds: string[] = [];
-	const tokenKinds: string[] = [];
-	for (const t of expanded) {
-		const n = nodeMap.nodes.get(t);
-		if (!n) {
-			branchKinds.push(t);
-			continue;
-		}
-		const nStorage = storageNodeOf(n);
-		if (nStorage instanceof AssembledPattern || nStorage instanceof AssembledEnum || isBuilderTextLeaf(n)) {
-			leafKinds.push(t);
-		} else if (isBuilderlessPunctuationLeaf(n)) {
-			tokenKinds.push(t);
-		} else {
-			branchKinds.push(t);
-		}
-	}
-	return { leafKinds, branchKinds, tokenKinds };
-}
-
 export function resolvesLooseInput(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
 	if (slotLiteralValues(slot).length === 0) return true;
 	const { leafKinds, branchKinds } = classifyKindsForResolver(
@@ -1346,39 +1024,6 @@ export function aliasEnvelopeIds(envelopes: readonly AssembledSupertypeEnvelope[
 	return [...new Set(envelopes.map((node) => node.aliasTypeId))].sort((a, b) => a - b);
 }
 
-export interface TaggedLiteral {
-	readonly text: string;
-	readonly kindId?: number;
-}
-
-export function fieldTaggedLiterals(node: AssembledNode): ReadonlyMap<string, readonly TaggedLiteral[]> {
-	const out = new Map<string, TaggedLiteral[]>();
-	const walk = (rule: RenderRule, field: string | undefined): void => {
-		const own = (rule as { fieldName?: string }).fieldName ?? field;
-		switch (rule.type) {
-			case STRING:
-				if (own !== undefined && own !== (rule as { fieldName?: string }).fieldName) {
-					const list = out.get(own) ?? [];
-					const kindId = (rule as { aliasedToId?: number; resolvedKindId?: number }).aliasedToId ?? (rule as { resolvedKindId?: number }).resolvedKindId;
-					if (!list.some((literal) => literal.text === rule.value && literal.kindId === kindId)) {
-						list.push({ text: rule.value, ...(kindId === undefined ? {} : { kindId }) });
-					}
-					out.set(own, list);
-				}
-				return;
-			case SEQ:
-			case CHOICE:
-				for (const member of rule.members) walk(member, own);
-				return;
-			default:
-				return;
-		}
-	};
-	const nodeStorage = storageNodeOf(node);
-	if (nodeStorage instanceof AbstractAssembledCompound && !(nodeStorage instanceof AssembledLexedPattern)) walk(nodeStorage.renderRule, undefined);
-	return out;
-}
-
 export function slotDropKindIds(slot: AssembledNonterminal, owner: AssembledNode | undefined, elided: boolean): number[] {
 	const ids: number[] = [];
 	const add = (text: string, kindId: number | undefined): void => {
@@ -1390,7 +1035,12 @@ export function slotDropKindIds(slot: AssembledNonterminal, owner: AssembledNode
 	for (const value of slot.values) {
 		if (value.separator !== undefined && (!elided || value.optionalElement === true)) add(value.separator, value.separatorKindId);
 	}
-	const tagged = owner !== undefined && slot.fieldName !== undefined ? (fieldTaggedLiterals(owner).get(slot.fieldName) ?? []) : [];
+	const tagged = owner !== undefined && slot.fieldName !== undefined ? taggedLiteralsUnder(owner, slot.fieldName) : [];
 	for (const literal of tagged) add(literal.text, literal.kindId);
 	return ids;
+}
+
+function taggedLiteralsUnder(owner: AssembledNode, field: string): readonly TaggedLiteral[] {
+	const nodeStorage = storageNodeOf(owner);
+	return (nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fieldTaggedLiterals.get(field) : undefined) ?? [];
 }

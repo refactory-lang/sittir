@@ -5,7 +5,7 @@
 
 import type { NodeMap } from '../../compiler/types.ts';
 import { builderNamespaceFiles } from '../../emitters/overlays/builder-namespace.ts';
-import { collectPolymorphWires } from '../../emitters/overlays/polymorphs.ts';
+import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
 
 export interface EmittedBuilderNamespace {
 	readonly wiring: string;

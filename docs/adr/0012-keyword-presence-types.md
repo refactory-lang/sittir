@@ -3,6 +3,7 @@
 **Status**: Proposed
 **Date**: 2026-04-21
 **Related**: ADR-0008 (declarative transforms + `$`-prefix NodeData), ADR-0010 (auto-stamp single-literal fields; `refine()`), ADR-0011 (per-value multiplicity). Reference spec: `sittir-bitflag-spec.md`.
+**Direction** (the user, 2026-12-11, asked whether keyword flags will be packed into bitflags: "it would be an enum/flag type in the js/ts sense"): a kind's keyword flags become one value of an enum/flag type, bit values in the TypeScript sense, in place of one slot per keyword. Storage and node members shrink together, since a slot costs a reader and a `$with` setter on every node. Rust's function modifiers, five keyword fields on the function in rustc's order, are the first case. Not scheduled. Object storage can't pack the per-keyword fields on their own: they are visible own keys of a node, so packing them changes what a node shows.
 
 ## Context
 

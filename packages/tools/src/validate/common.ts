@@ -80,13 +80,10 @@ import type {
 	PolymorphVariantMap,
 	FactoryShape,
 	FactorySlotMeta,
-	OpaqueFacts,
 	DelimiterFacetRole
 } from '../codegen-surface.ts';
 
 const { languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
-const { opaqueFacts } = await load('opaqueFacts');
-const { readFacts } = await load('surface');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
 const { storageKeyOf } = await load('modelNodeMap');
 const { factorySlotMetaOf, slotKindsOf, valueNameOf } = await load('nodeModelRead');
@@ -98,10 +95,10 @@ interface SlotModel {
 	readonly key: string;
 	readonly storageKey: string;
 	readonly arity: SlotArity;
-	readonly metadata: OpaqueFacts;
+	readonly origin: SlotOrigin;
 }
 function createNamedSlotModel(name: string, key: string, arity: SlotArity): SlotModel {
-	return { name, key, storageKey: `_${name}`, arity, metadata: opaqueFacts({ origin: 'field' satisfies SlotOrigin }) };
+	return { name, key, storageKey: `_${name}`, arity, origin: 'field' };
 }
 
 export { loadCorpusEntries, parseCorpus, type CorpusEntry } from '@sittir/codegen/corpus';
@@ -1720,7 +1717,7 @@ function isIdentifierShapedFieldKey(key: string): boolean {
 }
 
 function slotOrigin(slot: SlotModel): SlotOrigin {
-	return readFacts<{ origin: SlotOrigin }>(slot.metadata).origin;
+	return slot.origin;
 }
 
 export function slotKeyOf(factorySlots: NodeToConfigOpts['factorySlots'], kind: string, name: string): string {

@@ -1,14 +1,8 @@
 import { join } from 'node:path';
 import { conflictStaleRecord, conflictUnresolvableRecord } from '../compiler/diagnostics/conflicts.ts';
 import { GrammarDiagnosticError, writeGrammarDiagnosticsJson } from '../compiler/diagnostics/grammar-diagnostics.ts';
-import {
-	UNVERIFIED_GRAMMAR_HASH,
-	draftOf,
-	resolutionSection,
-	type ConflictResolutionsFile,
-	type ResolutionSection,
-	type SectionDraft
-} from '../dsl/conflict-resolutions.ts';
+import { UNVERIFIED_GRAMMAR_HASH, draftOf, resolutionSection, type SectionDraft } from '../dsl/conflict-resolutions.ts';
+import { type ConflictResolutionsFile, type ResolutionSection } from '@sittir/model/conflict-resolutions';
 import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
 import { parseGenerateOutcome, splitGenerateStderr, type GenerateOutcome } from './conflict-summary.ts';

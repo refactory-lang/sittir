@@ -2,11 +2,11 @@ import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias, AssembledKeyword, AssembledPunctuation, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
-import { CHOICE, SEQ, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
 import type { Multiplicity, RenderRule } from '../types/rule.ts';
+import { guaranteesOne } from '../types/rule.ts';
 import { isSeamChoice } from '../compiler/model/render-rules.ts';
-import { patternDfa, shortestAccepted } from '../compiler/model/pattern-automaton.ts';
-import { wrapperChainOfSlot } from './surface/wrapper-chain.ts';
+import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isBuilderTextLeaf, slotWrittenAt, type OwnedSlotsCtx } from '../compiler/model/node-map.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
@@ -20,34 +20,26 @@ import {
 } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { declaresWhitespace, layoutSymbolsOf } from '../compiler/model/layout-kinds.ts';
-import {
-	collectKindEntries,
-	kindDiscriminantExpr,
-	kindDiscriminantExprForId,
-	hasCatalogEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
-import {
-	resolveDirectFactorySlot,
-	testConstructsWithChildren,
-	isRequired,
-	isMultiple,
-	kindEnumTextIdPairs,
-	soleSlotFacts,
-	type SoleSlotFacts,
-	escForSource
-} from './shared.ts';
+import { kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
+import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { testConstructsWithChildren, isRequired, isMultiple, kindEnumTextIdPairs, escForSource } from './shared.ts';
+import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
+import { resolveDirectFactorySlot } from '../compiler/model/shared.ts';
 import { buildSeparatedListContentSlot } from './wrap.ts';
-import { refersTo, writesText, type Body } from './render-body.ts';
+import { refersTo, writesText } from './render-body.ts';
+import { type Body } from '@sittir/model/render-body';
 import { builtFromText } from './built-from-text.ts';
-import { exclusiveArmsOfNode, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
-import { classifyFactoryEmission, isListStorage, leadingOptionsOf, registeredSlots } from './shared.ts';
-import { seatsConfigChild, subFactoriesOf, type SubFactory } from './surface/sub-factories.ts';
-import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
+import { valueStorageExpr, kindEnumTextExpr } from './factories.ts';
+import { exclusiveArmsOfNode } from '../compiler/model/factories.ts';
+import { leadingOptionsOf } from './shared.ts';
+import { registeredSlots } from '../compiler/model/shared.ts';
+import { classifyFactoryEmission, isListStorage } from '../compiler/model/shared.ts';
+import { seatsConfigChild, subFactoriesOf, type SubFactory } from '../compiler/model/sub-factories.ts';
+import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from '../compiler/model/polymorphs.ts';
 import { isValidIdent } from '../util/identifier-shape.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
-import { exportedIrKeyOf, surfaceOf } from './surface/surface.ts';
+import { exportedIrKeyOf } from '../compiler/model/surface.ts';
 
 export interface EmitTestsConfig {
 	grammar: string;
@@ -138,7 +130,7 @@ export function emitTests(config: EmitTestsConfig): string {
 		if (node.surfaceHidden) continue;
 		if (!node.factoryName) continue;
 		if (!hasCatalogEntry(kindEntries, kind)) continue;
-		const key = exportedIrKeyOf(node, nodeMap);
+		const key = exportedIrKeyOf(node);
 		if (!key) continue;
 		if (!isValidIdent(key)) continue;
 
@@ -295,7 +287,7 @@ function pushRenderTest(
 
 function armSeats(rule: RenderRule, ctx: OwnedSlotsCtx): readonly AssembledNonterminal[] {
 	const { multiplicity } = rule as { multiplicity?: Multiplicity };
-	if (multiplicity === 'optional' || multiplicity === 'array' || isSeamChoice(rule)) return [];
+	if (!guaranteesOne(multiplicity) || isSeamChoice(rule)) return [];
 	if (rule.type === SEQ) return rule.members.flatMap((member) => armSeats(member as RenderRule, ctx));
 	const slot = slotWrittenAt(rule, ctx);
 	if (rule.type !== CHOICE) return slot === undefined ? [] : [slot];
@@ -560,7 +552,7 @@ function subFactoryCallArgs(
 
 function subFactoryBase(node: AssembledNode, key: string, polymorphWires: PolymorphWires): string | undefined {
 	if (polymorphWires.bundledKinds.has(node.kind)) return key;
-	const route = surfaceOf(node).builderPath;
+	const route = node.builderPath;
 	return route === undefined || route.length < 2 ? undefined : route.join('.');
 }
 
@@ -964,7 +956,7 @@ function childInput(
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
 	if (storage instanceof AssembledList) {
 		const item = dummyValueForField(buildSeparatedListContentSlot(storage), nodeMap, kindEntries, at.depth, at.visiting, inner);
-		const path = surfaceOf(node).builderPath;
+		const path = node.builderPath;
 		return path?.length === 1 ? `ir.${path[0]}(${item})` : `[${item}]`;
 	}
 	const populateOptional = depth === 0 && options?.populateOptional === true;
@@ -1033,19 +1025,12 @@ function dummyValue(
 }
 
 function delimiterSamples(nodeMap: NodeMap): ReadonlyMap<string, string> {
-	const samples = new Map<string, string>();
-	for (const node of nodeMap.nodes.values()) {
-		const storage = storageNodeOf(node);
-		if (!(storage instanceof AbstractAssembledCompound) || storage.delimited === undefined || storage.renderRule.type !== SEQ) continue;
-		for (const member of [storage.renderRule.members[0]!, storage.renderRule.members.at(-1)!]) {
-			const leaf = member.type === SYMBOL ? nodeMap.nodes.get(member.name) : undefined;
-			const leafStorage = leaf === undefined ? undefined : storageNodeOf(leaf);
-			const dfa = leafStorage instanceof AssembledPattern && leafStorage.textPattern !== undefined ? patternDfa(leafStorage.textPattern) : undefined;
-			const sample = dfa === undefined ? undefined : shortestAccepted(dfa);
-			if (sample !== undefined && member.type === SYMBOL) samples.set(member.name, sample);
-		}
-	}
-	return samples;
+	return new Map(
+		[...nodeMap.nodes.values()].flatMap((node) => {
+			const storage = storageNodeOf(node);
+			return storage instanceof AbstractAssembledCompound ? [...(storage.delimiterSamples ?? [])] : [];
+		})
+	);
 }
 
 const delimiterSampleCache = new WeakMap<NodeMap, ReadonlyMap<string, string>>();

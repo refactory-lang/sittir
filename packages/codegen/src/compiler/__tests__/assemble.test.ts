@@ -269,9 +269,9 @@ describe('Assemble — classifyNode', () => {
 			},
 			{}
 		);
-		const node = assemble(AssembleCtx.from(normalized)).nodes.get('_sig');
-		expect(node?.modelType).toBe('envelope');
-		expect(node?.annotations?.hoisted).toBe(true);
+		const nodeMap = assemble(AssembleCtx.from(normalized));
+		expect(nodeMap.nodes.get('_sig')?.modelType).toBe('envelope');
+		expect(nodeMap.normalizedRules['_sig']?.annotations?.hoisted).toBe(true);
 	});
 
 	it('classifies a group-wrapped lifted separated list as separatedList (fielded element)', () => {
@@ -672,7 +672,7 @@ describe('Assemble — classifyNode — separatedList', () => {
 });
 
 describe('AssembledList — construction', () => {
-	it('derives elements/separatorRule/leadingDelimiter/trailingDelimiter for a nonterminal separator', () => {
+	it('derives elements/separator candidates/leadingDelimiter/trailingDelimiter for a nonterminal separator', () => {
 		const sepChoice = flatten({
 			type: CHOICE,
 			members: [
@@ -694,12 +694,12 @@ describe('AssembledList — construction', () => {
 
 		expect(node.elements).toHaveLength(1);
 		expect(node.elements[0]).toMatchObject({ multiplicity: 'nonEmptyArray' });
-		expect(node.separatorRule).toBe(sepChoice);
+		expect(node.separatorCandidateKindNames).toEqual([',', ';']);
 		expect(node.leadingDelimiter).toBe('none');
 		expect(node.trailingDelimiter).toBe('none');
 	});
 
-	it('derives separatorRule=undefined and trailingDelimiter=optional for a literal separator with an optional trailing flank', () => {
+	it('derives no separator candidates and trailingDelimiter=optional for a literal separator with an optional trailing flank', () => {
 		const rule: SymbolRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -712,12 +712,12 @@ describe('AssembledList — construction', () => {
 			renderRule: rule
 		}));
 
-		expect(node.separatorRule).toBeUndefined();
+		expect(node.separatorCandidateKindNames).toEqual([]);
 		expect(node.trailingDelimiter).toBe('optional');
 		expect(node.leadingDelimiter).toBe('none');
 	});
 
-	it('derives separatorRule=undefined and leadingDelimiter=optional for a literal separator with an optional leading flank', () => {
+	it('derives no separator candidates and leadingDelimiter=optional for a literal separator with an optional leading flank', () => {
 		const rule: SymbolRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -730,7 +730,7 @@ describe('AssembledList — construction', () => {
 			renderRule: rule
 		}));
 
-		expect(node.separatorRule).toBeUndefined();
+		expect(node.separatorCandidateKindNames).toEqual([]);
 		expect(node.leadingDelimiter).toBe('optional');
 		expect(node.trailingDelimiter).toBe('none');
 	});

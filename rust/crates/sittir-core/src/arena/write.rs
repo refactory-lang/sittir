@@ -110,14 +110,13 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
 
     /// Moves a built record's trivia, its units' and its leaves' into the
     /// store, at the record's place and at each unit's and leaf's site, by
-    /// the slot's stamped word, each side kept as the store keeps it
-    /// (`kept`).
-    fn keep_sides(&mut self, at: Address, trivia: Option<&NodeTrivia<T>>, units: &[(u32, &UnitSides<T>)], leaves: &[(u32, ItemIndex, NodeTrivia<T>)]) -> Result<(), ArenaError> {
+    /// the slot's site, each side kept as the store keeps it (`kept`).
+    fn keep_sides(&mut self, at: Address, trivia: Option<&NodeTrivia<T>>, units: &[(u32, ItemIndex, &UnitSides<T>)], leaves: &[(u32, ItemIndex, NodeTrivia<T>)]) -> Result<(), ArenaError> {
         if let Some(trivia) = trivia {
             self.keep(Place::record(at), trivia)?;
         }
-        for &(word, unit) in units {
-            self.keep(Place::site(Site { holder: at, word, item: unit.item }), &unit.trivia)?;
+        for &(word, item, unit) in units {
+            self.keep(Place::site(Site { holder: at, word, item }), &unit.trivia)?;
         }
         for (word, item, trivia) in leaves {
             self.keep(Place::site(Site { holder: at, word: *word, item: *item }), trivia)?;
@@ -258,7 +257,8 @@ pub fn leaf_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, kind: KindI
 /// Writes a node's record and answers the cell its holder names it by: its
 /// header, then the cells `cells` writes into its `words` words, its built
 /// width, which also adds the node's print settings to its side record.
-/// `slot_word` gives a slot's stamped word by its wire key. A record written
+/// `slot_site` gives the site, a word and an item, of a slot's item by its
+/// wire key: a flag's word and bit for its one item. A record written
 /// as a child is held by its holder's cell; a root, by the cell answered.
 ///
 /// The edges whose neighbour a holder changed are a fact of the holder's
@@ -277,7 +277,7 @@ pub fn write_record<T: Clone + HeapBytes>(
     kind: KindId,
     words: u32,
     layout: Option<&NodeLayout<T>>,
-    slot_word: impl Fn(&str) -> Option<u32>,
+    slot_site: impl Fn(&str, u32) -> Option<(u32, u32)>,
     cells: impl FnOnce(&mut RecordSink<'_, T>, &mut [u32], &mut SideRecord) -> Result<(), ArenaError>,
 ) -> Result<CellWord, ArenaError> {
     if words < HEADER_WORDS {
@@ -286,12 +286,12 @@ pub fn write_record<T: Clone + HeapBytes>(
     if layout.is_some_and(|layout| layout.at.is_some()) {
         return Err(ArenaError::Unwritable("a node read from a tree in a built record"));
     }
-    let mut side = SideRecord::of(layout, &slot_word)?;
+    let mut side = SideRecord::of(layout, &slot_site)?;
     let site_changed = if sink.nested { std::mem::take(&mut side.changed) } else { ChangedEdges::default() };
     let units = layout
         .map_or(&[][..], |layout| layout.units.as_slice())
         .iter()
-        .map(|unit| slot_word(&unit.slot).map(|word| (word, unit)).ok_or_else(|| ArenaError::UnknownSlot(unit.slot.as_str().into())))
+        .map(|unit| slot_site(&unit.slot, unit.item.0).map(|(word, item)| (word, ItemIndex(item), unit)).ok_or_else(|| ArenaError::UnknownSlot(unit.slot.as_str().into())))
         .collect::<Result<Vec<_>, _>>()?;
     let mut record = vec![0; words as usize];
     record[0] = sink.writer.header(kind, 0)?;
@@ -303,7 +303,7 @@ pub fn write_record<T: Clone + HeapBytes>(
     written?;
     let leaves = leaves
         .into_iter()
-        .map(|(slot, item, trivia)| slot_word(&slot).map(|word| (word, item, trivia)).ok_or_else(|| ArenaError::UnknownSlot(slot.into_boxed_str())))
+        .map(|(slot, item, trivia)| slot_site(&slot, item.0).map(|(word, item)| (word, ItemIndex(item), trivia)).ok_or_else(|| ArenaError::UnknownSlot(slot.into_boxed_str())))
         .collect::<Result<Vec<_>, _>>()?;
     if !side.is_empty() {
         record[1] = side.write(&mut |words| sink.writer.place(words, 1))?.0;
@@ -368,21 +368,22 @@ pub fn captured_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, text: &
 }
 
 impl SideRecord {
-    /// The side record of a node's layout. `slot_word` gives the stamped
-    /// word of the list slot a layout entry names by its wire key; the
+    /// The side record of a node's layout. `slot_site` gives the site of
+    /// the list slot a layout entry names by its wire key, its word the
+    /// entry's; the
     /// writer adds the node's print settings after (`slot_mut`).
     ///
     /// # Errors
     ///
     /// `ArenaError::UnknownSlot` for a layout entry whose slot has no stamped
     /// cell in the node's record.
-    pub fn of<T>(layout: Option<&NodeLayout<T>>, slot_word: impl Fn(&str) -> Option<u32>) -> Result<SideRecord, ArenaError> {
+    pub fn of<T>(layout: Option<&NodeLayout<T>>, slot_site: impl Fn(&str, u32) -> Option<(u32, u32)>) -> Result<SideRecord, ArenaError> {
         let Some(layout) = layout else { return Ok(SideRecord::default()) };
         let slots = layout
             .slots
             .iter()
             .map(|slot| {
-                let word = slot_word(&slot.slot).ok_or_else(|| ArenaError::UnknownSlot(slot.slot.as_str().into()))?;
+                let (word, _) = slot_site(&slot.slot, 0).ok_or_else(|| ArenaError::UnknownSlot(slot.slot.as_str().into()))?;
                 Ok(SideSlot { word, before: slot.before, after: slot.after, separator: slot.separator, space_before: None, space_after: None })
             })
             .collect::<Result<_, ArenaError>>()?;
@@ -437,7 +438,7 @@ mod tests {
 
     #[test]
     fn a_layout_s_facts_land_in_its_side_record_by_stamped_word() {
-        let record = SideRecord::of(Some(&layout()), |key| (key == "_items").then_some(4)).expect("every slot is stamped");
+        let record = SideRecord::of(Some(&layout()), |key, item| (key == "_items").then_some((4, item))).expect("every slot is stamped");
         assert_eq!(record.at, None);
         assert_eq!(record.edges, layout().edges);
         assert_eq!(record.sides, Some(Sides { tree: TreeId(3), index: NodeIndex(1), end: NodeIndex(2), span: Span { start: 4, end: 9 } }));
@@ -446,17 +447,17 @@ mod tests {
             record.slots,
             vec![SideSlot { word: 4, before: Some(KindId(7)), after: None, separator: Some(KindId(8)), space_before: None, space_after: None }]
         );
-        assert!(SideRecord::of::<TriviaText>(None, |_| None).expect("no layout").is_empty());
+        assert!(SideRecord::of::<TriviaText>(None, |_, _| None).expect("no layout").is_empty());
     }
 
     #[test]
     fn a_layout_slot_with_no_stamped_cell_is_refused_by_name() {
-        assert_eq!(SideRecord::of(Some(&layout()), |_| None), Err(ArenaError::UnknownSlot("_items".into())));
+        assert_eq!(SideRecord::of(Some(&layout()), |_, _| None), Err(ArenaError::UnknownSlot("_items".into())));
     }
 
     #[test]
     fn a_setting_joins_its_slot_s_entry_or_adds_one() {
-        let mut record = SideRecord::of(Some(&layout()), |_| Some(4)).expect("stamped");
+        let mut record = SideRecord::of(Some(&layout()), |_, item| Some((4, item))).expect("stamped");
         record.slot_mut(4).space_after = Some(KindId(1));
         record.slot_mut(6).space_before = Some(KindId::BLANK);
         let words: Vec<_> = record.slots.iter().map(|slot| (slot.word, slot.before, slot.space_before, slot.space_after)).collect();
@@ -504,12 +505,12 @@ mod tests {
 
     impl WriteCell<TriviaText> for Pair {
         fn write_cell(&self, sink: &mut RecordSink<'_, TriviaText>) -> Result<CellWord, ArenaError> {
-            let slot_word = |key: &str| match key {
-                "_left" => Some(3),
-                "_items" => Some(6),
+            let slot_site = |key: &str, item: u32| match key {
+                "_left" => Some((3, item)),
+                "_items" => Some((6, item)),
                 _ => None,
             };
-            write_record(sink, PAIR, 5, self.layout.as_deref(), slot_word, |sink, words, side| {
+            write_record(sink, PAIR, 5, self.layout.as_deref(), slot_site, |sink, words, side| {
                 words[2] |= u32::from(self.open);
                 words[3] = write_slot(sink, &self.left, "_left")?.0;
                 words[4] = write_list(sink, &self.items, "_items")?.0;
@@ -561,7 +562,7 @@ mod tests {
         let trivia = Some(NodeTrivia { leading: Some(vec![entry("// child")]), trailing: None, inner: None });
         let child = pair(Some(Box::new(NodeLayout { trivia, ..NodeLayout::default() })), name("a", None), Vec::new());
         let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
-        let cell = write_record(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), KindId(7), 3, None, |_| Some(2), |sink, words, _| {
+        let cell = write_record(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), KindId(7), 3, None, |_, item| Some((2, item)), |sink, words, _| {
             words[2] = write_slot(sink, &child, "_child")?.0;
             Ok(())
         })
@@ -581,7 +582,7 @@ mod tests {
 
     impl WriteCell<TriviaText> for Envelope {
         fn write_cell(&self, sink: &mut RecordSink<'_, TriviaText>) -> Result<CellWord, ArenaError> {
-            write_record(sink, KindId(8), 3, self.layout.as_deref(), |_| None, |sink, words, _| {
+            write_record(sink, KindId(8), 3, self.layout.as_deref(), |_, _| None, |sink, words, _| {
                 words[2] = self.content.write_cell(sink)?.0;
                 Ok(())
             })

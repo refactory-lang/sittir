@@ -73,7 +73,7 @@ export function pathOf(site: SiteAddressInput, kindEntries: readonly KindEntryLi
 		const side: PreferenceSegment = { kind: 'name', name: spacing.side };
 		if (spacing.token === own) return [kind, side];
 		const named = anonTokenText(kindEntries, spacing.token);
-		const word = writtenWordOf(site.kind, { nodes: nodeMap.nodes, field: spacing.token });
+		const word = writtenWordOf(site.kind, { nodes: nodeMap.nodes, rules: nodeMap.normalizedRules, field: spacing.token });
 		const text = word === undefined || word === named ? named : undefined;
 		return text === undefined
 			? [kind, { kind: 'fieldName', name: spacing.token }, side]

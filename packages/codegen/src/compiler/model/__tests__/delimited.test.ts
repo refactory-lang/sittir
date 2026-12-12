@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { grammarPackage } from '../../../grammars.ts';
-import { compileSurfaced } from '../../../__tests__/helpers/compile-surfaced.ts';
+import { compileGrammar } from '../../compile.ts';
 import { ruleListParts } from '../../../dsl/rule-patterns.ts';
 import { recordUnguardedDelimiters } from '../../assemble.ts';
 import { fromAssembleWarning } from '../../diagnostics/grammar-diagnostics.ts';
@@ -13,7 +13,7 @@ import { emitReadyModel } from '../../../__tests__/helpers/emit-ready-model.ts';
 const COMPILE_TIMEOUT = 120_000;
 
 async function delimitedKinds(grammar: string) {
-	const { nodeMap } = await compileSurfaced({ package: grammarPackage(grammar) });
+	const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });
 	return new Map(
 		[...nodeMap.nodes].flatMap(([kind, node]) => {
 			const storage = storageNodeOf(node);
@@ -44,7 +44,7 @@ describe('the delimited fact', () => {
 	}, COMPILE_TIMEOUT);
 
 	it('fails generation, naming the kind, when a non-trivia delimited kind has no host', async () => {
-		const { nodeMap, generatedIdTables } = await compileSurfaced({ package: grammarPackage('rust') });
+		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('rust') });
 		expect(() => new FactoryEmitter({ grammar: 'rust', nodeMap, generatedIdTables, triviaKinds: [] })).toThrow(/^reparse-host-missing: block_comment: its delimiters need a parse-back host/);
 	}, COMPILE_TIMEOUT);
 });
@@ -98,7 +98,7 @@ describe('the free text of a composite with derived delimiters', () => {
 
 describe('the content a closer holds', () => {
 	it('stamps a closer\'s content facet with the one content leaf whose pattern holds every text the facet can', async () => {
-		const python = (await emitReadyModel('python')).nodeMap.nodes;
+		const { nodes: python, normalizedRules } = (await emitReadyModel('python')).nodeMap;
 		const end = python.get('string_end');
 		const endStorage = end === undefined ? undefined : storageNodeOf(end);
 		if (!(endStorage instanceof AssembledLexedPattern)) throw new Error('string_end is not a lexed pattern');
@@ -106,7 +106,7 @@ describe('the content a closer holds', () => {
 		const string = python.get('string');
 		const stringStorage = string === undefined ? undefined : storageNodeOf(string);
 		if (!(stringStorage instanceof AbstractAssembledCompound)) throw new Error('string is not a compound');
-		expect(contentLeavesOf(stringStorage, python, '\\{\\{')).toEqual(['escape_interpolation', 'string_fragment']);
+		expect(contentLeavesOf(stringStorage, { nodes: python, rules: normalizedRules }, '\\{\\{')).toEqual(['escape_interpolation', 'string_fragment']);
 	}, COMPILE_TIMEOUT);
 });
 
@@ -139,10 +139,10 @@ describe('the facets of a delimiter token', () => {
 
 describe('the verdict of a skipped delimited composite', () => {
 	it('judges a regular token safe and the same leaf as an external unguarded', async () => {
-		const { nodeMap } = await compileSurfaced({ package: grammarPackage('rust') });
+		const { nodeMap } = await compileGrammar({ package: grammarPackage('rust') });
 		const externals = new Set(ruleListParts(nodeMap.externals ?? []).names);
 		const verdicts = (declared: ReadonlySet<string>) =>
-			delimitedLeafVerdicts(nodeMap.nodes, nodeMap.wordMatcher, { word: nodeMap.word, reserved: nodeMap.reserved, externals: declared });
+			delimitedLeafVerdicts({ nodes: nodeMap.nodes, rules: nodeMap.normalizedRules }, nodeMap.wordMatcher, { word: nodeMap.word, reserved: nodeMap.reserved, externals: declared });
 		const regular = verdicts(externals).filter((verdict) => verdict.safety === 'regular-token');
 		expect(regular.length).toBeGreaterThan(0);
 		const flipped = verdicts(new Set([...externals, ...regular.map((verdict) => verdict.leaf)]));
@@ -152,7 +152,7 @@ describe('the verdict of a skipped delimited composite', () => {
 	}, COMPILE_TIMEOUT);
 
 	it('records the blocking delimited-closer-unguarded for an external leaf and none for a regular one', async () => {
-		const { nodeMap } = await compileSurfaced({ package: grammarPackage('rust') });
+		const { nodeMap } = await compileGrammar({ package: grammarPackage('rust') });
 		const declared = ruleListParts(nodeMap.externals ?? []).names;
 		const grammar = (externals: readonly string[]) => ({
 			word: nodeMap.word ?? null,
@@ -162,11 +162,11 @@ describe('the verdict of a skipped delimited composite', () => {
 		});
 		const run = (externals: readonly string[]) => {
 			const assembleDiagnostics = new AssembleDiagnosticsCollector();
-			recordUnguardedDelimiters(nodeMap.nodes, { grammar: grammar(externals), assembleDiagnostics });
+			recordUnguardedDelimiters({ nodes: nodeMap.nodes, rules: nodeMap.normalizedRules }, { grammar: grammar(externals), assembleDiagnostics });
 			return assembleDiagnostics.assembleWarnings.all;
 		};
 		expect(run(declared)).toEqual([]);
-		const regular = delimitedLeafVerdicts(nodeMap.nodes, nodeMap.wordMatcher, {
+		const regular = delimitedLeafVerdicts({ nodes: nodeMap.nodes, rules: nodeMap.normalizedRules }, nodeMap.wordMatcher, {
 			word: nodeMap.word,
 			reserved: nodeMap.reserved,
 			externals: new Set(declared)

@@ -39,7 +39,7 @@ import type { SlotGroupingDiagnostic } from './compiler/diagnostics/slot-groupin
 import { triviaKinds } from './compiler/model/trivia.ts';
 import { JOIN_SEAMS_FILE, printJoinSeams, readJoinSeams, settleJoinSeams } from './compiler/model/join-seams/file.ts';
 import { deriveJoinSeams, joinFactsOf, joinSeamInputOf, joinStampOf } from './compiler/model/join-seams/index.ts';
-import { defaultTriviaForm } from './emitters/surface/trivia.ts';
+import { defaultTriviaForm } from './compiler/model/spelled-trivia.ts';
 import { surfaceCompilation } from './emitters/surface/diagnostics.ts';
 
 export interface GeneratedFiles {

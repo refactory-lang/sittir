@@ -1,13 +1,23 @@
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
 
-const engine = await rust.createEngine();
+const engines = { object: await rust.createEngine({ nodeStorage: 'object' }), arena: await rust.createEngine({ nodeStorage: 'arena' }) };
 
-it('a parsed leaf carries $query like any node; its facet is empty', () => {
-	const leaf = engine.parse('fn f() {}\n').$query().$descendants.ofType(engine.kinds.Identifier).find()!;
-	expect(leaf.$type).toBe(engine.kinds.Identifier);
-	expect(typeof (leaf as { $query?: unknown }).$query).toBe('function');
-	expect(Object.keys(engine.query(leaf))).toEqual(['$children', '$descendants']);
-	expect(Array.from(engine.query(leaf).$descendants)).toEqual([]);
-	expect(Array.from(engine.query(leaf).$children)).toEqual([]);
+describe.each(Object.entries(engines))('a parsed leaf in %s storage', (_, engine) => {
+	const tree = engine.parse('fn f() {}\n');
+	const fn = tree.$query().$descendants.ofType(engine.kinds.FunctionItem).find()!;
+	const leaves = { 'a query': tree.$query().$descendants.ofType(engine.kinds.Identifier).find()!, 'a slot read': fn.name() };
+
+	it.each(Object.entries(leaves))('reached through %s carries no $query or $snapshot', (_, leaf) => {
+		expect(leaf.$type).toBe(engine.kinds.Identifier);
+		expect('$query' in leaf).toBe(false);
+		expect('$snapshot' in leaf).toBe(false);
+	});
+
+	it('takes its empty facet from engine.query', () => {
+		const leaf = leaves['a query'];
+		expect(Object.keys(engine.query(leaf))).toEqual(['$children', '$descendants']);
+		expect(Array.from(engine.query(leaf).$descendants)).toEqual([]);
+		expect(Array.from(engine.query(leaf).$children)).toEqual([]);
+	});
 });

@@ -1,5 +1,5 @@
 import { WILDCARD, isFixedText, literalClaimOf, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type EnumMember, type SlotFact, type NamedSlotFact, type ModelNode, type ModelSlot, type PredicateFact, type Sibling, type SlotModel, type SlotSelector, type TemplateFact } from './facts.ts';
-import { Delimiter } from '@sittir/common/delimiter';
+import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import { textValued, type Vocabulary } from './vocabulary.ts';
@@ -1305,8 +1305,13 @@ function excludingSiblings(model: SlotModel, routes: readonly SlotRoute[]): Slot
 
 function oneRoutePerPath(routes: readonly SlotRoute[]): SlotRoute[] {
 	const kinded = (route: SlotRoute): route is NestedRoute => route.route === 'nested' && route.path !== undefined && route.selector.kind !== null && route.selector.kind !== WILDCARD;
+	const claims = new Map(routes.flatMap((route) => (route.flag === true && route.route !== 'slot' && route.path !== undefined ? [[JSON.stringify(route.path), route] as const] : [])));
+	const claimOf = (route: SlotRoute): SlotRoute | undefined => (route.route === 'slot' && route.slot.storage === 'boolean' ? claims.get(JSON.stringify(route.path)) : undefined);
+	const moved = new Set(routes.flatMap((route) => claimOf(route) ?? []));
 	const joined: SlotRoute[] = [];
-	for (const route of routes) {
+	for (const listed of routes) {
+		if (moved.has(listed)) continue;
+		const route = claimOf(listed) ?? listed;
 		const at = kinded(route) ? joined.findIndex((other) => kinded(other) && other.name === route.name && other.multiple === route.multiple && JSON.stringify(other.path) === JSON.stringify(route.path)) : -1;
 		if (at < 0) {
 			joined.push(route);

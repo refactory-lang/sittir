@@ -1438,6 +1438,11 @@ Relaxes a slot that some arm of its choice doesn't hold: the slot is no longer r
 // mandatory member of an optional unit mis-derives as a required
 // single (e.g. index_signature's `readonly` marker inside its
 // optional modifier group).
+// A seq that carries its own `coOptional` is one member of its optional
+// group: each slot its parts give takes the seq's stamp, required when
+// the seq is and the part guarantees one (`guaranteesOne`), unless the
+// slot carries its own. A factored choice is such a seq: the prefix it
+// hoists holds a slot only through it.
 ```
 
 #### lexical interior
@@ -1475,7 +1480,9 @@ tokenized STRING or PATTERN is the token itself and keeps its own lookup.
  *
  * Two shapes resist that one-level classification and are the recursion
  * exceptions, each recorded via `recordUnclassifiableShape`: a nested `SEQ`
- * member that is not itself a list (no multiplicity/separator of its own),
+ * member that is not itself a group (no multiplicity or separator of its
+ * own), or that carries a field and is not a list (neither repeated nor
+ * separated: distributing it would drop the field's name),
  * resolved by recursing into `collectSlots`; and a structural `CHOICE`
  * whose arm partition has structured arms (`structuredArms` or
  * `structuredNamedArms`), resolved by the choice-arm partition /
@@ -1486,9 +1493,11 @@ tokenized STRING or PATTERN is the token itself and keeps its own lookup.
 #### body
 
 ```text
-// A nested seq is not itself a list-slot unless it carries its own
-// multiplicity or separator (a real repeated/separated group). Without
-// one, its members aren't distinguishable from the owning seq's own
+// A nested seq is a group when it carries a multiplicity or a separator of
+// its own; an optional group's members carry the `optional` it pushes down.
+// A seq that is no group, or that carries a field without being a list
+// (`isRepeatedMultiplicity` or a separator), is unclassifiable: distributing
+// a fielded one drops the field's name. Its members aren't distinguishable from the owning seq's own
 // members by shape alone — record the shape as unclassifiable and resolve
 // it by recursing into collectSlots, which distributes it exactly like
 // the outer seq.
@@ -1644,7 +1653,7 @@ vocabularies stay separate: a grammar diagnostic blocks through `canProceed: fal
 Evaluates the grammar package through `evaluatePackage`
 and gates it through `diagnoseGrammar`, throwing `GrammarDiagnosticError` with the blocked
 records and every record the gate saw when it does not pass. The config names the package, not the grammar, so the
-caller resolves it once. The node map is then finished (`completeNodeMap`); the `ir` surface is derived from it at emit (`emitters/surface/surface.ts::deriveSurface`).
+caller resolves it once. The node map is then finished (`completeNodeMap`), which ends with the surface pass (`compiler/model/surface.ts::deriveSurface`).
 It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
@@ -2945,12 +2954,6 @@ A rule in `preserveKinds` is never inlined. `normalizeGrammar` fills it with the
 ### `packages/codegen/src/compiler/normalize.ts::blanksDropped`
 
 The first normalization pass: every `EOF` becomes blank, and a `SEQ` drops every blank member (`dsl/rule-patterns.ts::withoutBlankMembers`). The compile boundary already dropped the blanks the DSL built (`canonical-rules.ts::canonicalRule`); this pass drops the ones made after it: an `EOF` it lowers, an empty choice link leaves for a symbol stamped blank, and a sequence that emptied below. So `seq(a, eof())` normalizes as `seq(a)`, and a sequence of nothing but blanks is itself blank to its parent. A blank takes no slot, has no child and renders no text, so the model sees exactly what the sequence without it gives: a rule whose body is only `eof()` assembles as one whose body is `blank()`. It runs before any pass that reads a sequence's members as structure; distributing a sequence over its one choice member (`fanOutSeqChoices`) would otherwise read an empty choice as zero arms and leave the rule nothing. Everything before the compile boundary (the evaluated grammar, grammar.json, the symbol-table prediction) keeps `EOF` and `BLANK` as tree-sitter does.
-
-### `packages/codegen/src/compiler/opaque-facts.ts::opaqueFacts`
-
-```text
-/** Construct opaque facts from a plain record — the single write seam. */
-```
 
 ### `packages/codegen/src/compiler/upstream-file-types.ts::NO_FILE_TYPES`
 
@@ -5104,30 +5107,6 @@ Assembly reads the derivation once, over the link-time rules
 (`variantChildrenOfGrammar`), so the answer is computed from the rule tree
 rather than carried through a side channel.
 
-### `packages/codegen/src/compiler/opaque-facts.ts::OPAQUE_FACTS`
-
-```text
-/**
- * Opaque provenance/diagnostic facts attached to a model object.
- *
- * The compiler must NEVER read these facts to drive logic or emission
- * (feedback_metadata_not_behavior). This type enforces that AT THE TYPE LEVEL:
- * `OpaqueFacts` exposes no readable keys, so any compiler attempt to read a fact
- * (`slot.metadata.origin`) is a compile error ("Property 'origin' does not exist
- * on type 'OpaqueFacts'").
- *
- * There are exactly two seams:
- * - `opaqueFacts(record)` — the ONLY way to construct facts (write seam).
- * - `readFacts<T>(facts)` — the ONLY way to read them back, and it must be called
- *   ONLY from the validator / diagnostics, never from compiler logic or an
- *   emitter's branching path. The explicit generic + named call make every read
- *   site greppable.
- *
- * Behavior derives from STRUCTURAL facts (fieldName / kinds / multiplicity /
- * arity), not from anything in here.
- */
-```
-
 ### `packages/codegen/src/compiler/supertype-closure.ts::module`
 
 ```text
@@ -5174,8 +5153,8 @@ rather than carried through a side channel.
  *
  * Two shapes resist that one-level classification and are the recursion
  * exceptions (each recorded as an `unclassifiable-shape` diagnostic — a
- * ratchet, never rising): a nested `seq` with no multiplicity/separator of
- * its own recurses via `collectSlots`, distributing exactly like the outer
+ * ratchet, never rising): a nested `seq` with no multiplicity or separator of
+ * its own, or a fielded one that is not a list, recurses via `collectSlots`, distributing exactly like the outer
  * seq; a structural `choice` (arms carrying distinct fields or ambient
  * structure) recurses via the choice-arm partition / union-routing path,
  * merging same-named slots across arms.
@@ -7499,9 +7478,13 @@ One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) an
 
 One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
 
+### `packages/codegen/src/compiler/compile.ts::carryingRecords`
+
+Runs a node map's completion. A refusal raised there keeps the grammar's records on the error (`EmitHaltedError.records`) and names the grammar, so the CLI writes `grammar-diagnostics.json` before it fails.
+
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
-The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) and its reserved wordsets are stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) its reserved wordsets and config facts are stamped (`stampReservedWordsets`, `stampConfigFacts`), and the surface is derived (`deriveSurface`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further, adding a refusal to that diagnosis rather than replacing it.
 
 ### `packages/codegen/src/compiler/fold-displays.ts::KindDisplay`
 
@@ -7574,3 +7557,7 @@ The link-time rules, as on the normalized grammar.
 ### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::references`
 
 The rule references, as on the normalized grammar.
+
+### `packages/codegen/src/compiler/simplify.ts::UniversalShapeCtx`
+
+The simplified rule table `assertUniversalShape` reads a node's body from.

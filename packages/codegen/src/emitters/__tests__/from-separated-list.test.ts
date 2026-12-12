@@ -11,7 +11,7 @@ import {
 import type { RenderRule } from '../../types/rule.ts';
 import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { builtTypeSurfaceOf } from '../factories.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 function makeMemberNodeMap(rule: SeparatedListElementRule, opts: { separatorRule: RenderRule | undefined }, kindEntries: readonly GeneratedKindEntry[]) {
 	const nodes = new Map<string, AssembledNode>();

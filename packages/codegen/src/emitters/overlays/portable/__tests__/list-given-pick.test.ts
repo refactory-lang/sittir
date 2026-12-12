@@ -3,7 +3,7 @@ import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../../..
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
-import { collectKindEntries } from '../../../kind-discriminant.ts';
+import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
 import { emitPortable } from '../index.ts';
 

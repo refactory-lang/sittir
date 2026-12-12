@@ -1,5 +1,6 @@
-import type { NodeMap } from '../../compiler/types.ts';
+import type { NodeMap } from '../types.ts';
 import type { RenderRule } from '../../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity } from '../../types/rule.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import {
 	storageNodeOf,
@@ -22,7 +23,7 @@ import {
 	type OwnedSlotsCtx,
 	type SlotCardinality,
 	type AssembledNonterminal
-} from '../../compiler/model/node-map.ts';
+} from './node-map.ts';
 
 export interface WrapperChain {
 	readonly holder: string;
@@ -69,7 +70,7 @@ function visit(rule: RenderRule, certain: boolean, walk: Walk): void {
 		walk.slotSeen = true;
 		return;
 	}
-	const here = certain && rule.multiplicity !== 'optional' && rule.multiplicity !== 'array';
+	const here = certain && guaranteesOne(rule.multiplicity);
 	const members = (rule as { readonly members?: readonly RenderRule[] }).members;
 	const content = (rule as { readonly content?: RenderRule }).content;
 	switch (rule.type) {
@@ -138,7 +139,7 @@ function wrapperSlotOf(nodeMap: NodeMap, kind: string): AssembledNonterminal | u
 	if (slot === undefined || !holdsOnlyNodes(slot)) return undefined;
 	if (nodeStorage instanceof AssembledList) return slot;
 	const walk: Walk = { nodeMap, owned: nodeMap.slotByRuleId.get(kind), slot, slots: nodeStorage.slots, forms: nodeStorage instanceof AssembledPolymorph, slotSeen: false, failed: false };
-	visit(nodeStorage.renderRule, true, walk);
+	visit(nodeMap.normalizedRules[nodeStorage.kind]!, true, walk);
 	return walk.slotSeen && !walk.failed ? slot : undefined;
 }
 
@@ -148,7 +149,7 @@ function holdsOnlyLeaf(nodeMap: NodeMap, slot: AssembledNonterminal): boolean {
 }
 
 function holdsList(slot: AssembledNonterminal): boolean {
-	return slot.values.some((value) => value.multiplicity === 'array' || value.multiplicity === 'nonEmptyArray');
+	return slot.values.some((value) => isRepeatedMultiplicity(value.multiplicity));
 }
 
 function canBeEmpty(slot: AssembledNonterminal): boolean {

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { numberShape, numberSignature } from '../interior.ts';
+import { numberSignature } from '../interior.ts';
+import { numberShape } from '../../compiler/model/interior.ts';
 
 const anchored = (source: string): RegExp => new RegExp(`^(?:${source})$`, 'u');
 

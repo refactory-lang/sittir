@@ -2,11 +2,11 @@ import type { NodeMap } from '../compiler/types.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { isBuilderTextLeaf, isDelimiterToken, isPatternLeaf, storageNodeOf, type AssembledAlias, type AssembledKeyword, type AssembledNode, type AssembledPattern, type AssembledPunctuation } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex } from '../compiler/model/leaf-pattern.ts';
-import { classifyFactoryEmission, isAffixedLeaf, referencedKinds } from './shared.ts';
-import { interiorOf, type NodeInterior } from './interior.ts';
+import { isAffixedLeaf, referencedKinds } from './shared.ts';
+import { classifyFactoryEmission } from '../compiler/model/shared.ts';
+import { interiorOf, type NodeInterior } from '../compiler/model/interior.ts';
 import { leafReDeclaration } from './factories.ts';
-import type { KindEnumEntry } from './kind-discriminant.ts';
-import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
+import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 
 type LeafGuard = NonNullable<ReturnType<typeof leafReDeclaration>>;
 
@@ -45,7 +45,7 @@ function builtFromTextOf(kind: string, node: AssembledNode, ctx: BuiltFromTextCt
 }
 
 function classifiedLeaves(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): (BuiltFromText | TextlessLeaf)[] {
-	const ctx = { nodeMap, kindEntries, referenced: referencedKinds(nodeMap), layout: layoutTokenKindsOf(nodeMap) };
+	const ctx = { nodeMap, kindEntries, referenced: referencedKinds(nodeMap), layout: nodeMap.layout };
 	return [...nodeMap.nodes].flatMap(([kind, node]) => builtFromTextOf(kind, node, ctx) ?? []);
 }
 

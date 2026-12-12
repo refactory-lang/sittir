@@ -2,28 +2,24 @@
     "backend": "native",
     "baselineCounterChange": {
         "grammars": {
-            "typescript": {
-                "from": {
-                    "cases": {
-                        "_formal_parameters_get_accessor_signature": {
-                            "from": 1,
-                            "to": 0
-                        }
-                    },
+            "rust": {
+                "roundtrip": {
                     "from": {
-                        "pass": 197,
-                        "total": 197
+                        "pass": 149,
+                        "astMatchPass": 149,
+                        "total": 149
                     },
                     "to": {
-                        "pass": 195,
-                        "total": 195
+                        "pass": 149,
+                        "astMatchPass": 149,
+                        "total": 150
                     }
                 }
             }
         },
-        "reason": "Typescript's from row goes from 197/197 to 195/195. One case goes with _formal_parameters_get_accessor_signature: typescript's getter carries `()` as a fixed token, so this copy of formal_parameters has a kind id that implies its text, and such a copy gets no generated name and so no from function, as ruled on 2026-12-08. The kind stays in every parse but never appeared in the baseline's kinds, so its case can't leave by departure. The other goes with the fold of nested_identifier and nested_type_identifier into qualified_identifier: the two kinds depart, and their two cases become qualified_identifier's one. for_header_lhs departing and default_case_label arriving net to zero."
+        "reason": "Rust's roundtrip row goes from 149/149 to 149/150. Rust's grammar takes a function's qualifiers in rustc's order, so the upstream corpus entry \"Impls with default functions\", which writes `const default fn` (an order rustc refuses), parses with an ERROR at `default` and fails its round trip. Its copy in rustc's order, \"Impls with default functions, qualifiers in rustc's order\", passes; the user granted the declaration on 2026-12-10. Every other rust row that moves loses only function_modifiers' cases, the kind leaving the grammar."
     },
-    "commit": "d9785a3",
+    "commit": "f423177",
     "grammars": {
         "python": {
             "kinds": [
@@ -1400,7 +1396,6 @@
                 "foreign_mod_item_body",
                 "foreign_mod_item_semi",
                 "function_item",
-                "function_modifiers",
                 "function_signature_item",
                 "function_type_fn_form",
                 "function_type_trait_form",
@@ -1629,7 +1624,6 @@
                     "for_lifetimes": 1,
                     "foreign_mod_item_body": 3,
                     "function_item": 58,
-                    "function_modifiers": 9,
                     "function_signature_item": 1,
                     "function_type_fn_form": 5,
                     "function_type_trait_form": 5,
@@ -1777,12 +1771,12 @@
                 "failingByKind": {},
                 "formatDeferredByKind": {},
                 "leftOutByKind": {},
-                "pass": 3400,
-                "total": 3400
+                "pass": 3391,
+                "total": 3391
             },
             "validators": {
                 "builtRenderParse": {
-                    "astMatchPass": 2986,
+                    "astMatchPass": 2976,
                     "casesByKind": {
                         "_let_chain": 6,
                         "abstract_type": 14,
@@ -1858,7 +1852,6 @@
                         "for_lifetimes": 2,
                         "foreign_mod_item_body": 2,
                         "function_item": 64,
-                        "function_modifiers": 10,
                         "function_signature_item": 2,
                         "function_type_fn_form": 4,
                         "function_type_trait_form": 10,
@@ -2005,8 +1998,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 2986,
-                    "total": 2986
+                    "pass": 2976,
+                    "total": 2976
                 },
                 "coverage": {
                     "casesByKind": {
@@ -2082,7 +2075,6 @@
                         "foreign_mod_item_body": 1,
                         "foreign_mod_item_semi": 1,
                         "function_item": 1,
-                        "function_modifiers": 1,
                         "function_signature_item": 1,
                         "function_type_fn_form": 1,
                         "function_type_trait_form": 1,
@@ -2228,11 +2220,11 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 215,
-                    "total": 215
+                    "pass": 214,
+                    "total": 214
                 },
                 "factoryStorage": {
-                    "astMatchPass": 1595,
+                    "astMatchPass": 1590,
                     "casesByKind": {
                         "_let_chain": 3,
                         "abstract_type": 7,
@@ -2308,7 +2300,6 @@
                         "for_lifetimes": 1,
                         "foreign_mod_item_body": 1,
                         "function_item": 32,
-                        "function_modifiers": 5,
                         "function_signature_item": 1,
                         "function_type_fn_form": 2,
                         "function_type_trait_form": 5,
@@ -2455,8 +2446,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 1595,
-                    "total": 1595
+                    "pass": 1590,
+                    "total": 1590
                 },
                 "from": {
                     "casesByKind": {
@@ -2542,7 +2533,6 @@
                         "for_lifetimes": 1,
                         "foreign_mod_item_body": 1,
                         "function_item": 1,
-                        "function_modifiers": 1,
                         "function_signature_item": 1,
                         "function_type_fn_form": 1,
                         "function_type_trait_form": 1,
@@ -2712,15 +2702,15 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 249,
-                    "total": 249
+                    "pass": 248,
+                    "total": 248
                 },
                 "roundtrip": {
                     "astMatchPass": 149,
                     "failingKinds": [],
                     "formatDeferredKinds": [],
                     "pass": 149,
-                    "total": 149
+                    "total": 150
                 }
             }
         },
@@ -4159,8 +4149,8 @@
         }
     },
     "totals": {
-        "fail": 3,
-        "pass": 25430,
-        "total": 25433
+        "fail": 4,
+        "pass": 25404,
+        "total": 25408
     }
 }

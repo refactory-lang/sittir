@@ -7,7 +7,7 @@ import type { SeqRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { scalarLeafKinds } from '../shared.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { emitTypes } from '../types.ts';
 
 /**

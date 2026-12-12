@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { bodyToLegacyRule } from '../validate/render-bodies.ts';
-import type { RenderBody } from '../codegen-surface.ts';
+import type { Body } from '@sittir/model/render-body';
 import { INDENT_TEXT, DEDENT_TEXT } from '../../../codegen/src/dsl/primitives/spacing.ts';
 
 describe('bodyToLegacyRule', () => {
 	it('spells a slot as its placeholder and keeps text verbatim', () => {
-		const body: RenderBody = [
+		const body: Body = [
 			{ kind: 'text', text: 'fn ' },
 			{ kind: 'slot', name: 'name' },
 			{ kind: 'seam', field: 'lparen_before' },
@@ -18,7 +18,7 @@ describe('bodyToLegacyRule', () => {
 	});
 
 	it('turns a gate into a clause placeholder with the arm as the clause body', () => {
-		const body: RenderBody = [
+		const body: Body = [
 			{ kind: 'slot', name: 'name' },
 			{
 				kind: 'if',
@@ -30,7 +30,7 @@ describe('bodyToLegacyRule', () => {
 	});
 
 	it('inlines a fallback and contributes the depth arms\' and a token seam\'s own text', () => {
-		const body: RenderBody = [
+		const body: Body = [
 			{ kind: 'indent' },
 			{ kind: 'slot', name: 'block' },
 			{ kind: 'dedent' },

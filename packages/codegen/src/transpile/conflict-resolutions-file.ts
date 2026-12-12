@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { CONFLICT_RESOLUTIONS_FILE, EMPTY_CONFLICT_RESOLUTIONS, type ConflictResolutionsFile, type ResolutionSection } from '../dsl/conflict-resolutions.ts';
+import { CONFLICT_RESOLUTIONS_FILE, EMPTY_CONFLICT_RESOLUTIONS } from '../dsl/conflict-resolutions.ts';
+import { type ConflictResolutionsFile, type ResolutionSection } from '@sittir/model/conflict-resolutions';
 import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
 import { printRecordLines } from '../util/record-lines.ts';
 import { compareOrdinal } from '../util/ordinal.ts';

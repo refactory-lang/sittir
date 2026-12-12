@@ -6,8 +6,8 @@
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { LAYOUT_SUPERTYPE } from '../../dsl/primitives/spacing.ts';
 import { TIGHT_MEMBER } from '../../dsl/whitespace.ts';
-import type { SupertypeRule } from '../../types/rule.ts';
-import { deriveSurface } from '../../emitters/surface/surface.ts';
+import type { RenderRule, SupertypeRule } from '../../types/rule.ts';
+import { deriveSurface } from '../../compiler/model/surface.ts';
 import {
 	AssembledBranch,
 	AssembledEnum,
@@ -16,19 +16,19 @@ import {
 	AssembledPunctuation,
 	AssembledSupertype,
 	isFixedTextLeaf,
-	storageNodeOf
+	storageNodeOf,
+	unwrittenPassFacts
 } from '../../compiler/model/node-map.ts';
-import type { AssembledNode, NodeOrTerminal } from '../../compiler/model/node-map.ts';
+import { stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import type { KindParserMetadata, NodeMap } from '../../compiler/types.ts';
 import { ERROR_KIND_ROW, collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { isParserHiddenName } from '../../dsl/rule-patterns.ts';
-import { ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { queryRoutesOf } from '../../emitters/client-utils.ts';
 import { admittedLineEndings } from '../../compiler/model/line-endings.ts';
-import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
 export const FIXTURE_LINE_ENDINGS = admittedLineEndings({ name: 'fixture', rules: {} }, null);
 
@@ -36,20 +36,23 @@ export function withParseName(fieldName: string, values: readonly NodeOrTerminal
 	return values.map((value) => ({ ...value, parseName: fieldName }));
 }
 
+const EMPTY_TEMPLATE: RenderRule = { type: SEQ, members: [] };
+
 export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
-	const nodeMap: NodeMap = {
+	const nodeMap: NodeMap = unwrittenPassFacts({
 		name: 'rust',
 		fileTypes: [],
 		nodes,
 		nodeByRuleId: new Map(),
 		nodeByKindId: new Map(),
+		normalizedRules: Object.fromEntries([...nodes.keys()].map((kind) => [kind, EMPTY_TEMPLATE])),
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
 		externals: [],
 		word: undefined,
 		lineEndings: FIXTURE_LINE_ENDINGS,
-		metadata: opaqueFacts({})
-	};
+	});
+	stampConfigFacts(nodes.values());
 	return nodeMap;
 }
 
@@ -284,5 +287,5 @@ export function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): 
 		'_expression',
 		new AssembledSupertype('_expression', expressionRule, [{ name: 'identifier' }, { name: 'call_expression' }], { kindEntries })
 	);
-	return makeNodeMapWith(nodes);
+	return Object.assign(makeNodeMapWith(nodes), { normalizedRules: { call_expression: callRuleRender } });
 }

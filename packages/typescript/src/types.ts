@@ -14717,6 +14717,7 @@ export namespace AbstractMethodSignatureSetter {
 export namespace PublicFieldDefinitionPlain {
 	export interface Hints {
 		readonly __optionsHint__?: {
+			readonly abstractKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly accessibilityModifier?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly after?: LayoutKindId;
 			readonly ambient?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
@@ -14729,7 +14730,10 @@ export namespace PublicFieldDefinitionPlain {
 				readonly start?: LayoutKindId;
 			};
 			readonly eq?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly overrideKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly qmark?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly readonlyKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly staticKeyword?: { readonly after?: LayoutKindId };
 		};
 	}
 }

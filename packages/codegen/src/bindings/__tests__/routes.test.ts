@@ -703,6 +703,40 @@ describe("keptKinds over a flag capture", () => {
 	});
 });
 
+describe("a flag claim on a presence slot's own path", () => {
+	const FLAG_MODEL = new Map(
+		[
+			node('fn_q', [slot('async', [], { required: false, storage: 'boolean', terminals: ['async'] }), slot('name', ['identifier'])]),
+			node('fn_r', [slot('defaultness', [], { required: false, storage: 'boolean', terminals: ['default'] }), slot('name', ['identifier'])]),
+			node('fn_s', [slot('qualifiers', ['identifier'], { required: false, terminals: ['async'] }), slot('name', ['identifier'])]),
+			node('identifier')
+		].map((n) => [n.kind, n])
+	);
+	const FLAG_VOCABULARY = vocabulary({ 'declaration.function': { async: true, default: true } });
+	const flagged = async (bindings: string): Promise<GrammarInput> => ({
+		grammar: 'g',
+		bindings: resolveFlags(await readBindings(bindings), FLAG_VOCABULARY, FLAG_MODEL),
+		model: FLAG_MODEL,
+		textTokens: new Set(),
+		layoutSlots: [],
+		vocabulary: EMPTY_VOCABULARY
+	});
+	const routed = async (kind: string, claim: string): Promise<readonly string[]> =>
+		(resolveRoutes(await flagged(`(${kind}) @declaration.function\n(${kind} ${claim})`)).slots.get(kind) ?? []).map((route) => `${route.route} ${route.name}`);
+
+	it("routes the flag once, by the claim, in its slot's place, where the slot bears the flag's name", async () => {
+		expect(await routed('fn_q', '"async" @async')).toEqual(['presence async', 'slot name']);
+	});
+
+	it("routes the flag once, by the claim, in its slot's place, whatever the slot is named", async () => {
+		expect(await routed('fn_r', '"default" @default')).toEqual(['presence default', 'slot name']);
+	});
+
+	it('keeps the route of a slot on the same path that holds other content', async () => {
+		expect(await routed('fn_s', '"async" @async')).toEqual(['slot qualifiers', 'slot name', 'presence async']);
+	});
+});
+
 describe("keptKinds over a supertype the slot holds", () => {
 	const SUPER_MODEL = new Map(
 		[

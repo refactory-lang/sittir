@@ -7,9 +7,10 @@ import { PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS } from '../../../grammars.ts';
 import { capturedKinds, concreteKinds, exceptOf, guaranteedBy, modelNode, portableClaims, readsList, spelledMemberText, type ContainerUnwrap, type GrammarInput, type GrammarRoutes, type Guaranteed, type SlotRoute, type ReadEntry, type SlotStep } from '../../../bindings/routes.ts';
 import type { PortableBuildTable, PortableCondition } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
-import { wrapperChainFor } from '../../surface/wrapper-chain.ts';
+import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { storageKeyOf, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
-import { hasCatalogEntry, kindDiscriminantExpr, kindIdMemberName, type KindEnumEntry } from '../../kind-discriminant.ts';
+import { kindDiscriminantExpr } from '../../kind-discriminant.ts';
+import { hasCatalogEntry, kindIdMemberName, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { exactReadsOf, exactSlotsOf, refinedBy, type ExactReads, type ExactSet, type ExactSlots, type ValueRead } from './exact.ts';
 import { emitGrammarMap, grammarMapName, mapNeverOf, unmappedKindsBlock, unmappedName, type MapDecided, type MapTails, type UnformedTest } from './grammar-map.ts';
 
@@ -297,7 +298,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		readonly present: readonly PresentStep[];
 		readonly pinned: readonly string[] | undefined;
 	}
-	const chainOf = (kind: string, path: readonly SlotStep[], sure: Guaranteed, single: boolean): Chain | string | null => {
+	const chainOf = (kind: string, path: readonly SlotStep[], sure: Guaranteed): Chain | string | null => {
 		let expr = 'this[low]';
 		let optional = false;
 		let last: ModelSlot | undefined;
@@ -339,7 +340,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			pinned = tested !== undefined && tested.length > 0 ? tested : required || tested !== undefined ? held : undefined;
 			const final = i === path.length - 1;
 			const anchor = step.anchor;
-			const one = anchor !== undefined || (final && single);
+			const one = anchor !== undefined;
 			if (slot.multiple && (!final || one)) {
 				if (!one) return `steps into one of ${step.owner}'s ${step.slot} with no anchor`;
 				expr = anchor === 'last' ? `${expr}${optional ? '?.' : '.'}at(-1)` : `${expr}${optional ? '?.' : ''}[0]`;
@@ -369,7 +370,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		const spelled = spelledMemberText(model, route);
 		if (spelled !== undefined) return route.list === true ? { body: `listed(${q(spelled)})`, list: true, optional: false, present: [] } : { body: q(spelled), list: false, optional: false, present: [] };
 		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a flag' : `no path for its ${route.route} route` };
-		const chain = chainOf(kind, route.path, sure, route.list === false);
+		const chain = chainOf(kind, route.path, sure);
 		if (chain === null) return null;
 		if (typeof chain === 'string') return { reason: chain };
 		const { present } = chain;

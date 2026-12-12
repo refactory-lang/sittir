@@ -4,6 +4,12 @@
 		"module": "nodenext",
 		"moduleResolution": "nodenext",
 		"paths": {
+			"@sittir/model/arms": ["./packages/model/src/arms.ts"],
+			"@sittir/model/blank-arm": ["./packages/model/src/blank-arm.ts"],
+			"@sittir/model/conflict-resolutions": ["./packages/model/src/conflict-resolutions.ts"],
+			"@sittir/model/delimiter": ["./packages/model/src/delimiter.ts"],
+			"@sittir/model/error-kind": ["./packages/model/src/error-kind.ts"],
+			"@sittir/model/render-body": ["./packages/model/src/render-body.ts"],
 			"@sittir/types": ["./packages/types/src/index.ts"],
 			"@sittir/types/vocabulary": ["./packages/types/src/vocabulary/index.ts"],
 			"@sittir/common": ["./packages/common/src/index.ts"],
@@ -13,6 +19,7 @@
 			"@sittir/common/blank-arm": ["./packages/common/src/blank-arm.ts"],
 			"@sittir/common/delimiter": ["./packages/common/src/delimiter.ts"],
 			"@sittir/common/error-kind": ["./packages/common/src/error-kind.ts"],
+			"@sittir/common/multiplicity": ["./packages/common/src/multiplicity.ts"],
 			"@sittir/common/language": ["./packages/common/src/language.ts"],
 			"@sittir/common/native-binding": ["./packages/common/src/native-binding.ts"],
 			"@sittir/common/portable": ["./packages/common/src/portable/index.ts"],
@@ -53,6 +60,7 @@
 	"files": [],
 	"references": [
 		{ "path": "./packages/types/tsconfig.build.json" },
+		{ "path": "./packages/model/tsconfig.build.json" },
 		{ "path": "./packages/common/tsconfig.build.json" },
 		{ "path": "./packages/codegen/tsconfig.build.json" },
 		{ "path": "./packages/rust/tsconfig.build.json" },

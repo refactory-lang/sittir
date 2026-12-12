@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { AssembledBranch, AssembledKeyword, AssembledPattern } from '../../../codegen/src/compiler/model/node-map.ts';
+import { AssembledBranch, AssembledKeyword, AssembledPattern, stampConfigFacts } from '../../../codegen/src/compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../../../codegen/src/dsl/symbol-table.ts';
 import type { RenderRule, SimplifiedRule } from '../../../codegen/src/types/rule.ts';
 import type { NodeMap } from '../../../codegen/src/compiler/types.ts';
@@ -17,7 +17,6 @@ import { concat, gate, slot, text } from '../../../codegen/src/emitters/render-b
 import { fixturesOutputPath } from '../validate/parity-fixtures.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
 import { nativeCrateRelDir, stableGrammars } from '../../../codegen/src/grammars.ts';
-import { opaqueFacts } from '../../../codegen/src/compiler/opaque-facts.ts';
 
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url)).replace(/\/$/, '');
 
@@ -38,14 +37,15 @@ function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })],
 		['kw_fn', new AssembledKeyword('kw_fn', { type: STRING, value: 'fn' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { function_item: nameRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -59,14 +59,15 @@ function makeRequiredChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		['required_child_parent', new AssembledBranch('required_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { required_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -85,14 +86,15 @@ function makeOptionalChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		['optional_child_parent', new AssembledBranch('optional_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { optional_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -111,14 +113,15 @@ function makeRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		['repeated_child_parent', new AssembledBranch('repeated_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -140,14 +143,15 @@ function makeOptionalRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKind
 		],
 		['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { optional_repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 
@@ -158,14 +162,15 @@ function makeTokenOnlyChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[]
 		['token_child_parent', new AssembledBranch('token_child_parent', parentSimplifiedRule, parentRenderRule, { kindEntries })],
 		['kw_j', new AssembledKeyword('kw_j', { type: STRING, value: 'jjjj' }, { kindEntries })]
 	]);
+	stampConfigFacts(nodes.values());
 	return {
 		grammar: 'rust',
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { token_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined,
-		metadata: opaqueFacts({})
+		word: undefined
 	} as unknown as NodeMap;
 }
 

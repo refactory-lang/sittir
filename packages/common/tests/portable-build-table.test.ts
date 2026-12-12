@@ -8,6 +8,7 @@ import { Delimiter } from '../src/utils.ts';
 import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
+import java from '@sittir/java';
 
 const languages = { rust, python, typescript } as const;
 
@@ -98,9 +99,17 @@ describe('the portable build table', () => {
 		for (const arm of arms) expect(arm.holders?.length ?? 0).toBeGreaterThan(0);
 	});
 
-	it('sets a presence flag by its token, through the intermediate kind that holds it', () => {
+	it('sets a presence flag by its token once, though the slot holding it also bears the flag name', () => {
 		expect(armsOf('rust', 'declaration.function')[0]!.flags.async).toEqual({
-			presets: [{ steps: [{ key: 'functionModifiers', builder: 'functionModifiers', optional: true }, { key: 'modifiers' }], kind: rust.kinds.AsyncKeyword }]
+			presets: [{ steps: [{ key: 'async', optional: true }], kind: rust.kinds.AsyncKeyword, presence: true }]
+		});
+	});
+
+	it('sets a flag by its token through the intermediate kind that holds it', async () => {
+		const table = await (await java.load()).portableBuild!();
+		const method = table.paths['declaration.member.method']!.arms.find((arm) => arm.kind === java.kinds.MethodDeclaration)!;
+		expect(method.flags.static).toEqual({
+			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements' }], kind: java.kinds.StaticKeyword }]
 		});
 	});
 

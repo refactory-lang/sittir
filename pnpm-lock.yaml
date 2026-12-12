@@ -116,6 +116,9 @@ importers:
       '@sittir/common':
         specifier: workspace:*
         version: link:../common
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@sittir/types':
         specifier: workspace:*
         version: link:../types
@@ -162,6 +165,9 @@ importers:
 
   packages/common:
     dependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@sittir/types':
         specifier: workspace:*
         version: link:../types
@@ -217,6 +223,12 @@ importers:
       tree-sitter-java:
         specifier: ^0.23.5
         version: 0.23.5
+
+  packages/model:
+    dependencies:
+      '@sittir/types':
+        specifier: workspace:*
+        version: link:../types
 
   packages/python:
     dependencies:
@@ -302,6 +314,9 @@ importers:
       '@sittir/java':
         specifier: workspace:*
         version: link:../java
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@sittir/python':
         specifier: workspace:*
         version: link:../python

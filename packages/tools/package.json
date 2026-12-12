@@ -34,6 +34,7 @@
 		"@sittir/csharp": "workspace:*",
 		"@sittir/go": "workspace:*",
 		"@sittir/java": "workspace:*",
+		"@sittir/model": "workspace:*",
 		"@sittir/python": "workspace:*",
 		"@sittir/regex": "workspace:*",
 		"@sittir/rust": "workspace:*",

@@ -148,9 +148,13 @@ export function mergeBranchesForChoice(rule: ChoiceRule): RenderRule {
 	return { type: SEQ, members: mergedMembers };
 }
 
-export function assertUniversalShape(node: AssembledNode): void {
-	if (!('simplifiedRule' in node) || node.transparent) return;
-	const body = node.simplifiedRule;
+export interface UniversalShapeCtx {
+	readonly simplifiedRules: Readonly<Record<string, SimplifiedRule>>;
+}
+
+export function assertUniversalShape(node: AssembledNode, ctx: UniversalShapeCtx): void {
+	if (node.modelType === 'alias' || node.transparent) return;
+	const body = ctx.simplifiedRules[node.kind];
 	if (!body) return;
 	if (body.type !== SEQ) {
 		if (!isLeaf(body)) {

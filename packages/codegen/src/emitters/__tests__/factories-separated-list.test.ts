@@ -1,3 +1,4 @@
+import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 /**
  * factories.ts — 'separatedList' construct/factory emission (separator-as-slot
  * Task 6).
@@ -29,7 +30,7 @@ import {
 } from '../../compiler/model/node-map.ts';
 import type { RenderRule, SimplifiedRule } from '../../types/rule.ts';
 import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 // A bare SYMBOL rule is structurally identical across compiler phases, but
 // `simplifiedRule`/`renderRule` are nominally branded (SimplifiedRule/RenderRule
@@ -243,6 +244,8 @@ describe('factories emitter — separatedList', () => {
 				slots: [forwardingSlot]
 			})
 		);
+		nodeMap.normalizedRules['wrapper'] = MEMBER_ELEMENT_RENDER_RULE;
+		stampConfigFacts(nodeMap.nodes.values());
 		const emitted = emitFactories({ grammar: 'test', nodeMap, generatedIdTables });
 
 		const wrapperOverloads = [...emitted.matchAll(/^export function buildWrapper(<[^\n]*>)?\(([^\n]*)\): ReturnType<typeof _buildWrapper>;$/gm)].map(

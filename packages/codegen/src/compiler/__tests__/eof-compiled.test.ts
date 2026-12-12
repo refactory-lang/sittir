@@ -21,7 +21,7 @@ describe('eof() through the compiler', () => {
 		const without = await compiled("source: ($) => optional($.r), r: ($) => seq($.x), x: () => 'a'");
 		expect([...withEof.nodes.keys()]).toEqual([...without.nodes.keys()]);
 		expect(withEof.nodes.get('r')?.constructor).toBe(without.nodes.get('r')?.constructor);
-		const members = (map: NodeMap) => ((map.nodes.get('r') as unknown as { simplifiedRule: { members?: unknown[] } }).simplifiedRule.members ?? []).length;
+		const members = (map: NodeMap) => ((map.normalizedRules['r'] as { members?: unknown[] }).members ?? []).length;
 		expect(members(withEof)).toBe(members(without));
 	}, 60_000);
 

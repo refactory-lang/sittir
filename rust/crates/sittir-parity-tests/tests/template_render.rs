@@ -223,7 +223,7 @@ fn corpus<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells>(name: &str,
 
 #[test]
 fn every_rust_source_renders_alike_from_its_templates() {
-    corpus("rust", &Renders { grammar: sittir_rust::RustGrammar, options: sittir_rust::render::options::defaults, native: sittir_rust::render::render_node_parts }, Pins { panicking: 0, unread: 3 });
+    corpus("rust", &Renders { grammar: sittir_rust::RustGrammar, options: sittir_rust::render::options::defaults, native: sittir_rust::render::render_node_parts }, Pins { panicking: 0, unread: 2 });
 }
 
 #[test]

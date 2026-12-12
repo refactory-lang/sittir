@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { REPO_ROOT } from '../grammars.ts';
+import { MODEL_PACKAGE } from './pinned-types.ts';
 
 export const BOOTSTRAP_PACKAGES = ['scm', 'typescript'] as const;
 
@@ -54,6 +55,7 @@ export function bootstrapSteps(sha: string, dir: string, root: string = REPO_ROO
 		{ command: 'git', args: ['-c', 'core.hooksPath=/dev/null', 'worktree', 'add', '--detach', dir, sha], cwd: root },
 		pnpm('install', '--frozen-lockfile', '--prefer-offline'),
 		pnpm('-C', 'packages/types', 'run', 'build'),
+		...(existsSync(join(dir, 'packages', 'model', 'package.json')) ? [pnpm('-C', 'packages/model', 'run', 'build')] : []),
 		pnpm('-C', 'packages/common', 'run', 'build'),
 		...BOOTSTRAP_PACKAGES.map((p) => pnpm('-C', `packages/${p}`, 'run', 'build')),
 		...BOOTSTRAP_PACKAGES.map((p) => pnpm('-C', `rust/crates/sittir-${p}`, 'run', 'build'))
@@ -71,7 +73,7 @@ export function pinnedTypePaths(dir: string): Record<string, string[]> {
 		const manifestPath = join(packages, folder, 'package.json');
 		if (!existsSync(manifestPath)) return [];
 		const { name, exports = {} } = JSON.parse(readFileSync(manifestPath, 'utf8')) as PackageManifest;
-		if (name === undefined || !name.startsWith('@sittir/')) return [];
+		if (name === undefined || !name.startsWith('@sittir/') || name === MODEL_PACKAGE) return [];
 		return Object.entries(exports).flatMap(([subpath, target]): [string, string[]][] => {
 			const types = typeof target === 'string' ? undefined : target.types;
 			const declaration = types === undefined ? undefined : join(packages, folder, types);
@@ -90,14 +92,14 @@ export function writePinnedTypes(root: string, dir: string): string {
 	return path;
 }
 
-export function bootstrap(root: string = REPO_ROOT): string {
+const execute = ({ command, args, cwd }: BootstrapStep): void => void execFileSync(command, args, { cwd, stdio: 'inherit' });
+
+export function bootstrap(root: string = REPO_ROOT, run: (step: BootstrapStep) => void = execute): string {
 	const sha = readPin(root);
 	const dir = bootstrapDir(root);
 	if (!isBootstrapped(dir)) {
-		const steps = bootstrapSteps(sha, dir, root);
-		for (const step of existsSync(dir) ? steps.slice(1) : steps) {
-			execFileSync(step.command, step.args, { cwd: step.cwd, stdio: 'inherit' });
-		}
+		if (!existsSync(dir)) run(bootstrapSteps(sha, dir, root)[0]!);
+		bootstrapSteps(sha, dir, root).slice(1).forEach(run);
 		markBootstrapped(dir, sha);
 	}
 	writePinnedTypes(root, dir);

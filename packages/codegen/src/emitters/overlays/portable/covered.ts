@@ -5,7 +5,7 @@ import type { ReadEntry } from '../../../bindings/routes.ts';
 import { emitShapeFailures, type EmitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, isUnresolvedRef, type NodeRef } from '../../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
-import { findKindEntry } from '../../kind-discriminant.ts';
+import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { numberedSlotsOf, type StructSlot } from '../../render-module.ts';
 import type { PortableTypedInput } from './typed.ts';

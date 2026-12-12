@@ -22,7 +22,6 @@ const remade = {
 	sided: '{\n    y() /* c */;\n    x();\n}',
 	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, $text: '/* kept */' }] } },
 	parsed: true,
-	snapshots: true,
 	namedRender: 'f /* kept */()',
 	typeName: { $type: TSKindId.Identifier, $text: 'Foo' },
 	typedRender: 'Foo()'

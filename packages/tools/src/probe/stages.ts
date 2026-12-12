@@ -109,7 +109,7 @@ export async function run(opts: ProbeStagesOptions): Promise<number> {
 		}
 		try {
 			const { runTemplateEmitter } = await load('templates');
-			const { collectKindEntries } = await load('kindDiscriminant');
+			const { collectKindEntries } = await load('modelKindDiscriminant');
 			const { NO_JOINS } = await load('joinSeams');
 			const tpl = runTemplateEmitter({ grammar, nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables), joins: NO_JOINS });
 			const body = tpl.bodies.get(kind);

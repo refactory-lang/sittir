@@ -4,7 +4,8 @@ import { join, resolve } from 'node:path';
 import { evaluate } from '../../dsl/evaluate.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import type { ProjectedGrammar } from '../../dsl/verbs/effects.ts';
-import { EMPTY_CONFLICT_RESOLUTIONS, type ConflictResolutionsFile } from '../../dsl/conflict-resolutions.ts';
+import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
+import { type ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
 import { BINDINGS_MODULE, GRAMMAR_ENTRY, layerPath, type GrammarLayer } from '../../grammars.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 

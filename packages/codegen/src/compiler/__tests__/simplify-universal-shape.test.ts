@@ -88,7 +88,7 @@ describe('assertUniversalShape', () => {
 			]
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('function_decl', body, body, { kindEntries }));
-		expect(() => assertUniversalShape(node)).not.toThrow();
+		expect(() => assertUniversalShape(node, { simplifiedRules: { [node.kind]: body } })).not.toThrow();
 	});
 
 	it('passes for well-shaped link-minted AssembledBranch (seq of leaves)', () => {
@@ -100,7 +100,7 @@ describe('assertUniversalShape', () => {
 			]
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('_modifiers', { ...body, annotations: { hoisted: true } }, { ...body, annotations: { hoisted: true } }, { kindEntries }));
-		expect(() => assertUniversalShape(node)).not.toThrow();
+		expect(() => assertUniversalShape(node, { simplifiedRules: { [node.kind]: body } })).not.toThrow();
 	});
 
 	it('passes for single-leaf body (non-seq)', () => {
@@ -108,7 +108,7 @@ describe('assertUniversalShape', () => {
 		// been flattened by canonicalizeSeqOfLeaves from seq([X]) -> X.
 		const body: RenderRule = { type: SYMBOL, name: 'X' };
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('_passthrough', { ...body, annotations: { hoisted: true } }, { ...body, annotations: { hoisted: true } }, { kindEntries }));
-		expect(() => assertUniversalShape(node)).not.toThrow();
+		expect(() => assertUniversalShape(node, { simplifiedRules: { [node.kind]: body } })).not.toThrow();
 	});
 
 	it('throws with offending sub-rule type in error message', () => {
@@ -125,7 +125,7 @@ describe('assertUniversalShape', () => {
 			]
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('_choice_wrap', { ...body, annotations: { hoisted: true } }, { ...body, annotations: { hoisted: true } }, { kindEntries }));
-		expect(() => assertUniversalShape(node)).toThrow(/CHOICE/);
+		expect(() => assertUniversalShape(node, { simplifiedRules: { [node.kind]: body } })).toThrow(/CHOICE/);
 	});
 
 	it('throws for non-seq, non-leaf body (e.g. bare choice)', () => {
@@ -137,7 +137,7 @@ describe('assertUniversalShape', () => {
 			]
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('_choice_kind', { ...body, annotations: { hoisted: true } }, { ...body, annotations: { hoisted: true } }, { kindEntries }));
-		expect(() => assertUniversalShape(node)).toThrow(/Universal-shape violation/);
+		expect(() => assertUniversalShape(node, { simplifiedRules: { [node.kind]: body } })).toThrow(/Universal-shape violation/);
 	});
 
 	it('no-ops for non-branch / non-group nodes (e.g. pattern leaves)', () => {
@@ -145,6 +145,6 @@ describe('assertUniversalShape', () => {
 			type: PATTERN,
 			value: '[a-z]+'
 		}, { kindEntries }));
-		expect(() => assertUniversalShape(leaf)).not.toThrow();
+		expect(() => assertUniversalShape(leaf, { simplifiedRules: {} })).not.toThrow();
 	});
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { boundaryTableOf, type BoundaryInputs, type BoundaryMember, type BoundarySlot } from '../boundary-arms.ts';
-import type { Body } from '../render-body.ts';
+import type { Body } from '@sittir/model/render-body';
 
 const HOLDER = 10;
 const LEAF = 20;

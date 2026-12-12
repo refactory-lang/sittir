@@ -7,7 +7,7 @@ import type { NodeMap } from '../types.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../model/render-rules.ts';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
 import { preference } from '../../dsl/primitives/preference.ts';
-import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../model/kind-discriminant.ts';
 import { stampStaticSpacing } from '../../emitters/templates.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';

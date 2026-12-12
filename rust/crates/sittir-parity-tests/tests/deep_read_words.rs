@@ -119,7 +119,7 @@ const SCM: &str = r#"; a comment
 #[test]
 fn the_rust_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), &probe_input("engine.rs"));
-    assert_eq!(words, ArenaWords { chunks: 3, words: 38394, hash: 16_507_073_566_567_616_046 });
+    assert_eq!(words, ArenaWords { chunks: 3, words: 38432, hash: 15_965_461_876_843_225_445 });
 }
 
 #[test]

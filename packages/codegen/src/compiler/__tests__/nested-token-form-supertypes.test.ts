@@ -20,7 +20,7 @@ describe('a token-form supertype nested under another supertype arm', () => {
 			const compilation = await compileGrammar({ package: grammarPackage(grammar) });
 			const node = compilation.nodeMap.nodes.get(kind);
 			expect(node).toBeInstanceOf(AssembledSupertype);
-			expect(node?.annotations?.hoisted).toBeUndefined();
+			expect(compilation.nodeMap.normalizedRules[kind]?.annotations?.hoisted).toBeUndefined();
 			expect(concreteKindsOf(kind, compilation.nodeMap)).toEqual([...arms]);
 			expect((node as AssembledSupertype).variantSubtypes?.map((ref) => ref.variantOf)).toEqual(arms.map(() => kind));
 		},

@@ -1,4 +1,5 @@
-import { buildNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
+import { buildNodeMap, buildUnsurfacedNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
+import { deriveSurface } from '../surface.ts';
 import { makeAnnotations } from '../../../dsl/annotations.ts';
 import type { NodeMapWithIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
@@ -14,7 +15,7 @@ import {
 	tupleSeatOf,
 	type NodeArm,
 	type SubFactory
-} from '../../../emitters/surface/sub-factories.ts';
+} from '../sub-factories.ts';
 
 function nodeArmOf(entries: readonly SubFactory[], name: string): NodeArm {
 	const entry = entries.find((e) => e.name === name);
@@ -522,7 +523,7 @@ describe('flattenSeatsOf prefixes a group key that collides with the parent', ()
 
 describe('a group key that spells its own seat', () => {
 	const seatSpellingMap = (): NodeMapWithIdTables =>
-		buildNodeMap({
+		buildUnsurfacedNodeMap({
 			root: { type: SEQ, members: [{ type: STRING, value: 'x' }, { type: SYMBOL, name: 'arm' }] },
 			arm: {
 				type: SEQ,
@@ -546,8 +547,10 @@ describe('a group key that spells its own seat', () => {
 		});
 
 	it('is prefixed after its seat in a node map of the layer below the grammar bindings, as for any other slot of the parent', () => {
-		const { nodeMap } = seatSpellingMap();
+		const assembled = seatSpellingMap();
+		const { nodeMap } = assembled;
 		nodeMap.unbound = true;
+		deriveSurface(assembled);
 		const [seat] = flattenSeatsOf(nodeMap.nodes.get('arm')!, nodeMap) as [ReturnType<typeof flattenSeatsOf>[number]];
 		expect(seat.slot.propertyName).toBe('pattern');
 		expect(seat.keys).toEqual([
@@ -557,10 +560,9 @@ describe('a group key that spells its own seat', () => {
 	});
 
 	it('is refused with a diagnostic in a node map that generates a surface', () => {
-		const { nodeMap } = seatSpellingMap();
 		let thrown: unknown;
 		try {
-			flattenSeatsOf(nodeMap.nodes.get('arm')!, nodeMap);
+			deriveSurface(seatSpellingMap());
 		} catch (error) {
 			thrown = error;
 		}

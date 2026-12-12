@@ -16,7 +16,7 @@ export const admittingSlots = async (
 	includeLoose: boolean
 ): Promise<{ strict: string[]; loose: string[] }> => {
 	const { AbstractAssembledCompound, AssembledLexedPattern, isRequired, slotFilledWhenOmitted, storageNodeOf } = await load('modelNodeMap');
-	const { lexedContentSlot } = await load('emittersShared');
+	const { lexedContentSlot } = await load('modelShared');
 	const { refineDefaultOf } = await load('emittersRefine');
 	const nodeMap = await compileNodeMap(grammar);
 	const configPath = resolve(root, `packages/${grammar}/tsconfig.json`);

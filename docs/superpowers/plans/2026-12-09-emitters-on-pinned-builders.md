@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Tasks 2–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Tasks 2–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -29,7 +29,7 @@
 **Emit inputs**
 - Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
 - They never hold the source text of a construct: a type, an expression or a statement.
-- Their modules import nothing from `@sittir/*`. Shared types come in by relative path, as `bindings/portable-emit-input.ts` does today.
+- Their modules import nothing from `@sittir/*` but `@sittir/model`, which the pinned type check reads from the workspace, as it reads codegen's own files (model package spec, "The end state"). Other shared types come in by relative path, as `bindings/portable-emit-input.ts` does today.
 
 **Gaps**
 - A construct the pinned builders can't express, or a Rust layout the pinned renderer can't reproduce, is `emit-pinned-gap`. It halts generation.

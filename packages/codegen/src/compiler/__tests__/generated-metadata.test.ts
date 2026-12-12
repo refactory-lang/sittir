@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Language, Parser, Tree } from 'web-tree-sitter';
-import { ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import { ERROR_KIND_ROW } from '../../dsl/symbol-table.ts';
 import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

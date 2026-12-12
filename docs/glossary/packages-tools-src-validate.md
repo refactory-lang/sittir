@@ -99,12 +99,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 // always `_<name>` (or `$other` for the catch-all unmatched-children slot)
 ```
 
-### `packages/tools/src/validate/common.ts::SlotModel::metadata`
-
-```text
-/** Validator-only facts; read ONLY via `readFacts` (never branched on by the compiler). */
-```
-
 ### `packages/tools/src/validate/common.ts::NativeEngine`
 
 The public engine a validator reads and renders through, typed for any grammar: `Engine<LanguageAPI>`. One engine per grammar per process, because a coordinate names the tree by the tag its engine minted.

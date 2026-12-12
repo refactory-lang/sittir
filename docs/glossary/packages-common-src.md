@@ -417,10 +417,6 @@ Renders through the calling engine's native instance, so that engine supplies re
 Parses and registers a native tree, retaining its token in the bound read closures. The returned root getter performs the first root read at the requested depth. Code retaining only the tree can query metadata, hydrate records and render natively without exporting root data. All root reads stamp the parse's error regions and share the depth cache.
 
 
-### `packages/common/src/delimiter.ts::Delimiter`
-
-The bitflag encoding of a separated list's optional flanks: the wire's `_delimiter` key and a list factory's `delimiter` option. `Leading` and `Trailing` are one bit each, `Both` is their union and `None` is zero. Mandatory flanks are template text and never encoded, so a list slot admits exactly the members for the flanks its grammar makes optional. The values are the same for every grammar, so this is the only declaration: generated code, the codegen render-options emitter and tools all import it from `@sittir/common/utils`. It is written as a `const` object with a type and a type-only namespace of the same name, so `Delimiter.None` works as a value and as a type without a TypeScript `enum`.
-
 ### `packages/common/src/source.ts::Source`
 
 Where a node came from, the value of its source stamp as `sourceOf` reports it: `Ts` for a node read from a tree-sitter parse, `Sg` for the ast-grep read path, `Factory` for a node a builder made. It is stamped once, where the node is created: by the reader (`holdParsedTree`), by the builders (`stampBuilt`), and onto a validator's copy made by string keys (`carrySourceStamp`). An edit keeps it (`$with` and `detachCoordinate` drop only coordinates), and so does a spread copy, so it records the node's origin, not whether it still holds a live tree handle. A node carries no `$source` member; `sourceOf` is the one read path. Rust's `enum Source` in sittir-core mirrors the values. The object `satisfies` a record of `HoldsSource`'s member type, so the type-level `0 | 1 | 2` union there stays the one declaration of the values.
@@ -937,7 +933,7 @@ Gives a built node its unit children's sides as held layout (`$_layout.units`), 
 
 ### `packages/common/src/node-data.ts::realignedUnits`
 
-Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
+Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. A flag set on both (`true`) is aligned as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the rebuild turned off takes them away. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
 
 ### `packages/common/src/interior.ts::interiorPattern`
 
@@ -1431,6 +1427,17 @@ Counts the engine's dispose as a release (`releaseCount`). The engine's `dispose
 
 Drops one count of the entry at `at`, which `held` names the form of (`#dropCount`). The release it queues moves the release count (`releaseCount`) unless `movesCount` is false. Only `#writeOver` passes false, for a side record it blanked, whose release can free nothing a view names.
 
+### `packages/common/src/built-arena.ts::isFlagPlace`
+
+Whether a place row (`BuiltPlaceRow`) is a flag's: its word, its bit and
+its slot's storage key. A side row has three members too, so a flag row is
+told apart by its numeric word, never by its length. A flag's sides are kept
+at the site its word and bit name, the bit standing where a unit's item
+does, so the arena's one lookup between a slot's key and its site
+(`Arena::#slotSite`, and `Arena::#sitePlace` the other way) serves units and
+flags alike; `setSlot` and a copy's carry (`Arena::#carryPlace`) set the bit
+through it.
+
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
 The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's, with the table, where a fold stored at a narrowed slot finds the fold's row (`checkRow`). Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
@@ -1917,14 +1924,6 @@ A structure row's `arms` checked against one node's stored values: every slot th
 
 Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
 
-### `packages/common/src/arms.ts::armsDiffer`
-
-Whether a choice's arms differ: some arm holds or needs a different set of keys than the first. It reads the arms as `[holds, needs]` pairs, as `armsRequireSlot` does, so the compiler's `stampArms` asks it over each arm's slot names and required names, to decide whether to stamp the choice, and codegen's `exclusiveArmsOf` asks it over each arm's keys other than flags and its needed keys, to decide whether a config can tell the arms apart. One rule then decides both.
-
-### `packages/common/src/arms.ts::armsRequireSlot`
-
-Whether a choice's arms require a slot: no node an arm admits with the slot filled is admitted by any arm once the slot is cleared. That holds unless some arm A holding the slot and some arm B, the same arm or another, have A's needs other than the slot within B's holds and B's needs within A's holds other than the slot; then A's node filled with both needs, cleared of the slot, is B's. A slot no arm holds is not required. It reads the arms as `[holds, needs]` pairs of any key, so codegen's `armRequiredSlot` asks it over the config keys `exclusiveArmsOf` reads, when it types a setter that takes no empty value, and a caller holding a structure row asks it over the row's `arms`. One rule then decides both.
-
 ### `packages/common/src/equals.ts::nodeEquals`
 
 Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. It compares what each view already carries, and reads nothing: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`), the kind, and the chunk words view an arena view carries (`$words`: a record view's own chunk, a leaf's holder's; absent off an arena) first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. Because nothing is read, it answers for a released node as it did before the release. A chunk number comes back once its chunk is freed, and a freed chunk's words view is never a later chunk's, so a view kept past the free never equals the node a later chunk holds at its address.
@@ -2008,3 +2007,21 @@ The words a TextRef takes, from its head: 2 for a whole string, 4 for an extende
 ### `packages/common/src/text-ref.ts::decodeTextRef`
 
 The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.
+
+### `packages/common/src/multiplicity.ts::Multiplicity`
+
+A rule's cardinality and optionality: `optional` (from `optional(X)`, `T | undefined`), `single` (no wrapper, `T`; a rule that carries no multiplicity is single), `array` (from `repeat(X)`, `readonly T[]`) and `nonEmptyArray` (from `repeat1(X)`, `NonEmptyArray<T>`). A slot value's multiplicity (codegen's `NodeRef.multiplicity`) takes the same values with the same meaning. When a wrapper is pushed down onto a rule, the rule's multiplicity records what the wrapper meant. Codegen re-exports it from `types/rule.ts`.
+
+The module imports nothing. Codegen's pinned readers reach it through `types/rule.ts`, and the pinned-types guard (`check-pinned-types`) admits a workspace `@sittir` file into their program only while it imports nothing. Tree-sitter's run of a grammar loads it too, through `types/rule.ts`, so `@sittir/common/multiplicity` resolves to the source file, not `dist`.
+
+### `packages/common/src/multiplicity.ts::isRepeatedMultiplicity`
+
+Whether a multiplicity repeats: `array` or `nonEmptyArray`. `optional` and `single` hold at most one, so a seq that carries one of them is not a list. An optional group pushes `optional` onto each of its members, and collect-slots' nested-seq check must still see a fielded seq among them as a seq, not a list. It takes any value and narrows it, so a multiplicity typed loosely (a render rule read through a cast, a slot value typed `string`) is tested by it too. It is the one test of a repeating multiplicity in codegen and tools.
+
+### `packages/common/src/multiplicity.ts::guaranteesOne`
+
+Whether a multiplicity guarantees at least one: a single member (`undefined` or `single`) or a non-empty repetition. `optional` and `array` may hold none. It is the one test of "required": `buildSeq` stamps a member of an optional group required with it, collect-slots gives a part of a co-optional seq the seq's requirement only when the part guarantees one, `combineMultiplicity` keeps `nonEmptyArray` only when both sides do, and a slot is present when every one of its values guarantees one. A rule that does not guarantee one may render nothing, so the edge walkers give it no fixed edge: no left-immediacy, edge class `varies`, and no edge char set, except as a nullable seq member, which contributes its set and falls through to the next.
+
+### `packages/common/src/multiplicity.ts::isSingle`
+
+Whether a multiplicity is exactly one: `single`, or no multiplicity at all. `optional`, `array` and `nonEmptyArray` are not, so its negation is "carries a wrapper's multiplicity". It narrows, so a caller that indexes by the other three (`MULTIPLICITY_RANK` in the arm fold) reads them after it. It is the one test of exactly one: flatten seats a lone member and folds permutation arms by it, the fold of arm multiplicities skips it, and a rule that carries any other multiplicity has no subtypes to list.

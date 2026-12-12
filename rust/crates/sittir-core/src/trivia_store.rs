@@ -881,8 +881,8 @@ impl<T: Clone> TriviaStore<T> {
     }
 
     /// Each site row of `rows`, the rows of `holder`'s record, whose site's
-    /// child is a unit (`site::holds_unit`), in key order, read under
-    /// `arena`.
+    /// child is a unit or a set flag's keyword (`site::holds_unit`), in key
+    /// order, read under `arena`.
     ///
     /// # Errors
     ///
@@ -1655,7 +1655,7 @@ mod tests {
                 };
                 let layout = crate::layout::NodeLayout { trivia: Some(trivia), ..crate::layout::NodeLayout::default() };
                 let mut unlinked = |_: &crate::slot::NodeCoordinate| Err::<crate::arena::Linked, _>(ArenaError::Unwritable("a coordinate in a side"));
-                let cell = crate::arena::write_record(&mut crate::arena::RecordSink::built(&mut store.built_mut(), &store, &mut unlinked), KindId(2), 2, Some(&layout), |_| None, |_, _, _| Ok(())).expect("a record written");
+                let cell = crate::arena::write_record(&mut crate::arena::RecordSink::built(&mut store.built_mut(), &store, &mut unlinked), KindId(2), 2, Some(&layout), |_, _| None, |_, _, _| Ok(())).expect("a record written");
                 check(&store, cell.address(), "a record write");
             }
         }

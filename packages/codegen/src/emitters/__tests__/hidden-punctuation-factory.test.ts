@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { AssembledPunctuation } from '../../compiler/model/node-map.ts';
-import { classifyFactoryEmission } from '../shared.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
+import { classifyFactoryEmission } from '../../compiler/model/shared.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 
 const punctuation = (kind: string, text: string) =>
 	withGeneratedIdTables((kindEntries) => makeNodeMapWith(new Map([[kind, new AssembledPunctuation(kind, { type: 'STRING', value: text }, { kindEntries })]])));

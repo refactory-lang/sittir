@@ -2,6 +2,17 @@
 
 Read and follow [CLAUDE.md](CLAUDE.md). It is the shared source of repository instructions for contributors and agents.
 
+## Review guidelines
+
+A pull request must agree with the design spec and the implementation plan that govern it, under `docs/superpowers/specs/` and `docs/superpowers/plans/`. The PR description, its commits or its branch name them, and `.claude/peers.md` names each session's spec and plan. Flag as P1:
+
+- behavior, names, interfaces or values that differ from what the spec or plan decides, including a recorded ruling or constraint the change breaks;
+- something the spec or the plan task requires that the change omits, or a step marked done that the change doesn't do;
+- work the change adds that neither document asks for;
+- a spec or plan edit that contradicts the code, the other document, or an earlier ruling it doesn't explicitly replace.
+
+A departure the change records in the spec or plan is not a finding. An unrecorded one is, even when it looks intentional or looks like naming or wording, because the spec records a decision. Cite the changed line that departs or, for an omission, the spec or plan line that requires it.
+
 <!-- infigraph-instructions -->
 ## Infigraph — Primary Code Intelligence
 

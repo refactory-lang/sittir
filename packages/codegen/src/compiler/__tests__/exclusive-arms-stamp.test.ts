@@ -7,9 +7,10 @@ import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
-import { isSlotBearingCompound } from '../../emitters/shared.ts';
-import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
-import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, exclusiveArmsOf } from '../../emitters/factories.ts';
+import { isSlotBearingCompound } from '../model/shared.ts';
+import { collectKindEntries } from '../model/kind-discriminant.ts';
+import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf } from '../../emitters/factories.ts';
+import { exclusiveArmsOf } from '../model/factories.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
 function assembledOf(rules: Record<string, unknown>): ReturnType<typeof assemblePredicted> {

@@ -2,8 +2,8 @@ import { rustCharLiteral, rustStringLiteral } from '../util/string-literal.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { shownFolds, decidedKindOf, foldedTokens, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
-import { ERROR_KIND_ID } from '@sittir/common/error-kind';
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { isDepthText, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
@@ -71,22 +71,14 @@ import {
 	type NodeProjection
 } from './node-projection.ts';
 import { listViewOwners, wrappedItemLists } from './factories.ts';
-import { interiorOf } from './interior.ts';
+import { interiorOf } from '../compiler/model/interior.ts';
 import { ENVELOPE_PINS, assertEnvelopeExtrasPinned, type EnvelopeClaims, type EnvelopePin } from './envelope-claims.ts';
 import { boxedPayloadsOf, nodeSizesOf, PAYLOAD_CEILING_BYTES } from './boxed-payloads.ts';
 import { getNodeProjection } from './node-projection-cache.ts';
 import { RECORD_HEADER_WORDS, STORED, recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { acceptedNodeKinds } from './node-common.ts';
-import {
-	slotLiteralValues,
-	isSlotBearingCompound,
-	classifyPrimitiveField,
-	fieldTypeComponents,
-	kindEnumAltIdPairs,
-	isTextLeaf,
-	listDelimitersOf,
-	type ListDelimiters
-} from './shared.ts';
+import { classifyPrimitiveField, fieldTypeComponents, kindEnumAltIdPairs, listDelimitersOf, type ListDelimiters } from './shared.ts';
+import { slotLiteralValues, isSlotBearingCompound, isTextLeaf } from '../compiler/model/shared.ts';
 import type { EmittedTemplates } from './templates.ts';
 import {
 	boundaryTableOf,
@@ -99,13 +91,8 @@ import {
 	type BoundaryTemplate
 } from './boundary-arms.ts';
 import { queryRoutesOf } from './client-utils.ts';
-import {
-	collectKindEntries,
-	findKindEntry,
-	findKindEntryForLiteral,
-	hasCatalogEntry,
-	type KindEnumEntry
-} from './kind-discriminant.ts';
+import { findKindEntryForLiteral } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { distinctNamer, pascalCase } from '../compiler/model/casing.ts';
 import {
 	carriesPerNodeValue,
@@ -131,25 +118,8 @@ import {
 	whitespaceTextOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import {
-	escapeBraces,
-	doubledFlanks,
-	liftGates,
-	mentions,
-	printRustBody,
-	references,
-	isWhitespaceOnly,
-	joinArmConst,
-	templateOf,
-	bodyEdgeParts,
-	bodySlotOrder,
-	writesDepth,
-	type ArmSeams,
-	type Body,
-	type EdgePartSpec,
-	type Flanks,
-	type ViewKind
-} from './render-body.ts';
+import { escapeBraces, doubledFlanks, liftGates, mentions, printRustBody, references, isWhitespaceOnly, joinArmConst, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type ViewKind } from './render-body.ts';
+import { type Body } from '@sittir/model/render-body';
 import { findEntryForLiteralText, generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { joinArmOf, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import type { CodegenEmitter } from './emitter.ts';
@@ -869,7 +839,7 @@ function buildTypedTemplateBody(
 			const fallback =
 				separatorSite?.defaultText === undefined ? fieldSepLiteral : rustStringLiteral(separatorSite.defaultText);
 			const separatorText =
-				separatedList?.separatorRule !== undefined
+				separatedList !== undefined && separatedList.separatorCandidateKindNames.length > 0
 					? separatorTextFn(separatorCandidateTexts(separatedList, nodeMap), fallback, kindIdByKind)
 					: undefined;
 			const wireKey = rustStringLiteral(slotWireKey(f.storageName));
@@ -944,14 +914,17 @@ function buildTypedTemplateBody(
 			kinds: (names) => rustKindIdSlice(names, nodeMap, kindIdByKind, struct.kind),
 			unitSlot: (name) => {
 				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
-				if (f === undefined || !f.hasNodeField || f.view === 'list' || f.multiple || shapeByName.get(f.name)?.tag === 'presence') return undefined;
+				if (f === undefined) return undefined;
+				const shape = shapeByName.get(f.name);
+				if (shape?.tag === 'presence') return shape.count === true ? undefined : slotWireKey(f.storageName);
+				if (!f.hasNodeField || f.view === 'list' || f.multiple) return undefined;
 				return slotWireKey(f.storageName);
 			},
 			armSeams: (name) => {
 				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 				return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
 			},
-			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite(joins)?.key === name
+			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
 		})
 	);
 	return lines;
@@ -1282,7 +1255,7 @@ function boundarySlotOf(
 		const delimiters = listDelimitersOf(listSlot, nodeStorage);
 		const sites = listSitesOf(facts.plan, node, f.name);
 		const fallback = (list === undefined ? undefined : separatorSiteOf(facts.plan, list)?.defaultText) ?? delimiters.separator;
-		const candidates = list?.separatorRule === undefined ? [] : separatorCandidateTexts(list, facts.nodeMap);
+		const candidates = list === undefined || list.separatorCandidateKindNames.length === 0 ? [] : separatorCandidateTexts(list, facts.nodeMap);
 		const separators = [...candidates.map(({ name, text }) => ({ text, id: facts.idByKind.get(name) })), { text: fallback, id: facts.tokenIdOf(fallback) }];
 		const trailing = delimitingOf(delimiters.trailingDelimiter);
 		return {
@@ -1495,7 +1468,7 @@ function renderNodeSupport(
 
 	const perSlotEnums = collectPerSlotChildEnums(owned, nodeMap);
 	const choices = shareIdenticalChoices(perSlotEnums, (entry) =>
-		emitPerSlotChildEnum(entry, kidByKind, nodeMap, fixed, kindEntries, plan, read, { nodes: nodeMap.nodes, rules: nodeMap.normalizedRules ?? {}, tight: joins.tight, slotByRuleId: nodeMap.slotByRuleId })
+		emitPerSlotChildEnum(entry, kidByKind, nodeMap, fixed, kindEntries, plan, read, { nodes: nodeMap.nodes, rules: nodeMap.normalizedRules, tight: joins.tight, slotByRuleId: nodeMap.slotByRuleId })
 	);
 	for (const name of choices.folded) read.nodes.delete(name);
 	const perSlotEnumLines: string[] = choices.emitted.flatMap(({ lines }) => lines);
@@ -3752,7 +3725,7 @@ function renderNodeDataStruct(
 			if (nodeStorage.leadingDelimiter === 'optional' || nodeStorage.trailingDelimiter === 'optional') {
 				lines.push(wireKeyAttr('_delimiter'), `    #[flank(${flankArgs(nodeStorage)})]`, '    pub delimiter: Option<::sittir_core::types::Delimiter>,');
 			}
-			if (nodeStorage.separatorRule !== undefined) {
+			if (nodeStorage.separatorCandidateKindNames.length > 0) {
 				lines.push(wireKeyAttr('_separator'), `    #[separator_kind(${separatorKindArgs(nodeStorage, read.ctx)})]`, '    pub separator_kind: Option<KindId>,');
 			}
 		}

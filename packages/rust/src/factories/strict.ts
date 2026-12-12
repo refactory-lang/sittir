@@ -32,7 +32,6 @@ export {
 	buildTypeItem,
 	buildFunctionItem,
 	buildFunctionSignatureItem,
-	buildFunctionModifiers,
 	buildWhereClause,
 	buildWherePredicate,
 	buildTraitItem,

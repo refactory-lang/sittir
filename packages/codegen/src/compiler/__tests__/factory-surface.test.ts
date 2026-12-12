@@ -1,21 +1,18 @@
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
-import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { REPARSE_HOSTS } from '../../../../rust/src/reparse-hosts.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import type { NodeMap } from '../types.ts';
 import { AssembledList, type AssembledNode, storageNodeOf } from '../model/node-map.ts';
-import {
-	factoryTakesSpreadChildren,
-	fromForwardsToChildFactory,
-	classifyFactoryShape,
-	resolveFactoryFieldNames,
-	soleSlotFacts
-} from '../../emitters/shared.ts';
-import { buildFactoryMap } from '../../emitters/factory-map.ts';
+import { fromForwardsToChildFactory } from '../../emitters/shared.ts';
+import { factoryTakesSpreadChildren, soleSlotFacts } from '../model/shared.ts';
+import { resolveFactoryFieldNames } from '../model/shared.ts';
+import { classifyFactoryShape } from '../model/shared.ts';
+import { buildFactoryMap } from '../model/factory-map.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 

@@ -401,7 +401,7 @@ describe('enrich()', () => {
 				}
 			});
 			expect(
-				readAnnotations((rule.members[0] as { content?: unknown }).content)?.fieldSource
+				readAnnotations((rule.members[0] as { content?: { type: string } }).content)?.fieldSource
 			).toBe('enriched');
 			// 'def' is NOT promoted — bare leading literal, only the
 			// optional variant is handled (spec 006 restriction).

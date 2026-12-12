@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { compoundStructureRow } from '../../emitters/factories.ts';
-import { collectKindEntries, type KindEnumEntry } from '../../emitters/kind-discriminant.ts';
+import { collectKindEntries, type KindEnumEntry } from '../model/kind-discriminant.ts';
 import { finalSeatOf, slotListTypeOf } from '../../emitters/shared.ts';
 import { isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNonterminal } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';

@@ -12,7 +12,7 @@ import {
 import type { RenderRule, SimplifiedRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import type { KindEnumEntry } from '../kind-discriminant.ts';
+import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 /**
  * A separated list's loose coercer resolves each element through its content

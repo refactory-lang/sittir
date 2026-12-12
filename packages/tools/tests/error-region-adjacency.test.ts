@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sharedEngine } from '@sittir/common/testing';
 import { createEngine } from '@sittir/common';
-import { ERROR_KIND_ID } from '@sittir/common/error-kind';
+import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import { isErrorNode } from '@sittir/common/utils';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';

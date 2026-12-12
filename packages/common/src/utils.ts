@@ -17,7 +17,7 @@ import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
-import { builtRecordOf, holdSideEntries, isArenaNode, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
+import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
@@ -391,7 +391,7 @@ export function setSlot(source: object, kind: number, kindName: string, at: numb
 		const record = arena.copy(source, kind, at);
 		const place = arena.placeAt(kind, at);
 		if (place.length === 1) patchCount(record, place[0], value);
-		else if (place.length === 2) patchFlag(record, place[0], 2 ** place[1], value);
+		else if (isFlagPlace(place)) patchFlag(record, place[0], 2 ** place[1], value);
 		else if (place.length === 6) {
 			if (place[4] === 0) patchCell(arena, record, place[1], place[0], carriedSlot(source, accessor, value));
 			else patchList(arena, record, place[1], place[0], value as readonly unknown[]);

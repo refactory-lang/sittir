@@ -69,10 +69,13 @@ export class DiagnosticSink {
 export class EmitHaltedError extends Error {
 	readonly blocking: readonly Diagnostic[];
 
-	constructor(blocking: readonly Diagnostic[]) {
+	readonly records: readonly Diagnostic[];
+
+	constructor(blocking: readonly Diagnostic[], records: readonly Diagnostic[] = []) {
 		super(blocking.map((d) => `${d.code}: ${d.message}`).join('\n'));
 		this.name = 'EmitHaltedError';
 		this.blocking = blocking;
+		this.records = records;
 	}
 }
 

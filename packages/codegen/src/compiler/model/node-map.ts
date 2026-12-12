@@ -42,7 +42,9 @@ import { foldOf, readBag } from '../../dsl/annotations.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
-import { opaqueFacts, type OpaqueFacts } from '../opaque-facts.ts';
+import type { SurfaceFacts } from './surface.ts';
+import type { FactoryShape } from './shared.ts';
+import type { Seat } from './sub-factories.ts';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -52,6 +54,7 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { layoutOf } from '../merge-shape.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../../types/rule.ts';
 
 const renderRuleWalker = new RuleWalker<RenderRule>();
 const anyRuleWalker = new RuleWalker<AnyRule>();
@@ -78,7 +81,7 @@ function ruleEdgeTerminals(rule: AnyRule, ctx: EdgeCtx): EdgeTerminal[] {
 		rule.type === SEQ
 			? seqEdgeTerminals(ctx.edge === 'end' ? [...children].reverse() : children, ctx)
 			: children.flatMap((child) => ruleEdgeTerminals(child, ctx));
-	const optional = 'multiplicity' in rule && (rule.multiplicity === 'optional' || rule.multiplicity === 'array');
+	const optional = 'multiplicity' in rule && !guaranteesOne(rule.multiplicity);
 	return optional || children.length === 0 ? [...terminals, 'empty'] : terminals;
 }
 
@@ -231,6 +234,7 @@ export interface ArmFacts {
 }
 
 export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFacts {
+	seat?: Seat;
 	readonly node?: T | UnresolvedRef;
 	readonly storageKindId?: number;
 	storage?: ValueStorage;
@@ -334,7 +338,7 @@ export function isUnresolvedRef(v: NodeRef['node']): v is UnresolvedRef {
 }
 
 function everyValuePresent(values: readonly NodeOrTerminal[]): boolean {
-	return values.length > 0 && values.every((v) => v.multiplicity === 'single' || v.multiplicity === 'nonEmptyArray');
+	return values.length > 0 && values.every((v) => guaranteesOne(v.multiplicity));
 }
 
 export function isRequired(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
@@ -353,11 +357,11 @@ export function foldedRequired(
 }
 
 export function isMultiple(slot: { values: readonly NodeOrTerminal[] }): boolean {
-	return slot.values.some((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
+	return slot.values.some((v) => isRepeatedMultiplicity(v.multiplicity));
 }
 
 export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
-	const multis = slot.values.filter((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
+	const multis = slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
 	return multis.length > 0 && (slot.required === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
 }
 
@@ -448,7 +452,7 @@ export function slotPropertyName(slot: {
 	readonly values?: readonly { readonly multiplicity?: string }[];
 }): string {
 	const key = snakeToCamel(slot.name);
-	return (slot.values ?? []).some((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray') ? pluralize(key) : key;
+	return (slot.values ?? []).some((v) => isRepeatedMultiplicity(v.multiplicity)) ? pluralize(key) : key;
 }
 
 export function pluralize(name: string): string {
@@ -553,7 +557,7 @@ export function mergeDelimiterMode(
 	return a === b ? a : 'optional';
 }
 
-const isListValue = (v: NodeOrTerminal): boolean => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray';
+const isListValue = (v: NodeOrTerminal): boolean => isRepeatedMultiplicity(v.multiplicity);
 
 function valueKind(v: NodeOrTerminal): string | undefined {
 	return isNodeRef(v) ? storageKindOfRef(v.node) : undefined;
@@ -563,7 +567,7 @@ function sequenceValues([rest, last]: readonly [AssembledNonterminal, AssembledN
 	const settled = rest.values.map(({ final: _final, ...v }) => v as NodeOrTerminal);
 	const finalSeat =
 		rest.values.every((v) => isListValue(v) && v.final !== true) &&
-		last.values.every((v) => v.multiplicity === 'single' && isNodeRef(v)) &&
+		last.values.every((v) => isSingle(v.multiplicity) && isNodeRef(v)) &&
 		last.values.some((v) => !rest.values.some((r) => valueKind(r) === valueKind(v)));
 	return dedupeValues([...settled, ...(finalSeat ? last.values.map((v) => ({ ...v, final: true as const })) : last.values)]);
 }
@@ -822,7 +826,7 @@ export function stampListFactsOnValues(values: NodeOrTerminal[], ctx: ListSlotFa
 	const { separator, separatorKindId, optionalElement } = ctx;
 	if (!separator && optionalElement !== true) return values;
 	return values.map((v) => {
-		if (v.multiplicity !== 'array' && v.multiplicity !== 'nonEmptyArray') return v;
+		if (!isRepeatedMultiplicity(v.multiplicity)) return v;
 		return {
 			...v,
 			...(separator ? { separator } : {}),
@@ -1236,7 +1240,7 @@ export interface KindIdentity {
 	readonly hidden: boolean;
 	readonly factoryName: string | undefined;
 	readonly irKey: string;
-	readonly annotations: RuleAnnotations | undefined;
+	readonly tokenForm: boolean;
 }
 
 export interface KindIdentityCtx extends KindFacts {
@@ -1266,7 +1270,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 		hidden,
 		factoryName: hidden ? undefined : (opts.factoryName ?? derived.factoryName),
 		irKey: opts.irKey ?? derived.irKey,
-		annotations: opts.annotations
+		tokenForm: tokenFormOf(opts.annotations)
 	};
 }
 
@@ -1274,7 +1278,114 @@ function tokenFormOf(annotations: RuleAnnotations | undefined): boolean {
 	return readBag(annotations)?.tokenForm === true;
 }
 
-export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
+export interface NodeSurface extends SurfaceFacts {
+	readonly exported: boolean;
+}
+
+export interface RecordFacts {
+	readonly bareAccepts: ReadonlySet<string> | undefined;
+	readonly textLeavesThrough: readonly string[];
+	readonly interiorPart: string | undefined;
+	readonly factoryShape: FactoryShape | undefined;
+	readonly forwardsTo: string | undefined;
+	readonly forwardsArguments: boolean;
+	readonly factoryFields: readonly string[] | undefined;
+	readonly shownAs: readonly string[] | undefined;
+	readonly elementSeats: readonly Seat[] | undefined;
+}
+
+export abstract class SurfacedNode {
+	abstract readonly kind: string;
+	private surface: NodeSurface | undefined;
+
+	stampSurface(surface: NodeSurface): void {
+		if (this.surface !== undefined) throw new Error(`surface: '${this.kind}' already has its surface; the surface is derived once`);
+		this.surface = surface;
+	}
+
+	private surfaced(): NodeSurface {
+		if (this.surface === undefined) throw new Error(`surface: '${this.kind}' has no surface yet (compile derives it last)`);
+		return this.surface;
+	}
+
+	private recordFacts: RecordFacts | undefined;
+
+	stampRecordFacts(facts: RecordFacts): void {
+		if (this.recordFacts !== undefined) throw new Error(`surface: '${this.kind}' already has its record facts; the surface is derived once`);
+		this.recordFacts = facts;
+	}
+
+	private recorded(): RecordFacts {
+		if (this.recordFacts === undefined) throw new Error(`surface: '${this.kind}' has no record facts yet (compile derives them last)`);
+		return this.recordFacts;
+	}
+
+	get bareAccepts(): ReadonlySet<string> | undefined {
+		return this.recorded().bareAccepts;
+	}
+
+	get textLeavesThrough(): readonly string[] {
+		return this.recorded().textLeavesThrough;
+	}
+
+	get interiorPart(): string | undefined {
+		return this.recorded().interiorPart;
+	}
+
+	get factoryShape(): FactoryShape | undefined {
+		return this.recorded().factoryShape;
+	}
+
+	get forwardsTo(): string | undefined {
+		return this.recorded().forwardsTo;
+	}
+
+	get forwardsArguments(): boolean {
+		return this.recorded().forwardsArguments;
+	}
+
+	get factoryFields(): readonly string[] | undefined {
+		return this.recorded().factoryFields;
+	}
+
+	get shownAs(): readonly string[] | undefined {
+		return this.recorded().shownAs;
+	}
+
+	get elementSeats(): readonly Seat[] | undefined {
+		return this.recorded().elementSeats;
+	}
+
+	get builderPath(): readonly string[] | undefined {
+		return this.surfaced().builderPath;
+	}
+
+	get builderPathAlternates(): readonly (readonly string[])[] | undefined {
+		return this.surfaced().builderPathAlternates;
+	}
+
+	get exported(): boolean {
+		return this.surfaced().exported;
+	}
+}
+
+export const PASS_FACTS = ['irSurface', 'layout', 'spelledTrivia', 'reservedWordsets', 'polymorphVariants', 'fieldAliasMap'] as const satisfies readonly (keyof NodeMap)[];
+
+export type PassFacts = Pick<NodeMap, (typeof PASS_FACTS)[number]>;
+
+export function unwrittenPassFacts<M extends { readonly name: string }>(map: M): M & PassFacts {
+	for (const fact of PASS_FACTS) {
+		Object.defineProperty(map, fact, {
+			configurable: true,
+			get(): never {
+				throw new Error(`surface: '${map.name}' has no surface yet, so no ${fact} (compile derives it last)`);
+			}
+		});
+	}
+	return map as M & PassFacts;
+}
+
+export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends SurfacedNode {
 	static [Symbol.hasInstance]<V>(value: unknown extends V ? V : [Extract<V, { readonly modelType: 'alias' }>] extends [never] ? V : never): boolean {
 		return Function.prototype[Symbol.hasInstance].call(this, value);
 	}
@@ -1293,20 +1404,14 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	readonly hidden: boolean;
 	irKey?: string;
 	typeKey?: string;
-	readonly metadata: OpaqueFacts = opaqueFacts({});
 	abstract readonly modelType: ModelType;
 
 	get kindId(): number | undefined {
 		return kindIdOf(this);
 	}
 
-	get endTerminals(): readonly EdgeTerminal[] {
-		return ruleEdgeTerminals(this.rule, { edge: 'end' });
-	}
-
-	get leadingTerminals(): readonly EdgeTerminal[] {
-		return ruleEdgeTerminals(this.rule, { edge: 'start' });
-	}
+	readonly endTerminals: readonly EdgeTerminal[];
+	readonly leadingTerminals: readonly EdgeTerminal[];
 
 	get parameterless(): boolean {
 		return false;
@@ -1324,15 +1429,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 		return [];
 	}
 
-	get stampExpression(): string | undefined {
-		return undefined;
-	}
-
-	protected readonly rule: R;
-
-	get diagnosticRule(): R {
-		return this.rule;
-	}
+	readonly stampExpression: string | undefined = undefined;
 
 	userFacing: boolean = true;
 
@@ -1350,10 +1447,6 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 
 	grammarRoot: boolean = false;
 
-	get annotations(): RuleAnnotations | undefined {
-		return this.rule.annotations;
-	}
-
 	readonly tokenForm: boolean;
 
 	constructor(
@@ -1367,7 +1460,9 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			rowless?: RowlessDisplaySource;
 		}
 	) {
-		this.rule = rule;
+		super();
+		this.endTerminals = ruleEdgeTerminals(rule, { edge: 'end' });
+		this.leadingTerminals = ruleEdgeTerminals(rule, { edge: 'start' });
 		this.wordMatcher = opts.wordMatcher;
 		({
 			kind: this.kind,
@@ -1381,9 +1476,9 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			typeName: this.typeName,
 			hidden: this.hidden,
 			factoryName: this.factoryName,
-			irKey: this.irKey
+			irKey: this.irKey,
+			tokenForm: this.tokenForm
 		} = kindIdentityOf(kind, { ...opts, annotations: rule.annotations }));
-		this.tokenForm = tokenFormOf(rule.annotations);
 	}
 
 	get surfaceHidden(): boolean {
@@ -1424,7 +1519,6 @@ export interface AssembledNonterminalInit {
 	readonly trailingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
-	readonly metadata?: OpaqueFacts;
 	readonly reservedWordsets?: readonly string[];
 	readonly required?: true;
 	readonly coOptional?: SlotCoOptional;
@@ -1461,7 +1555,50 @@ export function mergeSourceRuleIds(...groups: readonly (readonly RuleId[] | unde
 	return out;
 }
 
+export interface SlotChain {
+	readonly storage: readonly string[];
+	readonly slots: readonly string[];
+	readonly list?: true;
+}
+
+export interface SlotFactoryFacts {
+	readonly valueSource: boolean;
+	readonly blank: boolean;
+}
+
 export class AssembledNonterminal {
+	private factoryFacts: SlotFactoryFacts | undefined;
+
+	stampFactoryFacts(facts: SlotFactoryFacts): void {
+		if (this.factoryFacts !== undefined) throw new Error(`surface: slot '${this.name}' already has its factory facts; the surface is derived once`);
+		this.factoryFacts = facts;
+	}
+
+	private factoryFacted(): SlotFactoryFacts {
+		if (this.factoryFacts === undefined) throw new Error(`surface: slot '${this.name}' has no factory facts yet (compile derives them last)`);
+		return this.factoryFacts;
+	}
+
+	get valueSource(): boolean {
+		return this.factoryFacted().valueSource;
+	}
+
+	get blank(): boolean {
+		return this.factoryFacted().blank;
+	}
+
+	private chainFact: { readonly chain: SlotChain | undefined } | undefined;
+
+	stampChain(chain: SlotChain | undefined): void {
+		if (this.chainFact !== undefined) throw new Error(`surface: slot '${this.name}' already has its chain; the surface is derived once`);
+		this.chainFact = { chain };
+	}
+
+	get chain(): SlotChain | undefined {
+		if (this.chainFact === undefined) throw new Error(`surface: slot '${this.name}' has no chain fact yet (compile derives it last)`);
+		return this.chainFact.chain;
+	}
+
 	readonly values: readonly NodeOrTerminal[];
 	readonly fieldName?: string;
 	readonly inlinedFrom?: string;
@@ -1470,7 +1607,6 @@ export class AssembledNonterminal {
 	readonly trailingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
-	readonly metadata: OpaqueFacts;
 	readonly declaredWordsets?: readonly string[];
 	readonly required?: true;
 	readonly coOptional?: SlotCoOptional;
@@ -1512,7 +1648,7 @@ export class AssembledNonterminal {
 		return storageKeyOf(this.storageName);
 	}
 	get separator(): string | undefined {
-		return this.values.find((value) => (value.multiplicity === 'array' || value.multiplicity === 'nonEmptyArray') && value.separator !== undefined)?.separator;
+		return this.values.find((value) => isRepeatedMultiplicity(value.multiplicity) && value.separator !== undefined)?.separator;
 	}
 
 	constructor(init: AssembledNonterminalInit) {
@@ -1524,7 +1660,6 @@ export class AssembledNonterminal {
 		this.trailingDelimiter = init.trailingDelimiter ?? (init.hasTrailingDelimiter ? 'mandatory' : 'none');
 		this.leadingDelimiter = init.leadingDelimiter ?? (init.hasLeadingDelimiter ? 'mandatory' : 'none');
 		this.sourceRuleIds = init.sourceRuleIds;
-		this.metadata = init.metadata ?? opaqueFacts({});
 		this.declaredWordsets = init.reservedWordsets;
 		this.required = init.required;
 		this.coOptional = init.coOptional;
@@ -1542,7 +1677,6 @@ export class AssembledNonterminal {
 			trailingDelimiter: this.trailingDelimiter,
 			leadingDelimiter: this.leadingDelimiter,
 			sourceRuleIds: this.sourceRuleIds,
-			metadata: this.metadata,
 			reservedWordsets: this.declaredWordsets,
 			required: this.required,
 			coOptional: this.coOptional,
@@ -1764,7 +1898,7 @@ function expandSlotWithVisibleAliasSources(slot: AssembledNonterminal, ctx: Kind
 	if (!sources || sources.length === 0) return slot;
 
 	const dominantMult = slot.values.reduce<Multiplicity>((acc, v) => {
-		if (v.multiplicity === 'nonEmptyArray' || v.multiplicity === 'array') return v.multiplicity;
+		if (isRepeatedMultiplicity(v.multiplicity)) return v.multiplicity;
 		if (acc === 'single' && v.multiplicity === 'optional') return 'optional';
 		return acc;
 	}, 'single');
@@ -1817,7 +1951,7 @@ export interface SeparatorTextCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
 }
 
-export function separatorTextOfArm(arm: SeparatorTokenArm, owner: string, ctx: SeparatorTextCtx): string {
+export function separatorTextOfArm(arm: SeparatorCandidate, owner: string, ctx: SeparatorTextCtx): string {
 	if (arm.type === STRING) return arm.value;
 	const node = ctx.nodes.get(arm.name);
 	const storage = storageNodeOf(node);
@@ -1833,7 +1967,7 @@ export function separatorTextOfArm(arm: SeparatorTokenArm, owner: string, ctx: S
 }
 
 export function separatorCandidateTexts(list: AssembledList, ctx: SeparatorTextCtx): readonly { readonly name: string; readonly text: string }[] {
-	return list.separatorTokenArms.map((arm) => ({ name: arm.type === STRING ? arm.value : arm.name, text: separatorTextOfArm(arm, list.kind, ctx) }));
+	return list.separatorCandidates.map((arm) => ({ name: arm.type === STRING ? arm.value : arm.name, text: separatorTextOfArm(arm, list.kind, ctx) }));
 }
 
 export function isDepthLeaf(node: AssembledNode): boolean {
@@ -1915,6 +2049,7 @@ export function literalLeafText(rule: RenderRule): string | undefined {
 
 export interface WrittenWordCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
+	readonly rules: Readonly<Record<string, RenderRule>>;
 	readonly field: string;
 }
 
@@ -1923,7 +2058,7 @@ export function writtenWordOf(kind: string, ctx: WrittenWordCtx): string | null 
 	const node = nodes.get(kind);
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
-	const members = renderRuleWalker.fold(nodeStorage.renderRule, [] as RenderRule[], (found, rule) => (rule.fieldName === field ? [...found, rule] : found));
+	const members = renderRuleWalker.fold(ctx.rules[nodeStorage.kind]!, [] as RenderRule[], (found, rule) => (rule.fieldName === field ? [...found, rule] : found));
 	if (members.length === 0) return undefined;
 	const words = new Set<string>();
 	const written = (rule: RenderRule): boolean => {
@@ -2016,7 +2151,7 @@ interface GapWalkCtx {
 function slotEmptiness(root: RenderRule, owned: OwnedSlotsCtx): EmptinessCtx<RenderRule> {
 	return {
 		settled(rule) {
-			if (rule.multiplicity === 'optional' || rule.multiplicity === 'array' || rule.optionalElement === true) return true;
+			if (!guaranteesOne(rule.multiplicity) || rule.optionalElement === true) return true;
 			const slot = slotWrittenAt(rule, owned);
 			if (slot !== undefined && (rule !== root || isRequired(slot))) return false;
 			return renderRuleWalker.childrenOf(rule).length === 0 ? true : undefined;
@@ -2091,21 +2226,21 @@ function slotsBesideEachOther(
 	root: RenderRule,
 	ctx: { readonly slots: readonly AssembledNonterminal[] }
 ): {
-	readonly found: ReadonlySet<AssembledNonterminal>;
-	readonly pairs: ReadonlyMap<AssembledNonterminal, ReadonlySet<AssembledNonterminal>>;
+	readonly found: ReadonlySet<string>;
+	readonly pairs: ReadonlyMap<string, ReadonlySet<string>>;
 } {
 	const owned = { owned: ownedSlotsOf(ctx.slots) };
-	const found = new Set<AssembledNonterminal>();
-	const pairs = new Map<AssembledNonterminal, Set<AssembledNonterminal>>();
+	const found = new Set<string>();
+	const pairs = new Map<string, Set<string>>();
 	const pair = ([a, b]: readonly [AssembledNonterminal, AssembledNonterminal]): void => {
-		const beside = pairs.get(a) ?? new Set<AssembledNonterminal>();
-		beside.add(b);
-		pairs.set(a, beside);
+		const beside = pairs.get(a.name) ?? new Set<string>();
+		beside.add(b.name);
+		pairs.set(a.name, beside);
 	};
 	const walk = (rule: RenderRule): readonly AssembledNonterminal[] => {
 		const slot = rule === root ? undefined : slotWrittenAt(rule, owned);
 		if (slot !== undefined) {
-			found.add(slot);
+			found.add(slot.name);
 			return [slot];
 		}
 		const groups = renderRuleWalker.childrenOf(rule).map(walk);
@@ -2127,17 +2262,126 @@ function slotsBesideEachOther(
 	return { found, pairs };
 }
 
+export interface TaggedLiteral {
+	readonly text: string;
+	readonly kindId?: number;
+}
+
+interface TaggedWalkCtx {
+	readonly field: string | undefined;
+}
+
+export function taggedLiteralsOf(rule: RenderRule): ReadonlyMap<string, readonly TaggedLiteral[]> {
+	const out = new Map<string, TaggedLiteral[]>();
+	const walk = (part: RenderRule, ctx: TaggedWalkCtx): void => {
+		const own = (part as { fieldName?: string }).fieldName ?? ctx.field;
+		switch (part.type) {
+			case STRING:
+				if (own !== undefined && own !== (part as { fieldName?: string }).fieldName) {
+					const list = out.get(own) ?? [];
+					const kindId = (part as { aliasedToId?: number; resolvedKindId?: number }).aliasedToId ?? (part as { resolvedKindId?: number }).resolvedKindId;
+					if (!list.some((literal) => literal.text === part.value && literal.kindId === kindId)) {
+						list.push({ text: part.value, ...(kindId === undefined ? {} : { kindId }) });
+					}
+					out.set(own, list);
+				}
+				return;
+			case SEQ:
+			case CHOICE:
+				for (const member of part.members) walk(member, { field: own });
+				return;
+			default:
+				return;
+		}
+	};
+	walk(rule, { field: undefined });
+	return out;
+}
+
+export type InteriorMember =
+	| { readonly lit: string }
+	| { readonly group: readonly InteriorMember[] }
+	| { readonly field: string; readonly type: RenderRule['type']; readonly value?: string }
+	| { readonly type: RenderRule['type'] };
+
+export type InteriorTree = readonly InteriorMember[] | { readonly rootType: RenderRule['type'] };
+
+function interiorMembersOf(members: readonly RenderRule[]): readonly InteriorMember[] {
+	return members.map((member): InteriorMember => {
+		const { fieldName, value } = member as { readonly fieldName?: string; readonly value?: string };
+		if (fieldName !== undefined) return { field: fieldName, type: member.type, ...(value === undefined ? {} : { value }) };
+		if (member.type === STRING && value !== undefined) return { lit: value };
+		return member.type === SEQ ? { group: interiorMembersOf(member.members) } : { type: member.type };
+	});
+}
+
+function interiorTreeOf(rule: RenderRule): InteriorTree {
+	return rule.type === SEQ ? interiorMembersOf(rule.members) : { rootType: rule.type };
+}
+
+export type TemplateToken =
+	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number }
+	| { readonly type: typeof SYMBOL; readonly within: readonly string[]; readonly field?: string; readonly name: string; readonly literal?: string; readonly kindId?: number };
+
+interface TemplateWalkCtx {
+	readonly within: readonly string[];
+	readonly out: TemplateToken[];
+}
+
+function collectTemplateTokens(rule: RenderRule, ctx: TemplateWalkCtx): void {
+	const field = (rule as { readonly fieldName?: string }).fieldName;
+	const within = field === undefined ? ctx.within : [...ctx.within, field];
+	switch (rule.type) {
+		case STRING:
+			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId });
+			return;
+		case SYMBOL:
+			if (rule.nonterminal === false) ctx.out.push({ type: SYMBOL, within, field, name: rule.name, literal: rule.literal, kindId: rule.kindId });
+			return;
+		default: {
+			const inner = rule as { readonly members?: readonly RenderRule[]; readonly content?: RenderRule };
+			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, out: ctx.out });
+			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, out: ctx.out });
+		}
+	}
+}
+
+function templateTokensOf(rule: RenderRule): readonly TemplateToken[] {
+	const out: TemplateToken[] = [];
+	collectTemplateTokens(rule, { within: [], out });
+	return out;
+}
+
+interface CompoundSlotsCtx {
+	readonly slots: readonly AssembledNonterminal[];
+}
+
+function keywordConstructibleTextOf(rule: RenderRule, ctx: CompoundSlotsCtx): string | undefined {
+	const lead = rule.type === SEQ ? rule.members[0] : rule;
+	if (lead === undefined || lead.type !== STRING) return undefined;
+	return ctx.slots.every((slot) => !isRequired(slot)) ? lead.value : undefined;
+}
+
+export interface ConfigFacts {
+	readonly configSlots: readonly AssembledNonterminal[];
+	readonly soleSlot: AssembledNonterminal | undefined;
+	readonly parameterless: boolean;
+}
+
 export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRule> extends AssembledNodeBase<R> {
-	readonly simplifiedRule: SimplifiedRule;
-	readonly renderRule: RenderRule;
+	readonly keywordConstructibleText: string | undefined;
 	readonly variantChildKinds: readonly VariantChild[];
 	fullForm?: FullForm;
 	delimited?: Delimited;
+	delimiterSamples?: ReadonlyMap<string, string>;
 	delimiterFacets?: DelimiterFacets;
 	delimiterPreference?: DelimiterPreference;
 	freeText?: FreeText;
 	delimiterOf?: string;
 	readonly spelledFields: Readonly<Record<string, string>>;
+	readonly templateLayout: unknown;
+	readonly templateTokens: readonly TemplateToken[];
+	readonly fieldTaggedLiterals: ReadonlyMap<string, readonly TaggedLiteral[]>;
 
 	protected readonly _slots: readonly AssembledNonterminal[];
 
@@ -2152,10 +2396,11 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		const factoryName =
 			opts.factoryName ?? (seated && kind.startsWith('_') ? `_${nameNode(kind).factoryName}` : undefined);
 		super(kind, rule, { ...opts, factoryName });
-		this.simplifiedRule = simplifiedRule;
-		this.renderRule = renderRule;
 		this.variantChildKinds = opts.variantChildKinds ?? [];
 		this.spelledFields = spelledFieldsWithin(simplifiedRule);
+		this.templateLayout = layoutOf(renderRule);
+		this.templateTokens = templateTokensOf(renderRule);
+		this.fieldTaggedLiterals = (new.target as Function) === AssembledLexedPattern ? new Map() : taggedLiteralsOf(renderRule);
 		if (opts.slots !== undefined) {
 			this._slots = Object.freeze([...opts.slots]);
 		} else {
@@ -2218,50 +2463,43 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 
 			this._slots = Object.freeze([...byName.values()]);
 		}
+		this.keywordConstructibleText = keywordConstructibleTextOf(renderRule, { slots: this._slots });
+		this.#beside = slotsBesideEachOther(renderRule, { slots: this._slots });
 	}
 
 	override get slots(): readonly AssembledNonterminal[] {
 		return this._slots;
 	}
 
-	get templateLayout(): unknown {
-		return layoutOf(this.renderRule);
+	readonly #beside: ReturnType<typeof slotsBesideEachOther>;
+
+	sittingBeside(slot: AssembledNonterminal): (other: AssembledNonterminal) => boolean {
+		const { found, pairs } = this.#beside;
+		return (other) => !found.has(slot.name) || !found.has(other.name) || pairs.get(slot.name)?.has(other.name) === true;
+	}
+
+	stamps?: ConfigFacts;
+
+	private stamped(stamp: keyof ConfigFacts): ConfigFacts {
+		if (this.stamps === undefined) throw new Error(`'${this.kind}' has no ${stamp} stamp: stampConfigFacts has not run over its node map`);
+		return this.stamps;
 	}
 
 	get configSlots(): readonly AssembledNonterminal[] {
-		if (this.delimiterOf !== undefined) return this._slots.filter((slot) => slot.delimiterRole === 'input');
-		const real = this._slots.filter((slot) => slot.registeredOption === undefined);
-		return real.length > 0 || this._slots.every((slot) => slot.values.every(isFixedTextValue)) ? real : this._slots;
-	}
-
-	#beside: { readonly found: ReadonlySet<AssembledNonterminal>; readonly pairs: ReadonlyMap<AssembledNonterminal, ReadonlySet<AssembledNonterminal>> } | undefined;
-
-	sittingBeside(slot: AssembledNonterminal): (other: AssembledNonterminal) => boolean {
-		this.#beside ??= slotsBesideEachOther(this.renderRule, { slots: this._slots });
-		const { found, pairs } = this.#beside;
-		return (other) => !found.has(slot) || !found.has(other) || pairs.get(slot)?.has(other) === true;
+		return this.stamped('configSlots').configSlots;
 	}
 
 	get soleSlot(): AssembledNonterminal | undefined {
-		const slots = this.configSlots;
-		return slots.length === 1 ? slots[0] : undefined;
+		return this.stamped('soleSlot').soleSlot;
 	}
 
-	get keywordConstructibleText(): string | undefined {
-		const r = this.renderRule;
-		const lead = r.type === SEQ ? r.members[0] : r;
-		if (lead === undefined || lead.type !== STRING) return undefined;
-		if (!this._slots.every((f) => !isRequired(f))) return undefined;
-		return lead.value;
-	}
-
-	innerSite(ctx: AdmitsOnlyTightCtx): InnerGap | undefined {
+	innerSite(ctx: InnerGapCtx): InnerGap | undefined {
 		return this.innerGaps(ctx).at(-1);
 	}
 
-	innerGaps(ctx: AdmitsOnlyTightCtx): readonly InnerGap[] {
+	innerGaps(ctx: InnerGapCtx): readonly InnerGap[] {
 		if (this.triviaInterior) return [];
-		const root = this.renderRule;
+		const root = ctx.rules[this.kind]!;
 		const owned = { owned: ownedSlotsOf(this._slots) };
 		if (!realizesEmpty(root, slotEmptiness(root, owned))) return [];
 		const occurrences: { readonly slot: AssembledNonterminal; readonly precedingTokens: number }[] = [];
@@ -2279,8 +2517,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 			const inner =
 				gap.conditional ||
 				rule.type === CHOICE ||
-				rule.multiplicity === 'optional' ||
-				rule.multiplicity === 'array' ||
+				!guaranteesOne(rule.multiplicity) ||
 				rule.optionalElement === true;
 			for (const child of renderRuleWalker.childrenOf(rule)) walk(child, { conditional: inner });
 		};
@@ -2313,20 +2550,8 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 			.map((occurrence) => ({ key: occurrence.slot.name, precedingTokens: occurrence.precedingTokens, slots: slotsAt(occurrence.precedingTokens) }));
 	}
 
-	#computing = false;
-
 	override get parameterless(): boolean {
-		if (this.#computing) return false;
-		this.#computing = true;
-		try {
-			return this.#computeParameterless();
-		} finally {
-			this.#computing = false;
-		}
-	}
-
-	#computeParameterless(): boolean {
-		return this.rawFactoryName !== undefined && this._slots.every(fillsItself);
+		return this.stamped('parameterless').parameterless;
 	}
 
 	override argumentOptional(ctx: ArgumentOptionalCtx): boolean {
@@ -2361,11 +2586,46 @@ export function holdsFixedText(slot: { values: readonly NodeOrTerminal[] }): boo
 	return value !== undefined && isFixedTextValue(value);
 }
 
-function fillsItself(slot: AssembledNonterminal): boolean {
+interface ParameterlessCtx {
+	readonly computing: Set<AbstractAssembledCompound>;
+}
+
+function fillsItself(slot: AssembledNonterminal, ctx: ParameterlessCtx): boolean {
 	const value = soleRequiredValue(slot);
 	if (value === undefined) return false;
 	if (!isNodeRef(value)) return isTerminalValue(value);
-	return !isUnresolvedRef(value.node) && storageNodeOf(value.node).parameterless;
+	return !isUnresolvedRef(value.node) && parameterlessOf(storageNodeOf(value.node), ctx);
+}
+
+function parameterlessOf(node: StorageNode, ctx: ParameterlessCtx): boolean {
+	if (!(node instanceof AbstractAssembledCompound) || node instanceof AssembledList) return node.parameterless;
+	if (ctx.computing.has(node)) return false;
+	ctx.computing.add(node);
+	try {
+		return node.rawFactoryName !== undefined && node.slots.every((slot) => fillsItself(slot, ctx));
+	} finally {
+		ctx.computing.delete(node);
+	}
+}
+
+function configSlotsOf(node: AbstractAssembledCompound): readonly AssembledNonterminal[] {
+	if (node.delimiterOf !== undefined) return node.slots.filter((slot) => slot.delimiterRole === 'input');
+	const real = node.slots.filter((slot) => slot.registeredOption === undefined);
+	return real.length > 0 || node.slots.every((slot) => slot.values.every(isFixedTextValue)) ? real : node.slots;
+}
+
+export function stampConfigFacts(nodes: Iterable<AssembledNode>): void {
+	for (const node of nodes) {
+		if (node.modelType === 'alias') continue;
+		const storage = storageNodeOf(node);
+		if (!(storage instanceof AbstractAssembledCompound)) continue;
+		const configSlots = configSlotsOf(storage);
+		storage.stamps = {
+			configSlots,
+			soleSlot: configSlots.length === 1 ? configSlots[0] : undefined,
+			parameterless: parameterlessOf(storage, { computing: new Set() })
+		};
+	}
 }
 
 export class AssembledBranch extends AbstractAssembledCompound {
@@ -2374,9 +2634,13 @@ export class AssembledBranch extends AbstractAssembledCompound {
 
 export class AssembledLexedPattern extends AbstractAssembledCompound {
 	readonly modelType = 'lexedPattern' as const;
+	readonly interiorTree: InteriorTree;
+	readonly immediate: boolean;
 
-	get immediate(): boolean {
-		return this.renderRule.immediate === true;
+	constructor(kind: string, simplifiedRule: SimplifiedRule, renderRule: RenderRule, opts: CompoundOpts) {
+		super(kind, simplifiedRule, renderRule, opts);
+		this.interiorTree = interiorTreeOf(renderRule);
+		this.immediate = renderRule.immediate === true;
 	}
 }
 
@@ -2410,16 +2674,14 @@ export class AssembledEnvelope<
 export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph'> {
 	override readonly modelType = 'polymorph' as const;
 
-	get arms(): readonly SimplifiedRule[] {
-		const body = this.simplifiedRule;
-		return body.type === CHOICE ? body.members : [];
-	}
+	readonly arms: readonly string[];
+	readonly defaultArms: ReadonlySet<string>;
 
-	#defaultArms: ReadonlySet<SimplifiedRule> | undefined;
-
-	get defaultArms(): ReadonlySet<SimplifiedRule> {
-		this.#defaultArms ??= new Set(this.arms.filter((arm) => readBag(arm.annotations)?.default === true));
-		return this.#defaultArms;
+	constructor(kind: string, simplifiedRule: SimplifiedRule, renderRule: RenderRule, opts: CompoundOpts) {
+		super(kind, simplifiedRule, renderRule, opts);
+		const arms = simplifiedRule.type === CHOICE ? simplifiedRule.members.flatMap((arm) => (arm.type === SYMBOL ? [arm] : [])) : [];
+		this.arms = arms.map((arm) => arm.name);
+		this.defaultArms = new Set(arms.filter((arm) => readBag(arm.annotations)?.default === true).map((arm) => arm.name));
 	}
 }
 
@@ -2468,7 +2730,7 @@ export function optionalFlankSlots(node: AssembledNode): readonly AssembledNonte
 }
 
 export function separatorRequired(list: AssembledList): boolean {
-	return list.separatorRule !== undefined && list.resolvedSeparatorArm === undefined;
+	return list.separatorCandidateKindNames.length > 0 && list.resolvedSeparatorArm === undefined;
 }
 
 export type SlotBearingCompound = AuthoredCompound | AssembledList;
@@ -2498,7 +2760,7 @@ export function compoundModelTypeFor(
 	if (isAliasEnvelopeKind(kind, ctx)) return 'supertypeEnvelope';
 	if (body.type === SYMBOL) return 'envelope';
 	if (body.type === SEQ && body.members.length === 0) return 'envelope';
-	if (body.type === CHOICE && (body.multiplicity === 'array' || body.multiplicity === 'nonEmptyArray'))
+	if (body.type === CHOICE && isRepeatedMultiplicity(body.multiplicity))
 		return 'envelope';
 	if (body.type === CHOICE && body.members.length > 0 && body.members.every(isLeafShapedMember)) {
 		if (body.fieldName !== undefined && ctx.variantParents?.has(kind) !== true) return 'branch';
@@ -2546,12 +2808,13 @@ export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx
 export abstract class AssembledLeaf<R extends AnyRule = RenderRule> extends AssembledNodeBase<R> {
 	freeText?: true;
 
-	get immediate(): boolean {
-		return 'immediate' in this.rule && this.rule.immediate === true;
-	}
+	readonly immediate: boolean;
+	readonly tokenized: boolean;
 
-	get tokenized(): boolean {
-		return 'tokenized' in this.rule && this.rule.tokenized === true;
+	constructor(kind: string, rule: R, opts: ConstructorParameters<typeof AssembledNodeBase>[2]) {
+		super(kind, rule, opts);
+		this.immediate = 'immediate' in rule && rule.immediate === true;
+		this.tokenized = 'tokenized' in rule && rule.tokenized === true;
 	}
 }
 
@@ -2569,29 +2832,22 @@ export class AssembledPattern extends AssembledLeaf<RenderRule> {
 		}
 	) {
 		super(kind, rule, opts);
-		this.#textPattern = opts.textPattern;
+		this.pattern = rule.type === PATTERN ? rule.value || undefined : undefined;
+		this.textPattern = opts.textPattern ?? this.pattern;
+		this.fixedLiteralText = rule.type === PATTERN ? undefined : collectFixedLiteral(rule, { tokenized: false, deterministic: false, wordMatcher: this.wordMatcher });
 	}
 
-	readonly #textPattern: string | undefined;
-
-	get pattern(): string | undefined {
-		return this.rule.type === PATTERN ? this.rule.value || undefined : undefined;
-	}
-
-	get textPattern(): string | undefined {
-		return this.#textPattern ?? this.pattern;
-	}
-
-	get fixedLiteralText(): string | undefined {
-		if (this.rule.type === PATTERN) return undefined;
-		return collectFixedLiteral(this.rule, { tokenized: false, deterministic: false, wordMatcher: this.wordMatcher });
-	}
+	readonly pattern: string | undefined;
+	readonly textPattern: string | undefined;
+	readonly fixedLiteralText: string | undefined;
 }
 
 export class AssembledKeyword extends AssembledLeaf<StringRule> {
 	readonly modelType = 'keyword' as const;
 	readonly resolvedKind?: string;
 	readonly resolvedKindId?: number;
+	readonly text: string;
+	override readonly stampExpression: string;
 
 	constructor(
 		kind: string,
@@ -2603,6 +2859,8 @@ export class AssembledKeyword extends AssembledLeaf<StringRule> {
 		}
 	) {
 		super(kind, rule, opts);
+		this.text = rule.value;
+		this.stampExpression = `${JSON.stringify(rule.value)} as const`;
 		if (rule.resolvedKindId !== undefined) {
 			this.resolvedKindId = rule.resolvedKindId;
 			this.resolvedKind = findKindEntryById({ entries: opts.kindEntries, id: rule.resolvedKindId })?.kind;
@@ -2613,20 +2871,12 @@ export class AssembledKeyword extends AssembledLeaf<StringRule> {
 		}
 	}
 
-	get text(): string {
-		return this.rule.value;
-	}
-
 	override get parameterless(): boolean {
 		return true;
 	}
 
 	override get storage(): KindStorage {
 		return 'kindId';
-	}
-
-	override get stampExpression(): string {
-		return `${JSON.stringify(this.rule.value)} as const`;
 	}
 
 }
@@ -2636,6 +2886,8 @@ export class AssembledPunctuation extends AssembledLeaf<StringRule> {
 	readonly unbuildable: boolean;
 	readonly resolvedKind?: string;
 	readonly resolvedKindId?: number;
+	readonly text: string;
+	override readonly stampExpression: string;
 
 	constructor(
 		kind: string,
@@ -2643,6 +2895,8 @@ export class AssembledPunctuation extends AssembledLeaf<StringRule> {
 		opts: KindFacts & { hidden?: boolean }
 	) {
 		super(kind, rule, { ...opts, hidden: opts.hidden ?? true });
+		this.text = rule.value;
+		this.stampExpression = `${JSON.stringify(rule.value)} as const`;
 		this.unbuildable = rule.value.includes('\0');
 		if (this.unbuildable) this.factoryName = undefined;
 		if (rule.resolvedKindId !== undefined) {
@@ -2663,13 +2917,6 @@ export class AssembledPunctuation extends AssembledLeaf<StringRule> {
 		return 'kindId';
 	}
 
-	override get stampExpression(): string {
-		return `${JSON.stringify(this.rule.value)} as const`;
-	}
-
-	get text(): string {
-		return this.rule.value;
-	}
 
 }
 
@@ -2703,6 +2950,8 @@ export function enumChoiceOf(simplified: RenderRule, ctx: EnumChoiceCtx): Choice
 
 export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
 	readonly modelType = 'enum' as const;
+	readonly values: string[];
+	override readonly immediate: boolean;
 	readonly resolvedKinds: readonly string[];
 	readonly resolvedKindIds: readonly number[];
 	readonly resolvedByText: ReadonlyMap<string, { readonly kind: string; readonly id: number }>;
@@ -2716,11 +2965,14 @@ export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
 		}
 	) {
 		super(kind, rule, opts);
+		const literalMembers = enumLiteralMembersOf(rule);
+		this.immediate = literalMembers.length > 0 && literalMembers.every((member) => member.immediate === true);
+		this.values = enumValuesOf(rule);
 		const resolved: string[] = [];
 		const resolvedIds: number[] = [];
 		const byText = new Map<string, { kind: string; id: number }>();
 		const textById = new Map<number, string>();
-		for (const member of this.literalMembers) {
+		for (const member of literalMembers) {
 			const text = literalTextOf(member);
 			if (text === undefined) continue;
 			const entry =
@@ -2749,18 +3001,6 @@ export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
 		}
 	}
 
-	get literalMembers(): readonly RenderRule[] {
-		return enumLiteralMembersOf(this.rule);
-	}
-
-	override get immediate(): boolean {
-		return this.literalMembers.length > 0 && this.literalMembers.every((member) => member.immediate === true);
-	}
-
-	get values(): string[] {
-		return enumValuesOf(this.rule);
-	}
-
 	override get storage(): KindStorage {
 		return 'kindId';
 	}
@@ -2786,6 +3026,9 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 	}
 	readonly #subtypes: readonly NodeOrTerminal[];
 	readonly variantOwner: string;
+	readonly declared: boolean;
+	readonly subtypeParseNames: Readonly<Record<string, string>> | undefined;
+	readonly subtypeRestampPairs: ReadonlyArray<readonly [string, string]> | undefined;
 	transitiveParseKinds?: readonly NodeOrTerminal[];
 	optionDefaultArm?: string;
 
@@ -2796,6 +3039,11 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		opts: KindFacts
 	) {
 		super(kind, rule, { ...opts, hidden: true, rowless: 'supertype' });
+		this.declared = rule.type === SUPERTYPE && rule.declared === true;
+		const parseNames = rule.type === SUPERTYPE ? subtypeParseNamesOf(rule) : {};
+		this.subtypeParseNames = Object.keys(parseNames).length > 0 ? parseNames : undefined;
+		const restamps = rule.type === SUPERTYPE ? subtypeRestampPairsOf(rule) : [];
+		this.subtypeRestampPairs = restamps.length > 0 ? restamps : undefined;
 		this.variantOwner = copyBaseOf(opts.provenance?.splitFrom)(kind);
 		this.#subtypes = subtypes.map(
 			({ name, storageKindId, ...armFacts }): NodeOrTerminal => ({
@@ -2824,30 +3072,16 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		return this.optionDefaultArm === undefined ? undefined : this.variantSubtypes?.find((ref) => ref.variant === this.optionDefaultArm);
 	}
 
-	get declared(): boolean {
-		return this.rule.type === SUPERTYPE && this.rule.declared === true;
-	}
-
 	get subtypeNames(): readonly string[] {
 		return this.#subtypes.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
-	}
-
-	get subtypeParseNames(): Readonly<Record<string, string>> | undefined {
-		if (this.rule.type !== SUPERTYPE) return undefined;
-		const pairs = subtypeParseNamesOf(this.rule);
-		return Object.keys(pairs).length > 0 ? pairs : undefined;
-	}
-
-	get subtypeRestampPairs(): ReadonlyArray<readonly [string, string]> | undefined {
-		if (this.rule.type !== SUPERTYPE) return undefined;
-		const pairs = subtypeRestampPairsOf(this.rule);
-		return pairs.length > 0 ? pairs : undefined;
 	}
 }
 
 export type SeparatedListElementRule = SymbolRule | ChoiceRule;
 
 export type SeparatorTokenArm = StringRule | SymbolRule;
+
+export type SeparatorCandidate = Pick<StringRule, 'type' | 'value'> | Pick<SymbolRule, 'type' | 'name' | 'kindId'>;
 
 export interface SeparatorArms {
 	readonly tokens: readonly SeparatorTokenArm[];
@@ -2871,9 +3105,16 @@ export function separatorArmsOf(rule: Rule<'normalize'>): SeparatorArms {
 export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, 'list'> {
 	override readonly modelType = 'list' as const;
 	readonly elements: readonly NodeOrTerminal[];
-	readonly separatorRule: RenderRule | undefined;
-	readonly separatorTokenArms: readonly SeparatorTokenArm[];
+	readonly separatorCandidates: readonly SeparatorCandidate[];
+	readonly separatorCandidateKindNames: readonly string[];
+	readonly nonEmpty: boolean;
+	readonly terminatedSeparator: boolean;
+	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
+
+	get defaultDelimiter(): string {
+		return this.resolvedDelimiterArm ?? 'Delimiter.None';
+	}
 	resolvedSeparatorArm?: string;
 
 	constructor(
@@ -2905,8 +3146,13 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 			{ ...ctx, stampArmFieldNamesAsParseName: true },
 			rule.multiplicity === 'nonEmptyArray' ? 'nonEmptyArray' : 'array'
 		);
-		this.separatorRule = separatorRule;
-		this.separatorTokenArms = separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens;
+		this.separatorCandidates = (separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens).map(
+			(arm): SeparatorCandidate => (arm.type === STRING ? { type: STRING, value: arm.value } : { type: SYMBOL, name: arm.name, kindId: arm.kindId })
+		);
+		this.separatorCandidateKindNames = this.separatorCandidates.map((arm) => (arm.type === STRING ? arm.value : arm.name));
+		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
+		this.terminatedSeparator = rule.separator?.terminated === true;
+		this.separator = canonicalSeparatedListField(this).separator;
 	}
 
 	get leadingDelimiter(): 'mandatory' | 'optional' | 'none' {
@@ -2917,32 +3163,16 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		return canonicalSeparatedListField(this).trailingDelimiter;
 	}
 
-	get separatorCandidateKindNames(): readonly string[] {
-		return this.separatorTokenArms.map((arm) => (arm.type === STRING ? arm.value : arm.name));
-	}
-
 	override get parameterless(): boolean {
 		return false;
-	}
-
-	get nonEmpty(): boolean {
-		return this.rule.multiplicity === 'nonEmptyArray';
 	}
 
 	override argumentOptional(ctx: ArgumentOptionalCtx): boolean {
 		return !this.nonEmpty && super.argumentOptional(ctx);
 	}
 
-	get terminatedSeparator(): boolean {
-		return this.rule.separator?.terminated === true;
-	}
-
 	get singleElementNeedsTrailing(): boolean {
 		return this.terminatedSeparator && this.trailingDelimiter === 'optional';
-	}
-
-	get separator(): string | undefined {
-		return canonicalSeparatedListField(this).separator;
 	}
 }
 
@@ -2976,7 +3206,7 @@ export function fromFunctionNameOf(identity: { readonly factoryName?: string | u
 	return `coerceTo${identity.typeName}`;
 }
 
-export class AssembledAlias<T extends StorageNode = StorageNode> {
+export class AssembledAlias<T extends StorageNode = StorageNode> extends SurfacedNode {
 	readonly modelType = 'alias' as const;
 	readonly kind: string;
 	readonly kindEntry: GeneratedKindEntry | undefined;
@@ -2990,10 +3220,8 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	readonly hidden: boolean;
 	factoryName: string | undefined;
 	irKey: string;
-	readonly annotations: RuleAnnotations | undefined;
 	readonly tokenForm: boolean;
 	typeKey: string | undefined = undefined;
-	readonly metadata: OpaqueFacts = opaqueFacts({});
 	userFacing: boolean = true;
 	factoryInline: boolean = false;
 	triviaInterior: boolean = false;
@@ -3007,8 +3235,8 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	#storageNode: T | undefined;
 
 	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
-		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, annotations: this.annotations } = identity);
-		this.tokenForm = tokenFormOf(this.annotations);
+		super();
+		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, tokenForm: this.tokenForm } = identity);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
 	}
@@ -3092,11 +3320,12 @@ export interface NodesCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
 }
 
-export const isNullableMultiplicity = (rule: RenderRule): boolean =>
-	rule.multiplicity === 'optional' || rule.multiplicity === 'array';
-
 export interface AdmitsOnlyTightCtx {
 	readonly tight?: ReadonlyMap<RuleId, ReadonlySet<SeamRole>>;
+}
+
+export interface InnerGapCtx extends AdmitsOnlyTightCtx {
+	readonly rules: Readonly<Record<string, RenderRule>>;
 }
 
 export interface LeftmostWalkCtx extends AdmitsOnlyTightCtx {
@@ -3209,7 +3438,7 @@ function coreLeftmostImmediate(rule: RenderRule | undefined, ctx: LeftmostWalkCt
 
 export function leftmostTerminalImmediate(rule: RenderRule | undefined, ctx: LeftmostWalkCtx): boolean {
 	if (!rule) return false;
-	if (isNullableMultiplicity(rule)) return false;
+	if (!guaranteesOne(rule.multiplicity)) return false;
 	return coreLeftmostImmediate(rule, ctx);
 }
 
@@ -3441,7 +3670,7 @@ function ruleEdgeClass(
 	visiting: Set<string>
 ): SeamEdgeClass {
 	if (!rule) return 'varies';
-	if (isNullableMultiplicity(rule)) return 'varies';
+	if (!guaranteesOne(rule.multiplicity)) return 'varies';
 	switch (rule.type) {
 		case 'STRING': {
 			const c = side === 'starts' ? rule.value[0] : rule.value[rule.value.length - 1];
@@ -3512,7 +3741,7 @@ function ruleEdgeCharSet(
 	nullableMember = false
 ): ReadonlySet<string> | undefined {
 	if (!rule) return undefined;
-	if (!nullableMember && isNullableMultiplicity(rule)) return undefined;
+	if (!nullableMember && !guaranteesOne(rule.multiplicity)) return undefined;
 	switch (rule.type) {
 		case 'STRING': {
 			const c = side === 'starts' ? rule.value[0] : rule.value[rule.value.length - 1];
@@ -3522,7 +3751,7 @@ function ruleEdgeCharSet(
 			const members = side === 'starts' ? rule.members : [...rule.members].reverse();
 			const union = new Set<string>();
 			for (const m of members) {
-				const nullable = isNullableMultiplicity(m);
+				const nullable = !guaranteesOne(m.multiplicity);
 				const s = ruleEdgeCharSet(m, side, ctx, new Set(visiting), nullable);
 				if (s === undefined) return undefined;
 				for (const c of s) union.add(c);

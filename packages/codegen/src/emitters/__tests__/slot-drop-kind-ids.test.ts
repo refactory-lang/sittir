@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AbstractAssembledCompound, extractSeparatorKindId } from '../../compiler/model/node-map.ts';
-import { fieldTaggedLiterals, slotDropKindIds } from '../shared.ts';
+import { AbstractAssembledCompound, extractSeparatorKindId, taggedLiteralsOf } from '../../compiler/model/node-map.ts';
+import { slotDropKindIds } from '../shared.ts';
 
 const slot = (values: object[]) => ({ name: 'items', fieldName: undefined, values }) as never;
 const list = (...values: object[]) => slot(values.map((value) => ({ multiplicity: 'array', ...value })));
@@ -31,17 +31,10 @@ describe('the stamps a separator and a field-tagged literal carry', () => {
 	});
 
 	it('keeps two stamped symbols of one spelling under a field', () => {
-		const owner = {
-			renderRule: {
-				type: 'FIELD',
-				fieldName: 'right',
-				members: [string({ resolvedKindId: 11 }), string({ resolvedKindId: 12 })]
-			}
-		};
-		Object.setPrototypeOf(owner, AbstractAssembledCompound.prototype);
-		const wrapped = { ...owner, renderRule: { type: 'SEQ', fieldName: 'right', members: owner.renderRule.members } };
+		const rule = { type: 'SEQ', fieldName: 'right', members: [string({ resolvedKindId: 11 }), string({ resolvedKindId: 12 })] };
+		const wrapped = { fieldTaggedLiterals: taggedLiteralsOf(rule as never) };
 		Object.setPrototypeOf(wrapped, AbstractAssembledCompound.prototype);
-		expect(fieldTaggedLiterals(wrapped as never).get('right')).toEqual([
+		expect(wrapped.fieldTaggedLiterals.get('right')).toEqual([
 			{ text: ',', kindId: 11 },
 			{ text: ',', kindId: 12 }
 		]);

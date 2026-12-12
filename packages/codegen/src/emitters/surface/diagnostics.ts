@@ -1,14 +1,13 @@
-import { completeNodeMap, type Compilation } from '../../compiler/compile.ts';
+import { carryingRecords, completeNodeMap, type Compilation } from '../../compiler/compile.ts';
 import { backtrackingRecord } from '../../compiler/diagnostics/pattern-backtracking.ts';
 import { blockedRecords, EXPECT_DIAGNOSTICS_STALE, type AssembledDiagnosis, expectationsInEitherSpelling, staleExpectEntries, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { textlessLeafKinds } from '../built-from-text.ts';
 import { collectInteriors } from '../interior.ts';
-import { collectKindEntries } from '../kind-discriminant.ts';
-import { deriveSurface, surfaceDerived } from './surface.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 
 function externalsReadAsOf(raw: RawGrammar): (kind: string) => readonly string[] {
 	const externals = new Set(ruleListParts(raw.externals ?? []).names);
@@ -59,7 +58,6 @@ const RECORDS = new WeakMap<object, readonly GrammarDiagnostic[]>();
 function surfacedRecordsOf(nodeMap: NodeMap, linked: LinkedGrammar, evaluated: RawGrammar): readonly GrammarDiagnostic[] {
 	const known = RECORDS.get(nodeMap);
 	if (known !== undefined) return known;
-	if (!surfaceDerived(nodeMap)) deriveSurface({ nodeMap, generatedIdTables: linked.generatedIdTables });
 	const records = [...renderAsEntryRecords(nodeMap, linked, evaluated), ...interiorBacktrackingRecords(nodeMap, evaluated.name)];
 	RECORDS.set(nodeMap, records);
 	return records;
@@ -95,7 +93,15 @@ export function surfaceDiagnosis(diagnosis: DiagnosisToSurface, allowDiagnostics
 	const { assembled } = diagnosis;
 	if (assembled === undefined) return diagnosis;
 	const { evaluated, collected, surfacedCompilerAt } = assembled;
-	if (!RECORDS.has(collected.nodeMap)) completeNodeMap(collected, evaluated.name);
+	if (!RECORDS.has(collected.nodeMap)) {
+		try {
+			carryingRecords({ grammar: evaluated.name, records: [] }, () => completeNodeMap(collected, evaluated.name));
+		} catch (error) {
+			if (!(error instanceof EmitHaltedError)) throw error;
+			const refused = error.blocking as readonly GrammarDiagnostic[];
+			return { grammarDiagnostics: [...diagnosis.grammarDiagnostics, ...refused], blocked: [...diagnosis.blocked, ...refused] };
+		}
+	}
 	const records = surfacedRecordsOf(collected.nodeMap, collected.linked, evaluated);
 	const placed = placedAt(diagnosis.grammarDiagnostics, surfacedCompilerAt, records, evaluated, allowDiagnostics);
 	return { grammarDiagnostics: placed.grammarDiagnostics, blocked: [...diagnosis.blocked, ...placed.blocked] };

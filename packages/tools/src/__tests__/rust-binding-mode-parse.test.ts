@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
+import { evaluateGrammar, type ParserLanguage } from '../codegen-surface.ts';
 import { languageAt, treeParser, upstreamWasmPath, type TSNode } from '../validate/common.ts';
 
 const inFunction = (statement: string): string => `fn f() { ${statement} }\n`;
@@ -42,11 +43,11 @@ const WITNESSES = [
 	'fn f() { match Some(1) { ref Some(a) => 0, _ => 1 }; }\n'
 ];
 
-function namedSpans(root: TSNode): Set<string> {
+function namedSpans(root: TSNode, except: ReadonlySet<string> = new Set()): Set<string> {
 	const spans = new Set<string>();
 	const pending = [root];
 	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
-		if (node.isNamed && !node.isError) spans.add(`${node.startIndex}-${node.endIndex}`);
+		if (node.isNamed && !node.isError && !except.has(node.type)) spans.add(`${node.startIndex}-${node.endIndex}`);
 		for (const child of node.children) if (child !== null) pending.push(child);
 	}
 	return spans;
@@ -55,20 +56,26 @@ function namedSpans(root: TSNode): Set<string> {
 async function parsers() {
 	const wasm = upstreamWasmPath('rust');
 	if (wasm === undefined) throw new Error('no upstream parser for rust');
-	return {
-		upstream: treeParser(await languageAt(wasm)),
-		ours: treeParser(await languageAt(join(sittirDirOf({ dir: grammarPackageDir('rust') }), 'parser.wasm')))
-	};
+	const ours = await languageAt(join(sittirDirOf({ dir: grammarPackageDir('rust') }), 'parser.wasm'));
+	return { upstream: treeParser(await languageAt(wasm)), ours: treeParser(ours), removed: await removedByReauthoring(ours) };
 }
 
-describe('rust narrows a typed parameter and a binding mode to what rustc accepts, and reads every valid text as upstream does', () => {
+async function removedByReauthoring({ language }: ParserLanguage): Promise<ReadonlySet<string>> {
+	const { ruleCauses = {} } = await evaluateGrammar('rust');
+	const named = Object.values(ruleCauses).flatMap((declaration) =>
+		declaration.kind === 'reauthored' ? declaration.causes.flatMap(({ witnesses = [] }) => witnesses.flatMap(({ form }) => form.flatMap((item) => (typeof item === 'string' ? [] : [item.symbol])))) : []
+	);
+	return new Set(named.filter((kind) => language.idForNodeType(kind, true) === null));
+}
+
+describe('rust narrows a typed parameter and a binding mode to what rustc accepts, and reads every valid text as upstream does, but for the kinds its reauthored rules remove', () => {
 	it.each([...MUT_BEFORE_CLOSE_PAREN, ...KEYWORDS_AFTER_A_BINDING_MODE])('reads %j as upstream does', async (text) => {
-		const { upstream, ours } = await parsers();
+		const { upstream, ours, removed } = await parsers();
 		using theirs = upstream.parse(text);
 		using mine = ours.parse(text);
 		expect(mine.root.hasError).toBe(theirs.root.hasError);
 		const spans = namedSpans(mine.root);
-		expect([...namedSpans(theirs.root)].filter((span) => !spans.has(span))).toEqual([]);
+		expect([...namedSpans(theirs.root, removed)].filter((span) => !spans.has(span))).toEqual([]);
 	});
 
 	it.each(WITNESSES)('refuses %j, which upstream accepts and rustc rejects', async (text) => {

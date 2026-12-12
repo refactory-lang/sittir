@@ -1,8 +1,7 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { PORTABLE_SURFACE_FILE, PORTABLE_TABLE_FILE, grammarNodeTypeName, grammarTypePrefix, languageApiName, moduleSpecifier } from '../grammars.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { spelledTriviaTable } from './surface/trivia.ts';
-import { ownTextLeaf } from './shared.ts';
+import { ownTextLeaf } from '../compiler/model/shared.ts';
 import { BUILDER_MODES, irModuleOf } from './overlays/module.ts';
 
 export interface EmitEngineConfig {
@@ -27,7 +26,7 @@ export interface SpelledTriviaBuilder {
 }
 
 export function spelledTriviaBuilders(nodeMap: NodeMap): SpelledTriviaBuilder[] {
-	const table = spelledTriviaTable(nodeMap);
+	const table = nodeMap.spelledTrivia;
 	if (table === undefined || 'reason' in table) return [];
 	return table.forms.flatMap((form) => {
 		const node = nodeMap.nodes.get(form.kind)!;

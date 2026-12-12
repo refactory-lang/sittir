@@ -4,8 +4,8 @@ import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { buildRuleCatalog } from '../../compiler/rule-catalog.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { isBlankVariantName } from '../primitives/variant.ts';
-import { subFactoriesOf } from '../../emitters/surface/sub-factories.ts';
-import { flattenedVariantParents } from '../../emitters/surface/ir-surface.ts';
+import { subFactoriesOf } from '../../compiler/model/sub-factories.ts';
+import { flattenedVariantParents } from '../../compiler/model/ir-surface.ts';
 
 const BASE =
 	"expr: ($) => choice(prec.left(1, seq(field('left', $.num), '+', field('right', $.num))), prec.left(2, seq(field('left', $.num), '*', field('right', $.num))), prec.left(3, seq(field('left', $.num), '<', field('right', $.num))), seq('#', field('left', $.num), 'in', field('right', $.num))), num: () => /[0-9]+/";

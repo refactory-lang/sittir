@@ -1,13 +1,20 @@
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import regex from '../src/index.ts';
 
-const engine = await regex.createEngine();
+const engines = { object: await regex.createEngine({ nodeStorage: 'object' }), arena: await regex.createEngine({ nodeStorage: 'arena' }) };
 
-it('a parsed leaf carries $query like any node; its facet is empty', () => {
+describe.each(Object.entries(engines))('a parsed leaf in %s storage', (_, engine) => {
 	const leaf = engine.parse('ab').$query().$descendants.ofType(engine.kinds.PatternCharacter).find()!;
-	expect(leaf.$type).toBe(engine.kinds.PatternCharacter);
-	expect(typeof (leaf as { $query?: unknown }).$query).toBe('function');
-	expect(Object.keys(engine.query(leaf))).toEqual(['$children', '$descendants']);
-	expect(Array.from(engine.query(leaf).$descendants)).toEqual([]);
-	expect(Array.from(engine.query(leaf).$children)).toEqual([]);
+
+	it('carries no $query or $snapshot', () => {
+		expect(leaf.$type).toBe(engine.kinds.PatternCharacter);
+		expect('$query' in leaf).toBe(false);
+		expect('$snapshot' in leaf).toBe(false);
+	});
+
+	it('takes its empty facet from engine.query', () => {
+		expect(Object.keys(engine.query(leaf))).toEqual(['$children', '$descendants']);
+		expect(Array.from(engine.query(leaf).$descendants)).toEqual([]);
+		expect(Array.from(engine.query(leaf).$children)).toEqual([]);
+	});
 });

@@ -1,8 +1,32 @@
 import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
+import ts from 'typescript6';
 import { NATIVE_NAPI_CONFIG, REPO_ROOT, grammarPackageDir, nativeBinaryName, nativeBindingDir, nativeCrateDir, type GrammarName } from '@sittir/codegen/grammars';
 import { addonFileName, engineLibraryName, engineStampOf, hostPlatform, platformSuffix, stdLibrariesLinkedBy } from '@sittir/common/engine';
 import { packageBin, run } from './spawn.ts';
+
+export function moduleSpecifiersOf(text: string): string[] {
+	const found: string[] = [];
+	const visit = (node: ts.Node): void => {
+		if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier !== undefined && ts.isStringLiteral(node.moduleSpecifier)) found.push(node.moduleSpecifier.text);
+		if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument) && ts.isStringLiteral(node.argument.literal)) found.push(node.argument.literal.text);
+		if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments[0] !== undefined && ts.isStringLiteral(node.arguments[0])) found.push(node.arguments[0].text);
+		ts.forEachChild(node, visit);
+	};
+	visit(ts.createSourceFile('module.ts', text, ts.ScriptTarget.Latest, true));
+	return found;
+}
+
+export function forwardedSubpaths(pkg: string, sourceDir: string): string[] {
+	const specifiers = readdirSync(sourceDir, { recursive: true, encoding: 'utf8' })
+		.filter((file) => file.endsWith('.ts'))
+		.flatMap((file) => moduleSpecifiersOf(readFileSync(join(sourceDir, file), 'utf8')));
+	return [...new Set(specifiers.filter((specifier) => specifier.startsWith(`${pkg}/`)).map((specifier) => `.${specifier.slice(pkg.length)}`))].sort();
+}
+
+export function unforwardedExportGaps(published: readonly string[], forwarded: readonly string[]): string[] {
+	return published.filter((subpath) => !forwarded.includes(subpath)).map((subpath) => `${subpath}: published but forwarded by nothing`);
+}
 
 export interface PlatformPackageManifest {
 	readonly name: string;
@@ -109,6 +133,40 @@ export function nativePackGaps(entries: readonly string[], binding: PackedBindin
 export function unexpectedNativeFiles(entries: readonly string[], binding: PackedBinding): string[] {
 	const shipped = new Set(shippedNative(binding));
 	return unpacked(entries).filter((file) => file.startsWith('native/') && !shipped.has(file));
+}
+
+export interface WorkspaceManifest {
+	readonly name: string;
+	readonly private?: boolean;
+	readonly dependencies?: Readonly<Record<string, string>>;
+	readonly peerDependencies?: Readonly<Record<string, string>>;
+	readonly optionalDependencies?: Readonly<Record<string, string>>;
+}
+
+export function privateDependencyGaps(manifests: readonly WorkspaceManifest[]): string[] {
+	const unpublished = new Set(manifests.filter((manifest) => manifest.private === true).map((manifest) => manifest.name));
+	return manifests
+		.filter((manifest) => manifest.private !== true)
+		.flatMap(({ name, dependencies, peerDependencies, optionalDependencies }) =>
+			Object.keys({ ...dependencies, ...peerDependencies, ...optionalDependencies })
+				.filter((dependency) => unpublished.has(dependency))
+				.map((dependency) => `${name}: depends on ${dependency}, which is not published`)
+		);
+}
+
+export type ExportMap = Readonly<Record<string, Readonly<Record<string, string>>>>;
+
+export function exportGaps(workspace: ExportMap, packed: ExportMap, entries: readonly string[], workspaceOnly: readonly string[]): string[] {
+	const held = new Set(entries.map((entry) => entry.replace(/^package\//, './')));
+	const dropped = Object.keys(workspace)
+		.filter((subpath) => !(subpath in packed) && !workspaceOnly.includes(subpath))
+		.map((subpath) => `${subpath}: exported in the workspace but not by the pack`);
+	const missing = Object.entries(packed).flatMap(([subpath, conditions]) =>
+		Object.entries(conditions)
+			.filter(([, target]) => !held.has(target))
+			.map(([condition, target]) => `${subpath}: ${condition} points at ${target}, which the pack does not hold`)
+	);
+	return [...dropped, ...missing];
 }
 
 export interface GrammarManifest {

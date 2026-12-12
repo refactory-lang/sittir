@@ -33,7 +33,6 @@ export {
 	coerceToTypeItem as buildTypeItem,
 	coerceToFunctionItem as buildFunctionItem,
 	coerceToFunctionSignatureItem as buildFunctionSignatureItem,
-	coerceToFunctionModifiers as buildFunctionModifiers,
 	coerceToWhereClause as buildWhereClause,
 	coerceToWherePredicate as buildWherePredicate,
 	coerceToTraitItem as buildTraitItem,

@@ -306,49 +306,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between function_modifiers, foreign_mod_item_semi, foreign_mod_item_body on 'extern' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "function_modifiers",
-          "foreign_mod_item_semi",
-          "foreign_mod_item_body"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "function_modifiers"
-        ],
-        [
-          "foreign_mod_item_semi",
-          "foreign_mod_item"
-        ],
-        [
-          "foreign_mod_item_body",
-          "foreign_mod_item"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'unsafe'"
-        ],
-        "lookahead": "'extern'",
-        "interpretations": [
-          "foreign_mod_item_semi",
-          "foreign_mod_item_body",
-          "function_modifiers_repeat1"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
     "message": "conflict between parameters, tuple_struct_pattern on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -577,6 +534,20 @@
   },
   {
     "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "upstream declares the conflict foreign_mod_item, function_modifiers, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "foreign_mod_item",
+        "function_modifiers"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
     "code": "unclassifiable-shape",
     "severity": "error",
     "grammar": "rust",
@@ -636,7 +607,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "argument: arm 428 builds through its holder"
+    "message": "argument: arm 427 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -932,7 +903,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -940,7 +911,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -948,7 +919,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -956,7 +927,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -972,7 +943,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "comment.block.doc: arm 339's content slot places its text inside a container"
+    "message": "comment.block.doc: arm 338's content slot places its text inside a container"
   },
   {
     "scope": "grammar",
@@ -980,7 +951,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "comment.block.doc.inner: arm 339's content slot places its text inside a container"
+    "message": "comment.block.doc.inner: arm 338's content slot places its text inside a container"
   },
   {
     "scope": "grammar",
@@ -996,7 +967,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "comment.line.doc: arm 336's content slot places its text inside a container"
+    "message": "comment.line.doc: arm 335's content slot places its text inside a container"
   },
   {
     "scope": "grammar",
@@ -1004,7 +975,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "comment.line.doc.inner: arm 336's content slot places its text inside a container"
+    "message": "comment.line.doc.inner: arm 335's content slot places its text inside a container"
   },
   {
     "scope": "grammar",
@@ -1292,7 +1263,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1300,7 +1271,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1308,7 +1279,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1316,7 +1287,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1324,7 +1295,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1332,7 +1303,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1340,7 +1311,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 486 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1348,7 +1319,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 486 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1356,7 +1327,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 486 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1364,7 +1335,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 486 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1372,7 +1343,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 486 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1380,7 +1351,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 486 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1812,7 +1783,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.type_argument: arm 430 builds through its holder"
+    "message": "element.type_argument: arm 429 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1820,7 +1791,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call: arm 275 builds function through more than one form"
+    "message": "expression.call: arm 274 builds function through more than one form"
   },
   {
     "scope": "grammar",
@@ -1828,7 +1799,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.member: arm 275 builds function through more than one form"
+    "message": "expression.call.member: arm 274 builds function through more than one form"
   },
   {
     "scope": "grammar",
@@ -1836,7 +1807,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.qualified: arm 275 builds function through more than one form"
+    "message": "expression.call.qualified: arm 274 builds function through more than one form"
   },
   {
     "scope": "grammar",

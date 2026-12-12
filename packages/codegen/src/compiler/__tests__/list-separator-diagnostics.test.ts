@@ -34,8 +34,7 @@ describe('list separator and flank shapes are blocking records', () => {
 		expect(records.every((d) => d.severity === 'error' && d.canProceed === false)).toBe(true);
 		const statements = nodeMap.nodes.get('statements');
 		const statementsStorage = statements === undefined ? undefined : storageNodeOf(statements);
-		const separatorArms = statementsStorage instanceof AssembledList && statementsStorage.separatorRule?.type === CHOICE ? statementsStorage.separatorRule.members : [];
-		expect(separatorArms.map((arm) => (arm.type === SYMBOL ? arm.name : arm.type === STRING ? arm.value : arm.type))).toEqual(['source_file_text', ';', '\0']);
+		expect(statementsStorage instanceof AssembledList ? statementsStorage.separatorCandidateKindNames : []).toEqual(['source_file_text', ';', '\0']);
 		expect(blockedRecords(records, {}), 'the seven undeclared separators; the headless repeat raises no flank record').toHaveLength(7);
 		const floors = Object.fromEntries(LIST_CODES.map((code) => [code, owners(code)]));
 		expect(blockedRecords(records, floors)).toEqual([]);

@@ -1,8 +1,7 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
 import { copyBaseOf } from '../dsl/automatic-variants.ts';
-import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf } from './model/node-map.ts';
-import { opaqueFacts } from './opaque-facts.ts';
+import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenPassFacts } from './model/node-map.ts';
 import { linkFolds } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 
@@ -29,9 +28,9 @@ import type {
 	StringRule,
 	SupertypeRule
 } from '../types/rule.ts';
-import { subtypeParseNamesOf } from '../types/rule.ts';
+import { isRepeatedMultiplicity, isSingle, subtypeParseNamesOf } from '../types/rule.ts';
 import { declaresWhitespace, layoutSymbolsOf } from './model/layout-kinds.ts';
-import { delimitedLeafVerdicts, stampDelimited } from './model/delimited.ts';
+import { delimitedLeafVerdicts, stampDelimited, type ModelTrees } from './model/delimited.ts';
 import { stampDelimiterTokens } from './model/delimiter-facets.ts';
 import { stampFullForms } from './model/full-form.ts';
 import { stampTriviaInterior } from './model/trivia.ts';
@@ -324,10 +323,11 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	}
 	for (const node of nodes.values()) if (node.modelType === 'alias') void node.storageNode;
 	stampWhitespaceBuilders(nodes);
-	stampDelimiterTokens(nodes);
-	stampFullForms(nodes, wordMatcherRegex);
-	stampDelimited(nodes, wordMatcherRegex, normalized.lineEndings.breaks.chars);
-	recordUnguardedDelimiters(nodes, ctx);
+	const trees = { nodes, rules: normalized.normalizedRules };
+	stampDelimiterTokens(trees);
+	stampFullForms(trees, wordMatcherRegex);
+	stampDelimited(trees, wordMatcherRegex, normalized.lineEndings.breaks.chars);
+	recordUnguardedDelimiters(trees, ctx);
 	resolveCollidingNames(nodes, ctx);
 	resolveIrKeys(nodes);
 	stampFactoryInline(nodes, ctx, stampSupertypeClosures(nodes));
@@ -352,7 +352,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	for (const node of nodes.values()) {
 		markUserFacing(node, userFacingCtx);
 	}
-	linkFolds(nodes, new Map([...nodes].flatMap(([kind, node]) => { const fold = foldOf(node); return fold === undefined ? [] : [[kind, fold] as const]; })), normalized.generatedIdTables.folds);
+	linkFolds(nodes, new Map([...nodes.keys()].flatMap((kind) => { const fold = foldOf(normalized.normalizedRules[kind]); return fold === undefined ? [] : [[kind, fold] as const]; })), normalized.generatedIdTables.folds);
 	for (const node of nodes.values()) {
 		if (node.foldedInto !== undefined && node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto);
 	}
@@ -372,9 +372,8 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		for (const partition of own.values()) if (partition.form === 'refused') assembleDiagnostics.assembleWarnings.record(partition.failure);
 	}
 
-	const assembled: AssembledNodeMap = {
+	const assembled: AssembledNodeMap = unwrittenPassFacts({
 		name: normalized.name,
-		metadata: opaqueFacts({}),
 		root: normalized.root,
 		nodes,
 		nodeByRuleId,
@@ -402,7 +401,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		assembleWarnings: assembleDiagnostics.assembleWarnings.all,
 		namingEvents: assembleDiagnostics.namingEvents.all,
 		droppedKinds
-	};
+	});
 	assertWhitespaceAdmitted(assembled);
 	computeFieldStorageInfo(assembled);
 	stampExternalRoles(assembled, ctx);
@@ -430,11 +429,11 @@ function stampExternalRoles(nodeMap: NodeMap, ctx: AssembleCtx): void {
 const foldWalker = new RuleWalker<RenderRule>();
 
 function stampFixedWordFolds(nodeMap: NodeMap): void {
-	const layout = supertypeArmsOf([LAYOUT_SUPERTYPE], nodeMap.normalizedRules ?? {});
+	const layout = supertypeArmsOf([LAYOUT_SUPERTYPE], nodeMap.normalizedRules);
 	const isFixedWord = (rule: RenderRule): boolean => rule.type === SYMBOL && rule.nonterminal === false && rule.fieldName !== undefined && !layout.has(rule.name);
 	for (const node of nodeMap.nodes.values()) {
 		if (node.modelType === 'alias') continue;
-		if (node instanceof AbstractAssembledCompound) node.foldsFixedWord = foldWalker.fold(node.renderRule, false, (found, rule) => found || isFixedWord(rule));
+		if (node instanceof AbstractAssembledCompound) node.foldsFixedWord = foldWalker.fold(nodeMap.normalizedRules[node.kind]!, false, (found, rule) => found || isFixedWord(rule));
 	}
 }
 
@@ -716,7 +715,7 @@ function resolveHiddenRuleContent(
 	kindEntries: readonly GeneratedKindEntry[]
 ): SubtypeRef[] {
 	const rules = ctx.normalizedRules;
-	if (rule.multiplicity === 'array' || rule.multiplicity === 'nonEmptyArray' || rule.multiplicity === 'optional') {
+	if (!isSingle(rule.multiplicity)) {
 		return [];
 	}
 	if (rule.fieldName !== undefined) {
@@ -1207,7 +1206,7 @@ function peelSeparatedListCore(rule: SimplifiedRule): SimplifiedRule {
 }
 
 function isSeparatedListShape(rule: SimplifiedRule): boolean {
-	if (rule.multiplicity !== 'array' && rule.multiplicity !== 'nonEmptyArray') return false;
+	if (!isRepeatedMultiplicity(rule.multiplicity)) return false;
 	const sep = rule.separator;
 	if (sep === undefined) return false;
 	if (isNonterminalRuleType(sep.value)) return true;
@@ -1221,7 +1220,7 @@ function isStampedTerminal(rule: AnyRule): boolean {
 
 function isCountedLiteral(rule: AnyRule): boolean {
 	const multiplicity = (rule as { readonly multiplicity?: string }).multiplicity;
-	return rule.type === STRING && !isLexedRule(rule) && (multiplicity === 'array' || multiplicity === 'nonEmptyArray');
+	return rule.type === STRING && !isLexedRule(rule) && isRepeatedMultiplicity(multiplicity);
 }
 
 function hasSlotBearingContent(rule: SimplifiedRule): boolean {
@@ -1287,7 +1286,7 @@ function computeSignatures(_nodes: Map<string, AssembledNode>): SignaturePool {
 }
 
 export function recordUnguardedDelimiters(
-	nodes: ReadonlyMap<string, AssembledNode>,
+	trees: ModelTrees,
 	ctx: {
 		readonly grammar: Pick<AssembleCtx['grammar'], 'word' | 'reserved' | 'externals' | 'wordMatcher'>;
 		readonly assembleDiagnostics: AssembleDiagnosticsCollector;
@@ -1295,7 +1294,7 @@ export function recordUnguardedDelimiters(
 ): void {
 	const grammar = ctx.grammar;
 	const facts = { word: grammar.word, reserved: grammar.reserved, externals: new Set(ruleListParts(grammar.externals ?? []).names) };
-	for (const verdict of delimitedLeafVerdicts(nodes, grammar.wordMatcher, facts)) {
+	for (const verdict of delimitedLeafVerdicts(trees, grammar.wordMatcher, facts)) {
 		if (verdict.safety !== 'unguarded') continue;
 		ctx.assembleDiagnostics.assembleWarnings.record({
 			code: 'delimited-closer-unguarded',

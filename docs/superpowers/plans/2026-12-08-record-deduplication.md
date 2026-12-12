@@ -25,9 +25,10 @@
 ## PRs and status
 
 - **Tasks 1 to 4** merged from `perf/dedup-phase3` on 2026-12-08 as cc66efb49, and **the parity records (Tasks 7 and 10)** from master the same day as cdacd30ab, by sittir-implement. The parity records are recorded through the reader APIs, so every later task runs against them.
-- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11 and 12, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase).
+- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11, 12, 15, 17 and 18, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase). Task 15 joined on 2026-12-11: the user picked "Fold it in" over its own PR after this one, so the final gate, Codex's review and the paired session run once for both, the paired session taking Task 15's threshold rows. Task 17 joined the same day, the user taking care of its render gap in this PR rather than the next, its rows in the same paired session. Task 18, the same list's build gap, joined on 2026-12-12, the user picking "This PR"; it lands what this PR can, and Task 19 continues it in the next PR.
 - **The gates run once, on the PR's final head:** the full suite, validate history, the ARM64 paired runs, the census and Codex's review. Until then each task's commits stay green on the task's targeted tests, CI's cargo tests (navigation parity included) and the commit hooks (the user, 2026-12-09, replacing a gate per task). Each task's Status line names its branch, its head and what is left; the PR updates it as it pushes.
 - **Two renames ride the PR** (the user, 2026-12-09): the handle field `$entry` becomes `$textRef`, and `Arena.placeEntry` becomes `placeTextRef`, since each holds a TextRef now.
+- **Task 15 lands ahead of the transforms plan's list tasks** (the user, 2026-12-10: "dedupe plan rather").
 
 ## Review Focus
 
@@ -251,3 +252,84 @@ The position takes a row's `inner` word when the row holds no entries inside it,
 - [ ] **Step 2:** Report what the spec's § Measured at Phase 6 lists besides: native chunk residency, the chunk table's kind beside its base, link records under edit workloads, malformed python and rust, and the cost of interning a read's source.
 - [ ] **Step 3:** Fix a material regression in the implementation, the first-text row's included, and measure again. Arena storage is never slower than object storage.
 - [ ] **Step 4:** Report to brainstorm with the table; the PR is unarmed.
+
+## Follow-up: list memory
+
+### Task 15: A long run takes a chunk of its own
+
+**Status:** not started.
+
+The list-rebuild probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one long list's memory settling near the square of its length when its items are rebuilt one per step: 3000 items hold 177 MiB, where one copy takes 0.27 MiB. Each step's new run shares its chunk with records that outlive it, and a chunk is freed only when nothing in it is live. Reordering alone costs nothing. So a run of at least `longRunWords` words is written to a chunk sized exactly to it, as an allocation over the chunk limit already is, and a superseded long run frees its chunk whatever else lives on (the user, 2026-12-10: "Long runs, own chunks"). The cut is by size, not by kind: a run in a chunk shared only with other runs would still be pinned by an inner list's run that outlives it, since an edit inside a function body rewrites both the body's run and the root's. A run keeps its layout, a length word and one cell per item.
+
+**Files:**
+- Modify: the Rust file that defines `ARENA_CHUNK_SHIFT`: `ARENA_LONG_RUN_WORDS` beside it, exported through the codec the same way; native's chunk policy applies it wherever native writes a run.
+- Modify: `packages/common/src/record-cell.ts`: `CellFormat.longRunWords`, read in `cellFormatOf` from `codec.ARENA_LONG_RUN_WORDS`.
+- Modify: `packages/common/src/built-arena.ts`: `Chunks.alloc`, `Arena.#place`, `Arena.run`.
+- Modify: `docs/superpowers/probes/2026-12-10-list-rebuild-growth/probe.mts` and its README.
+- Test: `packages/rust/tests/long-lists.test.ts`.
+
+**Interfaces:**
+- Produces: `ARENA_LONG_RUN_WORDS: u32` (Rust); `CellFormat.longRunWords: number`; `Chunks.alloc(size: number, own?: boolean)`, which takes the own-chunk path (`#claim(#push(size), size)`) when `own` is set or `size` passes the limit; `Arena.#place(size: number, count: number, own?: boolean)`. `Arena.run(length)` keeps its signature and passes `own` when `length + 1 >= format.longRunWords`.
+
+- [ ] **Step 1: The nested shape, measured before any change.** Add a shape to the probe: a parsed file of N functions whose bodies hold M statements, where each step rebuilds one statement inside one body, which rewrites the body's run and the root's run, and releases the previous root. Run it and the existing edit shape at N = 1000 and 3000 on master, and record both levels in the README. The README's "Not measured" loses its first bullet.
+- [ ] **Step 2: Failing tests** in `long-lists.test.ts`, each at `2 * longRunWords` items, read from `cellFormatOf`:
+  - `a long run rebuilt item by item settles near one copy`: the probe's edit shape, run until every item has been rebuilt twice; built bytes above the first step's stay under 4 × one dense copy.
+  - `a long run inside a list rebuilt item by item settles near one copy`: the nested shape, the same bound.
+  - `a short run stays in the open chunk`: a run of `longRunWords - 2` items lies in the same chunk as the record written before it.
+  - `a long run's chunk is freed with its last holder`: the arena's chunk count after the holder's release equals the count before the run was written.
+  Run: `pnpm exec vitest run packages/rust/tests/long-lists.test.ts`. Expected: the first two fail on the bound, the third and fourth fail on the missing `longRunWords`.
+- [ ] **Step 3: Implement** per Interfaces, with native's chunk policy following the same rule. Run Step 2's command. Expected: pass.
+- [ ] **Step 4: The threshold.** Rerun both probe shapes with `ARENA_LONG_RUN_WORDS` at 256, 1024 and 4096 words. Keep the smallest at which the paired runner's build and built-root edit rows on ARM64 move by no more than the A/A floor. Record the table in the probe's README.
+- [ ] **Step 5: Gate and commit.** `sittir validate history` +0 −0 on every grammar, since allocation changes no output. CI's cargo test, the vitest suite, and the paired build and edit rows: arena storage is never slower than object storage. New exported declarations get glossary entries in the same commit.
+
+### Task 16: A side written on a parsed unit reparses nothing
+
+**Status:** not started. Step 1 comes after the deduplication PR merges.
+
+An arena audit (2026-12-10) found that writing a side on a unit of a parsed node reparses its whole source. `Arena.#siteSpan` asks `readUnitSpan` for a unit's cell, and `Engine::unit_span` (`arena/built.rs`) builds a new `Parser`, parses the source and walks down from the root to find the unit's bytes. So 1,000 comment writes on operators cost 1,000 parses. That re-derives a fact the read had, against working standard 3. A flag's sides never take this path: they are found by the flag's site (the arena-trees spec, "A comment beside a flag is the flag's side").
+
+- [ ] **Step 1: A costed proposal, before any code.** Weigh the audit's two options with numbers: one parse cached per source across a batch of writes, or the unit's span stamped at read, which every parse pays. Measure the stamp's cost on the paired parse rows, and the cache's on a write-heavy edit row. The user picks.
+- [ ] **Step 2 onward** follow the pick, red first: 1,000 side writes on the units of one parsed source run no parse after the first, or none.
+
+## Follow-up: list render
+
+### Task 17: A list with a comment on every item renders in linear time
+
+**Status:** not started; in the deduplication PR (the user, 2026-12-11, over the next PR). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
+
+Rendering one list of 6,400 items, each with a comment, took 119 ms in arena storage on master, 80 ms on the deduplication branch and 50 ms in object storage (measured locally on 2026-12-11; no paired row yet). Arena's time grows faster than the list's length, on master and on the branch. The branch's build of such a list read its holder's site rows once per leaf, which a binary search removed; the render's cause is not yet named.
+
+- [ ] **Step 1: The rows, red.** A paired row renders one list of N items, each with a comment, for N doubling from 800 to 6,400, in both storages on ARM64. Expected on master: arena ÷ object above 1, rising with N.
+- [ ] **Step 2: The cause, named with numbers before any code:** the per-item work that grows with the list, and what the fix adds on the success path. A fix that adds work on the success path goes to brainstorm with its cost before its code.
+- [ ] **Step 3: Fix.** Arena's time grows linearly in N, and its ratio to object storage is at most 1 within the A/A floor at every N, on the PR's paired session. The commits stay green on the row's targeted checks; the PR's final gate takes the rest: `sittir validate history` +0 −0 on every grammar, since no render output changes, CI's cargo test and the vitest suite.
+
+### Task 18: A list with a comment on every item builds no slower than object storage
+
+**Status:** not started; in the deduplication PR (the user, 2026-12-12, picking "This PR" over the next).
+
+Building Task 17's list in arena storage takes about 7× object storage's time, linear in N, on master and the branch alike: at 6,400 items, 10.5 ms on master and 11.7 ms on the branch against 1.3–1.7 ms (the local paired worker). Placing each leaf reads its side rows into objects (`readSide`) and encodes them again (`#keptEntries`); the cause is not yet named with numbers.
+
+- [ ] **Step 1: The row, red.** Task 17's row times the build at each N in both storages. Expected on master: arena ÷ object near 7.
+- [ ] **Step 2: The cause, named with numbers before any code,** and what the fix adds on the success path. A fix that adds work on the success path goes to brainstorm with its cost before its code.
+- [ ] **Step 3: Fix what this PR can.** Placing a leaf copies its side rows' cells rather than decoding and encoding them, which adds no work on the success path. That takes the build from 7.8× object storage's time on master to about 4.5× at 6,400 items, measured on a loaded machine.
+- [ ] **Step 4: A built list's items are filled once** (the user, 2026-12-12, having read the cost and the identity change: "we should implement the fix here then"). A list owner's view (`array_expression`'s, for one) reads its list slot when it is created, to hold the items as its own elements. Its child cache starts empty (`$cache: undefined`), so it reads that slot through a new view of the list, which fills every item again: 154 ms of the 882 in Task 19's profile. The builder seeds that one slot of the owner's cache with the list view it made or was given. No other slot or parent's cache is seeded, so no other build pays for it and no parent holds more than it holds today.
+  - In arena storage the owner's list then reads back as the list the builder made or was given (`owner.elements() === inner`), as object storage answers: an API row for the PR's merge question. `owner[i] === owner.elements()[i]` holds in both storages. A built child in any other slot still reads back as a new view in arena storage.
+  - Red first: one item fill per built owner list, counted, and both identity reads in both storages. Estimated at about 3.5× object storage's time at 6,400 items (not measured); the PR's paired session gives the clean figures.
+
+The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the gain, continue next"). The commits stay green on the row's targeted checks; the PR's final gate takes the rest.
+
+### Task 19: The commented list's build, continued
+
+**Status:** not started; the next PR from master after the deduplication PR merges (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
+
+After Task 18, arena's build of Task 17's list is still about 3.5× object storage's at 6,400 items, by estimate. A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
+
+- the list's own item fill, 152 ms, which the user's ruling of 2026-10-29 requires when the list node is created ("Lists keep index access through own elements written when the list node is created, with length in the literal");
+- `leafTextRef`, 194 ms;
+- the site writes, `#writeSites` and `#holdSites`, 129 ms.
+
+- [ ] **Step 1: A design note before any code,** each option with its measured success-path cost and the ratio it reaches. The user picks.
+  - Items filled lazily remove the fill, and reverse the 2026-10-29 ruling.
+  - A cheaper per-leaf text reference.
+  - Fewer site writes.
+- [ ] **Step 2 onward** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.

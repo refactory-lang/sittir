@@ -1,13 +1,14 @@
+import { stampConfigFacts } from '../node-map.ts';
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, linkPredicted, predictedRawGrammarOf, rawIdTablesOf, withFixtureLexicalRanks } from '../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import { emitAll } from '../../../emitters/emit.ts';
 import { unexpectableExpectEntries } from '../../diagnostics/grammar-diagnostics.ts';
-import { collectKindEntries } from '../../../emitters/kind-discriminant.ts';
+import { collectKindEntries } from '../kind-discriminant.ts';
 import { runTemplateEmitter } from '../../../emitters/templates.ts';
 import { assemble, AssembleCtx, hydrateSlotRefs } from '../../assemble.ts';
 import { normalizeGrammar } from '../../normalize.ts';
-import { deriveSurface } from '../../../emitters/surface/surface.ts';
+import { deriveSurface } from '../surface.ts';
 import { NO_JOINS } from '../join-seams/index.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
@@ -67,6 +68,7 @@ describe('a bare literal beside an arm with text', () => {
 		const normalized = normalizeGrammar(linkPredicted(raw, { generatedIdTables: withFixtureLexicalRanks(rawIdTablesOf(raw)) }));
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 		hydrateSlotRefs(nodeMap, { inline: new Set(raw.inline) });
+		stampConfigFacts(nodeMap.nodes.values());
 		type Part = { kind: string; text?: string; arms?: { test: string; kinds?: string[]; body: Part[] }[]; fallback?: Part[] };
 		const body = runTemplateEmitter({ grammar: 'synth', nodeMap, kindEntries: collectKindEntries(nodeMap, normalized.generatedIdTables), joins: NO_JOINS }).bodies.get('holder') as unknown as Part[];
 		const texts = (parts: readonly Part[] | undefined) => (parts ?? []).filter((part) => part.kind === 'text').map((part) => part.text);
@@ -100,6 +102,7 @@ describe('the refusal of a slot-claimed choice', () => {
 		const raw = await evaluateTempGrammar({ extras: '/\\s/', rules }, '');
 		const normalized = normalizeGrammar(linkPredicted(raw, { generatedIdTables: withFixtureLexicalRanks(rawIdTablesOf(raw)) }));
 		const nodeMap = assemble(AssembleCtx.from(normalized));
+		stampConfigFacts(nodeMap.nodes.values());
 		deriveSurface({ nodeMap, generatedIdTables: normalized.generatedIdTables });
 		return { nodeMap, generatedIdTables: normalized.generatedIdTables };
 	};

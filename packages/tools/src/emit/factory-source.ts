@@ -13,7 +13,8 @@ import {
 import type { FactoryShape } from '../codegen-surface.ts';
 import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
-import { BLANK_KIND_ID, isStorageKey, mapTriviaEntries, sidesOf } from '@sittir/common/utils';
+import { isStorageKey, mapTriviaEntries, sidesOf } from '@sittir/common/utils';
+import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 
 export type Surface = 'strict' | 'loose';
 
@@ -862,7 +863,7 @@ import {
 	treeParser,
 	type ModelFullForm
 } from '../validate/common.ts';
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@sittir/model/delimiter';
 import { invoke, load } from '../codegen-surface.ts';
 import { languageByName } from '../languages.ts';
 import { outputSpellingSites, refuseRespelledOutput } from './output-spellings.ts';
