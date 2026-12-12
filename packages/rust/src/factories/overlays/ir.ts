@@ -144,6 +144,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly patterns: Builders['buildPatterns'];
 	readonly structPatternElements: Builders['buildStructPatternElements'];
+	readonly orPatternElements: Builders['buildOrPatternElements'];
 	readonly attributedElement: Builders['buildAttributedElement'];
 	readonly arrayExpressionListElements: Builders['buildArrayExpressionListElements'];
 	readonly tupleExpressionElements: Builders['buildTupleExpressionElements'];
@@ -168,8 +169,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly functionTypeFnForm: Builders['buildFunctionTypeFnForm'];
 	readonly modItemExternal: Builders['buildModItemExternal'];
 	readonly modItemInline: Builders['buildModItemInline'];
-	readonly orPatternBinary: Builders['buildOrPatternBinary'];
-	readonly orPatternPrefix: Builders['buildOrPatternPrefix'];
 	readonly pointerTypeConst: Builders['buildPointerTypeConst'];
 	readonly pointerTypeMut: Builders['buildPointerTypeMut'];
 	readonly rangeExpressionBounded: Builders['buildRangeExpressionBounded'];
@@ -200,6 +199,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly structItemBrace: Builders['buildStructItemBrace'];
 	readonly structItemTuple: Builders['buildStructItemTuple'];
 	readonly structItemUnit: Builders['buildStructItemUnit'];
+	readonly orPatternList: Builders['buildOrPatternList'];
+	readonly orPatternPrefix: Overlay.Routes<Builders>['orPatternPrefix'];
 	readonly arrayExpressionSemi: Builders['buildArrayExpressionSemi'];
 	readonly arrayExpressionList: Builders['buildArrayExpressionList'];
 	readonly traitInterfaceDeclarationBody: Builders['buildTraitInterfaceDeclarationBody'];
@@ -715,9 +716,25 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		lowerBounded: $at('buildRangePatternLowerBounded'),
 		upperBounded: rangePatternUpperBounded
 	} as const);
+	const orPatternPrefix$range$bounded: Overlay.Routes<Builders>['orPatternPrefix$range$bounded'] =
+		K.orPatternPrefix$range$bounded(F.buildOrPatternPrefix, rangePattern.bounded);
+	const orPatternPrefix$range$lowerBounded: Overlay.Routes<Builders>['orPatternPrefix$range$lowerBounded'] =
+		K.orPatternPrefix$range$lowerBounded(F.buildOrPatternPrefix, rangePattern.lowerBounded);
+	const orPatternPrefix$range$upperBounded: Overlay.Routes<Builders>['orPatternPrefix$range$upperBounded'] =
+		K.orPatternPrefix$range$upperBounded(F.buildOrPatternPrefix, rangePattern.upperBounded);
+	const orPatternPrefix: Overlay.Routes<Builders>['orPatternPrefix'] = Object.freeze(
+		Object.assign(delegate($at('buildOrPatternPrefix')), {
+			withoutRange: Object.freeze({} as const),
+			range: Object.freeze({
+				bounded: orPatternPrefix$range$bounded,
+				lowerBounded: orPatternPrefix$range$lowerBounded,
+				upperBounded: orPatternPrefix$range$upperBounded
+			} as const)
+		} as const)
+	);
 	const orPattern: Overlay.Routes<Builders>['orPattern'] = Object.freeze({
-		binary: $at('buildOrPatternBinary'),
-		prefix: $at('buildOrPatternPrefix')
+		list: $at('buildOrPatternList'),
+		prefix: orPatternPrefix
 	} as const);
 	const integerLiteral: Overlay.Routes<Builders>['integerLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildIntegerLiteralDecimal')), {
@@ -991,6 +1008,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		patterns: $at('buildPatterns'),
 		structPatternElements: $at('buildStructPatternElements'),
+		orPatternElements: $at('buildOrPatternElements'),
 		attributedElement: $at('buildAttributedElement'),
 		arrayExpressionListElements: $at('buildArrayExpressionListElements'),
 		tupleExpressionElements: $at('buildTupleExpressionElements'),
@@ -1015,8 +1033,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		functionTypeFnForm: $at('buildFunctionTypeFnForm'),
 		modItemExternal: $at('buildModItemExternal'),
 		modItemInline: $at('buildModItemInline'),
-		orPatternBinary: $at('buildOrPatternBinary'),
-		orPatternPrefix: $at('buildOrPatternPrefix'),
 		pointerTypeConst: $at('buildPointerTypeConst'),
 		pointerTypeMut: $at('buildPointerTypeMut'),
 		rangeExpressionBounded: $at('buildRangeExpressionBounded'),
@@ -1047,6 +1063,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		structItemBrace: $at('buildStructItemBrace'),
 		structItemTuple: $at('buildStructItemTuple'),
 		structItemUnit: $at('buildStructItemUnit'),
+		orPatternList: $at('buildOrPatternList'),
+		orPatternPrefix: orPatternPrefix,
 		arrayExpressionSemi: $at('buildArrayExpressionSemi'),
 		arrayExpressionList: $at('buildArrayExpressionList'),
 		traitInterfaceDeclarationBody: $at('buildTraitInterfaceDeclarationBody'),

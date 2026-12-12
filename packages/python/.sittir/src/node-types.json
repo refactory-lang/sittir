@@ -4851,78 +4851,8 @@
     "type": "union_pattern",
     "named": true,
     "fields": {
-      "left": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "case_list_pattern",
-            "named": true
-          },
-          {
-            "type": "case_tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "class_pattern",
-            "named": true
-          },
-          {
-            "type": "complex_pattern",
-            "named": true
-          },
-          {
-            "type": "concatenated_string",
-            "named": true
-          },
-          {
-            "type": "dict_pattern",
-            "named": true
-          },
-          {
-            "type": "dotted_name",
-            "named": true
-          },
-          {
-            "type": "false",
-            "named": true
-          },
-          {
-            "type": "float",
-            "named": true
-          },
-          {
-            "type": "integer",
-            "named": true
-          },
-          {
-            "type": "none",
-            "named": true
-          },
-          {
-            "type": "simple_pattern_negative",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "true",
-            "named": true
-          },
-          {
-            "type": "union_pattern",
-            "named": true
-          },
-          {
-            "type": "wildcard_pattern",
-            "named": true
-          }
-        ]
-      },
-      "right": {
-        "multiple": false,
+      "patterns": {
+        "multiple": true,
         "required": true,
         "types": [
           {

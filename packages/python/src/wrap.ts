@@ -3834,8 +3834,7 @@ export function wrapUnionPattern(data: T.UnionPattern, tree: TreeHandle): T.Unio
 		...data,
 		$type: TSKindId.UnionPattern as const,
 		$with: undefined as unknown as object,
-		left: O.objectUnionPattern$left,
-		right: O.objectUnionPattern$right,
+		patterns: O.objectUnionPattern$patterns,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3852,7 +3851,7 @@ export function wrapUnionPattern(data: T.UnionPattern, tree: TreeHandle): T.Unio
 		[WITH]: wrapUnionPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: O.objectUnionPattern$with$left, right: O.objectUnionPattern$with$right, [RECEIVER]: node };
+	node.$with = { patterns: O.objectUnionPattern$with$patterns, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnionPattern.Parsed;
 }
@@ -3861,47 +3860,28 @@ function wrapUnionPattern$with(node: Held, setter: string, args: readonly unknow
 	const data = node[INPUT] as T.UnionPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.UnionPattern['_left']> | Admit<T.SimplePattern>) =>
-				rebuilt(node, handle, () =>
-					wrapUnionPattern(
-						{
-							...$edited(data),
-							_left: admitSlot(
-								handle,
-								TSKindId.UnionPattern,
-								'left',
-								admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-									v,
-									[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-									'UnionPattern.left'
+		case 'patterns':
+			return applySetter(
+				args,
+				(...v: NonEmptyArray<NonNullable<T.UnionPattern['_patterns']>[number] | Admit<T.SimplePattern>>) =>
+					rebuilt(node, handle, () =>
+						wrapUnionPattern(
+							{
+								...$edited(data),
+								_patterns: admitSlot(
+									handle,
+									TSKindId.UnionPattern,
+									'patterns',
+									admitSplicedEnvelope<NonNullable<T.UnionPattern['_patterns']>>(
+										restItems('patterns', v),
+										[TSKindId.SimplePattern, 'content', 'simple_pattern'],
+										'UnionPattern.patterns'
+									)
 								)
-							)
-						},
-						tree
+							},
+							tree
+						)
 					)
-				)
-			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.UnionPattern['_right']> | Admit<T.SimplePattern>) =>
-				rebuilt(node, handle, () =>
-					wrapUnionPattern(
-						{
-							...$edited(data),
-							_right: admitSlot(
-								handle,
-								TSKindId.UnionPattern,
-								'right',
-								admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-									v,
-									[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-									'UnionPattern.right'
-								)
-							)
-						},
-						tree
-					)
-				)
 			);
 	}
 	throw new Error(`union_pattern has no $with.${setter}`);
@@ -15833,8 +15813,8 @@ function viewCaseAsPattern(data: RecordPosition, tree: TreeHandle): T.CaseAsPatt
 	return node as unknown as T.CaseAsPattern.Parsed;
 }
 
-function viewUnionPattern$left(this: RecordHandle) {
-	return viewSlot<
+function viewUnionPattern$patterns(this: RecordHandle) {
+	return viewSlots<
 		| T.ClassPattern
 		| T.UnionPattern
 		| T.CaseListPattern
@@ -15851,27 +15831,7 @@ function viewUnionPattern$left(this: RecordHandle) {
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
-	>(this, 2, 1, 3, 2);
-}
-function viewUnionPattern$right(this: RecordHandle) {
-	return viewSlot<
-		| T.ClassPattern
-		| T.UnionPattern
-		| T.CaseListPattern
-		| T.CaseTuplePattern
-		| T.DictPattern
-		| T.String
-		| T.ConcatenatedString
-		| TSKindId.True
-		| TSKindId.False
-		| TSKindId.None
-		| T.Integer
-		| T.Float
-		| T.SimplePatternNegative
-		| T.ComplexPattern
-		| T.DottedName
-		| TSKindId.WildcardPattern
-	>(this, 3, 1, 3, 3);
+	>(this, 2, 1, 1, 3, 2);
 }
 function viewUnionPattern(data: RecordPosition, tree: TreeHandle): T.UnionPattern.Parsed {
 	const node = {
@@ -15881,8 +15841,7 @@ function viewUnionPattern(data: RecordPosition, tree: TreeHandle): T.UnionPatter
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewUnionPattern$left,
-		right: viewUnionPattern$right,
+		patterns: viewUnionPattern$patterns,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -15894,7 +15853,7 @@ function viewUnionPattern(data: RecordPosition, tree: TreeHandle): T.UnionPatter
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
+	node.$with = { patterns: $with$patterns, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UnionPattern.Parsed;
 }
@@ -22209,6 +22168,9 @@ function $with$parametersElements(this: Received<RecordPosition>, ...args: unkno
 }
 function $with$pattern(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.pattern'), _wrap, 'pattern', args);
+}
+function $with$patterns(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.patterns'), _wrap, 'patterns', args);
 }
 function $with$prefix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.prefix'), _wrap, 'prefix', args);

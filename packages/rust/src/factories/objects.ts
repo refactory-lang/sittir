@@ -10455,7 +10455,7 @@ export function buildClosureParameters(
 		[
 			[
 				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 477, 480, 434, 421, 422, 420, 387, 388
+				317, 325, 326, 321, 322, 479, 482, 433, 420, 421, 419, 434, 435
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -14920,6 +14920,55 @@ export function objectUseWildcardGroup$with$path(this: WithMembers, ...args: unk
 	return callSetter(this, 'path', args);
 }
 
+export function buildOrPatternElements<A extends NonEmptyArray<Admit<T.PatternNoTopAlt>>>(
+	...children: A & RefuseUndeclared<A>
+): T.OrPatternElements.Bound;
+export function buildOrPatternElements(
+	...children: NonEmptyArray<Admit<T.PatternNoTopAlt>>
+): T.OrPatternElements.Bound {
+	currentHandle()?.admit?.(TSKindId.OrPatternElements, children);
+	const _item = children;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_elements', { items: _item });
+	const node = {
+		$type: TSKindId.OrPatternElements as const,
+		_item,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		items: objectOrPatternElements$items,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildOrPatternElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { items: objectOrPatternElements$with$items, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.OrPatternElements.Bound;
+}
+
+function buildOrPatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.PatternNoTopAlt>>) =>
+				rebuilt(node, handle, () => buildOrPatternElements(...restItems('items', vs)))
+			);
+	}
+	throw new Error(`or_pattern_elements has no $with.${setter}`);
+}
+export function objectOrPatternElements$items(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_item');
+}
+export function objectOrPatternElements$with$items(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'items', args);
+}
+
 export function buildAttributedElement<
 	AttributesSlot extends T.AttributedElement.Config['attributes'],
 	ExpressionSlot extends T.AttributedElement.Config['expression']
@@ -18207,115 +18256,6 @@ export function objectModItemInline$with$name(this: WithMembers, ...args: unknow
 }
 export function objectModItemInline$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
-}
-
-export function buildOrPatternBinary<
-	LeftSlot extends T.OrPatternBinary.Config['left'],
-	RightSlot extends T.OrPatternBinary.Config['right']
->(config: RefusingConfig<T.OrPatternBinary.Config, { left: LeftSlot; right: RightSlot }>): T.OrPatternBinary.Bound;
-export function buildOrPatternBinary(config: T.OrPatternBinary.Config): T.OrPatternBinary.Bound {
-	currentHandle()?.admit?.(TSKindId.OrPatternBinary, [config]);
-	const _left = kindIdStorage<NonNullable<T.OrPatternBinary['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.OrPatternBinary['_right']>>(config.right);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_binary', { left: _left, right: _right });
-	const node = {
-		$type: TSKindId.OrPatternBinary as const,
-		_left,
-		_right,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		left: objectOrPatternBinary$left,
-		right: objectOrPatternBinary$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildOrPatternBinary$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { left: objectOrPatternBinary$with$left, right: objectOrPatternBinary$with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.OrPatternBinary.Bound;
-}
-
-function buildOrPatternBinary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.OrPatternBinary.Config;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.OrPatternBinary.Config>['left']>) =>
-				rebuilt(node, handle, () => buildOrPatternBinary({ ...config, left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.OrPatternBinary.Config>['right']>) =>
-				rebuilt(node, handle, () => buildOrPatternBinary({ ...config, right: value }))
-			);
-	}
-	throw new Error(`or_pattern_binary has no $with.${setter}`);
-}
-export function objectOrPatternBinary$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
-}
-export function objectOrPatternBinary$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectOrPatternBinary$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectOrPatternBinary$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
-}
-
-export function buildOrPatternPrefix<V extends Admit<T.Pattern>>(
-	value: V & RefuseUndeclared<V>
-): T.OrPatternPrefix.Bound;
-export function buildOrPatternPrefix(value: Admit<T.Pattern>): T.OrPatternPrefix.Bound {
-	const _right = kindIdStorage<NonNullable<T.OrPatternPrefix['_right']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { right: _right });
-	const node = {
-		$type: TSKindId.OrPatternPrefix as const,
-		_right,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		right: objectOrPatternPrefix$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildOrPatternPrefix$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { right: objectOrPatternPrefix$with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.OrPatternPrefix.Bound;
-}
-
-function buildOrPatternPrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildOrPatternPrefix(value))
-			);
-	}
-	throw new Error(`or_pattern_prefix has no $with.${setter}`);
-}
-export function objectOrPatternPrefix$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectOrPatternPrefix$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
 }
 
 export function buildPointerTypeConst<V extends Admit<T.Type>>(
@@ -22011,6 +21951,168 @@ export function objectMatchBlockArms$with$arms(this: WithMembers, ...args: unkno
 
 export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
+export function buildOrPatternList<V extends Admit<T.OrPatternElements>>(
+	value: V & RefuseUndeclared<V>,
+	options?: T.OrPatternList.Options
+): ReturnType<typeof _buildOrPatternList>;
+export function buildOrPatternList(...args: unknown[]) {
+	if (args[0] === undefined) {
+		return _buildOrPatternList(args[0] as unknown as Parameters<typeof _buildOrPatternList>[0], args[1] as never);
+	}
+	const prebuilt =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.OrPatternElements as const);
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.OrPatternList as const)
+	) {
+		throw new TypeError('OrPatternList: a built node carries its own options; pass them when the node is built');
+	}
+	return prebuilt
+		? _buildOrPatternList(args[0] as Parameters<typeof _buildOrPatternList>[0], args[1] as never)
+		: _buildOrPatternList(
+				(buildOrPatternElements as (...a: unknown[]) => unknown)(args[0]) as Parameters<typeof _buildOrPatternList>[0],
+				args[1] as never
+			);
+}
+function _buildOrPatternList(
+	value: Admit<T.OrPatternElements>,
+	options?: T.OrPatternList.Options
+): T.OrPatternList.Bound {
+	const _leading_vert = coerceKindEnumStorage<NonNullable<T.OrPatternList['_leading_vert']>>(
+		blankArmStored(options?.leadingVert),
+		[['|', TSKindId.Pipe] as const]
+	);
+	const _elements = value;
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'or_pattern_list', { leadingVert: _leading_vert, elements: _elements });
+	const node = {
+		$type: TSKindId.OrPatternList as const,
+		_leading_vert,
+		_elements,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		leadingVert: objectOrPatternList$leadingVert,
+		elements: objectOrPatternList$elements,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: value,
+		[OPTIONS]: options,
+		[WITH]: buildOrPatternList$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		leadingVert: objectOrPatternList$with$leadingVert,
+		elements: objectOrPatternList$with$elements,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.OrPatternList.Bound;
+}
+
+function buildOrPatternList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const value = node[INPUT] as Admit<NonNullable<T.OrPatternElements>>;
+	const options = node[OPTIONS] as T.OrPatternList.Options;
+	switch (setter) {
+		case 'leadingVert':
+			return applySetter(args, (spelling: TSKindId.Pipe | null) =>
+				rebuilt(node, handle, () => _buildOrPatternList(value, { ...options, leadingVert: spelling }))
+			);
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.OrPatternElements>>) =>
+						rebuilt(node, handle, () => _buildOrPatternList(value, options))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(buildOrPatternElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.OrPatternElements
+			);
+	}
+	throw new Error(`or_pattern_list has no $with.${setter}`);
+}
+export function objectOrPatternList$leadingVert(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return blankArmRead(this._leading_vert);
+}
+const objectOrPatternList$elements$hops: readonly HoistHop[] = [objectHop('items', '_item', true)];
+export function objectOrPatternList$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_elements'), objectOrPatternList$elements$hops, true);
+}
+export function objectOrPatternList$with$leadingVert(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'leadingVert', args);
+}
+export function objectOrPatternList$with$elements(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'elements', args);
+}
+
+export function buildOrPatternPrefix<V extends Admit<T.PatternNoTopAlt>>(
+	value: V & RefuseUndeclared<V>
+): T.OrPatternPrefix.Bound;
+export function buildOrPatternPrefix(value: Admit<T.PatternNoTopAlt>): T.OrPatternPrefix.Bound {
+	const _pattern_no_top_alt = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern_no_top_alt']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { patternNoTopAlt: _pattern_no_top_alt });
+	const node = {
+		$type: TSKindId.OrPatternPrefix as const,
+		_pattern_no_top_alt,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		patternNoTopAlt: objectOrPatternPrefix$patternNoTopAlt,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildOrPatternPrefix$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { patternNoTopAlt: objectOrPatternPrefix$with$patternNoTopAlt, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.OrPatternPrefix.Bound;
+}
+
+function buildOrPatternPrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'patternNoTopAlt':
+			return applySetter(args, (value: Admit<NonNullable<T.PatternNoTopAlt>>) =>
+				rebuilt(node, handle, () => buildOrPatternPrefix(value))
+			);
+	}
+	throw new Error(`or_pattern_prefix has no $with.${setter}`);
+}
+export function objectOrPatternPrefix$patternNoTopAlt(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_pattern_no_top_alt');
+}
+export function objectOrPatternPrefix$with$patternNoTopAlt(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'patternNoTopAlt', args);
+}
+
 export function buildArrayExpressionSemi<
 	ElementSlot extends T.ArrayExpressionSemi.Config['element'],
 	LengthSlot extends T.ArrayExpressionSemi.Config['length']
@@ -24398,6 +24500,7 @@ export type FluentKindMap = {
 	patterns: T.Patterns.Bound;
 	struct_pattern_elements: T.StructPatternElements.Bound;
 	use_wildcard_group: T.UseWildcardGroup.Bound;
+	or_pattern_elements: T.OrPatternElements.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -24433,8 +24536,6 @@ export type FluentKindMap = {
 	function_type_fn_form: T.FunctionTypeFnForm.Bound;
 	mod_item_external: T.ModItemExternal.Bound;
 	mod_item_inline: T.ModItemInline.Bound;
-	or_pattern_binary: T.OrPatternBinary.Bound;
-	or_pattern_prefix: T.OrPatternPrefix.Bound;
 	pointer_type_const: T.PointerTypeConst.Bound;
 	pointer_type_mut: T.PointerTypeMut.Bound;
 	range_expression_bounded: T.RangeExpressionBounded.Bound;
@@ -24481,6 +24582,8 @@ export type FluentKindMap = {
 	type_argument: T.TypeArgument.Bound;
 	match_block_arms: T.MatchBlockArms.Bound;
 	wildcard_pattern: T.WildcardPattern;
+	or_pattern_list: T.OrPatternList.Bound;
+	or_pattern_prefix: T.OrPatternPrefix.Bound;
 	array_expression_semi: T.ArrayExpressionSemi.Bound;
 	array_expression_list: T.ArrayExpressionList.Bound;
 	attributed_type_parameter: T.AttributedTypeParameter.Bound;
@@ -24674,6 +24777,7 @@ export const _factoryMap = {
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
+	or_pattern_elements: buildOrPatternElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -24709,8 +24813,6 @@ export const _factoryMap = {
 	function_type_fn_form: buildFunctionTypeFnForm,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
-	or_pattern_binary: buildOrPatternBinary,
-	or_pattern_prefix: buildOrPatternPrefix,
 	pointer_type_const: buildPointerTypeConst,
 	pointer_type_mut: buildPointerTypeMut,
 	range_expression_bounded: buildRangeExpressionBounded,
@@ -24757,6 +24859,8 @@ export const _factoryMap = {
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
 	wildcard_pattern: buildWildcardPattern,
+	or_pattern_list: buildOrPatternList,
+	or_pattern_prefix: buildOrPatternPrefix,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	attributed_type_parameter: buildAttributedTypeParameter,

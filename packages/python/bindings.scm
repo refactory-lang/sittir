@@ -285,6 +285,7 @@
 (dictionary_splat_pattern) @pattern.splat.dictionary
 (dictionary_splat_pattern target: (_) @pattern)
 (union_pattern) @pattern.or
+(union_pattern simple_pattern: (_) @patterns)
 (dict_pattern) @pattern.dict
 (splat_pattern_list) @pattern.splat
 (splat_pattern_list name: (_) @pattern)

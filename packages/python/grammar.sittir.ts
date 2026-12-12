@@ -313,7 +313,7 @@ export default grammar(enrich(base), wire({
 		comprehension_clauses: { 'content:/separator': preference('space') },
 		comparison_operator: { 'comparators:/separator': preference('space') },
 		concatenated_string: { 'string:/separator': preference('space') },
-		union_pattern: { '"|"/after': preference('space') },
+		union_pattern: { 'simple_pattern:/separator': preference('space') },
 		union_type: { '"|"/after': preference('space') },
 		simple_pattern_negative: { '"-"/after': preference('tight') },
 		complex_pattern: { 'negative:/after': preference('tight') },
@@ -530,7 +530,6 @@ export default grammar(enrich(base), wire({
 			0: ($) => field('qualifier', optional(seq($.dotted_name, '.'))),
 			1: ($) => field('name', $.identifier)
 		},
-		union_pattern: { 0: field('left'), 1: ($) => seq('|', field('right', $._simple_pattern)) },
 		if_statement: [
 			{ 4: ($) => optional(field('alternative', choice($.elif_clause, $.else_clause))), 5: blank() },
 			{ '4/0/0/0': arm.default }

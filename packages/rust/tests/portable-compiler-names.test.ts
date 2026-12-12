@@ -35,7 +35,13 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['X2', 'fn f() {\n    let m!() = x;\n}\n', 'pattern.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
 	['X3', 'fn f() {\n    match x {\n        const {\n            N\n        } => {}\n    }\n}\n', 'pattern.const', { trailingExpression: 'N' }, []],
 	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.macro', function: 'm' }] }, []],
-	['Y2', 'fn f() {\n    let (| x | x, 1) = t;\n}\n', 'pattern.tuple', { elements: [expect.objectContaining({ $path: 'pattern.or' }), { $path: 'literal.number.integer', $value: 1 }] }, []]
+	['Y14', 'fn f() {\n    match x {\n        A | B | C => {}\n    }\n}\n', 'pattern.or', { patterns: ['A', 'B', 'C'] }, ['left', 'right']]
+];
+
+const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [
+	['Y2', 'fn f() {\n    let (| x | x, 1) = t;\n}\n', 'pattern.tuple', { elements: [{ $path: 'pattern.or', patterns: ['x', 'x'] }, { $path: 'literal.number.integer', $value: 1 }] }, 'fn f() {\n    let (x | x, 1) = t;\n}\n'],
+	['Y14', 'fn f() {\n    match x {\n        | A | B => {}\n    }\n}\n', 'pattern.or', { patterns: ['A', 'B'] }, 'fn f() {\n    match x {\n        A | B => {}\n    }\n}\n'],
+	['Y14', 'fn f() {\n    match x {\n        | A => {}\n    }\n}\n', 'clause.case.match', { pattern: 'A' }, 'fn f() {\n    match x {\n        A => {}\n    }\n}\n']
 ];
 
 describe.each(Object.entries(engines))('rust reads take the compiler names, and build back, in %s storage', (_, engine) => {
@@ -50,6 +56,21 @@ describe.each(Object.entries(engines))('rust reads take the compiler names, and 
 		expect(found).toMatchObject(read);
 		for (const member of gone) expect(found).not.toHaveProperty(member);
 		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(source);
+	});
+
+	it('Y14: a built or-pattern writes its cases without a leading bar', async () => {
+		const { build } = await runtime;
+		expect(String(engine.render(build({ $path: 'pattern.or', patterns: ['A', 'B'] } as never) as never))).toBe('A | B');
+	});
+
+	it.each(normalized)('%s: %j reads %s, and builds the preferred form', async (_row, source, path, read, built) => {
+		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
+		expect(parsed.$errors).toHaveLength(0);
+		const { read: readOf, build } = await runtime;
+		const [found] = readsAt(readOf(parsed as never), path);
+		expect(found, path).toBeDefined();
+		expect(found).toMatchObject(read);
+		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(built);
 	});
 
 });

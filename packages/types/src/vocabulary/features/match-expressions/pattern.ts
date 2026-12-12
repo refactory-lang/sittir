@@ -11,7 +11,6 @@ export namespace Pattern {
 	export interface Or<G extends GrammarMap, K extends Under<'pattern.or'> = 'pattern.or'> extends SubKindOf<V.Pattern<G, K>> {
 		// claimed by pr
 		readonly $path: K;
-		readonly left?: Slot<G, K, 'left', V.Pattern.Any<G>>;
-		readonly right: Slot<G, K, 'right', V.Pattern.Any<G>>;
+		readonly patterns: Slot<G, K, 'patterns', V.Pattern.Any<G>>[];
 	}
 }

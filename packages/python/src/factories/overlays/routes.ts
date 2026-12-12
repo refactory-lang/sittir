@@ -259,14 +259,16 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$unionPattern: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildUnionPattern']>;
+		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildUnionPattern']>;
+				}
 			>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
@@ -1285,14 +1287,14 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Builders['buildKeyValuePattern']>
 	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$unionPattern: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildUnionPattern']>;
+		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Builders['buildUnionPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Builders['buildUnionPattern']> }
 			>,
 		options?: OptionsArg<Builders['buildKeyValuePattern']>
 	) => ReturnType<Builders['buildKeyValuePattern']>;
@@ -3743,17 +3745,9 @@ export const keywordPattern$classPattern =
 	};
 export const keywordPattern$unionPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'left' || key === 'right') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 export const keywordPattern$caseListPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -4429,14 +4423,9 @@ export const keyValuePattern$classPattern =
 	};
 export const keyValuePattern$unionPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'left' || key === 'right') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 export const keyValuePattern$caseListPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

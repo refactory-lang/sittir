@@ -12874,7 +12874,7 @@ export function buildClosureParameters(
 		[
 			[
 				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 477, 480, 434, 421, 422, 420, 387, 388
+				317, 325, 326, 321, 322, 479, 482, 433, 420, 421, 419, 434, 435
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -12900,7 +12900,7 @@ function buildClosureParameters$patch(
 		[
 			[
 				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 477, 480, 434, 421, 422, 420, 387, 388
+				317, 325, 326, 321, 322, 479, 482, 433, 420, 421, 419, 434, 435
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -17879,6 +17879,54 @@ function withUseWildcardGroup(node: object, setter: string, args: readonly unkno
 	throw new Error(`use_wildcard_group has no $with.${setter}`);
 }
 
+export function buildOrPatternElements<A extends NonEmptyArray<Admit<T.PatternNoTopAlt>>>(
+	...children: A & RefuseUndeclared<A>
+): T.OrPatternElements.Bound;
+export function buildOrPatternElements(
+	...children: NonEmptyArray<Admit<T.PatternNoTopAlt>>
+): T.OrPatternElements.Bound {
+	currentHandle()?.admit?.(TSKindId.OrPatternElements, children);
+	const _item = children;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_elements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrPatternElements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.OrPatternElements as const);
+		storeList(arena, record, 2, _item);
+		const node = arena.view(record);
+		return node as unknown as T.OrPatternElements.Bound;
+	});
+}
+
+function buildOrPatternElements$patch(
+	source: object,
+	...children: NonEmptyArray<Admit<T.PatternNoTopAlt>>
+): T.OrPatternElements.Bound {
+	currentHandle()?.admit?.(TSKindId.OrPatternElements, children);
+	const _item = children;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_elements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrPatternElements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.OrPatternElements as const);
+		patchList(arena, record, 2, 2, _item);
+		const node = arena.view(record);
+		return node as unknown as T.OrPatternElements.Bound;
+	});
+}
+function withOrPatternElements(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.PatternNoTopAlt>>) =>
+				rebuilt(node, handle, () => buildOrPatternElements$patch(node, ...restItems('items', vs)))
+			);
+	}
+	throw new Error(`or_pattern_elements has no $with.${setter}`);
+}
+
 export function buildAttributedElement<
 	AttributesSlot extends T.AttributedElement.Config['attributes'],
 	ExpressionSlot extends T.AttributedElement.Config['expression']
@@ -22206,138 +22254,6 @@ function withModItemInline(node: object, setter: string, args: readonly unknown[
 			);
 	}
 	throw new Error(`mod_item_inline has no $with.${setter}`);
-}
-
-export function buildOrPatternBinary<
-	LeftSlot extends T.OrPatternBinary.Config['left'],
-	RightSlot extends T.OrPatternBinary.Config['right']
->(config: RefusingConfig<T.OrPatternBinary.Config, { left: LeftSlot; right: RightSlot }>): T.OrPatternBinary.Bound;
-export function buildOrPatternBinary(config: T.OrPatternBinary.Config): T.OrPatternBinary.Bound {
-	currentHandle()?.admit?.(TSKindId.OrPatternBinary, [config]);
-	const _left = kindIdStorage<NonNullable<T.OrPatternBinary['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.OrPatternBinary['_right']>>(config.right);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_binary', { left: _left, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.OrPatternBinary as const, { _left, _right });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.OrPatternBinary as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
-		const node = arena.view(record);
-		return node as unknown as T.OrPatternBinary.Bound;
-	});
-}
-
-function buildOrPatternBinary$patch(source: object, config: T.OrPatternBinary.Config): T.OrPatternBinary.Bound {
-	currentHandle()?.admit?.(TSKindId.OrPatternBinary, [config]);
-	const _left = kindIdStorage<NonNullable<T.OrPatternBinary['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.OrPatternBinary['_right']>>(config.right);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_binary', { left: _left, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.OrPatternBinary as const, { _left, _right });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.OrPatternBinary as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
-		const node = arena.view(record);
-		return node as unknown as T.OrPatternBinary.Bound;
-	});
-}
-function buildOrPatternBinary$set(
-	source: object,
-	...[slot, input]: ['left', Partial<T.OrPatternBinary.Config>] | ['right', Partial<T.OrPatternBinary.Config>]
-): T.OrPatternBinary.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'left':
-			case 'right':
-				return buildOrPatternBinary$patch(source, { ...(inputs.config as T.OrPatternBinary.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'left': {
-			const config = input;
-			const _left = kindIdStorage<NonNullable<T.OrPatternBinary['_left']>>(config.left);
-			return setSlot(
-				source,
-				TSKindId.OrPatternBinary as const,
-				'or_pattern_binary',
-				0,
-				'left',
-				_left
-			) as unknown as T.OrPatternBinary.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = kindIdStorage<NonNullable<T.OrPatternBinary['_right']>>(config.right);
-			return setSlot(
-				source,
-				TSKindId.OrPatternBinary as const,
-				'or_pattern_binary',
-				1,
-				'right',
-				_right
-			) as unknown as T.OrPatternBinary.Bound;
-		}
-	}
-}
-function withOrPatternBinary(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.OrPatternBinary.Config>['left']>) =>
-				rebuilt(node, handle, () => buildOrPatternBinary$set(node, 'left', { left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.OrPatternBinary.Config>['right']>) =>
-				rebuilt(node, handle, () => buildOrPatternBinary$set(node, 'right', { right: value }))
-			);
-	}
-	throw new Error(`or_pattern_binary has no $with.${setter}`);
-}
-
-export function buildOrPatternPrefix<V extends Admit<T.Pattern>>(
-	value: V & RefuseUndeclared<V>
-): T.OrPatternPrefix.Bound;
-export function buildOrPatternPrefix(value: Admit<T.Pattern>): T.OrPatternPrefix.Bound {
-	const _right = kindIdStorage<NonNullable<T.OrPatternPrefix['_right']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _right });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.OrPatternPrefix as const);
-		storeCell(arena, record, 2, _right);
-		const node = arena.view(record);
-		return node as unknown as T.OrPatternPrefix.Bound;
-	});
-}
-
-function buildOrPatternPrefix$patch(source: object, value: Admit<T.Pattern>): T.OrPatternPrefix.Bound {
-	const _right = kindIdStorage<NonNullable<T.OrPatternPrefix['_right']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _right });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.OrPatternPrefix as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'right', _right));
-		const node = arena.view(record);
-		return node as unknown as T.OrPatternPrefix.Bound;
-	});
-}
-function withOrPatternPrefix(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildOrPatternPrefix$patch(node, value))
-			);
-	}
-	throw new Error(`or_pattern_prefix has no $with.${setter}`);
 }
 
 export function buildPointerTypeConst<V extends Admit<T.Type>>(
@@ -27039,6 +26955,198 @@ function withMatchBlockArms(node: object, setter: string, args: readonly unknown
 
 export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
+export function buildOrPatternList<V extends Admit<T.OrPatternElements>>(
+	value: V & RefuseUndeclared<V>,
+	options?: T.OrPatternList.Options
+): ReturnType<typeof _buildOrPatternList>;
+export function buildOrPatternList(...args: unknown[]) {
+	if (args[0] === undefined) {
+		return _buildOrPatternList(args[0] as unknown as Parameters<typeof _buildOrPatternList>[0], args[1] as never);
+	}
+	const prebuilt =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.OrPatternElements as const);
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.OrPatternList as const)
+	) {
+		throw new TypeError('OrPatternList: a built node carries its own options; pass them when the node is built');
+	}
+	return prebuilt
+		? _buildOrPatternList(args[0] as Parameters<typeof _buildOrPatternList>[0], args[1] as never)
+		: _buildOrPatternList(
+				(buildOrPatternElements as (...a: unknown[]) => unknown)(args[0]) as Parameters<typeof _buildOrPatternList>[0],
+				args[1] as never
+			);
+}
+function _buildOrPatternList(
+	value: Admit<T.OrPatternElements>,
+	options?: T.OrPatternList.Options
+): T.OrPatternList.Bound {
+	const _leading_vert = coerceKindEnumStorage<NonNullable<T.OrPatternList['_leading_vert']>>(
+		blankArmStored(options?.leadingVert),
+		[['|', TSKindId.Pipe] as const]
+	);
+	const _elements = value;
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'or_pattern_list', { leadingVert: _leading_vert, elements: _elements });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrPatternList as const, { _leading_vert, _elements });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.OrPatternList as const);
+		storeCell(arena, record, 2, _leading_vert);
+		storeCell(arena, record, 3, _elements);
+		const node = arena.view(record);
+		return node as unknown as T.OrPatternList.Bound;
+	});
+}
+
+function _buildOrPatternList$patch(
+	source: object,
+	value: Admit<T.OrPatternElements>,
+	options?: T.OrPatternList.Options
+): T.OrPatternList.Bound {
+	const _leading_vert = coerceKindEnumStorage<NonNullable<T.OrPatternList['_leading_vert']>>(
+		blankArmStored(options?.leadingVert),
+		[['|', TSKindId.Pipe] as const]
+	);
+	const _elements = value;
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'or_pattern_list', { leadingVert: _leading_vert, elements: _elements });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrPatternList as const, { _leading_vert, _elements });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.OrPatternList as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'leadingVert', _leading_vert));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'elements', _elements));
+		const node = arena.view(record);
+		return node as unknown as T.OrPatternList.Bound;
+	});
+}
+function _buildOrPatternList$set(
+	source: object,
+	...[slot, input]: ['elements', Admit<NonNullable<T.OrPatternElements>>] | ['leadingVert', T.OrPatternList.Options]
+): T.OrPatternList.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'elements':
+				return _buildOrPatternList$patch(source, input, inputs.options as T.OrPatternList.Options);
+			case 'leadingVert':
+				return _buildOrPatternList$patch(source, inputs.config['elements'] as Admit<NonNullable<T.OrPatternElements>>, {
+					...(inputs.options as T.OrPatternList.Options),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'elements': {
+			const value = input;
+			const _elements = value;
+			return setSlot(
+				source,
+				TSKindId.OrPatternList as const,
+				'or_pattern_list',
+				1,
+				'elements',
+				_elements
+			) as unknown as T.OrPatternList.Bound;
+		}
+		case 'leadingVert': {
+			const options = input;
+			const _leading_vert = coerceKindEnumStorage<NonNullable<T.OrPatternList['_leading_vert']>>(
+				blankArmStored(options?.leadingVert),
+				[['|', TSKindId.Pipe] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.OrPatternList as const,
+				'or_pattern_list',
+				0,
+				'leadingVert',
+				_leading_vert
+			) as unknown as T.OrPatternList.Bound;
+		}
+	}
+}
+function withOrPatternList(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'leadingVert':
+			return applySetter(args, (spelling: TSKindId.Pipe | null) =>
+				rebuilt(node, handle, () => _buildOrPatternList$set(node, 'leadingVert', { leadingVert: spelling }))
+			);
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.OrPatternElements>>) =>
+						rebuilt(node, handle, () => _buildOrPatternList$set(node, 'elements', value))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(buildOrPatternElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.OrPatternElements
+			);
+	}
+	throw new Error(`or_pattern_list has no $with.${setter}`);
+}
+
+export function buildOrPatternPrefix<V extends Admit<T.PatternNoTopAlt>>(
+	value: V & RefuseUndeclared<V>
+): T.OrPatternPrefix.Bound;
+export function buildOrPatternPrefix(value: Admit<T.PatternNoTopAlt>): T.OrPatternPrefix.Bound {
+	const _pattern_no_top_alt = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern_no_top_alt']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { patternNoTopAlt: _pattern_no_top_alt });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _pattern_no_top_alt });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.OrPatternPrefix as const);
+		storeCell(arena, record, 2, _pattern_no_top_alt);
+		const node = arena.view(record);
+		return node as unknown as T.OrPatternPrefix.Bound;
+	});
+}
+
+function buildOrPatternPrefix$patch(source: object, value: Admit<T.PatternNoTopAlt>): T.OrPatternPrefix.Bound {
+	const _pattern_no_top_alt = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern_no_top_alt']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { patternNoTopAlt: _pattern_no_top_alt });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _pattern_no_top_alt });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.OrPatternPrefix as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'patternNoTopAlt', _pattern_no_top_alt));
+		const node = arena.view(record);
+		return node as unknown as T.OrPatternPrefix.Bound;
+	});
+}
+function withOrPatternPrefix(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'patternNoTopAlt':
+			return applySetter(args, (value: Admit<NonNullable<T.PatternNoTopAlt>>) =>
+				rebuilt(node, handle, () => buildOrPatternPrefix$patch(node, value))
+			);
+	}
+	throw new Error(`or_pattern_prefix has no $with.${setter}`);
+}
+
 export function buildArrayExpressionSemi<
 	ElementSlot extends T.ArrayExpressionSemi.Config['element'],
 	LengthSlot extends T.ArrayExpressionSemi.Config['length']
@@ -29975,6 +30083,7 @@ export type FluentKindMap = {
 	patterns: T.Patterns.Bound;
 	struct_pattern_elements: T.StructPatternElements.Bound;
 	use_wildcard_group: T.UseWildcardGroup.Bound;
+	or_pattern_elements: T.OrPatternElements.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -30010,8 +30119,6 @@ export type FluentKindMap = {
 	function_type_fn_form: T.FunctionTypeFnForm.Bound;
 	mod_item_external: T.ModItemExternal.Bound;
 	mod_item_inline: T.ModItemInline.Bound;
-	or_pattern_binary: T.OrPatternBinary.Bound;
-	or_pattern_prefix: T.OrPatternPrefix.Bound;
 	pointer_type_const: T.PointerTypeConst.Bound;
 	pointer_type_mut: T.PointerTypeMut.Bound;
 	range_expression_bounded: T.RangeExpressionBounded.Bound;
@@ -30058,6 +30165,8 @@ export type FluentKindMap = {
 	type_argument: T.TypeArgument.Bound;
 	match_block_arms: T.MatchBlockArms.Bound;
 	wildcard_pattern: T.WildcardPattern;
+	or_pattern_list: T.OrPatternList.Bound;
+	or_pattern_prefix: T.OrPatternPrefix.Bound;
 	array_expression_semi: T.ArrayExpressionSemi.Bound;
 	array_expression_list: T.ArrayExpressionList.Bound;
 	attributed_type_parameter: T.AttributedTypeParameter.Bound;
@@ -30251,6 +30360,7 @@ export const _factoryMap = {
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
+	or_pattern_elements: buildOrPatternElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -30286,8 +30396,6 @@ export const _factoryMap = {
 	function_type_fn_form: buildFunctionTypeFnForm,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
-	or_pattern_binary: buildOrPatternBinary,
-	or_pattern_prefix: buildOrPatternPrefix,
 	pointer_type_const: buildPointerTypeConst,
 	pointer_type_mut: buildPointerTypeMut,
 	range_expression_bounded: buildRangeExpressionBounded,
@@ -30334,6 +30442,8 @@ export const _factoryMap = {
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
 	wildcard_pattern: buildWildcardPattern,
+	or_pattern_list: buildOrPatternList,
+	or_pattern_prefix: buildOrPatternPrefix,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	attributed_type_parameter: buildAttributedTypeParameter,
@@ -30531,86 +30641,87 @@ export const builtViews: BuiltViews = Object.freeze({
 		357: withPatterns,
 		358: withStructPatternElements,
 		359: withUseWildcardGroup,
-		364: withAttributedElement,
-		365: withArrayExpressionListElements,
-		366: withTupleExpressionElements,
-		369: withAttributeInput,
-		370: withClosureExpressionBlock,
-		371: withClosureExpressionExpr,
-		372: withReferenceExpressionRawConst,
-		373: withReferenceExpressionRawMut,
-		374: withReferenceExpressionMut,
-		375: withReferenceExpressionBare,
-		376: withImplItemPositiveClause,
-		377: withImplItemNegativeClause,
-		378: withImplItemBody,
-		379: withImplItemSemi,
-		380: withVisibilityModifierPubScopeInPath,
-		381: withVisibilityModifierPubScope,
-		382: withVisibilityModifierPub,
-		383: withFunctionTypeTraitForm,
-		384: withFunctionTypeFnForm,
-		385: withModItemExternal,
-		386: withModItemInline,
-		387: withOrPatternBinary,
-		388: withOrPatternPrefix,
-		389: withPointerTypeConst,
-		390: withPointerTypeMut,
-		391: withRangeExpressionBounded,
-		392: withRangeExpressionLowerBounded,
-		393: withRangeExpressionUpperBounded,
-		394: withRangeExpressionUnbounded,
-		395: withExpressionStatementWithSemi,
-		396: withForeignModItemSemi,
-		397: withForeignModItemBody,
-		398: withMatchArmWithComma,
-		399: withMatchArmBlockEnding,
-		401: withLineCommentDocOuter,
-		402: withLineCommentDocInner,
-		403: withBlockCommentDocOuter,
-		404: withBlockCommentDocInner,
-		406: withTokenTreePatternParen,
-		407: withTokenTreePatternBracket,
-		408: withTokenTreePatternBrace,
-		409: withTokenTreeParen,
-		410: withTokenTreeBracket,
-		411: withTokenTreeBrace,
-		412: withDelimTokenTreeParen,
-		413: withDelimTokenTreeBracket,
-		414: withDelimTokenTreeBrace,
-		415: withFieldPatternShorthand,
-		416: withFieldPatternNamed,
-		417: withMacroDefinitionParen,
-		418: withMacroDefinitionBracket,
-		419: withMacroDefinitionBrace,
-		420: withRangePatternUpperBounded,
-		421: withRangePatternBounded,
-		422: withRangePatternLowerBounded,
-		423: withStructItemBrace,
-		424: withStructItemTuple,
-		425: withStructItemUnit,
-		426: withAttributedFieldDeclaration,
-		427: withAttributedEnumVariant,
-		428: withAttributedParameter,
-		429: withArgument,
-		430: withAttributedOrderedField,
-		431: withTypeArgument,
-		432: withMatchBlockArms,
-		435: withArrayExpressionSemi,
-		436: withArrayExpressionList,
-		437: withAttributedTypeParameter,
-		438: withTraitInterfaceDeclarationBody,
-		439: withExtensionDeclarationBody,
-		440: withReceiverParameterDeclaration,
-		441: withAttributedParameterReceiver,
-		442: withParametersElementsReceiver,
-		443: withParametersElementsReceiverGroup,
-		476: withClosureParameter,
-		477: withConstPattern,
-		480: withMacroPattern,
-		481: withMacroType,
-		482: withMethodDeclaration,
-		484: withSignatureMethodDeclaration
+		360: withOrPatternElements,
+		365: withAttributedElement,
+		366: withArrayExpressionListElements,
+		367: withTupleExpressionElements,
+		370: withAttributeInput,
+		371: withClosureExpressionBlock,
+		372: withClosureExpressionExpr,
+		373: withReferenceExpressionRawConst,
+		374: withReferenceExpressionRawMut,
+		375: withReferenceExpressionMut,
+		376: withReferenceExpressionBare,
+		377: withImplItemPositiveClause,
+		378: withImplItemNegativeClause,
+		379: withImplItemBody,
+		380: withImplItemSemi,
+		381: withVisibilityModifierPubScopeInPath,
+		382: withVisibilityModifierPubScope,
+		383: withVisibilityModifierPub,
+		384: withFunctionTypeTraitForm,
+		385: withFunctionTypeFnForm,
+		386: withModItemExternal,
+		387: withModItemInline,
+		388: withPointerTypeConst,
+		389: withPointerTypeMut,
+		390: withRangeExpressionBounded,
+		391: withRangeExpressionLowerBounded,
+		392: withRangeExpressionUpperBounded,
+		393: withRangeExpressionUnbounded,
+		394: withExpressionStatementWithSemi,
+		395: withForeignModItemSemi,
+		396: withForeignModItemBody,
+		397: withMatchArmWithComma,
+		398: withMatchArmBlockEnding,
+		400: withLineCommentDocOuter,
+		401: withLineCommentDocInner,
+		402: withBlockCommentDocOuter,
+		403: withBlockCommentDocInner,
+		405: withTokenTreePatternParen,
+		406: withTokenTreePatternBracket,
+		407: withTokenTreePatternBrace,
+		408: withTokenTreeParen,
+		409: withTokenTreeBracket,
+		410: withTokenTreeBrace,
+		411: withDelimTokenTreeParen,
+		412: withDelimTokenTreeBracket,
+		413: withDelimTokenTreeBrace,
+		414: withFieldPatternShorthand,
+		415: withFieldPatternNamed,
+		416: withMacroDefinitionParen,
+		417: withMacroDefinitionBracket,
+		418: withMacroDefinitionBrace,
+		419: withRangePatternUpperBounded,
+		420: withRangePatternBounded,
+		421: withRangePatternLowerBounded,
+		422: withStructItemBrace,
+		423: withStructItemTuple,
+		424: withStructItemUnit,
+		425: withAttributedFieldDeclaration,
+		426: withAttributedEnumVariant,
+		427: withAttributedParameter,
+		428: withArgument,
+		429: withAttributedOrderedField,
+		430: withTypeArgument,
+		431: withMatchBlockArms,
+		434: withOrPatternList,
+		435: withOrPatternPrefix,
+		436: withArrayExpressionSemi,
+		437: withArrayExpressionList,
+		438: withAttributedTypeParameter,
+		439: withTraitInterfaceDeclarationBody,
+		440: withExtensionDeclarationBody,
+		441: withReceiverParameterDeclaration,
+		442: withAttributedParameterReceiver,
+		443: withParametersElementsReceiver,
+		444: withParametersElementsReceiverGroup,
+		478: withClosureParameter,
+		479: withConstPattern,
+		482: withMacroPattern,
+		483: withMacroType,
+		484: withMethodDeclaration,
+		486: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		127: 4,
@@ -30769,44 +30880,44 @@ export const builtViews: BuiltViews = Object.freeze({
 		357: 3,
 		358: 3,
 		359: 3,
-		364: 4,
-		365: 3,
+		360: 3,
+		365: 4,
 		366: 3,
-		369: 4,
-		370: 6,
-		371: 5,
-		372: 3,
+		367: 3,
+		370: 4,
+		371: 6,
+		372: 5,
 		373: 3,
 		374: 3,
 		375: 3,
 		376: 3,
 		377: 3,
-		378: 8,
-		379: 7,
-		380: 3,
+		378: 3,
+		379: 8,
+		380: 7,
 		381: 3,
 		382: 3,
-		383: 6,
+		383: 3,
 		384: 6,
-		385: 4,
-		386: 5,
-		387: 4,
+		385: 6,
+		386: 4,
+		387: 5,
 		388: 3,
 		389: 3,
-		390: 3,
-		391: 5,
+		390: 5,
+		391: 3,
 		392: 3,
-		393: 3,
-		394: 2,
-		395: 3,
-		396: 4,
+		393: 2,
+		394: 3,
+		395: 4,
+		396: 5,
 		397: 5,
 		398: 5,
-		399: 5,
+		400: 3,
 		401: 3,
 		402: 3,
 		403: 3,
-		404: 3,
+		405: 3,
 		406: 3,
 		407: 3,
 		408: 3,
@@ -30815,40 +30926,41 @@ export const builtViews: BuiltViews = Object.freeze({
 		411: 3,
 		412: 3,
 		413: 3,
-		414: 3,
-		415: 4,
-		416: 5,
+		414: 4,
+		415: 5,
+		416: 4,
 		417: 4,
 		418: 4,
 		419: 4,
-		420: 4,
-		421: 5,
-		422: 3,
+		420: 5,
+		421: 3,
+		422: 7,
 		423: 7,
-		424: 7,
-		425: 5,
+		424: 5,
+		425: 4,
 		426: 4,
 		427: 4,
 		428: 4,
-		429: 4,
-		430: 5,
-		431: 4,
-		432: 3,
-		435: 4,
-		436: 3,
-		437: 4,
-		438: 3,
+		429: 5,
+		430: 4,
+		431: 3,
+		434: 4,
+		435: 3,
+		436: 4,
+		437: 3,
+		438: 4,
 		439: 3,
-		440: 4,
+		440: 3,
 		441: 4,
 		442: 4,
-		443: 3,
-		476: 3,
-		477: 3,
-		480: 4,
-		481: 4,
-		482: 10,
-		484: 9
+		443: 4,
+		444: 3,
+		478: 3,
+		479: 3,
+		482: 4,
+		483: 4,
+		484: 10,
+		486: 9
 	}),
 	cells: Object.freeze({
 		127: 2,
@@ -31007,21 +31119,21 @@ export const builtViews: BuiltViews = Object.freeze({
 		357: 2,
 		358: 2,
 		359: 2,
-		364: 2,
+		360: 2,
 		365: 2,
 		366: 2,
-		369: 2,
-		370: 3,
+		367: 2,
+		370: 2,
 		371: 3,
-		372: 2,
+		372: 3,
 		373: 2,
 		374: 2,
 		375: 2,
 		376: 2,
 		377: 2,
-		378: 3,
+		378: 2,
 		379: 3,
-		380: 2,
+		380: 3,
 		381: 2,
 		382: 2,
 		383: 2,
@@ -31036,15 +31148,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		392: 2,
 		393: 2,
 		394: 2,
-		395: 2,
+		395: 3,
 		396: 3,
-		397: 3,
+		397: 2,
 		398: 2,
-		399: 2,
+		400: 2,
 		401: 2,
 		402: 2,
 		403: 2,
-		404: 2,
+		405: 2,
 		406: 2,
 		407: 2,
 		408: 2,
@@ -31053,9 +31165,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		411: 2,
 		412: 2,
 		413: 2,
-		414: 2,
+		414: 3,
 		415: 3,
-		416: 3,
+		416: 2,
 		417: 2,
 		418: 2,
 		419: 2,
@@ -31071,22 +31183,23 @@ export const builtViews: BuiltViews = Object.freeze({
 		429: 2,
 		430: 2,
 		431: 2,
-		432: 2,
+		434: 2,
 		435: 2,
 		436: 2,
 		437: 2,
 		438: 2,
 		439: 2,
-		440: 3,
-		441: 2,
+		440: 2,
+		441: 3,
 		442: 2,
 		443: 2,
-		476: 2,
-		477: 2,
-		480: 2,
-		481: 2,
+		444: 2,
+		478: 2,
+		479: 2,
 		482: 2,
-		484: 2
+		483: 2,
+		484: 2,
+		486: 2
 	}),
 	places: Object.freeze({
 		127: [[2, 2, 2, 4, 0, '_content']],
@@ -31602,23 +31715,24 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		359: [[2, 2, 1, 3, 0, '_path']],
-		364: [
+		360: [[2, 2, 1, 3, 1, '_item']],
+		365: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 3, 0, '_expression']
-		],
-		365: [
-			[2, 2, 1, 3, 1, '_item'],
-			['side', true, false]
 		],
 		366: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		369: [
+		367: [
+			[2, 2, 1, 3, 1, '_item'],
+			['side', true, false]
+		],
+		370: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		370: [
+		371: [
 			[2, 0],
 			[2, 1],
 			[2, 2],
@@ -31626,20 +31740,20 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 3, 0, '_return_type'],
 			[5, 5, 1, 1, 0, '_body']
 		],
-		371: [
+		372: [
 			[2, 0],
 			[2, 1],
 			[2, 2],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 3, 0, '_body']
 		],
-		372: [[2, 2, 1, 3, 0, '_argument']],
 		373: [[2, 2, 1, 3, 0, '_argument']],
 		374: [[2, 2, 1, 3, 0, '_argument']],
 		375: [[2, 2, 1, 3, 0, '_argument']],
-		376: [[2, 2, 1, 1, 0, '_trait']],
+		376: [[2, 2, 1, 3, 0, '_argument']],
 		377: [[2, 2, 1, 1, 0, '_trait']],
-		378: [
+		378: [[2, 2, 1, 1, 0, '_trait']],
+		379: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_trait'],
@@ -31647,95 +31761,94 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_where_clause'],
 			[7, 7, 1, 1, 0, '_body']
 		],
-		379: [
+		380: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_trait'],
 			[5, 5, 1, 3, 0, '_type'],
 			[6, 6, 1, 1, 0, '_where_clause']
 		],
-		380: [[2, 2, 1, 3, 0, '_path']],
-		381: [[2, 2, 1, 3, 0, '_content']],
-		382: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
-		383: [
+		381: [[2, 2, 1, 3, 0, '_path']],
+		382: [[2, 2, 1, 3, 0, '_content']],
+		383: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
+		384: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_trait'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 3, 0, '_return_type']
 		],
-		384: [
+		385: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_function_modifiers'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 3, 0, '_return_type']
 		],
-		385: [
+		386: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		386: [
+		387: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		387: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
-		388: [[2, 2, 1, 3, 0, '_right']],
+		388: [[2, 2, 1, 3, 0, '_type']],
 		389: [[2, 2, 1, 3, 0, '_type']],
-		390: [[2, 2, 1, 3, 0, '_type']],
-		391: [
+		390: [
 			[2, 2, 1, 3, 0, '_start'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_end']
 		],
-		392: [[2, 2, 1, 3, 0, '_start']],
-		393: [[2, 2, 1, 3, 0, '_end']],
-		394: [],
-		395: [[2, 2, 1, 3, 0, '_expression']],
-		396: [
+		391: [[2, 2, 1, 3, 0, '_start']],
+		392: [[2, 2, 1, 3, 0, '_end']],
+		393: [],
+		394: [[2, 2, 1, 3, 0, '_expression']],
+		395: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_extern_modifier']
 		],
-		397: [
+		396: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_extern_modifier'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		398: [
+		397: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_match'],
 			[4, 4, 1, 3, 0, '_body']
 		],
-		399: [
+		398: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_match'],
 			[4, 4, 1, 1, 0, '_body']
 		],
+		400: [[2, 2, 1, 1, 0, '_doc']],
 		401: [[2, 2, 1, 1, 0, '_doc']],
 		402: [[2, 2, 1, 1, 0, '_doc']],
 		403: [[2, 2, 1, 1, 0, '_doc']],
-		404: [[2, 2, 1, 1, 0, '_doc']],
+		405: [[2, 2, 1, 1, 1, '_token_patterns']],
 		406: [[2, 2, 1, 1, 1, '_token_patterns']],
 		407: [[2, 2, 1, 1, 1, '_token_patterns']],
-		408: [[2, 2, 1, 1, 1, '_token_patterns']],
+		408: [[2, 2, 1, 1, 1, '_tokens']],
 		409: [[2, 2, 1, 1, 1, '_tokens']],
 		410: [[2, 2, 1, 1, 1, '_tokens']],
-		411: [[2, 2, 1, 1, 1, '_tokens']],
+		411: [[2, 2, 1, 3, 1, '_delim_tokens']],
 		412: [[2, 2, 1, 3, 1, '_delim_tokens']],
 		413: [[2, 2, 1, 3, 1, '_delim_tokens']],
-		414: [[2, 2, 1, 3, 1, '_delim_tokens']],
-		415: [
+		414: [
 			[2, 0],
 			[2, 1],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		416: [
+		415: [
 			[2, 0],
 			[2, 1],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 3, 0, '_pattern']
+		],
+		416: [
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		417: [
 			[2, 2, 1, 1, 0, '_name'],
@@ -31746,99 +31859,100 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		419: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_macro_rules']
-		],
-		420: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_end']
 		],
-		421: [
+		420: [
 			[2, 2, 1, 3, 0, '_start'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_end']
 		],
-		422: [[2, 2, 1, 3, 0, '_start']],
-		423: [
+		421: [[2, 2, 1, 3, 0, '_start']],
+		422: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_where_clause'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		424: [
+		423: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_body'],
 			[6, 6, 1, 1, 0, '_where_clause']
 		],
-		425: [
+		424: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters']
 		],
-		426: [
+		425: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_field_declaration']
 		],
-		427: [
+		426: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_enum_variant']
 		],
-		428: [
+		427: [
 			[2, 2, 1, 1, 0, '_attribute_item'],
 			[3, 3, 1, 3, 0, '_content']
 		],
-		429: [
+		428: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 3, 0, '_expression']
 		],
-		430: [
+		429: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[4, 4, 1, 3, 0, '_type']
 		],
-		431: [
+		430: [
 			[2, 2, 1, 3, 0, '_content'],
 			[3, 3, 1, 1, 0, '_trait_bounds']
 		],
-		432: [[2, 2, 1, 1, 1, '_arms']],
-		435: [
+		431: [[2, 2, 1, 1, 1, '_arms']],
+		434: [
+			[2, 2, 1, 18, 0, '_leading_vert'],
+			[3, 3, 1, 1, 0, '_elements']
+		],
+		435: [[2, 2, 1, 3, 0, '_pattern_no_top_alt']],
+		436: [
 			[2, 2, 1, 3, 0, '_element'],
 			[3, 3, 1, 3, 0, '_length']
 		],
-		436: [[2, 2, 1, 1, 0, '_elements']],
-		437: [
+		437: [[2, 2, 1, 1, 0, '_elements']],
+		438: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		438: [[2, 2, 1, 3, 1, '_declarations']],
 		439: [[2, 2, 1, 3, 1, '_declarations']],
-		440: [
+		440: [[2, 2, 1, 3, 1, '_declarations']],
+		441: [
 			[2, 0],
 			[3, 3, 1, 3, 0, '_type']
 		],
-		441: [
+		442: [
 			[2, 2, 1, 1, 0, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		442: [
+		443: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_parameters_elements_receiver_group']
 		],
-		443: [[2, 2, 1, 1, 0, '_elements']],
-		476: [[2, 2, 1, 3, 0, '_content']],
-		477: [[2, 2, 1, 1, 0, '_body']],
-		480: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
-		481: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
+		444: [[2, 2, 1, 1, 0, '_elements']],
+		478: [[2, 2, 1, 3, 0, '_content']],
+		479: [[2, 2, 1, 1, 0, '_body']],
 		482: [
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
+		483: [
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
+		484: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_function_modifiers'],
 			[4, 4, 1, 1, 0, '_name'],
@@ -31848,7 +31962,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, 8, 1, 1, 0, '_where_clause'],
 			[9, 9, 1, 1, 0, '_body']
 		],
-		484: [
+		486: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_function_modifiers'],
 			[4, 4, 1, 1, 0, '_name'],
@@ -31870,7 +31984,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		165: leafBlockCommentContent,
 		166: leafDocComment,
 		167: leafErrorSentinel,
-		400: leafLineCommentExtraSlashes,
-		405: leafBlockCommentRegular
+		399: leafLineCommentExtraSlashes,
+		404: leafBlockCommentRegular
 	})
 });

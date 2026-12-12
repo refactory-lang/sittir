@@ -7759,10 +7759,9 @@
         "members": [
           {
             "type": "SYMBOL",
-            "name": "or_pattern_binary",
+            "name": "or_pattern_list",
             "annotations": {
-              "symbolSource": "group-lift",
-              "variant": "binary",
+              "variant": "list",
               "variantOf": "or_pattern"
             }
           },
@@ -10241,6 +10240,45 @@
     "_kw_const": {
       "type": "STRING",
       "value": "const"
+    },
+    "_or_pattern_elements": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "item",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_pattern_no_top_alt"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "|"
+              },
+              {
+                "type": "FIELD",
+                "name": "item",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_pattern_no_top_alt"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "_pattern_no_top_alt": {
       "type": "CHOICE",
@@ -12956,73 +12994,6 @@
         "hoisted": true
       }
     },
-    "or_pattern_binary": {
-      "type": "PREC_LEFT",
-      "value": -2,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "left",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_pattern"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "|"
-          },
-          {
-            "type": "FIELD",
-            "name": "right",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_pattern"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          }
-        ]
-      },
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "or_pattern_prefix": {
-      "type": "PREC_LEFT",
-      "value": -2,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "|"
-          },
-          {
-            "type": "FIELD",
-            "name": "right",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_pattern"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          }
-        ],
-        "annotations": {
-          "variantOf": "or_pattern",
-          "definedBy": "enrich",
-          "hoisted": true
-        }
-      }
-    },
     "pointer_type_const": {
       "type": "SEQ",
       "members": [
@@ -15391,6 +15362,77 @@
       "type": "STRING",
       "value": "_"
     },
+    "_kw_leading_vert": {
+      "type": "STRING",
+      "value": "|"
+    },
+    "or_pattern_list": {
+      "type": "PREC_LEFT",
+      "value": -2,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "leading_vert",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_kw_leading_vert"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "elements",
+            "content": {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_or_pattern_elements"
+              },
+              "named": true,
+              "value": "or_pattern_elements"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ],
+        "annotations": {
+          "hoisted": true
+        }
+      }
+    },
+    "or_pattern_prefix": {
+      "type": "PREC_LEFT",
+      "value": -2,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "|"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_pattern_no_top_alt"
+          }
+        ],
+        "annotations": {
+          "hoisted": true
+        }
+      }
+    },
     "array_expression_semi": {
       "type": "SEQ",
       "members": [
@@ -16254,6 +16296,13 @@
       "_wildcard_pattern"
     ],
     [
+      "_or_pattern_elements"
+    ],
+    [
+      "_pattern",
+      "_or_pattern_elements"
+    ],
+    [
       "_primitive_type",
       "_pattern_without_range"
     ],
@@ -16399,6 +16448,7 @@
     "_kw_move",
     "_kw_default",
     "_kw_const",
+    "_kw_leading_vert",
     "_kw_trailing_comma",
     "_kw_in",
     "_kw_operator",
@@ -16422,13 +16472,13 @@
     "comment",
     "_statement",
     "_pattern_no_top_alt",
+    "or_pattern",
     "array_expression",
     "reference_expression",
     "impl_item",
     "closure_expression",
     "function_type",
     "mod_item",
-    "or_pattern",
     "pointer_type",
     "range_expression",
     "foreign_mod_item",

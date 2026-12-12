@@ -20,28 +20,28 @@ describe('a slot that splices a hidden rule admits that rule\'s envelope and sto
 	it('builds -1 | 2 and 2 | -1 from the seated negative form, and reads the negative back', () => {
 		const negative = negativeOne();
 		expect(negative.$type).toBe(py.kinds.SimplePattern);
-		const left = pyStrict.build.unionPattern({ left: negative, right: two() });
-		expect(left.$render()).toBe('-1 | 2');
-		expect(py.is.simplePatternNegative(left.left())).toBe(true);
-		expect(left.left()).toBe(negative.content());
-		const right = pyStrict.build.unionPattern({ left: two(), right: negativeOne() });
-		expect(right.$render()).toBe('2 | -1');
-		expect(py.is.simplePatternNegative(right.right())).toBe(true);
+		const first = pyStrict.build.unionPattern(negative, two());
+		expect(first.$render()).toBe('-1 | 2');
+		expect(py.is.simplePatternNegative(first.patterns()[0])).toBe(true);
+		expect(first.patterns()[0]).toBe(negative.content());
+		const second = pyStrict.build.unionPattern(two(), negativeOne());
+		expect(second.$render()).toBe('2 | -1');
+		expect(py.is.simplePatternNegative(second.patterns()[1]!)).toBe(true);
 	});
 
 	it('places a parsed simple_pattern envelope into a built union and through a parsed union\'s setter', () => {
 		const envelope = firstCasePattern('-1').content();
 		if (!py.is.simplePattern(envelope)) throw new Error('expected a simple pattern');
-		const built = pyStrict.build.unionPattern({ left: envelope, right: two() });
+		const built = pyStrict.build.unionPattern(envelope, two());
 		expect(built.$render()).toBe('-1 | 2');
-		expect(py.is.simplePatternNegative(built.left())).toBe(true);
+		expect(py.is.simplePatternNegative(built.patterns()[0])).toBe(true);
 		const parsed = firstCasePattern('1 | 2').content();
 		if (!py.is.simplePattern(parsed)) throw new Error('expected a simple pattern');
 		const union = parsed.content();
 		if (!py.is.unionPattern(union)) throw new Error('expected a union pattern');
-		const edited = union.$with.left(envelope);
+		const edited = union.$with.patterns(envelope, two());
 		expect(edited.$render()).toBe('-1 | 2');
-		expect(py.is.simplePatternNegative(edited.left())).toBe(true);
+		expect(py.is.simplePatternNegative(edited.patterns()[0])).toBe(true);
 	});
 
 	it('places a built or parsed simple_statements envelope into an inline suite, strict, loose and by config', () => {
@@ -75,8 +75,8 @@ describe('a slot that splices a hidden rule admits that rule\'s envelope and sto
 
 	it('refuses an envelope that holds trivia of its own, naming the envelope', () => {
 		const commented = negativeOne().$trivia.leading(py.build.comment('# c'));
-		expect(() => pyStrict.build.unionPattern({ left: commented, right: two() })).toThrow(
-			/UnionPattern\.left: takes a simple_pattern's content, and this simple_pattern holds leading trivia of its own/
+		expect(() => pyStrict.build.unionPattern(commented, two())).toThrow(
+			/UnionPattern\.patterns: takes a simple_pattern's content, and this simple_pattern holds leading trivia of its own/
 		);
 	});
 });

@@ -5017,32 +5017,8 @@
 	],
 	"union_pattern": [
 		{
-			"kind": "seam",
-			"field": "union_pattern_before"
-		},
-		{
 			"kind": "slot",
-			"name": "left"
-		},
-		{
-			"kind": "seam",
-			"field": "pipe_before"
-		},
-		{
-			"kind": "text",
-			"text": "|"
-		},
-		{
-			"kind": "seam",
-			"field": "pipe_after"
-		},
-		{
-			"kind": "slot",
-			"name": "right"
-		},
-		{
-			"kind": "seam",
-			"field": "union_pattern_after"
+			"name": "patterns"
 		}
 	],
 	"union_type": [

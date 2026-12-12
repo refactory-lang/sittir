@@ -42,7 +42,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 		},
 		[]
 	],
-	['C16', 'try:\n    pass\nexcept* E:\n    pass\n', 'clause.catch', { type: 'E', $modifiers: ['group'] }, ['$flags']]
+	['C16', 'try:\n    pass\nexcept* E:\n    pass\n', 'clause.catch', { type: 'E', $modifiers: ['group'] }, ['$flags']],
+	['Y14', 'match x:\n    case A | B | C:\n        pass\n', 'pattern.or', { patterns: [expect.objectContaining({ name: 'A' }), expect.objectContaining({ name: 'B' }), expect.objectContaining({ name: 'C' })] }, ['left', 'right']]
 ];
 
 describe.each(Object.entries(engines))('python reads take the compiler names, and build back, in %s storage', (_, engine) => {

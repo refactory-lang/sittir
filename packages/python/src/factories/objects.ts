@@ -4650,38 +4650,69 @@ export function objectCaseAsPattern$with$identifier(this: WithMembers, ...args: 
 }
 
 export function buildUnionPattern<
-	LeftSlot extends T.UnionPattern.Config['left'],
-	RightSlot extends T.UnionPattern.Config['right']
->(
-	config: RefusingConfig<
-		WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>,
-		{ left: LeftSlot; right: RightSlot }
+	A extends NonEmptyArray<
+		Admit<
+			| (
+					| T.ClassPattern
+					| T.UnionPattern
+					| T.CaseListPattern
+					| T.CaseTuplePattern
+					| T.DictPattern
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| T.DottedName
+					| TSKindId.WildcardPattern
+			  )
+			| Admit<T.SimplePattern>
+		>
 	>
-): T.UnionPattern.Bound;
+>(...children: A & RefuseUndeclared<A>): T.UnionPattern.Bound;
 export function buildUnionPattern(
-	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
+	...children: NonEmptyArray<
+		Admit<
+			| (
+					| T.ClassPattern
+					| T.UnionPattern
+					| T.CaseListPattern
+					| T.CaseTuplePattern
+					| T.DictPattern
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| T.DottedName
+					| TSKindId.WildcardPattern
+			  )
+			| Admit<T.SimplePattern>
+		>
+	>
 ): T.UnionPattern.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
+	currentHandle()?.admit?.(TSKindId.UnionPattern, children);
+	const _patterns = admitSplicedEnvelope<NonNullable<T.UnionPattern['_patterns']>>(
+		children,
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.left'
-	);
-	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.right'
+		'UnionPattern.patterns'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_pattern', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'union_pattern', { patterns: _patterns });
 	const node = {
 		$type: TSKindId.UnionPattern as const,
-		_left,
-		_right,
+		_patterns,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		left: objectUnionPattern$left,
-		right: objectUnionPattern$right,
+		patterns: objectUnionPattern$patterns,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4690,41 +4721,54 @@ export function buildUnionPattern(
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
-		[INPUT]: config,
 		[WITH]: buildUnionPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: objectUnionPattern$with$left, right: objectUnionPattern$with$right, [RECEIVER]: node };
+	node.$with = { patterns: objectUnionPattern$with$patterns, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnionPattern.Bound;
 }
 
 function buildUnionPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.UnionPattern.Config;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.UnionPattern.Config>['left']>) =>
-				rebuilt(node, handle, () => buildUnionPattern({ ...config, left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.UnionPattern.Config>['right']>) =>
-				rebuilt(node, handle, () => buildUnionPattern({ ...config, right: value }))
+		case 'patterns':
+			return applySetter(
+				args,
+				(
+					...vs: NonEmptyArray<
+						Admit<
+							| (
+									| T.ClassPattern
+									| T.UnionPattern
+									| T.CaseListPattern
+									| T.CaseTuplePattern
+									| T.DictPattern
+									| T.String
+									| T.ConcatenatedString
+									| TSKindId.True
+									| TSKindId.False
+									| TSKindId.None
+									| T.Integer
+									| T.Float
+									| T.SimplePatternNegative
+									| T.ComplexPattern
+									| T.DottedName
+									| TSKindId.WildcardPattern
+							  )
+							| Admit<T.SimplePattern>
+						>
+					>
+				) => rebuilt(node, handle, () => buildUnionPattern(...restItems('patterns', vs)))
 			);
 	}
 	throw new Error(`union_pattern has no $with.${setter}`);
 }
-export function objectUnionPattern$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
+export function objectUnionPattern$patterns(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_patterns');
 }
-export function objectUnionPattern$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectUnionPattern$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectUnionPattern$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+export function objectUnionPattern$with$patterns(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'patterns', args);
 }
 
 export function buildDictPattern(): T.EmptyDictPattern;

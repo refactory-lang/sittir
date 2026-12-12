@@ -27,11 +27,11 @@ export const triviaFacts = Object.freeze({
 	rebuildWrappers: new Set<number>([
 		90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 264, 265, 266, 267, 268, 269,
 		270, 271, 272, 273, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316,
-		317, 318, 322, 359
+		317, 318, 322, 360
 	]),
 	listKinds: new Set<number>([
 		141, 186, 197, 198, 222, 222, 247, 264, 265, 266, 267, 268, 269, 270, 271, 272, 279, 280, 281, 282, 286, 287, 291,
-		307, 308, 362
+		307, 308, 363
 	]),
 	layout: new Set<number>([111, 112, 121, 122, 123, 128, 129, 130, 131, 132]),
 	innerRegions: new Map<number, readonly string[]>([
@@ -305,10 +305,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['casePattern', 0, undefined, '_case_pattern'],
 		['identifier', 1, undefined, '_identifier']
 	],
-	191: [
-		['left', 0, undefined, '_left'],
-		['right', 1, undefined, '_right']
-	],
+	191: [['patterns', 0, undefined, '_patterns']],
 	192: [['elements', 0, undefined, '_elements']],
 	193: [
 		['key', 0, undefined, '_key'],
@@ -560,14 +557,14 @@ export const querySlots: QuerySlots = Object.freeze({
 		['decorators', 0, undefined, '_decorator'],
 		['definition', 1, undefined, '_definition']
 	],
-	359: [['content', 0, undefined, '_content']],
-	360: [
+	360: [['content', 0, undefined, '_content']],
+	361: [
 		['expression', 0, undefined, '_expression'],
 		['debug', 1, '=', '_debug', 40],
 		['conversion', 2, undefined, '_conversion'],
 		['formatSpec', 3, undefined, '_format_spec']
 	],
-	361: [
+	362: [
 		['async', 0, 'async', '_async', 73],
 		['name', 1, undefined, '_name'],
 		['typeParameters', 2, undefined, '_type_parameters'],
@@ -575,7 +572,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['returnType', 4, undefined, '_return_type'],
 		['body', 5, undefined, '_body']
 	],
-	362: [['names', 0, undefined, '_name']]
+	363: [['names', 0, undefined, '_name']]
 });
 
 export const structure: StructureTable = Object.freeze({
@@ -830,8 +827,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_statement',
 		required: [['_names', 'names']],
 		single: [['_names', 'ImportStatement.names']],
-		nodeOnly: [['_names', 'ImportStatement.names', 'a built Names', [362]]],
-		hoisted: [['names', 'ImportStatement.names', 'a built Names', [1, 142, 187, 362]]],
+		nodeOnly: [['_names', 'ImportStatement.names', 'a built Names', [363]]],
+		hoisted: [['names', 'ImportStatement.names', 'a built Names', [1, 142, 187, 363]]],
 		config: ['names']
 	},
 	137: { kind: 'import_prefix', config: ['dots'], lists: [['dots', false, 'key']] },
@@ -1488,29 +1485,16 @@ export const structure: StructureTable = Object.freeze({
 	},
 	191: {
 		kind: 'union_pattern',
-		required: [
-			['_left', 'left'],
-			['_right', 'right']
-		],
-		single: [
-			['_left', 'UnionPattern.left'],
-			['_right', 'UnionPattern.right']
-		],
+		nonEmpty: [['_patterns', 'union_pattern.children']],
 		nodeOnly: [
 			[
-				'_left',
-				'UnionPattern.left',
-				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
-			],
-			[
-				'_right',
-				'UnionPattern.right',
+				'_patterns',
+				'UnionPattern.patterns',
 				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
 				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
 			]
 		],
-		config: ['left', 'right']
+		lists: [['patterns', false, 0]]
 	},
 	192: {
 		kind: 'dict_pattern',
@@ -1698,7 +1682,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_expression', 'AsPattern.expression', 'a built Expression', [209]],
-			['_alias', 'AsPattern.alias', 'a built AsPatternTarget', [359]]
+			['_alias', 'AsPattern.alias', 'a built AsPatternTarget', [360]]
 		],
 		folds: [
 			['_expression', 'as_pattern.expression', 218, ['lambda']],
@@ -2354,7 +2338,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	258: {
 		kind: 'format_specifier',
-		nodeOnly: [['_elements', 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)', [65, 360]]],
+		nodeOnly: [['_elements', 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)', [65, 361]]],
 		lists: [['elements', false, 0]]
 	},
 	261: {
@@ -2895,14 +2879,14 @@ export const structure: StructureTable = Object.freeze({
 				'_definition',
 				'DecoratedDefinitionClassDeclaration.definition',
 				'a built ClassDefinition / MethodDeclaration / ConstructorDeclaration',
-				[179, 319, 361]
+				[179, 319, 362]
 			]
 		],
 		hoisted: [['decorators', 'DecoratedDefinitionClassDeclaration.decorators', 'a built Decorator', [184, 209]]],
 		config: ['decorators', 'definition'],
 		lists: [['decorators', false, 'key']]
 	},
-	359: {
+	360: {
 		kind: 'as_pattern_target',
 		required: [['_content', 'content']],
 		single: [['_content', 'AsPatternTarget.content']],
@@ -2913,7 +2897,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['content']
 	},
-	360: {
+	361: {
 		kind: 'format_expression',
 		required: [['_expression', 'expression']],
 		single: [
@@ -2939,7 +2923,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['expression', 'debug', 'conversion', 'formatSpec']
 	},
-	361: {
+	362: {
 		kind: 'method_declaration',
 		required: [
 			['_name', 'name'],
@@ -2968,7 +2952,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 	},
-	362: {
+	363: {
 		kind: 'names',
 		nonEmpty: [['_name', 'names.elements']],
 		nodeOnly: [['_name', 'Names.names', 'a built DottedName / AliasedImport', [142, 187]]],

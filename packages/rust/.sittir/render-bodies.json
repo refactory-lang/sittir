@@ -5386,30 +5386,14 @@
 			"name": "content"
 		}
 	],
-	"or_pattern_binary": [
+	"or_pattern_elements": [
 		{
 			"kind": "seam",
-			"field": "or_pattern_binary_before"
+			"field": "or_pattern_elements_before"
 		},
 		{
 			"kind": "slot",
-			"name": "left"
-		},
-		{
-			"kind": "seam",
-			"field": "pipe_before"
-		},
-		{
-			"kind": "text",
-			"text": "|"
-		},
-		{
-			"kind": "seam",
-			"field": "pipe_after"
-		},
-		{
-			"kind": "slot",
-			"name": "right",
+			"name": "item",
 			"join": {
 				"previous": false,
 				"next": true
@@ -5417,7 +5401,39 @@
 		},
 		{
 			"kind": "seam",
-			"field": "or_pattern_binary_after"
+			"field": "or_pattern_elements_after"
+		}
+	],
+	"or_pattern_list": [
+		{
+			"kind": "seam",
+			"field": "or_pattern_list_before"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "leading_vert",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "leading_vert"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "slot",
+			"name": "elements",
+			"join": {
+				"previous": false,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "or_pattern_list_after"
 		}
 	],
 	"or_pattern_prefix": [
@@ -5435,9 +5451,9 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right",
+			"name": "pattern_no_top_alt",
 			"join": {
-				"previous": true,
+				"previous": false,
 				"next": true
 			}
 		},

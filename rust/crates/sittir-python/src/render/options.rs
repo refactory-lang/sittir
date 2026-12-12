@@ -3,7 +3,7 @@
 use ::sittir_core::options::{KindFlags, ResolvedOptions, SeatPath};
 use ::sittir_core::types::{Delimiter, EdgeRow, FlankId, KindId, SiteId};
 
-pub const SPACING_SITE_COUNT: usize = 1030;
+pub const SPACING_SITE_COUNT: usize = 1041;
 pub const DELIMITER_SITE_COUNT: usize = 23;
 
 pub const SITE_ALIASED_IMPORT_AS_KEYWORD_BEFORE: SiteId = SiteId(0);
@@ -1002,40 +1002,51 @@ pub const SITE_UNARY_OPERATOR_DASH_BEFORE: SiteId = SiteId(992);
 pub const SITE_UNARY_OPERATOR_TILDE_BEFORE: SiteId = SiteId(993);
 pub const SITE_UNARY_OPERATOR_UNARY_OPERATOR_BEFORE: SiteId = SiteId(994);
 pub const SITE_UNARY_OPERATOR_UNARY_OPERATOR_AFTER: SiteId = SiteId(995);
-pub const SITE_UNION_PATTERN_PIPE_BEFORE: SiteId = SiteId(996);
-pub const SITE_UNION_PATTERN_PIPE_AFTER: SiteId = SiteId(997);
-pub const SITE_UNION_PATTERN_UNION_PATTERN_BEFORE: SiteId = SiteId(998);
-pub const SITE_UNION_PATTERN_UNION_PATTERN_AFTER: SiteId = SiteId(999);
-pub const SITE_UNION_TYPE_PIPE_BEFORE: SiteId = SiteId(1000);
-pub const SITE_UNION_TYPE_PIPE_AFTER: SiteId = SiteId(1001);
-pub const SITE_UNION_TYPE_UNION_TYPE_BEFORE: SiteId = SiteId(1002);
-pub const SITE_UNION_TYPE_UNION_TYPE_AFTER: SiteId = SiteId(1003);
-pub const SITE_WHILE_STATEMENT_COLON_BEFORE: SiteId = SiteId(1004);
-pub const SITE_WHILE_STATEMENT_COLON_AFTER: SiteId = SiteId(1005);
-pub const SITE_WHILE_STATEMENT_WHILE_KEYWORD_AFTER: SiteId = SiteId(1006);
-pub const SITE_WHILE_STATEMENT_WHILE_STATEMENT_BEFORE: SiteId = SiteId(1007);
-pub const SITE_WHILE_STATEMENT_WHILE_STATEMENT_AFTER: SiteId = SiteId(1008);
-pub const SITE_WITH_CLAUSE_BARE_ITEM_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(1009);
-pub const SITE_WITH_CLAUSE_BARE_ITEM_SEPARATOR_SPACE_AFTER: SiteId = SiteId(1010);
-pub const SITE_WITH_CLAUSE_PAREN_LPAREN_AFTER: SiteId = SiteId(1011);
-pub const SITE_WITH_CLAUSE_PAREN_RPAREN_BEFORE: SiteId = SiteId(1012);
-pub const SITE_WITH_CLAUSE_PAREN_WITH_CLAUSE_PAREN_BEFORE: SiteId = SiteId(1013);
-pub const SITE_WITH_CLAUSE_PAREN_WITH_CLAUSE_PAREN_AFTER: SiteId = SiteId(1014);
-pub const SITE_WITH_CLAUSE_WITH_ITEMS_ITEM_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(1015);
-pub const SITE_WITH_CLAUSE_WITH_ITEMS_ITEM_SEPARATOR_SPACE_AFTER: SiteId = SiteId(1016);
-pub const SITE_WITH_STATEMENT_COLON_BEFORE: SiteId = SiteId(1017);
-pub const SITE_WITH_STATEMENT_COLON_AFTER: SiteId = SiteId(1018);
-pub const SITE_WITH_STATEMENT_ASYNC_AFTER: SiteId = SiteId(1019);
-pub const SITE_WITH_STATEMENT_WITH_KEYWORD_BEFORE: SiteId = SiteId(1020);
-pub const SITE_WITH_STATEMENT_WITH_KEYWORD_AFTER: SiteId = SiteId(1021);
-pub const SITE_WITH_STATEMENT_WITH_STATEMENT_BEFORE: SiteId = SiteId(1022);
-pub const SITE_WITH_STATEMENT_WITH_STATEMENT_AFTER: SiteId = SiteId(1023);
-pub const SITE_YIELD_YIELD_KEYWORD_AFTER: SiteId = SiteId(1024);
-pub const SITE_YIELD_YIELD_BEFORE: SiteId = SiteId(1025);
-pub const SITE_YIELD_YIELD_AFTER: SiteId = SiteId(1026);
-pub const SITE_YIELD_FROM_CLAUSE_FROM_KEYWORD_AFTER: SiteId = SiteId(1027);
-pub const SITE_YIELD_FROM_CLAUSE_YIELD_FROM_CLAUSE_BEFORE: SiteId = SiteId(1028);
-pub const SITE_YIELD_FROM_CLAUSE_YIELD_FROM_CLAUSE_AFTER: SiteId = SiteId(1029);
+pub const SITE_UNION_PATTERN_PATTERNS_CASE_LIST_PATTERN_AFTER: SiteId = SiteId(996);
+pub const SITE_UNION_PATTERN_PATTERNS_CASE_TUPLE_PATTERN_AFTER: SiteId = SiteId(997);
+pub const SITE_UNION_PATTERN_PATTERNS_CLASS_PATTERN_AFTER: SiteId = SiteId(998);
+pub const SITE_UNION_PATTERN_PATTERNS_COMPLEX_PATTERN_AFTER: SiteId = SiteId(999);
+pub const SITE_UNION_PATTERN_PATTERNS_CONCATENATED_STRING_AFTER: SiteId = SiteId(1000);
+pub const SITE_UNION_PATTERN_PATTERNS_DICT_PATTERN_AFTER: SiteId = SiteId(1001);
+pub const SITE_UNION_PATTERN_PATTERNS_DOTTED_NAME_AFTER: SiteId = SiteId(1002);
+pub const SITE_UNION_PATTERN_PATTERNS_FALSE_AFTER: SiteId = SiteId(1003);
+pub const SITE_UNION_PATTERN_PATTERNS_NONE_AFTER: SiteId = SiteId(1004);
+pub const SITE_UNION_PATTERN_PATTERNS_SIMPLE_PATTERN_NEGATIVE_AFTER: SiteId = SiteId(1005);
+pub const SITE_UNION_PATTERN_PATTERNS_STRING_AFTER: SiteId = SiteId(1006);
+pub const SITE_UNION_PATTERN_PATTERNS_TRUE_AFTER: SiteId = SiteId(1007);
+pub const SITE_UNION_PATTERN_PATTERNS_WILDCARD_PATTERN_AFTER: SiteId = SiteId(1008);
+pub const SITE_UNION_PATTERN_PATTERNS_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(1009);
+pub const SITE_UNION_PATTERN_PATTERNS_SEPARATOR_SPACE_AFTER: SiteId = SiteId(1010);
+pub const SITE_UNION_TYPE_PIPE_BEFORE: SiteId = SiteId(1011);
+pub const SITE_UNION_TYPE_PIPE_AFTER: SiteId = SiteId(1012);
+pub const SITE_UNION_TYPE_UNION_TYPE_BEFORE: SiteId = SiteId(1013);
+pub const SITE_UNION_TYPE_UNION_TYPE_AFTER: SiteId = SiteId(1014);
+pub const SITE_WHILE_STATEMENT_COLON_BEFORE: SiteId = SiteId(1015);
+pub const SITE_WHILE_STATEMENT_COLON_AFTER: SiteId = SiteId(1016);
+pub const SITE_WHILE_STATEMENT_WHILE_KEYWORD_AFTER: SiteId = SiteId(1017);
+pub const SITE_WHILE_STATEMENT_WHILE_STATEMENT_BEFORE: SiteId = SiteId(1018);
+pub const SITE_WHILE_STATEMENT_WHILE_STATEMENT_AFTER: SiteId = SiteId(1019);
+pub const SITE_WITH_CLAUSE_BARE_ITEM_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(1020);
+pub const SITE_WITH_CLAUSE_BARE_ITEM_SEPARATOR_SPACE_AFTER: SiteId = SiteId(1021);
+pub const SITE_WITH_CLAUSE_PAREN_LPAREN_AFTER: SiteId = SiteId(1022);
+pub const SITE_WITH_CLAUSE_PAREN_RPAREN_BEFORE: SiteId = SiteId(1023);
+pub const SITE_WITH_CLAUSE_PAREN_WITH_CLAUSE_PAREN_BEFORE: SiteId = SiteId(1024);
+pub const SITE_WITH_CLAUSE_PAREN_WITH_CLAUSE_PAREN_AFTER: SiteId = SiteId(1025);
+pub const SITE_WITH_CLAUSE_WITH_ITEMS_ITEM_SEPARATOR_SPACE_BEFORE: SiteId = SiteId(1026);
+pub const SITE_WITH_CLAUSE_WITH_ITEMS_ITEM_SEPARATOR_SPACE_AFTER: SiteId = SiteId(1027);
+pub const SITE_WITH_STATEMENT_COLON_BEFORE: SiteId = SiteId(1028);
+pub const SITE_WITH_STATEMENT_COLON_AFTER: SiteId = SiteId(1029);
+pub const SITE_WITH_STATEMENT_ASYNC_AFTER: SiteId = SiteId(1030);
+pub const SITE_WITH_STATEMENT_WITH_KEYWORD_BEFORE: SiteId = SiteId(1031);
+pub const SITE_WITH_STATEMENT_WITH_KEYWORD_AFTER: SiteId = SiteId(1032);
+pub const SITE_WITH_STATEMENT_WITH_STATEMENT_BEFORE: SiteId = SiteId(1033);
+pub const SITE_WITH_STATEMENT_WITH_STATEMENT_AFTER: SiteId = SiteId(1034);
+pub const SITE_YIELD_YIELD_KEYWORD_AFTER: SiteId = SiteId(1035);
+pub const SITE_YIELD_YIELD_BEFORE: SiteId = SiteId(1036);
+pub const SITE_YIELD_YIELD_AFTER: SiteId = SiteId(1037);
+pub const SITE_YIELD_FROM_CLAUSE_FROM_KEYWORD_AFTER: SiteId = SiteId(1038);
+pub const SITE_YIELD_FROM_CLAUSE_YIELD_FROM_CLAUSE_BEFORE: SiteId = SiteId(1039);
+pub const SITE_YIELD_FROM_CLAUSE_YIELD_FROM_CLAUSE_AFTER: SiteId = SiteId(1040);
 pub const DELIM_ARGUMENT_LIST_ELEMENTS_ITEM: FlankId = FlankId(0);
 pub const DELIM_BARE_TUPLE_PATTERN_ELEMENTS: FlankId = FlankId(1);
 pub const DELIM_CLASS_PATTERN_ARGUMENTS_ITEM: FlankId = FlankId(2);
@@ -2058,10 +2069,21 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("unary_operator", "tilde_before", "tilde_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("unary_operator", "unary_operator_before", "unary_operator_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("unary_operator", "unary_operator_after", "unary_operator_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
-    ("union_pattern", "pipe_before", "pipe_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
-    ("union_pattern", "pipe_after", "pipe_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
-    ("union_pattern", "union_pattern_before", "union_pattern_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
-    ("union_pattern", "union_pattern_after", "union_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_case_list_pattern_after", "case_list_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_case_tuple_pattern_after", "case_tuple_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_class_pattern_after", "class_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_complex_pattern_after", "complex_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_concatenated_string_after", "concatenated_string_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_dict_pattern_after", "dict_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_dotted_name_after", "dotted_name_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_false_after", "false_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_none_after", "none_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_simple_pattern_negative_after", "simple_pattern_negative_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_string_after", "string_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_true_after", "true_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_wildcard_pattern_after", "wildcard_pattern_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_separator_space_before", "pipe_separator_space_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
+    ("union_pattern", "patterns_separator_space_after", "pipe_separator_space_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("union_type", "pipe_before", "pipe_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("union_type", "pipe_after", "pipe_after", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
     ("union_type", "union_type_before", "union_type_before", &[KindId(128), KindId(129), KindId(130), KindId(121), KindId(131), KindId(132)]),
@@ -2116,11 +2138,11 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(555)), after: Some(SiteId(556)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(161), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(161), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(129)), after: Some(SiteId(130)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(458)), after: Some(SiteId(459)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(24), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(454))] }], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(1007)), after: Some(SiteId(1008)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(1018)), after: Some(SiteId(1019)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(865)), after: Some(SiteId(866)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(299)), after: Some(SiteId(300)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(409)), after: Some(SiteId(410)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(1022)), after: Some(SiteId(1023)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(31), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(1020))] }], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(1033)), after: Some(SiteId(1034)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(31), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(1031))] }], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(468)), after: Some(SiteId(469)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(32), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(466))] }], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(597)), after: Some(SiteId(598)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(548)), after: Some(SiteId(549)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
@@ -2138,7 +2160,6 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(101)), after: Some(SiteId(102)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(135), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(156), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(159), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(162), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(163), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(164), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(167), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(170), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(179), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(183), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(264), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE), ::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(282)), after: Some(SiteId(283)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(124)), after: Some(SiteId(125)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(998)), after: Some(SiteId(999)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(259)), after: Some(SiteId(260)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(515)), after: Some(SiteId(516)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(523)), after: Some(SiteId(524)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
@@ -2158,7 +2179,7 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(192)), after: Some(SiteId(193)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(528)), after: Some(SiteId(529)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(72)), after: Some(SiteId(73)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(1025)), after: Some(SiteId(1026)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(62), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(1024))] }] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(1036)), after: Some(SiteId(1037)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(62), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(1035))] }] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(68)), after: Some(SiteId(69)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(820)), after: Some(SiteId(821)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(776)), after: Some(SiteId(777)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(19), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(774))] }], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(19), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(775))] }] },
@@ -2166,7 +2187,7 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(952)), after: Some(SiteId(953)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(782)), after: Some(SiteId(783)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(481)), after: Some(SiteId(482)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(1002)), after: Some(SiteId(1003)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(1013)), after: Some(SiteId(1014)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(228)), after: Some(SiteId(229)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(564)), after: Some(SiteId(565)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(519)), after: Some(SiteId(520)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
@@ -2199,17 +2220,17 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(54)), after: Some(SiteId(55)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(58)), after: Some(SiteId(59)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(64)), after: Some(SiteId(65)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(1013)), after: Some(SiteId(1014)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(1024)), after: Some(SiteId(1025)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(858)), after: Some(SiteId(859)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(264), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE)] }] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(854)), after: Some(SiteId(855)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(185), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(206)), after: Some(SiteId(207)), before_arms: &[::sittir_core::options::ArmSite { arm: KindId(116), site: SiteId(195) }, ::sittir_core::options::ArmSite { arm: KindId(113), site: SiteId(196) }, ::sittir_core::options::ArmSite { arm: KindId(114), site: SiteId(197) }, ::sittir_core::options::ArmSite { arm: KindId(119), site: SiteId(198) }, ::sittir_core::options::ArmSite { arm: KindId(115), site: SiteId(199) }, ::sittir_core::options::ArmSite { arm: KindId(118), site: SiteId(200) }, ::sittir_core::options::ArmSite { arm: KindId(117), site: SiteId(201) }, ::sittir_core::options::ArmSite { arm: KindId(25), site: SiteId(202) }, ::sittir_core::options::ArmSite { arm: KindId(60), site: SiteId(203) }, ::sittir_core::options::ArmSite { arm: KindId(216), site: SiteId(204) }, ::sittir_core::options::ArmSite { arm: KindId(215), site: SiteId(205) }], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(1028)), after: Some(SiteId(1029)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(1039)), after: Some(SiteId(1040)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(342)), after: Some(SiteId(343)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(926)), after: Some(SiteId(927)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(929)), after: Some(SiteId(930)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(922)), after: Some(SiteId(923)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(237)), after: Some(SiteId(238)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(32), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(235))] }], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(114)), after: Some(SiteId(115)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(135), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(156), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(159), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(162), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(163), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(164), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(167), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(179), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(264), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE), ::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(319), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(323), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(361), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(114)), after: Some(SiteId(115)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(135), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(156), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(159), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(162), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(163), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(164), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(167), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(179), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(264), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE), ::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(319), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(323), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }, ::sittir_core::options::BoundaryArm { next: KindId(362), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(856)), after: Some(SiteId(857)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(321), field: None, marks: &[::sittir_core::options::BoundaryMark::Seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT)] }], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(245)), after: Some(SiteId(246)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
 ];
@@ -2227,16 +2248,16 @@ pub static EDGE_ROWS: &[Option<EdgeRow>] = &[
     None, None, None, None, None, Some(EdgeRow(0)), None, Some(EdgeRow(1)), Some(EdgeRow(2)), None, Some(EdgeRow(3)), Some(EdgeRow(4)), Some(EdgeRow(5)), None, Some(EdgeRow(6)), None,
     None, Some(EdgeRow(7)), Some(EdgeRow(8)), None, Some(EdgeRow(9)), None, Some(EdgeRow(10)), Some(EdgeRow(11)), Some(EdgeRow(12)), None, None, None, Some(EdgeRow(13)), Some(EdgeRow(14)), Some(EdgeRow(15)), Some(EdgeRow(16)),
     Some(EdgeRow(17)), Some(EdgeRow(18)), Some(EdgeRow(19)), Some(EdgeRow(20)), Some(EdgeRow(21)), Some(EdgeRow(22)), Some(EdgeRow(23)), Some(EdgeRow(24)), None, None, Some(EdgeRow(25)), Some(EdgeRow(26)), None, Some(EdgeRow(27)), Some(EdgeRow(28)), Some(EdgeRow(29)),
-    Some(EdgeRow(30)), Some(EdgeRow(31)), Some(EdgeRow(32)), Some(EdgeRow(33)), Some(EdgeRow(34)), Some(EdgeRow(35)), Some(EdgeRow(36)), Some(EdgeRow(37)), Some(EdgeRow(38)), Some(EdgeRow(39)), None, Some(EdgeRow(40)), None, None, Some(EdgeRow(41)), Some(EdgeRow(42)),
-    Some(EdgeRow(43)), Some(EdgeRow(44)), Some(EdgeRow(45)), Some(EdgeRow(46)), Some(EdgeRow(47)), None, None, None, None, Some(EdgeRow(48)), Some(EdgeRow(49)), Some(EdgeRow(50)), Some(EdgeRow(51)), Some(EdgeRow(52)), Some(EdgeRow(53)), Some(EdgeRow(54)),
-    None, None, None, Some(EdgeRow(55)), Some(EdgeRow(56)), Some(EdgeRow(57)), Some(EdgeRow(58)), None, None, Some(EdgeRow(59)), Some(EdgeRow(60)), None, None, Some(EdgeRow(61)), None, None,
-    Some(EdgeRow(62)), Some(EdgeRow(63)), Some(EdgeRow(64)), Some(EdgeRow(65)), Some(EdgeRow(66)), Some(EdgeRow(67)), None, Some(EdgeRow(68)), Some(EdgeRow(69)), Some(EdgeRow(70)), Some(EdgeRow(71)), Some(EdgeRow(72)), Some(EdgeRow(73)), Some(EdgeRow(74)), Some(EdgeRow(75)), Some(EdgeRow(76)),
-    Some(EdgeRow(77)), Some(EdgeRow(78)), Some(EdgeRow(79)), Some(EdgeRow(80)), Some(EdgeRow(81)), Some(EdgeRow(82)), Some(EdgeRow(83)), None, Some(EdgeRow(84)), Some(EdgeRow(85)), Some(EdgeRow(86)), Some(EdgeRow(87)), Some(EdgeRow(88)), None, None, None,
-    None, None, Some(EdgeRow(89)), None, None, Some(EdgeRow(90)), None, None, None, None, None, None, None, None, None, None,
-    None, Some(EdgeRow(91)), None, None, None, None, Some(EdgeRow(92)), None, None, None, None, Some(EdgeRow(93)), Some(EdgeRow(94)), Some(EdgeRow(95)), None, None,
-    Some(EdgeRow(96)), Some(EdgeRow(97)), None, None, None, None, None, None, None, None, Some(EdgeRow(98)), None, None, Some(EdgeRow(99)), None, None,
-    Some(EdgeRow(100)), Some(EdgeRow(101)), Some(EdgeRow(102)), None, None, Some(EdgeRow(103)), Some(EdgeRow(104)), Some(EdgeRow(105)), None, Some(EdgeRow(106)), Some(EdgeRow(107)), Some(EdgeRow(108)), Some(EdgeRow(109)), Some(EdgeRow(110)), Some(EdgeRow(111)), Some(EdgeRow(112)),
-    None, Some(EdgeRow(113)), Some(EdgeRow(114)), Some(EdgeRow(115)),
+    Some(EdgeRow(30)), Some(EdgeRow(31)), Some(EdgeRow(32)), Some(EdgeRow(33)), Some(EdgeRow(34)), Some(EdgeRow(35)), Some(EdgeRow(36)), Some(EdgeRow(37)), Some(EdgeRow(38)), Some(EdgeRow(39)), None, Some(EdgeRow(40)), None, None, Some(EdgeRow(41)), None,
+    Some(EdgeRow(42)), Some(EdgeRow(43)), Some(EdgeRow(44)), Some(EdgeRow(45)), Some(EdgeRow(46)), None, None, None, None, Some(EdgeRow(47)), Some(EdgeRow(48)), Some(EdgeRow(49)), Some(EdgeRow(50)), Some(EdgeRow(51)), Some(EdgeRow(52)), Some(EdgeRow(53)),
+    None, None, None, Some(EdgeRow(54)), Some(EdgeRow(55)), Some(EdgeRow(56)), Some(EdgeRow(57)), None, None, Some(EdgeRow(58)), Some(EdgeRow(59)), None, None, Some(EdgeRow(60)), None, None,
+    Some(EdgeRow(61)), Some(EdgeRow(62)), Some(EdgeRow(63)), Some(EdgeRow(64)), Some(EdgeRow(65)), Some(EdgeRow(66)), None, Some(EdgeRow(67)), Some(EdgeRow(68)), Some(EdgeRow(69)), Some(EdgeRow(70)), Some(EdgeRow(71)), Some(EdgeRow(72)), Some(EdgeRow(73)), Some(EdgeRow(74)), Some(EdgeRow(75)),
+    Some(EdgeRow(76)), Some(EdgeRow(77)), Some(EdgeRow(78)), Some(EdgeRow(79)), Some(EdgeRow(80)), Some(EdgeRow(81)), Some(EdgeRow(82)), None, Some(EdgeRow(83)), Some(EdgeRow(84)), Some(EdgeRow(85)), Some(EdgeRow(86)), Some(EdgeRow(87)), None, None, None,
+    None, None, Some(EdgeRow(88)), None, None, Some(EdgeRow(89)), None, None, None, None, None, None, None, None, None, None,
+    None, Some(EdgeRow(90)), None, None, None, None, Some(EdgeRow(91)), None, None, None, None, Some(EdgeRow(92)), Some(EdgeRow(93)), Some(EdgeRow(94)), None, None,
+    Some(EdgeRow(95)), Some(EdgeRow(96)), None, None, None, None, None, None, None, None, Some(EdgeRow(97)), None, None, Some(EdgeRow(98)), None, None,
+    Some(EdgeRow(99)), Some(EdgeRow(100)), Some(EdgeRow(101)), None, None, Some(EdgeRow(102)), Some(EdgeRow(103)), Some(EdgeRow(104)), None, Some(EdgeRow(105)), Some(EdgeRow(106)), Some(EdgeRow(107)), Some(EdgeRow(108)), Some(EdgeRow(109)), Some(EdgeRow(110)), Some(EdgeRow(111)),
+    None, Some(EdgeRow(112)), Some(EdgeRow(113)), Some(EdgeRow(114)),
 ];
 
 /// Per kind id, its `KindFlags`: `ANON` (the parser's anonymous token), `LINE_TERMINATED`, `LINE_BREAK_TERMINATED`, `ROOT`, `JOINS_NEXT`.
@@ -2252,7 +2273,7 @@ pub static KIND_FLAGS: &[KindFlags] = &[
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(4), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1),
-    KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1),
+    KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1),
 ];
 
 /// Per kind id, the layout kinds its leaf pattern takes before it (low byte) and after it (high byte); 0 where the kind has no stamp.
@@ -3327,9 +3348,20 @@ pub static SITE_SPECS: &[::sittir_core::options::SiteSpec] = &[
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Declared },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
-    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
+    ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Declared },
     ::sittir_core::options::SiteSpec { default_arm: KindId(129), strength: ::sittir_core::spacing::SeamStrength::Fallback },
@@ -4008,6 +4040,29 @@ pub static SEATS_TYPES_ITEM: &[Option<SiteId>] = &[
     None, Some(SiteId(955)), Some(SiteId(983)), None, Some(SiteId(959)), None, None, Some(SiteId(981)), Some(SiteId(969)), Some(SiteId(987)), Some(SiteId(963)), Some(SiteId(973)), None, Some(SiteId(971)), Some(SiteId(979)), Some(SiteId(985)),
     Some(SiteId(964)), None, Some(SiteId(972)), Some(SiteId(965)), Some(SiteId(980)), Some(SiteId(968)), Some(SiteId(977)), None, None, None, Some(SiteId(962)), Some(SiteId(961)), Some(SiteId(982)), None, None, None,
     None, None, None, None, None, Some(SiteId(956)),
+];
+
+/// Per kind id, the site a seated element's after gap reads.
+pub static SEATS_UNION_PATTERN_PATTERNS: &[Option<SiteId>] = &[
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, Some(SiteId(1007)), Some(SiteId(1003)), Some(SiteId(1004)), None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(1002)), None, None, None, None,
+    Some(SiteId(1001)), None, None, Some(SiteId(998)), Some(SiteId(999)), None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(1000)), Some(SiteId(1006)), None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
+    None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(997)), Some(SiteId(996)), None, None,
+    None, None, Some(SiteId(1008)), None, None, None, None, None, None, None, Some(SiteId(1005)),
 ];
 
 /// Per kind id of a wrapper, the way its seat passes through to the node it holds.
@@ -6844,11 +6899,52 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "unionPattern", path: "(union_pattern)", children: &[
-        ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_UNION_PATTERN_AFTER, path: "(union_pattern)/after" }] },
-        ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_UNION_PATTERN_BEFORE, path: "(union_pattern)/before" }] },
-        ::sittir_core::options::AddressNode::Branch { key: "pipe", path: "(union_pattern)/\"|\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PIPE_AFTER, path: "(union_pattern)/\"|\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PIPE_BEFORE, path: "(union_pattern)/\"|\"/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "patterns", path: "(union_pattern)/patterns:", children: &[
+            ::sittir_core::options::AddressNode::Branch { key: "caseListPattern", path: "(union_pattern)/patterns:/(case_list_pattern)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_CASE_LIST_PATTERN_AFTER, path: "(union_pattern)/patterns:/(case_list_pattern)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "caseTuplePattern", path: "(union_pattern)/patterns:/(case_tuple_pattern)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_CASE_TUPLE_PATTERN_AFTER, path: "(union_pattern)/patterns:/(case_tuple_pattern)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "classPattern", path: "(union_pattern)/patterns:/(class_pattern)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_CLASS_PATTERN_AFTER, path: "(union_pattern)/patterns:/(class_pattern)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "complexPattern", path: "(union_pattern)/patterns:/(complex_pattern)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_COMPLEX_PATTERN_AFTER, path: "(union_pattern)/patterns:/(complex_pattern)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "concatenatedString", path: "(union_pattern)/patterns:/(concatenated_string)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_CONCATENATED_STRING_AFTER, path: "(union_pattern)/patterns:/(concatenated_string)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "dictPattern", path: "(union_pattern)/patterns:/(dict_pattern)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_DICT_PATTERN_AFTER, path: "(union_pattern)/patterns:/(dict_pattern)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "dottedName", path: "(union_pattern)/patterns:/(dotted_name)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_DOTTED_NAME_AFTER, path: "(union_pattern)/patterns:/(dotted_name)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "false", path: "(union_pattern)/patterns:/(false)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_FALSE_AFTER, path: "(union_pattern)/patterns:/(false)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "none", path: "(union_pattern)/patterns:/(none)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_NONE_AFTER, path: "(union_pattern)/patterns:/(none)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "separator", path: "(union_pattern)/patterns:/separator", children: &[
+                ::sittir_core::options::AddressNode::Branch { key: "pipe", path: "(union_pattern)/patterns:/separator/\"|\"", children: &[
+                    ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_SEPARATOR_SPACE_AFTER, path: "(union_pattern)/patterns:/separator/\"|\"/after" }] },
+                    ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_SEPARATOR_SPACE_BEFORE, path: "(union_pattern)/patterns:/separator/\"|\"/before" }] },
+                ] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "simplePatternNegative", path: "(union_pattern)/patterns:/(simple_pattern_negative)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_SIMPLE_PATTERN_NEGATIVE_AFTER, path: "(union_pattern)/patterns:/(simple_pattern_negative)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "string", path: "(union_pattern)/patterns:/(string)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_STRING_AFTER, path: "(union_pattern)/patterns:/(string)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "true", path: "(union_pattern)/patterns:/(true)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_TRUE_AFTER, path: "(union_pattern)/patterns:/(true)/after" }] },
+            ] },
+            ::sittir_core::options::AddressNode::Branch { key: "wildcardPattern", path: "(union_pattern)/patterns:/(wildcard_pattern)", children: &[
+                ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_UNION_PATTERN_PATTERNS_WILDCARD_PATTERN_AFTER, path: "(union_pattern)/patterns:/(wildcard_pattern)/after" }] },
+            ] },
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "unionType", path: "(union_type)", children: &[

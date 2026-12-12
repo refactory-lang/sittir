@@ -586,6 +586,7 @@ export const records = {
 	PatternsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	StructPatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	UseWildcardGroupNode: { words: 3, builtWords: 3, path: { word: 2, width: 1, forms: 3, built: 2 } },
+	OrPatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	AttributedElementNode: {
 		words: 4,
 		builtWords: 4,
@@ -768,13 +769,6 @@ export const records = {
 		name: { word: 3, width: 1, forms: 1, built: 3 },
 		body: { word: 4, width: 1, forms: 1, built: 4 }
 	},
-	OrPatternBinaryNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 3, built: 2 },
-		right: { word: 3, width: 1, forms: 3, built: 3 }
-	},
-	OrPatternPrefixNode: { words: 3, builtWords: 3, right: { word: 2, width: 1, forms: 3, built: 2 } },
 	PointerTypeConstNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	PointerTypeMutNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	RangeExpressionBoundedNode: {
@@ -957,6 +951,13 @@ export const records = {
 		trait_bounds: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	MatchBlockArmsNode: { words: 3, builtWords: 3, arms: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	OrPatternListNode: {
+		words: 4,
+		builtWords: 4,
+		leading_vert: { word: 2, width: 1, forms: 18, built: 2 },
+		elements: { word: 3, width: 1, forms: 1, built: 3 }
+	},
+	OrPatternPrefixNode: { words: 3, builtWords: 3, pattern_no_top_alt: { word: 2, width: 1, forms: 3, built: 2 } },
 	ArrayExpressionSemiNode: {
 		words: 4,
 		builtWords: 4,

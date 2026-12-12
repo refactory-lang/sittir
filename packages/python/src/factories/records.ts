@@ -5200,36 +5200,68 @@ function withCaseAsPattern(node: object, setter: string, args: readonly unknown[
 }
 
 export function buildUnionPattern<
-	LeftSlot extends T.UnionPattern.Config['left'],
-	RightSlot extends T.UnionPattern.Config['right']
->(
-	config: RefusingConfig<
-		WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>,
-		{ left: LeftSlot; right: RightSlot }
+	A extends NonEmptyArray<
+		Admit<
+			| (
+					| T.ClassPattern
+					| T.UnionPattern
+					| T.CaseListPattern
+					| T.CaseTuplePattern
+					| T.DictPattern
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| T.DottedName
+					| TSKindId.WildcardPattern
+			  )
+			| Admit<T.SimplePattern>
+		>
 	>
-): T.UnionPattern.Bound;
+>(...children: A & RefuseUndeclared<A>): T.UnionPattern.Bound;
 export function buildUnionPattern(
-	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
+	...children: NonEmptyArray<
+		Admit<
+			| (
+					| T.ClassPattern
+					| T.UnionPattern
+					| T.CaseListPattern
+					| T.CaseTuplePattern
+					| T.DictPattern
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| T.DottedName
+					| TSKindId.WildcardPattern
+			  )
+			| Admit<T.SimplePattern>
+		>
+	>
 ): T.UnionPattern.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
+	currentHandle()?.admit?.(TSKindId.UnionPattern, children);
+	const _patterns = admitSplicedEnvelope<NonNullable<T.UnionPattern['_patterns']>>(
+		children,
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.left'
-	);
-	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.right'
+		'UnionPattern.patterns'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_pattern', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'union_pattern', { patterns: _patterns });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionPattern as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.UnionPattern as const, { _patterns });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnionPattern as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
+		storeList(arena, record, 2, _patterns);
 		const node = arena.view(record);
 		return node as unknown as T.UnionPattern.Bound;
 	});
@@ -5237,88 +5269,78 @@ export function buildUnionPattern(
 
 function buildUnionPattern$patch(
 	source: object,
-	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
+	...children: NonEmptyArray<
+		Admit<
+			| (
+					| T.ClassPattern
+					| T.UnionPattern
+					| T.CaseListPattern
+					| T.CaseTuplePattern
+					| T.DictPattern
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| T.DottedName
+					| TSKindId.WildcardPattern
+			  )
+			| Admit<T.SimplePattern>
+		>
+	>
 ): T.UnionPattern.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
+	currentHandle()?.admit?.(TSKindId.UnionPattern, children);
+	const _patterns = admitSplicedEnvelope<NonNullable<T.UnionPattern['_patterns']>>(
+		children,
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.left'
-	);
-	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.right'
+		'UnionPattern.patterns'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_pattern', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'union_pattern', { patterns: _patterns });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionPattern as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.UnionPattern as const, { _patterns });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnionPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchList(arena, record, 2, 2, _patterns);
 		const node = arena.view(record);
 		return node as unknown as T.UnionPattern.Bound;
 	});
 }
-function buildUnionPattern$set(
-	source: object,
-	...[slot, input]: ['left', Partial<T.UnionPattern.Config>] | ['right', Partial<T.UnionPattern.Config>]
-): T.UnionPattern.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'left':
-			case 'right':
-				return buildUnionPattern$patch(source, { ...(inputs.config as T.UnionPattern.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'left': {
-			const config = input;
-			const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-				kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
-				[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-				'UnionPattern.left'
-			);
-			return setSlot(
-				source,
-				TSKindId.UnionPattern as const,
-				'union_pattern',
-				0,
-				'left',
-				_left
-			) as unknown as T.UnionPattern.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-				kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
-				[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-				'UnionPattern.right'
-			);
-			return setSlot(
-				source,
-				TSKindId.UnionPattern as const,
-				'union_pattern',
-				1,
-				'right',
-				_right
-			) as unknown as T.UnionPattern.Bound;
-		}
-	}
-}
 function withUnionPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.UnionPattern.Config>['left']>) =>
-				rebuilt(node, handle, () => buildUnionPattern$set(node, 'left', { left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.UnionPattern.Config>['right']>) =>
-				rebuilt(node, handle, () => buildUnionPattern$set(node, 'right', { right: value }))
+		case 'patterns':
+			return applySetter(
+				args,
+				(
+					...vs: NonEmptyArray<
+						Admit<
+							| (
+									| T.ClassPattern
+									| T.UnionPattern
+									| T.CaseListPattern
+									| T.CaseTuplePattern
+									| T.DictPattern
+									| T.String
+									| T.ConcatenatedString
+									| TSKindId.True
+									| TSKindId.False
+									| TSKindId.None
+									| T.Integer
+									| T.Float
+									| T.SimplePatternNegative
+									| T.ComplexPattern
+									| T.DottedName
+									| TSKindId.WildcardPattern
+							  )
+							| Admit<T.SimplePattern>
+						>
+					>
+				) => rebuilt(node, handle, () => buildUnionPattern$patch(node, ...restItems('patterns', vs)))
 			);
 	}
 	throw new Error(`union_pattern has no $with.${setter}`);
@@ -20397,10 +20419,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		321: withBlockClassDeclaration,
 		322: withSuiteBlockClassDeclaration,
 		323: withDecoratedDefinitionClassDeclaration,
-		359: withAsPatternTarget,
-		360: withFormatExpression,
-		361: withMethodDeclaration,
-		362: withNames
+		360: withAsPatternTarget,
+		361: withFormatExpression,
+		362: withMethodDeclaration,
+		363: withNames
 	}),
 	words: Object.freeze({
 		72: 4,
@@ -20477,7 +20499,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		188: 3,
 		189: 3,
 		190: 4,
-		191: 4,
+		191: 3,
 		192: 3,
 		193: 4,
 		194: 4,
@@ -20579,10 +20601,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		321: 3,
 		322: 3,
 		323: 4,
-		359: 3,
-		360: 6,
-		361: 8,
-		362: 3
+		360: 3,
+		361: 6,
+		362: 8,
+		363: 3
 	}),
 	cells: Object.freeze({
 		72: 2,
@@ -20761,10 +20783,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		321: 2,
 		322: 2,
 		323: 2,
-		359: 2,
-		360: 3,
+		360: 2,
 		361: 3,
-		362: 2
+		362: 3,
+		363: 2
 	}),
 	places: Object.freeze({
 		72: [[2, 2, 2, 4, 0, '_content']],
@@ -20984,10 +21006,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 0, '_case_pattern'],
 			[3, 3, 1, 1, 0, '_identifier']
 		],
-		191: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
+		191: [[2, 2, 1, 3, 1, '_patterns']],
 		192: [[2, 2, 1, 1, 0, '_elements']],
 		193: [
 			[2, 2, 1, 3, 0, '_key'],
@@ -21295,14 +21314,14 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_definition']
 		],
-		359: [[2, 2, 1, 3, 0, '_content']],
-		360: [
+		360: [[2, 2, 1, 3, 0, '_content']],
+		361: [
 			[3, 3, 1, 3, 0, '_expression'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_conversion'],
 			[5, 5, 1, 1, 0, '_format_spec']
 		],
-		361: [
+		362: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
@@ -21310,7 +21329,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_return_type'],
 			[7, 7, 1, 1, 0, '_body']
 		],
-		362: [
+		363: [
 			[2, 2, 1, 1, 1, '_name'],
 			['side', true, false]
 		]

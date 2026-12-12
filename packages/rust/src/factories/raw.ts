@@ -163,6 +163,7 @@ export const buildTuplePatternElements = dispatched(() => backend().buildTuplePa
 export const buildPatterns = dispatched(() => backend().buildPatterns);
 export const buildStructPatternElements = dispatched(() => backend().buildStructPatternElements);
 export const buildUseWildcardGroup = dispatched(() => backend().buildUseWildcardGroup);
+export const buildOrPatternElements = dispatched(() => backend().buildOrPatternElements);
 export const buildAttributedElement = dispatched(() => backend().buildAttributedElement);
 export const buildArrayExpressionListElements = dispatched(() => backend().buildArrayExpressionListElements);
 export const buildTupleExpressionElements = dispatched(() => backend().buildTupleExpressionElements);
@@ -198,8 +199,6 @@ export const buildFunctionTypeTraitForm = dispatched(() => backend().buildFuncti
 export const buildFunctionTypeFnForm = dispatched(() => backend().buildFunctionTypeFnForm);
 export const buildModItemExternal = dispatched(() => backend().buildModItemExternal);
 export const buildModItemInline = dispatched(() => backend().buildModItemInline);
-export const buildOrPatternBinary = dispatched(() => backend().buildOrPatternBinary);
-export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
 export const buildPointerTypeConst = dispatched(() => backend().buildPointerTypeConst);
 export const buildPointerTypeMut = dispatched(() => backend().buildPointerTypeMut);
 export const buildRangeExpressionBounded = dispatched(() => backend().buildRangeExpressionBounded);
@@ -246,6 +245,8 @@ export const buildAttributedOrderedField = dispatched(() => backend().buildAttri
 export const buildTypeArgument = dispatched(() => backend().buildTypeArgument);
 export const buildMatchBlockArms = dispatched(() => backend().buildMatchBlockArms);
 export const buildWildcardPattern = O.buildWildcardPattern;
+export const buildOrPatternList = dispatched(() => backend().buildOrPatternList);
+export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
 export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
 export const buildAttributedTypeParameter = dispatched(() => backend().buildAttributedTypeParameter);
@@ -438,6 +439,7 @@ export const _factoryMap = {
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
+	or_pattern_elements: buildOrPatternElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -473,8 +475,6 @@ export const _factoryMap = {
 	function_type_fn_form: buildFunctionTypeFnForm,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
-	or_pattern_binary: buildOrPatternBinary,
-	or_pattern_prefix: buildOrPatternPrefix,
 	pointer_type_const: buildPointerTypeConst,
 	pointer_type_mut: buildPointerTypeMut,
 	range_expression_bounded: buildRangeExpressionBounded,
@@ -521,6 +521,8 @@ export const _factoryMap = {
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
 	wildcard_pattern: buildWildcardPattern,
+	or_pattern_list: buildOrPatternList,
+	or_pattern_prefix: buildOrPatternPrefix,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	attributed_type_parameter: buildAttributedTypeParameter,

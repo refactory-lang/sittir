@@ -273,7 +273,7 @@ export interface SubBuilderRowKind {
 	'matchArm.withComma': TSKindId.MatchArmWithComma;
 	'modItem.external': TSKindId.ModItemExternal;
 	'modItem.inline': TSKindId.ModItemInline;
-	'orPattern.binary': TSKindId.OrPatternBinary;
+	'orPattern.list': TSKindId.OrPatternList;
 	'orPattern.prefix': TSKindId.OrPatternPrefix;
 	'pointerType.const': TSKindId.PointerTypeConst;
 	'pointerType.mut': TSKindId.PointerTypeMut;

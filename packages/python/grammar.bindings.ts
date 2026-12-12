@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "e330d905620f820408a9489a44c899136bf79792e9c9bda8135332f41f166637";
+export const hash = "7c3c68827482905fdeebe6ba05258931e1e6d1197665a920cf25c8e0067f5248";
 
 export const renames = {
 	module: "file",
@@ -126,6 +126,7 @@ export default grammar(
 			subscript: { "0": field("object"), "2": field("index"), "2/0": field("elements"), "2/1/0/1": field("elements") },
 			try_statement: { "3": field("handlers") },
 			typed_default_parameter: { "4": field("default") },
+			union_pattern: { "0": field("patterns"), "1/0/1": field("patterns") },
 			with_statement: { "2": field("resources") },
 			lambda_within_for_in_clause: { ".": merge("lambda_expression", ["lambda_within_for_in_clause", "lambda"]) }
 		}

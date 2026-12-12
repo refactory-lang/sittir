@@ -428,9 +428,9 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 207, 211, 212, 213, 214,
 		217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264,
-		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
+		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 363
 	]),
-	import_statement: new Set([142, 187, 362]),
+	import_statement: new Set([142, 187, 363]),
 	future_import_statement: new Set([141, 142, 187, 301]),
 	import_list: new Set([142, 187]),
 	print_statement: new Set([
@@ -462,13 +462,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 207, 211, 212,
 		213, 214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 362
+		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 363
 	]),
 	finally_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 207, 211, 212,
 		213, 214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 362
+		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 363
 	]),
 	with_item: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 207,
@@ -585,7 +585,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 207, 211, 212, 213, 214,
 		217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 272,
-		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
+		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 363
 	]),
 	subjects: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 207,
@@ -684,7 +684,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 207, 211, 212, 213, 214,
 		217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264,
-		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
+		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 363
 	]),
 	suite_block: new Set([185]),
 	suite_empty: new Set([121]),
@@ -891,6 +891,7 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	expression_list: TSKindId.ExpressionList,
 	case_pattern: TSKindId.CasePattern,
 	_simple_pattern: TSKindId.SimplePattern,
+	union_pattern: TSKindId.UnionPattern,
 	dict_pattern: TSKindId.DictPattern,
 	parameters_elements: TSKindId.ParametersElements,
 	patterns: TSKindId.Patterns,
@@ -1146,6 +1147,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildCasePattern(children[0] as Parameters<typeof F.buildCasePattern>[0]);
 		case '_simple_pattern':
 			return F.buildSimplePattern(children[0] as Parameters<typeof F.buildSimplePattern>[0]);
+		case 'union_pattern':
+			return (coerceToUnionPattern as (...args: unknown[]) => unknown)(...children);
 		case 'dict_pattern':
 			return F.buildDictPattern(children[0] as Parameters<typeof F.buildDictPattern>[0]);
 		case 'parameters_elements':
@@ -3725,99 +3728,59 @@ export function coerceToCaseAsPattern(input: T.CaseAsPattern.Loose): ReturnType<
 	});
 }
 
-export function resolveUnionPattern_left(value: T.UnionPattern.LooseConfig['left']): Admit<T.UnionPattern['_left']> {
-	return _keywordOr(
-		value,
-		[
-			['True', TSKindId.True] as const,
-			['False', TSKindId.False] as const,
-			['None', TSKindId.None] as const,
-			['_', TSKindId.WildcardPattern] as const
-		],
-		() =>
-			coerceMixedEnumStorage(
-				_resolveKindEnum(value, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
-					_resolveOne<
-						| T.ClassPattern
-						| T.UnionPattern
-						| T.CaseListPattern
-						| T.CaseTuplePattern
-						| T.DictPattern
-						| T.String
-						| T.ConcatenatedString
-						| TSKindId.True
-						| TSKindId.False
-						| TSKindId.None
-						| T.Integer
-						| T.Float
-						| T.SimplePatternNegative
-						| T.ComplexPattern
-						| T.DottedName
-						| TSKindId.WildcardPattern
-					>(value, _K19, _K20)
-				),
-				[
-					['True', TSKindId.True] as const,
-					['False', TSKindId.False] as const,
-					['None', TSKindId.None] as const,
-					['_', TSKindId.WildcardPattern] as const
-				]
-			)
-	);
-}
-
-export function resolveUnionPattern_right(value: T.UnionPattern.LooseConfig['right']): Admit<T.UnionPattern['_right']> {
-	return _keywordOr(
-		value,
-		[
-			['True', TSKindId.True] as const,
-			['False', TSKindId.False] as const,
-			['None', TSKindId.None] as const,
-			['_', TSKindId.WildcardPattern] as const
-		],
-		() =>
-			coerceMixedEnumStorage(
-				_resolveKindEnum(value, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
-					_resolveOne<
-						| T.ClassPattern
-						| T.UnionPattern
-						| T.CaseListPattern
-						| T.CaseTuplePattern
-						| T.DictPattern
-						| T.String
-						| T.ConcatenatedString
-						| TSKindId.True
-						| TSKindId.False
-						| TSKindId.None
-						| T.Integer
-						| T.Float
-						| T.SimplePatternNegative
-						| T.ComplexPattern
-						| T.DottedName
-						| TSKindId.WildcardPattern
-					>(value, _K19, _K20)
-				),
-				[
-					['True', TSKindId.True] as const,
-					['False', TSKindId.False] as const,
-					['None', TSKindId.None] as const,
-					['_', TSKindId.WildcardPattern] as const
-				]
-			)
-	);
-}
-
-export function coerceToUnionPattern<const I extends T.UnionPattern.Loose>(
-	input: RefusingInput<I, T.UnionPattern.Loose>
+export function coerceToUnionPattern<const A extends T.UnionPattern.LooseArgs>(
+	...args: RefusingInput<A, T.UnionPattern.LooseArgs>
 ): ReturnType<typeof F.buildUnionPattern>;
-export function coerceToUnionPattern(input: T.UnionPattern.Loose): ReturnType<typeof F.buildUnionPattern> {
-	if (!_isLooseConfig<T.UnionPattern.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildUnionPattern>;
-	currentHandle()?.admit?.(TSKindId.UnionPattern, [input]);
-	return F.buildUnionPattern({
-		left: resolveUnionPattern_left(input.left),
-		right: resolveUnionPattern_right(input.right)
-	});
+export function coerceToUnionPattern(...input: T.UnionPattern.LooseArgs): ReturnType<typeof F.buildUnionPattern> {
+	currentHandle()?.admit?.(TSKindId.UnionPattern, input);
+	const _elems: readonly unknown[] = (() => {
+		if (input.length !== 1) return input;
+		const head: unknown = input[0];
+		if (Array.isArray(head)) return head;
+		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('patterns' in head)) return input;
+		const v = (head as Record<string, unknown>)['patterns'];
+		return Array.isArray(v) ? v : [v];
+	})();
+	return F.buildUnionPattern(
+		...(listStorage(
+			_elems == null ? [] : Array.isArray(_elems) ? _elems : [_elems],
+			(_e: _LooseFieldInput) =>
+				_keywordOf(_e, [
+					['True', TSKindId.True] as const,
+					['False', TSKindId.False] as const,
+					['None', TSKindId.None] as const,
+					['_', TSKindId.WildcardPattern] as const
+				]) ??
+				coerceMixedEnumStorage(
+					_resolveKindEnum(_e, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
+						_resolveOne<
+							| T.ClassPattern
+							| T.UnionPattern
+							| T.CaseListPattern
+							| T.CaseTuplePattern
+							| T.DictPattern
+							| T.String
+							| T.ConcatenatedString
+							| TSKindId.True
+							| TSKindId.False
+							| TSKindId.None
+							| T.Integer
+							| T.Float
+							| T.SimplePatternNegative
+							| T.ComplexPattern
+							| T.DottedName
+							| TSKindId.WildcardPattern
+						>(_e, _K19, _K20)
+					),
+					[
+						['True', TSKindId.True] as const,
+						['False', TSKindId.False] as const,
+						['None', TSKindId.None] as const,
+						['_', TSKindId.WildcardPattern] as const
+					]
+				)
+		) as unknown as Parameters<typeof F.buildUnionPattern>)
+	);
 }
 
 export function resolveDictPattern_elements(
@@ -9756,7 +9719,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		case_pattern: ['content'],
 		_simple_pattern: ['content'],
 		case_as_pattern: ['casePattern', 'identifier'],
-		union_pattern: ['left', 'right'],
+		union_pattern: ['patterns'],
 		dict_pattern: ['elements'],
 		key_value_pattern: ['key', 'value'],
 		keyword_pattern: ['name', 'pattern'],

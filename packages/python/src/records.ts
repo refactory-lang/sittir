@@ -186,12 +186,7 @@ export const records = {
 		case_pattern: { word: 2, width: 1, forms: 1, built: 2 },
 		identifier: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	UnionPatternNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 3, built: 2 },
-		right: { word: 3, width: 1, forms: 3, built: 3 }
-	},
+	UnionPatternNode: { words: 3, builtWords: 3, patterns: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	DictPatternNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
 	KeyValuePatternNode: {
 		words: 4,

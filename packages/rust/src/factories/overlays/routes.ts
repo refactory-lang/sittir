@@ -545,9 +545,29 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly lowerBounded: Builders['buildRangePatternLowerBounded'];
 		readonly upperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'];
 	};
+	readonly orPatternPrefix$range$bounded: Seat<
+		ArgsOf<Overlay.Routes<Builders>['rangePatternBounded']>,
+		ReturnType<typeof F.buildOrPatternPrefix>
+	>;
+	readonly orPatternPrefix$range$lowerBounded: Seat<
+		ArgsOf<Builders['buildRangePatternLowerBounded']>,
+		ReturnType<typeof F.buildOrPatternPrefix>
+	>;
+	readonly orPatternPrefix$range$upperBounded: Seat<
+		ArgsOf<Overlay.Routes<Builders>['rangePatternUpperBounded']>,
+		ReturnType<typeof F.buildOrPatternPrefix>
+	>;
+	readonly orPatternPrefix: Builders['buildOrPatternPrefix'] & {
+		readonly withoutRange: {};
+		readonly range: {
+			readonly bounded: Overlay.Routes<Builders>['orPatternPrefix$range$bounded'];
+			readonly lowerBounded: Overlay.Routes<Builders>['orPatternPrefix$range$lowerBounded'];
+			readonly upperBounded: Overlay.Routes<Builders>['orPatternPrefix$range$upperBounded'];
+		};
+	};
 	readonly orPattern: {
-		readonly binary: Builders['buildOrPatternBinary'];
-		readonly prefix: Builders['buildOrPatternPrefix'];
+		readonly list: Builders['buildOrPatternList'];
+		readonly prefix: Overlay.Routes<Builders>['orPatternPrefix'];
 	};
 	readonly integerLiteral: Builders['buildIntegerLiteralDecimal'] & {
 		readonly decimal: Builders['buildIntegerLiteralDecimal'];
@@ -1347,6 +1367,19 @@ export const parametersElementsReceiver$parametersElementsReceiverGroup = <
 		);
 	};
 };
+
+export const orPatternPrefix$range$bounded =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const orPatternPrefix$range$lowerBounded =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const orPatternPrefix$range$upperBounded =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const nonSpecialToken$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

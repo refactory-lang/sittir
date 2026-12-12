@@ -2814,6 +2814,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('or_pattern_elements', () => {
+		it('factory produces correct type', () => {
+			const node = ir.orPatternElements({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.OrPatternElements);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.orPatternElements({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('attributed_element', () => {
 		it('factory produces correct type', () => {
 			const node = ir.attributedElement({
@@ -3275,39 +3289,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('or_pattern_binary', () => {
-		it('factory produces correct type', () => {
-			const node = ir.orPatternBinary({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				right: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.OrPatternBinary);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.orPatternBinary({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				right: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('or_pattern_prefix', () => {
-		it('factory produces correct type', () => {
-			const node = ir.orPatternPrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.OrPatternPrefix);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.orPatternPrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
 		});
 	});
 
@@ -3884,6 +3865,40 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('wildcard_pattern', () => {
 		it('is the kind id', () => {
 			expect(ir.wildcardPattern).toBe(TSKindId.WildcardPattern);
+		});
+	});
+
+	describe('or_pattern_list', () => {
+		it('factory produces correct type', () => {
+			const node = ir.orPatternList({
+				$type: TSKindId.OrPatternElements,
+				items: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+			} as never);
+			expect(node.$type).toBe(TSKindId.OrPatternList);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.orPatternList({
+				$type: TSKindId.OrPatternElements,
+				items: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+			} as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('or_pattern_prefix', () => {
+		it('factory produces correct type', () => {
+			const node = ir.orPatternPrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.OrPatternPrefix);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.orPatternPrefix({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 

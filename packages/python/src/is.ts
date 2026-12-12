@@ -1363,7 +1363,7 @@ const _supertype_integerBinary_ids = new Set<number>([94, 95]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
-const _supertype_320_ids = new Set<number>([135, 361, 156, 162, 163, 164, 167, 319, 179, 323, 159]);
+const _supertype_320_ids = new Set<number>([135, 362, 156, 162, 163, 164, 167, 319, 179, 323, 159]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],

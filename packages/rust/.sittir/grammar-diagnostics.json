@@ -104,6 +104,77 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
+    "message": "conflict between _or_pattern_elements on '|' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_or_pattern_elements"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_or_pattern_elements"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'|'",
+          "_pattern_no_top_alt",
+          "_or_pattern_elements_repeat1"
+        ],
+        "lookahead": "'|'",
+        "interpretations": [
+          "_or_pattern_elements_repeat1",
+          "_or_pattern_elements"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _pattern, _or_pattern_elements on '|' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_pattern",
+          "_or_pattern_elements"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_pattern"
+        ],
+        [
+          "_or_pattern_elements"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'|'",
+          "_pattern_no_top_alt"
+        ],
+        "lookahead": "'|'",
+        "interpretations": [
+          "_pattern",
+          "_or_pattern_elements"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
     "message": "conflict between _primitive_type, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -581,7 +652,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "argument: arm 429 builds through its holder"
+    "message": "argument: arm 428 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1237,7 +1308,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1245,7 +1316,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1253,7 +1324,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1261,7 +1332,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1269,7 +1340,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1277,7 +1348,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1285,7 +1356,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 486 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1293,7 +1364,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 486 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1301,7 +1372,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 486 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1309,7 +1380,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 486 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1317,7 +1388,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 486 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1325,7 +1396,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 486 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1773,7 +1844,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.type_argument: arm 431 builds through its holder"
+    "message": "element.type_argument: arm 430 builds through its holder"
   },
   {
     "scope": "grammar",

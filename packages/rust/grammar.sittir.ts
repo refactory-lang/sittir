@@ -141,6 +141,16 @@ const TUPLE_PATTERN_ITEM_MISREAD = [
 	{ text: 'fn f() { let (|x| x, 1) = t; }\n', form: ['|', { symbol: 'identifier' }, '|', { symbol: 'identifier' }], kind: 'or_pattern', read: 'closure_expression' }
 ] as const;
 
+const OR_PATTERN_CASES_GAP = [
+	{
+		text: 'fn f() { match x { A | B | C => {} } }\n',
+		form: [{ symbol: '_pattern' }, '|', { symbol: '_pattern' }],
+		kind: 'or_pattern',
+		meaning:
+			'rustc holds an or-pattern as one list of cases (PatKind::Or), as syn does (PatOr.cases), and a leading `|` changes nothing (`| A | B` is `A | B`, `| A` is `A`); tree-sitter nests binary or_patterns to the left and reads a leading `|` as an or_pattern of its own'
+	}
+] as const;
+
 const METAVARIABLE_OUTSIDE_MACRO =
 	"Rust reference Macros By Example: a metavariable `$name` is a token of a macro matcher or transcriber, which only a macro's token trees hold; no Type, Expression, Path, function name or GenericParam begins with `$` (rustc: expected type, expression or identifier, found `$`)";
 
@@ -257,7 +267,8 @@ export default grammar(enrich(base), wire({
 		},
 
 		struct_pattern: { '"{"/before': preference('space') },
-		or_pattern_binary: { '"|"/after': preference('space') },
+		or_pattern_elements: { 'item:/separator/"|"/before': preference('space'), 'item:/separator/"|"/after': preference('space') },
+		or_pattern_list: { 'leading_vert:': preference('blank') },
 		or_pattern_prefix: { '"|"/after': preference('space') },
 		_let_chain: { '"&&"/after': preference('space') },
 		array_expression_semi: { '";"/after': preference('space') },
@@ -540,15 +551,6 @@ export default grammar(enrich(base), wire({
 			2: field('fragment')
 		},
 
-		or_pattern: [
-			{
-				'0/0': field('left'),
-				'0/2': field('right'),
-				'1/1': field('right')
-			},
-			{ '0': variant('binary'), '1': variant('prefix') }
-		],
-
 		pointer_type: {
 			'1/0': variant('const'),
 			'1/1': variant('mut')
@@ -715,6 +717,20 @@ export default grammar(enrich(base), wire({
 	},
 	rules: {
 		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),
+
+		_or_pattern_elements: vocabulary(($) => {
+			const item = field('item', $._pattern_no_top_alt);
+			return seq(item, repeat1(seq('|', item)));
+		}),
+		or_pattern: reauthored('semantic-gap', OR_PATTERN_CASES_GAP, ($) =>
+			prec.left(
+				-2,
+				choice(
+					variant('list', seq(optional(field('leading_vert', '|')), field('elements', alias($._or_pattern_elements, $.or_pattern_elements)))),
+					variant('prefix', seq('|', $._pattern_no_top_alt))
+				)
+			)
+		),
 
 		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
 

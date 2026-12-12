@@ -339,40 +339,41 @@ pub const TRY_STATEMENT_REPEAT1: KindId = KindId(328);
 pub const GLOBAL_STATEMENT_REPEAT1: KindId = KindId(329);
 pub const DECORATED_DEFINITION_REPEAT1: KindId = KindId(330);
 pub const EXPRESSION_LIST_REPEAT1: KindId = KindId(331);
-pub const _PARAMETERS_REPEAT1: KindId = KindId(332);
-pub const _PATTERNS_REPEAT1: KindId = KindId(333);
-pub const COMPARISON_OPERATOR_REPEAT1: KindId = KindId(334);
-pub const PATTERN_LIST_REPEAT1: KindId = KindId(335);
-pub const _COLLECTION_ELEMENTS_REPEAT1: KindId = KindId(336);
-pub const FOR_IN_CLAUSE_REPEAT1: KindId = KindId(337);
-pub const CONCATENATED_STRING_REPEAT1: KindId = KindId(338);
-pub const STRING_REPEAT1: KindId = KindId(339);
-pub const STRING_CONTENT_REPEAT1: KindId = KindId(340);
-pub const FORMAT_SPECIFIER_REPEAT1: KindId = KindId(341);
-pub const SIMPLE_STATEMENTS_ELEMENTS_REPEAT1: KindId = KindId(342);
-pub const WITH_CLAUSE_WITH_ITEMS_REPEAT1: KindId = KindId(343);
-pub const TYPES_REPEAT1: KindId = KindId(344);
-pub const ARGUMENT_LIST_ELEMENTS_REPEAT1: KindId = KindId(345);
-pub const LIST_PATTERN_CASE_PATTERNS_REPEAT1: KindId = KindId(346);
-pub const DICT_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(347);
-pub const SUBSCRIPTS_REPEAT1: KindId = KindId(348);
-pub const DICTIONARY_ELEMENTS_REPEAT1: KindId = KindId(349);
-pub const TYPE_PARAMS_ITEMS_REPEAT1: KindId = KindId(350);
-pub const _TUPLE_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(351);
-pub const CASE_PATTERN_LIST_REPEAT1: KindId = KindId(352);
-pub const _TUPLE_ELEMENTS_REPEAT1: KindId = KindId(353);
-pub const _PRINT_ARGUMENTS_REPEAT1: KindId = KindId(354);
-pub const CLASS_PATTERN_ARGUMENTS_REPEAT1: KindId = KindId(355);
-pub const COMPREHENSION_CLAUSES_REPEAT1: KindId = KindId(356);
-pub const EXCEPT_CLAUSE_EXCEPTION_LIST_REPEAT1: KindId = KindId(357);
-pub const _BLOCK_CLASS_DEFINITION_REPEAT1: KindId = KindId(358);
-pub const _AS_PATTERN_TARGET: KindId = KindId(359);
-pub const _FORMAT_EXPRESSION: KindId = KindId(360);
-pub const _METHOD_DECLARATION: KindId = KindId(361);
-pub const _NAMES: KindId = KindId(362);
+pub const UNION_PATTERN_REPEAT1: KindId = KindId(332);
+pub const _PARAMETERS_REPEAT1: KindId = KindId(333);
+pub const _PATTERNS_REPEAT1: KindId = KindId(334);
+pub const COMPARISON_OPERATOR_REPEAT1: KindId = KindId(335);
+pub const PATTERN_LIST_REPEAT1: KindId = KindId(336);
+pub const _COLLECTION_ELEMENTS_REPEAT1: KindId = KindId(337);
+pub const FOR_IN_CLAUSE_REPEAT1: KindId = KindId(338);
+pub const CONCATENATED_STRING_REPEAT1: KindId = KindId(339);
+pub const STRING_REPEAT1: KindId = KindId(340);
+pub const STRING_CONTENT_REPEAT1: KindId = KindId(341);
+pub const FORMAT_SPECIFIER_REPEAT1: KindId = KindId(342);
+pub const SIMPLE_STATEMENTS_ELEMENTS_REPEAT1: KindId = KindId(343);
+pub const WITH_CLAUSE_WITH_ITEMS_REPEAT1: KindId = KindId(344);
+pub const TYPES_REPEAT1: KindId = KindId(345);
+pub const ARGUMENT_LIST_ELEMENTS_REPEAT1: KindId = KindId(346);
+pub const LIST_PATTERN_CASE_PATTERNS_REPEAT1: KindId = KindId(347);
+pub const DICT_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(348);
+pub const SUBSCRIPTS_REPEAT1: KindId = KindId(349);
+pub const DICTIONARY_ELEMENTS_REPEAT1: KindId = KindId(350);
+pub const TYPE_PARAMS_ITEMS_REPEAT1: KindId = KindId(351);
+pub const _TUPLE_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(352);
+pub const CASE_PATTERN_LIST_REPEAT1: KindId = KindId(353);
+pub const _TUPLE_ELEMENTS_REPEAT1: KindId = KindId(354);
+pub const _PRINT_ARGUMENTS_REPEAT1: KindId = KindId(355);
+pub const CLASS_PATTERN_ARGUMENTS_REPEAT1: KindId = KindId(356);
+pub const COMPREHENSION_CLAUSES_REPEAT1: KindId = KindId(357);
+pub const EXCEPT_CLAUSE_EXCEPTION_LIST_REPEAT1: KindId = KindId(358);
+pub const _BLOCK_CLASS_DEFINITION_REPEAT1: KindId = KindId(359);
+pub const _AS_PATTERN_TARGET: KindId = KindId(360);
+pub const _FORMAT_EXPRESSION: KindId = KindId(361);
+pub const _METHOD_DECLARATION: KindId = KindId(362);
+pub const _NAMES: KindId = KindId(363);
 pub const ERROR: KindId = KindId(65535);
-pub const SIMPLE_STATEMENTS: KindId = KindId(364);
-pub const SIMPLE_PATTERN: KindId = KindId(363);
+pub const SIMPLE_STATEMENTS: KindId = KindId(365);
+pub const SIMPLE_PATTERN: KindId = KindId(364);
 
 /// The bits a packed kind field takes: the least that holds every kind id below all-ones, which is `ERROR`.
 pub const KIND_BITS: u32 = 9;
@@ -380,7 +381,7 @@ const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(141), KindId(186), KindId(197), KindId(198), KindId(222), KindId(222), KindId(247), KindId(264), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(279), KindId(280), KindId(281), KindId(282), KindId(286), KindId(287), KindId(291), KindId(307), KindId(308), KindId(362)],
+    lists: &[KindId(141), KindId(186), KindId(197), KindId(198), KindId(222), KindId(222), KindId(247), KindId(264), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(279), KindId(280), KindId(281), KindId(282), KindId(286), KindId(287), KindId(291), KindId(307), KindId(308), KindId(363)],
     wrappers: &[],
     units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(73), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(143), KindId(153), KindId(154), KindId(155), KindId(215), KindId(216), KindId(257), KindId(262), KindId(263), KindId(290)],
     layout: &[KindId(111), KindId(112)],
@@ -397,7 +398,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(133)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 205 | 206 | 218 | 222 | 359..=362) => display,
+        (_, 205 | 206 | 218 | 222 | 360..=363) => display,
         (22 | 38 | 39 | 67 | 120, 1) => display,
         (29, 8) => display,
         _ => grammar,
@@ -544,7 +545,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         133 => "module", // "module"
         134 => "_statement", // "_statement"
         135 => "_simple_statements", // "_simple_statements"
-        364 => "simple_statements", // "_simple_statements"
+        365 => "simple_statements", // "_simple_statements"
         136 => "import_statement", // "import_statement"
         137 => "import_prefix", // "import_prefix"
         138 => "relative_import", // "relative_import"
@@ -599,7 +600,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         187 => "dotted_name", // "dotted_name"
         188 => "case_pattern", // "case_pattern"
         189 => "_simple_pattern", // "_simple_pattern"
-        363 => "simple_pattern", // "_simple_pattern"
+        364 => "simple_pattern", // "_simple_pattern"
         190 => "case_as_pattern", // "_as_pattern"
         191 => "union_pattern", // "union_pattern"
         192 => "dict_pattern", // "dict_pattern"
@@ -742,37 +743,38 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         329 => "global_statement_repeat1", // "global_statement_repeat1"
         330 => "decorated_definition_repeat1", // "decorated_definition_repeat1"
         331 => "expression_list_repeat1", // "expression_list_repeat1"
-        332 => "_parameters_repeat1", // "_parameters_repeat1"
-        333 => "_patterns_repeat1", // "_patterns_repeat1"
-        334 => "comparison_operator_repeat1", // "comparison_operator_repeat1"
-        335 => "pattern_list_repeat1", // "pattern_list_repeat1"
-        336 => "_collection_elements_repeat1", // "_collection_elements_repeat1"
-        337 => "for_in_clause_repeat1", // "for_in_clause_repeat1"
-        338 => "concatenated_string_repeat1", // "concatenated_string_repeat1"
-        339 => "string_repeat1", // "string_repeat1"
-        340 => "string_content_repeat1", // "string_content_repeat1"
-        341 => "format_specifier_repeat1", // "format_specifier_repeat1"
-        342 => "simple_statements_elements_repeat1", // "simple_statements_elements_repeat1"
-        343 => "with_clause_with_items_repeat1", // "with_clause_with_items_repeat1"
-        344 => "types_repeat1", // "types_repeat1"
-        345 => "argument_list_elements_repeat1", // "argument_list_elements_repeat1"
-        346 => "list_pattern_case_patterns_repeat1", // "list_pattern_case_patterns_repeat1"
-        347 => "dict_pattern_elements_repeat1", // "dict_pattern_elements_repeat1"
-        348 => "subscripts_repeat1", // "subscripts_repeat1"
-        349 => "dictionary_elements_repeat1", // "dictionary_elements_repeat1"
-        350 => "type_params_items_repeat1", // "type_params_items_repeat1"
-        351 => "_tuple_pattern_elements_repeat1", // "_tuple_pattern_elements_repeat1"
-        352 => "case_pattern_list_repeat1", // "case_pattern_list_repeat1"
-        353 => "_tuple_elements_repeat1", // "_tuple_elements_repeat1"
-        354 => "_print_arguments_repeat1", // "_print_arguments_repeat1"
-        355 => "class_pattern_arguments_repeat1", // "class_pattern_arguments_repeat1"
-        356 => "comprehension_clauses_repeat1", // "comprehension_clauses_repeat1"
-        357 => "except_clause_exception_list_repeat1", // "except_clause_exception_list_repeat1"
-        358 => "_block_class_definition_repeat1", // "_block_class_definition_repeat1"
-        359 => "as_pattern_target", // "_as_pattern_target"
-        360 => "format_expression", // "_format_expression"
-        361 => "method_declaration", // "_method_declaration"
-        362 => "names", // "_names"
+        332 => "union_pattern_repeat1", // "union_pattern_repeat1"
+        333 => "_parameters_repeat1", // "_parameters_repeat1"
+        334 => "_patterns_repeat1", // "_patterns_repeat1"
+        335 => "comparison_operator_repeat1", // "comparison_operator_repeat1"
+        336 => "pattern_list_repeat1", // "pattern_list_repeat1"
+        337 => "_collection_elements_repeat1", // "_collection_elements_repeat1"
+        338 => "for_in_clause_repeat1", // "for_in_clause_repeat1"
+        339 => "concatenated_string_repeat1", // "concatenated_string_repeat1"
+        340 => "string_repeat1", // "string_repeat1"
+        341 => "string_content_repeat1", // "string_content_repeat1"
+        342 => "format_specifier_repeat1", // "format_specifier_repeat1"
+        343 => "simple_statements_elements_repeat1", // "simple_statements_elements_repeat1"
+        344 => "with_clause_with_items_repeat1", // "with_clause_with_items_repeat1"
+        345 => "types_repeat1", // "types_repeat1"
+        346 => "argument_list_elements_repeat1", // "argument_list_elements_repeat1"
+        347 => "list_pattern_case_patterns_repeat1", // "list_pattern_case_patterns_repeat1"
+        348 => "dict_pattern_elements_repeat1", // "dict_pattern_elements_repeat1"
+        349 => "subscripts_repeat1", // "subscripts_repeat1"
+        350 => "dictionary_elements_repeat1", // "dictionary_elements_repeat1"
+        351 => "type_params_items_repeat1", // "type_params_items_repeat1"
+        352 => "_tuple_pattern_elements_repeat1", // "_tuple_pattern_elements_repeat1"
+        353 => "case_pattern_list_repeat1", // "case_pattern_list_repeat1"
+        354 => "_tuple_elements_repeat1", // "_tuple_elements_repeat1"
+        355 => "_print_arguments_repeat1", // "_print_arguments_repeat1"
+        356 => "class_pattern_arguments_repeat1", // "class_pattern_arguments_repeat1"
+        357 => "comprehension_clauses_repeat1", // "comprehension_clauses_repeat1"
+        358 => "except_clause_exception_list_repeat1", // "except_clause_exception_list_repeat1"
+        359 => "_block_class_definition_repeat1", // "_block_class_definition_repeat1"
+        360 => "as_pattern_target", // "_as_pattern_target"
+        361 => "format_expression", // "_format_expression"
+        362 => "method_declaration", // "_method_declaration"
+        363 => "names", // "_names"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }

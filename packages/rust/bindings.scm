@@ -419,7 +419,10 @@
 (field_pattern ref: _? @byReference) @pattern.struct.field
 (remaining_field_pattern) @pattern.struct.rest
 (slice_pattern (patterns)? @elements) @pattern.slice
-(or_pattern) @pattern.or
+(or_pattern_list) @pattern.or
+(or_pattern_list (or_pattern_elements item: (_) @patterns))
+((or_pattern_list leading_vert: _ @dropped) (#set! reason "a leading bar is a preference: rustc holds the same cases without it"))
+(or_pattern_prefix (_) @element)
 (range_pattern) @pattern.range
 (range_pattern_upper_bounded "..=") @pattern.range.inclusive
 (range_pattern_upper_bounded "..") @pattern.range.exclusive
