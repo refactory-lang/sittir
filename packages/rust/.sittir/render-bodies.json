@@ -3016,11 +3016,99 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "function_modifiers",
+					"test": "defaultness",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "defaultness_before"
+						},
+						{
+							"kind": "slot",
+							"name": "defaultness"
+						},
+						{
+							"kind": "seam",
+							"field": "defaultness_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "const",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "const_before"
+						},
+						{
+							"kind": "slot",
+							"name": "const"
+						},
+						{
+							"kind": "seam",
+							"field": "const_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "async",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "async_before"
+						},
+						{
+							"kind": "slot",
+							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "unsafe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "unsafe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "unsafe"
+						},
+						{
+							"kind": "seam",
+							"field": "unsafe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "extern",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "function_modifiers"
+							"name": "extern"
 						}
 					]
 				}
@@ -3119,20 +3207,6 @@
 			"field": "function_item_after"
 		}
 	],
-	"function_modifiers": [
-		{
-			"kind": "seam",
-			"field": "function_modifiers_before"
-		},
-		{
-			"kind": "slot",
-			"name": "modifier"
-		},
-		{
-			"kind": "seam",
-			"field": "function_modifiers_after"
-		}
-	],
 	"function_signature_item": [
 		{
 			"kind": "seam",
@@ -3156,11 +3230,99 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "function_modifiers",
+					"test": "defaultness",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "defaultness_before"
+						},
+						{
+							"kind": "slot",
+							"name": "defaultness"
+						},
+						{
+							"kind": "seam",
+							"field": "defaultness_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "const",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "const_before"
+						},
+						{
+							"kind": "slot",
+							"name": "const"
+						},
+						{
+							"kind": "seam",
+							"field": "const_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "async",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "async_before"
+						},
+						{
+							"kind": "slot",
+							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "unsafe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "unsafe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "unsafe"
+						},
+						{
+							"kind": "seam",
+							"field": "unsafe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "extern",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "function_modifiers"
+							"name": "extern"
 						}
 					]
 				}
@@ -3286,11 +3448,33 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "function_modifiers",
+					"test": "unsafe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "unsafe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "unsafe"
+						},
+						{
+							"kind": "seam",
+							"field": "unsafe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "extern",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "function_modifiers"
+							"name": "extern"
 						}
 					]
 				}
@@ -5059,11 +5243,99 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "function_modifiers",
+					"test": "defaultness",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "defaultness_before"
+						},
+						{
+							"kind": "slot",
+							"name": "defaultness"
+						},
+						{
+							"kind": "seam",
+							"field": "defaultness_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "const",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "const_before"
+						},
+						{
+							"kind": "slot",
+							"name": "const"
+						},
+						{
+							"kind": "seam",
+							"field": "const_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "async",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "async_before"
+						},
+						{
+							"kind": "slot",
+							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "unsafe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "unsafe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "unsafe"
+						},
+						{
+							"kind": "seam",
+							"field": "unsafe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "extern",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "function_modifiers"
+							"name": "extern"
 						}
 					]
 				}
@@ -6583,11 +6855,99 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "function_modifiers",
+					"test": "defaultness",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "defaultness_before"
+						},
+						{
+							"kind": "slot",
+							"name": "defaultness"
+						},
+						{
+							"kind": "seam",
+							"field": "defaultness_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "const",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "const_before"
+						},
+						{
+							"kind": "slot",
+							"name": "const"
+						},
+						{
+							"kind": "seam",
+							"field": "const_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "async",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "async_before"
+						},
+						{
+							"kind": "slot",
+							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "unsafe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "unsafe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "unsafe"
+						},
+						{
+							"kind": "seam",
+							"field": "unsafe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "extern",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "function_modifiers"
+							"name": "extern"
 						}
 					]
 				}

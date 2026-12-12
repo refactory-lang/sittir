@@ -1,7 +1,8 @@
 // A comment the parse places beside a node its holder keeps as a fixed token
 // or a flag, which has no cell: the source parses and renders as itself in
-// both storages. A rebuild of the holder renders a flag's comment on the slot
-// after the flag's keyword. Arena storage seats a comment beside a named fixed
+// both storages. A rebuild of the holder keeps a flag's comment beside the
+// flag's keyword, and a comment before a token the render glues to the one
+// before it keeps no space after it. Arena storage seats a comment beside a named fixed
 // token as if the token were unnamed, on the slot beside it, and places none
 // where only the inside of a kind with no inside is left.
 // The holder is the innermost node whose render holds the keyword.
@@ -19,18 +20,18 @@ const CASES = {
 	rust: [
 		['fn f() { let y = & /*c*/ mut x; }\n', 'mut', '&mut x'],
 		['fn f() { let y = &mut /*c*/ x; }\n', 'mut', '&mut x'],
-		['static /*d*/ mut X: u8 = 0;\n', 'mut', 'static mut /*d*/ X: u8 = 0;'],
-		['fn f(&mut /*c*/ self) {}\n', 'mut', '&mut self'],
-		['fn f() { let /*c*/ mut x = 1; }\n', 'mut', 'let mut /*c*/ x = 1;'],
+		['static /*d*/ mut X: u8 = 0;\n', 'mut', 'static /*d*/ mut X: u8 = 0;'],
+		['fn f(&mut /*c*/ self) {}\n', 'mut', '&mut /*c*/ self'],
+		['fn f() { let /*c*/ mut x = 1; }\n', 'mut', 'let /*c*/ mut x = 1;'],
 		['fn f() { let mut /*c*/ x = 1; }\n', 'mut', 'let mut /*c*/ x = 1;'],
-		['fn f(x: & /*c*/ mut u8) {}\n', 'mut', '&mut /*c*/ u8'],
+		['fn f(x: & /*c*/ mut u8) {}\n', 'mut', '& /*c*/ mut u8'],
 		['fn f() { let &mut /*c*/ x = y; }\n', 'mut', '&mut /*c*/ x'],
 		['fn f(x: *mut /*c*/ u8) {}\n', 'mut', '*mut u8'],
 		['fn f() { let y = &raw mut /*c*/ x; }\n', 'mut', '&raw mut x'],
 		['extern crate /*c*/ foo;\n', 'crate', 'extern crate foo;'],
 		['pub(crate /*c*/) fn f() {}\n', 'crate', '(crate /*c*/)'],
 		['pub(/*c*/ crate) fn f() {}\n', 'crate', '(/*c*/ crate)'],
-		['fn f(& /*c*/ self) {}\n', 'self', '&self'],
+		['fn f(& /*c*/ self) {}\n', 'self', '& /*c*/self'],
 		['fn f(/*c*/ self) {}\n', 'self', 'self'],
 		['fn f(self /*c*/) {}\n', 'self', 'self'],
 		['pub(self /*c*/) fn f() {}\n', 'self', '(self /*c*/)']
@@ -38,7 +39,7 @@ const CASES = {
 	typescript: [
 		["let x: typeof import /*c*/ ('a');\n", 'import', "import('a')"],
 		['function f(this /*c*/: T) {}\n', 'this', 'this: T'],
-		['a?. /*c*/ [0];\n', '?.', 'a?.[ /*c*/ 0]'],
+		['a?. /*c*/ [0];\n', '?.', 'a?. /*c*/[0]'],
 		['a /*c*/ ?.[0];\n', '?.', 'a /*c*/?.[0]'],
 		['class C extends B { override /*c*/ m() {} }\n', 'override', 'override /*c*/ m() {}'],
 		['class C extends B { /*c*/ override m() {} }\n', 'override', 'override m() {}'],

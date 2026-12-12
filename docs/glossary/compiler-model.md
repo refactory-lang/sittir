@@ -2781,18 +2781,6 @@ that may be absent. A choice is immediate when every arm is.
  *  established (nullable edges, unparsed pattern tails, unresolved refs). */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::isNullableMultiplicity`
-
-```text
-/** A rule whose flattened multiplicity is `optional` or `array` may render
- *  nothing, so it has no fixed edge: the edge walkers treat it the way the
- *  wrapper phases treated an OPTIONAL/REPEAT node — no left-immediacy, edge
- *  class `varies`, no edge char set (except as a nullable SEQ member, which
- *  contributes and falls through). */
-```
-
-The join-seams grammar view (`join-seams/grammar-view.ts`) keeps its own nullable rule set for the FIRST walk over the render rules.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::EdgeClassCtx`
 
 ```text
@@ -3350,8 +3338,11 @@ its arm renders: `for (init; cond; inc)` seats `semi/after` in the
 initializer's expression arm and nowhere else, so `for (let i = 0; i < 3; …)`
 spaces after its `;` while `for (;;)` stays tight. A bare token arm is
 wrapped in a sequence to hold the seam; a sequence arm takes it at its edge.
-An arm's token is its literal (`literalTokenOf`) or, for a reference to a
-visible punctuation kind, that kind's text (`punctuationReferenceTokenOf`).
+An arm's token is its literal (`literalTokenOf`), for a reference to a
+visible punctuation kind that kind's text (`punctuationReferenceTokenOf`),
+or for a keyword slot its slot name (`keywordSlotOf`), so
+`choice(static, abstract)` seats `static_after` and `abstract_after` each in
+its own arm.
 A choice that is itself one seam site (a token set or an enum slot, which
 `seamNameOf` names as a whole) is left to the boundary's own token seams.
 An arm that is itself a choice is walked the same way, so a terminator of
@@ -3493,18 +3484,24 @@ slot, else nothing.
 The slot name, the field name as the model spells it (case kept, like the key it may derive from), of a member that is a field referencing a keyword node
 (`AssembledKeyword` with the `word` flag), such as an arrow function's
 `async`. It names a seam like an enum slot does, so a cascaded
-opener after the marker meets the keyword's face instead of nothing. A
-member inside a choice arm (`RenderRulesConfig.choiceArmNodes`) is left
-alone: the modifier-ordering arms of `public_field_definition` repeat the
-same marker per arm, and a seam beside each breaks the emitter's fold of
-those arms into one gate per marker.
+opener after the marker meets the keyword's face instead of nothing. An arm
+of a choice that holds one slot's alternatives
+(`RenderRulesConfig.choiceArmNodes`) is left alone, since that choice is one
+site. A member of an arm's sequence, and an arm of a choice of different
+slots, name their seams as in a flat sequence: the emitter folds a slot's
+own seams into its presence gate, so the modifier-ordering arms of
+`public_field_definition` still fold into one gate per marker, each with its
+sites.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::choiceArmNodesOf`
 
-Every node under any arm of any choice in a kind's rule, by identity. The
-seam pass computes it once per kind and hands it down as
-`RenderRulesConfig.choiceArmNodes`; leaves keep their identity through the
-rebuild, so `keywordSlotOf` can ask whether a member sat in an arm.
+The arms of each choice in a kind's rule that holds one slot's alternatives,
+by identity. A choice each of whose arms is a field, each a different one,
+holds different slots, and none of its arms is marked; nothing inside an
+arm is marked either. The seam pass computes it once per kind and hands it
+down as `RenderRulesConfig.choiceArmNodes`; leaves keep their identity
+through the rebuild, so `keywordSlotOf` can ask whether a member is such an
+arm.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::isOptionalRule`
 
@@ -4057,7 +4054,7 @@ The kinds of the layout tokens in the node map, as a set.
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::terminatorOnlyKinds`
 
-The list item kinds that spell nothing but their list's terminator: a fixed-text leaf (`isFixedTextLeaf`) that is an item of some list slot, whose text is a fixed token another item of the same slot ends with as its own (`ownEndTextsOf`). A list slot is a compound's slot with an `array` value; its items are that value's kinds with each supertype expanded to its subtypes (`itemKindsOf`). rust has `empty_statement` (its `source_file`, `block` and declaration lists, where `const_item` and `expression_statement_with_semi` end with `;`); typescript has `empty_statement` (statement lists and switch bodies, where statements end with `semi`) and `empty_member` (class bodies); python, scm and regex have none. Memoised per node map.
+The list item kinds that spell nothing but their list's terminator: a fixed-text leaf (`isFixedTextLeaf`) that is an item of some list slot, whose text is a fixed token another item of the same slot ends with as its own (`ownEndTextsOf`). A list slot is a compound's slot with a repeated value (`isRepeatedMultiplicity`: `array` or `nonEmptyArray`) that carries no separator: in a separated list the separator delimits the items, so an item's own last token is never the list's terminator (rust's `..` beside a range pattern, java's `this` beside `qualified_this`, in comma lists). Its items are that value's kinds with each supertype expanded to its subtypes (`itemKindsOf`). rust has `empty_statement` (its `source_file`, `block` and declaration lists, where `const_item` and `expression_statement_with_semi` end with `;`); typescript has `empty_statement` (statement lists and switch bodies, where statements end with `semi`) and `empty_member` (class bodies); csharp has `empty_statement` (blocks, switch sections and its preprocessor top-level lists); java has `semi` (program, block, constructor and switch statement lists); python, go, scm and regex have none. Memoised per node map.
 
 The emitter stamps the kinds as `KIND_TERMINATOR_ONLY` (`kindFlagsOf`). At render time no line break goes before such a kind, whatever the options' arm for the list's gaps (`RenderSink::stay_on_line`). The writer keeps the gap's kinds that do not break the line and writes it tight when none remains. It keeps the break where a line end is held, so a `;` after a line comment still starts the next line; at a line start or a block body's start; and at a list's flank, so a block's first item is unaffected.
 
@@ -5709,7 +5706,7 @@ The join facts a render reads: `joinsNext` and `joinsPrevious` without the rule 
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::JoinInputs`
 
-The parts of a `JoinSeamInput` other than the parser that the derivation reads: the external roles and bodies, the word matcher, the whitespace, the line-ended kinds, the corpus sources and the token rules. `joinInputsHash` hashes them into the stamp beside the parser record, so a change to any of them re-derives the facts. The derivation's own code is not in the stamp; the fresh-derive test catches a code change that moves the facts.
+The parts of a `JoinSeamInput` other than the parser that the derivation reads: the external roles and bodies, the word matcher, the whitespace, the line-ended kinds, the corpus sources, the token rules and the generated kind entries, which name the model kind each parser symbol is read as. `joinInputsHash` hashes them into the stamp beside the parser record, so a change to any of them re-derives the facts. The derivation's own code is not in the stamp; the fresh-derive test catches a code change that moves the facts.
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::tokenRulesOf`
 
@@ -5722,6 +5719,35 @@ The tight and disagreeing records of every witnessed seam. A seam with no insepa
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::corpusSourcesOf`
 
 The corpus sources the derivation's witnesses read for `grammar` (`loadCorpusEntries`). A grammar with no corpus directory (`corpusDir`) gets none, and generation says so in one warning naming the grammar and the path, so a wrong path is visible. The empty corpus is still an input in the join stamp, so adding a corpus re-derives the facts. The validators keep throwing on a grammar with no corpus entries.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::kindsJoiningNext`
+
+The model kinds whose last token can join the token written after them, the facts' `joinsNextKinds`. Two routes, each keyed by `modelKindOfEntry`:
+
+- **By spelling.** Every kind entry spelled with the stamped token text (`literalText`) of an anonymous symbol in `joining`, the symbols of the kept checks. Joining is lexical, so a twin that a lexical state keeps under its own symbol (rust's `slash2` beside `slash`) joins as the analysed one does, though no seam of its own was checked.
+- **By name.** Every entry whose kind, symbol or parse name is one of these, its last punctuation literal lexing as a joining symbol:
+  - a non-lexical rule ending in such a literal;
+  - the value of an alias over such a rule.
+
+A rule or alias that no entry carries, such as a helper with no kind id, keys nothing.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::JoinSeamInput`
+
+What `deriveJoinSeams` reads, built by `joinSeamInputOf`: the built parser, the evaluated rules, the `JoinInputs` (external roles and bodies, word matcher, whitespace, line-ended kinds, corpus sources, token rules, generated kind entries) and `spliced`, which answers whether a rule name has no node of its own in the model.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::joinSeamInputOf`
+
+Builds a grammar's `JoinSeamInput` from its node map, evaluated rules and id tables. It throws when the id tables hold no built parser. What it collects:
+
+- the external roles, from the nodes that declare one;
+- the evaluated bodies of the parser's symbol externals;
+- the model's word matcher, whitespace and line-terminated kinds;
+- the corpus sources: none, with a warning, when the grammar has no corpus;
+- the generated kind entries, and the token rules read from them (`tokenRulesOf`).
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::joinInputsHash`
+
+The sha256 of the `JoinInputs` in canonical form (`canonical`), so the order in which their maps and sets were filled in does not move it. It is the stamp's `inputs` part (`joinStampOf`).
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::WitnessKind`
 

@@ -10,7 +10,7 @@
 
 **Spec:** [docs/superpowers/specs/2026-11-20-grammar-rule-library-design.md](../specs/2026-11-20-grammar-rule-library-design.md). Read it before this plan; it is the authority.
 
-**Status:** Tasks 1, 1b and 1d merged to master on 2026-12-09 at 45279b8c8; Task 1c is next, headed by the two generator defects below its title. Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Task 1d: Part A done (the turbofish 472e9d0d8, the split dfc49d493); Part B done in two commits (go 46fb923e6, java dd01c8553); Part C done (16b86abcb, 68ac91bb3, C#'s 937029595), and master a3e558cd0 merged at 1e325315c. Measured at 3fd21631e; the 8 vocabulary extensions, Go's variadic variance, Java's labels and the Fits gap go to the Go/Java follow-up (the user's rulings, 2026-12-03). Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
+**Status:** Tasks 1, 1b and 1d merged to master on 2026-12-09 at 45279b8c8; Task 1c done, in #1383. Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Task 1d: Part A done (the turbofish 472e9d0d8, the split dfc49d493); Part B done in two commits (go 46fb923e6, java dd01c8553); Part C done (16b86abcb, 68ac91bb3, C#'s 937029595), and master a3e558cd0 merged at 1e325315c. Measured at 3fd21631e; the 8 vocabulary extensions, Go's variadic variance, Java's labels and the Fits gap go to the Go/Java follow-up (the user's rulings, 2026-12-03). Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
 - **Ceilings.** Done at 646d3c1c9: the next-join commit lowers python's `read-render-parse-folded-mismatch`, `built-render-parse-ast-mismatch`, `built-render-parse-error`, `read-render-parse-ast-mismatch` and `read-render-parse-error` to 0, so `diagnostic-ceilings.json` equals master's. 42ebe60be's f-string corpus entry had raised them, under the raise-and-lower rule. The same commit raises rust's default-diff ratchet 743 → 745 by the maintainer's grant (2026-11-30): two idiomatic-corpus empty closures now render `| |`, as the spacing-writer spec rules.
 - **The branch's 17 failing tests are green.** Done at 150f0a0c7: the full suite has no failure. They failed at 41c8f401c with the same error:
   - C# `implicit_array_creation_expression`'s commas (4): green with the keyword count (00b2ba53b, acceb5619, 27436921d).
@@ -250,6 +250,10 @@ The seed report needs every grammar's node model and binding facts, so the gener
 
 ### Task 1c: Rust's function modifiers, on the function in rustc's order
 
+**Status:** done, in #1383 (opened 2026-12-10 at d852f00a7): the two generator defects, Steps 1 to 5, and Step 6 with its review fix. The merge sha goes here when it lands. Also in it, by the user's ruling of 2026-12-11 ("it shouldn't be on there for parsed arena leaves... there'd be no where to put it"): a parsed leaf carries no `$query` and no `$snapshot` in either storage, and `engine.query(leaf)` gives its empty facet. This reverses the leaf `$query` pinned when leaves became nodes; leaves stay nodes and keep their other members.
+
+**Cost, accepted** (the user, 2026-12-11, "Accept the cost"). Each of the five slots gives every built node a reader and a `$with` setter, 8 B each, in both storages, and object storage one field per slot. Measured against master on the paired runs: heap ×1.107 in object storage and ×1.175 in arena; object construction ×1.10–1.35; arena construction not decidedly slower. All of it is this task's; Step 6 moves no row. Node members stay in the builder's literal: no prototype, no per-kind map.
+
 The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design's census at `e559e1920` found two flag lists whose built text follows the caller's `$flags` order. One is rust's `function_modifiers`, this task. The other is java's `modifiers`, which the permutation-phrase spec (`docs/superpowers/specs/2026-12-05-permutation-phrase-design.md`) moves onto each declaration in its own PR. Until then, java's four field paths are built by the interpreter only, in `$flags` order (the ruling above the Global Constraints). Go, python and typescript have none, and C# has no build table yet.
 
 **Rust today.** `function_modifiers` is a kind, `repeat1(choice(async, default, const, unsafe, extern_modifier))`, held by `function_item`, `function_signature_item` and `function_type_fn_form`.
@@ -271,7 +275,7 @@ Task 1c keeps the rules.
 
 **Files:** `packages/rust/grammar.sittir.ts` (the three holders); `packages/rust/bindings.scm` (the 12 claims); `packages/tools/src/__tests__/reauthor-witness.test.ts`; the build tests beside rust's portable ones; rust's generated outputs.
 
-- [ ] **Before Step 1: a field over a seq of two or more named members, inside an optional group of two or more members, is dropped with no diagnostic.** It is a generator defect, so it comes first (brainstorm's call, 2026-12-09).
+- [x] **Before Step 1: a field over a seq of two or more named members, inside an optional group of two or more members, is dropped with no diagnostic.** It is a generator defect, so it comes first (brainstorm's call, 2026-12-09).
   - **The case.** `seq(field('key', word), optional(seq('=', field('value', seq(word, digits)), field('other', digits))))` assembles with no `value` slot: `word` and `digits` become unnamed slots, and nothing reports it. A choice whose arms share a named non-literal prefix, `field('value', choice(seq(tag, digits), seq(tag, sign)))`, factors to the same seq and is dropped the same way. Master drops both, so it predates this branch.
   - **Outside an optional group** the same field is refused: `unclassifiable-shape` from collect-slots ("is not a leaf or a choice of leaves (nested-seq: …)", `canProceed: false`). Not checked: where the optional group's path passes it by.
   - **The fix** keeps the slot, or refuses with that same `unclassifiable-shape`. A silent drop never stays: a missing fact fails with a diagnostic (working standard 3).
@@ -279,13 +283,13 @@ Task 1c keeps the rules.
     - The census evaluates each grammar and finds every field with such content directly in an optional group, nested seqs flattened. It fires on the synthetic case above.
     - **Its limit:** it doesn't follow a hidden rule's `SYMBOL` into a group, so a field that reaches a group that way isn't counted.
   - **Red first:** a synthetic test beside `co-optional-stamp.test.ts` that asserts the `value` slot or the diagnostic, and fails before the fix.
-- [ ] **Before Step 1, too: a choice whose arms share a named prefix loses the prefix's requirement when it factors.** Codex's review of the branch's final fix found it, and the branch declined it as older than the branch (2026-12-09).
+- [x] **Before Step 1, too: a choice whose arms share a named prefix loses the prefix's requirement when it factors.** Codex's review of the branch's final fix found it, and the branch declined it as older than the branch (2026-12-09).
   - **The case.** `co-optional-stamp.test.ts`'s fixture, `optional(seq('=', field('value', choice(seq(alias('#', 'tag'), digits), seq(alias('#', 'tag'), sign))), field('other', digits)))`: both arms require `tag`, but factoring hoists it into an independent optional `pound` slot. The factory stores an omitted `pound` as false, and the template writes `#` only when it is set, so `{ key: k, value: 1, other: 2 }` renders `k=12`. Master 7fbe752be emits the same factory line and template.
   - **Outside an optional group** there is no hole: `pound` defaults to the `tag` kind, and the template writes it unconditionally.
   - **The fix** keeps the hoisted prefix required wherever its branch is present.
   - **Census (2026-12-09): none.** No choice has arms sharing a named first or last member (a named alias, or a symbol for a visible kind), inside or outside an optional group: all eight grammars on the branch, and on master all but java and csharp, which the main checkout can't load. The same limit as the field census: it doesn't follow a hidden rule's `SYMBOL`.
   - **Red first:** the same synthetic test asserts that a build with `value` and `other` and no `pound` renders the `#` or is refused, and fails before the fix.
-- [ ] **Step 1: Probes and census, before any code.** Record in the ledger:
+- [x] **Step 1: Probes and census, before any code.** Record in the ledger:
   - Through the interpreter, in object and arena storage:
     - `declaration.function` with `$flags: ['unsafe']` and `extern` `"C"`: where `extern "C"` lands against `unsafe`. Neither design nor brainstorm checked it.
     - each of Step 2's builds as it renders today. Design read them from the `$flags` loop and didn't probe them.
@@ -296,7 +300,7 @@ Task 1c keeps the rules.
   - How each validator that compares a parse with an upstream corpus tree reads a kind the layer removed. If none can, stop for design.
     - **Found (2026-12-10): no validator compares a parse with an upstream corpus tree.** `parseCorpus` (`corpus.ts`) reads an entry's expected tree only to skip it when the tree holds `ERROR` or `MISSING`, and `CorpusEntry` keeps the header and the input. So removing the kind breaks no comparison, and the task goes on (brainstorm's call, 2026-12-10).
   - The kinds whose ids shift when `function_modifiers` leaves rust's symbol table.
-- [ ] **Step 2: Red cases.**
+- [x] **Step 2: Red cases.**
   - Builds, through the interpreter in object and arena storage, each rendered and parsed back with the same kinds:
     - `declaration.function`, `$flags: ['unsafe', 'async']`: `async unsafe fn f() {}`;
     - `declaration.member.method` in an `impl`, `$flags: ['async', 'default']`: `default async fn f() {}`;
@@ -305,7 +309,7 @@ Task 1c keeps the rules.
     - `type.function`, `$flags: ['unsafe']` and `extern` `"C"`: `unsafe extern "C" fn()`.
   - Rust's own parser refuses the witnesses `unsafe async fn f() {}` and `type F = async fn();`. The witness test checks a witness against upstream's parser and the grammar's own.
   - **Expected:** red. The builds write the caller's order, and the parser accepts the witnesses, as upstream's does. A case Step 1 found green already stays as a case.
-- [ ] **Step 3: The modifiers move onto their holders** (the user, 2026-12-05: hoist the sequence onto the object it modifies).
+- [x] **Step 3: The modifiers move onto their holders** (the user, 2026-12-05: hoist the sequence onto the object it modifies).
   - `function_item` and `function_signature_item` take `seq(optional('default'), optional('const'), optional('async'), optional('unsafe'), optional(extern_modifier))` where `function_modifiers` stood, each keyword under its own field. `function_type_fn_form` takes `seq(optional('unsafe'), optional(extern_modifier))`.
   - Each seq is one helper in rust's layer source, spread into each holder's seq. It can't be a rule of its own: tree-sitter 0.27.1 refuses a rule that matches the empty string whether it is named, hidden or listed in `inline:` (brainstorm probed it).
   - `function_modifiers` goes.
@@ -315,7 +319,7 @@ Task 1c keeps the rules.
   - `default` stays on `function_signature_item` and on a free `function_item`. Rustc refuses it there only after parsing ("`default` is only allowed on items in trait impls"), which is a place rule, and early errors stay out of the parser.
   - **The bindings:** the 12 claims move onto the holder, as `(function_item "async" @async)` and `(function_item (extern_modifier) @extern)` and so on. A claim that can't move is a stop.
   - **API row:** `function_modifiers` and its `functionModifiers` builder go. `functionItem` and `functionSignatureItem` take `default`, `const`, `async`, `unsafe` and `extern`, and the `fn` pointer type's builder takes `unsafe` and `extern`. It goes in the PR body with the callers in tests and tools.
-- [ ] **Step 4: Regen and gates.**
+- [x] **Step 4: Regen and gates.**
   - **Expected generated diff:**
     - rust's parser;
     - the three holders' nodes, builders, render bodies and table routes, with each flag presetting its own slot on the holder;
@@ -325,8 +329,8 @@ Task 1c keeps the rules.
     Nothing in another grammar.
   - Step 1's probe again: `extern "C"` lands after `unsafe`.
   - Three-way verification (Global Constraints). No pass count falls, and a moved rust row is named with its cause. Rust's `portable-emit-unfit-slot` count doesn't change, since its function and method paths stop first at "builds parameters through more than one form". A message that changes on one of those rows is recorded, not a stop.
-- [ ] **Step 5: Commit** the change with its witnesses, bindings and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
-- [ ] **Step 6: A comment beside a flag is the flag's side** (the user, 2026-12-10: "Fix at the root here"). The rule is the arena-trees spec's bullet of that name. Task 1c made rust's function qualifiers flags, so a comment after one moved past the next fixed token: `const /* c */ fn f() {}` rendered from its structure as `const fn /* c */ f() {}`. Typescript and python already did the same. The fix lands as new commits on this branch, and the full gate runs once at the final head.
+- [x] **Step 5: Commit** the change with its witnesses, bindings and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
+- [x] **Step 6: A comment beside a flag is the flag's side** (the user, 2026-12-10: "Fix at the root here"). The rule is the arena-trees spec's bullet of that name. Task 1c made rust's function qualifiers flags, so a comment after one moved past the next fixed token: `const /* c */ fn f() {}` rendered from its structure as `const fn /* c */ f() {}`. Typescript and python already did the same. The fix lands as new commits on this branch, and the full gate runs once at the final head.
   - **Scope first, to brainstorm before code.** Name each site with its file and line:
     - `owner` and both seating paths: the placer's `owned`, and the parse's seating during hydration;
     - where a unit's site key is made, and where a flag's would be (its stamped word and its bit);

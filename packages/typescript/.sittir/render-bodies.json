@@ -7670,6 +7670,10 @@
 						{
 							"kind": "slot",
 							"name": "static"
+						},
+						{
+							"kind": "seam",
+							"field": "static_after"
 						}
 					]
 				}
@@ -7684,6 +7688,10 @@
 						{
 							"kind": "slot",
 							"name": "abstract"
+						},
+						{
+							"kind": "seam",
+							"field": "abstract_after"
 						}
 					]
 				}
@@ -7696,8 +7704,16 @@
 					"test": "override",
 					"body": [
 						{
+							"kind": "seam",
+							"field": "override_before"
+						},
+						{
 							"kind": "slot",
 							"name": "override"
+						},
+						{
+							"kind": "seam",
+							"field": "override_after"
 						}
 					]
 				}
@@ -7710,8 +7726,16 @@
 					"test": "readonly",
 					"body": [
 						{
+							"kind": "seam",
+							"field": "readonly_before"
+						},
+						{
 							"kind": "slot",
 							"name": "readonly"
+						},
+						{
+							"kind": "seam",
+							"field": "readonly_after"
 						}
 					]
 				}

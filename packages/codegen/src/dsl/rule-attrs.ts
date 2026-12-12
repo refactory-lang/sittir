@@ -4,6 +4,7 @@ import type { AnyRule, PhaseName, Rule, RuleBase, Multiplicity, RuleId, RuleAnno
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
 import { rebasedRuleId, reownedRuleId } from '../compiler/rule-catalog.ts';
+import { isRepeatedMultiplicity, isSingle } from '../types/rule.ts';
 
 type NormalizedAttr = Exclude<keyof RuleBase<'normalize'>, keyof RuleBase<'link'>>;
 const NORMALIZED_ATTRS = {
@@ -105,7 +106,7 @@ export function sharedSeqFacts(arms: readonly AnyRule[]): RuleFacts | undefined 
 export function armsCanFactor(choice: AnyRule, arms: readonly AnyRule[]): boolean {
 	const shared = sharedSeqFacts(arms);
 	if (shared === undefined) return false;
-	const repeated = shared['multiplicity'] === 'array' || shared['multiplicity'] === 'nonEmptyArray';
+	const repeated = isRepeatedMultiplicity(shared['multiplicity']);
 	if (repeated && !armsAreCopies(arms)) return false;
 	const own = choice as RuleFacts;
 	return STAMPED_ATTRS.every((attr) => own[attr] === undefined || shared[attr] === undefined || factEqual(attr, [own, shared]));
@@ -206,7 +207,7 @@ export function sharedArmAttrs(rule: AnyRule): SharedArmAttrs {
 	let strongestMultiplicity: Multiplicity | undefined;
 	for (const arm of arms) {
 		const m = stamped(arm).multiplicity;
-		if (m === undefined || m === 'single') continue;
+		if (isSingle(m)) continue;
 		if (strongestMultiplicity === undefined || MULTIPLICITY_RANK[m] > MULTIPLICITY_RANK[strongestMultiplicity])
 			strongestMultiplicity = m;
 	}

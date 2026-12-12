@@ -111,16 +111,11 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
     };
     let mut writes = Vec::new();
     let mut settings = Vec::new();
-    let mut slot_words = Vec::new();
+    let (_, slot_sites) = crate::prepare_record::slot_sites(fields);
     for field in fields {
         let name = field.ident;
         match &field.role {
-            Role::Slot(slot) => {
-                writes.push(slot_write(field, slot, captures.contains(&name))?);
-                if let (Some(key), Some(word)) = (&field.key, slot.cell.word) {
-                    slot_words.push(quote!(#key => ::core::option::Option::Some(#word),));
-                }
-            }
+            Role::Slot(slot) => writes.push(slot_write(field, slot, captures.contains(&name))?),
             Role::Flank(_) => settings.push(quote!(__side.delimiter = self.#name;)),
             Role::SeparatorKind(_) => settings.push(quote!(__side.separator_kind = self.#name;)),
             Role::Space(space) => {
@@ -184,8 +179,8 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     __kind,
                     #words,
                     __layout,
-                    |key: &str| match key {
-                        #(#slot_words)*
+                    |key: &str, item: u32| match (key, item) {
+                        #(#slot_sites)*
                         _ => ::core::option::Option::None,
                     },
                     |#sink, #cells, #side| {
@@ -307,7 +302,7 @@ mod tests {
         assert!(has(&out, r#"__words[4usize] = ::sittir_core::arena::write_list(__sink, self.statements.iter(), "_statements")?.0;"#));
         assert!(has(&out, "__side.delimiter = self.delimiter;"));
         assert!(has(&out, "__side.slot_mut(6u32).space_after = ::core::option::Option::Some(space);"));
-        assert!(has(&out, r#""_label" => ::core::option::Option::Some(3u32), "_statements" => ::core::option::Option::Some(6u32),"#));
+        assert!(has(&out, r#"|key: &str, item: u32| match (key, item) { ("_async", 0) => ::core::option::Option::Some((2u32, 3u32)), ("_label", item) => ::core::option::Option::Some((3u32, item)), ("_statements", item) => ::core::option::Option::Some((6u32, item)),"#));
         assert!(has(&out, "::sittir_core::arena::write_record(__sink, __kind, 5u32, __layout,"));
         assert!(has(&out, "self.__write_as(__sink, __KIND,"));
         assert!(!has(&out, "write_cell_shown"));

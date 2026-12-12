@@ -3,7 +3,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
-import { findEntryForKindName } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, modelKindOfEntry } from '../dsl/symbol-table.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { AssembledLeaf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
@@ -149,17 +149,18 @@ function kindFlagsOf(
 	const flags = new Map<number, number>();
 	for (const entry of kindEntries) {
 		if (entry.id === undefined) continue;
-		const root = nodeMap.nodes.get(entry.kind)?.grammarRoot === true;
-		const flanks = root ? tightSides.get(entry.kind) : undefined;
+		const model = modelKindOfEntry(entry, kindEntries);
+		const root = nodeMap.nodes.get(model)?.grammarRoot === true;
+		const flanks = root ? tightSides.get(model) : undefined;
 		const bits =
 			(entry.anon === true ? KIND_ANON : 0) |
-			(lineTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_TERMINATED : 0) |
-			(lineBreakTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_BREAK_TERMINATED : 0) |
+			(lineTerminatedKinds(nodeMap).has(model) ? KIND_LINE_TERMINATED : 0) |
+			(lineBreakTerminatedKinds(nodeMap).has(model) ? KIND_LINE_BREAK_TERMINATED : 0) |
 			(root ? KIND_ROOT : 0) |
 			(flanks?.has('before') === true ? KIND_FLANK_BEFORE : 0) |
 			(flanks?.has('after') === true ? KIND_FLANK_AFTER : 0) |
-			([entry.kind, entry.symbolName, entry.parseName].some((name) => name !== undefined && joins.joinsNextKinds.has(name)) ? KIND_JOINS_NEXT : 0) |
-			(terminatorOnlyKinds(nodeMap).has(entry.kind) ? KIND_TERMINATOR_ONLY : 0);
+			(joins.joinsNextKinds.has(model) ? KIND_JOINS_NEXT : 0) |
+			(terminatorOnlyKinds(nodeMap).has(model) ? KIND_TERMINATOR_ONLY : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
 	}
 	return [...flags].map(([id, bits]) => ({ id, flags: bits })).sort((a, b) => a.id - b.id);

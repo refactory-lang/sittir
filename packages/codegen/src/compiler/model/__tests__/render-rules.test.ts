@@ -315,6 +315,26 @@ describe('seamRenderRules', () => {
 		expect(armsOf(arm, new AssembledKeyword('arm_kind', str('?.') as never, { kindEntries }))[1]).toEqual(['arm_kind']);
 	});
 
+	it('seats the seams of a keyword slot that is a member of an arm, or an arm of a choice of different slots, as in a flat seq', () => {
+		const armsOf = (group: RenderRule) => {
+			const config = { nodeMap: nodeMapOf({ member: seq(sym('object'), group, sym('index')) }, {}), kindEntries };
+			for (const kind of ['kw_a', 'kw_b']) config.nodeMap.nodes.set(kind, new AssembledKeyword(kind, str(kind) as never, { kindEntries }) as never);
+			const out = seamRenderRules(spaceRenderRules(config), config);
+			const choiceOf = membersOf(out.rules.member!).find((m) => (m as { type: string }).type === 'CHOICE' && !isSeamChoice(m))!;
+			return membersOf(choiceOf).map((m) => ((m as { members?: unknown }).members === undefined ? [(m as { name: string }).name] : memberNames(m)));
+		};
+		const a = sym('kw_a', { fieldName: 'a', multiplicity: 'optional' });
+		const b = sym('kw_b', { fieldName: 'b', multiplicity: 'optional' });
+		expect(armsOf(choice(seq(a, b), seq(b, a)))).toEqual([
+			['S(a_before)', 'kw_a', 'S(a_after)', 'S(b_before)', 'kw_b', 'S(b_after)'],
+			['S(b_before)', 'kw_b', 'S(b_after)', 'S(a_before)', 'kw_a', 'S(a_after)']
+		]);
+		expect(armsOf(choice(sym('kw_a', { fieldName: 'a' }), sym('kw_b', { fieldName: 'b' })))).toEqual([
+			['S(a_before)', 'kw_a', 'S(a_after)'],
+			['S(b_before)', 'kw_b', 'S(b_after)']
+		]);
+	});
+
 	it('seats token seams around a reference to a visible punctuation kind that sits in a seq, optional or not', () => {
 		const entries = [...(kindEntries as never as object[]), { kind: 'qmark_dot', anon: true, symbolName: '?.', literalText: '?.', member: 'QmarkDot', id: 21 }] as never;
 		const namesWith = (node: object, multiplicity?: string) => {

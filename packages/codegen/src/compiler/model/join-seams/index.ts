@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { corpusDir, loadCorpusEntries } from '../../../corpus.ts';
-import { collectGeneratedKindEntries, type BuiltParser, type GeneratedIdTables } from '../../../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, modelKindOfEntry, type BuiltParser, type GeneratedIdTables, type GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
 import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
 import { canonical } from '../../../transpile/evaluate-for-derivation.ts';
 import type { ExternalRole } from '../../../types/ir.ts';
@@ -77,11 +77,12 @@ export interface JoinSeamInput {
 	readonly spliced: (name: string) => boolean;
 	readonly corpus: readonly string[];
 	readonly tokenRules: ReadonlyMap<number, GrammarRule>;
+	readonly kindEntries: readonly GeneratedKindEntry[];
 }
 
 export type JoinInputs = Pick<
 	JoinSeamInput,
-	'externalRoles' | 'externalBodies' | 'wordMatcher' | 'whitespace' | 'lineEnds' | 'corpus' | 'tokenRules'
+	'externalRoles' | 'externalBodies' | 'wordMatcher' | 'whitespace' | 'lineEnds' | 'corpus' | 'tokenRules' | 'kindEntries'
 >;
 
 export interface JoinFacts {
@@ -166,15 +167,22 @@ const MAX_RESPELLINGS = 16;
 const MAX_SIGHTINGS = 16;
 const FORK_REASON = 'the target is a fork state; the instance lexed the token in another state';
 
-function kindsJoiningNext(view: GrammarView, joining: ReadonlySet<number>): Set<string> {
+function kindsJoiningNext(view: GrammarView, joining: ReadonlySet<number>, entries: readonly GeneratedKindEntry[]): Set<string> {
 	const joins = (rule: GrammarRule): boolean =>
 		view
 			.lastLiterals(rule)
 			.some((literal) => view.isPunct(literal) && view.literalIds(literal).some((id) => joining.has(id)));
+	const texts = new Set(entries.flatMap((entry) => (entry.anon === true && joining.has(entry.id) && entry.literalText !== undefined ? [entry.literalText] : [])));
+	const names = new Set<string>();
+	for (const [name, rule] of Object.entries(view.rules)) if (!view.isLexical(name) && joins(rule)) names.add(name);
+	for (const rule of view.keyOf.keys()) if (rule.type === 'ALIAS' && joins(rule.content)) names.add(rule.value);
 	const out = new Set<string>();
-	for (const id of joining) if (view.tables.named[id] === 0) out.add(view.tables.names[id]!);
-	for (const [name, rule] of Object.entries(view.rules)) if (!view.isLexical(name) && joins(rule)) out.add(name);
-	for (const rule of view.keyOf.keys()) if (rule.type === 'ALIAS' && joins(rule.content)) out.add(rule.value);
+	for (const entry of entries)
+		if (
+			(entry.literalText !== undefined && texts.has(entry.literalText)) ||
+			[entry.kind, entry.symbolName, entry.parseName].some((name) => name !== undefined && names.has(name))
+		)
+			out.add(modelKindOfEntry(entry, entries));
 	return out;
 }
 
@@ -190,6 +198,7 @@ export function joinSeamInputOf(
 	for (const [kind, node] of nodeMap.nodes)
 		if (node.externalRole !== undefined) externalRoles.set(kind, node.externalRole);
 	const externalBodies = new Map<string, ViewRule>();
+	const kindEntries = collectGeneratedKindEntries(idTables);
 	for (const external of parser.grammar.externals ?? []) {
 		if (external.type !== 'SYMBOL') continue;
 		const body = evaluated[external.name];
@@ -205,7 +214,8 @@ export function joinSeamInputOf(
 		lineEnds: new Set([...nodeMap.nodes.keys()].filter((kind) => lineTerminated(nodeMap, kind) === true)),
 		spliced: (name) => !nodeMap.nodes.has(name),
 		corpus: corpusSourcesOf(grammar),
-		tokenRules: tokenRulesOf(parser, idTables)
+		tokenRules: tokenRulesOf(parser, kindEntries),
+		kindEntries
 	};
 }
 
@@ -215,10 +225,10 @@ function corpusSourcesOf(grammar: string): readonly string[] {
 	return [];
 }
 
-function tokenRulesOf(parser: BuiltParser, idTables: GeneratedIdTables): Map<number, GrammarRule> {
+function tokenRulesOf(parser: BuiltParser, kindEntries: readonly GeneratedKindEntry[]): Map<number, GrammarRule> {
 	const externals = new Set((parser.grammar.externals ?? []).flatMap((rule) => (rule.type === 'SYMBOL' ? [rule.name] : [])));
 	const out = new Map<number, GrammarRule>();
-	for (const entry of collectGeneratedKindEntries(idTables)) {
+	for (const entry of kindEntries) {
 		if (entry.terminal !== true) continue;
 		if (parser.grammar.rules[entry.kind] !== undefined || externals.has(entry.kind)) out.set(entry.id, { type: 'SYMBOL', name: entry.kind });
 		else if (entry.literalText !== undefined) out.set(entry.id, { type: 'STRING', value: entry.literalText });
@@ -236,7 +246,8 @@ export function joinInputsHash(inputs: JoinInputs): string {
 				whitespace: inputs.whitespace.ranges,
 				lineEnds: inputs.lineEnds,
 				corpus: inputs.corpus,
-				tokenRules: inputs.tokenRules
+				tokenRules: inputs.tokenRules,
+				kindEntries: inputs.kindEntries
 			})
 		)
 	);
@@ -584,7 +595,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	return joinSeamsFileOf(joinStampOf(input), {
 		seams: armed,
 		pairs,
-		joinsNextKinds: [...kindsJoiningNext(view, new Set(kept.map((check) => check.symbol)))],
+		joinsNextKinds: [...kindsJoiningNext(view, new Set(kept.map((check) => check.symbol)), input.kindEntries)],
 		blocked,
 		tight,
 		disagreeing

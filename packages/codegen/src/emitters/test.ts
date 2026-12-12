@@ -4,6 +4,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
 import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
 import type { Multiplicity, RenderRule } from '../types/rule.ts';
+import { guaranteesOne } from '../types/rule.ts';
 import { isSeamChoice } from '../compiler/model/render-rules.ts';
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
@@ -286,7 +287,7 @@ function pushRenderTest(
 
 function armSeats(rule: RenderRule, ctx: OwnedSlotsCtx): readonly AssembledNonterminal[] {
 	const { multiplicity } = rule as { multiplicity?: Multiplicity };
-	if (multiplicity === 'optional' || multiplicity === 'array' || isSeamChoice(rule)) return [];
+	if (!guaranteesOne(multiplicity) || isSeamChoice(rule)) return [];
 	if (rule.type === SEQ) return rule.members.flatMap((member) => armSeats(member as RenderRule, ctx));
 	const slot = slotWrittenAt(rule, ctx);
 	if (rule.type !== CHOICE) return slot === undefined ? [] : [slot];

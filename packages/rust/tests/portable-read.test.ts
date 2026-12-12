@@ -233,7 +233,7 @@ describe('the portable read', () => {
 			expect([...runtime.engine.parse(source).$errors].length).toBeGreaterThan(0);
 	});
 
-	it('reads one extern as one value and builds it back, refuses to build a list of them, and keeps a function stating two whole', () => {
+	it('reads one extern as one value and builds it back, refuses to build a list of them, and carries a function stating two, which rustc refuses, as a parse error', () => {
 		const fn = readFirst('extern "C" fn f() {}');
 		expect(fn.extern).toEqual({ $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } });
 		expect(roundTrip('extern "C" fn f() {}')).toBe('extern "C" fn f() {}\n');
@@ -242,7 +242,7 @@ describe('the portable read', () => {
 			expect(() => runtime.build({ ...fn, extern } as Read)).toThrow("declaration.function's extern holds one value, not a list");
 		const carries: unknown[] = [];
 		runtime.read(runtime.engine.parse('extern "C" extern "C" fn f() {}'), (_, carry) => carries.push(carry));
-		expect(carries).toEqual([{ reason: 'unread', slot: 'modifiers' }]);
+		expect(carries).toEqual([{ reason: 'error' }]);
 		expect(roundTrip('extern "C" extern "C" fn f() {}')).toBe('extern "C" extern "C" fn f() {}');
 	});
 

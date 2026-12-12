@@ -9,6 +9,7 @@ import {
 	wrapHosts,
 	type FieldRename,
 	type FieldWrap,
+	type FieldWrapTarget,
 	type LiteralSplit,
 	type RelaxSite,
 	type Split
@@ -23,7 +24,7 @@ import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';
 import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/annotations.ts';
 import { type BindingFacts, type LiteralText, type SlotFact, type ModelSlot, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
 import { type GrammarRoutes, type SlotRoute, formsOf, modelNode, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
-import { boundKindName } from './names.ts';
+import { boundKindName, camel } from './names.ts';
 import { boundNameCollisions } from './vocabulary.ts';
 import { deriveLeads } from './leads.ts';
 import { isParserHiddenName, symbolFactsOf, type SymbolSource } from '../dsl/rule-patterns.ts';
@@ -585,7 +586,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		};
 	});
 	const realizedSlots: string[] = [];
-	const candidates: { row: string; request: FieldRequest; group?: string }[] = [];
+	const candidates: { row: string; request: FieldRequest; group?: string; flag?: true }[] = [];
 	const named = facts.slots.filter(isNamedSlot);
 	const targets = slotTargets(model, readsByKind(model, facts.claims, shortened));
 	for (const m of named) {
@@ -636,7 +637,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 				realizedSlots.push(row);
 				continue;
 			}
-			candidates.push({ row, request: { owner: m.owner, from: m.field, to } });
+			candidates.push({ row, request: { owner: m.owner, from: m.field, to }, ...(m.flag === true ? { flag: true as const } : {}) });
 			continue;
 		}
 		const target = m.route === 'presence' ? { token: m.token } : m.kind !== null ? { symbol: m.kind } : null;
@@ -672,14 +673,14 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 				left('field shared by several slots', row);
 				continue;
 			}
-			candidates.push({ row, request: { owner: m.owner, from: field, to } });
+			candidates.push({ row, request: { owner: m.owner, from: field, to }, ...(m.flag === true ? { flag: true as const } : {}) });
 			continue;
 		}
 		if (target === null) {
 			left('wildcard child with no field', row);
 			continue;
 		}
-		candidates.push({ row, request: { owner: m.owner, field: to, target } });
+		candidates.push({ row, request: { owner: m.owner, field: to, target }, ...(m.flag === true ? { flag: true as const } : {}) });
 	}
 	const implicitSlots: string[] = [];
 	const implicitRows = new Set<string>();
@@ -700,9 +701,34 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		}
 	}
 
+	const nameOf = (request: FieldRequest): string => ('from' in request ? request.to : request.field);
+	const slotOfRequest = (request: FieldRequest): ModelSlot | undefined => {
+		const slots = model.get(request.owner)?.slots ?? [];
+		const held = (target: FieldWrapTarget): ModelSlot | undefined =>
+			'token' in target ? slots.find((slot) => slot.terminals.includes(target.token)) : slots.find((slot) => slot.kinds.includes(target.symbol));
+		return ('from' in request ? slots.find((slot) => slot.name === request.from) : held(request.target)) ?? slots.find((slot) => slot.name === nameOf(request));
+	};
+	const renamedTo = new Map(candidates.flatMap(({ request }) => {
+		const slot = slotOfRequest(request);
+		return slot === undefined ? [] : [[slot, nameOf(request)] as const];
+	}));
+	const storagesByAccessor = new Map<string, Set<string>>();
+	for (const node of model.values())
+		for (const slot of node.slots) {
+			const to = renamedTo.get(slot);
+			const accessor = to === undefined ? slot.propertyName : camel(to);
+			(storagesByAccessor.get(accessor) ?? storagesByAccessor.set(accessor, new Set()).get(accessor)!).add(slot.storage);
+		}
+	const keepsLayerName = ({ request, flag }: (typeof candidates)[number]): boolean => {
+		const storage = flag === true ? slotOfRequest(request)?.storage : undefined;
+		return storage !== undefined && [...(storagesByAccessor.get(camel(nameOf(request))) ?? [])].some((held) => held !== storage);
+	};
+	for (const candidate of candidates) if (keepsLayerName(candidate)) realizedSlots.push(candidate.row);
+	const requested = candidates.filter((candidate) => !keepsLayerName(candidate));
+
 	const distinct = (key: (r: FieldRequest) => string, value: (r: FieldRequest) => string): Map<string, Set<string>> => {
 		const n = new Map<string, Set<string>>();
-		for (const c of candidates) (n.get(key(c.request)) ?? n.set(key(c.request), new Set()).get(key(c.request))!).add(value(c.request));
+		for (const c of requested) (n.get(key(c.request)) ?? n.set(key(c.request), new Set()).get(key(c.request))!).add(value(c.request));
 		return n;
 	};
 	const slotsOfTarget = distinct(targetKey, fieldKey);
@@ -718,7 +744,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	};
 	const together = (candidate: (typeof candidates)[number]) => (c: (typeof candidates)[number]): boolean =>
 		c !== candidate && (candidate.group === undefined || c.group !== candidate.group);
-	let accepted = candidates.filter((candidate) => {
+	let accepted = requested.filter((candidate) => {
 		const { request } = candidate;
 		if (slotsOfTarget.get(targetKey(request))!.size > 1) {
 			refuseCandidate('one child or token feeds several slots', candidate);

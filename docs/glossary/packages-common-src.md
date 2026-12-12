@@ -933,7 +933,7 @@ Gives a built node its unit children's sides as held layout (`$_layout.units`), 
 
 ### `packages/common/src/node-data.ts::realignedUnits`
 
-Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
+Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. A flag set on both (`true`) is aligned as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the rebuild turned off takes them away. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
 
 ### `packages/common/src/interior.ts::interiorPattern`
 
@@ -1426,6 +1426,17 @@ Counts the engine's dispose as a release (`releaseCount`). The engine's `dispose
 ### `packages/common/src/built-arena.ts::Arena::drop`
 
 Drops one count of the entry at `at`, which `held` names the form of (`#dropCount`). The release it queues moves the release count (`releaseCount`) unless `movesCount` is false. Only `#writeOver` passes false, for a side record it blanked, whose release can free nothing a view names.
+
+### `packages/common/src/built-arena.ts::isFlagPlace`
+
+Whether a place row (`BuiltPlaceRow`) is a flag's: its word, its bit and
+its slot's storage key. A side row has three members too, so a flag row is
+told apart by its numeric word, never by its length. A flag's sides are kept
+at the site its word and bit name, the bit standing where a unit's item
+does, so the arena's one lookup between a slot's key and its site
+(`Arena::#slotSite`, and `Arena::#sitePlace` the other way) serves units and
+flags alike; `setSlot` and a copy's carry (`Arena::#carryPlace`) set the bit
+through it.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
@@ -1996,3 +2007,21 @@ The words a TextRef takes, from its head: 2 for a whole string, 4 for an extende
 ### `packages/common/src/text-ref.ts::decodeTextRef`
 
 The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.
+
+### `packages/common/src/multiplicity.ts::Multiplicity`
+
+A rule's cardinality and optionality: `optional` (from `optional(X)`, `T | undefined`), `single` (no wrapper, `T`; a rule that carries no multiplicity is single), `array` (from `repeat(X)`, `readonly T[]`) and `nonEmptyArray` (from `repeat1(X)`, `NonEmptyArray<T>`). A slot value's multiplicity (codegen's `NodeRef.multiplicity`) takes the same values with the same meaning. When a wrapper is pushed down onto a rule, the rule's multiplicity records what the wrapper meant. Codegen re-exports it from `types/rule.ts`.
+
+The module imports nothing. Codegen's pinned readers reach it through `types/rule.ts`, and the pinned-types guard (`check-pinned-types`) admits a workspace `@sittir` file into their program only while it imports nothing. Tree-sitter's run of a grammar loads it too, through `types/rule.ts`, so `@sittir/common/multiplicity` resolves to the source file, not `dist`.
+
+### `packages/common/src/multiplicity.ts::isRepeatedMultiplicity`
+
+Whether a multiplicity repeats: `array` or `nonEmptyArray`. `optional` and `single` hold at most one, so a seq that carries one of them is not a list. An optional group pushes `optional` onto each of its members, and collect-slots' nested-seq check must still see a fielded seq among them as a seq, not a list. It takes any value and narrows it, so a multiplicity typed loosely (a render rule read through a cast, a slot value typed `string`) is tested by it too. It is the one test of a repeating multiplicity in codegen and tools.
+
+### `packages/common/src/multiplicity.ts::guaranteesOne`
+
+Whether a multiplicity guarantees at least one: a single member (`undefined` or `single`) or a non-empty repetition. `optional` and `array` may hold none. It is the one test of "required": `buildSeq` stamps a member of an optional group required with it, collect-slots gives a part of a co-optional seq the seq's requirement only when the part guarantees one, `combineMultiplicity` keeps `nonEmptyArray` only when both sides do, and a slot is present when every one of its values guarantees one. A rule that does not guarantee one may render nothing, so the edge walkers give it no fixed edge: no left-immediacy, edge class `varies`, and no edge char set, except as a nullable seq member, which contributes its set and falls through to the next.
+
+### `packages/common/src/multiplicity.ts::isSingle`
+
+Whether a multiplicity is exactly one: `single`, or no multiplicity at all. `optional`, `array` and `nonEmptyArray` are not, so its negation is "carries a wrapper's multiplicity". It narrows, so a caller that indexes by the other three (`MULTIPLICITY_RANK` in the arm fold) reads them after it. It is the one test of exactly one: flatten seats a lone member and folds permutation arms by it, the fold of arm multiplicities skips it, and a rule that carries any other multiplicity has no subtypes to list.

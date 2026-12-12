@@ -3964,12 +3964,13 @@ A slot that can hold a unit (`RustBodyPrinter.unitSlot`) prints through
 ### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::unitSlot`
 
 The wire key (`slotWireKey`) of a slot that can hold a unit, a kind its
-slot stores bare and that so carries no layout of its own; `undefined` for a
-list, a presence, or a slot with no node field. `printStatements`
-writes such a slot through `BodyLayout::render_unit`, which frames the value by
-the sides the node's layout holds for item 0 of that slot
-(`NodeLayout::units`). A list's items are framed by its `ListView`'s
-`units`.
+slot stores bare and that so carries no layout of its own, or of a flag,
+whose keyword holds the flag's sides; `undefined` for a list, a count slot,
+or a slot with no node field. `printStatements` writes such a slot through
+`BodyLayout::render_unit`, which frames the value by the sides the node's
+layout holds for item 0 of that slot (`NodeLayout::units`); a flag with no
+sides there writes its keyword bare. A list's items are framed by its
+`ListView`'s `units`.
 
 ### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::innerGap`
 
@@ -10234,7 +10235,7 @@ Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfDat
 
 `hydrate`, `hydrateSlot` and `hydrateSlots` bind `@sittir/common`'s `hydrateWith`, `hydrateSlotWith` and `hydrateSlotsWith` to this module's `wrapNode` (`hydrateSlot` also passes the route's registry role): a stored coordinate is read through `readNode` on the holder's tree and wrapped, a native node is wrapped, anything else (a kind id) is returned as it is. A slot accessor writes what it hydrated back into the slot and adopts it, so the next read returns the same node, and a list is stored once as a frozen array. `hydrate` is exported, so a tool that hydrates read data takes the same path as the accessors.
 
-`wrapNode` dispatches on `data.$type` through `_wrapTable` and runs the kind's wrap function inside `inTreeEngine`, so a node is built under the engine that read its tree however long after the parse it is first reached; the wrapped node is a read object, so it takes the data's tree, source stamp and read provenance (`carryParsedTree`). Every wrap and view function returns a node object, and the two tables are typed so. Data whose kind has no row (an ERROR read) is returned as it crossed. A text leaf has a row: the one shared `wrapLeaf`, registered for every pattern leaf kind (`isPatternLeaf`) that has a kind id. It keeps the leaf's own `$type` and text and adds the members every node has (`nodeMemberLines` with no accessors and the parsed `$query` and `$snapshot`), so a parsed leaf renders itself, interpolates into a template string, carries `$trivia`, and still holds its tree. With a catalog, `wrapNode` has a narrowing overload: a `$type`-narrowed input (an `is.*` guard) resolves to that kind's wrapped surface, read through an indexed `D['$type']` so a guard-narrowed intersection reduces instead of unioning every constituent's discriminant.
+`wrapNode` dispatches on `data.$type` through `_wrapTable` and runs the kind's wrap function inside `inTreeEngine`, so a node is built under the engine that read its tree however long after the parse it is first reached; the wrapped node is a read object, so it takes the data's tree, source stamp and read provenance (`carryParsedTree`). Every wrap and view function returns a node object, and the two tables are typed so. Data whose kind has no row (an ERROR read) is returned as it crossed. A text leaf has a row: the one shared `wrapLeaf`, registered for every pattern leaf kind (`isPatternLeaf`) that has a kind id. It keeps the leaf's own `$type` and text and adds the members every node has (`nodeMemberParts` with no accessors), so a parsed leaf renders itself, interpolates into a template string, carries `$trivia`, and still holds its tree. A leaf takes none of the parsed-only members: it has no `$query` and no `$snapshot` in either storage (arena's `childSlot` hydrates a leaf through the same `_wrap`), and `engine.query(leaf)` gives its empty facet. The error kind has a row of its own, `wrapError`, written the same way (`textWrapLines`) with the leaf's trivia sides but keeping the parsed-only members: ERROR is the parser's error kind, not a leaf kind, and a parse wholly in error returns an ERROR node as its root, which answers `$query` and `$snapshot`. With a catalog, `wrapNode` has a narrowing overload: a `$type`-narrowed input (an `is.*` guard) resolves to that kind's wrapped surface, read through an indexed `D['$type']` so a guard-narrowed intersection reduces instead of unioning every constituent's discriminant.
 
 #### body
 
@@ -10293,6 +10294,9 @@ The sorted, distinct kind ids of the wrappers a list seats around each of its el
 
 A display form also seats on its parent (`StructItemBrace` is the struct itself), but it is no list's element, so it is not among these. These are a subset of `rebuildWrapperKindIds`.
 
+### `packages/codegen/src/emitters/wrap.ts::textWrapLines`
+
+The wrap function of a parsed node that holds text and no slots: the node as it crossed, with `$text` and the members every node has (`nodeMemberParts`, no accessors), and the given trivia sides. `finalize` writes one for each leaf wrap it uses, marked `leaf` so it takes no `$query` or `$snapshot`, and one for the error kind (`wrapError`), which keeps both.
 
 ### `packages/codegen/src/emitters/render-module.ts::module`
 
@@ -11795,7 +11799,7 @@ Per kind id, the leaf's `LeafEdges` packed into one cell: the leading set in the
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::kindFlagsOf`
 
-Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_ROOT` for the grammar root (`grammarRoot`), whose edges the writer writes at a render's two ends, `KIND_FLANK_BEFORE` and `KIND_FLANK_AFTER` on the root for each of its sides in `tightSides`, where a node of the root kind inside another node writes no edge, `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
+Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_ROOT` for the grammar root (`grammarRoot`), whose edges the writer writes at a render's two ends, `KIND_FLANK_BEFORE` and `KIND_FLANK_AFTER` on the root for each of its sides in `tightSides`, where a node of the root kind inside another node writes no edge, `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). The layout facts (line-terminated, line-break-terminated, root, flanks, terminator-only) and `KIND_JOINS_NEXT` are read under the entry's model kind (`modelKindOfEntry`), the name those predicates return and the join facts' `joinsNextKinds` holds, so an entry named apart from its model kind (typescript's `_empty_member`, python's `_suite_block_class_definition`) takes its model kind's flags. The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::EdgeSiteRow`
 
@@ -14493,3 +14497,7 @@ Given only by the builder that owns the kind's members: the kind's accessor, gro
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::accessors`
 
 The names of the kind's accessors; the literal writes each as the kind's shared function of that name.
+
+### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::leaf`
+
+Set for a leaf kind's wrap. A leaf takes none of the parsed-only members, `$query` and `$snapshot`, even when `parsed` is set. A parsed node with `$text` that is no leaf, the error kind's, keeps them.

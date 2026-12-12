@@ -12,7 +12,23 @@ describe('the kinds whose last token can join what is written after them', () =>
 	it('python: a string, its content, an escaped brace and an interpolation end in tokens that join nothing, and the brace opening an interpolation joins', () => {
 		const kinds = kindsJoiningNext('python');
 		for (const kind of ['string', 'string_content', 'escape_interpolation', 'interpolation']) expect(kinds.has(kind), kind).toBe(false);
-		expect(kinds.has('{')).toBe(true);
+		expect(kinds.has('lbrace')).toBe(true);
+	});
+
+	it('names each kind by its model kind, never by a token text the parser spells it with', () => {
+		for (const grammar of ['python', 'rust', 'typescript']) {
+			const kinds = kindsJoiningNext(grammar);
+			for (const text of ['{', '/', '!', '*', '..']) expect(kinds.has(text), `${grammar} ${text}`).toBe(false);
+		}
+	});
+
+	it('joins every kind a joining token is spelled as, the twins a lexical state keeps apart included', () => {
+		const twins: Readonly<Record<string, readonly string[]>> = {
+			rust: ['slash', 'slash2', 'bang', 'bang2'],
+			typescript: ['slash', 'slash2'],
+			python: ['star', 'star2']
+		};
+		for (const [grammar, kinds] of Object.entries(twins)) for (const kind of kinds) expect(kindsJoiningNext(grammar).has(kind), `${grammar} ${kind}`).toBe(true);
 	});
 
 	it("python: the brace opening an interpolation joins what follows it at its own member, so `f\"{ {1} }\"` keeps the space a following brace needs", () => {
@@ -22,6 +38,6 @@ describe('the kinds whose last token can join what is written after them', () =>
 
 	it('rust: a range pattern open on the right ends in a `..` that joins a following `=`', () => {
 		const kinds = kindsJoiningNext('rust');
-		for (const kind of ['range_pattern_lower_bounded', '..']) expect(kinds.has(kind), kind).toBe(true);
+		for (const kind of ['range_pattern_lower_bounded', 'dot_dot']) expect(kinds.has(kind), kind).toBe(true);
 	});
 });

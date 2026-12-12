@@ -1,4 +1,5 @@
 import type { RenderRule } from '../../types/rule.ts';
+import { guaranteesOne } from '../../types/rule.ts';
 import type { ReservedWordsets } from '../types.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import {
@@ -74,16 +75,13 @@ class DelimitedFacts {
 			let result = CharSet.EMPTY;
 			for (const member of rule.members) {
 				result = result.union(this.leadersOfRule(member));
-				if (!this.mayBeEmpty(member)) break;
+				if (guaranteesOne(member.multiplicity)) break;
 			}
 			return result;
 		}
 		return childRules(rule).reduce((all, child) => all.union(this.leadersOfRule(child)), CharSet.EMPTY);
 	}
 
-	mayBeEmpty(rule: RenderRule): boolean {
-		return rule.multiplicity === 'optional' || rule.multiplicity === 'array';
-	}
 
 	alternatives(rule: RenderRule, seen = new Set<string>()): readonly RenderRule[] {
 		if (rule.type === CHOICE) return rule.members.flatMap((arm) => this.alternatives(arm, seen));

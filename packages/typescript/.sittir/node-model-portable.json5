@@ -4161,8 +4161,9 @@
       "slots": [
         {
           "name": "abstract",
-          "route": "slot",
-          "slot": "abstract",
+          "route": "presence",
+          "via": [],
+          "token": "abstract",
           "path": [
             {
               "owner": "constructor_type",
@@ -4317,19 +4318,6 @@
               "slot": "receiver"
             }
           ]
-        },
-        {
-          "name": "abstract",
-          "route": "presence",
-          "via": [],
-          "token": "abstract",
-          "path": [
-            {
-              "owner": "constructor_type",
-              "slot": "abstract"
-            }
-          ],
-          "flag": true
         }
       ]
     },
@@ -9267,8 +9255,9 @@
         },
         {
           "name": "optional",
-          "route": "slot",
-          "slot": "optional",
+          "route": "presence",
+          "via": [],
+          "token": "?",
           "path": [
             {
               "owner": "method_definition_plain",
@@ -9308,19 +9297,6 @@
             {
               "owner": "method_definition_plain",
               "slot": "generator"
-            }
-          ],
-          "flag": true
-        },
-        {
-          "name": "optional",
-          "route": "presence",
-          "via": [],
-          "token": "?",
-          "path": [
-            {
-              "owner": "method_definition_plain",
-              "slot": "optional"
             }
           ],
           "flag": true

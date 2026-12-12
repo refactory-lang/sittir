@@ -121,11 +121,11 @@ export type LeafStringMap = {
 	[TSKindId.StaticKeyword]: 'static';
 	[TSKindId.RefKeyword]: 'ref';
 	[TSKindId.TypeKeyword]: 'type';
+	[TSKindId.DefaultKeyword]: 'default';
+	[TSKindId.AsyncKeyword]: 'async';
+	[TSKindId.UnsafeKeyword]: 'unsafe';
 	[TSKindId.FnKeyword]: 'fn';
 	[TSKindId.DashGt]: '->';
-	[TSKindId.AsyncKeyword]: 'async';
-	[TSKindId.DefaultKeyword]: 'default';
-	[TSKindId.UnsafeKeyword]: 'unsafe';
 	[TSKindId.WhereKeyword]: 'where';
 	[TSKindId.TraitKeyword]: 'trait';
 	[TSKindId.ForKeyword]: 'for';
@@ -532,276 +532,274 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[207, 'type_item'],
 	[208, 'function_item'],
 	[209, 'function_signature_item'],
-	[210, 'function_modifiers'],
-	[211, 'where_clause'],
-	[212, 'where_predicate'],
-	[213, 'impl_item'],
-	[214, 'trait_item'],
-	[215, 'associated_type'],
-	[216, 'trait_bounds'],
-	[217, 'higher_ranked_trait_bound'],
-	[218, 'removed_trait_bound'],
-	[219, 'type_parameters'],
-	[220, 'const_parameter'],
-	[221, 'type_parameter'],
-	[222, 'lifetime_parameter'],
-	[223, 'let_declaration'],
-	[224, 'use_declaration'],
-	[225, '_use_clause'],
-	[226, 'scoped_use_list'],
-	[227, 'use_list'],
-	[228, 'use_as_clause'],
-	[229, 'use_wildcard'],
-	[230, 'parameters'],
-	[231, 'self_parameter'],
-	[232, 'variadic_parameter'],
-	[233, 'parameter'],
-	[234, 'extern_modifier'],
-	[235, 'visibility_modifier'],
-	[236, '_type'],
-	[237, 'bracketed_type'],
-	[238, 'qualified_type'],
-	[239, 'lifetime'],
-	[240, 'array_type'],
-	[241, 'for_lifetimes'],
-	[242, 'function_type'],
-	[243, 'tuple_type'],
-	[244, 'unit_type'],
-	[245, 'generic_function'],
-	[246, 'generic_type'],
-	[247, 'generic_type_with_turbofish'],
-	[248, 'bounded_type'],
-	[249, 'use_bounds'],
-	[250, 'type_arguments'],
-	[251, 'type_binding'],
-	[252, 'reference_type'],
-	[253, 'pointer_type'],
-	[254, 'never_type'],
-	[255, 'abstract_type'],
-	[256, 'dynamic_type'],
-	[257, '_expression_except_range'],
-	[258, '_expression'],
-	[259, 'macro_invocation'],
-	[260, 'delim_token_tree'],
-	[261, '_delim_tokens'],
-	[262, '_non_delim_token'],
-	[263, 'qualified_identifier'],
-	[264, 'scoped_type_identifier_in_expression_position'],
-	[265, 'scoped_type_identifier'],
-	[266, 'range_expression'],
-	[267, 'unary_expression'],
-	[268, 'try_expression'],
-	[269, 'reference_expression'],
-	[270, 'binary_expression'],
-	[271, 'assignment_expression'],
-	[272, 'compound_assignment_expr'],
-	[273, 'type_cast_expression'],
-	[274, 'return_expression'],
-	[275, 'yield_expression'],
-	[276, 'call_expression'],
-	[277, 'arguments'],
-	[278, 'array_expression'],
-	[279, 'parenthesized_expression'],
-	[280, 'tuple_expression'],
-	[281, 'unit_expression'],
-	[282, 'struct_expression'],
-	[283, 'field_initializer_list'],
-	[284, 'shorthand_field_initializer'],
-	[285, 'field_initializer'],
-	[286, 'base_field_initializer'],
-	[287, 'if_expression'],
-	[288, 'let_condition'],
-	[289, '_let_chain'],
-	[479, '_let_chain'],
-	[290, '_condition'],
-	[291, 'else_clause'],
-	[292, 'match_expression'],
-	[293, 'match_block'],
-	[294, 'match_arm'],
-	[295, 'last_match_arm'],
-	[296, 'match_pattern'],
-	[297, 'while_expression'],
-	[298, 'loop_expression'],
-	[299, 'for_expression'],
-	[300, 'const_block'],
-	[301, 'closure_expression'],
-	[302, 'closure_parameters'],
-	[303, 'label'],
-	[304, 'break_expression'],
-	[305, 'continue_expression'],
-	[306, 'index_expression'],
-	[307, 'await_expression'],
-	[308, 'field_expression'],
-	[309, 'unsafe_block'],
-	[310, 'async_block'],
-	[311, 'gen_block'],
-	[312, 'try_block'],
-	[313, 'block'],
-	[314, '_pattern'],
-	[315, 'generic_pattern'],
-	[316, 'tuple_pattern'],
-	[317, 'slice_pattern'],
-	[318, 'tuple_struct_pattern'],
-	[319, 'struct_pattern'],
-	[320, 'field_pattern'],
-	[321, 'remaining_field_pattern'],
-	[322, 'mut_pattern'],
-	[323, 'range_pattern'],
-	[324, 'ref_pattern'],
-	[325, 'captured_pattern'],
-	[326, 'reference_pattern'],
-	[327, 'or_pattern'],
-	[328, '_literal'],
-	[329, '_literal_pattern'],
-	[330, 'negative_literal'],
-	[331, 'integer_literal'],
-	[332, 'string_literal'],
-	[333, 'raw_string_literal'],
-	[334, 'char_literal'],
-	[335, 'escape_sequence'],
-	[336, 'boolean_literal'],
-	[337, 'line_comment'],
-	[338, 'inner_line_doc_comment_marker'],
-	[339, 'outer_line_doc_comment_marker'],
-	[340, 'block_comment'],
-	[341, 'primitive_type'],
-	[342, 'macro_rules'],
-	[343, 'enum_variant_list_elements'],
-	[344, 'field_declaration_list_elements'],
-	[345, 'ordered_field_declaration_list_elements'],
-	[346, 'where_predicates'],
-	[347, 'type_parameters_elements'],
-	[348, 'use_clauses'],
-	[349, 'parameters_elements'],
-	[350, 'lifetimes'],
-	[351, 'types'],
-	[352, 'use_bounds_elements'],
-	[353, 'type_arguments_elements'],
-	[354, 'arguments_elements'],
-	[355, 'field_initializer_list_elements'],
-	[356, 'tuple_pattern_elements'],
-	[357, 'patterns'],
-	[358, 'struct_pattern_elements'],
-	[359, 'use_wildcard_group'],
-	[360, '_pattern_no_top_alt'],
-	[361, 'token_tree_punctuation'],
-	[362, '_token_keywords'],
-	[363, '_range_expression_unbounded'],
-	[364, 'attributed_element'],
-	[365, 'array_expression_list_elements'],
-	[366, 'tuple_expression_elements'],
-	[367, '_impl_item_unsafe_marker'],
-	[368, 'char_literal_escaped'],
-	[369, 'attribute_input'],
-	[370, 'closure_expression_block'],
-	[371, 'closure_expression_expr'],
-	[372, 'reference_expression_raw_const'],
-	[373, 'reference_expression_raw_mut'],
-	[374, 'reference_expression_mut'],
-	[375, 'reference_expression_bare'],
-	[376, 'impl_item_positive_clause'],
-	[377, 'impl_item_negative_clause'],
-	[378, 'impl_item_body'],
-	[379, 'impl_item_semi'],
-	[380, 'visibility_modifier_pub_scope_in_path'],
-	[381, 'visibility_modifier_pub_scope'],
-	[382, 'visibility_modifier_pub'],
-	[383, 'function_type_trait_form'],
-	[384, 'function_type_fn_form'],
-	[385, 'mod_item_external'],
-	[386, 'mod_item_inline'],
-	[387, 'or_pattern_binary'],
-	[388, 'or_pattern_prefix'],
-	[389, 'pointer_type_const'],
-	[390, 'pointer_type_mut'],
-	[391, 'range_expression_bounded'],
-	[392, 'range_expression_lower_bounded'],
-	[393, 'range_expression_upper_bounded'],
-	[394, 'range_expression_unbounded'],
-	[395, 'expression_statement_with_semi'],
-	[396, 'foreign_mod_item_semi'],
-	[397, 'foreign_mod_item_body'],
-	[398, 'match_arm_with_comma'],
-	[399, 'match_arm_block_ending'],
-	[400, 'line_comment_extra_slashes'],
-	[401, 'line_comment_doc_outer'],
-	[402, 'line_comment_doc_inner'],
-	[403, 'block_comment_doc_outer'],
-	[404, 'block_comment_doc_inner'],
-	[405, 'block_comment_regular'],
-	[406, 'token_tree_pattern_paren'],
-	[407, 'token_tree_pattern_bracket'],
-	[408, 'token_tree_pattern_brace'],
-	[409, 'token_tree_paren'],
-	[410, 'token_tree_bracket'],
-	[411, 'token_tree_brace'],
-	[412, 'delim_token_tree_paren'],
-	[413, 'delim_token_tree_bracket'],
-	[414, 'delim_token_tree_brace'],
-	[415, 'field_pattern_shorthand'],
-	[416, 'field_pattern_named'],
-	[417, 'macro_definition_paren'],
-	[418, 'macro_definition_bracket'],
-	[419, 'macro_definition_brace'],
-	[420, 'range_pattern_upper_bounded'],
-	[421, 'range_pattern_bounded'],
-	[422, 'range_pattern_lower_bounded'],
-	[423, 'struct_item_brace'],
-	[424, 'struct_item_tuple'],
-	[425, 'struct_item_unit'],
-	[426, 'attributed_field_declaration'],
-	[427, 'attributed_enum_variant'],
-	[428, 'attributed_parameter'],
-	[429, 'attributed_type_parameter'],
-	[430, 'argument'],
-	[431, 'attributed_ordered_field'],
-	[432, 'type_argument'],
-	[433, 'match_block_arms'],
-	[435, 'wildcard_pattern'],
-	[436, 'array_expression_semi'],
-	[437, 'array_expression_list'],
-	[438, 'trait_interface_declaration_body'],
-	[439, 'extension_declaration_body'],
-	[440, 'receiver_parameter_declaration'],
-	[441, 'attributed_parameter_receiver'],
-	[442, 'parameters_elements_receiver'],
-	[443, 'parameters_elements_receiver_group'],
-	[444, 'source_file_repeat1'],
-	[445, 'token_repetition_pattern_repeat1'],
-	[446, 'token_repetition_repeat1'],
-	[447, 'declaration_list_repeat1'],
-	[448, 'function_modifiers_repeat1'],
-	[449, 'trait_bounds_repeat1'],
-	[450, 'shorthand_field_initializer_repeat1'],
-	[451, 'last_match_arm_repeat1'],
-	[452, 'string_literal_repeat1'],
-	[453, 'macro_rules_repeat1'],
-	[454, 'enum_variant_list_elements_repeat1'],
-	[455, 'field_declaration_list_elements_repeat1'],
-	[456, 'ordered_field_declaration_list_elements_repeat1'],
-	[457, 'where_predicates_repeat1'],
-	[458, 'type_parameters_elements_repeat1'],
-	[459, 'use_clauses_repeat1'],
-	[460, 'parameters_elements_repeat1'],
-	[461, 'lifetimes_repeat1'],
-	[462, 'types_repeat1'],
-	[463, 'use_bounds_elements_repeat1'],
-	[464, 'type_arguments_elements_repeat1'],
-	[465, 'arguments_elements_repeat1'],
-	[466, 'field_initializer_list_elements_repeat1'],
-	[467, '_closure_parameters_optional1_repeat1'],
-	[468, 'tuple_pattern_elements_repeat1'],
-	[469, 'patterns_repeat1'],
-	[470, 'struct_pattern_elements_repeat1'],
-	[471, '_array_expression_list_elements_repeat1'],
-	[472, '_tuple_expression_elements_repeat1'],
-	[473, 'delim_token_tree_paren_repeat1'],
-	[474, '_match_block_arms_repeat1'],
-	[477, 'closure_parameter'],
-	[478, 'crate_visibility_modifier'],
-	[480, 'method_declaration'],
-	[481, 'self_module'],
-	[482, 'signature_method_declaration'],
+	[210, 'where_clause'],
+	[211, 'where_predicate'],
+	[212, 'impl_item'],
+	[213, 'trait_item'],
+	[214, 'associated_type'],
+	[215, 'trait_bounds'],
+	[216, 'higher_ranked_trait_bound'],
+	[217, 'removed_trait_bound'],
+	[218, 'type_parameters'],
+	[219, 'const_parameter'],
+	[220, 'type_parameter'],
+	[221, 'lifetime_parameter'],
+	[222, 'let_declaration'],
+	[223, 'use_declaration'],
+	[224, '_use_clause'],
+	[225, 'scoped_use_list'],
+	[226, 'use_list'],
+	[227, 'use_as_clause'],
+	[228, 'use_wildcard'],
+	[229, 'parameters'],
+	[230, 'self_parameter'],
+	[231, 'variadic_parameter'],
+	[232, 'parameter'],
+	[233, 'extern_modifier'],
+	[234, 'visibility_modifier'],
+	[235, '_type'],
+	[236, 'bracketed_type'],
+	[237, 'qualified_type'],
+	[238, 'lifetime'],
+	[239, 'array_type'],
+	[240, 'for_lifetimes'],
+	[241, 'function_type'],
+	[242, 'tuple_type'],
+	[243, 'unit_type'],
+	[244, 'generic_function'],
+	[245, 'generic_type'],
+	[246, 'generic_type_with_turbofish'],
+	[247, 'bounded_type'],
+	[248, 'use_bounds'],
+	[249, 'type_arguments'],
+	[250, 'type_binding'],
+	[251, 'reference_type'],
+	[252, 'pointer_type'],
+	[253, 'never_type'],
+	[254, 'abstract_type'],
+	[255, 'dynamic_type'],
+	[256, '_expression_except_range'],
+	[257, '_expression'],
+	[258, 'macro_invocation'],
+	[259, 'delim_token_tree'],
+	[260, '_delim_tokens'],
+	[261, '_non_delim_token'],
+	[262, 'qualified_identifier'],
+	[263, 'scoped_type_identifier_in_expression_position'],
+	[264, 'scoped_type_identifier'],
+	[265, 'range_expression'],
+	[266, 'unary_expression'],
+	[267, 'try_expression'],
+	[268, 'reference_expression'],
+	[269, 'binary_expression'],
+	[270, 'assignment_expression'],
+	[271, 'compound_assignment_expr'],
+	[272, 'type_cast_expression'],
+	[273, 'return_expression'],
+	[274, 'yield_expression'],
+	[275, 'call_expression'],
+	[276, 'arguments'],
+	[277, 'array_expression'],
+	[278, 'parenthesized_expression'],
+	[279, 'tuple_expression'],
+	[280, 'unit_expression'],
+	[281, 'struct_expression'],
+	[282, 'field_initializer_list'],
+	[283, 'shorthand_field_initializer'],
+	[284, 'field_initializer'],
+	[285, 'base_field_initializer'],
+	[286, 'if_expression'],
+	[287, 'let_condition'],
+	[288, '_let_chain'],
+	[477, '_let_chain'],
+	[289, '_condition'],
+	[290, 'else_clause'],
+	[291, 'match_expression'],
+	[292, 'match_block'],
+	[293, 'match_arm'],
+	[294, 'last_match_arm'],
+	[295, 'match_pattern'],
+	[296, 'while_expression'],
+	[297, 'loop_expression'],
+	[298, 'for_expression'],
+	[299, 'const_block'],
+	[300, 'closure_expression'],
+	[301, 'closure_parameters'],
+	[302, 'label'],
+	[303, 'break_expression'],
+	[304, 'continue_expression'],
+	[305, 'index_expression'],
+	[306, 'await_expression'],
+	[307, 'field_expression'],
+	[308, 'unsafe_block'],
+	[309, 'async_block'],
+	[310, 'gen_block'],
+	[311, 'try_block'],
+	[312, 'block'],
+	[313, '_pattern'],
+	[314, 'generic_pattern'],
+	[315, 'tuple_pattern'],
+	[316, 'slice_pattern'],
+	[317, 'tuple_struct_pattern'],
+	[318, 'struct_pattern'],
+	[319, 'field_pattern'],
+	[320, 'remaining_field_pattern'],
+	[321, 'mut_pattern'],
+	[322, 'range_pattern'],
+	[323, 'ref_pattern'],
+	[324, 'captured_pattern'],
+	[325, 'reference_pattern'],
+	[326, 'or_pattern'],
+	[327, '_literal'],
+	[328, '_literal_pattern'],
+	[329, 'negative_literal'],
+	[330, 'integer_literal'],
+	[331, 'string_literal'],
+	[332, 'raw_string_literal'],
+	[333, 'char_literal'],
+	[334, 'escape_sequence'],
+	[335, 'boolean_literal'],
+	[336, 'line_comment'],
+	[337, 'inner_line_doc_comment_marker'],
+	[338, 'outer_line_doc_comment_marker'],
+	[339, 'block_comment'],
+	[340, 'primitive_type'],
+	[341, 'macro_rules'],
+	[342, 'enum_variant_list_elements'],
+	[343, 'field_declaration_list_elements'],
+	[344, 'ordered_field_declaration_list_elements'],
+	[345, 'where_predicates'],
+	[346, 'type_parameters_elements'],
+	[347, 'use_clauses'],
+	[348, 'parameters_elements'],
+	[349, 'lifetimes'],
+	[350, 'types'],
+	[351, 'use_bounds_elements'],
+	[352, 'type_arguments_elements'],
+	[353, 'arguments_elements'],
+	[354, 'field_initializer_list_elements'],
+	[355, 'tuple_pattern_elements'],
+	[356, 'patterns'],
+	[357, 'struct_pattern_elements'],
+	[358, 'use_wildcard_group'],
+	[359, '_pattern_no_top_alt'],
+	[360, 'token_tree_punctuation'],
+	[361, '_token_keywords'],
+	[362, '_range_expression_unbounded'],
+	[363, 'attributed_element'],
+	[364, 'array_expression_list_elements'],
+	[365, 'tuple_expression_elements'],
+	[366, '_impl_item_unsafe_marker'],
+	[367, 'char_literal_escaped'],
+	[368, 'attribute_input'],
+	[369, 'closure_expression_block'],
+	[370, 'closure_expression_expr'],
+	[371, 'reference_expression_raw_const'],
+	[372, 'reference_expression_raw_mut'],
+	[373, 'reference_expression_mut'],
+	[374, 'reference_expression_bare'],
+	[375, 'impl_item_positive_clause'],
+	[376, 'impl_item_negative_clause'],
+	[377, 'impl_item_body'],
+	[378, 'impl_item_semi'],
+	[379, 'visibility_modifier_pub_scope_in_path'],
+	[380, 'visibility_modifier_pub_scope'],
+	[381, 'visibility_modifier_pub'],
+	[382, 'function_type_trait_form'],
+	[383, 'function_type_fn_form'],
+	[384, 'mod_item_external'],
+	[385, 'mod_item_inline'],
+	[386, 'or_pattern_binary'],
+	[387, 'or_pattern_prefix'],
+	[388, 'pointer_type_const'],
+	[389, 'pointer_type_mut'],
+	[390, 'range_expression_bounded'],
+	[391, 'range_expression_lower_bounded'],
+	[392, 'range_expression_upper_bounded'],
+	[393, 'range_expression_unbounded'],
+	[394, 'expression_statement_with_semi'],
+	[395, 'foreign_mod_item_semi'],
+	[396, 'foreign_mod_item_body'],
+	[397, 'match_arm_with_comma'],
+	[398, 'match_arm_block_ending'],
+	[399, 'line_comment_extra_slashes'],
+	[400, 'line_comment_doc_outer'],
+	[401, 'line_comment_doc_inner'],
+	[402, 'block_comment_doc_outer'],
+	[403, 'block_comment_doc_inner'],
+	[404, 'block_comment_regular'],
+	[405, 'token_tree_pattern_paren'],
+	[406, 'token_tree_pattern_bracket'],
+	[407, 'token_tree_pattern_brace'],
+	[408, 'token_tree_paren'],
+	[409, 'token_tree_bracket'],
+	[410, 'token_tree_brace'],
+	[411, 'delim_token_tree_paren'],
+	[412, 'delim_token_tree_bracket'],
+	[413, 'delim_token_tree_brace'],
+	[414, 'field_pattern_shorthand'],
+	[415, 'field_pattern_named'],
+	[416, 'macro_definition_paren'],
+	[417, 'macro_definition_bracket'],
+	[418, 'macro_definition_brace'],
+	[419, 'range_pattern_upper_bounded'],
+	[420, 'range_pattern_bounded'],
+	[421, 'range_pattern_lower_bounded'],
+	[422, 'struct_item_brace'],
+	[423, 'struct_item_tuple'],
+	[424, 'struct_item_unit'],
+	[425, 'attributed_field_declaration'],
+	[426, 'attributed_enum_variant'],
+	[427, 'attributed_parameter'],
+	[428, 'attributed_type_parameter'],
+	[429, 'argument'],
+	[430, 'attributed_ordered_field'],
+	[431, 'type_argument'],
+	[432, 'match_block_arms'],
+	[434, 'wildcard_pattern'],
+	[435, 'array_expression_semi'],
+	[436, 'array_expression_list'],
+	[437, 'trait_interface_declaration_body'],
+	[438, 'extension_declaration_body'],
+	[439, 'receiver_parameter_declaration'],
+	[440, 'attributed_parameter_receiver'],
+	[441, 'parameters_elements_receiver'],
+	[442, 'parameters_elements_receiver_group'],
+	[443, 'source_file_repeat1'],
+	[444, 'token_repetition_pattern_repeat1'],
+	[445, 'token_repetition_repeat1'],
+	[446, 'declaration_list_repeat1'],
+	[447, 'trait_bounds_repeat1'],
+	[448, 'shorthand_field_initializer_repeat1'],
+	[449, 'last_match_arm_repeat1'],
+	[450, 'string_literal_repeat1'],
+	[451, 'macro_rules_repeat1'],
+	[452, 'enum_variant_list_elements_repeat1'],
+	[453, 'field_declaration_list_elements_repeat1'],
+	[454, 'ordered_field_declaration_list_elements_repeat1'],
+	[455, 'where_predicates_repeat1'],
+	[456, 'type_parameters_elements_repeat1'],
+	[457, 'use_clauses_repeat1'],
+	[458, 'parameters_elements_repeat1'],
+	[459, 'lifetimes_repeat1'],
+	[460, 'types_repeat1'],
+	[461, 'use_bounds_elements_repeat1'],
+	[462, 'type_arguments_elements_repeat1'],
+	[463, 'arguments_elements_repeat1'],
+	[464, 'field_initializer_list_elements_repeat1'],
+	[465, '_closure_parameters_optional1_repeat1'],
+	[466, 'tuple_pattern_elements_repeat1'],
+	[467, 'patterns_repeat1'],
+	[468, 'struct_pattern_elements_repeat1'],
+	[469, '_array_expression_list_elements_repeat1'],
+	[470, '_tuple_expression_elements_repeat1'],
+	[471, 'delim_token_tree_paren_repeat1'],
+	[472, '_match_block_arms_repeat1'],
+	[475, 'closure_parameter'],
+	[476, 'crate_visibility_modifier'],
+	[478, 'method_declaration'],
+	[479, 'self_module'],
+	[480, 'signature_method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -1016,276 +1014,274 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[207, 'type_item'],
 	[208, 'function_item'],
 	[209, 'function_signature_item'],
-	[210, 'function_modifiers'],
-	[211, 'where_clause'],
-	[212, 'where_predicate'],
-	[213, 'impl_item'],
-	[214, 'trait_item'],
-	[215, 'associated_type'],
-	[216, 'trait_bounds'],
-	[217, 'higher_ranked_trait_bound'],
-	[218, 'removed_trait_bound'],
-	[219, 'type_parameters'],
-	[220, 'const_parameter'],
-	[221, 'type_parameter'],
-	[222, 'lifetime_parameter'],
-	[223, 'let_declaration'],
-	[224, 'use_declaration'],
-	[225, '_use_clause'],
-	[226, 'scoped_use_list'],
-	[227, 'use_list'],
-	[228, 'use_as_clause'],
-	[229, 'use_wildcard'],
-	[230, 'parameters'],
-	[231, 'self_parameter'],
-	[232, 'variadic_parameter'],
-	[233, 'parameter'],
-	[234, 'extern_modifier'],
-	[235, 'visibility_modifier'],
-	[236, '_type'],
-	[237, 'bracketed_type'],
-	[238, 'qualified_type'],
-	[239, 'lifetime'],
-	[240, 'array_type'],
-	[241, 'for_lifetimes'],
-	[242, 'function_type'],
-	[243, 'tuple_type'],
-	[244, 'unit_type'],
-	[245, 'generic_function'],
-	[246, 'generic_type'],
-	[247, 'generic_type_with_turbofish'],
-	[248, 'bounded_type'],
-	[249, 'use_bounds'],
-	[250, 'type_arguments'],
-	[251, 'type_binding'],
-	[252, 'reference_type'],
-	[253, 'pointer_type'],
-	[254, 'never_type'],
-	[255, 'abstract_type'],
-	[256, 'dynamic_type'],
-	[257, '_expression_except_range'],
-	[258, '_expression'],
-	[259, 'macro_invocation'],
-	[260, 'delim_token_tree'],
-	[261, '_delim_tokens'],
-	[262, '_non_delim_token'],
+	[210, 'where_clause'],
+	[211, 'where_predicate'],
+	[212, 'impl_item'],
+	[213, 'trait_item'],
+	[214, 'associated_type'],
+	[215, 'trait_bounds'],
+	[216, 'higher_ranked_trait_bound'],
+	[217, 'removed_trait_bound'],
+	[218, 'type_parameters'],
+	[219, 'const_parameter'],
+	[220, 'type_parameter'],
+	[221, 'lifetime_parameter'],
+	[222, 'let_declaration'],
+	[223, 'use_declaration'],
+	[224, '_use_clause'],
+	[225, 'scoped_use_list'],
+	[226, 'use_list'],
+	[227, 'use_as_clause'],
+	[228, 'use_wildcard'],
+	[229, 'parameters'],
+	[230, 'self_parameter'],
+	[231, 'variadic_parameter'],
+	[232, 'parameter'],
+	[233, 'extern_modifier'],
+	[234, 'visibility_modifier'],
+	[235, '_type'],
+	[236, 'bracketed_type'],
+	[237, 'qualified_type'],
+	[238, 'lifetime'],
+	[239, 'array_type'],
+	[240, 'for_lifetimes'],
+	[241, 'function_type'],
+	[242, 'tuple_type'],
+	[243, 'unit_type'],
+	[244, 'generic_function'],
+	[245, 'generic_type'],
+	[246, 'generic_type_with_turbofish'],
+	[247, 'bounded_type'],
+	[248, 'use_bounds'],
+	[249, 'type_arguments'],
+	[250, 'type_binding'],
+	[251, 'reference_type'],
+	[252, 'pointer_type'],
+	[253, 'never_type'],
+	[254, 'abstract_type'],
+	[255, 'dynamic_type'],
+	[256, '_expression_except_range'],
+	[257, '_expression'],
+	[258, 'macro_invocation'],
+	[259, 'delim_token_tree'],
+	[260, '_delim_tokens'],
+	[261, '_non_delim_token'],
+	[262, 'qualified_identifier'],
 	[263, 'qualified_identifier'],
 	[264, 'qualified_identifier'],
-	[265, 'qualified_identifier'],
-	[266, 'range_expression'],
-	[267, 'unary_expression'],
-	[268, 'try_expression'],
-	[269, 'reference_expression'],
-	[270, 'binary_expression'],
-	[271, 'assignment_expression'],
-	[272, 'compound_assignment_expr'],
-	[273, 'type_cast_expression'],
-	[274, 'return_expression'],
-	[275, 'yield_expression'],
-	[276, 'call_expression'],
-	[277, 'arguments'],
-	[278, 'array_expression'],
-	[279, 'parenthesized_expression'],
-	[280, 'tuple_expression'],
-	[281, 'unit_expression'],
-	[282, 'struct_expression'],
-	[283, 'field_initializer_list'],
-	[284, 'shorthand_field_initializer'],
-	[285, 'field_initializer'],
-	[286, 'base_field_initializer'],
-	[287, 'if_expression'],
-	[288, 'let_condition'],
-	[289, '_let_chain'],
-	[479, 'let_chain'],
-	[290, '_condition'],
-	[291, 'else_clause'],
-	[292, 'match_expression'],
-	[293, 'match_block'],
-	[294, 'match_arm'],
-	[295, 'last_match_arm'],
-	[296, 'match_pattern'],
-	[297, 'while_expression'],
-	[298, 'loop_expression'],
-	[299, 'for_expression'],
-	[300, 'const_block'],
-	[301, 'closure_expression'],
-	[302, 'closure_parameters'],
-	[303, 'label'],
-	[304, 'break_expression'],
-	[305, 'continue_expression'],
-	[306, 'index_expression'],
-	[307, 'await_expression'],
-	[308, 'field_expression'],
-	[309, 'unsafe_block'],
-	[310, 'async_block'],
-	[311, 'gen_block'],
-	[312, 'try_block'],
-	[313, 'block'],
-	[314, '_pattern'],
-	[315, 'generic_pattern'],
-	[316, 'tuple_pattern'],
-	[317, 'slice_pattern'],
-	[318, 'tuple_struct_pattern'],
-	[319, 'struct_pattern'],
-	[320, 'field_pattern'],
-	[321, 'remaining_field_pattern'],
-	[322, 'mut_pattern'],
-	[323, 'range_pattern'],
-	[324, 'ref_pattern'],
-	[325, 'captured_pattern'],
-	[326, 'reference_pattern'],
-	[327, 'or_pattern'],
-	[328, '_literal'],
-	[329, '_literal_pattern'],
-	[330, 'negative_literal'],
-	[331, 'integer_literal'],
-	[332, 'string_literal'],
-	[333, 'raw_string_literal'],
-	[334, 'char_literal'],
-	[335, 'escape_sequence'],
-	[336, 'boolean_literal'],
-	[337, 'line_comment'],
-	[338, 'inner_line_doc_comment_marker'],
-	[339, 'outer_line_doc_comment_marker'],
-	[340, 'block_comment'],
-	[341, 'primitive_type'],
-	[342, 'macro_rules'],
-	[343, 'enum_variant_list_elements'],
-	[344, 'field_declaration_list_elements'],
-	[345, 'ordered_field_declaration_list_elements'],
-	[346, 'where_predicates'],
-	[347, 'type_parameters_elements'],
-	[348, 'use_clauses'],
-	[349, 'parameters_elements'],
-	[350, 'lifetimes'],
-	[351, 'types'],
-	[352, 'use_bounds_elements'],
-	[353, 'type_arguments_elements'],
-	[354, 'arguments_elements'],
-	[355, 'field_initializer_list_elements'],
-	[356, 'tuple_pattern_elements'],
-	[357, 'patterns'],
-	[358, 'struct_pattern_elements'],
-	[359, 'use_wildcard_group'],
-	[360, '_pattern_no_top_alt'],
-	[361, 'token_tree_punctuation'],
-	[362, '_token_keywords'],
-	[363, '_range_expression_unbounded'],
-	[364, 'attributed_element'],
-	[365, 'array_expression_list_elements'],
-	[366, 'tuple_expression_elements'],
-	[367, '_impl_item_unsafe_marker'],
-	[368, 'char_literal_escaped'],
-	[369, 'attribute_input'],
-	[370, 'closure_expression_block'],
-	[371, 'closure_expression_expr'],
-	[372, 'reference_expression_raw_const'],
-	[373, 'reference_expression_raw_mut'],
-	[374, 'reference_expression_mut'],
-	[375, 'reference_expression_bare'],
-	[376, 'impl_item_positive_clause'],
-	[377, 'impl_item_negative_clause'],
-	[378, 'impl_item_body'],
-	[379, 'impl_item_semi'],
-	[380, 'visibility_modifier_pub_scope_in_path'],
-	[381, 'visibility_modifier_pub_scope'],
-	[382, 'visibility_modifier_pub'],
-	[383, 'function_type_trait_form'],
-	[384, 'function_type_fn_form'],
-	[385, 'mod_item_external'],
-	[386, 'mod_item_inline'],
-	[387, 'or_pattern_binary'],
-	[388, 'or_pattern_prefix'],
-	[389, 'pointer_type_const'],
-	[390, 'pointer_type_mut'],
-	[391, 'range_expression_bounded'],
-	[392, 'range_expression_lower_bounded'],
-	[393, 'range_expression_upper_bounded'],
-	[394, 'range_expression_unbounded'],
-	[395, 'expression_statement_with_semi'],
-	[396, 'foreign_mod_item_semi'],
-	[397, 'foreign_mod_item_body'],
-	[398, 'match_arm_with_comma'],
-	[399, 'match_arm_block_ending'],
-	[400, 'line_comment_extra_slashes'],
-	[401, 'line_comment_doc_outer'],
-	[402, 'line_comment_doc_inner'],
-	[403, 'block_comment_doc_outer'],
-	[404, 'block_comment_doc_inner'],
-	[405, 'block_comment_regular'],
-	[406, 'token_tree_pattern_paren'],
-	[407, 'token_tree_pattern_bracket'],
-	[408, 'token_tree_pattern_brace'],
-	[409, 'token_tree_paren'],
-	[410, 'token_tree_bracket'],
-	[411, 'token_tree_brace'],
-	[412, 'delim_token_tree_paren'],
-	[413, 'delim_token_tree_bracket'],
-	[414, 'delim_token_tree_brace'],
-	[415, 'field_pattern_shorthand'],
-	[416, 'field_pattern_named'],
-	[417, 'macro_definition_paren'],
-	[418, 'macro_definition_bracket'],
-	[419, 'macro_definition_brace'],
-	[420, 'range_pattern_upper_bounded'],
-	[421, 'range_pattern_bounded'],
-	[422, 'range_pattern_lower_bounded'],
-	[423, 'struct_item_brace'],
-	[424, 'struct_item_tuple'],
-	[425, 'struct_item_unit'],
-	[426, 'attributed_field_declaration'],
-	[427, 'attributed_enum_variant'],
-	[428, 'attributed_parameter'],
-	[429, 'attributed_type_parameter'],
-	[430, 'argument'],
-	[431, 'attributed_ordered_field'],
-	[432, 'type_argument'],
-	[433, 'match_block_arms'],
-	[435, 'wildcard_pattern'],
-	[436, 'array_expression_semi'],
-	[437, 'array_expression_list'],
-	[438, 'trait_interface_declaration_body'],
-	[439, 'extension_declaration_body'],
-	[440, 'receiver_parameter_declaration'],
-	[441, 'attributed_parameter_receiver'],
-	[442, 'parameters_elements_receiver'],
-	[443, 'parameters_elements_receiver_group'],
-	[444, 'source_file_repeat1'],
-	[445, 'token_repetition_pattern_repeat1'],
-	[446, 'token_repetition_repeat1'],
-	[447, 'declaration_list_repeat1'],
-	[448, 'function_modifiers_repeat1'],
-	[449, 'trait_bounds_repeat1'],
-	[450, 'shorthand_field_initializer_repeat1'],
-	[451, 'last_match_arm_repeat1'],
-	[452, 'string_literal_repeat1'],
-	[453, 'macro_rules_repeat1'],
-	[454, 'enum_variant_list_elements_repeat1'],
-	[455, 'field_declaration_list_elements_repeat1'],
-	[456, 'ordered_field_declaration_list_elements_repeat1'],
-	[457, 'where_predicates_repeat1'],
-	[458, 'type_parameters_elements_repeat1'],
-	[459, 'use_clauses_repeat1'],
-	[460, 'parameters_elements_repeat1'],
-	[461, 'lifetimes_repeat1'],
-	[462, 'types_repeat1'],
-	[463, 'use_bounds_elements_repeat1'],
-	[464, 'type_arguments_elements_repeat1'],
-	[465, 'arguments_elements_repeat1'],
-	[466, 'field_initializer_list_elements_repeat1'],
-	[467, '_closure_parameters_optional1_repeat1'],
-	[468, 'tuple_pattern_elements_repeat1'],
-	[469, 'patterns_repeat1'],
-	[470, 'struct_pattern_elements_repeat1'],
-	[471, '_array_expression_list_elements_repeat1'],
-	[472, '_tuple_expression_elements_repeat1'],
-	[473, 'delim_token_tree_paren_repeat1'],
-	[474, '_match_block_arms_repeat1'],
-	[477, 'closure_parameter'],
-	[478, 'crate_visibility_modifier'],
-	[480, 'method_declaration'],
-	[481, 'self_module'],
-	[482, 'signature_method_declaration'],
+	[265, 'range_expression'],
+	[266, 'unary_expression'],
+	[267, 'try_expression'],
+	[268, 'reference_expression'],
+	[269, 'binary_expression'],
+	[270, 'assignment_expression'],
+	[271, 'compound_assignment_expr'],
+	[272, 'type_cast_expression'],
+	[273, 'return_expression'],
+	[274, 'yield_expression'],
+	[275, 'call_expression'],
+	[276, 'arguments'],
+	[277, 'array_expression'],
+	[278, 'parenthesized_expression'],
+	[279, 'tuple_expression'],
+	[280, 'unit_expression'],
+	[281, 'struct_expression'],
+	[282, 'field_initializer_list'],
+	[283, 'shorthand_field_initializer'],
+	[284, 'field_initializer'],
+	[285, 'base_field_initializer'],
+	[286, 'if_expression'],
+	[287, 'let_condition'],
+	[288, '_let_chain'],
+	[477, 'let_chain'],
+	[289, '_condition'],
+	[290, 'else_clause'],
+	[291, 'match_expression'],
+	[292, 'match_block'],
+	[293, 'match_arm'],
+	[294, 'last_match_arm'],
+	[295, 'match_pattern'],
+	[296, 'while_expression'],
+	[297, 'loop_expression'],
+	[298, 'for_expression'],
+	[299, 'const_block'],
+	[300, 'closure_expression'],
+	[301, 'closure_parameters'],
+	[302, 'label'],
+	[303, 'break_expression'],
+	[304, 'continue_expression'],
+	[305, 'index_expression'],
+	[306, 'await_expression'],
+	[307, 'field_expression'],
+	[308, 'unsafe_block'],
+	[309, 'async_block'],
+	[310, 'gen_block'],
+	[311, 'try_block'],
+	[312, 'block'],
+	[313, '_pattern'],
+	[314, 'generic_pattern'],
+	[315, 'tuple_pattern'],
+	[316, 'slice_pattern'],
+	[317, 'tuple_struct_pattern'],
+	[318, 'struct_pattern'],
+	[319, 'field_pattern'],
+	[320, 'remaining_field_pattern'],
+	[321, 'mut_pattern'],
+	[322, 'range_pattern'],
+	[323, 'ref_pattern'],
+	[324, 'captured_pattern'],
+	[325, 'reference_pattern'],
+	[326, 'or_pattern'],
+	[327, '_literal'],
+	[328, '_literal_pattern'],
+	[329, 'negative_literal'],
+	[330, 'integer_literal'],
+	[331, 'string_literal'],
+	[332, 'raw_string_literal'],
+	[333, 'char_literal'],
+	[334, 'escape_sequence'],
+	[335, 'boolean_literal'],
+	[336, 'line_comment'],
+	[337, 'inner_line_doc_comment_marker'],
+	[338, 'outer_line_doc_comment_marker'],
+	[339, 'block_comment'],
+	[340, 'primitive_type'],
+	[341, 'macro_rules'],
+	[342, 'enum_variant_list_elements'],
+	[343, 'field_declaration_list_elements'],
+	[344, 'ordered_field_declaration_list_elements'],
+	[345, 'where_predicates'],
+	[346, 'type_parameters_elements'],
+	[347, 'use_clauses'],
+	[348, 'parameters_elements'],
+	[349, 'lifetimes'],
+	[350, 'types'],
+	[351, 'use_bounds_elements'],
+	[352, 'type_arguments_elements'],
+	[353, 'arguments_elements'],
+	[354, 'field_initializer_list_elements'],
+	[355, 'tuple_pattern_elements'],
+	[356, 'patterns'],
+	[357, 'struct_pattern_elements'],
+	[358, 'use_wildcard_group'],
+	[359, '_pattern_no_top_alt'],
+	[360, 'token_tree_punctuation'],
+	[361, '_token_keywords'],
+	[362, '_range_expression_unbounded'],
+	[363, 'attributed_element'],
+	[364, 'array_expression_list_elements'],
+	[365, 'tuple_expression_elements'],
+	[366, '_impl_item_unsafe_marker'],
+	[367, 'char_literal_escaped'],
+	[368, 'attribute_input'],
+	[369, 'closure_expression_block'],
+	[370, 'closure_expression_expr'],
+	[371, 'reference_expression_raw_const'],
+	[372, 'reference_expression_raw_mut'],
+	[373, 'reference_expression_mut'],
+	[374, 'reference_expression_bare'],
+	[375, 'impl_item_positive_clause'],
+	[376, 'impl_item_negative_clause'],
+	[377, 'impl_item_body'],
+	[378, 'impl_item_semi'],
+	[379, 'visibility_modifier_pub_scope_in_path'],
+	[380, 'visibility_modifier_pub_scope'],
+	[381, 'visibility_modifier_pub'],
+	[382, 'function_type_trait_form'],
+	[383, 'function_type_fn_form'],
+	[384, 'mod_item_external'],
+	[385, 'mod_item_inline'],
+	[386, 'or_pattern_binary'],
+	[387, 'or_pattern_prefix'],
+	[388, 'pointer_type_const'],
+	[389, 'pointer_type_mut'],
+	[390, 'range_expression_bounded'],
+	[391, 'range_expression_lower_bounded'],
+	[392, 'range_expression_upper_bounded'],
+	[393, 'range_expression_unbounded'],
+	[394, 'expression_statement_with_semi'],
+	[395, 'foreign_mod_item_semi'],
+	[396, 'foreign_mod_item_body'],
+	[397, 'match_arm_with_comma'],
+	[398, 'match_arm_block_ending'],
+	[399, 'line_comment_extra_slashes'],
+	[400, 'line_comment_doc_outer'],
+	[401, 'line_comment_doc_inner'],
+	[402, 'block_comment_doc_outer'],
+	[403, 'block_comment_doc_inner'],
+	[404, 'block_comment_regular'],
+	[405, 'token_tree_pattern_paren'],
+	[406, 'token_tree_pattern_bracket'],
+	[407, 'token_tree_pattern_brace'],
+	[408, 'token_tree_paren'],
+	[409, 'token_tree_bracket'],
+	[410, 'token_tree_brace'],
+	[411, 'delim_token_tree_paren'],
+	[412, 'delim_token_tree_bracket'],
+	[413, 'delim_token_tree_brace'],
+	[414, 'field_pattern_shorthand'],
+	[415, 'field_pattern_named'],
+	[416, 'macro_definition_paren'],
+	[417, 'macro_definition_bracket'],
+	[418, 'macro_definition_brace'],
+	[419, 'range_pattern_upper_bounded'],
+	[420, 'range_pattern_bounded'],
+	[421, 'range_pattern_lower_bounded'],
+	[422, 'struct_item_brace'],
+	[423, 'struct_item_tuple'],
+	[424, 'struct_item_unit'],
+	[425, 'attributed_field_declaration'],
+	[426, 'attributed_enum_variant'],
+	[427, 'attributed_parameter'],
+	[428, 'attributed_type_parameter'],
+	[429, 'argument'],
+	[430, 'attributed_ordered_field'],
+	[431, 'type_argument'],
+	[432, 'match_block_arms'],
+	[434, 'wildcard_pattern'],
+	[435, 'array_expression_semi'],
+	[436, 'array_expression_list'],
+	[437, 'trait_interface_declaration_body'],
+	[438, 'extension_declaration_body'],
+	[439, 'receiver_parameter_declaration'],
+	[440, 'attributed_parameter_receiver'],
+	[441, 'parameters_elements_receiver'],
+	[442, 'parameters_elements_receiver_group'],
+	[443, 'source_file_repeat1'],
+	[444, 'token_repetition_pattern_repeat1'],
+	[445, 'token_repetition_repeat1'],
+	[446, 'declaration_list_repeat1'],
+	[447, 'trait_bounds_repeat1'],
+	[448, 'shorthand_field_initializer_repeat1'],
+	[449, 'last_match_arm_repeat1'],
+	[450, 'string_literal_repeat1'],
+	[451, 'macro_rules_repeat1'],
+	[452, 'enum_variant_list_elements_repeat1'],
+	[453, 'field_declaration_list_elements_repeat1'],
+	[454, 'ordered_field_declaration_list_elements_repeat1'],
+	[455, 'where_predicates_repeat1'],
+	[456, 'type_parameters_elements_repeat1'],
+	[457, 'use_clauses_repeat1'],
+	[458, 'parameters_elements_repeat1'],
+	[459, 'lifetimes_repeat1'],
+	[460, 'types_repeat1'],
+	[461, 'use_bounds_elements_repeat1'],
+	[462, 'type_arguments_elements_repeat1'],
+	[463, 'arguments_elements_repeat1'],
+	[464, 'field_initializer_list_elements_repeat1'],
+	[465, '_closure_parameters_optional1_repeat1'],
+	[466, 'tuple_pattern_elements_repeat1'],
+	[467, 'patterns_repeat1'],
+	[468, 'struct_pattern_elements_repeat1'],
+	[469, '_array_expression_list_elements_repeat1'],
+	[470, '_tuple_expression_elements_repeat1'],
+	[471, 'delim_token_tree_paren_repeat1'],
+	[472, '_match_block_arms_repeat1'],
+	[475, 'closure_parameter'],
+	[476, 'crate_visibility_modifier'],
+	[478, 'method_declaration'],
+	[479, 'self_module'],
+	[480, 'signature_method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -1712,8 +1708,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.FunctionItem;
 		case 'function_signature_item':
 			return TSKindId.FunctionSignatureItem;
-		case 'function_modifiers':
-			return TSKindId.FunctionModifiers;
 		case 'where_clause':
 			return TSKindId.WhereClause;
 		case 'where_predicate':
@@ -2186,8 +2180,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TokenRepetitionRepeat1;
 		case 'declaration_list_repeat1':
 			return TSKindId.DeclarationListRepeat1;
-		case 'function_modifiers_repeat1':
-			return TSKindId.FunctionModifiersRepeat1;
 		case 'trait_bounds_repeat1':
 			return TSKindId.TraitBoundsRepeat1;
 		case 'shorthand_field_initializer_repeat1':
@@ -4315,7 +4307,11 @@ export interface TypeItem {
 export interface FunctionItem {
 	readonly $type: TSKindId.FunctionItem;
 	readonly _visibility_modifier?: VisibilityModifier;
-	readonly _function_modifiers?: FunctionModifiers;
+	readonly _defaultness: boolean;
+	readonly _const: boolean;
+	readonly _async: boolean;
+	readonly _unsafe: boolean;
+	readonly _extern?: ExternModifier;
 	readonly _name: Identifier | Metavariable;
 	readonly _type_parameters?: TypeParameters;
 	readonly _parameters: Parameters;
@@ -4324,7 +4320,11 @@ export interface FunctionItem {
 	readonly _body: Block;
 	readonly __slotNames__?: {
 		readonly _visibility_modifier: 'visibilityModifier';
-		readonly _function_modifiers: 'functionModifiers';
+		readonly _defaultness: 'defaultness';
+		readonly _const: 'const';
+		readonly _async: 'async';
+		readonly _unsafe: 'unsafe';
+		readonly _extern: 'extern';
 		readonly _name: 'name';
 		readonly _type_parameters: 'typeParameters';
 		readonly _parameters: 'parameters';
@@ -4334,6 +4334,10 @@ export interface FunctionItem {
 	};
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
+		readonly defaultness?: BaseBooleanKeyword<'default'>;
+		readonly const?: BaseBooleanKeyword<'const'>;
+		readonly async?: BaseBooleanKeyword<'async'>;
+		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
 		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
 		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
@@ -4384,14 +4388,18 @@ export interface FunctionItem {
 	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
-		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
+		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.FunctionItem.Config>['visibilityModifier'], true>;
-		readonly functionModifiers: SlotHint<T.FunctionModifiers, true>;
+		readonly defaultness: SlotHint<NonNullable<T.FunctionItem.Config>['defaultness'], true>;
+		readonly const: SlotHint<NonNullable<T.FunctionItem.Config>['const'], true>;
+		readonly async: SlotHint<NonNullable<T.FunctionItem.Config>['async'], true>;
+		readonly unsafe: SlotHint<NonNullable<T.FunctionItem.Config>['unsafe'], true>;
+		readonly extern: SlotHint<T.ExternModifier, true>;
 		readonly name: SlotHint<T.Identifier | T.Metavariable>;
 		readonly typeParameters: SlotHint<NonNullable<T.FunctionItem.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionItem.Config>['parameters']>;
@@ -4413,7 +4421,11 @@ export interface FunctionItem {
 		};
 	};
 	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
-	readonly functionModifiers: () => FunctionModifiers | undefined;
+	readonly defaultness: () => boolean;
+	readonly const: () => boolean;
+	readonly async: () => boolean;
+	readonly unsafe: () => boolean;
+	readonly extern: () => ExternModifier | undefined;
 	readonly name: () => Identifier | Metavariable;
 	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
@@ -4425,7 +4437,11 @@ export interface FunctionItem {
 export interface FunctionSignatureItem {
 	readonly $type: TSKindId.FunctionSignatureItem;
 	readonly _visibility_modifier?: VisibilityModifier;
-	readonly _function_modifiers?: FunctionModifiers;
+	readonly _defaultness: boolean;
+	readonly _const: boolean;
+	readonly _async: boolean;
+	readonly _unsafe: boolean;
+	readonly _extern?: ExternModifier;
 	readonly _name: Identifier | Metavariable;
 	readonly _type_parameters?: TypeParameters;
 	readonly _parameters: Parameters;
@@ -4433,7 +4449,11 @@ export interface FunctionSignatureItem {
 	readonly _where_clause?: WhereClause;
 	readonly __slotNames__?: {
 		readonly _visibility_modifier: 'visibilityModifier';
-		readonly _function_modifiers: 'functionModifiers';
+		readonly _defaultness: 'defaultness';
+		readonly _const: 'const';
+		readonly _async: 'async';
+		readonly _unsafe: 'unsafe';
+		readonly _extern: 'extern';
 		readonly _name: 'name';
 		readonly _type_parameters: 'typeParameters';
 		readonly _parameters: 'parameters';
@@ -4442,6 +4462,10 @@ export interface FunctionSignatureItem {
 	};
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
+		readonly defaultness?: BaseBooleanKeyword<'default'>;
+		readonly const?: BaseBooleanKeyword<'const'>;
+		readonly async?: BaseBooleanKeyword<'async'>;
+		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
 		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
 		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
@@ -4492,14 +4516,18 @@ export interface FunctionSignatureItem {
 	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
-		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
+		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.FunctionSignatureItem.Config>['visibilityModifier'], true>;
-		readonly functionModifiers: SlotHint<T.FunctionModifiers, true>;
+		readonly defaultness: SlotHint<NonNullable<T.FunctionSignatureItem.Config>['defaultness'], true>;
+		readonly const: SlotHint<NonNullable<T.FunctionSignatureItem.Config>['const'], true>;
+		readonly async: SlotHint<NonNullable<T.FunctionSignatureItem.Config>['async'], true>;
+		readonly unsafe: SlotHint<NonNullable<T.FunctionSignatureItem.Config>['unsafe'], true>;
+		readonly extern: SlotHint<T.ExternModifier, true>;
 		readonly name: SlotHint<T.Identifier | T.Metavariable>;
 		readonly typeParameters: SlotHint<NonNullable<T.FunctionSignatureItem.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionSignatureItem.Config>['parameters']>;
@@ -4520,47 +4548,16 @@ export interface FunctionSignatureItem {
 		};
 	};
 	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
-	readonly functionModifiers: () => FunctionModifiers | undefined;
+	readonly defaultness: () => boolean;
+	readonly const: () => boolean;
+	readonly async: () => boolean;
+	readonly unsafe: () => boolean;
+	readonly extern: () => ExternModifier | undefined;
 	readonly name: () => Identifier | Metavariable;
 	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;
 	readonly whereClause: () => WhereClause | undefined;
-}
-
-export interface FunctionModifiers {
-	readonly $type: TSKindId.FunctionModifiers;
-	readonly _modifier: NonEmptyArray<
-		TSKindId.AsyncKeyword | TSKindId.DefaultKeyword | TSKindId.ConstKeyword | TSKindId.UnsafeKeyword | ExternModifier
-	>;
-	readonly __slotNames__?: {
-		readonly _modifier: 'modifiers';
-	};
-	readonly __inputHints__?: {
-		readonly modifier: NonEmptyArray<
-			| KindEnum<
-					'async' | 'default' | 'const' | 'unsafe',
-					TSKindId.AsyncKeyword | TSKindId.DefaultKeyword | TSKindId.ConstKeyword | TSKindId.UnsafeKeyword
-			  >
-			| ExternModifier
-		>;
-	};
-	readonly __slotHints__?: {
-		readonly modifiers: SlotHint<
-			NonEmptyArray<
-				| TSKindId.AsyncKeyword
-				| TSKindId.DefaultKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.UnsafeKeyword
-				| T.ExternModifier
-			>,
-			false,
-			true
-		>;
-	};
-	readonly modifiers: () => NonEmptyArray<
-		TSKindId.AsyncKeyword | TSKindId.DefaultKeyword | TSKindId.ConstKeyword | TSKindId.UnsafeKeyword | ExternModifier
-	>;
 }
 
 export interface WhereClause {
@@ -9440,17 +9437,20 @@ export interface FunctionTypeTraitForm {
 export interface FunctionTypeFnForm {
 	readonly $type: TSKindId.FunctionTypeFnForm;
 	readonly _for_lifetimes?: ForLifetimes;
-	readonly _function_modifiers?: FunctionModifiers;
+	readonly _unsafe: boolean;
+	readonly _extern?: ExternModifier;
 	readonly _parameters: Parameters;
 	readonly _return_type?: Type;
 	readonly __slotNames__?: {
 		readonly _for_lifetimes: 'forLifetimes';
-		readonly _function_modifiers: 'functionModifiers';
+		readonly _unsafe: 'unsafe';
+		readonly _extern: 'extern';
 		readonly _parameters: 'parameters';
 		readonly _return_type: 'returnType';
 	};
 	readonly __inputHints__?: {
 		readonly for_lifetimes?: readonly Lifetime[] | undefined;
+		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
 		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
 			| KindEnum<
@@ -9499,12 +9499,13 @@ export interface FunctionTypeFnForm {
 	};
 	readonly __looseHints__?: {
 		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
-		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
+		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 	};
 	readonly __slotHints__?: {
 		readonly forLifetimes: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['forLifetimes'], true>;
-		readonly functionModifiers: SlotHint<T.FunctionModifiers, true>;
+		readonly unsafe: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['unsafe'], true>;
+		readonly extern: SlotHint<T.ExternModifier, true>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['returnType'], true>;
 		readonly $listSlots: {
@@ -9517,7 +9518,8 @@ export interface FunctionTypeFnForm {
 		};
 	};
 	readonly forLifetimes: () => readonly Lifetime[] | undefined;
-	readonly functionModifiers: () => FunctionModifiers | undefined;
+	readonly unsafe: () => boolean;
+	readonly extern: () => ExternModifier | undefined;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;
 }
@@ -11372,7 +11374,11 @@ export interface ClosureParameter {
 export interface MethodDeclaration {
 	readonly $type: TSKindId.MethodDeclaration;
 	readonly _visibility_modifier?: VisibilityModifier;
-	readonly _function_modifiers?: FunctionModifiers;
+	readonly _defaultness: boolean;
+	readonly _const: boolean;
+	readonly _async: boolean;
+	readonly _unsafe: boolean;
+	readonly _extern?: ExternModifier;
 	readonly _name: Identifier | Metavariable;
 	readonly _type_parameters?: TypeParameters;
 	readonly _parameters: Parameters;
@@ -11381,7 +11387,11 @@ export interface MethodDeclaration {
 	readonly _body: Block;
 	readonly __slotNames__?: {
 		readonly _visibility_modifier: 'visibilityModifier';
-		readonly _function_modifiers: 'functionModifiers';
+		readonly _defaultness: 'defaultness';
+		readonly _const: 'const';
+		readonly _async: 'async';
+		readonly _unsafe: 'unsafe';
+		readonly _extern: 'extern';
 		readonly _name: 'name';
 		readonly _type_parameters: 'typeParameters';
 		readonly _parameters: 'parameters';
@@ -11391,6 +11401,10 @@ export interface MethodDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
+		readonly defaultness?: BaseBooleanKeyword<'default'>;
+		readonly const?: BaseBooleanKeyword<'const'>;
+		readonly async?: BaseBooleanKeyword<'async'>;
+		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
 		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
 		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
@@ -11441,14 +11455,18 @@ export interface MethodDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
-		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
+		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.MethodDeclaration.Config>['visibilityModifier'], true>;
-		readonly functionModifiers: SlotHint<T.FunctionModifiers, true>;
+		readonly defaultness: SlotHint<NonNullable<T.MethodDeclaration.Config>['defaultness'], true>;
+		readonly const: SlotHint<NonNullable<T.MethodDeclaration.Config>['const'], true>;
+		readonly async: SlotHint<NonNullable<T.MethodDeclaration.Config>['async'], true>;
+		readonly unsafe: SlotHint<NonNullable<T.MethodDeclaration.Config>['unsafe'], true>;
+		readonly extern: SlotHint<T.ExternModifier, true>;
 		readonly name: SlotHint<T.Identifier | T.Metavariable>;
 		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
@@ -11470,7 +11488,11 @@ export interface MethodDeclaration {
 		};
 	};
 	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
-	readonly functionModifiers: () => FunctionModifiers | undefined;
+	readonly defaultness: () => boolean;
+	readonly const: () => boolean;
+	readonly async: () => boolean;
+	readonly unsafe: () => boolean;
+	readonly extern: () => ExternModifier | undefined;
 	readonly name: () => Identifier | Metavariable;
 	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
@@ -11482,7 +11504,11 @@ export interface MethodDeclaration {
 export interface SignatureMethodDeclaration {
 	readonly $type: TSKindId.SignatureMethodDeclaration;
 	readonly _visibility_modifier?: VisibilityModifier;
-	readonly _function_modifiers?: FunctionModifiers;
+	readonly _defaultness: boolean;
+	readonly _const: boolean;
+	readonly _async: boolean;
+	readonly _unsafe: boolean;
+	readonly _extern?: ExternModifier;
 	readonly _name: Identifier | Metavariable;
 	readonly _type_parameters?: TypeParameters;
 	readonly _parameters: Parameters;
@@ -11490,7 +11516,11 @@ export interface SignatureMethodDeclaration {
 	readonly _where_clause?: WhereClause;
 	readonly __slotNames__?: {
 		readonly _visibility_modifier: 'visibilityModifier';
-		readonly _function_modifiers: 'functionModifiers';
+		readonly _defaultness: 'defaultness';
+		readonly _const: 'const';
+		readonly _async: 'async';
+		readonly _unsafe: 'unsafe';
+		readonly _extern: 'extern';
 		readonly _name: 'name';
 		readonly _type_parameters: 'typeParameters';
 		readonly _parameters: 'parameters';
@@ -11499,6 +11529,10 @@ export interface SignatureMethodDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
+		readonly defaultness?: BaseBooleanKeyword<'default'>;
+		readonly const?: BaseBooleanKeyword<'const'>;
+		readonly async?: BaseBooleanKeyword<'async'>;
+		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
 		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
 		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
@@ -11549,14 +11583,18 @@ export interface SignatureMethodDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
-		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
+		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.SignatureMethodDeclaration.Config>['visibilityModifier'], true>;
-		readonly functionModifiers: SlotHint<T.FunctionModifiers, true>;
+		readonly defaultness: SlotHint<NonNullable<T.SignatureMethodDeclaration.Config>['defaultness'], true>;
+		readonly const: SlotHint<NonNullable<T.SignatureMethodDeclaration.Config>['const'], true>;
+		readonly async: SlotHint<NonNullable<T.SignatureMethodDeclaration.Config>['async'], true>;
+		readonly unsafe: SlotHint<NonNullable<T.SignatureMethodDeclaration.Config>['unsafe'], true>;
+		readonly extern: SlotHint<T.ExternModifier, true>;
 		readonly name: SlotHint<T.Identifier | T.Metavariable>;
 		readonly typeParameters: SlotHint<NonNullable<T.SignatureMethodDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.SignatureMethodDeclaration.Config>['parameters']>;
@@ -11577,7 +11615,11 @@ export interface SignatureMethodDeclaration {
 		};
 	};
 	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
-	readonly functionModifiers: () => FunctionModifiers | undefined;
+	readonly defaultness: () => boolean;
+	readonly const: () => boolean;
+	readonly async: () => boolean;
+	readonly unsafe: () => boolean;
+	readonly extern: () => ExternModifier | undefined;
 	readonly name: () => Identifier | Metavariable;
 	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
@@ -12161,7 +12203,6 @@ export interface OptionsHintMap {
 	typeItem: TypeItem.Hints;
 	functionItem: FunctionItem.Hints;
 	functionSignatureItem: FunctionSignatureItem.Hints;
-	functionModifiers: FunctionModifiers.Hints;
 	whereClause: WhereClause.Hints;
 	wherePredicate: WherePredicate.Hints;
 	traitItem: TraitItem.Hints;
@@ -12690,9 +12731,13 @@ export namespace FunctionItem {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
+			readonly asyncKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly before?: LayoutKindId;
+			readonly constKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly defaultness?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly fnKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly unsafeKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -12701,25 +12746,14 @@ export namespace FunctionSignatureItem {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
+			readonly asyncKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly before?: LayoutKindId;
+			readonly constKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly defaultness?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly fnKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly semi?: { readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace FunctionModifiers {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly modifier?: {
-				readonly end?: LayoutKindId;
-				readonly externModifier?: { readonly after?: LayoutKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-			};
+			readonly unsafeKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -14529,6 +14563,7 @@ export namespace FunctionTypeFnForm {
 			readonly before?: LayoutKindId;
 			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly fnKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly unsafeKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -15750,20 +15785,6 @@ export interface FunctionSignatureItemNs extends NodeNs<
 > {
 	readonly BuildArgs: FunctionSignatureItem.BuildArgs;
 	readonly LooseArgs: FunctionSignatureItem.LooseArgs;
-}
-export interface FunctionModifiersNs extends NodeNs<
-	FunctionModifiers,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	FunctionModifiers.Bound,
-	never,
-	TSKindId.FunctionModifiers,
-	FunctionModifiers.Parsed,
-	never
-> {
-	readonly BuildArgs: FunctionModifiers.BuildArgs;
-	readonly LooseArgs: FunctionModifiers.LooseArgs;
 }
 export interface WhereClauseNs extends NodeNs<
 	WhereClause,
@@ -18819,7 +18840,6 @@ export interface NamespaceMap {
 	[TSKindId.TypeItem]: TypeItemNs;
 	[TSKindId.FunctionItem]: FunctionItemNs;
 	[TSKindId.FunctionSignatureItem]: FunctionSignatureItemNs;
-	[TSKindId.FunctionModifiers]: FunctionModifiersNs;
 	[TSKindId.WhereClause]: WhereClauseNs;
 	[TSKindId.WherePredicate]: WherePredicateNs;
 	[TSKindId.TraitItem]: TraitItemNs;
@@ -19093,7 +19113,6 @@ export interface BoundByKindId {
 	[TSKindId.TypeItem]: TypeItem.Bound;
 	[TSKindId.FunctionItem]: FunctionItem.Bound;
 	[TSKindId.FunctionSignatureItem]: FunctionSignatureItem.Bound;
-	[TSKindId.FunctionModifiers]: FunctionModifiers.Bound;
 	[TSKindId.WhereClause]: WhereClause.Bound;
 	[TSKindId.WherePredicate]: WherePredicate.Bound;
 	[TSKindId.TraitItem]: TraitItem.Bound;
@@ -19342,7 +19361,6 @@ export interface ParsedByKindId {
 	[TSKindId.TypeItem]: TypeItem.Parsed;
 	[TSKindId.FunctionItem]: FunctionItem.Parsed;
 	[TSKindId.FunctionSignatureItem]: FunctionSignatureItem.Parsed;
-	[TSKindId.FunctionModifiers]: FunctionModifiers.Parsed;
 	[TSKindId.WhereClause]: WhereClause.Parsed;
 	[TSKindId.WherePredicate]: WherePredicate.Parsed;
 	[TSKindId.TraitItem]: TraitItem.Parsed;
@@ -19631,11 +19649,11 @@ export type FixedTextKindId =
 	| TSKindId.StaticKeyword
 	| TSKindId.RefKeyword
 	| TSKindId.TypeKeyword
+	| TSKindId.DefaultKeyword
+	| TSKindId.AsyncKeyword
+	| TSKindId.UnsafeKeyword
 	| TSKindId.FnKeyword
 	| TSKindId.DashGt
-	| TSKindId.AsyncKeyword
-	| TSKindId.DefaultKeyword
-	| TSKindId.UnsafeKeyword
 	| TSKindId.WhereKeyword
 	| TSKindId.TraitKeyword
 	| TSKindId.ForKeyword
@@ -19746,7 +19764,6 @@ export interface TypeKeyOf {
 	[TSKindId.TypeItem]: 'typeItem';
 	[TSKindId.FunctionItem]: 'functionItem';
 	[TSKindId.FunctionSignatureItem]: 'functionSignatureItem';
-	[TSKindId.FunctionModifiers]: 'functionModifiers';
 	[TSKindId.WhereClause]: 'whereClause';
 	[TSKindId.WherePredicate]: 'wherePredicate';
 	[TSKindId.TraitItem]: 'traitItem';
@@ -20713,78 +20730,6 @@ export namespace FunctionSignatureItem {
 	export type BuildArgs = [config: ConfigOf<T.FunctionSignatureItem>];
 	export type LooseArgs = [config: T.FunctionSignatureItem.Loose];
 	export type Kind = TSKindId.FunctionSignatureItem;
-}
-export namespace FunctionModifiers {
-	export type Config = ConfigFor<TSKindId.FunctionModifiers>;
-	export interface Bound extends BoundOf<T.FunctionModifiers, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.FunctionModifiers['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.FunctionModifiers, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.FunctionModifiers['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.FunctionModifiers['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.FunctionModifiers>;
-	export type LooseConfig = LooseConfigFor<TSKindId.FunctionModifiers>;
-	export type BuildArgs = [
-		...children: NonEmptyArray<
-			Admit<
-				| TSKindId.AsyncKeyword
-				| TSKindId.DefaultKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.UnsafeKeyword
-				| T.ExternModifier
-			>
-		>
-	];
-	export type LooseArgs =
-		| [
-				...children: NonEmptyArray<
-					| T.FunctionModifiers.Loose
-					| LooseValue<
-							| TSKindId.AsyncKeyword
-							| TSKindId.DefaultKeyword
-							| TSKindId.ConstKeyword
-							| TSKindId.UnsafeKeyword
-							| T.ExternModifier,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
-				>
-		  ]
-		| [
-				children: Readonly<
-					NonEmptyArray<
-						LooseValue<
-							| TSKindId.AsyncKeyword
-							| TSKindId.DefaultKeyword
-							| TSKindId.ConstKeyword
-							| TSKindId.UnsafeKeyword
-							| T.ExternModifier,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-						>
-					>
-				>
-		  ];
-	export type Kind = TSKindId.FunctionModifiers;
-	type NonEmptySlots = Proven<
-		[
-			KeyRefusesEmpty<Config, 'modifiers'>,
-			KeyRefusesEmpty<LooseConfig, 'modifiers'>,
-			SetterRefusesEmpty<Bound, 'modifiers'>
-		]
-	>;
 }
 export namespace WhereClause {
 	export type Config = ConfigFor<TSKindId.WhereClause>;
