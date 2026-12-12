@@ -8,21 +8,8 @@ import { edit as editImpl, replace as replaceImpl } from './transform/transform.
 import { copy as copyImpl, type CopyOptions } from './primitives/copy.ts';
 import { spellings as spellingsImpl, type SpellingOptions, type SpellingRule } from './primitives/spellings.ts';
 import type { PatchMap } from './wire/wire.ts';
-import type {
-	FieldRule,
-	AliasRule,
-	GrammarRule,
-	AuthoringRule,
-	SymbolRule,
-	ToGrammarRule,
-	PrecRule,
-	PrecLeftRule,
-	PrecRightRule,
-	PrecDynamicRule,
-	ReservedRule,
-	TokenRule,
-	ImmediateTokenRule
-} from '../grammar-shapes/grammar-json.ts';
+import type { FieldRule, AliasRule, GrammarRule, SymbolRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, TokenRule, ImmediateTokenRule } from '@sittir/model/grammar-json';
+import type { AuthoringRule, ToGrammarRule } from '../grammar-shapes/authoring-rule.ts';
 
 export { variant } from './primitives/variant.ts';
 export { group } from './primitives/group.ts';

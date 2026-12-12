@@ -10,7 +10,8 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { AuthoringRule, ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
+import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
 import {
 	field,
 	alias,

@@ -1,3 +1,4 @@
+import type { ReplacingFn } from '@sittir/model/transform';
 import {
 	parsePath,
 	applyPath,
@@ -39,55 +40,7 @@ import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import type { RuleAnnotationsShape } from '../annotations.ts';
-import {
-	wireRenameLift,
-	wireWithPatchSites,
-	wireRecordBindingEffect,
-	wireHasAuthoredRule,
-	wireIsBaseSupertype,
-	wireSymbols,
-	wireRegisterSyntheticRule,
-	wireGetCurrentRuleKind,
-	wireGetFieldOwner,
-	wireGetCurrentDollar,
-	wireIsExtraRule,
-	wireRegisterFlattenedParent,
-	wireHasDeposit,
-	wireDeclareRuleBody,
-	wireDepositTextToken,
-	wireApplyingEntries,
-	wireIsApplyingEntries,
-	wireIsInlineWrite,
-	wireIsInsideCopy,
-	wireNoteInlineWrite,
-	wireTextTokenBody,
-	wireTextTokenOf,
-	wireAutomaticVariants,
-	wireRecordPatchSite,
-	wireQueueLead,
-	wireQueueNarrow,
-	wireQueueMerge,
-	wireQueueRename,
-	wireRefuse,
-	wireWarn,
-	wireInfo,
-	wireAliasTargetIssue,
-	wireSiteFlipIssue,
-	wireBindingEffectCount,
-	wireRecordSiteAlias,
-	wireCopyOf,
-	wireAliasSite,
-	wireGetLiftBody,
-	wireRuleBody,
-	wireElementSlotOf,
-	wireLiftRenamedTo,
-	wireSetLiftBody,
-	wireAtomic,
-	wireEntry,
-	makeSimpleDollarProxy,
-	type PatchSite,
-	type SittirRuleFn
-} from '../wire/wire.ts';
+import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireGetLiftBody, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import {
 	isFieldLike,
@@ -100,7 +53,8 @@ import {
 	isSymbolType,
 	isSymbolLike
 } from '../../types/runtime-shapes.ts';
-import { type RuntimeRule, type FieldLike } from '../../types/runtime-shapes.ts';
+import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { type FieldLike } from '../../types/runtime-shapes.ts';
 import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, isParserHiddenName, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
@@ -142,8 +96,6 @@ export type PatchValue =
 	| MergePlaceholder
 	| RefinePlaceholder
 	| ReplacingFn;
-
-export type ReplacingFn = ($: Parameters<SittirRuleFn>[0], member: RuntimeRule) => RuntimeRule;
 
 type PatchSet = Record<number | string, PatchValue>;
 

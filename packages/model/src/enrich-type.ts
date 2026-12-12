@@ -173,5 +173,3 @@ export type EnrichRule<N extends GrammarRule> =
 				: N extends Repeat1Rule
 					? { type: 'REPEAT1'; content: EnrichRepeatContent<N['content']> }
 					: N;
-
-export type { GrammarRule, SeqRule, ChoiceRule, SymbolRule, FieldRule };

@@ -3,7 +3,7 @@ import type { FieldLike } from '../../types/runtime-shapes.ts';
 import { wireMintKeyword } from '../wire/wire.ts';
 import { isStringType } from '../../types/runtime-shapes.ts';
 import { optionalContentOf, withOptionalContent } from '../rule-patterns.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 
 export function maybeKeywordSymbol(fieldName: string, content: unknown): unknown {
 	const c = content as { type?: string; value?: string };

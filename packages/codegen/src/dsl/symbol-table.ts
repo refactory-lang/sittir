@@ -20,7 +20,7 @@ import {
 	TOKEN
 } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, RuleAnnotations } from '../types/rule.ts';
-import type { GrammarJson, GrammarRule } from '../grammar-shapes/grammar-json.ts';
+import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
 import type { ParserLanguage } from '../engine-loader.ts';
 import type { ParserRecord } from '../transpile/compile-parser.ts';
 import { assertNever } from '../polymorph-variant.ts';

@@ -14,7 +14,7 @@ export interface StringRule<V extends string = string> {
 	readonly type: 'STRING';
 	readonly value: V;
 }
-export interface PatternRule<V extends string | RegExp | RustRegex = string> {
+export interface PatternRule<V extends string = string> {
 	readonly type: 'PATTERN';
 	readonly value: V;
 	readonly flags?: string;
@@ -98,23 +98,6 @@ export type GrammarRule =
 	| PrecRightRule<GrammarRule>
 	| PrecDynamicRule<GrammarRule>
 	| ReservedRule<GrammarRule>;
-
-export type AuthoringRule = GrammarRule | string | RegExp;
-
-export type ToGrammarRule<S extends string | RegExp | GrammarRule> = S extends string
-	? StringRule<S>
-	: S extends RegExp
-		? PatternRule<string>
-		: S extends GrammarRule
-			? S
-			: S;
-
-export type AuthoringRulesToRules<M extends readonly AuthoringRule[]> = M extends readonly [
-	infer Head extends AuthoringRule,
-	...infer Rest extends AuthoringRule[]
-]
-	? [ToGrammarRule<Head>, ...AuthoringRulesToRules<Rest>]
-	: [];
 
 export interface GrammarJson {
 	readonly name: string;

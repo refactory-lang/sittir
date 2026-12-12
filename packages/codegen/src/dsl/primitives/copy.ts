@@ -1,4 +1,4 @@
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { nativeRuleFn } from '../enrich.ts';
 import { recordAlias } from '../transform/transform.ts';
 import type { AnyRule } from '../../types/rule.ts';
