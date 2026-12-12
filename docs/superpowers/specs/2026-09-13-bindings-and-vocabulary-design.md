@@ -385,7 +385,7 @@ A statement that is itself one binding is a declaration by the same rule:
 - `clause.export`.
 
 Two more points:
-- Typescript's `import('m')` stays a call, as tsc's `ImportCall` is, and its type form mirrors it, `type.expression.call.import`, with the specifier in its `arguments`.
+- Typescript's `import('m')` stays a call, as tsc's `ImportCall` is. An import type is one node, as tsc's `ImportTypeNode` is: `type.import`, its specifier in `source` and the name after it, dotted or not, in `qualifier`. So `import('m').x` reads `type.import{source: 'm', qualifier: 'x'}`, and `typeof import('m').x` wraps it in `type.query` (the user, 2026-12-11). A qualified name's `qualifier` then holds identifiers only.
 - `typeOnly` is a modifier on every form, as tsc's `isTypeOnly` is a flag.
 
 **Imports, by language.**
