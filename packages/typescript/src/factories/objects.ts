@@ -173,7 +173,7 @@ export const _leafRe_buildIdentifier =
 export const _leafRe_buildNumberDecimal = /^(?:(?:[0-9](_?[0-9])*))$/u;
 export const _leafRe_buildHtmlComment = /^(?:(?:<!--[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]*?-->))$/u;
 export const _leafRe_buildJsxText = /^(?:(?:[^{}<>]+))$/u;
-export const _leafRe_buildTemplateChars = /^(?:(?:[^`\\$]+))$/u;
+export const _leafRe_buildTemplateChars = /^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u;
 export const _slotRe_buildHashBangLine_content = /^(?:[^\x0A]*)$/u;
 export const _slotRe_buildEscapeSequence_content =
 	/^(?:(?:(?:[^xu0-7])|(?:[0-7]{1,3})|(?:x[0-9a-fA-F]{2})|(?:u[0-9a-fA-F]{4})|(?:u\{[0-9a-fA-F]+\})|(?:[\r?][\n\u2028\u2029])))$/u;

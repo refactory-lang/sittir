@@ -15,6 +15,11 @@ describe('the pinned child rebuilds the items of a file through the pinned build
 		expect(pub?.result).toEqual({ rendered: 'pub fn f(a: i32) {}' });
 	}, 120_000);
 
+	it('rebuilds a node whose only slot holds an arm as that arm', async () => {
+		const [item] = await runPinned('rebuildFile', { language: 'rust', source: 'use a::{b::*, c};\n' });
+		expect(item?.result).toEqual({ rendered: 'use a::{b::*, c};' });
+	}, 120_000);
+
 	it('rebuilds a kind whose only slot is text from that text', async () => {
 		const [item] = await runPinned('rebuildFile', { language: 'typescript', source: 'const a = "x\\n";\n' });
 		expect(item?.result).toEqual({ rendered: 'const a = "x\\n";' });

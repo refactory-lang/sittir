@@ -36360,7 +36360,7 @@ export const build: PortableBuildTable = {
 									leaf: 'templateChars',
 									texts: [175],
 									pattern: {
-										source: '^(?:(?:[^`\\\\$]+))$',
+										source: '^(?:(?:(?:[^`\\\\$]|\\$+[^`\\\\${])+\\$*|\\$+))$',
 										flags: 'u'
 									},
 									many: true
@@ -42756,7 +42756,7 @@ export const build: PortableBuildTable = {
 									leaf: 'templateChars',
 									texts: [175],
 									pattern: {
-										source: '^(?:(?:[^`\\\\$]+))$',
+										source: '^(?:(?:(?:[^`\\\\$]|\\$+[^`\\\\${])+\\$*|\\$+))$',
 										flags: 'u'
 									},
 									many: true

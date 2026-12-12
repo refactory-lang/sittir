@@ -1043,7 +1043,7 @@ export default grammar(enrich(base), wire({
 	renderAs: (_$) => ({
 		html_comment: /<!--[\s\S]*?-->/,
 		jsx_text: /[^{}<>]+/,
-		_template_chars: token.immediate(/[^`\\$]+/),
+		_template_chars: token.immediate(/(?:[^`\\$]|\$+[^`\\${])+\$*|\$+/),
 		_automatic_semicolon: string('\n'),
 		_function_signature_automatic_semicolon: string('\n')
 	}),

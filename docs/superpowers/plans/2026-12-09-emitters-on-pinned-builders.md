@@ -325,8 +325,8 @@ Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here wh
 - [ ] **Step 3: The Rust renderer writes a leading `::` path with the space before it** (19,986 items in 32 files). Red: the census's `differing` has none of that class.
 - [ ] **Step 4: The Rust layout of a macro invocation's token tree** (1,923 items), **a bracketed list** (380), **a call** (24) and the 35 others the census leaves.
 - [ ] **Step 5: The typescript layout of an object type or literal** (1,461 items in 87 files) and the 67 others.
-- [ ] **Step 6: `_template_chars` takes a `$` that no `{` follows** (1,766 items in 18 files): the builder refuses the text of a template string such as `the $type tag`.
-- [ ] **Step 7: A `UseWildcard`'s arm group** (16 items): the parent's builder takes no key named for the group.
+- [x] **Step 6: `_template_chars` takes a `$` that no `{` follows** (1,766 items in 18 files): the builder refuses the text of a template string such as `the $type tag`. The source was `renderAs`'s declaration of the external token in `packages/typescript/grammar.sittir.ts`, which excluded every `$`; it now excludes only a `$` that opens a substitution. The census reads the pinned build, so these items stay refused until the pin bumps; `packages/typescript/tests/template-chars-dollar.test.ts` is the red and the green.
+- [x] **Step 7: A `UseWildcard`'s arm group** (16 items): the parent's builder takes the arm as its argument, not under a key named for the group; the walker does that for a node whose only slot holds an arm. Eight of the sixteen items then render; the other eight reach `raw_string_literal_start.prefix: text must be a string: undefined`, a Rust raw string whose `prefix` is empty.
 - [ ] **Step 8: Delete the wrapped-tree dispatch** once the walker covers it, in a task of its own.
 
 

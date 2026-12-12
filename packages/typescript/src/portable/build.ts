@@ -101618,7 +101618,7 @@ type literal_string_interpolated$273_elements$Item =
 	| TypeScriptMap['nodes']['literal.string.text'];
 const literal_string_interpolated$273_elements = (value: literal_string_interpolated$273_elements$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[^`\\$]+))$/u.test(value)) return b.templateChars(value);
+		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);
 		return b.templateChars(value);
 	}
 	if (typeof value === 'number') {
@@ -125710,7 +125710,7 @@ type type_template$347_elements$Item =
 	| TypeScriptMap['nodes']['literal.string.text'];
 const type_template$347_elements = (value: type_template$347_elements$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[^`\\$]+))$/u.test(value)) return b.templateChars(value);
+		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);
 		return b.templateChars(value);
 	}
 	if (typeof value === 'number') {
