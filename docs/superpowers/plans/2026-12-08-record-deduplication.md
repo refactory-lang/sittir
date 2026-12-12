@@ -324,22 +324,25 @@ Building Task 17's list in arena storage takes about 7× object storage's time, 
   - Object storage's whole build is 1.34 ms, about 1 ms of it that shared coercion.
 
   The round trip changes nothing the copy keeps: a read's comment is its own record, and either way that record is held once more. The fix copies a side's row cells, as the native copy does (`LeafSides::Copied`), and holds them once more in `view`. The read and its list of replaced ranges are read once per leaf. No work is added on the success path.
-- [ ] **Step 3: Fix what this PR can.** Placing a leaf copies its side rows' cells rather than decoding and encoding them, which adds no work on the success path. That takes the build from 7.8× object storage's time on master to about 4.5× at 6,400 items, measured on a loaded machine; the PR's paired session gives the clean figures. The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the gain, continue next"), the second fill of a list's items among it, since removing that fill adds work to every build. The commits stay green on the row's targeted checks; the PR's final gate takes the rest.
+- [ ] **Step 3: Fix what this PR can.** Placing a leaf copies its side rows' cells rather than decoding and encoding them, which adds no work on the success path. That takes the build from 7.8× object storage's time on master to about 4.5× at 6,400 items, measured on a loaded machine.
+- [ ] **Step 4: A built list's items are filled once** (the user, 2026-12-12, having read the cost and the identity change: "we should implement the fix here then"). A list owner's view (`array_expression`'s, for one) reads its list slot when it is created, to hold the items as its own elements. Its child cache starts empty (`$cache: undefined`), so it reads that slot through a new view of the list, which fills every item again: 154 ms of the 882 in Task 19's profile. The builder seeds that one slot of the owner's cache with the list view it made or was given. No other slot or parent's cache is seeded, so no other build pays for it and no parent holds more than it holds today.
+  - In arena storage the owner's list then reads back as the list the builder made or was given (`owner.elements() === inner`), as object storage answers: an API row for the PR's merge question. `owner[i] === owner.elements()[i]` holds in both storages. A built child in any other slot still reads back as a new view in arena storage.
+  - Red first: one item fill per built owner list, counted, and both identity reads in both storages. Estimated at about 3.5× object storage's time at 6,400 items (not measured); the PR's paired session gives the clean figures.
+
+The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the gain, continue next"). The commits stay green on the row's targeted checks; the PR's final gate takes the rest.
 
 ### Task 19: The commented list's build, continued
 
 **Status:** not started; the next PR from master after the deduplication PR merges (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
 
-After Task 18, arena's build of Task 17's list is still about 4.5× object storage's at 6,400 items, on a loaded machine. A profile of 120 such builds (882 ms with the coercion both storages share) names what is left:
+After Task 18, arena's build of Task 17's list is still about 3.5× object storage's at 6,400 items, by estimate. A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
 
 - the list's own item fill, 152 ms, which the user's ruling of 2026-10-29 requires when the list node is created ("Lists keep index access through own elements written when the list node is created, with length in the literal");
-- a second fill of the same items, 154 ms. The owner's view (`array_expression`'s, for one) starts with an empty child cache (`$cache: undefined`), so it reads its list slot through a new view of the list. That view fills every item again before the owner copies them;
 - `leafTextRef`, 194 ms;
 - the site writes, `#writeSites` and `#holdSites`, 129 ms.
 
 - [ ] **Step 1: A design note before any code,** each option with its measured success-path cost and the ratio it reaches. The user picks.
-  - The second fill goes if the builder seeds its parent's child cache with the handle it was given. That adds a property write per child slot holding a built handle, on every build, through every grammar's wrap module. A built child read through its parent becomes the handle the builder was given (`outer.elements() === inner`, `built.body() === bodyPassedIn`), as object storage answers today (not checked): a public behavior change, so an API row. A parent then keeps its built children's handles alive through its cache (not checked).
-  - Items filled lazily remove both fills, and reverse the 2026-10-29 ruling.
+  - Items filled lazily remove the fill, and reverse the 2026-10-29 ruling.
   - A cheaper per-leaf text reference.
   - Fewer site writes.
 - [ ] **Step 2 onward** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.
