@@ -8,7 +8,7 @@ Codegen reads the pin through one child process per run (`bindings/read.ts::modu
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::BOOTSTRAP_PACKAGES`
 
-The grammar packages the pinned build holds, each built from its TypeScript package and its native crate: `scm` reads `bindings.scm`, `typescript` reads the vocabulary.
+The grammar packages the pinned build holds, each built from its TypeScript package and its native crate: `scm` reads `bindings.scm`, `typescript` reads the vocabulary and `rust` holds the Rust builders and renderer the emitters call.
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::BOOTSTRAP_COMMAND`
 
@@ -64,7 +64,7 @@ One command of a bootstrap: the program, its arguments and the directory it runs
 
 ### `packages/codegen/src/bootstrap/pinned.ts::PinnedBuild`
 
-The pinned build's `@sittir/scm`, `@sittir/typescript`, `@sittir/common` and `@sittir/common/utils`, loaded from its compiled output. They come from one build, so each engine, its kinds and the span helpers agree.
+The pinned build's `@sittir/scm`, `@sittir/typescript`, `@sittir/rust`, `@sittir/common` and `@sittir/common/utils`, loaded from its compiled output. They come from one build, so each engine, its kinds and the span helpers agree.
 
 ### `packages/codegen/src/bootstrap/pinned.ts::loadPinnedBuild`
 

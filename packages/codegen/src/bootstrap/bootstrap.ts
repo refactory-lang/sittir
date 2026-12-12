@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { REPO_ROOT } from '../grammars.ts';
 import { MODEL_PACKAGE } from './pinned-types.ts';
 
-export const BOOTSTRAP_PACKAGES = ['scm', 'typescript'] as const;
+export const BOOTSTRAP_PACKAGES = ['scm', 'typescript', 'rust'] as const;
 
 export type BootstrapPackage = (typeof BOOTSTRAP_PACKAGES)[number];
 
