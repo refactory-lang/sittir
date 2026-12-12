@@ -1063,6 +1063,42 @@
 			}
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "trait",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "as_keyword_before"
+						},
+						{
+							"kind": "text",
+							"text": "as"
+						},
+						{
+							"kind": "seam",
+							"field": "as_keyword_after"
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "trait",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "trait"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"kind": "seam",
 			"field": "gt_before"
 		},
@@ -5839,36 +5875,6 @@
 			"field": "qualified_identifier_after"
 		}
 	],
-	"qualified_type": [
-		{
-			"kind": "seam",
-			"field": "qualified_type_before"
-		},
-		{
-			"kind": "slot",
-			"name": "type"
-		},
-		{
-			"kind": "seam",
-			"field": "as_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "as"
-		},
-		{
-			"kind": "seam",
-			"field": "as_keyword_after"
-		},
-		{
-			"kind": "slot",
-			"name": "alias"
-		},
-		{
-			"kind": "seam",
-			"field": "qualified_type_after"
-		}
-	],
 	"range_expression_bounded": [
 		{
 			"kind": "seam",
@@ -7425,7 +7431,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "kleene"
+			"name": "operator"
 		},
 		{
 			"kind": "seam",
@@ -7492,7 +7498,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "kleene"
+			"name": "operator"
 		},
 		{
 			"kind": "seam",

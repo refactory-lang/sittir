@@ -7,4 +7,4 @@
 // (packages/python/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "d6c3c0e28dbf24b5670e6170c2919565a02a7da5335347e37e5af7ce0677d6b6";
+pub const RENDER_MODULE_HASH: &str = "b96cfc2acad5d8c0becbd6607b5ea89188954679053df35f3e06eb1898cf634c";

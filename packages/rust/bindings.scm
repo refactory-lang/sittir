@@ -489,9 +489,6 @@
 (bounded_type) @type.bounded
 (macro_type) @type.macro
 (bracketed_type) @type.qualified
-(bracketed_type type: (qualified_type type: (_) @type))
-(bracketed_type type: (qualified_type alias: (_) @trait))
-(bracketed_type type: (_) @type)
 (scoped_type_identifier) @identifier.scoped
 (scoped_type_identifier path: (_) @qualifier)
 (scoped_type_identifier_in_expression_position) @identifier.scoped

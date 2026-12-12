@@ -514,7 +514,7 @@
         },
         {
           "type": "FIELD",
-          "name": "kleene",
+          "name": "operator",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -796,7 +796,7 @@
         },
         {
           "type": "FIELD",
-          "name": "kleene",
+          "name": "operator",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -3458,21 +3458,24 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "qualified_type"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_type"
           },
           "annotations": {
             "fieldSource": "override"
           }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_bracketed_type_optional1"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -10303,6 +10306,26 @@
         }
       ]
     },
+    "_bracketed_type_optional1": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "as"
+        },
+        {
+          "type": "FIELD",
+          "name": "trait",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_type"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ]
+    },
     "_token_tree_punctuation": {
       "type": "CHOICE",
       "members": [
@@ -11846,6 +11869,10 @@
         "hoisted": true
       }
     },
+    "_kw_operator": {
+      "type": "STRING",
+      "value": ".."
+    },
     "_kw_trailing_comma": {
       "type": "STRING",
       "value": ","
@@ -13052,10 +13079,6 @@
       "annotations": {
         "hoisted": true
       }
-    },
-    "_kw_operator": {
-      "type": "STRING",
-      "value": ".."
     },
     "range_expression_bounded": {
       "type": "PREC_LEFT",

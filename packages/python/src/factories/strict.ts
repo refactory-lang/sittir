@@ -184,7 +184,6 @@ export {
 	buildSuiteEmpty,
 	buildComparisonOperatorComparator,
 	buildYieldFromClause,
-	buildExecStatementGroup,
 	buildTypeParamTypeVar,
 	buildTypeParamTypeVarTuple,
 	buildTypeParamParamSpec,
@@ -234,8 +233,12 @@ export const matchStatement$seated: Seat<
 
 export const execStatement$seated: Seat<
 	T.ExecStatement.BuildArgs,
-	ReturnType<typeof F.buildExecStatement>
-> = K.execStatement$flatten$execStatementGroup(F.buildExecStatement, F.buildExecStatementGroup);
+	ReturnType<typeof F.buildExecStatement>,
+	false,
+	undefined,
+	{},
+	'globals'
+> = K.execStatement$branch(F.buildExecStatement);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.BuildArgs,

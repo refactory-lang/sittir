@@ -58,7 +58,6 @@ export {
 	coerceToExternModifier as buildExternModifier,
 	coerceToVisibilityModifier as buildVisibilityModifier,
 	coerceToBracketedType as buildBracketedType,
-	coerceToQualifiedType as buildQualifiedType,
 	coerceToLifetime as buildLifetime,
 	coerceToArrayType as buildArrayType,
 	coerceToForLifetimes as buildForLifetimes,

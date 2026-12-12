@@ -1036,14 +1036,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.exec: globals's step at execStatementGroup is flattened, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "statement.import.from: names seats a text outside its list container"
   },
   {
@@ -1068,6 +1060,6 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:91213: TS4023 Exported variable 'pattern_rest_map' has or is using name 'NarrowingMember' from external module \"/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-portable/packages/types/src/node-surface\" but cannot be named."
+    "message": "portable/build.ts:91598: TS2345 Argument of type '[{ code: LeafLiteral<TSKindId.Identifier> | Bound | Parsed; globals: number | NamedExpression.Bound | NotOperator.Bound | BooleanOperator.Bound | BinaryOperator.Bound | UnaryOperator.Bound | ... 73 more ... | undefined; locals: number | ... 78 more ... | undefined; }]' is not assignable to parameter of type '[config: { readonly code: ConfigFieldValue<ExecStatement, \"code\">; readonly globals?: ConfigFieldValue<ExecStatement, \"globals\">; readonly locals?: ConfigFieldValue<...>; } & ..., options?: unknown] | ...'."
   }
 ]

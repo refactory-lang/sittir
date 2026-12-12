@@ -17270,6 +17270,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'fragment' | 'name'>;
 		};
 		readonly 'element.macro.token_repetition': {
+			readonly operator: '*' | '+' | '?';
 			readonly separator: string;
 			readonly tokens:
 				| V.Read<RustMap, 'element.macro.token_repetition'>
@@ -17416,9 +17417,10 @@ export interface RustMap extends V.GrammarMap {
 				| T.TokenTreeBrace.Parsed
 				| T.TokenTreeBracket.Parsed
 				| T.TokenTreeParen.Parsed;
-			readonly $forms: V.Form<'kleene'>;
+			readonly $forms: V.Form<'operator'>;
 		};
 		readonly 'element.macro.token_repetition.pattern': {
+			readonly operator: '*' | '+' | '?';
 			readonly separator: string;
 			readonly tokenPatterns:
 				| V.Read<RustMap, 'element.macro.token_binding'>
@@ -17568,7 +17570,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.TokenTreePatternBracket.Parsed
 				| T.TokenTreePatternParen.Parsed;
 			readonly tokens: never;
-			readonly $forms: V.Form<'kleene'>;
+			readonly $forms: V.Form<'operator'>;
 		};
 		readonly 'element.macro.token_tree': {
 			readonly tokens:

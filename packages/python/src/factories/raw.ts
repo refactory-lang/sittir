@@ -187,7 +187,6 @@ export const buildSuiteBlock = dispatched(() => backend().buildSuiteBlock);
 export const buildSuiteEmpty = dispatched(() => backend().buildSuiteEmpty);
 export const buildComparisonOperatorComparator = dispatched(() => backend().buildComparisonOperatorComparator);
 export const buildYieldFromClause = dispatched(() => backend().buildYieldFromClause);
-export const buildExecStatementGroup = dispatched(() => backend().buildExecStatementGroup);
 export const buildTypeParamTypeVar = dispatched(() => backend().buildTypeParamTypeVar);
 export const buildTypeParamTypeVarTuple = dispatched(() => backend().buildTypeParamTypeVarTuple);
 export const buildTypeParamParamSpec = dispatched(() => backend().buildTypeParamParamSpec);
@@ -399,7 +398,6 @@ export const _factoryMap = {
 	suite_empty: buildSuiteEmpty,
 	comparison_operator_comparator: buildComparisonOperatorComparator,
 	yield_from_clause: buildYieldFromClause,
-	exec_statement_group: buildExecStatementGroup,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,

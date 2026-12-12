@@ -140,10 +140,11 @@ export const records = {
 	GlobalStatementNode: { words: 3, builtWords: 3, names: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	NonlocalStatementNode: { words: 3, builtWords: 3, names: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	ExecStatementNode: {
-		words: 4,
-		builtWords: 4,
+		words: 5,
+		builtWords: 5,
 		code: { word: 2, width: 1, forms: 1, built: 2 },
-		exec_statement_group: { word: 3, width: 1, forms: 1, built: 3 }
+		globals: { word: 3, width: 1, forms: 3, built: 3 },
+		locals: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	TypeAliasStatementNode: {
 		words: 5,
@@ -630,12 +631,6 @@ export const records = {
 		primary_expression: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	YieldFromClauseNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
-	ExecStatementGroupNode: {
-		words: 4,
-		builtWords: 4,
-		globals: { word: 2, width: 1, forms: 3, built: 2 },
-		locals: { word: 3, width: 1, forms: 3, built: 3 }
-	},
 	TypeParamTypeVarNode: {
 		words: 4,
 		builtWords: 4,

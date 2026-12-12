@@ -428,9 +428,9 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 207, 211, 212, 213, 214,
 		217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264,
-		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 363
+		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
 	]),
-	import_statement: new Set([142, 187, 363]),
+	import_statement: new Set([142, 187, 362]),
 	future_import_statement: new Set([141, 142, 187, 301]),
 	import_list: new Set([142, 187]),
 	print_statement: new Set([
@@ -462,13 +462,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 207, 211, 212,
 		213, 214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 363
+		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 362
 	]),
 	finally_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 207, 211, 212,
 		213, 214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 363
+		261, 264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 362
 	]),
 	with_item: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 207,
@@ -585,7 +585,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 207, 211, 212, 213, 214,
 		217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 272,
-		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 363
+		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
 	]),
 	subjects: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 207,
@@ -627,8 +627,8 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
 		252, 261, 272, 282, 314
 	]),
-	type_params: new Set([1, 279, 316, 317, 318]),
-	type_params_items: new Set([1, 316, 317, 318]),
+	type_params: new Set([1, 279, 315, 316, 317]),
+	type_params_items: new Set([1, 315, 316, 317]),
 	tuple_pattern_elements: new Set([1, 198, 201, 202, 205, 225, 226, 280]),
 	tuple_elements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 207,
@@ -684,7 +684,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 207, 211, 212, 213, 214,
 		217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264,
-		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 363
+		272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
 	]),
 	suite_block: new Set([185]),
 	suite_empty: new Set([121]),
@@ -695,7 +695,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	type_param_type_var_tuple: new Set([1]),
 	type_param_param_spec: new Set([1]),
-	suite_block_class_declaration: new Set([321]),
+	suite_block_class_declaration: new Set([320]),
 	names: new Set([142, 187]),
 	bare_tuple_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
@@ -3207,10 +3207,22 @@ export function resolveExecStatement_code(value: T.ExecStatement.LooseConfig['co
 	return _resolveOne<T.String | T.Identifier>(value, _K13, _K15);
 }
 
-export function resolveExecStatement_execStatementGroup(
-	value: T.ExecStatement.LooseConfig['execStatementGroup']
-): Admit<T.ExecStatement['_exec_statement_group']> {
-	return _resolveOneBranch<T.ExecStatementGroup>(value, 'exec_statement_group', undefined, true);
+export function resolveExecStatement_globals(
+	value: T.ExecStatement.LooseConfig['globals']
+): Admit<T.ExecStatement['_globals']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () => _resolveOne<T.Expression>(value, _K7, _K8)),
+		[]
+	);
+}
+
+export function resolveExecStatement_locals(
+	value: T.ExecStatement.LooseConfig['locals']
+): Admit<T.ExecStatement['_locals']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () => _resolveOne<T.Expression>(value, _K7, _K8)),
+		[]
+	);
 }
 
 export function coerceToExecStatement<const I extends T.ExecStatement.Loose>(
@@ -3222,7 +3234,8 @@ export function coerceToExecStatement(input: T.ExecStatement.Loose): ReturnType<
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [input]);
 	return F.buildExecStatement({
 		code: resolveExecStatement_code(input.code),
-		execStatementGroup: resolveExecStatement_execStatementGroup(input.execStatementGroup)
+		globals: resolveExecStatement_globals(input.globals),
+		locals: resolveExecStatement_locals(input.locals)
 	});
 }
 
@@ -8507,39 +8520,6 @@ export function coerceToYieldFromClause(input: T.YieldFromClause.Loose): ReturnT
 	);
 }
 
-export function resolveExecStatementGroup_globals(
-	value: T.ExecStatementGroup.LooseConfig['globals']
-): Admit<T.ExecStatementGroup['_globals']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Expression>(value, _K7, _K8)),
-		[]
-	);
-}
-
-export function resolveExecStatementGroup_locals(
-	value: T.ExecStatementGroup.LooseConfig['locals']
-): Admit<T.ExecStatementGroup['_locals']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Expression>(value, _K7, _K8)),
-		[]
-	);
-}
-
-export function coerceToExecStatementGroup<const I extends T.ExecStatementGroup.Loose>(
-	input: RefusingInput<I, T.ExecStatementGroup.Loose>
-): ReturnType<typeof F.buildExecStatementGroup>;
-export function coerceToExecStatementGroup(
-	input: T.ExecStatementGroup.Loose
-): ReturnType<typeof F.buildExecStatementGroup> {
-	if (!_isLooseConfig<T.ExecStatementGroup.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildExecStatementGroup>;
-	currentHandle()?.admit?.(TSKindId.ExecStatementGroup, [input]);
-	return F.buildExecStatementGroup({
-		globals: resolveExecStatementGroup_globals(input.globals),
-		locals: resolveExecStatementGroup_locals(input.locals)
-	});
-}
-
 export function resolveTypeParamTypeVar_name(
 	value: T.TypeParamTypeVar.LooseConfig['name']
 ): Admit<T.TypeParamTypeVar['_name']> {
@@ -9373,7 +9353,6 @@ export interface _FromMap {
 	readonly suite_empty: typeof coerceToSuiteEmpty;
 	readonly comparison_operator_comparator: typeof coerceToComparisonOperatorComparator;
 	readonly yield_from_clause: typeof coerceToYieldFromClause;
-	readonly exec_statement_group: typeof coerceToExecStatementGroup;
 	readonly type_param_type_var: typeof coerceToTypeParamTypeVar;
 	readonly type_param_type_var_tuple: typeof coerceToTypeParamTypeVarTuple;
 	readonly type_param_param_spec: typeof coerceToTypeParamParamSpec;
@@ -9580,7 +9559,6 @@ export const _fromMap: _FromMap = {
 	suite_empty: coerceToSuiteEmpty,
 	comparison_operator_comparator: coerceToComparisonOperatorComparator,
 	yield_from_clause: coerceToYieldFromClause,
-	exec_statement_group: coerceToExecStatementGroup,
 	type_param_type_var: coerceToTypeParamTypeVar,
 	type_param_type_var_tuple: coerceToTypeParamTypeVarTuple,
 	type_param_param_spec: coerceToTypeParamParamSpec,
@@ -9705,7 +9683,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		dictionary_splat: ['expression'],
 		global_statement: ['names'],
 		nonlocal_statement: ['names'],
-		exec_statement: ['code', 'execStatementGroup'],
+		exec_statement: ['code', 'globals', 'locals'],
 		type_alias_statement: ['name', 'typeParameters', 'value'],
 		class_definition: ['name', 'typeParameters', 'bases', 'body'],
 		type_parameter: ['types'],
@@ -9829,7 +9807,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		suite_empty: ['newline'],
 		comparison_operator_comparator: ['operators', 'primaryExpression'],
 		yield_from_clause: ['expression'],
-		exec_statement_group: ['globals', 'locals'],
 		type_param_type_var: ['name', 'bounds'],
 		type_param_type_var_tuple: ['name'],
 		type_param_param_spec: ['name'],

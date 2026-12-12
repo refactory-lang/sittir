@@ -153,7 +153,7 @@ export interface KindMembers {
 		| TSKindId.IntegerDecimalLong
 		| TSKindId.IntegerDecimalImaginary
 		| TSKindId.IntegerDecimalPlain;
-	[320]:
+	[319]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -794,9 +794,6 @@ export interface IsGuards {
 	yieldFromClause<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.YieldFromClause };
-	execStatementGroup<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ExecStatementGroup };
 	typeParamTypeVar<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeParamTypeVar };
@@ -1356,14 +1353,14 @@ const _supertype_escapeSequence_ids = new Set<number>([104, 105, 106, 107, 108, 
 const _supertype_integer_ids = new Set<number>([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
 const _supertype_float_ids = new Set<number>([101, 102, 103]);
 const _supertype_lineContinuation_ids = new Set<number>([111, 112]);
-const _supertype_typeParam_ids = new Set<number>([316, 317, 318]);
+const _supertype_typeParam_ids = new Set<number>([315, 316, 317]);
 const _supertype_integerHex_ids = new Set<number>([90, 91]);
 const _supertype_integerOctal_ids = new Set<number>([92, 93]);
 const _supertype_integerBinary_ids = new Set<number>([94, 95]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
-const _supertype_320_ids = new Set<number>([135, 362, 156, 162, 163, 164, 167, 319, 179, 323, 159]);
+const _supertype_319_ids = new Set<number>([135, 361, 156, 162, 163, 164, 167, 318, 179, 322, 159]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
@@ -1382,7 +1379,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.IntegerBinary, _supertype_integerBinary_ids],
 	[TSKindId.IntegerLegacyOctal, _supertype_integerLegacyOctal_ids],
 	[TSKindId.IntegerDecimal, _supertype_integerDecimal_ids],
-	[320, _supertype_320_ids]
+	[319, _supertype_319_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -1626,7 +1623,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_SplatPatternList_guard = _g(TSKindId.SplatPatternList);
 	const _kind_SplatPatternDictionary_guard = _g(TSKindId.SplatPatternDictionary);
 	const _kind_ComparisonOperatorComparator_guard = _g(TSKindId.ComparisonOperatorComparator);
-	const _kind_ExecStatementGroup_guard = _g(TSKindId.ExecStatementGroup);
 	const _kind_StringStart_guard = _g(TSKindId.StringStart);
 	const _kind_StringEnd_guard = _g(TSKindId.StringEnd);
 	const _kind_ConstructorDeclaration_guard = _g(TSKindId.ConstructorDeclaration);
@@ -2052,7 +2048,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		suiteEmpty: _kind_SuiteEmpty_guard,
 		comparisonOperatorComparator: _kind_ComparisonOperatorComparator_guard,
 		yieldFromClause: _kind_YieldFromClause_guard,
-		execStatementGroup: _kind_ExecStatementGroup_guard,
 		typeParamTypeVar: _kind_TypeParamTypeVar_guard,
 		typeParamTypeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		typeParamParamSpec: _kind_TypeParamParamSpec_guard,

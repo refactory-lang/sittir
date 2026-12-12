@@ -151,6 +151,16 @@ const OR_PATTERN_CASES_GAP = [
 	}
 ] as const;
 
+const QUALIFIED_SELF_GAP = [
+	{
+		text: 'fn f() { <T as Tr>::f(); }\n',
+		form: ['<', { symbol: 'qualified_type' }, '>'],
+		kind: 'bracketed_type',
+		meaning:
+			'syn holds a qualified self as one node, its trait optional (QSelf: `<T>::f` and `<T as Tr>::f`), as rustc does (QSelf { ty, position }); tree-sitter splits `<T as Tr>` across bracketed_type and a qualified_type inside it'
+	}
+] as const;
+
 const METAVARIABLE_OUTSIDE_MACRO =
 	"Rust reference Macros By Example: a metavariable `$name` is a token of a macro matcher or transcriber, which only a macro's token trees hold; no Type, Expression, Path, function name or GenericParam begins with `$` (rustc: expected type, expression or identifier, found `$`)";
 
@@ -367,7 +377,6 @@ export default grammar(enrich(base), wire({
 
 	edits: {
 		comment: { 0: arm.default },
-		bracketed_type: { 1: field('type') },
 		else_clause: { 1: field('body') },
 		generic_pattern: { 0: field('name') },
 		integer_literal: {
@@ -412,12 +421,12 @@ export default grammar(enrich(base), wire({
 
 		token_repetition: {
 			4: field('separator'),
-			5: field('kleene')
+			5: field('operator')
 		},
 
 		token_repetition_pattern: {
 			4: field('separator'),
-			5: field('kleene')
+			5: field('operator')
 		},
 
 		field_initializer_list: {
@@ -733,6 +742,9 @@ export default grammar(enrich(base), wire({
 		),
 
 		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
+
+		bracketed_type: reauthored('semantic-gap', QUALIFIED_SELF_GAP, ($) => seq('<', field('type', $._type), optional($._bracketed_type_optional1), '>')),
+		_bracketed_type_optional1: vocabulary(($) => seq('as', field('trait', $._type))),
 
 		// The wildcard `_` is a bare literal alternative of the `_pattern`
 		// supertype choice, so it is one of PatternWithoutRange's arms. At multi-valued list positions (`sepBy(',',

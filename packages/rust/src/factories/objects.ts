@@ -443,24 +443,24 @@ export function buildTokenRepetitionPattern(config: T.TokenRepetitionPattern.Con
 		config.tokenPatterns ?? []
 	);
 	const _separator = config.separator;
-	const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
+	const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'token_repetition_pattern', {
 			tokenPatterns: _token_patterns,
 			separator: _separator,
-			kleene: _kleene
+			operator: _operator
 		});
 	const node = {
 		$type: TSKindId.TokenRepetitionPattern as const,
 		_token_patterns,
 		_separator,
-		_kleene,
+		_operator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		tokenPatterns: objectTokenRepetitionPattern$tokenPatterns,
 		separator: objectTokenRepetitionPattern$separator,
-		kleene: objectTokenRepetitionPattern$kleene,
+		operator: objectTokenRepetitionPattern$operator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -476,7 +476,7 @@ export function buildTokenRepetitionPattern(config: T.TokenRepetitionPattern.Con
 	node.$with = {
 		tokenPatterns: objectTokenRepetitionPattern$with$tokenPatterns,
 		separator: objectTokenRepetitionPattern$with$separator,
-		kleene: objectTokenRepetitionPattern$with$kleene,
+		operator: objectTokenRepetitionPattern$with$operator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -509,9 +509,9 @@ function buildTokenRepetitionPattern$with(node: Held, setter: string, args: read
 			return applySetter(args, (value?: Admit<T.TokenRepetitionPatternText>) =>
 				rebuilt(node, handle, () => buildTokenRepetitionPattern({ ...config, separator: value }))
 			);
-		case 'kleene':
-			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetitionPattern.Config>['kleene']>) =>
-				rebuilt(node, handle, () => buildTokenRepetitionPattern({ ...config, kleene: value }))
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetitionPattern.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildTokenRepetitionPattern({ ...config, operator: value }))
 			);
 	}
 	throw new Error(`token_repetition_pattern has no $with.${setter}`);
@@ -522,8 +522,8 @@ export function objectTokenRepetitionPattern$tokenPatterns(this: Held & Readonly
 export function objectTokenRepetitionPattern$separator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_separator');
 }
-export function objectTokenRepetitionPattern$kleene(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._kleene;
+export function objectTokenRepetitionPattern$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._operator;
 }
 export function objectTokenRepetitionPattern$with$tokenPatterns(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'tokenPatterns', args);
@@ -531,8 +531,8 @@ export function objectTokenRepetitionPattern$with$tokenPatterns(this: WithMember
 export function objectTokenRepetitionPattern$with$separator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'separator', args);
 }
-export function objectTokenRepetitionPattern$with$kleene(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'kleene', args);
+export function objectTokenRepetitionPattern$with$operator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'operator', args);
 }
 
 export function buildTokenRepetitionPatternText(
@@ -582,20 +582,20 @@ export function buildTokenRepetition(config: T.TokenRepetition.Config): T.TokenR
 	currentHandle()?.admit?.(TSKindId.TokenRepetition, [config]);
 	const _tokens = listStorage<NonNullable<T.TokenRepetition['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
+	const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, kleene: _kleene });
+		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, operator: _operator });
 	const node = {
 		$type: TSKindId.TokenRepetition as const,
 		_tokens,
 		_separator,
-		_kleene,
+		_operator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		tokens: objectTokenRepetition$tokens,
 		separator: objectTokenRepetition$separator,
-		kleene: objectTokenRepetition$kleene,
+		operator: objectTokenRepetition$operator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -611,7 +611,7 @@ export function buildTokenRepetition(config: T.TokenRepetition.Config): T.TokenR
 	node.$with = {
 		tokens: objectTokenRepetition$with$tokens,
 		separator: objectTokenRepetition$with$separator,
-		kleene: objectTokenRepetition$with$kleene,
+		operator: objectTokenRepetition$with$operator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -632,9 +632,9 @@ function buildTokenRepetition$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (value?: Admit<T.TokenRepetitionPatternText>) =>
 				rebuilt(node, handle, () => buildTokenRepetition({ ...config, separator: value }))
 			);
-		case 'kleene':
-			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetition.Config>['kleene']>) =>
-				rebuilt(node, handle, () => buildTokenRepetition({ ...config, kleene: value }))
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetition.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildTokenRepetition({ ...config, operator: value }))
 			);
 	}
 	throw new Error(`token_repetition has no $with.${setter}`);
@@ -645,8 +645,8 @@ export function objectTokenRepetition$tokens(this: Held & Readonly<Record<string
 export function objectTokenRepetition$separator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_separator');
 }
-export function objectTokenRepetition$kleene(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._kleene;
+export function objectTokenRepetition$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._operator;
 }
 export function objectTokenRepetition$with$tokens(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'tokens', args);
@@ -654,8 +654,8 @@ export function objectTokenRepetition$with$tokens(this: WithMembers, ...args: un
 export function objectTokenRepetition$with$separator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'separator', args);
 }
-export function objectTokenRepetition$with$kleene(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'kleene', args);
+export function objectTokenRepetition$with$operator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'operator', args);
 }
 
 export function buildNonSpecialToken<
@@ -6262,70 +6262,24 @@ export function objectVisibilityModifier$with$content(this: WithMembers, ...args
 	return callSetter(this, 'content', args);
 }
 
-export function buildBracketedType<V extends Admit<T.Type | T.QualifiedType>>(
-	value: V & RefuseUndeclared<V>
-): T.BracketedType.Bound;
-export function buildBracketedType(value: Admit<T.Type | T.QualifiedType>): T.BracketedType.Bound {
-	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(value);
+export function buildBracketedType<
+	TypeSlot extends T.BracketedType.Config['type'],
+	TraitSlot extends T.BracketedType.Config['trait']
+>(config: RefusingConfig<T.BracketedType.Config, { type: TypeSlot; trait: TraitSlot }>): T.BracketedType.Bound;
+export function buildBracketedType(config: T.BracketedType.Config): T.BracketedType.Bound {
+	currentHandle()?.admit?.(TSKindId.BracketedType, [config]);
+	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(config.type);
+	const _trait = kindIdStorage<NonNullable<T.BracketedType['_trait']>>(config.trait);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type });
+	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type, trait: _trait });
 	const node = {
 		$type: TSKindId.BracketedType as const,
 		_type,
+		_trait,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		type: objectBracketedType$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildBracketedType$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: objectBracketedType$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.BracketedType.Bound;
-}
-
-function buildBracketedType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type | T.QualifiedType>>) =>
-				rebuilt(node, handle, () => buildBracketedType(value))
-			);
-	}
-	throw new Error(`bracketed_type has no $with.${setter}`);
-}
-export function objectBracketedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectBracketedType$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-
-export function buildQualifiedType<
-	TypeSlot extends T.QualifiedType.Config['type'],
-	AliasSlot extends T.QualifiedType.Config['alias']
->(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; alias: AliasSlot }>): T.QualifiedType.Bound;
-export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
-	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
-	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
-	const node = {
-		$type: TSKindId.QualifiedType as const,
-		_type,
-		_alias,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		type: objectQualifiedType$type,
-		alias: objectQualifiedType$alias,
+		trait: objectBracketedType$trait,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -6335,40 +6289,40 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[INPUT]: config,
-		[WITH]: buildQualifiedType$with,
+		[WITH]: buildBracketedType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: objectQualifiedType$with$type, alias: objectQualifiedType$with$alias, [RECEIVER]: node };
+	node.$with = { type: objectBracketedType$with$type, trait: objectBracketedType$with$trait, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.QualifiedType.Bound;
+	return node as unknown as T.BracketedType.Bound;
 }
 
-function buildQualifiedType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function buildBracketedType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.QualifiedType.Config;
+	const config = node[INPUT] as T.BracketedType.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['type']>) =>
-				rebuilt(node, handle, () => buildQualifiedType({ ...config, type: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.BracketedType.Config>['type']>) =>
+				rebuilt(node, handle, () => buildBracketedType({ ...config, type: value }))
 			);
-		case 'alias':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildQualifiedType({ ...config, alias: value }))
+		case 'trait':
+			return applySetter(args, (value?: Admit<NonNullable<T.BracketedType.Config>['trait']>) =>
+				rebuilt(node, handle, () => buildBracketedType({ ...config, trait: value }))
 			);
 	}
-	throw new Error(`qualified_type has no $with.${setter}`);
+	throw new Error(`bracketed_type has no $with.${setter}`);
 }
-export function objectQualifiedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectBracketedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
 }
-export function objectQualifiedType$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_alias');
+export function objectBracketedType$trait(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_trait');
 }
-export function objectQualifiedType$with$type(this: WithMembers, ...args: unknown[]): unknown {
+export function objectBracketedType$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
 }
-export function objectQualifiedType$with$alias(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alias', args);
+export function objectBracketedType$with$trait(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'trait', args);
 }
 
 export function buildLifetime<V extends Admit<T.Identifier>>(value: V & RefuseUndeclared<V>): T.Lifetime.Bound;
@@ -10454,8 +10408,8 @@ export function buildClosureParameters(
 	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(children, [
 		[
 			[
-				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 479, 482, 433, 420, 421, 419, 434, 435
+				331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318, 323,
+				316, 324, 325, 320, 321, 479, 482, 433, 420, 421, 419, 434, 435
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -24397,7 +24351,6 @@ export type FluentKindMap = {
 	extern_modifier: T.ExternModifier.Bound;
 	visibility_modifier: T.VisibilityModifier.Bound;
 	bracketed_type: T.BracketedType.Bound;
-	qualified_type: T.QualifiedType.Bound;
 	lifetime: T.Lifetime.Bound;
 	array_type: T.ArrayType.Bound;
 	for_lifetimes: T.ForLifetimes.Bound;
@@ -24674,7 +24627,6 @@ export const _factoryMap = {
 	extern_modifier: buildExternModifier,
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
-	qualified_type: buildQualifiedType,
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
 	for_lifetimes: buildForLifetimes,

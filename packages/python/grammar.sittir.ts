@@ -240,8 +240,7 @@ export default grammar(enrich(base), wire({
 				),
 				$.primary_expression
 			),
-		yield_from_clause: ($) => seq('from', $.expression),
-		exec_statement_group: ($) => seq('in', field('globals', $.expression), optional($._exec_statement_group_optional1))
+		yield_from_clause: ($) => seq('from', $.expression)
 	},
 	options: {
 		decorator: { '"@"/after': preference('tight') },
@@ -573,10 +572,8 @@ export default grammar(enrich(base), wire({
 			const [hex, octal, binary, decimal] = original.content.members;
 			return token(choice(hex, octal, binary, seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)), decimal));
 		}),
-		exec_statement: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($, original) =>
-			edit(original, { 2: optional(seq('in', field('globals', $.expression), optional($._exec_statement_group_optional1))) })
-		),
-		_exec_statement_group_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
+		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
+		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>
 			seq('assert', field('condition', $.expression), optional($._assert_statement_optional1))
 		),

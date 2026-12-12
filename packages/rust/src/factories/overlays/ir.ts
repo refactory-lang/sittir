@@ -56,7 +56,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly externModifier: Builders['buildExternModifier'];
 	readonly visibilityModifier: Overlay.Routes<Builders>['visibilityModifier'];
 	readonly bracketedType: Builders['buildBracketedType'];
-	readonly qualifiedType: Builders['buildQualifiedType'];
 	readonly lifetime: Builders['buildLifetime'];
 	readonly arrayType: Builders['buildArrayType'];
 	readonly forLifetimes: Builders['buildForLifetimes'];
@@ -920,7 +919,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		externModifier: $at('buildExternModifier'),
 		visibilityModifier: visibilityModifier,
 		bracketedType: $at('buildBracketedType'),
-		qualifiedType: $at('buildQualifiedType'),
 		lifetime: $at('buildLifetime'),
 		arrayType: $at('buildArrayType'),
 		forLifetimes: $at('buildForLifetimes'),

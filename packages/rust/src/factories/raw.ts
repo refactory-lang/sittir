@@ -58,7 +58,6 @@ export const buildParameter = dispatched(() => backend().buildParameter);
 export const buildExternModifier = dispatched(() => backend().buildExternModifier);
 export const buildVisibilityModifier = dispatched(() => backend().buildVisibilityModifier);
 export const buildBracketedType = dispatched(() => backend().buildBracketedType);
-export const buildQualifiedType = dispatched(() => backend().buildQualifiedType);
 export const buildLifetime = dispatched(() => backend().buildLifetime);
 export const buildArrayType = dispatched(() => backend().buildArrayType);
 export const buildForLifetimes = dispatched(() => backend().buildForLifetimes);
@@ -336,7 +335,6 @@ export const _factoryMap = {
 	extern_modifier: buildExternModifier,
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
-	qualified_type: buildQualifiedType,
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
 	for_lifetimes: buildForLifetimes,

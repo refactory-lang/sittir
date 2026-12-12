@@ -2248,26 +2248,10 @@
             "named": true
           }
         ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "exec_statement_group",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "exec_statement_group",
-    "named": true,
-    "fields": {
+      },
       "globals": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "expression",

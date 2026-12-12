@@ -30,7 +30,7 @@ export const records = {
 		builtWords: 5,
 		token_patterns: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		separator: { word: 3, width: 1, forms: 1, built: 3 },
-		kleene: { word: 4, width: 1, forms: 2, built: 4 }
+		operator: { word: 4, width: 1, forms: 2, built: 4 }
 	},
 	TokenRepetitionPatternTextNode: { words: 2, builtWords: 2 },
 	TokenRepetitionNode: {
@@ -38,7 +38,7 @@ export const records = {
 		builtWords: 5,
 		tokens: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		separator: { word: 3, width: 1, forms: 1, built: 3 },
-		kleene: { word: 4, width: 1, forms: 2, built: 4 }
+		operator: { word: 4, width: 1, forms: 2, built: 4 }
 	},
 	NonSpecialTokenNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	AttributeItemNode: { words: 3, builtWords: 3, attribute: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -252,12 +252,11 @@ export const records = {
 	},
 	ExternModifierNode: { words: 3, builtWords: 3, abi: { word: 2, width: 1, forms: 1, built: 2 } },
 	VisibilityModifierNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
-	BracketedTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
-	QualifiedTypeNode: {
+	BracketedTypeNode: {
 		words: 4,
 		builtWords: 4,
 		type_: { word: 2, width: 1, forms: 3, built: 2 },
-		alias: { word: 3, width: 1, forms: 3, built: 3 }
+		trait_: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	LifetimeNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, forms: 1, built: 2 } },
 	ArrayTypeNode: {

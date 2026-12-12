@@ -57,7 +57,6 @@ export {
 	buildExternModifier,
 	buildVisibilityModifier,
 	buildBracketedType,
-	buildQualifiedType,
 	buildLifetime,
 	buildArrayType,
 	buildForLifetimes,

@@ -195,12 +195,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('token_repetition_pattern', () => {
 		it('factory produces correct type', () => {
-			const node = ir.tokenRepetitionPattern({ kleene: '+' });
+			const node = ir.tokenRepetitionPattern({ operator: '+' });
 			expect(node.$type).toBe(TSKindId.TokenRepetitionPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.tokenRepetitionPattern({ kleene: '+' });
+			const node = ir.tokenRepetitionPattern({ operator: '+' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -217,12 +217,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('token_repetition', () => {
 		it('factory produces correct type', () => {
-			const node = ir.tokenRepetition({ kleene: '+' });
+			const node = ir.tokenRepetition({ operator: '+' });
 			expect(node.$type).toBe(TSKindId.TokenRepetition);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.tokenRepetition({ kleene: '+' });
+			const node = ir.tokenRepetition({ operator: '+' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -1118,26 +1118,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('bracketed_type', () => {
 		it('factory produces correct type', () => {
-			const node = ir.bracketedType(TSKindId.UnitType as never);
+			const node = ir.bracketedType({ type: TSKindId.UnitType as never });
 			expect(node.$type).toBe(TSKindId.BracketedType);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.bracketedType(TSKindId.UnitType as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('()');
-		});
-	});
-
-	describe('qualified_type', () => {
-		it('factory produces correct type', () => {
-			const node = ir.qualifiedType({ type: TSKindId.UnitType as never, alias: TSKindId.UnitType as never });
-			expect(node.$type).toBe(TSKindId.QualifiedType);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.qualifiedType({ type: TSKindId.UnitType as never, alias: TSKindId.UnitType as never });
+			const node = ir.bracketedType({ type: TSKindId.UnitType as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

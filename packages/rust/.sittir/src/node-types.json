@@ -1709,16 +1709,22 @@
     "type": "bracketed_type",
     "named": true,
     "fields": {
+      "trait": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "_type",
+            "named": true
+          }
+        ]
+      },
       "type": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "_type",
-            "named": true
-          },
-          {
-            "type": "qualified_type",
             "named": true
           }
         ]
@@ -5439,32 +5445,6 @@
     }
   },
   {
-    "type": "qualified_type",
-    "named": true,
-    "fields": {
-      "alias": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "_type",
-            "named": true
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "_type",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "range_expression_bounded",
     "named": true,
     "fields": {
@@ -6607,7 +6587,7 @@
     "type": "token_repetition",
     "named": true,
     "fields": {
-      "kleene": {
+      "operator": {
         "multiple": false,
         "required": true,
         "types": [
@@ -6663,7 +6643,7 @@
     "type": "token_repetition_pattern",
     "named": true,
     "fields": {
-      "kleene": {
+      "operator": {
         "multiple": false,
         "required": true,
         "types": [

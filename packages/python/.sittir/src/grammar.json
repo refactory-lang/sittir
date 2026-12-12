@@ -1896,13 +1896,11 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_exec_statement_group"
-              },
-              "named": true,
-              "value": "exec_statement_group"
+              "type": "SYMBOL",
+              "name": "_exec_statement_optional1",
+              "annotations": {
+                "symbolSource": "group-lift"
+              }
             },
             {
               "type": "BLANK"
@@ -6651,6 +6649,38 @@
         "hoisted": true
       }
     },
+    "_exec_statement_optional1": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "in"
+        },
+        {
+          "type": "FIELD",
+          "name": "globals",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "__exec_statement_optional1_optional1"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
     "types": {
       "type": "SEQ",
       "members": [
@@ -7270,7 +7300,7 @@
         }
       ]
     },
-    "_exec_statement_group_optional1": {
+    "__exec_statement_optional1_optional1": {
       "type": "SEQ",
       "members": [
         {
@@ -9929,41 +9959,6 @@
         "hoisted": true
       }
     },
-    "_exec_statement_group": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "in"
-        },
-        {
-          "type": "FIELD",
-          "name": "globals",
-          "content": {
-            "type": "SYMBOL",
-            "name": "expression"
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_exec_statement_group_optional1"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "type_param_type_var": {
       "type": "SEQ",
       "members": [
@@ -10621,6 +10616,7 @@
     "_except_clause_exception_as_optional1",
     "_raise_statement_optional1",
     "_function_definition_optional1",
+    "_exec_statement_optional1",
     "_kw_async",
     "_augmented_assignment_operator",
     "_kw_negative",

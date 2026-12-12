@@ -519,21 +519,21 @@ export function buildTokenRepetitionPattern(config: T.TokenRepetitionPattern.Con
 		config.tokenPatterns ?? []
 	);
 	const _separator = config.separator;
-	const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
+	const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'token_repetition_pattern', {
 			tokenPatterns: _token_patterns,
 			separator: _separator,
-			kleene: _kleene
+			operator: _operator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _kleene });
+	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetitionPattern as const);
 		storeList(arena, record, 2, _token_patterns);
 		storeCell(arena, record, 3, _separator);
-		storeCell(arena, record, 4, _kleene);
+		storeCell(arena, record, 4, _operator);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -548,21 +548,21 @@ function buildTokenRepetitionPattern$patch(
 		config.tokenPatterns ?? []
 	);
 	const _separator = config.separator;
-	const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
+	const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'token_repetition_pattern', {
 			tokenPatterns: _token_patterns,
 			separator: _separator,
-			kleene: _kleene
+			operator: _operator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _kleene });
+	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TokenRepetitionPattern as const);
 		patchList(arena, record, 2, 2, _token_patterns);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'kleene', _kleene));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -572,14 +572,14 @@ function buildTokenRepetitionPattern$set(
 	...[slot, input]:
 		| ['tokenPatterns', Partial<T.TokenRepetitionPattern.Config>]
 		| ['separator', Partial<T.TokenRepetitionPattern.Config>]
-		| ['kleene', Partial<T.TokenRepetitionPattern.Config>]
+		| ['operator', Partial<T.TokenRepetitionPattern.Config>]
 ): T.TokenRepetitionPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'tokenPatterns':
 			case 'separator':
-			case 'kleene':
+			case 'operator':
 				return buildTokenRepetitionPattern$patch(source, {
 					...(inputs.config as T.TokenRepetitionPattern.Config),
 					...input
@@ -613,16 +613,16 @@ function buildTokenRepetitionPattern$set(
 				_separator
 			) as unknown as T.TokenRepetitionPattern.Bound;
 		}
-		case 'kleene': {
+		case 'operator': {
 			const config = input;
-			const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
+			const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
 			return setSlot(
 				source,
 				TSKindId.TokenRepetitionPattern as const,
 				'token_repetition_pattern',
 				2,
-				'kleene',
-				_kleene
+				'operator',
+				_operator
 			) as unknown as T.TokenRepetitionPattern.Bound;
 		}
 	}
@@ -654,9 +654,9 @@ function withTokenRepetitionPattern(node: object, setter: string, args: readonly
 			return applySetter(args, (value?: Admit<T.TokenRepetitionPatternText>) =>
 				rebuilt(node, handle, () => buildTokenRepetitionPattern$set(node, 'separator', { separator: value }))
 			);
-		case 'kleene':
-			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetitionPattern.Config>['kleene']>) =>
-				rebuilt(node, handle, () => buildTokenRepetitionPattern$set(node, 'kleene', { kleene: value }))
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetitionPattern.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildTokenRepetitionPattern$set(node, 'operator', { operator: value }))
 			);
 	}
 	throw new Error(`token_repetition_pattern has no $with.${setter}`);
@@ -715,17 +715,17 @@ export function buildTokenRepetition(config: T.TokenRepetition.Config): T.TokenR
 	currentHandle()?.admit?.(TSKindId.TokenRepetition, [config]);
 	const _tokens = listStorage<NonNullable<T.TokenRepetition['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
+	const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, kleene: _kleene });
+		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, operator: _operator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _kleene });
+	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetition as const);
 		storeList(arena, record, 2, _tokens);
 		storeCell(arena, record, 3, _separator);
-		storeCell(arena, record, 4, _kleene);
+		storeCell(arena, record, 4, _operator);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -735,17 +735,17 @@ function buildTokenRepetition$patch(source: object, config: T.TokenRepetition.Co
 	currentHandle()?.admit?.(TSKindId.TokenRepetition, [config]);
 	const _tokens = listStorage<NonNullable<T.TokenRepetition['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
+	const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, kleene: _kleene });
+		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, operator: _operator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _kleene });
+	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TokenRepetition as const);
 		patchList(arena, record, 2, 2, _tokens);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'kleene', _kleene));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -755,14 +755,14 @@ function buildTokenRepetition$set(
 	...[slot, input]:
 		| ['tokens', Partial<T.TokenRepetition.Config>]
 		| ['separator', Partial<T.TokenRepetition.Config>]
-		| ['kleene', Partial<T.TokenRepetition.Config>]
+		| ['operator', Partial<T.TokenRepetition.Config>]
 ): T.TokenRepetition.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'tokens':
 			case 'separator':
-			case 'kleene':
+			case 'operator':
 				return buildTokenRepetition$patch(source, { ...(inputs.config as T.TokenRepetition.Config), ...input });
 		}
 	}
@@ -791,16 +791,16 @@ function buildTokenRepetition$set(
 				_separator
 			) as unknown as T.TokenRepetition.Bound;
 		}
-		case 'kleene': {
+		case 'operator': {
 			const config = input;
-			const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
+			const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
 			return setSlot(
 				source,
 				TSKindId.TokenRepetition as const,
 				'token_repetition',
 				2,
-				'kleene',
-				_kleene
+				'operator',
+				_operator
 			) as unknown as T.TokenRepetition.Bound;
 		}
 	}
@@ -818,9 +818,9 @@ function withTokenRepetition(node: object, setter: string, args: readonly unknow
 			return applySetter(args, (value?: Admit<T.TokenRepetitionPatternText>) =>
 				rebuilt(node, handle, () => buildTokenRepetition$set(node, 'separator', { separator: value }))
 			);
-		case 'kleene':
-			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetition.Config>['kleene']>) =>
-				rebuilt(node, handle, () => buildTokenRepetition$set(node, 'kleene', { kleene: value }))
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetition.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildTokenRepetition$set(node, 'operator', { operator: value }))
 			);
 	}
 	throw new Error(`token_repetition has no $with.${setter}`);
@@ -7980,136 +7980,95 @@ function withVisibilityModifier(node: object, setter: string, args: readonly unk
 	throw new Error(`visibility_modifier has no $with.${setter}`);
 }
 
-export function buildBracketedType<V extends Admit<T.Type | T.QualifiedType>>(
-	value: V & RefuseUndeclared<V>
-): T.BracketedType.Bound;
-export function buildBracketedType(value: Admit<T.Type | T.QualifiedType>): T.BracketedType.Bound {
-	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(value);
+export function buildBracketedType<
+	TypeSlot extends T.BracketedType.Config['type'],
+	TraitSlot extends T.BracketedType.Config['trait']
+>(config: RefusingConfig<T.BracketedType.Config, { type: TypeSlot; trait: TraitSlot }>): T.BracketedType.Bound;
+export function buildBracketedType(config: T.BracketedType.Config): T.BracketedType.Bound {
+	currentHandle()?.admit?.(TSKindId.BracketedType, [config]);
+	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(config.type);
+	const _trait = kindIdStorage<NonNullable<T.BracketedType['_trait']>>(config.trait);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type });
+	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type, trait: _trait });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.BracketedType as const, { _type });
+	handle?.verifyStored?.(TSKindId.BracketedType as const, { _type, _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BracketedType as const);
 		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.BracketedType.Bound;
 	});
 }
 
-function buildBracketedType$patch(source: object, value: Admit<T.Type | T.QualifiedType>): T.BracketedType.Bound {
-	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(value);
+function buildBracketedType$patch(source: object, config: T.BracketedType.Config): T.BracketedType.Bound {
+	currentHandle()?.admit?.(TSKindId.BracketedType, [config]);
+	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(config.type);
+	const _trait = kindIdStorage<NonNullable<T.BracketedType['_trait']>>(config.trait);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type });
+	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type, trait: _trait });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.BracketedType as const, { _type });
+	handle?.verifyStored?.(TSKindId.BracketedType as const, { _type, _trait });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BracketedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
 		const node = arena.view(record);
 		return node as unknown as T.BracketedType.Bound;
 	});
 }
-function withBracketedType(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type | T.QualifiedType>>) =>
-				rebuilt(node, handle, () => buildBracketedType$patch(node, value))
-			);
-	}
-	throw new Error(`bracketed_type has no $with.${setter}`);
-}
-
-export function buildQualifiedType<
-	TypeSlot extends T.QualifiedType.Config['type'],
-	AliasSlot extends T.QualifiedType.Config['alias']
->(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; alias: AliasSlot }>): T.QualifiedType.Bound;
-export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
-	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
-	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.QualifiedType as const);
-		storeCell(arena, record, 2, _type);
-		storeCell(arena, record, 3, _alias);
-		const node = arena.view(record);
-		return node as unknown as T.QualifiedType.Bound;
-	});
-}
-
-function buildQualifiedType$patch(source: object, config: T.QualifiedType.Config): T.QualifiedType.Bound {
-	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
-	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.QualifiedType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'alias', _alias));
-		const node = arena.view(record);
-		return node as unknown as T.QualifiedType.Bound;
-	});
-}
-function buildQualifiedType$set(
+function buildBracketedType$set(
 	source: object,
-	...[slot, input]: ['type', Partial<T.QualifiedType.Config>] | ['alias', Partial<T.QualifiedType.Config>]
-): T.QualifiedType.Bound {
+	...[slot, input]: ['type', Partial<T.BracketedType.Config>] | ['trait', Partial<T.BracketedType.Config>]
+): T.BracketedType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'type':
-			case 'alias':
-				return buildQualifiedType$patch(source, { ...(inputs.config as T.QualifiedType.Config), ...input });
+			case 'trait':
+				return buildBracketedType$patch(source, { ...(inputs.config as T.BracketedType.Config), ...input });
 		}
 	}
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
+			const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(config.type);
 			return setSlot(
 				source,
-				TSKindId.QualifiedType as const,
-				'qualified_type',
+				TSKindId.BracketedType as const,
+				'bracketed_type',
 				0,
 				'type',
 				_type
-			) as unknown as T.QualifiedType.Bound;
+			) as unknown as T.BracketedType.Bound;
 		}
-		case 'alias': {
+		case 'trait': {
 			const config = input;
-			const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
+			const _trait = kindIdStorage<NonNullable<T.BracketedType['_trait']>>(config.trait);
 			return setSlot(
 				source,
-				TSKindId.QualifiedType as const,
-				'qualified_type',
+				TSKindId.BracketedType as const,
+				'bracketed_type',
 				1,
-				'alias',
-				_alias
-			) as unknown as T.QualifiedType.Bound;
+				'trait',
+				_trait
+			) as unknown as T.BracketedType.Bound;
 		}
 	}
 }
-function withQualifiedType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withBracketedType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['type']>) =>
-				rebuilt(node, handle, () => buildQualifiedType$set(node, 'type', { type: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.BracketedType.Config>['type']>) =>
+				rebuilt(node, handle, () => buildBracketedType$set(node, 'type', { type: value }))
 			);
-		case 'alias':
-			return applySetter(args, (value: Admit<NonNullable<T.QualifiedType.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildQualifiedType$set(node, 'alias', { alias: value }))
+		case 'trait':
+			return applySetter(args, (value?: Admit<NonNullable<T.BracketedType.Config>['trait']>) =>
+				rebuilt(node, handle, () => buildBracketedType$set(node, 'trait', { trait: value }))
 			);
 	}
-	throw new Error(`qualified_type has no $with.${setter}`);
+	throw new Error(`bracketed_type has no $with.${setter}`);
 }
 
 export function buildLifetime<V extends Admit<T.Identifier>>(value: V & RefuseUndeclared<V>): T.Lifetime.Bound;
@@ -12873,8 +12832,8 @@ export function buildClosureParameters(
 	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(children, [
 		[
 			[
-				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 479, 482, 433, 420, 421, 419, 434, 435
+				331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318, 323,
+				316, 324, 325, 320, 321, 479, 482, 433, 420, 421, 419, 434, 435
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -12899,8 +12858,8 @@ function buildClosureParameters$patch(
 	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(children, [
 		[
 			[
-				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 479, 482, 433, 420, 421, 419, 434, 435
+				331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318, 323,
+				316, 324, 325, 320, 321, 479, 482, 433, 420, 421, 419, 434, 435
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -29980,7 +29939,6 @@ export type FluentKindMap = {
 	extern_modifier: T.ExternModifier.Bound;
 	visibility_modifier: T.VisibilityModifier.Bound;
 	bracketed_type: T.BracketedType.Bound;
-	qualified_type: T.QualifiedType.Bound;
 	lifetime: T.Lifetime.Bound;
 	array_type: T.ArrayType.Bound;
 	for_lifetimes: T.ForLifetimes.Bound;
@@ -30257,7 +30215,6 @@ export const _factoryMap = {
 	extern_modifier: buildExternModifier,
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
-	qualified_type: buildQualifiedType,
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
 	for_lifetimes: buildForLifetimes,
@@ -30551,97 +30508,96 @@ export const builtViews: BuiltViews = Object.freeze({
 		234: withExternModifier,
 		235: withVisibilityModifier,
 		237: withBracketedType,
-		238: withQualifiedType,
-		239: withLifetime,
-		240: withArrayType,
-		241: withForLifetimes,
-		243: withTupleType,
-		245: withGenericFunction,
-		246: withGenericType,
-		247: withGenericTypeWithTurbofish,
-		248: withBoundedType,
-		249: withUseBounds,
-		250: withTypeArguments,
-		251: withTypeBinding,
-		252: withReferenceType,
-		255: withAbstractType,
-		256: withDynamicType,
-		259: withMacroInvocation,
-		263: withQualifiedIdentifier,
-		267: withUnaryExpression,
-		268: withTryExpression,
-		270: withBinaryExpression,
-		271: withAssignmentExpression,
-		272: withCompoundAssignmentExpr,
-		273: withTypeCastExpression,
-		274: withReturnExpression,
-		275: withYieldExpression,
-		276: withCallExpression,
-		277: withArguments,
-		279: withParenthesizedExpression,
-		280: withTupleExpression,
-		282: withStructExpression,
-		283: withFieldInitializerList,
-		284: withShorthandFieldInitializer,
-		285: withFieldInitializer,
-		286: withBaseFieldInitializer,
-		287: withIfExpression,
-		288: withLetCondition,
-		289: withLetChain,
-		291: withElseClause,
-		292: withMatchExpression,
-		293: withMatchBlock,
-		295: withLastMatchArm,
-		296: withMatchPattern,
-		297: withWhileExpression,
-		298: withLoopExpression,
-		299: withForExpression,
-		300: withConstBlock,
-		302: withClosureParameters,
-		303: withLabel,
-		304: withBreakExpression,
-		305: withContinueExpression,
-		306: withIndexExpression,
-		307: withAwaitExpression,
-		308: withFieldExpression,
-		309: withUnsafeBlock,
-		310: withAsyncBlock,
-		311: withGenBlock,
-		312: withTryBlock,
-		313: withBlock,
-		315: withGenericPattern,
-		316: withTuplePattern,
-		317: withSlicePattern,
-		318: withTupleStructPattern,
-		319: withStructPattern,
-		322: withMutPattern,
-		324: withRefPattern,
-		325: withCapturedPattern,
-		326: withReferencePattern,
-		330: withNegativeLiteral,
-		332: withStringLiteral,
-		333: withRawStringLiteral,
-		337: withLineComment,
-		340: withBlockComment,
-		342: withMacroRules,
-		343: withEnumVariantListElements,
-		344: withFieldDeclarationListElements,
-		345: withOrderedFieldDeclarationListElements,
-		346: withWherePredicates,
-		347: withTypeParametersElements,
-		348: withUseClauses,
-		349: withParametersElements,
-		350: withLifetimes,
-		351: withTypes,
-		352: withUseBoundsElements,
-		353: withTypeArgumentsElements,
-		354: withArgumentsElements,
-		355: withFieldInitializerListElements,
-		356: withTuplePatternElements,
-		357: withPatterns,
-		358: withStructPatternElements,
-		359: withUseWildcardGroup,
-		360: withOrPatternElements,
+		238: withLifetime,
+		239: withArrayType,
+		240: withForLifetimes,
+		242: withTupleType,
+		244: withGenericFunction,
+		245: withGenericType,
+		246: withGenericTypeWithTurbofish,
+		247: withBoundedType,
+		248: withUseBounds,
+		249: withTypeArguments,
+		250: withTypeBinding,
+		251: withReferenceType,
+		254: withAbstractType,
+		255: withDynamicType,
+		258: withMacroInvocation,
+		262: withQualifiedIdentifier,
+		266: withUnaryExpression,
+		267: withTryExpression,
+		269: withBinaryExpression,
+		270: withAssignmentExpression,
+		271: withCompoundAssignmentExpr,
+		272: withTypeCastExpression,
+		273: withReturnExpression,
+		274: withYieldExpression,
+		275: withCallExpression,
+		276: withArguments,
+		278: withParenthesizedExpression,
+		279: withTupleExpression,
+		281: withStructExpression,
+		282: withFieldInitializerList,
+		283: withShorthandFieldInitializer,
+		284: withFieldInitializer,
+		285: withBaseFieldInitializer,
+		286: withIfExpression,
+		287: withLetCondition,
+		288: withLetChain,
+		290: withElseClause,
+		291: withMatchExpression,
+		292: withMatchBlock,
+		294: withLastMatchArm,
+		295: withMatchPattern,
+		296: withWhileExpression,
+		297: withLoopExpression,
+		298: withForExpression,
+		299: withConstBlock,
+		301: withClosureParameters,
+		302: withLabel,
+		303: withBreakExpression,
+		304: withContinueExpression,
+		305: withIndexExpression,
+		306: withAwaitExpression,
+		307: withFieldExpression,
+		308: withUnsafeBlock,
+		309: withAsyncBlock,
+		310: withGenBlock,
+		311: withTryBlock,
+		312: withBlock,
+		314: withGenericPattern,
+		315: withTuplePattern,
+		316: withSlicePattern,
+		317: withTupleStructPattern,
+		318: withStructPattern,
+		321: withMutPattern,
+		323: withRefPattern,
+		324: withCapturedPattern,
+		325: withReferencePattern,
+		329: withNegativeLiteral,
+		331: withStringLiteral,
+		332: withRawStringLiteral,
+		336: withLineComment,
+		339: withBlockComment,
+		341: withMacroRules,
+		342: withEnumVariantListElements,
+		343: withFieldDeclarationListElements,
+		344: withOrderedFieldDeclarationListElements,
+		345: withWherePredicates,
+		346: withTypeParametersElements,
+		347: withUseClauses,
+		348: withParametersElements,
+		349: withLifetimes,
+		350: withTypes,
+		351: withUseBoundsElements,
+		352: withTypeArgumentsElements,
+		353: withArgumentsElements,
+		354: withFieldInitializerListElements,
+		355: withTuplePatternElements,
+		356: withPatterns,
+		357: withStructPatternElements,
+		358: withUseWildcardGroup,
+		359: withOrPatternElements,
 		365: withAttributedElement,
 		366: withArrayExpressionListElements,
 		367: withTupleExpressionElements,
@@ -30789,79 +30745,79 @@ export const builtViews: BuiltViews = Object.freeze({
 		233: 5,
 		234: 3,
 		235: 3,
-		237: 3,
-		238: 4,
-		239: 3,
-		240: 4,
-		241: 3,
-		243: 3,
+		237: 4,
+		238: 3,
+		239: 4,
+		240: 3,
+		242: 3,
+		244: 4,
 		245: 4,
 		246: 4,
 		247: 4,
-		248: 4,
+		248: 3,
 		249: 3,
-		250: 3,
+		250: 5,
 		251: 5,
-		252: 5,
-		255: 4,
-		256: 3,
-		259: 4,
-		263: 4,
-		267: 4,
-		268: 3,
-		270: 5,
-		271: 4,
-		272: 5,
-		273: 4,
+		254: 4,
+		255: 3,
+		258: 4,
+		262: 4,
+		266: 4,
+		267: 3,
+		269: 5,
+		270: 4,
+		271: 5,
+		272: 4,
+		273: 3,
 		274: 3,
-		275: 3,
-		276: 4,
-		277: 3,
+		275: 4,
+		276: 3,
+		278: 3,
 		279: 3,
-		280: 3,
-		282: 4,
-		283: 3,
-		284: 4,
-		285: 5,
-		286: 3,
-		287: 5,
+		281: 4,
+		282: 3,
+		283: 4,
+		284: 5,
+		285: 3,
+		286: 5,
+		287: 4,
 		288: 4,
-		289: 4,
-		291: 3,
-		292: 4,
-		293: 3,
-		295: 6,
-		296: 4,
-		297: 5,
-		298: 4,
-		299: 6,
-		300: 3,
+		290: 3,
+		291: 4,
+		292: 3,
+		294: 6,
+		295: 4,
+		296: 5,
+		297: 4,
+		298: 6,
+		299: 3,
+		301: 3,
 		302: 3,
-		303: 3,
-		304: 4,
-		305: 3,
-		306: 4,
-		307: 3,
-		308: 4,
-		309: 3,
+		303: 4,
+		304: 3,
+		305: 4,
+		306: 3,
+		307: 4,
+		308: 3,
+		309: 4,
 		310: 4,
-		311: 4,
-		312: 3,
-		313: 5,
-		315: 4,
+		311: 3,
+		312: 5,
+		314: 4,
+		315: 3,
 		316: 3,
-		317: 3,
+		317: 4,
 		318: 4,
-		319: 4,
-		322: 3,
-		324: 3,
+		321: 3,
+		323: 3,
+		324: 4,
 		325: 4,
-		326: 4,
-		330: 3,
-		332: 4,
-		333: 5,
-		337: 3,
-		340: 3,
+		329: 3,
+		331: 4,
+		332: 5,
+		336: 3,
+		339: 3,
+		341: 3,
 		342: 3,
 		343: 3,
 		344: 3,
@@ -30880,7 +30836,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		357: 3,
 		358: 3,
 		359: 3,
-		360: 3,
 		365: 4,
 		366: 3,
 		367: 3,
@@ -31032,22 +30987,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		238: 2,
 		239: 2,
 		240: 2,
-		241: 2,
-		243: 2,
+		242: 2,
+		244: 2,
 		245: 2,
 		246: 2,
 		247: 2,
 		248: 2,
 		249: 2,
 		250: 2,
-		251: 2,
-		252: 3,
+		251: 3,
+		254: 2,
 		255: 2,
-		256: 2,
-		259: 2,
-		263: 2,
+		258: 2,
+		262: 2,
+		266: 2,
 		267: 2,
-		268: 2,
+		269: 2,
 		270: 2,
 		271: 2,
 		272: 2,
@@ -31055,9 +31010,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		274: 2,
 		275: 2,
 		276: 2,
-		277: 2,
+		278: 2,
 		279: 2,
-		280: 2,
+		281: 2,
 		282: 2,
 		283: 2,
 		284: 2,
@@ -31065,16 +31020,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		286: 2,
 		287: 2,
 		288: 2,
-		289: 2,
+		290: 2,
 		291: 2,
 		292: 2,
-		293: 2,
+		294: 2,
 		295: 2,
 		296: 2,
 		297: 2,
 		298: 2,
 		299: 2,
-		300: 2,
+		301: 2,
 		302: 2,
 		303: 2,
 		304: 2,
@@ -31082,25 +31037,25 @@ export const builtViews: BuiltViews = Object.freeze({
 		306: 2,
 		307: 2,
 		308: 2,
-		309: 2,
+		309: 3,
 		310: 3,
-		311: 3,
+		311: 2,
 		312: 2,
-		313: 2,
+		314: 2,
 		315: 2,
 		316: 2,
 		317: 2,
 		318: 2,
-		319: 2,
-		322: 2,
+		321: 2,
+		323: 2,
 		324: 2,
-		325: 2,
-		326: 3,
-		330: 2,
+		325: 3,
+		329: 2,
+		331: 2,
 		332: 2,
-		333: 2,
-		337: 2,
-		340: 2,
+		336: 2,
+		339: 2,
+		341: 2,
 		342: 2,
 		343: 2,
 		344: 2,
@@ -31119,7 +31074,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		357: 2,
 		358: 2,
 		359: 2,
-		360: 2,
 		365: 2,
 		366: 2,
 		367: 2,
@@ -31265,12 +31219,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		185: [
 			[2, 2, 1, 1, 1, '_token_patterns'],
 			[3, 3, 1, 1, 0, '_separator'],
-			[4, 4, 1, 2, 0, '_kleene']
+			[4, 4, 1, 2, 0, '_operator']
 		],
 		188: [
 			[2, 2, 1, 1, 1, '_tokens'],
 			[3, 3, 1, 1, 0, '_separator'],
-			[4, 4, 1, 2, 0, '_kleene']
+			[4, 4, 1, 2, 0, '_operator']
 		],
 		189: [[2, 2, 1, 3, 0, '_content']],
 		190: [[2, 2, 1, 1, 0, '_attribute']],
@@ -31434,20 +31388,23 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		234: [[2, 2, 1, 1, 0, '_abi']],
 		235: [[2, 2, 1, 3, 0, '_content']],
-		237: [[2, 2, 1, 3, 0, '_type']],
-		238: [
+		237: [
 			[2, 2, 1, 3, 0, '_type'],
-			[3, 3, 1, 3, 0, '_alias']
+			[3, 3, 1, 3, 0, '_trait']
 		],
-		239: [[2, 2, 1, 1, 0, '_name']],
-		240: [
+		238: [[2, 2, 1, 1, 0, '_name']],
+		239: [
 			[2, 2, 1, 3, 0, '_element'],
 			[3, 3, 1, 3, 0, '_length']
 		],
-		241: [[2, 2, 1, 1, 0, '_lifetimes']],
-		243: [[2, 2, 1, 1, 0, '_types']],
-		245: [
+		240: [[2, 2, 1, 1, 0, '_lifetimes']],
+		242: [[2, 2, 1, 1, 0, '_types']],
+		244: [
 			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_type_arguments']
+		],
+		245: [
+			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		246: [
@@ -31455,197 +31412,197 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		247: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type_arguments']
-		],
-		248: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 3, 0, '_right']
 		],
-		249: [[2, 2, 1, 1, 0, '_bounds']],
-		250: [[2, 2, 1, 1, 0, '_elements']],
-		251: [
+		248: [[2, 2, 1, 1, 0, '_bounds']],
+		249: [[2, 2, 1, 1, 0, '_elements']],
+		250: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 3, 0, '_type']
 		],
-		252: [
+		251: [
 			[3, 3, 1, 1, 0, '_lifetime'],
 			[2, 0],
 			[4, 4, 1, 3, 0, '_type']
 		],
-		255: [
+		254: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_trait']
 		],
-		256: [[2, 2, 1, 1, 0, '_trait']],
-		259: [
+		255: [[2, 2, 1, 1, 0, '_trait']],
+		258: [
 			[2, 2, 1, 1, 0, '_function'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		263: [
+		262: [
 			[2, 2, 1, 3, 0, '_qualifier'],
 			[3, 3, 1, 3, 0, '_name']
 		],
-		267: [
+		266: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_argument']
 		],
-		268: [[2, 2, 1, 3, 0, '_argument']],
-		270: [
+		267: [[2, 2, 1, 3, 0, '_argument']],
+		269: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_right']
 		],
-		271: [
+		270: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 3, 0, '_right']
 		],
-		272: [
+		271: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_right']
 		],
-		273: [
+		272: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 3, 0, '_type']
 		],
+		273: [[2, 2, 1, 3, 0, '_expression']],
 		274: [[2, 2, 1, 3, 0, '_expression']],
-		275: [[2, 2, 1, 3, 0, '_expression']],
-		276: [
+		275: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		277: [[2, 2, 1, 1, 0, '_elements']],
-		279: [[2, 2, 1, 3, 0, '_expression']],
-		280: [[2, 2, 1, 1, 0, '_elements']],
-		282: [
+		276: [[2, 2, 1, 1, 0, '_elements']],
+		278: [[2, 2, 1, 3, 0, '_expression']],
+		279: [[2, 2, 1, 1, 0, '_elements']],
+		281: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		283: [[2, 2, 1, 1, 0, '_initializers']],
-		284: [
+		282: [[2, 2, 1, 1, 0, '_initializers']],
+		283: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		285: [
+		284: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 3, 0, '_value']
 		],
-		286: [[2, 2, 1, 3, 0, '_value']],
-		287: [
+		285: [[2, 2, 1, 3, 0, '_value']],
+		286: [
 			[2, 2, 1, 3, 0, '_condition'],
 			[3, 3, 1, 1, 0, '_consequence'],
 			[4, 4, 1, 1, 0, '_alternative']
 		],
-		288: [
+		287: [
 			[2, 2, 1, 3, 0, '_pattern'],
 			[3, 3, 1, 3, 0, '_value']
 		],
-		289: [
+		288: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 3, 1, '_right']
 		],
-		291: [[2, 2, 1, 1, 0, '_body']],
-		292: [
+		290: [[2, 2, 1, 1, 0, '_body']],
+		291: [
 			[2, 2, 1, 3, 0, '_subject'],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		293: [[2, 2, 1, 1, 0, '_match_block_arms']],
-		295: [
+		292: [[2, 2, 1, 1, 0, '_match_block_arms']],
+		294: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_match'],
 			[4, 4, 1, 3, 0, '_body'],
 			[5, 5, 1, 18, 0, '_trailing_comma']
 		],
-		296: [
+		295: [
 			[2, 2, 1, 3, 0, '_pattern'],
 			[3, 3, 1, 3, 0, '_condition']
 		],
-		297: [
+		296: [
 			[2, 2, 1, 1, 0, '_label'],
 			[3, 3, 1, 3, 0, '_condition'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		298: [
+		297: [
 			[2, 2, 1, 1, 0, '_label'],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		299: [
+		298: [
 			[2, 2, 1, 1, 0, '_label'],
 			[3, 3, 1, 3, 0, '_target'],
 			[4, 4, 1, 3, 0, '_iterable'],
 			[5, 5, 1, 1, 0, '_body']
 		],
-		300: [[2, 2, 1, 1, 0, '_body']],
-		302: [[2, 2, 1, 1, 1, '_parameters']],
-		303: [[2, 2, 1, 1, 0, '_name']],
-		304: [
+		299: [[2, 2, 1, 1, 0, '_body']],
+		301: [[2, 2, 1, 1, 1, '_parameters']],
+		302: [[2, 2, 1, 1, 0, '_name']],
+		303: [
 			[2, 2, 1, 1, 0, '_label'],
 			[3, 3, 1, 3, 0, '_expression']
 		],
-		305: [[2, 2, 1, 1, 0, '_label']],
-		306: [
+		304: [[2, 2, 1, 1, 0, '_label']],
+		305: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 3, 0, '_index']
 		],
-		307: [[2, 2, 1, 3, 0, '_expression']],
-		308: [
+		306: [[2, 2, 1, 3, 0, '_expression']],
+		307: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 1, 0, '_property']
 		],
-		309: [[2, 2, 1, 1, 0, '_body']],
+		308: [[2, 2, 1, 1, 0, '_body']],
+		309: [
+			[2, 0],
+			[3, 3, 1, 1, 0, '_body']
+		],
 		310: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		311: [
-			[2, 0],
-			[3, 3, 1, 1, 0, '_body']
-		],
-		312: [[2, 2, 1, 1, 0, '_body']],
-		313: [
+		311: [[2, 2, 1, 1, 0, '_body']],
+		312: [
 			[2, 2, 1, 1, 0, '_label'],
 			[3, 3, 1, 3, 1, '_statements'],
 			[4, 4, 1, 3, 0, '_trailing_expression']
 		],
-		315: [
+		314: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
+		315: [[2, 2, 1, 1, 0, '_elements']],
 		316: [[2, 2, 1, 1, 0, '_elements']],
-		317: [[2, 2, 1, 1, 0, '_elements']],
-		318: [
+		317: [
 			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		319: [
+		318: [
 			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_fields']
 		],
-		322: [[2, 2, 1, 1, 0, '_pattern']],
-		324: [[2, 2, 1, 1, 0, '_pattern']],
-		325: [
+		321: [[2, 2, 1, 1, 0, '_pattern']],
+		323: [[2, 2, 1, 1, 0, '_pattern']],
+		324: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_pattern']
 		],
-		326: [
+		325: [
 			[2, 0],
 			[3, 3, 1, 3, 0, '_pattern']
 		],
-		330: [[2, 2, 1, 1, 0, '_value']],
-		332: [
+		329: [[2, 2, 1, 1, 0, '_value']],
+		331: [
 			[2, 2, 1, 1, 0, '_string_open'],
 			[3, 3, 1, 1, 1, '_elements']
 		],
-		333: [
+		332: [
 			[2, 2, 1, 1, 0, '_raw_string_literal_start'],
 			[3, 3, 1, 1, 0, '_string_content'],
 			[4, 4, 1, 1, 0, '_raw_string_literal_end']
 		],
-		337: [[2, 2, 1, 1, 0, '_content']],
-		340: [[2, 2, 1, 1, 0, '_content']],
+		336: [[2, 2, 1, 1, 0, '_content']],
+		339: [[2, 2, 1, 1, 0, '_content']],
+		341: [
+			[2, 2, 1, 1, 1, '_item'],
+			['side', true, false]
+		],
 		342: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
@@ -31667,11 +31624,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		347: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		348: [
-			[2, 2, 1, 3, 1, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		349: [
@@ -31679,11 +31636,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		350: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		351: [
-			[2, 2, 1, 3, 1, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		352: [
@@ -31699,7 +31656,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		355: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		356: [
@@ -31710,12 +31667,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		358: [
-			[2, 2, 1, 3, 1, '_item'],
-			['side', true, false]
-		],
-		359: [[2, 2, 1, 3, 0, '_path']],
-		360: [[2, 2, 1, 3, 1, '_item']],
+		358: [[2, 2, 1, 3, 0, '_path']],
+		359: [[2, 2, 1, 3, 1, '_item']],
 		365: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 3, 0, '_expression']

@@ -122,8 +122,6 @@
 (print_statement_chevron (print_chevron_arguments) @arguments)
 (print_statement_chevron (print_chevron_arguments "," @suppressNewline .))
 (exec_statement) @statement.exec
-(exec_statement (exec_statement_group globals: (_) @globals))
-(exec_statement (exec_statement_group locals: (_) @locals))
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
 (elif_clause) @statement.if

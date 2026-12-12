@@ -6754,92 +6754,92 @@ const table: PortableTable = {
 			{
 				path: 'expression.binary.shift.left',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<<', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<<', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.shift.right',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.arithmetic.add',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.arithmetic.subtract',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.arithmetic.multiply',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.arithmetic.divide',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '/', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '/', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.arithmetic.modulo',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '%', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '%', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.comparison.equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '==', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '==', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.comparison.not_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!=', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!=', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.comparison.less',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.comparison.greater',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.comparison.less_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<=', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<=', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.comparison.greater_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>=', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>=', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.bitwise.and',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.bitwise.or',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '|', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '|', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.bitwise.xor',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '^', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '^', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.logical.and',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&&', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&&', slots: { '269': 1 } } }]
 			},
 			{
 				path: 'expression.binary.logical.or',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '||', slots: { '270': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '||', slots: { '269': 1 } } }]
 			}
 		],
 		[TSKindId.Block]: [{ path: 'statement.block', within: [], test: [] }],
@@ -6848,12 +6848,12 @@ const table: PortableTable = {
 			{
 				path: 'comment.block.doc',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [402], slots: { '340': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [402], slots: { '339': 0 } } }]
 			},
 			{
 				path: 'comment.block.doc.inner',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [403], slots: { '340': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [403], slots: { '339': 0 } } }]
 			}
 		],
 		[TSKindId.BlockCommentRegular]: [{ path: 'comment.text', within: [], test: [] }],
@@ -6871,27 +6871,27 @@ const table: PortableTable = {
 				path: 'expression.call.member',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [245], slots: { '276': 0 } } },
-					{ up: 0, via: [{ slots: { '276': 0 } }], plan: { op: 'is', types: [308], slots: { '245': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [244], slots: { '275': 0 } } },
+					{ up: 0, via: [{ slots: { '275': 0 } }], plan: { op: 'is', types: [307], slots: { '244': 0 } } }
 				]
 			},
 			{
 				path: 'expression.call.qualified',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [245], slots: { '276': 0 } } },
-					{ up: 0, via: [{ slots: { '276': 0 } }], plan: { op: 'is', types: [263, 265, 264], slots: { '245': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [244], slots: { '275': 0 } } },
+					{ up: 0, via: [{ slots: { '275': 0 } }], plan: { op: 'is', types: [262, 264, 263], slots: { '244': 0 } } }
 				]
 			},
 			{
 				path: 'expression.call.member',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [308], slots: { '276': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [307], slots: { '275': 0 } } }]
 			},
 			{
 				path: 'expression.call.qualified',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [263], slots: { '276': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [262], slots: { '275': 0 } } }]
 			}
 		],
 		[TSKindId.CapturedPattern]: [{ path: 'pattern.as', within: [], test: [] }],
@@ -6912,52 +6912,52 @@ const table: PortableTable = {
 			{
 				path: 'expression.assignment.compound.add',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.subtract',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.multiply',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.divide',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '/=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '/=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.modulo',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '%=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '%=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.bitwise_and',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '&=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.bitwise_or',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '|=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '|=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.bitwise_xor',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '^=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '^=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.shift_left',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<<=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<<=', slots: { '271': 1 } } }]
 			},
 			{
 				path: 'expression.assignment.compound.shift_right',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>=', slots: { '272': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>>=', slots: { '271': 1 } } }]
 			},
 			{ path: 'expression.assignment.compound', within: [], test: [] }
 		],
@@ -7899,12 +7899,12 @@ const table: PortableTable = {
 			{
 				path: 'comment.line.doc',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [400], slots: { '337': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [400], slots: { '336': 0 } } }]
 			},
 			{
 				path: 'comment.line.doc.inner',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [401], slots: { '337': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [401], slots: { '336': 0 } } }]
 			}
 		],
 		[TSKindId.LineCommentExtraSlashes]: [{ path: 'comment.text', within: [], test: [] }],
@@ -8315,12 +8315,12 @@ const table: PortableTable = {
 			{
 				path: 'literal.string.bytes.raw',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^br', slots: { '333': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^br', slots: { '332': 0 } } }]
 			},
 			{
 				path: 'literal.string.c.raw',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^cr', slots: { '333': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^cr', slots: { '332': 0 } } }]
 			},
 			{ path: 'literal.string.raw', within: [], test: [] }
 		],
@@ -8552,17 +8552,17 @@ const table: PortableTable = {
 			{
 				path: 'literal.string',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '"', slots: { '332': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '"', slots: { '331': 0 } } }]
 			},
 			{
 				path: 'literal.string.bytes',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'b"', slots: { '332': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'b"', slots: { '331': 0 } } }]
 			},
 			{
 				path: 'literal.string.c',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'c"', slots: { '332': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'c"', slots: { '331': 0 } } }]
 			},
 			{ path: 'literal.string', within: [], test: [] }
 		],
@@ -9094,17 +9094,17 @@ const table: PortableTable = {
 			{
 				path: 'expression.unary.negation',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-', slots: { '267': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '-', slots: { '266': 0 } } }]
 			},
 			{
 				path: 'expression.unary.not',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '267': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '266': 0 } } }]
 			},
 			{
 				path: 'expression.unary.deref',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '267': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '266': 0 } } }]
 			}
 		],
 		[TSKindId.UnionItem]: [
@@ -9500,7 +9500,7 @@ const table: PortableTable = {
 };
 
 export const queryFlags: QueryFlags = Object.freeze({
-	[TSKindId.AsyncBlock]: { move: { op: 'present', slots: { '310': 0 } } },
+	[TSKindId.AsyncBlock]: { move: { op: 'present', slots: { '309': 0 } } },
 	[TSKindId.CharLiteralEscapedHex]: { byte: { op: 'present', slots: { '150': 0 } } },
 	[TSKindId.CharLiteralEscapedSimple]: { byte: { op: 'present', slots: { '147': 0 } } },
 	[TSKindId.CharLiteralEscapedUnicodeBraced]: { byte: { op: 'present', slots: { '149': 0 } } },
@@ -9541,7 +9541,7 @@ export const queryFlags: QueryFlags = Object.freeze({
 	[TSKindId.FunctionTypeFnForm]: {
 		unsafe: { op: 'child', slots: { '385': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } }
 	},
-	[TSKindId.GenBlock]: { move: { op: 'present', slots: { '311': 0 } } },
+	[TSKindId.GenBlock]: { move: { op: 'present', slots: { '310': 0 } } },
 	[TSKindId.ImplItemBody]: { unsafe: { op: 'present', slots: { '379': 0 } } },
 	[TSKindId.ImplItemSemi]: { unsafe: { op: 'present', slots: { '380': 0 } } },
 	[TSKindId.LetDeclaration]: { mutable: { op: 'present', slots: { '223': 0 } } },
@@ -9558,8 +9558,8 @@ export const queryFlags: QueryFlags = Object.freeze({
 	[TSKindId.ReferenceExpressionMut]: { exclusive: { op: 'and', of: [] } },
 	[TSKindId.ReferenceExpressionRawConst]: { raw: { op: 'and', of: [] } },
 	[TSKindId.ReferenceExpressionRawMut]: { writable: { op: 'and', of: [] }, raw: { op: 'and', of: [] } },
-	[TSKindId.ReferencePattern]: { exclusive: { op: 'is', types: [58], slots: { '326': 0 } } },
-	[TSKindId.ReferenceType]: { exclusive: { op: 'is', types: [58], slots: { '252': 1 } } },
+	[TSKindId.ReferencePattern]: { exclusive: { op: 'is', types: [58], slots: { '325': 0 } } },
+	[TSKindId.ReferenceType]: { exclusive: { op: 'is', types: [58], slots: { '251': 1 } } },
 	[TSKindId.SelfParameter]: {
 		reference: { op: 'present', slots: { '231': 0 } },
 		mutable: { op: 'is', types: [58], slots: { '231': 2 } }
@@ -9600,7 +9600,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			unsafe: { types: [], kinds: [208, 209, 214, 379, 380, 395, 396] }
 		}
 	},
-	179: { content: { move: { types: [], kinds: [310, 311] } } },
+	179: { content: { move: { types: [], kinds: [309, 310] } } },
 	189: {
 		content: {
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
@@ -9623,7 +9623,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9631,7 +9631,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	202: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9639,7 +9639,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	205: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9648,7 +9648,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9656,7 +9656,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	206: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9665,7 +9665,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9673,7 +9673,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	207: {
 		value: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9681,7 +9681,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	208: {
 		returnType: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9689,7 +9689,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	209: {
 		returnType: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9697,14 +9697,14 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	212: {
 		left: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
 	216: {
 		bounds: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9712,7 +9712,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	217: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9720,7 +9720,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	218: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9728,7 +9728,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	220: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9737,16 +9737,16 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	221: {
 		default: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
 	223: {
-		name: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } },
+		name: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } },
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9755,17 +9755,17 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	232: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
+	232: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
 	233: {
-		name: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } },
+		name: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } },
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9773,29 +9773,21 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	237: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [385] },
-			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
-			writable: { types: [389], kinds: [] }
-		}
-	},
-	238: {
-		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
-		alias: {
-			exclusive: { types: [], kinds: [252] },
+		trait: {
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
-	240: {
+	239: {
 		element: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9804,21 +9796,29 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	248: {
+	247: {
 		left: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
 		right: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
+			unsafe: { types: [], kinds: [385] },
+			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
+			writable: { types: [389], kinds: [] }
+		}
+	},
+	250: {
+		type: {
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -9826,39 +9826,51 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	251: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
-	252: {
-		type: {
-			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [385] },
-			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
-			writable: { types: [389], kinds: [] }
-		}
-	},
+	254: { trait: { unsafe: { types: [], kinds: [385] } } },
 	255: { trait: { unsafe: { types: [], kinds: [385] } } },
-	256: { trait: { unsafe: { types: [], kinds: [385] } } },
-	267: {
+	266: {
 		argument: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	268: {
+	267: {
 		argument: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
+			raw: { types: [373, 374], kinds: [] },
+			static: { types: [], kinds: [371, 372] },
+			writable: { types: [374], kinds: [] }
+		}
+	},
+	269: {
+		left: {
+			async: { types: [], kinds: [371, 372] },
+			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
+			exclusive: { types: [375], kinds: [] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
+			raw: { types: [373, 374], kinds: [] },
+			static: { types: [], kinds: [371, 372] },
+			writable: { types: [374], kinds: [] }
+		},
+		right: {
+			async: { types: [], kinds: [371, 372] },
+			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
+			exclusive: { types: [375], kinds: [] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9869,7 +9881,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9878,7 +9890,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9889,7 +9901,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9898,30 +9910,27 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	272: {
-		left: {
+		expression: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		},
-		right: {
-			async: { types: [], kinds: [371, 372] },
-			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
-			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
-			raw: { types: [373, 374], kinds: [] },
-			static: { types: [], kinds: [371, 372] },
-			writable: { types: [374], kinds: [] }
+		type: {
+			exclusive: { types: [], kinds: [251] },
+			unsafe: { types: [], kinds: [385] },
+			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
+			writable: { types: [389], kinds: [] }
 		}
 	},
 	273: {
@@ -9929,16 +9938,10 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
-		},
-		type: {
-			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [385] },
-			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
-			writable: { types: [389], kinds: [] }
 		}
 	},
 	274: {
@@ -9946,40 +9949,40 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	275: {
-		expression: {
-			async: { types: [], kinds: [371, 372] },
-			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
-			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
-			raw: { types: [373, 374], kinds: [] },
-			static: { types: [], kinds: [371, 372] },
-			writable: { types: [374], kinds: [] }
-		}
-	},
-	276: {
 		function: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	279: {
+	278: {
 		expression: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
+			raw: { types: [373, 374], kinds: [] },
+			static: { types: [], kinds: [371, 372] },
+			writable: { types: [374], kinds: [] }
+		}
+	},
+	284: {
+		value: {
+			async: { types: [], kinds: [371, 372] },
+			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
+			exclusive: { types: [375], kinds: [] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -9990,52 +9993,41 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	286: {
-		value: {
+		condition: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	287: {
-		condition: {
+		pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } },
+		value: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	288: {
-		pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } },
-		value: {
-			async: { types: [], kinds: [371, 372] },
-			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
-			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
-			raw: { types: [373, 374], kinds: [] },
-			static: { types: [], kinds: [371, 372] },
-			writable: { types: [374], kinds: [] }
-		}
-	},
-	289: {
 		left: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10044,87 +10036,87 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	292: {
+	291: {
 		subject: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
+			raw: { types: [373, 374], kinds: [] },
+			static: { types: [], kinds: [371, 372] },
+			writable: { types: [374], kinds: [] }
+		}
+	},
+	294: {
+		body: {
+			async: { types: [], kinds: [371, 372] },
+			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
+			exclusive: { types: [375], kinds: [] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	295: {
-		body: {
+		pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } },
+		condition: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	296: {
-		pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } },
 		condition: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	297: {
-		condition: {
-			async: { types: [], kinds: [371, 372] },
-			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
-			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
-			raw: { types: [373, 374], kinds: [] },
-			static: { types: [], kinds: [371, 372] },
-			writable: { types: [374], kinds: [] }
-		}
-	},
-	299: {
-		target: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } },
+	298: {
+		target: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } },
 		iterable: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	302: { parameters: { mutable: { types: [], kinds: [233] } } },
-	304: {
+	301: { parameters: { mutable: { types: [], kinds: [233] } } },
+	303: {
 		expression: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	306: {
+	305: {
 		object: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10133,35 +10125,35 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
+			raw: { types: [373, 374], kinds: [] },
+			static: { types: [], kinds: [371, 372] },
+			writable: { types: [374], kinds: [] }
+		}
+	},
+	306: {
+		expression: {
+			async: { types: [], kinds: [371, 372] },
+			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
+			exclusive: { types: [375], kinds: [] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
 	307: {
-		expression: {
-			async: { types: [], kinds: [371, 372] },
-			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
-			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
-			raw: { types: [373, 374], kinds: [] },
-			static: { types: [], kinds: [371, 372] },
-			writable: { types: [374], kinds: [] }
-		}
-	},
-	308: {
 		object: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	313: {
+	312: {
 		statements: {
 			async: { types: [], kinds: [208, 209] },
 			byReference: { types: [], kinds: [206] },
@@ -10175,32 +10167,32 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	325: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
-	326: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
-	351: {
+	324: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
+	325: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
+	350: {
 		items: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
-	356: { items: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
-	357: { items: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
-	358: { items: { byReference: { types: [], kinds: [414, 415] }, mutable: { types: [], kinds: [414, 415] } } },
-	360: { items: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
+	355: { items: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
+	356: { items: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
+	357: { items: { byReference: { types: [], kinds: [414, 415] }, mutable: { types: [], kinds: [414, 415] } } },
+	359: { items: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
 	365: {
 		expression: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10211,7 +10203,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10222,7 +10214,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10233,7 +10225,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10241,7 +10233,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	371: {
 		returnType: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10252,7 +10244,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10263,7 +10255,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10274,7 +10266,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10285,7 +10277,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10296,7 +10288,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10304,7 +10296,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	379: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10312,7 +10304,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	380: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10320,7 +10312,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	384: {
 		returnType: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10328,7 +10320,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	385: {
 		returnType: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10336,7 +10328,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	388: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10344,7 +10336,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	389: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10355,7 +10347,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10364,7 +10356,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10375,7 +10367,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10386,7 +10378,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10397,7 +10389,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10408,14 +10400,14 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
 		}
 	},
-	398: { body: { move: { types: [], kinds: [310, 311] } } },
-	415: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
+	398: { body: { move: { types: [], kinds: [309, 310] } } },
+	415: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
 	419: { end: { byte: { types: [], kinds: [145, 147, 148, 149, 150] } } },
 	420: {
 		start: { byte: { types: [], kinds: [145, 147, 148, 149, 150] } },
@@ -10424,7 +10416,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	421: { start: { byte: { types: [], kinds: [145, 147, 148, 149, 150] } } },
 	427: {
 		content: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			mutable: { types: [], kinds: [232, 233] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
@@ -10436,7 +10428,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10444,7 +10436,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	429: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10453,21 +10445,21 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	430: {
 		content: {
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
 	435: {
-		patternNoTopAlt: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } }
+		patternNoTopAlt: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } }
 	},
 	436: {
 		element: {
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10476,7 +10468,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			async: { types: [], kinds: [371, 372] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [375], kinds: [] },
-			move: { types: [], kinds: [310, 311, 371, 372] },
+			move: { types: [], kinds: [309, 310, 371, 372] },
 			raw: { types: [373, 374], kinds: [] },
 			static: { types: [], kinds: [371, 372] },
 			writable: { types: [374], kinds: [] }
@@ -10506,17 +10498,17 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	441: {
 		type: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
 	442: { content: { mutable: { types: [], kinds: [231, 441] }, reference: { types: [], kinds: [231] } } },
-	478: { content: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
+	478: { content: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [325] } } },
 	484: {
 		returnType: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10524,7 +10516,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	486: {
 		returnType: {
-			exclusive: { types: [], kinds: [252] },
+			exclusive: { types: [], kinds: [251] },
 			unsafe: { types: [], kinds: [385] },
 			unsigned: { types: [59, 61, 63, 65, 67, 70], kinds: [] },
 			writable: { types: [389], kinds: [] }
@@ -10716,12 +10708,9 @@ declare module '../types.js' {
 		};
 	}
 	interface BracketedType {
-		readonly __slotFlags__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
-	}
-	interface QualifiedType {
 		readonly __slotFlags__?: {
 			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
-			readonly alias: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly trait: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface ArrayType {

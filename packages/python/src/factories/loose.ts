@@ -185,7 +185,6 @@ export {
 	coerceToSuiteEmpty as buildSuiteEmpty,
 	coerceToComparisonOperatorComparator as buildComparisonOperatorComparator,
 	coerceToYieldFromClause as buildYieldFromClause,
-	coerceToExecStatementGroup as buildExecStatementGroup,
 	coerceToTypeParamTypeVar as buildTypeParamTypeVar,
 	coerceToTypeParamTypeVarTuple as buildTypeParamTypeVarTuple,
 	coerceToTypeParamParamSpec as buildTypeParamParamSpec,
@@ -235,8 +234,12 @@ export const matchStatement$seated: Seat<
 
 export const execStatement$seated: Seat<
 	T.ExecStatement.LooseArgs,
-	ReturnType<typeof C.coerceToExecStatement>
-> = K.execStatement$flatten$execStatementGroup(C.coerceToExecStatement, C.coerceToExecStatementGroup);
+	ReturnType<typeof C.coerceToExecStatement>,
+	false,
+	undefined,
+	{},
+	'globals'
+> = K.execStatement$branch(C.coerceToExecStatement);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.LooseArgs,

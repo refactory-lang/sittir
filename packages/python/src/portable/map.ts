@@ -432,6 +432,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -703,6 +704,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -1700,6 +1702,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -2116,6 +2119,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -2533,6 +2537,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -2949,6 +2954,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -3138,6 +3144,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -3561,6 +3568,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -4199,6 +4207,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16847,6 +16856,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -18475,6 +18485,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -18999,6 +19010,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
 				| T.ElifClause.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -19267,6 +19279,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -19449,6 +19462,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -19719,6 +19733,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -19894,6 +19909,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -20162,6 +20178,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -20659,6 +20676,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -21150,6 +21168,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -21312,6 +21331,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -21475,6 +21495,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ComparisonOperator.Parsed
 				| T.ConditionalExpression.Parsed
 				| T.DeleteStatement.Parsed
+				| T.ExecStatement.Parsed
 				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed

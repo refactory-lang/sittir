@@ -1818,55 +1818,33 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "exec_statement_group",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "exec_statement_group"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "exec_statement_after"
-		}
-	],
-	"exec_statement_group": [
-		{
-			"kind": "seam",
-			"field": "exec_statement_group_before"
-		},
-		{
-			"kind": "text",
-			"text": "in"
-		},
-		{
-			"kind": "seam",
-			"field": "in_keyword_after"
-		},
-		{
-			"kind": "slot",
-			"name": "globals"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "locals",
+					"test": "globals",
 					"body": [
 						{
 							"kind": "seam",
-							"field": "comma_before"
+							"field": "in_keyword_before"
 						},
 						{
 							"kind": "text",
-							"text": ","
+							"text": "in"
 						},
 						{
 							"kind": "seam",
-							"field": "comma_after"
+							"field": "in_keyword_after"
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "globals",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "globals"
+										}
+									]
+								}
+							]
 						},
 						{
 							"kind": "if",
@@ -1875,8 +1853,30 @@
 									"test": "locals",
 									"body": [
 										{
-											"kind": "slot",
-											"name": "locals"
+											"kind": "seam",
+											"field": "comma_before"
+										},
+										{
+											"kind": "text",
+											"text": ","
+										},
+										{
+											"kind": "seam",
+											"field": "comma_after"
+										},
+										{
+											"kind": "if",
+											"arms": [
+												{
+													"test": "locals",
+													"body": [
+														{
+															"kind": "slot",
+															"name": "locals"
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -1888,7 +1888,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "exec_statement_group_after"
+			"field": "exec_statement_after"
 		}
 	],
 	"expression_list": [
