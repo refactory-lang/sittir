@@ -9159,7 +9159,7 @@ One step of a split.
 
 ### `packages/codegen/src/dsl/bind.ts::fieldHoldsOnly`
 
-Whether every site of the named field, reached through the owner's transparent hidden rules, holds only the wrap target or blank. A field wrap around content that holds anything else is refused.
+Whether every site of the named field, reached through the owner's transparent hidden rules, holds only the wrap target or blank, looking through choices, sequences, precedences, fields and the evaluated grammar's optional, which tree-sitter writes as a choice with a blank. A flag capture renames its field only where this holds, so a field authored over `optional('type')` takes the name of the flag that captures `"type"`. A field wrap around content that holds anything else is refused.
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::reownRuleIds`
 

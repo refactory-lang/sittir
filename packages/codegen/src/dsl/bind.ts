@@ -169,7 +169,7 @@ export function fieldHoldsOnly(grammar: GrammarRecord, owner: string, field: str
 			return only(rules[rule.name]);
 		}
 		if (rule.type === 'CHOICE' || rule.type === 'SEQ') return Array.isArray(rule.members) && rule.members.every(only);
-		if (rule.type === 'FIELD' || (typeof rule.type === 'string' && isPrecWrapperType(rule.type))) return only(rule.content);
+		if (rule.type === 'FIELD' || rule.type === 'OPTIONAL' || (typeof rule.type === 'string' && isPrecWrapperType(rule.type))) return only(rule.content);
 		return false;
 	};
 	const sites: unknown[] = [];
