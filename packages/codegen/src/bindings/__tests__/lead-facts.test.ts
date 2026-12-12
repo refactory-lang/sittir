@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { expandHeldSlots, projectLeadFacts as projectWith } from '../lead-facts.ts';
 import { readBindings } from '../read.ts';
-import type { BindingFacts, ModelNode, ModelSlot, SlotModel } from '../facts.ts';
+import type { BindingFacts, ModelNode, SlotModel } from '../facts.ts';
+import type { ModelSlot } from '@sittir/model/node-model-portable';
 import type { LeadEffect } from '../../dsl/verbs/effects.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({

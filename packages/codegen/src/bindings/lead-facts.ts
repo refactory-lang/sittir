@@ -1,5 +1,7 @@
-import type { LeadEffect, LeadMatch } from '../dsl/verbs/effects.ts';
-import { bindFacts, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type SlotFact, type SlotModel, type SlotSelector } from './facts.ts';
+import type { LeadEffect } from '../dsl/verbs/effects.ts';
+import type { LeadMatch } from '@sittir/model/effects';
+import { bindFacts, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type SlotFact, type SlotModel } from './facts.ts';
+import { type SlotSelector } from '@sittir/model/node-model-portable';
 import { concreteKinds, formsOf, heldInto, heldSteps, holdsCapture, holdsContainer, reachedBy, shownSlots } from './routes.ts';
 
 const selector = (kind: string, field: string | null = null): SlotSelector => ({

@@ -618,7 +618,7 @@ export async function loadBoundNameOf(grammar: string): Promise<(name: string) =
 export function parseNodeModel(text: string): LoadedNodeModel {
 	const model = JSON.parse(text) as NodeModelRecord;
 	const nodes = resolvedModelNodes(model.nodes);
-	const folded = new Set(nodes.flatMap((node) => node.foldedKinds ?? []));
+	const folded = new Set(nodes.flatMap((node) => (node.foldedKinds ?? []).filter((kind) => kind !== node.kind)));
 	const renamedFrom: Record<string, string> = {};
 	const splitFrom: Record<string, string> = {};
 	const irKeys: Record<string, string> = {};

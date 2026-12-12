@@ -1,5 +1,6 @@
 import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition } from '@sittir/types';
+import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import type { GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import { distinctReadEntries } from './read-tests.ts';
 import { namespaceSection } from './namespaces.ts';
@@ -17,7 +18,7 @@ const readEntryRecord = (entry: ReadEntry, test: readonly PortableCondition[]) =
 });
 
 function slotRecord(route: SlotRoute) {
-	return { ...routeRecord(route), ...(route.flag === true ? { flag: true } : {}), ...(route.spelled === true ? { spelled: true } : {}) };
+	return { ...routeRecord(route), ...(route.flag === true ? { flag: true as const } : {}), ...(route.spelled === true ? { spelled: true as const } : {}) };
 }
 
 function routeRecord(route: SlotRoute) {
@@ -52,7 +53,7 @@ const coverageRecord = ({ entry, cases, refinements, overlapping }: FamilyCovera
 
 export function emitPortableNodeModel(routes: GrammarRoutes, readTest: (entry: ReadEntry) => readonly PortableCondition[], coverage: readonly FamilyCoverage[]): string {
 	const kinds = [...new Set([...routes.readEntries.keys(), ...routes.containers.keys()])].sort();
-	const record = {
+	const record: PortableNodeModel = {
 		grammar: routes.grammar,
 		kinds: Object.fromEntries(
 			kinds.map((kind) => {

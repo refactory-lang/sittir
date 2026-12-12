@@ -1,4 +1,5 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import type { ModelSlot } from '@sittir/model/node-model-portable';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -22,7 +23,6 @@ import {
 	type GrammarBindings,
 	type SlotRoute,
 	type ModelNode,
-	type ModelSlot,
 	type SlotModel,
 	deriveGrammarBindings,
 	loadBindingsHash,

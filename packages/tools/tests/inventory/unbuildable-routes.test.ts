@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import { bindingGrammars } from '@sittir/codegen/bindings';
 import { PORTABLE_NODE_MODEL_FILE, nodeModelPath } from '@sittir/codegen/grammars';
 
@@ -9,12 +10,8 @@ const CEILING: Readonly<Record<string, readonly string[]>> = {
 	typescript: []
 };
 
-interface PortableModel {
-	readonly kinds: Readonly<Record<string, { readonly slots?: readonly { readonly name: string; readonly route: string; readonly path: unknown; readonly spelled?: true }[] }>>;
-}
-
 const unbuildable = (grammar: string): string[] => {
-	const model = JSON.parse(readFileSync(nodeModelPath(grammar, PORTABLE_NODE_MODEL_FILE), 'utf8')) as PortableModel;
+	const model = JSON.parse(readFileSync(nodeModelPath(grammar, PORTABLE_NODE_MODEL_FILE), 'utf8')) as PortableNodeModel;
 	return Object.entries(model.kinds)
 		.flatMap(([kind, { slots = [] }]) => slots.filter((m) => m.path === null && m.spelled !== true && m.route !== 'delimiter').map((m) => `${kind}.${m.name}`))
 		.sort();

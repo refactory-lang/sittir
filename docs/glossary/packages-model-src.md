@@ -468,3 +468,135 @@ The key list of a node-reference value's written form.
 ### `packages/model/src/node-model.ts::TERMINAL_VALUE_KEYS`
 
 The key list of a terminal value's written form.
+
+### `packages/model/src/node-model-portable.ts::SlotSelector`
+
+How a captured node finds its slot in a model node: by its field when it has one, otherwise by its named kind, otherwise (a wildcard or a grouping) by position: the first slot that holds nodes after the slot of the nearest node pattern before it in the same parent (`after`), or the first such slot when nothing precedes it. A token before it holds no slot and does not count, so `(unary_expression "-" (_) @argument)` names the operand and `(index_expression (_) @object (_) @index)` names both slots in order. `anchor` is the edge of its parent's named children the pattern pins the child to (`(block . (x))`, `(block (x) .)`, both for `(block . (x) .)`), and `adjacent` names the neighbours an anchor between siblings joins it to (`(a) . (b)`), each by the selector that finds its slot. Neither chooses the slot; `routes.ts::slotAnchor` reads them against the model as the step's narrowing to its slot's first, last or only node.
+
+### `packages/model/src/node-model-portable.ts::Adjacent`
+
+The siblings an anchor between them joins a child to: the one immediately before (`previous`) and after (`next`), each the selector that finds its slot, without anchors of its own.
+
+### `packages/model/src/node-model-portable.ts::Pin`
+
+A literal a claim fixes in a slot: a field literal, or a token the claim names that a slot's terminals hold. It is named by the slot's member, so a refinement and its build agree with the member a capture renamed.
+
+### `packages/model/src/node-model-portable.ts::ContainerUnwrap`
+
+How a container reads as its element: the element slot's kinds and terminals, and whether it holds many.
+
+### `packages/model/src/node-model-portable.ts::SlotStep`
+
+One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only node when the step is anchored (`slotAnchor`).
+
+### `packages/model/src/node-model-portable.ts::ModelSlot`
+
+A slot as the bindings read it and the portable node model writes it: the record's slot members the bindings keep (name, property name, required, multiple, chain) and the facts only the bindings derive: its storage under the portable file's own name (`storage`, the record's `storageInfo`: the two files keep two names until a part may change `node-model-portable.json5`), its kinds and terminals, contextual keywords, fixed tokens, the registered and value-source flags, mounts, flattens and tuples.
+
+### `packages/model/src/node-model-portable.ts::ModelSlot::mounts`
+
+The mounts a slot carries, by name.
+
+### `packages/model/src/node-model-portable.ts::ModelMount`
+
+A mount a slot carries: the mount name, its call, and any nested calls.
+
+### `packages/model/src/node-model-portable.ts::ModelMount::mount`
+
+The mount name.
+
+### `packages/model/src/node-model-portable.ts::ModelMount::call`
+
+The portable call the mount makes.
+
+### `packages/model/src/node-model-portable.ts::ModelMount::nested`
+
+The nested calls of the mount, by name.
+
+### `packages/model/src/node-model-portable.ts::ContainerUnwrap::slot`
+
+The slot a container unwraps through.
+
+### `packages/model/src/node-model-portable.ts::ContainerUnwrap::slots`
+
+The container members the unwrap reads, one per capture, each with its name and slot.
+
+### `packages/model/src/node-model-portable.ts::ContainerDataSlot`
+
+A member of a container: its name, the model slot it reads, and whether it is a list.
+
+### `packages/model/src/node-model-portable.ts::ContainerDataSlot::list`
+
+Whether the member is a list.
+
+### `packages/model/src/node-model-portable.ts::ContainerDataSlot::name`
+
+The member's name.
+
+### `packages/model/src/node-model-portable.ts::ContainerDataSlot::slot`
+
+The model slot the member reads.
+
+### `packages/model/src/node-model-portable.ts::ModelSlot::flattens`
+
+The slot's flattened member names, when it flattens.
+
+### `packages/model/src/node-model-portable.ts::ModelSlot::tuples`
+
+The slot's tuple member names, when it has tuples.
+
+### `packages/model/src/node-model-portable.ts::ModelSlot::contextualKeywords`
+
+Per word kind the slot refers to, the keywords it relaxes that the grammar's global wordset does not reserve. `slotModelOf` takes both from the node model: the relaxed keywords on the slot's word references and the global wordset's words.
+
+### `packages/model/src/effects.ts::LeadWithin`
+
+A lead match's restriction: the field it restricts (`null` for an unfielded child) and the matches it admits there.
+
+### `packages/model/src/effects.ts::LeadMatch`
+
+One kind a lead admits: the kind, its restriction (`within`), when it narrows the kind, and the name of the variant the narrowing mints (`as`), when a claim names it.
+
+### `packages/model/src/effects.ts::LeadMatch::as`
+
+The name the matched kind is bound as.
+
+### `packages/model/src/effects.ts::LeadMatch::kind`
+
+The kind an admit matches.
+
+### `packages/model/src/effects.ts::LeadMatch::within`
+
+The narrowing of the admit's enclosing kind, if any.
+
+### `packages/model/src/effects.ts::LeadWithin::admits`
+
+The nested admits under the enclosing kind.
+
+### `packages/model/src/effects.ts::LeadWithin::field`
+
+The field the enclosing kind is matched under, or `null` for any field.
+
+### `packages/model/src/node-model-portable.ts::NamespaceLevel`
+
+The namespace counts at one depth: its paths, the kinds read at them, and the refinements among them.
+
+### `packages/model/src/node-model-portable.ts::PortableNodeModel`
+
+The type of `node-model-portable.json5`, declared once: the grammar's name, each kind's portable record (`kinds`) and the namespace levels (`namespaces`). `emitPortableNodeModel` builds its value with this type, and the files that read the JSON parse it as this type.
+
+### `packages/model/src/node-model-portable.ts::PortableKind`
+
+What the portable node model records of one kind: its vocabulary path, its read entries, the families it covers, its slot routes and its container.
+
+### `packages/model/src/node-model-portable.ts::PortableRead`
+
+One read entry as the portable node model writes it: the vocabulary path, whether the claim is top-level, the kinds it sits within, the pins, the read test as portable conditions and, for a template claim, the target, template and holes.
+
+### `packages/model/src/node-model-portable.ts::PortableCovered`
+
+One family a kind covers, as written: its path, the cases the family allows, the paths that refine it and, when the kind is also read through another family, the kinds it overlaps.
+
+### `packages/model/src/node-model-portable.ts::PortableSlotRoute`
+
+A slot route as the portable node model writes it, by route: `slot` (the slot's name and an except list), `kind`, `presence` (its token), `nested` (its parent and slot) or `delimiter`, each with its name and path, and a flag or spelled marker where the route has one.

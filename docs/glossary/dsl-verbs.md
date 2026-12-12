@@ -4,14 +4,6 @@ Per-declaration reference for `packages/codegen/src/dsl/verbs/`: the verbs' appl
 
 ---
 
-### `packages/codegen/src/dsl/verbs/effects.ts::LeadWithin`
-
-A lead match's restriction: the field it restricts (`null` for an unfielded child) and the matches it admits there.
-
-### `packages/codegen/src/dsl/verbs/effects.ts::LeadMatch`
-
-One kind a lead admits: the kind, its restriction (`within`), when it narrows the kind, and the name of the variant the narrowing mints (`as`), when a claim names it.
-
 ### `packages/codegen/src/dsl/verbs/effects.ts::Lead`
 
 A leading-element split of a separated list: the list rule, its item field, the field the leading element takes, and the matches the leading element admits.
@@ -595,26 +587,6 @@ The field the rest of the list is written under.
 ### `packages/codegen/src/dsl/verbs/effects.ts::LeadEffect::variants`
 
 Maps a kind to the variant name the head uses for it.
-
-### `packages/codegen/src/dsl/verbs/effects.ts::LeadMatch::as`
-
-The name the matched kind is bound as.
-
-### `packages/codegen/src/dsl/verbs/effects.ts::LeadMatch::kind`
-
-The kind an admit matches.
-
-### `packages/codegen/src/dsl/verbs/effects.ts::LeadMatch::within`
-
-The narrowing of the admit's enclosing kind, if any.
-
-### `packages/codegen/src/dsl/verbs/effects.ts::LeadWithin::admits`
-
-The nested admits under the enclosing kind.
-
-### `packages/codegen/src/dsl/verbs/effects.ts::LeadWithin::field`
-
-The field the enclosing kind is matched under, or `null` for any field.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::ProjectedGrammar`
 

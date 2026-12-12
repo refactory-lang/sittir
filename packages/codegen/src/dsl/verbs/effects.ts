@@ -6,17 +6,7 @@ import { fieldNames, fieldThrough, isRecord, subtypeNames, supertypesOf, transpa
 import { LABELS_KEY } from '../wire/options-block.ts';
 import { groupLiftNames } from '../annotations.ts';
 import { REPARSE_HOST_PRIORITY } from '../wire/reparse-hosts.ts';
-
-export interface LeadWithin {
-	readonly field: string | null;
-	readonly admits: readonly LeadMatch[];
-}
-
-export interface LeadMatch {
-	readonly kind: string;
-	readonly within?: LeadWithin;
-	readonly as?: string;
-}
+import type { LeadMatch } from '@sittir/model/effects';
 
 export interface Lead {
 	readonly list: string;
