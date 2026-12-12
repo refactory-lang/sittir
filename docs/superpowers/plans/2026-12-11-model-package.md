@@ -24,7 +24,7 @@
 - No module re-exports a declaration of the package, except `@sittir/common`'s forwards of the shared facts. Codegen and tools import a shared fact from the model, never through common.
 - No code that only the runtime runs, no type that only the runtime uses, and no function whose imports reach outside the model and `@sittir/types` goes into the package.
 - `@sittir/common`'s published exports don't change.
-- Generated output is byte-identical, except `packages/*/.sittir/node-model.json5` in Part 2, where key names change and no value does.
+- Generated output is byte-identical, except `packages/*/.sittir/node-model.json5` in Part 2, which changes only as the spec's regeneration rule lists.
 - Hand-written source in `packages/model/src/` carries no comments. Each moved declaration's glossary entry moves with `doc_entry rekey`, and a new exported declaration gets its entry in `docs/glossary/packages-model-src.md` in the same PR.
 - Names come from words the model already uses. A name that needs a new word goes to the user, through brainstorm.
 - Comments, glossary entries and commit messages cite no PR, task or plan number.

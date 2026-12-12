@@ -165,7 +165,7 @@ Four parts, each its own PR, each gated as the coding standards require:
 
 ## Verification
 
-- **Regeneration is byte-identical** in every part, except `node-model.json5` in part 2. In that file every key the shapes rename reappears under its new name, and no value changes. `sittir validate history` is +0 −0 on every grammar, and the unit suite and CI's cargo tests pass.
+- **Regeneration is byte-identical** in every part, except `node-model.json5` in part 2. In that file every key the shapes rename reappears under its new name; the members the census adds are written and empty members are not; an unordered collection is written sorted; and one value changes, python `string`'s `delimiterPreference`, which writes its facet slot whole (the user, 2026-12-11: "Accept class form"). No other value changes. `sittir validate history` is +0 −0 on every grammar, and the unit suite and CI's cargo tests pass.
 - **The pinned type check passes** with the model package's files read as local. Its red cases still fail: a package that is in neither the pin nor the local rule is still an escape.
 - **The published guard passes** with `@sittir/model` packed. Its published subpaths are exactly common's forwards, and the consumer's smoke test still creates an engine, parses and renders from the installed packages.
 - **Guards, as tests:**
