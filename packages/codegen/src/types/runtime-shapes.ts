@@ -2,8 +2,6 @@ import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRu
 import { IMMEDIATE_TOKEN, TOKEN } from './rule-types.ts'; // @rule-type-consts
 import { asLexed } from '../util/pattern-pieces.ts';
 
-export type RuntimeRule = { readonly type: string };
-
 type SymbolLike = { type: 'SYMBOL'; name: string };
 
 export type FieldLike = {

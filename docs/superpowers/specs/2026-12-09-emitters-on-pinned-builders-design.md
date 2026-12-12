@@ -4,7 +4,7 @@
 - the surface: "Pinned grammar builders";
 - the boundary: "A: facts here, writer in child". The box's "writer" is called the emitter below.
 
-The question they answered stated the contract: generated output stays byte-identical. This supersedes the archived string-template design (`docs/archive/superpowers/specs/2026-05-11-codegen-dogfooding-design.md`).
+The question they answered stated the contract: generated output stays byte-identical. On 2026-12-12 the user narrowed it to what a generated file says: its layout may change where a render option reproduces today's (Goals). This supersedes the archived string-template design (`docs/archive/superpowers/specs/2026-05-11-codegen-dogfooding-design.md`).
 
 ## Why
 
@@ -44,7 +44,7 @@ Smaller string patches of emitted fragments sit beside them, such as `factories.
 - **Each emitter reads an emit input:** plain data the generator computes from the NodeMap.
   - **The rule:** everything in a module that depends on what it is generated from comes from its emit input. That source is the grammar, or the vocabulary or source file a tool generates from. The emit input covers the module's declarations, their order, names, values, types and comments. What every module of its kind spells the same way is the emitter's own.
   - **Example:** consts' emit input lists the inner sites. The emitter spells `export const INNER_SITES: ReadonlySet<string> = new Set<string>([...])` around them.
-- **Output is byte-identical,** in every generated file of all eight grammars. TypeScript is compared as written, after oxfmt; Rust is compared as written.
+- **What a generated file says doesn't change; its layout may.** In every generated file of all eight grammars, a difference from today's text is one of layout, and a render option reproduces today's layout: rendered with it, the file is byte-identical to today's. TypeScript is compared after oxfmt; Rust as written. A layout no render option reproduces is a gap, and its fix is that render option, added upstream. The user, 2026-12-12: "i'm okay if the format of the emitted code changes... ideally we should have render options which can be supplied to make the formatting the same - and the only reason to consider it a bug is if [we] don't have a render option for the same".
 - **No generation step reads facts back out of generated text.** The one exception is the bundle hash, which hashes `node.rs` and `options.rs` as written. Tests that read generated files are not generation steps.
 
 ## Non-goals
@@ -107,13 +107,14 @@ Whether those rebuilds work on files this large isn't checked.
 ### The pin
 
 - **`@sittir/rust` joins the pin.** `BOOTSTRAP_PACKAGES` is `scm`, `typescript` and `rust`. The bootstrap builds rust's package and native crate as it builds typescript's, and `PinnedBuild` gains `rust`.
-- **Bumping the pin** stays its own change, gated by a rebuilt bootstrap and a byte-identical regeneration of every grammar. A bump that renames a pinned builder updates the emitters in the same change.
+- **Bumping the pin** stays its own change, gated by a rebuilt bootstrap and a regeneration of every grammar that keeps what each generated file says (Goals). A bump that renames a pinned builder updates the emitters in the same change.
 
 ### Gaps
 
-- **A gap fails generation.** A construct the pinned builders can't express, or a Rust layout the pinned renderer can't reproduce byte for byte, fails generation with `emit-pinned-gap`. The diagnostic names the module, the construct and the pinned sha. `portable-emit-pinned-gap` becomes `emit-pinned-gap`.
-- **The fix lands upstream first.** It goes into the grammar package on master (a builder, the renderer, or a layout option), and a later commit bumps the pin.
-- **Why Rust is strict.** TypeScript layout differences don't count, because oxfmt evens them out before the bytes are compared. Rust output isn't formatted, so its layout is part of the contract.
+- **A gap fails generation.** A construct the pinned builders can't express fails generation with `emit-pinned-gap`. The diagnostic names the module, the construct and the pinned sha. `portable-emit-pinned-gap` becomes `emit-pinned-gap`.
+- **A layout gap** is a layout of today's text that no render option of the pinned renderer reproduces. The plan's census finds it before its module moves.
+- **The fix lands upstream first.** It goes into the grammar package on master (a builder, the renderer, or a render option), and a later commit bumps the pin.
+- **Layout, by language.** TypeScript is compared after oxfmt, which evens out most layout first. Rust output isn't formatted, so every Rust layout difference needs its render option.
 - **Rust blank lines and breaks.** Each one in today's Rust text comes either from the renderer's layout or from trivia the emitter attaches. Which, for each construct, is a finding of the plan's census of pinned gaps.
 
 ### Type checks
@@ -149,7 +150,7 @@ Each site in the table above gets its fact from the emit input instead:
 
 Every change in this work:
 - regenerates all eight grammars;
-- compares every generated file in scope as written (unchanged);
+- compares every generated file in scope with today's, as Goals states: unchanged, or different only in a layout a render option reproduces;
 - compares `sittir validate history` (unchanged);
 - runs the unit suites (green).
 
@@ -171,3 +172,4 @@ Each change also reports every grammar's regeneration time, before and after. Th
 - The order of the work, one module or group of modules per change, smallest first, Rust after `@sittir/rust` joins the pin. That's the plan's.
 - How each emitter's emit input is cut from its code today, and the input types' names.
 - The emitters' directory and file names.
+- Whether an emitter supplies the render options that reproduce today's layout, so its file stays byte-identical, or writes the renderer's defaults; and how the census tells a layout a render option reproduces from a layout gap. The plan settles both before any layout fix.

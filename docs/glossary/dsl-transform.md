@@ -446,10 +446,6 @@ Whether an entry replaces its member outright: a replacing function or a rule. A
 
 While a kind's `edits:` sets apply, an entry that resolves onto a member the kind's rule callback wrote inline (`wire/wire.ts::wireIsInlineWrite`) is refused (`edit-site-conflict`), naming the entry's key. Sites compare by the member, so `'1'` and `'-1'` on a two-member seq conflict. An entry that edits inside such a member does not. The hoist of sibling variants applies it to each arm it takes.
 
-### `packages/codegen/src/dsl/transform/transform.ts::ReplacingFn`
-
-A replacing entry's function form, `($, member) => rule`: it receives the layer's `$` and the member at the path, so the replacement can keep the member.
-
 ### `packages/codegen/src/dsl/transform/transform.ts::requiresPathMode`
 
 ```text

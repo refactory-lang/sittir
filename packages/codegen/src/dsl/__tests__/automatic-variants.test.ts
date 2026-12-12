@@ -12,7 +12,7 @@ import { variantChildrenOf } from '../../compiler/model/variant-children.ts';
 import { readBag, makeAnnotations, withoutSourceKeys, type RuleAnnotationsShape } from '../annotations.ts';
 import { armOf } from '../../compiler/model/node-map.ts';
 import type { Rule, RuleAnnotations } from '../../types/rule.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 type Arm = { readonly type?: string; readonly annotations?: RuleAnnotations; readonly content?: Arm; readonly members?: readonly Arm[] };

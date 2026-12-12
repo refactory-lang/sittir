@@ -22,8 +22,8 @@ import { unwrapPrec } from '../../dsl/rule-patterns.ts';
 import { createRequire } from 'node:module';
 import { enrich } from '../../dsl/enrich.ts';
 import { rustGrammarShape } from '../grammar-shape.rust.ts';
-import type { EnrichRule } from '../enrich-type.ts';
-import type { GrammarRule } from '../grammar-json.ts';
+import type { EnrichRule } from '@sittir/model/enrich-type';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import { installFakeDsl, restoreFakeDsl } from '../../dsl/__tests__/_test-helpers.ts';
 
 // enrich's builders call the runtime-injected DSL constructors

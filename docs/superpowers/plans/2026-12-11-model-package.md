@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", Tasks 6–10 are done and Part 2 is merged as 0545eef23 (2026-12-12, the user: "Merge when green"); Parts 3–4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", Tasks 6–10 are done and Part 2 is merged as 0545eef23 (2026-12-12, the user: "Merge when green"); Part 3: Task 11 is reviewed and Task 12 is done on its branch (the types of the authoring DSL that grammar files import moved; `path-type.ts` and the 12 placeholder interfaces stay in codegen, as the Task 11 notes record); Part 4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
 
 ## Global Constraints
 
@@ -323,8 +323,8 @@ This part starts once Part 2 has merged.
 - **Stays in codegen:** a DSL function, or a type only codegen reads.
 - **Stop for review:** a DSL type that names a rule-model type, since grammar files never import the rule model; and a generated file, whose writer would then write into the model package.
 
-- [ ] **Step 1: Write the census.**
-- [ ] **Step 2: Send it to `sittir-brainstorm` and stop.**
+- [x] **Step 1: Write the census.**
+- [x] **Step 2: Send it to `sittir-brainstorm` and stop.**
 
 ### Task 12: The DSL model moves
 
@@ -334,13 +334,13 @@ This part starts once Part 2 has merged.
 - Modify: `docs/glossary/packages-model-src.md` (the rekeyed entries).
 - Test: `packages/tools/tests/model-package.test.ts` gains the guard: no grammar file, and no file it imports from its own package, imports a module of the rule model.
 
-- [ ] **Step 1: Write the guard,** and run it. Expected: it passes, since the rule model hasn't moved yet. It stays to hold the line once Part 4 moves the rule model.
-- [ ] **Step 2: Move the modules, and point their importers at the model.** Run `pnpm install`.
-- [ ] **Step 3: Run the checks.**
+- [x] **Step 1: Write the guard,** and run it. Expected: it passes, since the rule model hasn't moved yet. It stays to hold the line once Part 4 moves the rule model.
+- [x] **Step 2: Move the modules, and point their importers at the model.** Run `pnpm install`.
+- [x] **Step 3: Run the checks.**
   Run: `pnpm run type-check && pnpm run type-check:pinned-types && pnpm exec vitest run packages/tools/tests/model-package.test.ts && pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`
   Expected: green.
-- [ ] **Step 4: Probe tree-sitter's CLI** before the full regen: `pnpm exec tsx packages/cli/src/cli.ts gen --grammar python --all --output packages/python/src` succeeds, and `git status --short -- packages/python` shows no change.
-- [ ] **Step 5: Commit**
+- [x] **Step 4: Probe tree-sitter's CLI** before the full regen: `pnpm exec tsx packages/cli/src/cli.ts gen --grammar python --all --output packages/python/src` succeeds, and `git status --short -- packages/python` shows no change.
+- [x] **Step 5: Commit**
   ```bash
   git commit -m "refactor(model): the authoring DSL's types move to @sittir/model"
   ```
@@ -449,3 +449,10 @@ The census, by sittir-implement from 039f4ce49, reviewed by brainstorm on 2026-1
 ## Task 11 notes
 
 Brainstorm records the DSL model's census here.
+
+Departures from Part 3's list, ruled by brainstorm:
+
+1. `AuthoringRule`, `ToGrammarRule` and `AuthoringRulesToRules` stay in codegen, in `grammar-shapes/authoring-rule.ts`. They accept `RegExp` at authoring and are written over the model's rule types, so the ambient `RustRegex` stays out of the model. The model's `PatternRule` is `PatternRule<V extends string = string>`, the shape `grammar.json` holds.
+2. `path-type.ts` and the 12 placeholder interfaces of `dsl/primitives/` stay in codegen, with no task to move them. Part 3's list is the types grammar files read, and no grammar file names these. They are authoring-side types, declared beside their DSL functions.
+
+`SittirRuleFn` moved out of `dsl/wire/wire.ts` into the model's `wire` module; the function `wire` stays in codegen.

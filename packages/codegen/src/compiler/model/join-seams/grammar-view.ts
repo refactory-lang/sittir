@@ -1,5 +1,5 @@
 import { tokenBodyKey, tokenBodyOwners } from '../../../dsl/rule-transforms.ts';
-import type { GrammarJson, GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
 import type { ExternalRole } from '../../../types/ir.ts';
 import type { Rule } from '../../../types/rule.ts';
 import type { SeamRole } from '../../../types/spacing.ts';

@@ -22,4 +22,3 @@ export type {
 	PatchMap,
 	RenderAsConfig
 } from './wire/wire.ts';
-export type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
