@@ -70,6 +70,7 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
+	rejectBareText,
 	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed
@@ -12059,7 +12060,7 @@ function _buildResources(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Resources.Bound {
 	currentHandle()?.admit?.(TSKindId.Resources, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Resources.items', 'a built Resource');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -12195,7 +12196,11 @@ function _buildElementValues(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ElementValues.Bound {
 	currentHandle()?.admit?.(TSKindId.ElementValues, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ElementValues.items',
+		'a built Expression / ElementValueArrayInitializer / MarkerAnnotation / Annotation'
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -12632,7 +12637,7 @@ function _buildVariableInitializers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.VariableInitializers.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableInitializers, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'VariableInitializers.items', 'a built Expression / ArrayInitializer');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();

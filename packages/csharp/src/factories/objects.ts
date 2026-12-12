@@ -75,6 +75,7 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
+	rejectBareText,
 	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed
@@ -20577,7 +20578,11 @@ function _buildEnumMemberDeclarationListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.EnumMemberDeclarationListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumMemberDeclarationListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'EnumMemberDeclarationListElements.items',
+		'a built EnumMemberDeclaration / PreprocIfInEnumMemberDeclaration'
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -21018,7 +21023,7 @@ function _buildListPatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ListPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -21268,7 +21273,7 @@ function _buildSwitchExpressionArms(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.SwitchExpressionArms.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchExpressionArms, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'SwitchExpressionArms.items', 'a built SwitchExpressionArm');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -21393,7 +21398,11 @@ function _buildAnonymousObjectMemberDeclarators(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.AnonymousObjectMemberDeclarators.Bound {
 	currentHandle()?.admit?.(TSKindId.AnonymousObjectMemberDeclarators, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'AnonymousObjectMemberDeclarators.items',
+		'a built AnonymousObjectMemberDeclaratorArm / Expression'
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -21518,7 +21527,7 @@ function _buildCollectionElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'CollectionElements.items', 'a built CollectionElement');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -21652,7 +21661,7 @@ function _buildExpressions(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Expressions.Bound {
 	currentHandle()?.admit?.(TSKindId.Expressions, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Expressions.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -21766,7 +21775,7 @@ function _buildWithInitializers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithInitializers.Bound {
 	currentHandle()?.admit?.(TSKindId.WithInitializers, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithInitializers.items', 'a built WithInitializer');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();

@@ -47,6 +47,7 @@ import {
 	numberText,
 	orDefault,
 	preferredFacet,
+	rejectBareText,
 	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed,
@@ -702,7 +703,7 @@ function _buildImportList(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ImportList.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportList, elements);
-	const _name = elements;
+	const _name = rejectBareText(elements, 'ImportList.names', 'a built DottedName / AliasedImport');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_list', { names: _name });
@@ -723,7 +724,7 @@ function _buildImportList$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ImportList.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportList, elements);
-	const _name = elements;
+	const _name = rejectBareText(elements, 'ImportList.names', 'a built DottedName / AliasedImport');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_list', { names: _name });
@@ -762,7 +763,7 @@ function _buildImportList$set(
 	switch (slot) {
 		case 'names': {
 			const elements = input;
-			const _name = elements;
+			const _name = rejectBareText(elements, 'ImportList.names', 'a built DottedName / AliasedImport');
 			return setSlot(
 				source,
 				TSKindId.ImportList as const,
@@ -4722,7 +4723,7 @@ function _buildExpressionList(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(
@@ -4747,7 +4748,7 @@ function _buildExpressionList$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(
@@ -5938,7 +5939,7 @@ function _buildParametersElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParametersElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ParametersElements.items', 'a built Parameter');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
@@ -5959,7 +5960,7 @@ function _buildParametersElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParametersElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ParametersElements.items', 'a built Parameter');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
@@ -5998,7 +5999,7 @@ function _buildParametersElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'ParametersElements.items', 'a built Parameter');
 			return setSlot(
 				source,
 				TSKindId.ParametersElements as const,
@@ -6061,7 +6062,7 @@ function _buildPatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Patterns.Bound {
 	currentHandle()?.admit?.(TSKindId.Patterns, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Patterns.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
@@ -6082,7 +6083,7 @@ function _buildPatterns$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Patterns.Bound {
 	currentHandle()?.admit?.(TSKindId.Patterns, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Patterns.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
@@ -6121,7 +6122,7 @@ function _buildPatterns$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'Patterns.items', 'a built Pattern');
 			return setSlot(source, TSKindId.Patterns as const, 'patterns', 0, 'items', _item) as unknown as T.Patterns.Bound;
 		}
 		case 'delimiter': {
@@ -9600,7 +9601,11 @@ function _buildCollectionElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'CollectionElements.items',
+		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
@@ -9621,7 +9626,11 @@ function _buildCollectionElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'CollectionElements.items',
+		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
@@ -9661,7 +9670,11 @@ function _buildCollectionElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(
+				elements,
+				'CollectionElements.items',
+				'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+			);
 			return setSlot(
 				source,
 				TSKindId.CollectionElements as const,
@@ -10762,7 +10775,7 @@ function _buildSimpleStatementsElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.SimpleStatementsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.SimpleStatementsElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'SimpleStatementsElements.items', 'a built SimpleStatement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_statements_elements', { items: _item });
@@ -10783,7 +10796,7 @@ function _buildSimpleStatementsElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.SimpleStatementsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.SimpleStatementsElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'SimpleStatementsElements.items', 'a built SimpleStatement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_statements_elements', { items: _item });
@@ -10823,7 +10836,7 @@ function _buildSimpleStatementsElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'SimpleStatementsElements.items', 'a built SimpleStatement');
 			return setSlot(
 				source,
 				TSKindId.SimpleStatementsElements as const,
@@ -10886,7 +10899,7 @@ function _buildSubjects(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Subjects.Bound {
 	currentHandle()?.admit?.(TSKindId.Subjects, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subjects', { elements: _elements });
@@ -10907,7 +10920,7 @@ function _buildSubjects$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Subjects.Bound {
 	currentHandle()?.admit?.(TSKindId.Subjects, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subjects', { elements: _elements });
@@ -10946,7 +10959,7 @@ function _buildSubjects$set(
 	switch (slot) {
 		case 'elements': {
 			const elements = input;
-			const _elements = elements;
+			const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
 			return setSlot(
 				source,
 				TSKindId.Subjects as const,
@@ -11011,7 +11024,7 @@ function _buildWithClauseWithItems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithClauseWithItems.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseWithItems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithClauseWithItems.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_with_items', { items: _item });
@@ -11032,7 +11045,7 @@ function _buildWithClauseWithItems$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithClauseWithItems.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseWithItems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithClauseWithItems.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_with_items', { items: _item });
@@ -11071,7 +11084,7 @@ function _buildWithClauseWithItems$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'WithClauseWithItems.items', 'a built WithItem');
 			return setSlot(
 				source,
 				TSKindId.WithClauseWithItems as const,
@@ -11148,7 +11161,7 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -11169,7 +11182,7 @@ function _buildTypes$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -11204,7 +11217,7 @@ function _buildTypes$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
 		}
 		case 'delimiter': {
@@ -11289,7 +11302,11 @@ function _buildArgumentListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ArgumentListElements.items',
+		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
@@ -11312,7 +11329,11 @@ function _buildArgumentListElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ArgumentListElements.items',
+		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
@@ -11359,7 +11380,11 @@ function _buildArgumentListElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(
+				elements,
+				'ArgumentListElements.items',
+				'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
+			);
 			return setSlot(
 				source,
 				TSKindId.ArgumentListElements as const,
@@ -11429,7 +11454,7 @@ function _buildListPatternCasePatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
@@ -11450,7 +11475,7 @@ function _buildListPatternCasePatterns$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
@@ -11489,7 +11514,7 @@ function _buildListPatternCasePatterns$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern');
 			return setSlot(
 				source,
 				TSKindId.ListPatternCasePatterns as const,
@@ -11571,7 +11596,7 @@ function _buildDictPatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
@@ -11592,7 +11617,7 @@ function _buildDictPatternElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
@@ -11632,7 +11657,7 @@ function _buildDictPatternElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern');
 			return setSlot(
 				source,
 				TSKindId.DictPatternElements as const,
@@ -11697,7 +11722,7 @@ function _buildSubscripts(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscripts', { elements: _elements });
@@ -11718,7 +11743,7 @@ function _buildSubscripts$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscripts', { elements: _elements });
@@ -11757,7 +11782,7 @@ function _buildSubscripts$set(
 	switch (slot) {
 		case 'elements': {
 			const elements = input;
-			const _elements = elements;
+			const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
 			return setSlot(
 				source,
 				TSKindId.Subscripts as const,
@@ -11822,7 +11847,7 @@ function _buildDictionaryElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictionaryElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'DictionaryElements.items', 'a built Pair / DictionarySplat');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_elements', { items: _item });
@@ -11843,7 +11868,7 @@ function _buildDictionaryElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictionaryElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'DictionaryElements.items', 'a built Pair / DictionarySplat');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_elements', { items: _item });
@@ -11883,7 +11908,7 @@ function _buildDictionaryElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'DictionaryElements.items', 'a built Pair / DictionarySplat');
 			return setSlot(
 				source,
 				TSKindId.DictionaryElements as const,
@@ -12090,7 +12115,7 @@ function _buildTypeParamsItems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeParamsItems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamsItems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeParamsItems.items', 'a built TypeParam');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_params_items', { items: _item });
@@ -12111,7 +12136,7 @@ function _buildTypeParamsItems$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeParamsItems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamsItems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeParamsItems.items', 'a built TypeParam');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_params_items', { items: _item });
@@ -12150,7 +12175,7 @@ function _buildTypeParamsItems$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'TypeParamsItems.items', 'a built TypeParam');
 			return setSlot(
 				source,
 				TSKindId.TypeParamsItems as const,
@@ -12215,7 +12240,7 @@ function _buildTuplePatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(
@@ -12240,7 +12265,7 @@ function _buildTuplePatternElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(
@@ -12318,7 +12343,11 @@ function _buildTupleElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'TupleElements.items',
+		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+	);
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
@@ -12341,7 +12370,11 @@ function _buildTupleElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'TupleElements.items',
+		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+	);
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
@@ -12727,7 +12760,7 @@ function _buildPrintArguments(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.PrintArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintArguments, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'PrintArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_arguments', { items: _item });
@@ -12748,7 +12781,7 @@ function _buildPrintArguments$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.PrintArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintArguments, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'PrintArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_arguments', { items: _item });
@@ -12787,7 +12820,7 @@ function _buildPrintArguments$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'PrintArguments.items', 'a built Expression');
 			return setSlot(
 				source,
 				TSKindId.PrintArguments as const,
@@ -12852,7 +12885,7 @@ function _buildPrintChevronArguments(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.PrintChevronArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintChevronArguments, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'PrintChevronArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_chevron_arguments', { items: _item });
@@ -12873,7 +12906,7 @@ function _buildPrintChevronArguments$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.PrintChevronArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintChevronArguments, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'PrintChevronArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_chevron_arguments', { items: _item });
@@ -12912,7 +12945,7 @@ function _buildPrintChevronArguments$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'PrintChevronArguments.items', 'a built Expression');
 			return setSlot(
 				source,
 				TSKindId.PrintChevronArguments as const,
@@ -16513,7 +16546,7 @@ function _buildExpressionStatementTuple(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ExpressionStatementTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement_tuple', { elements: _elements });
@@ -16534,7 +16567,7 @@ function _buildExpressionStatementTuple$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ExpressionStatementTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement_tuple', { elements: _elements });
@@ -16573,7 +16606,7 @@ function _buildExpressionStatementTuple$set(
 	switch (slot) {
 		case 'elements': {
 			const elements = input;
-			const _elements = elements;
+			const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
 			return setSlot(
 				source,
 				TSKindId.ExpressionStatementTuple as const,
@@ -16638,7 +16671,7 @@ function _buildWithClauseBare(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithClauseBare.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithClauseBare.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _item });
@@ -16659,7 +16692,7 @@ function _buildWithClauseBare$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithClauseBare.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithClauseBare.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _item });
@@ -16698,7 +16731,7 @@ function _buildWithClauseBare$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'WithClauseBare.items', 'a built WithItem');
 			return setSlot(
 				source,
 				TSKindId.WithClauseBare as const,
@@ -18515,7 +18548,7 @@ function _buildNames(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Names.Bound {
 	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = elements;
+	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / AliasedImport');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
@@ -18536,7 +18569,7 @@ function _buildNames$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Names.Bound {
 	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = elements;
+	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / AliasedImport');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
@@ -18571,7 +18604,7 @@ function _buildNames$set(
 	switch (slot) {
 		case 'names': {
 			const elements = input;
-			const _name = elements;
+			const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / AliasedImport');
 			return setSlot(source, TSKindId.Names as const, 'names', 0, 'names', _name) as unknown as T.Names.Bound;
 		}
 		case 'delimiter': {
@@ -18635,7 +18668,7 @@ function _buildBareTuplePattern(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'BareTuplePattern.elements', 'a built Pattern / CasePattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(
@@ -18660,7 +18693,7 @@ function _buildBareTuplePattern$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'BareTuplePattern.elements', 'a built Pattern / CasePattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(

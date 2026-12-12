@@ -116,6 +116,8 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 		const nodeStorage = storageNodeOf(node);
 		if (nodeStorage instanceof AssembledList && slotAliases(buildSeparatedListContentSlot(nodeStorage), nodeMap).length > 0)
 			imports.add('admitAliasContent');
+		if (nodeStorage instanceof AssembledList && listElementsExpectation(nodeStorage, separatedListSurface(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries).wrapper !== undefined, nodeMap) !== undefined)
+			imports.add('rejectBareText');
 		if (delimiterPreferenceOf(node) !== undefined) imports.add('preferredFacet');
 	}
 	for (const [kind, node] of nodeMap.nodes) {
@@ -695,6 +697,10 @@ function admittedSlotInput(
 	typeName: string
 ): string {
 	return aliasContentAdmission(f, checkedSlotInput(f, expr, nodeMap, kindEntries, typeName), nodeMap, kindEntries, storedSlotType(f, typeName));
+}
+
+function listElementsExpectation(nodeStorage: AssembledList, wrapped: boolean, nodeMap: NodeMap): string | undefined {
+	return wrapped || nodeStorage.slots.length > 1 ? undefined : strictNodeExpectation(canonicalSeparatedListField(nodeStorage), nodeMap);
 }
 
 function checkedSlotInput(f: AssembledNonterminal, expr: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], typeName: string): string {
@@ -3592,7 +3598,9 @@ function emitSeparatedListFactory(
 		contentHead.push(`  const _mapped = elements.map((e): T.${w.typeName} => toElement(e, { ${listElementFields(listElementFacts(node, nodeMap, kindEntries)!, '', false)} }) as T.${w.typeName});`);
 		contentHead.push(`  const ${contentStorageKey} = _mapped;`);
 	} else {
-		const checked = canonical === undefined ? 'elements' : checkedSlotInput(canonical, 'elements', nodeMap, kindEntries, node.typeName);
+		const expected = listElementsExpectation(nodeStorage, false, nodeMap);
+		const strictElements = canonical === undefined || expected === undefined ? 'elements' : `rejectBareText(elements, '${node.typeName}.${canonical.propertyName}', ${asciiJson(expected)})`;
+		const checked = canonical === undefined ? strictElements : checkedSlotInput(canonical, strictElements, nodeMap, kindEntries, node.typeName);
 		const admitted = aliasContentAdmission(buildSeparatedListContentSlot(nodeStorage), checked, nodeMap, kindEntries, surface.storageElementsType);
 		contentHead.push(`  const ${contentStorageKey} = ${admitted};`);
 	}

@@ -80,6 +80,7 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
+	rejectBareText,
 	rejectKeywordText,
 	unaffixed
 } from '@sittir/common/utils';
@@ -881,7 +882,7 @@ function _buildVarSpecList(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.VarSpecList.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecList, elements);
-	const _var_spec = elements;
+	const _var_spec = rejectBareText(elements, 'VarSpecList.varSpecs', 'a built VarSpec');
 	const _separator = options.separator;
 	const listedLength = storedElements(_var_spec).length;
 	const handle = currentHandle();
@@ -9886,7 +9887,7 @@ function _buildTypeParameterDeclarations(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeParameterDeclarations.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterDeclarations, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeParameterDeclarations.items', 'a built TypeParameterDeclaration');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10011,7 +10012,11 @@ function _buildParameterListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParameterListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ParameterListElements.items',
+		'a built ParameterDeclaration / VariadicParameterDeclaration'
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10131,7 +10136,7 @@ function _buildTypeDeclarationElements(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.TypeDeclarationElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeDeclarationElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeDeclarationElements.items', 'a built TypeSpec / TypeAlias');
 	const _separator = options.separator;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10250,7 +10255,7 @@ function _buildTypeElems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeElems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeElems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeElems.items', 'a built TypeElem');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10366,7 +10371,7 @@ function _buildFieldDeclarations(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.FieldDeclarations.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldDeclarations, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'FieldDeclarations.items', 'a built FieldDeclaration');
 	const _separator = options.separator;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10492,7 +10497,7 @@ function _buildInterfaceElems(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.InterfaceElems.Bound {
 	currentHandle()?.admit?.(TSKindId.InterfaceElems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'InterfaceElems.items', 'a built MethodElem / TypeElem');
 	const _separator = options.separator;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10615,7 +10620,7 @@ function _buildStatements(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.Statements.Bound {
 	currentHandle()?.admit?.(TSKindId.Statements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Statements.items', 'a built Statement');
 	const _separator = options.separator;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10994,7 +10999,7 @@ function _buildArgumentListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ArgumentListElements.items', 'a built Expression / VariadicArgument');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -11110,7 +11115,7 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -11226,7 +11231,7 @@ function _buildLiteralValueElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.LiteralValueElements.Bound {
 	currentHandle()?.admit?.(TSKindId.LiteralValueElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'LiteralValueElements.items', 'a built LiteralElement / KeyedElement');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -11489,7 +11494,7 @@ function _buildConstDeclarationArm(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.ConstDeclarationArm.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstDeclarationArm, elements);
-	const _const_spec = elements;
+	const _const_spec = rejectBareText(elements, 'ConstDeclarationArm.constSpecs', 'a built ConstSpec');
 	const _separator = options.separator;
 	const listedLength = storedElements(_const_spec).length;
 	const handle = currentHandle();

@@ -81,6 +81,7 @@ import {
 	numberText,
 	orDefault,
 	preferredFacet,
+	rejectBareText,
 	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed
@@ -744,7 +745,7 @@ function _buildImportList(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ImportList.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportList, elements);
-	const _name = elements;
+	const _name = rejectBareText(elements, 'ImportList.names', 'a built DottedName / AliasedImport');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_name).length;
 	const handle = currentHandle();
@@ -4146,7 +4147,7 @@ function _buildExpressionList(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(
@@ -5155,7 +5156,7 @@ function _buildParametersElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParametersElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ParametersElements.items', 'a built Parameter');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -5271,7 +5272,7 @@ function _buildPatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Patterns.Bound {
 	currentHandle()?.admit?.(TSKindId.Patterns, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Patterns.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -8372,7 +8373,11 @@ function _buildCollectionElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'CollectionElements.items',
+		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -9337,7 +9342,7 @@ function _buildSimpleStatementsElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.SimpleStatementsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.SimpleStatementsElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'SimpleStatementsElements.items', 'a built SimpleStatement');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -9453,7 +9458,7 @@ function _buildSubjects(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Subjects.Bound {
 	currentHandle()?.admit?.(TSKindId.Subjects, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
@@ -9567,7 +9572,7 @@ function _buildWithClauseWithItems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithClauseWithItems.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseWithItems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithClauseWithItems.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -9698,7 +9703,7 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -9840,7 +9845,11 @@ function _buildArgumentListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ArgumentListElements.items',
+		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -9965,7 +9974,7 @@ function _buildListPatternCasePatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10101,7 +10110,7 @@ function _buildDictPatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10219,7 +10228,7 @@ function _buildSubscripts(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
@@ -10337,7 +10346,7 @@ function _buildDictionaryElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictionaryElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'DictionaryElements.items', 'a built Pair / DictionarySplat');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10639,7 +10648,7 @@ function _buildTypeParamsItems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeParamsItems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamsItems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeParamsItems.items', 'a built TypeParam');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -10757,7 +10766,7 @@ function _buildTuplePatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(
@@ -10891,7 +10900,11 @@ function _buildTupleElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'TupleElements.items',
+		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+	);
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
@@ -11373,7 +11386,7 @@ function _buildPrintArguments(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.PrintArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintArguments, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'PrintArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -11491,7 +11504,7 @@ function _buildPrintChevronArguments(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.PrintChevronArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintChevronArguments, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'PrintChevronArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -14256,7 +14269,7 @@ function _buildExpressionStatementTuple(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ExpressionStatementTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
@@ -14374,7 +14387,7 @@ function _buildWithClauseBare(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithClauseBare.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithClauseBare.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -16058,7 +16071,7 @@ function _buildNames(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Names.Bound {
 	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = elements;
+	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / AliasedImport');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_name).length;
 	const handle = currentHandle();
@@ -16178,7 +16191,7 @@ function _buildBareTuplePattern(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
-	const _elements = elements;
+	const _elements = rejectBareText(elements, 'BareTuplePattern.elements', 'a built Pattern / CasePattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error(

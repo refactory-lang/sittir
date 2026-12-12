@@ -28,7 +28,7 @@ describe('a fold placed where its member reserves more words than the fold', () 
 
 	it("refuses it in a list builder's elements", async () => {
 		const emitted = await emittedWith("seq('h', field('pair', $.pair))", ", pairs: ($) => { const held = replace(copy($.pair), 'left:', reserved('capture', $.word)); return seq(held, repeat(seq(',', held)), optional(',')); }");
-		expect(emitted).toMatch(/function _?buildPairs\([^]*?rejectFoldedReservedText\(elements, 'Pairs\.\w+', \[TSKindId\.Pair, \d+\], "left", TSKindId\.Word, _reservedWordset_capture\)/);
+		expect(emitted).toMatch(/function _?buildPairs\([^]*?rejectFoldedReservedText\(rejectBareText\(elements, 'Pairs\.\w+', "a built Pair"\), 'Pairs\.\w+', \[TSKindId\.Pair, \d+\], "left", TSKindId\.Word, _reservedWordset_capture\)/);
 	});
 
 	it('leaves a holder that places the fold whole unchecked', async () => {

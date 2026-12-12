@@ -44,6 +44,7 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
+	rejectBareText,
 	rejectKeywordText,
 	unaffixed,
 	engineArenaOf,
@@ -879,7 +880,7 @@ function _buildVarSpecList(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.VarSpecList.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecList, elements);
-	const _var_spec = elements;
+	const _var_spec = rejectBareText(elements, 'VarSpecList.varSpecs', 'a built VarSpec');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'var_spec_list', { varSpecs: _var_spec });
@@ -900,7 +901,7 @@ function _buildVarSpecList$patch(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.VarSpecList.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecList, elements);
-	const _var_spec = elements;
+	const _var_spec = rejectBareText(elements, 'VarSpecList.varSpecs', 'a built VarSpec');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'var_spec_list', { varSpecs: _var_spec });
@@ -939,7 +940,7 @@ function _buildVarSpecList$set(
 	switch (slot) {
 		case 'varSpecs': {
 			const elements = input;
-			const _var_spec = elements;
+			const _var_spec = rejectBareText(elements, 'VarSpecList.varSpecs', 'a built VarSpec');
 			return setSlot(
 				source,
 				TSKindId.VarSpecList as const,
@@ -11624,7 +11625,7 @@ function _buildTypeParameterDeclarations(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeParameterDeclarations.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterDeclarations, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeParameterDeclarations.items', 'a built TypeParameterDeclaration');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_declarations', { items: _item });
@@ -11645,7 +11646,7 @@ function _buildTypeParameterDeclarations$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeParameterDeclarations.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterDeclarations, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeParameterDeclarations.items', 'a built TypeParameterDeclaration');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_declarations', { items: _item });
@@ -11685,7 +11686,7 @@ function _buildTypeParameterDeclarations$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'TypeParameterDeclarations.items', 'a built TypeParameterDeclaration');
 			return setSlot(
 				source,
 				TSKindId.TypeParameterDeclarations as const,
@@ -11757,7 +11758,11 @@ function _buildParameterListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParameterListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ParameterListElements.items',
+		'a built ParameterDeclaration / VariadicParameterDeclaration'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_list_elements', { items: _item });
@@ -11778,7 +11783,11 @@ function _buildParameterListElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParameterListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ParameterListElements.items',
+		'a built ParameterDeclaration / VariadicParameterDeclaration'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_list_elements', { items: _item });
@@ -11818,7 +11827,11 @@ function _buildParameterListElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(
+				elements,
+				'ParameterListElements.items',
+				'a built ParameterDeclaration / VariadicParameterDeclaration'
+			);
 			return setSlot(
 				source,
 				TSKindId.ParameterListElements as const,
@@ -11885,7 +11898,7 @@ function _buildTypeDeclarationElements(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.TypeDeclarationElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeDeclarationElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeDeclarationElements.items', 'a built TypeSpec / TypeAlias');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_declaration_elements', { items: _item });
@@ -11906,7 +11919,7 @@ function _buildTypeDeclarationElements$patch(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.TypeDeclarationElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeDeclarationElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeDeclarationElements.items', 'a built TypeSpec / TypeAlias');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_declaration_elements', { items: _item });
@@ -11946,7 +11959,7 @@ function _buildTypeDeclarationElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'TypeDeclarationElements.items', 'a built TypeSpec / TypeAlias');
 			return setSlot(
 				source,
 				TSKindId.TypeDeclarationElements as const,
@@ -12012,7 +12025,7 @@ function _buildTypeElems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeElems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeElems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeElems.items', 'a built TypeElem');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_elems', { items: _item });
@@ -12033,7 +12046,7 @@ function _buildTypeElems$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeElems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeElems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'TypeElems.items', 'a built TypeElem');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_elems', { items: _item });
@@ -12072,7 +12085,7 @@ function _buildTypeElems$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'TypeElems.items', 'a built TypeElem');
 			return setSlot(
 				source,
 				TSKindId.TypeElems as const,
@@ -12139,7 +12152,7 @@ function _buildFieldDeclarations(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.FieldDeclarations.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldDeclarations, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'FieldDeclarations.items', 'a built FieldDeclaration');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declarations', { items: _item });
@@ -12160,7 +12173,7 @@ function _buildFieldDeclarations$patch(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.FieldDeclarations.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldDeclarations, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'FieldDeclarations.items', 'a built FieldDeclaration');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declarations', { items: _item });
@@ -12199,7 +12212,7 @@ function _buildFieldDeclarations$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'FieldDeclarations.items', 'a built FieldDeclaration');
 			return setSlot(
 				source,
 				TSKindId.FieldDeclarations as const,
@@ -12272,7 +12285,7 @@ function _buildInterfaceElems(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.InterfaceElems.Bound {
 	currentHandle()?.admit?.(TSKindId.InterfaceElems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'InterfaceElems.items', 'a built MethodElem / TypeElem');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'interface_elems', { items: _item });
@@ -12293,7 +12306,7 @@ function _buildInterfaceElems$patch(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.InterfaceElems.Bound {
 	currentHandle()?.admit?.(TSKindId.InterfaceElems, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'InterfaceElems.items', 'a built MethodElem / TypeElem');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'interface_elems', { items: _item });
@@ -12332,7 +12345,7 @@ function _buildInterfaceElems$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'InterfaceElems.items', 'a built MethodElem / TypeElem');
 			return setSlot(
 				source,
 				TSKindId.InterfaceElems as const,
@@ -12402,7 +12415,7 @@ function _buildStatements(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.Statements.Bound {
 	currentHandle()?.admit?.(TSKindId.Statements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Statements.items', 'a built Statement');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'statements', { items: _item });
@@ -12423,7 +12436,7 @@ function _buildStatements$patch(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.Statements.Bound {
 	currentHandle()?.admit?.(TSKindId.Statements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Statements.items', 'a built Statement');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'statements', { items: _item });
@@ -12462,7 +12475,7 @@ function _buildStatements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'Statements.items', 'a built Statement');
 			return setSlot(
 				source,
 				TSKindId.Statements as const,
@@ -12903,7 +12916,7 @@ function _buildArgumentListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ArgumentListElements.items', 'a built Expression / VariadicArgument');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
@@ -12924,7 +12937,7 @@ function _buildArgumentListElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ArgumentListElements.items', 'a built Expression / VariadicArgument');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
@@ -12964,7 +12977,7 @@ function _buildArgumentListElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'ArgumentListElements.items', 'a built Expression / VariadicArgument');
 			return setSlot(
 				source,
 				TSKindId.ArgumentListElements as const,
@@ -13027,7 +13040,7 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -13048,7 +13061,7 @@ function _buildTypes$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -13083,7 +13096,7 @@ function _buildTypes$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
 		}
 		case 'delimiter': {
@@ -13143,7 +13156,7 @@ function _buildLiteralValueElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.LiteralValueElements.Bound {
 	currentHandle()?.admit?.(TSKindId.LiteralValueElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'LiteralValueElements.items', 'a built LiteralElement / KeyedElement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'literal_value_elements', { items: _item });
@@ -13164,7 +13177,7 @@ function _buildLiteralValueElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.LiteralValueElements.Bound {
 	currentHandle()?.admit?.(TSKindId.LiteralValueElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'LiteralValueElements.items', 'a built LiteralElement / KeyedElement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'literal_value_elements', { items: _item });
@@ -13204,7 +13217,7 @@ function _buildLiteralValueElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'LiteralValueElements.items', 'a built LiteralElement / KeyedElement');
 			return setSlot(
 				source,
 				TSKindId.LiteralValueElements as const,
@@ -13464,7 +13477,7 @@ function _buildConstDeclarationArm(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.ConstDeclarationArm.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstDeclarationArm, elements);
-	const _const_spec = elements;
+	const _const_spec = rejectBareText(elements, 'ConstDeclarationArm.constSpecs', 'a built ConstSpec');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'const_declaration_arm', { constSpecs: _const_spec });
@@ -13485,7 +13498,7 @@ function _buildConstDeclarationArm$patch(
 	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 ): T.ConstDeclarationArm.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstDeclarationArm, elements);
-	const _const_spec = elements;
+	const _const_spec = rejectBareText(elements, 'ConstDeclarationArm.constSpecs', 'a built ConstSpec');
 	const _separator = options.separator;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'const_declaration_arm', { constSpecs: _const_spec });
@@ -13524,7 +13537,7 @@ function _buildConstDeclarationArm$set(
 	switch (slot) {
 		case 'constSpecs': {
 			const elements = input;
-			const _const_spec = elements;
+			const _const_spec = rejectBareText(elements, 'ConstDeclarationArm.constSpecs', 'a built ConstSpec');
 			return setSlot(
 				source,
 				TSKindId.ConstDeclarationArm as const,

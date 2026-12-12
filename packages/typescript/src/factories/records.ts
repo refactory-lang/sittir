@@ -49,6 +49,7 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
+	rejectBareText,
 	rejectKeywordText,
 	rejectReservedText,
 	strictBooleanStorage,
@@ -19491,7 +19492,7 @@ function _buildImportSpecifiers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ImportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifiers, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ImportSpecifiers.items', 'a built ImportSpecifier');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_specifiers', { items: _item });
@@ -19512,7 +19513,7 @@ function _buildImportSpecifiers$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ImportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifiers, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ImportSpecifiers.items', 'a built ImportSpecifier');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_specifiers', { items: _item });
@@ -19551,7 +19552,7 @@ function _buildImportSpecifiers$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'ImportSpecifiers.items', 'a built ImportSpecifier');
 			return setSlot(
 				source,
 				TSKindId.ImportSpecifiers as const,
@@ -19620,7 +19621,11 @@ function _buildFormalParametersElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.FormalParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'FormalParametersElements.items',
+		'a built RequiredParameter / OptionalParameter'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'formal_parameters_elements', { items: _item });
@@ -19641,7 +19646,11 @@ function _buildFormalParametersElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.FormalParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'FormalParametersElements.items',
+		'a built RequiredParameter / OptionalParameter'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'formal_parameters_elements', { items: _item });
@@ -19681,7 +19690,11 @@ function _buildFormalParametersElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(
+				elements,
+				'FormalParametersElements.items',
+				'a built RequiredParameter / OptionalParameter'
+			);
 			return setSlot(
 				source,
 				TSKindId.FormalParametersElements as const,
@@ -19794,7 +19807,7 @@ function _buildEnumBodyElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.EnumBodyElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumBodyElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'EnumBodyElements.items', 'a built EnumBodyElement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_body_elements', { items: _item });
@@ -19815,7 +19828,7 @@ function _buildEnumBodyElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.EnumBodyElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumBodyElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'EnumBodyElements.items', 'a built EnumBodyElement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_body_elements', { items: _item });
@@ -19854,7 +19867,7 @@ function _buildEnumBodyElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'EnumBodyElements.items', 'a built EnumBodyElement');
 			return setSlot(
 				source,
 				TSKindId.EnumBodyElements as const,
@@ -19917,7 +19930,12 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
+	const _item = rejectReservedText(
+		rejectBareText(elements, 'Types.items', 'a built Type'),
+		'Types.items',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -19938,7 +19956,12 @@ function _buildTypes$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
+	const _item = rejectReservedText(
+		rejectBareText(elements, 'Types.items', 'a built Type'),
+		'Types.items',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -19973,7 +19996,12 @@ function _buildTypes$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
+			const _item = rejectReservedText(
+				rejectBareText(elements, 'Types.items', 'a built Type'),
+				'Types.items',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
 		}
 		case 'delimiter': {
@@ -20194,7 +20222,16 @@ function _buildTupleTypeMembers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
-	const _item = rejectReservedText(elements, 'TupleTypeMembers.items', TSKindId.Identifier, _reservedWordset_global);
+	const _item = rejectReservedText(
+		rejectBareText(
+			elements,
+			'TupleTypeMembers.items',
+			'a built TupleParameter / OptionalTupleParameter / OptionalType / RestType / Type'
+		),
+		'TupleTypeMembers.items',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_members', { items: _item });
@@ -20215,7 +20252,16 @@ function _buildTupleTypeMembers$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
-	const _item = rejectReservedText(elements, 'TupleTypeMembers.items', TSKindId.Identifier, _reservedWordset_global);
+	const _item = rejectReservedText(
+		rejectBareText(
+			elements,
+			'TupleTypeMembers.items',
+			'a built TupleParameter / OptionalTupleParameter / OptionalType / RestType / Type'
+		),
+		'TupleTypeMembers.items',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_members', { items: _item });
@@ -20261,7 +20307,11 @@ function _buildTupleTypeMembers$set(
 		case 'items': {
 			const elements = input;
 			const _item = rejectReservedText(
-				elements,
+				rejectBareText(
+					elements,
+					'TupleTypeMembers.items',
+					'a built TupleParameter / OptionalTupleParameter / OptionalType / RestType / Type'
+				),
 				'TupleTypeMembers.items',
 				TSKindId.Identifier,
 				_reservedWordset_global
@@ -20945,7 +20995,11 @@ function _buildObjectTypeContent(
 	}
 ): T.ObjectTypeContent.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectTypeContent, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ObjectTypeContent.items',
+		'a built ExportStatement / PropertySignature / CallSignature / ConstructSignature / IndexSignature / MethodSignature'
+	);
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
@@ -20979,7 +21033,11 @@ function _buildObjectTypeContent$patch(
 	}
 ): T.ObjectTypeContent.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectTypeContent, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ObjectTypeContent.items',
+		'a built ExportStatement / PropertySignature / CallSignature / ConstructSignature / IndexSignature / MethodSignature'
+	);
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
@@ -21064,7 +21122,11 @@ function _buildObjectTypeContent$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(
+				elements,
+				'ObjectTypeContent.items',
+				'a built ExportStatement / PropertySignature / CallSignature / ConstructSignature / IndexSignature / MethodSignature'
+			);
 			return setSlot(
 				source,
 				TSKindId.ObjectTypeContent as const,

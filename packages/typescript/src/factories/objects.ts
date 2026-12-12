@@ -85,6 +85,7 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
+	rejectBareText,
 	rejectKeywordText,
 	rejectReservedText,
 	strictBooleanStorage,
@@ -14821,7 +14822,7 @@ function _buildImportSpecifiers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ImportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifiers, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ImportSpecifiers.items', 'a built ImportSpecifier');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -14943,7 +14944,11 @@ function _buildFormalParametersElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.FormalParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'FormalParametersElements.items',
+		'a built RequiredParameter / OptionalParameter'
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -15111,7 +15116,7 @@ function _buildEnumBodyElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.EnumBodyElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumBodyElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'EnumBodyElements.items', 'a built EnumBodyElement');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -15227,7 +15232,12 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = rejectReservedText(elements, 'Types.items', TSKindId.Identifier, _reservedWordset_global);
+	const _item = rejectReservedText(
+		rejectBareText(elements, 'Types.items', 'a built Type'),
+		'Types.items',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -15490,7 +15500,16 @@ function _buildTupleTypeMembers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
-	const _item = rejectReservedText(elements, 'TupleTypeMembers.items', TSKindId.Identifier, _reservedWordset_global);
+	const _item = rejectReservedText(
+		rejectBareText(
+			elements,
+			'TupleTypeMembers.items',
+			'a built TupleParameter / OptionalTupleParameter / OptionalType / RestType / Type'
+		),
+		'TupleTypeMembers.items',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -16101,7 +16120,11 @@ function _buildObjectTypeContent(
 	}
 ): T.ObjectTypeContent.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectTypeContent, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'ObjectTypeContent.items',
+		'a built ExportStatement / PropertySignature / CallSignature / ConstructSignature / IndexSignature / MethodSignature'
+	);
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
