@@ -404,7 +404,7 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 		const picked = new Set(chosen.keys());
 		const joined = (name: string, pick: Chosen): readonly Chosen[] => {
 			const list = candidates.get(name)!;
-			if (list.length === 1 || pick.route.list !== true || !pick.fitted || pick.route.anchored !== undefined) return [pick];
+			if (list.length === 1 || !Array.isArray(pick.value) || !pick.fitted || pick.route.anchored !== undefined) return [pick];
 			const parts = [pick];
 			for (const other of list)
 				if (other.fitted && other.route.anchored === undefined && Array.isArray(other.value) && met(other.route, picked) && parts.every((part) => reachApart(part.route, other.route))) parts.push(other);
