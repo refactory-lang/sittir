@@ -7,7 +7,7 @@ import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
 import { coordinateIndex, coordinateOf } from '../../common/src/node-data.ts';
-import { decodeCell, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
+import { decodeCell, decodeListCell, decodeSideRows, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
 import { textRefWords } from '../../common/src/text-ref.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
@@ -368,9 +368,10 @@ describe('record construction', () => {
 		const text = arena.leafTextRef(record, 2, 0, holder, undefined, kind);
 		const cell = decodeCell(arena, arena.words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
 		expect(cell).toMatchObject({ form: 'leaf', kind, text });
-		const own = arena.readSide(coordinateIndex({ $node: holder } as never, arena.format.nodeId), 'leading')!;
-		expect(own).toHaveLength(1);
-		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), entries: own }]);
+		const { run, len } = decodeListCell(arena, decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!);
+		const own = [...arena.words(run, len).subarray(wordOf(run, arena.format), wordOf(run, arena.format) + len)];
+		expect(own.map((word) => decodeCell(arena, word))).toMatchObject([{ form: 'child' }]);
+		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own }]);
 	});
 
 	it.each([

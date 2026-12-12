@@ -7,7 +7,7 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, sideSiteRow, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideSiteRow, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -51,7 +51,7 @@ export interface BuiltDraft extends BuiltPlace {
 	readonly copyOfParsed: RecordPosition | undefined;
 	readonly kept: Readonly<Record<number, unknown>> | undefined;
 	patched: number[] | undefined;
-	placedSides: { readonly key: number; readonly entries: readonly WireNode[] }[] | undefined;
+	placedSides: { readonly key: number; readonly cells: readonly number[] }[] | undefined;
 }
 
 type Wrap = (data: object, tree: TreeHandle) => unknown;
@@ -299,6 +299,7 @@ const sideHolds = new WeakMap<object, Map<string, readonly TreeToken[]>>();
 const NO_ERRORS: readonly unknown[] = Object.freeze([]);
 const RELEASED_WORDS = new Uint32Array(0);
 const RELEASED_BYTES = new Uint8Array(0);
+const EMPTY_ROW = new Uint32Array(0);
 const NO_RECORDS = "a side names an arena's record, and its engine keeps no arena";
 const OTHER_ENGINE_RECORD = "cannot write another engine's record into a side: a side holds only its holder's engine's records";
 
@@ -1147,10 +1148,15 @@ export class Arena {
 		if (cell?.form !== 'leaf') throw new Error(`the cell at word ${at[0]}, item ${at[1]} of the read's record at ${holder} names no text`);
 		const text = cell.kind === kind ? cell.text : this.#retypedTextRef(cell.text, kind);
 		const ownNode = own !== undefined && own[0] === at[0] && own[1] === at[1];
-		const key = coordinateIndex({ $node: holder, $site: ownNode ? undefined : at } as unknown as NodeCoordinate, this.format.nodeId);
+		const packed = packedSite(ownNode ? undefined : at, this.format.nodeId);
+		const replaced = this.#replacedOf(this.readOf(holder));
 		for (const side of SITE_SIDE_NAMES) {
-			const entries = this.readSide(key, side);
-			if (entries !== undefined && entries.length > 0) (record.placedSides ??= []).push({ key: siteKey(word, item, side, this.format)!, entries });
+			const held = this.#heldRow(holder, packed, side, this.#writtenRow(replaced, holder, packed, side));
+			if (held === undefined) continue;
+			const row = this.#rowCells(held.row);
+			const cells = held.gaps.map((gap) => unitCell(gap, this.format));
+			for (let n = 0; n < row.length; n++) cells.push(row[n]!);
+			if (cells.length > 0) (record.placedSides ??= []).push({ key: siteKey(word, item, side, this.format)!, cells });
 		}
 		this.holdText(text);
 		return text;
@@ -1192,13 +1198,10 @@ export class Arena {
 
 	/** The entries of the row whose list cell is `cell`, as their wires: a layout member its kind id, a comment record or `ERROR` its kind and address, a TextRef its kind and text. */
 	#rowEntries(cell: number): WireNode[] {
-		const { run, len } = decodeListCell(this, cell);
-		if (len === 0) return [];
-		const cells = this.words(run, len);
-		const start = wordOf(run, this.format);
+		const cells = this.#rowCells(cell);
 		const entries: WireNode[] = [];
-		for (let n = 0; n < len; n++) {
-			const entry = decodeCell(this, cells[start + n]!);
+		for (let n = 0; n < cells.length; n++) {
+			const entry = decodeCell(this, cells[n]!);
 			if (entry.form === 'unit' && entry.kind !== BLANK_KIND_ID) entries.push(entry.kind);
 			else if (entry.form === 'child') entries.push({ $type: entry.kind, $record: entry.at } as WireNode);
 			else if (entry.form === 'leaf') entries.push({ $type: entry.kind, $text: this.textOf(entry.text) } as WireNode);
@@ -1369,6 +1372,22 @@ export class Arena {
 		this.hold(at);
 		return false;
 	};
+
+	#holdSites(sides: readonly { readonly cells: readonly number[] }[]): void {
+		let taken = 0;
+		try {
+			for (const { cells } of sides) for (const cell of cells) {
+				this.holdCell(cell);
+				taken++;
+			}
+		} catch (error) {
+			for (const { cells } of sides) for (const cell of cells) {
+				if (taken-- === 0) throw error;
+				this.dropCell(cell, false);
+			}
+			throw error;
+		}
+	}
 
 	#giveBackKept(entry: KeptEntry): void {
 		if (entry.moved === true) this.#unmove(entry.cell >>> 2);
@@ -1548,21 +1567,36 @@ export class Arena {
 		if (!this.parsed(node)) return this.#heldSide(node, site, side, undefined);
 		const read = this.readOf(node);
 		const replaced = this.#replacedOf(read);
+		return this.#heldSide(node, site, side, this.#writtenRow(replaced, node, site, side), (entry) => this.#parsePlaced(read, entry, replaced)) ?? [];
+	}
+
+	#writtenRow(replaced: readonly ReplacedRange[], node: number, site: number, side: TriviaSideName): number | undefined {
 		const code = this.format.sideCodes[side];
-		const written = replaced.find((entry) => entry.node === node && entry.site === site && entry.side === code);
-		return this.#heldSide(node, site, side, written?.row, (entry) => this.#parsePlaced(read, entry, replaced)) ?? [];
+		return replaced.find((entry) => entry.node === node && entry.site === site && entry.side === code)?.row;
 	}
 
 	/** What the record at `node` holds for `side` of its own node or of the node at the packed `site`: the gap kinds its header keeps for a side of its own, then its row's entries, each through `place` when given; `row` in place of the row its record's rows hold, and of the gap kinds; `undefined` when it holds neither. */
 	#heldSide(node: number, site: number, side: TriviaSideName, row: number | undefined, place?: (entry: WireNode) => WireNode): WireNode[] | undefined {
+		const held = this.#heldRow(node, site, side, row);
+		if (held === undefined) return undefined;
+		const entries = this.#rowEntries(held.row);
+		return [...held.gaps, ...(place === undefined ? entries : entries.map(place))];
+	}
+
+	#heldRow(node: number, site: number, side: TriviaSideName, row: number | undefined): { readonly gaps: number[]; readonly row: number } | undefined {
 		const words = this.words(node, 2);
 		const start = wordOf(node, this.format);
 		const gaps = row === undefined && site === 0 ? headerGapKinds(words[start]!, this.format, side) : [];
 		const held = row ?? this.#placedRow(words[start + 1]!, site, side);
-		if (held === undefined) return gaps.length === 0 ? undefined : gaps;
-		if (held === 0) return gaps;
-		const entries = this.#rowEntries(held);
-		return [...gaps, ...(place === undefined ? entries : entries.map(place))];
+		if (held === undefined) return gaps.length === 0 ? undefined : { gaps, row: 0 };
+		return { gaps, row: held };
+	}
+
+	#rowCells(cell: number): ChunkWords {
+		if (cell === 0) return EMPTY_ROW;
+		const { run, len } = decodeListCell(this, cell);
+		const start = wordOf(run, this.format);
+		return len === 0 ? EMPTY_ROW : this.words(run, len).subarray(start, start + len);
 	}
 
 	/** The sides of the units the record `key` names holds (`keyName`), by slot and item, as their wires: each of its site rows (`#siteRows`) whose cell is a unit's; none for a node a site names. */
@@ -1703,7 +1737,8 @@ export class Arena {
 		const placed = record.placedSides;
 		if (placed !== undefined) {
 			const keys = new Set(placed.map((side) => side.key));
-			this.#writeSites(record.at, this.#keptSites(placed, this.#holdOnce), (key) => keys.has(key));
+			this.#holdSites(placed);
+			this.#writeSites(record.at, placed, (key) => keys.has(key));
 		}
 		return this.#view(record.at, headerKind(record.data[record.base]!, this.format), record.data);
 	}
