@@ -69,6 +69,7 @@ export interface RecordConstruction {
 	readonly readers?: readonly string[];
 	readonly check?: string;
 	readonly result: string;
+	readonly ownerStorage?: string;
 }
 
 export interface RecordParts {
@@ -85,18 +86,34 @@ interface PlacedSlot {
 	readonly accessor: string;
 }
 
-function slotStore({ place, local }: PlacedSlot): string {
-	if ('count' in place) return `  storeCount(record.data, record.base + ${place.word}, ${local});`;
-	if ('bit' in place) return `  if (${local}) storeFlag(record.data, record.base + ${place.word}, ${2 ** place.bit});`;
-	if (place.run) return `  storeList(arena, record, ${place.word}, ${local});`;
-	return `  storeCell(arena, record, ${place.word}, ${local});`;
+function slotStore({ place, local }: PlacedSlot): string[] {
+	if ('count' in place) return [`  storeCount(record.data, record.base + ${place.word}, ${local});`];
+	if ('bit' in place) return [`  if (${local}) storeFlag(record.data, record.base + ${place.word}, ${2 ** place.bit});`];
+	if (place.run) return [`  storeList(arena, record, ${place.word}, ${local});`];
+	return [`  storeCell(arena, record, ${place.word}, ${local});`];
 }
 
-function slotPatch({ place, local, accessor }: PlacedSlot): string {
-	if ('count' in place) return `  patchCount(record, ${place.word}, ${local});`;
-	if ('bit' in place) return `  patchFlag(record, ${place.word}, ${2 ** place.bit}, ${local});`;
-	if (place.run) return `  patchList(arena, record, ${place.word}, ${local});`;
-	return `  patchCell(arena, record, ${place.word}, carriedSlot(source, ${asciiJson(accessor)}, ${local}));`;
+function ownedListSlot(node: { readonly kind: string }, placed: readonly PlacedSlot[], storage: string | undefined): PlacedSlot | undefined {
+	if (storage === undefined) return undefined;
+	const slot = placed.find(({ local }) => local === storage);
+	if (slot === undefined || 'count' in slot.place || 'bit' in slot.place || slot.place.run) throw new Error(`recordParts: ${node.kind} keeps the list it owns in ${storage}, which is no cell it stores`);
+	return slot;
+}
+
+function carriedValue({ local, accessor }: PlacedSlot): string {
+	return `carriedSlot(source, ${asciiJson(accessor)}, ${local})`;
+}
+
+function slotPatch(slot: PlacedSlot): string[] {
+	const { place, local } = slot;
+	if ('count' in place) return [`  patchCount(record, ${place.word}, ${local});`];
+	if ('bit' in place) return [`  patchFlag(record, ${place.word}, ${2 ** place.bit}, ${local});`];
+	if (place.run) return [`  patchList(arena, record, ${place.word}, ${local});`];
+	return [`  patchCell(arena, record, ${place.word}, ${carriedValue(slot)});`];
+}
+
+function ownedListPatch(slot: PlacedSlot): string[] {
+	return [`  const carried = ${carriedValue(slot)};`, `  patchCell(arena, record, ${slot.place.word}, carried);`];
 }
 
 export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: BuiltViewTable): RecordParts {
@@ -113,21 +130,22 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 	});
 	const options = spec.listOptions;
 	const listOptions = options === undefined ? undefined : `arena, record, ${options.delimiter ? '_delimiter' : 'undefined'}, ${options.separator ? '_separator' : 'undefined'}`;
-	const tailOf = (record: string, slots: readonly PlacedSlot[], store: (slot: PlacedSlot) => string, storeOptions: string | undefined, carried: readonly string[] = []): string[] => [
+	const tailOf = (record: string, slots: readonly PlacedSlot[], store: (slot: PlacedSlot) => readonly string[], storeOptions: string | undefined, carried: readonly string[] = [], viewArgs = ''): string[] => [
 		'  const arena = engineArenaOf(handle);',
 		...(storeOptions === undefined ? [] : [`  handle?.verifyStored?.(${spec.kind}, { ${spec.slots.map((slot) => slot.storageKey).join(', ')} });`]),
 		'  return arena.scope(() => {',
 		`    const record = ${record};`,
-		...slots.map((slot) => `  ${store(slot)}`),
+		...slots.flatMap((slot) => store(slot).map((line) => `  ${line}`)),
 		...carried,
 		...(listOptions === undefined || storeOptions === undefined ? [] : [`    ${storeOptions}(${listOptions});`]),
-		'    const node = arena.view(record);',
+		`    const node = arena.view(record${viewArgs});`,
 		...(spec.check === undefined || storeOptions === undefined ? [] : [`    ${spec.check};`]),
 		`    return node as unknown as ${spec.result};`,
 		'  });'
 	];
-	const tail = tailOf(`arena.record(${spec.kind})`, placed, slotStore, 'storeListOptions');
-	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, placed, slotPatch, 'patchListOptions');
+	const owned = ownedListSlot(spec.node, placed, spec.ownerStorage);
+	const tail = tailOf(`arena.record(${spec.kind})`, placed, slotStore, 'storeListOptions', [], owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`);
+	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, placed, (slot) => (slot === owned ? ownedListPatch(slot) : slotPatch(slot)), 'patchListOptions', [], owned === undefined ? '' : `, ${owned.place.word}, carried`);
 	const slotTail = (storageKey: string): string[] => {
 		if (spec.check !== undefined) throw new Error(`recordParts: ${spec.node.kind} checks its slots together, so no one slot is written alone`);
 		const at = placed.findIndex((candidate) => candidate.local === storageKey);

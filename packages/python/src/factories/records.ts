@@ -232,7 +232,7 @@ function _buildSimpleStatements(value: Admit<T.SimpleStatementsElements>): T.Sim
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SimpleStatements as const);
 		storeCell(arena, record, 2, _statements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _statements);
 		return node as unknown as T.SimpleStatements.Bound;
 	});
 }
@@ -250,8 +250,9 @@ function _buildSimpleStatements$patch(
 	handle?.verifyStored?.(TSKindId.SimpleStatements as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SimpleStatements as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'statements', _statements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'statements', _statements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.SimpleStatements.Bound;
 	});
 }
@@ -319,7 +320,7 @@ function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportStatement as const);
 		storeCell(arena, record, 2, _names);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _names);
 		return node as unknown as T.ImportStatement.Bound;
 	});
 }
@@ -334,8 +335,9 @@ function _buildImportStatement$patch(source: object, value: Admit<T.Names>): T.I
 	handle?.verifyStored?.(TSKindId.ImportStatement as const, { _names });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportStatement as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'names', _names));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'names', _names);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ImportStatement.Bound;
 	});
 }
@@ -3400,7 +3402,7 @@ function _buildParameters(value?: Admit<T.ParametersElements>): T.Parameters.Bou
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Parameters as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.Parameters.Bound;
 	});
 }
@@ -3415,8 +3417,9 @@ function _buildParameters$patch(source: object, value?: Admit<T.ParametersElemen
 	handle?.verifyStored?.(TSKindId.Parameters as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Parameters as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.Parameters.Bound;
 	});
 }
@@ -3505,7 +3508,7 @@ function _buildLambdaParameters(value: Admit<T.ParametersElements>): T.LambdaPar
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LambdaParameters as const);
 		storeCell(arena, record, 2, _parameters_elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _parameters_elements);
 		return node as unknown as T.LambdaParameters.Bound;
 	});
 }
@@ -3520,8 +3523,9 @@ function _buildLambdaParameters$patch(source: object, value: Admit<T.ParametersE
 	handle?.verifyStored?.(TSKindId.LambdaParameters as const, { _parameters_elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LambdaParameters as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'parametersElements', _parameters_elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'parametersElements', _parameters_elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.LambdaParameters.Bound;
 	});
 }
@@ -4277,7 +4281,7 @@ function _buildTypeParameter(value: Admit<T.Types>): T.TypeParameter.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameter as const);
 		storeCell(arena, record, 2, _types);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _types);
 		return node as unknown as T.TypeParameter.Bound;
 	});
 }
@@ -4292,8 +4296,9 @@ function _buildTypeParameter$patch(source: object, value: Admit<T.Types>): T.Typ
 	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _types });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameter as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'types', _types));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'types', _types);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.TypeParameter.Bound;
 	});
 }
@@ -4427,7 +4432,7 @@ function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentLi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArgumentList as const);
 		storeCell(arena, record, 2, _arguments);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _arguments);
 		return node as unknown as T.ArgumentList.Bound;
 	});
 }
@@ -4442,8 +4447,9 @@ function _buildArgumentList$patch(source: object, value?: Admit<T.ArgumentListEl
 	handle?.verifyStored?.(TSKindId.ArgumentList as const, { _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArgumentList as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'arguments', _arguments));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'arguments', _arguments);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ArgumentList.Bound;
 	});
 }
@@ -5336,7 +5342,7 @@ function _buildDictPattern(value?: Admit<T.DictPatternElements>): T.DictPattern.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DictPattern as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.DictPattern.Bound;
 	});
 }
@@ -5351,8 +5357,9 @@ function _buildDictPattern$patch(source: object, value?: Admit<T.DictPatternElem
 	handle?.verifyStored?.(TSKindId.DictPattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DictPattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.DictPattern.Bound;
 	});
 }
@@ -6202,7 +6209,7 @@ function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePatte
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TuplePattern as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.TuplePattern.Bound;
 	});
 }
@@ -6217,8 +6224,9 @@ function _buildTuplePattern$patch(source: object, value?: Admit<T.TuplePatternEl
 	handle?.verifyStored?.(TSKindId.TuplePattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TuplePattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.TuplePattern.Bound;
 	});
 }
@@ -6306,7 +6314,7 @@ function _buildListPattern(value?: Admit<T.Patterns>): T.ListPattern.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ListPattern as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.ListPattern.Bound;
 	});
 }
@@ -6321,8 +6329,9 @@ function _buildListPattern$patch(source: object, value?: Admit<T.Patterns>): T.L
 	handle?.verifyStored?.(TSKindId.ListPattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ListPattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ListPattern.Bound;
 	});
 }
@@ -8578,7 +8587,7 @@ function _buildList(value?: Admit<T.CollectionElements>): T.List.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.List as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.List.Bound;
 	});
 }
@@ -8593,8 +8602,9 @@ function _buildList$patch(source: object, value?: Admit<T.CollectionElements>): 
 	handle?.verifyStored?.(TSKindId.List as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.List as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.List.Bound;
 	});
 }
@@ -8681,7 +8691,7 @@ function _buildSet(value: Admit<T.CollectionElements>): T.Set.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Set as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.Set.Bound;
 	});
 }
@@ -8696,8 +8706,9 @@ function _buildSet$patch(source: object, value: Admit<T.CollectionElements>): T.
 	handle?.verifyStored?.(TSKindId.Set as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Set as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.Set.Bound;
 	});
 }
@@ -8783,7 +8794,7 @@ function _buildTuple(value?: Admit<T.TupleElements>): T.Tuple.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Tuple as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.Tuple.Bound;
 	});
 }
@@ -8798,8 +8809,9 @@ function _buildTuple$patch(source: object, value?: Admit<T.TupleElements>): T.Tu
 	handle?.verifyStored?.(TSKindId.Tuple as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Tuple as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.Tuple.Bound;
 	});
 }
@@ -8887,7 +8899,7 @@ function _buildDictionary(value?: Admit<T.DictionaryElements>): T.Dictionary.Bou
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Dictionary as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.Dictionary.Bound;
 	});
 }
@@ -8902,8 +8914,9 @@ function _buildDictionary$patch(source: object, value?: Admit<T.DictionaryElemen
 	handle?.verifyStored?.(TSKindId.Dictionary as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Dictionary as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.Dictionary.Bound;
 	});
 }
@@ -12011,7 +12024,7 @@ function _buildTypeParams(value: Admit<T.TypeParamsItems>): T.TypeParams.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParams as const);
 		storeCell(arena, record, 2, _items);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _items);
 		return node as unknown as T.TypeParams.Bound;
 	});
 }
@@ -12026,8 +12039,9 @@ function _buildTypeParams$patch(source: object, value: Admit<T.TypeParamsItems>)
 	handle?.verifyStored?.(TSKindId.TypeParams as const, { _items });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParams as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'items', _items));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'items', _items);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.TypeParams.Bound;
 	});
 }
@@ -12542,7 +12556,7 @@ function _buildCaseTuplePattern(value?: Admit<T.ListPatternCasePatterns>): T.Cas
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CaseTuplePattern as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.CaseTuplePattern.Bound;
 	});
 }
@@ -12560,8 +12574,9 @@ function _buildCaseTuplePattern$patch(
 	handle?.verifyStored?.(TSKindId.CaseTuplePattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CaseTuplePattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.CaseTuplePattern.Bound;
 	});
 }
@@ -12647,7 +12662,7 @@ function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.Case
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CaseListPattern as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.CaseListPattern.Bound;
 	});
 }
@@ -12665,8 +12680,9 @@ function _buildCaseListPattern$patch(
 	handle?.verifyStored?.(TSKindId.CaseListPattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CaseListPattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.CaseListPattern.Bound;
 	});
 }
@@ -13165,7 +13181,7 @@ function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintState
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PrintStatementPlain as const);
 		storeCell(arena, record, 2, _arguments);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _arguments);
 		return node as unknown as T.PrintStatementPlain.Bound;
 	});
 }
@@ -13180,8 +13196,9 @@ function _buildPrintStatementPlain$patch(source: object, value: Admit<T.PrintArg
 	handle?.verifyStored?.(TSKindId.PrintStatementPlain as const, { _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PrintStatementPlain as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'arguments', _arguments));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'arguments', _arguments);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.PrintStatementPlain.Bound;
 	});
 }
@@ -16102,7 +16119,7 @@ function _buildParenthesizedImportList(value: Admit<T.ImportList>): T.Parenthesi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParenthesizedImportList as const);
 		storeCell(arena, record, 2, _import_list);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _import_list);
 		return node as unknown as T.ParenthesizedImportList.Bound;
 	});
 }
@@ -16120,8 +16137,9 @@ function _buildParenthesizedImportList$patch(
 	handle?.verifyStored?.(TSKindId.ParenthesizedImportList as const, { _import_list });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ParenthesizedImportList as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'importList', _import_list));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'importList', _import_list);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ParenthesizedImportList.Bound;
 	});
 }
@@ -16801,7 +16819,7 @@ function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClaus
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WithClauseParen as const);
 		storeCell(arena, record, 2, _with_items);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _with_items);
 		return node as unknown as T.WithClauseParen.Bound;
 	});
 }
@@ -16816,8 +16834,9 @@ function _buildWithClauseParen$patch(source: object, value: Admit<T.WithClauseWi
 	handle?.verifyStored?.(TSKindId.WithClauseParen as const, { _with_items });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.WithClauseParen as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'withItems', _with_items));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'withItems', _with_items);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.WithClauseParen.Bound;
 	});
 }
@@ -16907,7 +16926,7 @@ function _buildSuiteInline(value: Admit<T.SimpleStatementsElements | Admit<T.Sim
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SuiteInline as const);
 		storeCell(arena, record, 2, _statements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _statements);
 		return node as unknown as T.SuiteInline.Bound;
 	});
 }
@@ -16931,8 +16950,9 @@ function _buildSuiteInline$patch(
 	handle?.verifyStored?.(TSKindId.SuiteInline as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SuiteInline as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'statements', _statements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'statements', _statements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.SuiteInline.Bound;
 	});
 }

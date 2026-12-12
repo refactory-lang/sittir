@@ -459,9 +459,12 @@ interface HandleListParts {
 	readonly fields: readonly string[];
 	readonly tail: readonly string[];
 	readonly after: readonly string[];
+	readonly cache: string;
 }
 
-const NO_LIST: HandleListParts = { functions: [], fields: [], tail: [], after: [] };
+const EMPTY_CACHE = 'undefined as Record<number, unknown> | undefined';
+
+const NO_LIST: HandleListParts = { functions: [], fields: [], tail: [], after: [], cache: EMPTY_CACHE };
 
 interface ListSeparatorMember {
 	readonly functions: readonly string[];
@@ -485,7 +488,8 @@ function listSurface(view: ListViewPlan, prefix: string, read: readonly string[]
 			...after,
 			...options.map((option) => `  node.${option.key} = ${optionValue(option.key)} ?? ${option.default};`),
 			listReadPostlude(prefix)
-		]
+		],
+		cache: EMPTY_CACHE
 	};
 }
 
@@ -510,7 +514,7 @@ function selfListParts(node: AssembledList | AssembledAlias<AssembledList>, kind
 }
 
 function ownerListParts(view: ListViewPlan, owner: NonNullable<ListViewPlan['owner']>, places: RecordPlaces, prefix: string): HandleListParts {
-	return listSurface(
+	const parts = listSurface(
 		view,
 		prefix,
 		listReadLines(prefix, owner.accessor, view.elements, listWrapperOf(view, prefix)),
@@ -528,6 +532,7 @@ function ownerListParts(view: ListViewPlan, owner: NonNullable<ListViewPlan['own
 			value: `${prefix}$separator`
 		}
 	);
+	return { ...parts, cache: '(data as Partial<RecordHandle>).$cache' };
 }
 
 function handleListParts(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, plan: SeatPlan, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
@@ -575,7 +580,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'    $tree: tree,',
 		'    $at: data.$at,',
 		'    $words: positionWords(data),',
-		'    $cache: undefined as Record<number, unknown> | undefined,',
+		`    $cache: ${list.cache},`,
 		'    $_layout: data.$_layout,',
 		...(verbatim === undefined ? [] : ['    $verbatim: undefined as string | undefined,']),
 		...(node.grammarRoot ? [ROOT_ERRORS_LINE, ROOT_SAVE_LINE] : []),

@@ -5587,7 +5587,7 @@ function _buildResourceSpecification(value: Admit<T.Resources>): T.ResourceSpeci
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ResourceSpecification as const);
 		storeCell(arena, record, 2, _resources);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _resources);
 		return node as unknown as T.ResourceSpecification.Bound;
 	});
 }
@@ -5602,8 +5602,9 @@ function _buildResourceSpecification$patch(source: object, value: Admit<T.Resour
 	handle?.verifyStored?.(TSKindId.ResourceSpecification as const, { _resources });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ResourceSpecification as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'resources', _resources));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'resources', _resources);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ResourceSpecification.Bound;
 	});
 }
@@ -6752,7 +6753,7 @@ function _buildElementValueArrayInitializer(value?: Admit<T.ElementValues>): T.E
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ElementValueArrayInitializer as const);
 		storeCell(arena, record, 2, _element_values);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _element_values);
 		return node as unknown as T.ElementValueArrayInitializer.Bound;
 	});
 }
@@ -6771,8 +6772,9 @@ function _buildElementValueArrayInitializer$patch(
 	handle?.verifyStored?.(TSKindId.ElementValueArrayInitializer as const, { _element_values });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ElementValueArrayInitializer as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elementValues', _element_values));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elementValues', _element_values);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ElementValueArrayInitializer.Bound;
 	});
 }
@@ -11984,7 +11986,7 @@ function _buildArrayInitializer(value?: Admit<T.VariableInitializers>): T.ArrayI
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayInitializer as const);
 		storeCell(arena, record, 2, _variable_initializers);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _variable_initializers);
 		return node as unknown as T.ArrayInitializer.Bound;
 	});
 }
@@ -12000,8 +12002,9 @@ function _buildArrayInitializer$patch(source: object, value?: Admit<T.VariableIn
 	handle?.verifyStored?.(TSKindId.ArrayInitializer as const, { _variable_initializers });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayInitializer as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'variableInitializers', _variable_initializers));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'variableInitializers', _variable_initializers);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ArrayInitializer.Bound;
 	});
 }

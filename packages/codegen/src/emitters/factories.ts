@@ -2439,7 +2439,7 @@ function fieldCarryingFactoryText(
 	];
 	if (backend === 'records') {
 		const readers = groupSeatReaders(plan, (hint) => `builtInputs(node).config[${asciiJson(hint.slot)}] as object | undefined`);
-		const parts = recordParts({ node, kind: typeExpr, slots: slotsToEmit, setters: seated, inputs: recordInputLines(held), readers, check, result: builtName }, nodeMap, viewTable(views));
+		const parts = recordParts({ node, kind: typeExpr, slots: slotsToEmit, setters: seated, inputs: recordInputLines(held), readers, check, result: builtName, ownerStorage: owner?.storage }, nodeMap, viewTable(views));
 		if (parts.patchTail !== undefined) after.push(renameUnusedConfigParam(patchTwinLines(lines, fn, setFn, parts.patchTail)));
 		if (copied.length > 0) {
 			const cases = copied.map(({ slot, ...set }): SetCase => {

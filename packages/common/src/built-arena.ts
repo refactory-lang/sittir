@@ -1740,13 +1740,13 @@ export class Arena {
 		return { words: this.#words.chunks.map((chunk, n) => chunk.subarray(0, this.#words.written(n))) };
 	}
 
-	#view(at: number, kind: number, words: WritableWords): object {
-		const position: RecordPosition & Pick<RecordHandle, '$words'> = { $type: kind, $tree: this.tree, $at: at, $_layout: undefined, $words: words };
+	#view(at: number, kind: number, words: WritableWords, cache?: RecordHandle['$cache']): object {
+		const position: RecordPosition & Pick<RecordHandle, '$words' | '$cache'> = { $type: kind, $tree: this.tree, $at: at, $_layout: undefined, $words: words, $cache: cache };
 		return keepExemplar(this.#exemplars, this.#wrap(position, this.tree) as object);
 	}
 
-	/** The handle of the drafted `record`. Each built leaf it holds is placed at its site there, and each side of a read's leaf it names by its TextRef is held at that leaf's site there, each record it names held once more. */
-	view(record: BuiltDraft): object {
+	/** The handle of the drafted `record`. Each built leaf it holds is placed at its site there, and each side of a read's leaf it names by its TextRef is held at that leaf's site there, each record it names held once more. With `word`, the handle reads `child`, what its builder stored at that word, as the slot there. */
+	view(record: BuiltDraft, word?: number, child?: unknown): object {
 		if (record.copyOf !== undefined) this.#copySites(record.copyOf, record.at, record.patched ?? []);
 		const placed = record.placedSides;
 		if (placed !== undefined) {
@@ -1754,7 +1754,7 @@ export class Arena {
 			this.#holdSites(placed);
 			this.#writeSites(record.at, placed, (key) => keys.has(key));
 		}
-		return this.#view(record.at, headerKind(record.data[record.base]!, this.format), record.data);
+		return this.#view(record.at, headerKind(record.data[record.base]!, this.format), record.data, word === undefined ? undefined : { [RELEASE_COUNT]: this.#releaseCount, [word]: child });
 	}
 
 	/**

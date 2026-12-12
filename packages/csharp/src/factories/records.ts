@@ -1862,7 +1862,7 @@ function _buildEnumMemberDeclarationList(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumMemberDeclarationList as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.EnumMemberDeclarationList.Bound;
 	});
 }
@@ -1880,8 +1880,9 @@ function _buildEnumMemberDeclarationList$patch(
 	handle?.verifyStored?.(TSKindId.EnumMemberDeclarationList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumMemberDeclarationList as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.EnumMemberDeclarationList.Bound;
 	});
 }
@@ -8463,7 +8464,7 @@ function _buildBracketedArgumentList(value: Admit<T.Arguments>): T.BracketedArgu
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BracketedArgumentList as const);
 		storeCell(arena, record, 2, _arguments);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _arguments);
 		return node as unknown as T.BracketedArgumentList.Bound;
 	});
 }
@@ -8478,8 +8479,9 @@ function _buildBracketedArgumentList$patch(source: object, value: Admit<T.Argume
 	handle?.verifyStored?.(TSKindId.BracketedArgumentList as const, { _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BracketedArgumentList as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'arguments', _arguments));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'arguments', _arguments);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.BracketedArgumentList.Bound;
 	});
 }
@@ -14221,7 +14223,7 @@ function _buildPropertyPatternClause(value?: Admit<T.Subpatterns>): T.PropertyPa
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PropertyPatternClause as const);
 		storeCell(arena, record, 2, _subpatterns);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _subpatterns);
 		return node as unknown as T.PropertyPatternClause.Bound;
 	});
 }
@@ -14239,8 +14241,9 @@ function _buildPropertyPatternClause$patch(
 	handle?.verifyStored?.(TSKindId.PropertyPatternClause as const, { _subpatterns });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PropertyPatternClause as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'subpatterns', _subpatterns));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'subpatterns', _subpatterns);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.PropertyPatternClause.Bound;
 	});
 }
@@ -19486,7 +19489,7 @@ function _buildAnonymousObjectCreationExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AnonymousObjectCreationExpression as const);
 		storeCell(arena, record, 2, _anonymous_object_member_declarators);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _anonymous_object_member_declarators);
 		return node as unknown as T.AnonymousObjectCreationExpression.Bound;
 	});
 }
@@ -19507,13 +19510,9 @@ function _buildAnonymousObjectCreationExpression$patch(
 	handle?.verifyStored?.(TSKindId.AnonymousObjectCreationExpression as const, { _anonymous_object_member_declarators });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AnonymousObjectCreationExpression as const);
-		patchCell(
-			arena,
-			record,
-			2,
-			carriedSlot(source, 'anonymousObjectMemberDeclarators', _anonymous_object_member_declarators)
-		);
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'anonymousObjectMemberDeclarators', _anonymous_object_member_declarators);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.AnonymousObjectCreationExpression.Bound;
 	});
 }
@@ -20092,7 +20091,7 @@ function _buildCollectionExpression(value?: Admit<T.CollectionElements>): T.Coll
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CollectionExpression as const);
 		storeCell(arena, record, 2, _collection_elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _collection_elements);
 		return node as unknown as T.CollectionExpression.Bound;
 	});
 }
@@ -20111,8 +20110,9 @@ function _buildCollectionExpression$patch(
 	handle?.verifyStored?.(TSKindId.CollectionExpression as const, { _collection_elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CollectionExpression as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'collectionElements', _collection_elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'collectionElements', _collection_elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.CollectionExpression.Bound;
 	});
 }
@@ -20324,7 +20324,7 @@ function _buildInitializerExpression(value?: Admit<T.Expressions>): T.Initialize
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InitializerExpression as const);
 		storeCell(arena, record, 2, _expressions);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _expressions);
 		return node as unknown as T.InitializerExpression.Bound;
 	});
 }
@@ -20342,8 +20342,9 @@ function _buildInitializerExpression$patch(
 	handle?.verifyStored?.(TSKindId.InitializerExpression as const, { _expressions });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InitializerExpression as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'expressions', _expressions));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'expressions', _expressions);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.InitializerExpression.Bound;
 	});
 }

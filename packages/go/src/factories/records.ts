@@ -1662,7 +1662,7 @@ function _buildTypeParameterList(value: Admit<T.TypeParameterDeclarations>): T.T
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameterList as const);
 		storeCell(arena, record, 2, _type_parameter_declarations);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _type_parameter_declarations);
 		return node as unknown as T.TypeParameterList.Bound;
 	});
 }
@@ -1681,8 +1681,9 @@ function _buildTypeParameterList$patch(
 	handle?.verifyStored?.(TSKindId.TypeParameterList as const, { _type_parameter_declarations });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameterList as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'typeParameterDeclarations', _type_parameter_declarations));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'typeParameterDeclarations', _type_parameter_declarations);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.TypeParameterList.Bound;
 	});
 }
@@ -1910,7 +1911,7 @@ function _buildParameterList(value?: Admit<T.ParameterListElements>): T.Paramete
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParameterList as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.ParameterList.Bound;
 	});
 }
@@ -1925,8 +1926,9 @@ function _buildParameterList$patch(source: object, value?: Admit<T.ParameterList
 	handle?.verifyStored?.(TSKindId.ParameterList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ParameterList as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ParameterList.Bound;
 	});
 }
@@ -2816,7 +2818,7 @@ function _buildTypeArguments(value: Admit<T.TypeElems>): T.TypeArguments.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArguments as const);
 		storeCell(arena, record, 2, _type_elems);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _type_elems);
 		return node as unknown as T.TypeArguments.Bound;
 	});
 }
@@ -2831,8 +2833,9 @@ function _buildTypeArguments$patch(source: object, value: Admit<T.TypeElems>): T
 	handle?.verifyStored?.(TSKindId.TypeArguments as const, { _type_elems });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeArguments as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'typeElems', _type_elems));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'typeElems', _type_elems);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.TypeArguments.Bound;
 	});
 }
@@ -6904,7 +6907,7 @@ function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentLi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArgumentList as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.ArgumentList.Bound;
 	});
 }
@@ -6919,8 +6922,9 @@ function _buildArgumentList$patch(source: object, value?: Admit<T.ArgumentListEl
 	handle?.verifyStored?.(TSKindId.ArgumentList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArgumentList as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ArgumentList.Bound;
 	});
 }
@@ -7905,7 +7909,7 @@ function _buildLiteralValue(value?: Admit<T.LiteralValueElements>): T.LiteralVal
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LiteralValue as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.LiteralValue.Bound;
 	});
 }
@@ -7920,8 +7924,9 @@ function _buildLiteralValue$patch(source: object, value?: Admit<T.LiteralValueEl
 	handle?.verifyStored?.(TSKindId.LiteralValue as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LiteralValue as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.LiteralValue.Bound;
 	});
 }
