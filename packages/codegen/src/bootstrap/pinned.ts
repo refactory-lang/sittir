@@ -7,6 +7,7 @@ import { BOOTSTRAP_COMMAND, bootstrapDir, isBootstrapped } from './bootstrap.ts'
 export interface PinnedBuild {
 	readonly scm: typeof import('@sittir/scm');
 	readonly typescript: typeof import('@sittir/typescript');
+	readonly rust: typeof import('@sittir/rust');
 	readonly common: typeof import('@sittir/common');
 	readonly utils: typeof import('@sittir/common/utils');
 }
@@ -24,13 +25,14 @@ async function importPinned(): Promise<PinnedBuild> {
 		);
 	}
 	const from = (path: string) => import(pathToFileURL(join(dir, path)).href);
-	const [scm, typescript, common, utils] = await Promise.all([
+	const [scm, typescript, rust, common, utils] = await Promise.all([
 		from('packages/scm/dist/index.js'),
 		from('packages/typescript/dist/index.js'),
+		from('packages/rust/dist/index.js'),
 		from('packages/common/dist/index.js'),
 		from('packages/common/dist/utils.js')
 	]);
-	return { scm, typescript, common, utils };
+	return { scm, typescript, rust, common, utils };
 }
 
 export function loadPinnedBuild(): Promise<PinnedBuild> {
