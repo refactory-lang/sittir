@@ -347,7 +347,7 @@ mod tests {
 
     #[test]
     fn every_item_of_a_list_is_asked_for_its_unit_in_time_linear_in_its_length() {
-        crate::arena::growth::assert_linear("asking every item of a list for its unit", |len| {
+        crate::arena::growth::assert_linear("asking every item of a list for its unit", [4_000, 16_000], |len| {
             let mut image = BuiltImage::new();
             let unit = crate::arena::built_image::unit_cell(KindId(7));
             let items = image.run(&vec![unit; len as usize]);

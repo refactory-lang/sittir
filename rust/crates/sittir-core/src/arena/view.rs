@@ -1011,7 +1011,7 @@ mod tests {
 
     #[test]
     fn a_list_hands_out_all_its_items_in_time_linear_in_its_length() {
-        crate::arena::growth::assert_linear("handing out every item of a list", |len| {
+        crate::arena::growth::assert_linear("handing out every item of a list", [4_000, 16_000], |len| {
             let mut fixture = Fixture::new();
             let text = fixture.text("x");
             let list = fixture.arena.run(&vec![text; len as usize]);

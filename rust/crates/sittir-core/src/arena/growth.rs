@@ -3,16 +3,14 @@
 
 use std::time::Duration;
 
-/// The two sizes timed: four times the size multiplies a linear cost by
-/// four and a quadratic one by sixteen.
-const SIZES: [u32; 2] = [4_000, 16_000];
-
-/// Asserts `time`, the cost of `what` at a size, grows linearly with the
-/// size. The growth of five pairs, each a small run timed just before a
-/// large one, is the least pair's: load steady across a pair cancels in its
-/// ratio, and a quadratic cost multiplies every pair's by sixteen.
-pub(crate) fn assert_linear(what: &str, mut time: impl FnMut(u32) -> Duration) {
-    let [small, large] = SIZES;
+/// Asserts `time`, the cost of `what` at a size, grows linearly from the
+/// size `small` to four times it, `large`, which multiplies a linear cost by
+/// four and a quadratic one by sixteen. The growth of five pairs, each a
+/// small run timed just before a large one, is the least pair's: load steady
+/// across a pair cancels in its ratio, and a quadratic cost multiplies every
+/// pair's by sixteen.
+pub(crate) fn assert_linear(what: &str, [small, large]: [u32; 2], mut time: impl FnMut(u32) -> Duration) {
+    assert_eq!(large, 4 * small, "{what}: the large size is four times the small");
     let (growth, small_time, large_time) = (0..5)
         .map(|_| {
             let (small_time, large_time) = (time(small), time(large));

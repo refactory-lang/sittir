@@ -334,20 +334,24 @@ struct OpenRun {
     /// as the written run does (`Hydration::end_apart`).
     apart: Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds, u32)>,
     /// The entries at the top of the run, the child records the cells name
-    /// in address order with their cells' sites, and the sites of the cells
-    /// naming the run's entries in the cells' order: room `leave_named_out`
-    /// reuses.
+    /// in address order with their cells' sites, and the rank of each cell's
+    /// word in the render body's order: room `leave_named_out` reuses.
     tops: Vec<usize>,
     sorted: Vec<(Address, CellSite)>,
-    ordered: Vec<CellSite>,
+    ranks: Vec<u32>,
 }
+
+/// The rank `OpenRun::leave_named_out` gives a word no cell of the render
+/// body's order is at, and one two of its cells are at.
+const UNRANKED: u32 = u32::MAX;
+const RANKED_TWICE: u32 = u32::MAX - 1;
 
 impl OpenRun {
     /// The run of the record at `at`, its vectors those of `spare`, a run
     /// whose walk ended, emptied.
     fn reopened(spare: Option<OpenRun>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
         let Some(mut run) = spare else {
-            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new(), ordered: Vec::new() };
+            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new(), ranks: Vec::new() };
         };
         run.entries.clear();
         run.rows.clear();
@@ -409,10 +413,10 @@ impl OpenRun {
     fn leave_named_out(&mut self, shape: Option<super::RecordShape>, held_by_error: bool) {
         let rows = !(self.within || held_by_error || self.facts.is_some_and(|facts| facts.holds_error)) && self.beside.iter().any(|beside| beside.stated);
         let Some(shape) = shape.filter(|_| rows || !self.named.is_empty()) else { return };
-        let (mut tops, mut sorted, mut ordered) = (std::mem::take(&mut self.tops), std::mem::take(&mut self.sorted), std::mem::take(&mut self.ordered));
+        let (mut tops, mut sorted, mut ranks) = (std::mem::take(&mut self.tops), std::mem::take(&mut self.sorted), std::mem::take(&mut self.ranks));
         tops.clear();
         sorted.clear();
-        ordered.clear();
+        ranks.clear();
         sorted.extend(self.named.iter().map(|&(site, at)| (at, site)));
         sorted.sort_unstable();
         let mut entry = 0;
@@ -434,17 +438,24 @@ impl OpenRun {
             RunEntry::Row { site, .. } if self.writes(entry) => site,
             RunEntry::Row { .. } => None,
         };
-        for part in shape.order {
+        ranks.resize(shape.words as usize, UNRANKED);
+        for (rank, part) in (0..).zip(shape.order) {
             if let super::BodySlot::Cell(cell) = *part {
-                if let Some(word) = shape.cells.get(usize::from(cell)).map(|cell| cell.word) {
-                    let from = ordered.len();
-                    ordered.extend(tops.iter().filter_map(|&entry| site_of(entry)).filter(|site| site.word == word));
-                    ordered[from..].sort_unstable_by_key(|site| site.item);
+                if let Some(held) = shape.cells.get(usize::from(cell)).and_then(|cell| ranks.get_mut(cell.word as usize)) {
+                    *held = if *held == UNRANKED { rank } else { RANKED_TWICE };
                 }
             }
         }
+        let mut last = None;
+        let in_order = tops.iter().filter_map(|&entry| site_of(entry)).all(|site| match ranks.get(site.word as usize) {
+            Some(&rank) if rank < RANKED_TWICE && last.is_none_or(|last| last <= (rank, site.item)) => {
+                last = Some((rank, site.item));
+                true
+            }
+            _ => false,
+        });
         let at_top = tops.iter().filter(|&&entry| matches!(self.entries[entry], RunEntry::Record { at } if named(at).is_some())).count();
-        if at_top == self.named.len() && tops.iter().filter_map(|&entry| site_of(entry)).eq(ordered.iter().copied()) {
+        if at_top == self.named.len() && in_order {
             let mut next: Option<usize> = None;
             for &entry in tops.iter().rev() {
                 if !self.writes(entry) {
@@ -467,7 +478,7 @@ impl OpenRun {
             }
             self.numbered = false;
         }
-        (self.tops, self.sorted, self.ordered) = (tops, sorted, ordered);
+        (self.tops, self.sorted, self.ranks) = (tops, sorted, ranks);
     }
 
     /// Whether the entry at `entry` is a row holding a written entry.
@@ -1190,7 +1201,7 @@ impl<'a> Hydration<'a> {
                 break;
             }
             self.errors.pop();
-            self.finish(draft, span, &parsed_side(None, None), KindId::ERROR)?;
+            self.finish(draft, span, parsed_side(None, None), KindId::ERROR)?;
         }
         Ok(())
     }
@@ -1269,14 +1280,14 @@ impl<'a> Hydration<'a> {
     /// # Errors
     ///
     /// What the arena refuses.
-    pub fn finish(&mut self, draft: Draft, span: Span, side: &SideRecord, kind: KindId) -> Result<Hydrated, HydrateError> {
+    pub fn finish(&mut self, draft: Draft, span: Span, side: SideRecord, kind: KindId) -> Result<Hydrated, HydrateError> {
         let opened = |open: &[OpenRun], at: Address| open.iter().rposition(|open| open.at == at);
         while let Some(&(error, _, error_span)) = self.errors.last() {
             if opened(&self.open, error.at) <= opened(&self.open, draft.at) {
                 break;
             }
             self.errors.pop();
-            self.finish(error, error_span, &parsed_side(None, None), KindId::ERROR)?;
+            self.finish(error, error_span, parsed_side(None, None), KindId::ERROR)?;
         }
         let at = Some(self.tree.span(span)?);
         let run = self.open.iter().rposition(|open| open.at == draft.at).and_then(|found| {
@@ -1318,13 +1329,13 @@ impl<'a> Hydration<'a> {
                 }
                 let entries = run.written_run();
                 let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error, self.named_kind));
-                let record = SideRecord { at, parent, held_by_error, node, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side.clone() };
+                let record = SideRecord { at, parent, held_by_error, node, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 self.spare.push(run);
                 at?
             }
-            None => SideRecord { at, ..side.clone() }.write_in(&mut *self.tree)?,
+            None => SideRecord { at, ..side }.write_in(&mut *self.tree)?,
         };
         if names_read {
             self.tree.names_read();
@@ -1630,4 +1641,88 @@ pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Optio
     let root = records.errors.first().map(|&(draft, ..)| draft.at);
     records.leave_errors(u32::MAX)?;
     Ok(root)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::arena::{BodySlot, RecordShape};
+
+    /// A record shape of `cells` one-word cells, at words 2 on, its render
+    /// body writing them in `order`, each an index of its cells.
+    fn shape(cells: u32, order: &[u8]) -> RecordShape {
+        let cells: &'static [CellShape] = Box::leak((0..cells).map(|cell| CellShape { word: 2 + cell, key: "_cell", ..CellShape::BARE }).collect::<Vec<_>>().into_boxed_slice());
+        let order: &'static [BodySlot] = Box::leak(order.iter().map(|&cell| BodySlot::Cell(cell)).collect::<Vec<_>>().into_boxed_slice());
+        RecordShape { words: 2 + u32::try_from(cells.len()).expect("a few cells"), cells, order, ..RecordShape::BARE }
+    }
+
+    /// What placing reads of a child at `at` of a run, written.
+    fn beside(at: u32) -> Beside {
+        Beside { kind: KindId(7), holder: true, aside: false, extra: None, span: Span { start: 2 * at, end: 2 * at + 1 }, fixed_token_or_presence: false, presence: None, kept: true, stated: false, in_cell: false }
+    }
+
+    /// A run whose entries are child records at its top, in the order the
+    /// walk met them, each named by the cell at the site (word, item) `sites`
+    /// gives it.
+    fn run_naming(sites: &[(u32, u32)]) -> OpenRun {
+        let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
+        for (at, &(word, item)) in (0..).zip(sites) {
+            let record = Address(100 + at);
+            run.entries.push(RunEntry::Record { at: record });
+            run.beside.push(beside(at));
+            run.named.push((CellSite { word, item }, record));
+        }
+        run
+    }
+
+    /// Which entries of `run` its cells state in their place once it leaves
+    /// out those of `shape`.
+    fn left_out(mut run: OpenRun, shape: RecordShape) -> Vec<bool> {
+        run.leave_named_out(Some(shape), false);
+        run.beside.iter().map(|beside| beside.in_cell).collect()
+    }
+
+    #[test]
+    fn records_the_cells_name_in_their_render_body_s_order_are_left_out_of_the_run() {
+        assert_eq!(left_out(run_naming(&[(2, 0), (3, 0), (4, 0)]), shape(3, &[0, 1, 2])), [true; 3]);
+        assert_eq!(left_out(run_naming(&[(3, 0), (2, 0), (4, 0)]), shape(3, &[1, 0, 2])), [true; 3], "the body's order, not the cells'");
+        assert_eq!(left_out(run_naming(&[(2, 0), (2, 1), (2, 2)]), shape(1, &[0])), [true; 3], "a list's items in item order");
+        assert_eq!(left_out(run_naming(&[(2, 0), (3, 0)]), shape(3, &[0, 1, 2, 2])), [true; 2], "a word the body names twice that no entry is named by");
+    }
+
+    #[test]
+    fn every_entry_stays_where_the_cells_name_the_run_s_top_in_another_order() {
+        assert_eq!(left_out(run_naming(&[(3, 0), (2, 0), (4, 0)]), shape(3, &[0, 1, 2])), [false; 3]);
+        assert_eq!(left_out(run_naming(&[(2, 1), (2, 0)]), shape(1, &[0])), [false; 2], "a list's items out of item order");
+        assert_eq!(left_out(run_naming(&[(2, 0), (3, 0)]), shape(2, &[0, 1, 0])), [false; 2], "a word the body names twice");
+        assert_eq!(left_out(run_naming(&[(2, 0), (3, 0)]), shape(2, &[0])), [false; 2], "a word the body does not name");
+    }
+
+    #[test]
+    fn every_entry_stays_where_a_named_record_lies_below_the_run_s_top() {
+        let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
+        let facts = NodeFacts { kind: KindId(8), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        run.entries.push(RunEntry::Row { facts, span: Span { start: 0, end: 4 }, inner: 1, site: None });
+        run.beside.push(beside(0));
+        run.entries.push(RunEntry::Record { at: Address(100) });
+        run.beside.push(beside(1));
+        run.named.push((CellSite { word: 2, item: 0 }, Address(100)));
+        assert_eq!(left_out(run, shape(1, &[0])), [false; 2]);
+    }
+
+    #[test]
+    fn leaving_named_records_out_takes_time_linear_in_the_cells_naming_them() {
+        crate::arena::growth::assert_linear("leaving out the records a record's cells name", [64, 256], |cells| {
+            let order: Vec<u8> = (0..cells).map(|cell| u8::try_from(cell).expect("at most 256 cells")).collect();
+            let shape = shape(cells, &order);
+            let mut run = run_naming(&(0..cells).map(|cell| (2 + cell, 0)).collect::<Vec<_>>());
+            let start = std::time::Instant::now();
+            for _ in 0..200 {
+                run.leave_named_out(Some(shape), false);
+            }
+            let took = start.elapsed();
+            assert!(run.beside.iter().all(|beside| beside.in_cell));
+            took
+        });
+    }
 }

@@ -64,7 +64,7 @@ fn record_start(words: u32) -> TokenStream {
 }
 
 fn record_end(delimiter: &TokenStream, separator: &TokenStream) -> TokenStream {
-    quote!(records.finish(__draft, __span, &::sittir_core::arena::parsed_side(#delimiter, #separator), __stored_kind(&__node)))
+    quote!(records.finish(__draft, __span, ::sittir_core::arena::parsed_side(#delimiter, #separator), __stored_kind(&__node)))
 }
 
 fn words_of(ident: &Ident, attrs: &KindAttrs) -> syn::Result<u32> {
