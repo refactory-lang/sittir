@@ -9,7 +9,7 @@
  */
 import { describe, it, expectTypeOf } from 'vitest';
 import { rustGrammarShape } from '../grammar-shape.rust.ts';
-import type { EnrichRule } from '../enrich-type.ts';
+import type { EnrichRule } from '@sittir/model/enrich-type';
 
 type Rules = (typeof rustGrammarShape)['rules'];
 

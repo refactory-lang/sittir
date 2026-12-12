@@ -1,5 +1,5 @@
 import { describe, it } from 'vitest';
-import type { PatternRule, SeqRule, StringRule, SymbolRule } from '../../grammar-shapes/grammar-json.ts';
+import type { PatternRule, SeqRule, StringRule, SymbolRule } from '@sittir/model/grammar-json';
 import { enrich, field, wire } from '../dsl-authoring.ts';
 
 declare const base: {

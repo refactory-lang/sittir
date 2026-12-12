@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { corpusDir, loadCorpusEntries } from '../../../corpus.ts';
 import { collectGeneratedKindEntries, modelKindOfEntry, type BuiltParser, type GeneratedIdTables, type GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import { canonical } from '../../../transpile/evaluate-for-derivation.ts';
 import type { ExternalRole } from '../../../types/ir.ts';
 import type { AnyRule, Rule, RuleId } from '../../../types/rule.ts';

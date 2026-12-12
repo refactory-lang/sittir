@@ -1,4 +1,4 @@
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import { type GrammarView, type Token, unwrap } from './grammar-view.ts';
 import { NO_STATE } from './parser-tables.ts';
 import { Continuations, EMPTY, NIL, NONE, Witnesses } from './witnesses.ts';

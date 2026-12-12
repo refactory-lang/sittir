@@ -1,4 +1,4 @@
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 
 export interface RulePlaceholder {
 	readonly __sittirPlaceholder: 'rule';

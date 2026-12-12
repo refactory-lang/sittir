@@ -1,7 +1,9 @@
+import type { SittirRuleFn } from '@sittir/model/wire';
 import { renameRefs, type AliasSite, type CopyEffect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
 import { withHoistedAnnotation } from '../annotations.ts';
-import { isPrecWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
+import { isPrecWrapperType } from '../../types/runtime-shapes.ts';
+import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AnyRule } from '../../types/rule.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { RuleWalker } from '../rule-walker.ts';
@@ -54,7 +56,8 @@ import { relabelledArm, seedAutomaticVariants, withoutAutomaticVariants, without
 import { polymorphVisibleName } from '../arm-names.ts';
 import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
-import type { GrammarJson, GrammarRule, SymbolRule, AuthoringRule } from '../../grammar-shapes/grammar-json.ts';
+import type { GrammarJson, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
 import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
@@ -1159,7 +1162,6 @@ export interface WiredOpts {
 	readonly __wireContext__?: WireContext;
 }
 
-export type SittirRuleFn = ($: any, previous?: any) => unknown;
 type RuleFn = SittirRuleFn;
 type DollarFn<T> = (this: unknown, $: unknown, previous?: T) => T;
 
