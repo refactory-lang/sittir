@@ -86,7 +86,7 @@ The October note also named a `breaking` key to select the rule. With `group` as
 - no mark that met at the gap was set explicitly: by a stamp on the node, or by an options object that named the site;
 - the gap's site isn't typescript's line-sensitive position (after `return`, `break`, `continue` or `throw`, before a postfix `++` or `--`). None of those is a list gap. The legality gate below proves that for every case.
 
-A gap the language allows a break in stays eligible where tree-sitter-typescript misreads or rejects the break. The grammar is patched instead: `let⏎x = 1` reads as a declaration (`misreads-valid-syntax`), and `({a⏎}: Foo) => T` parses (`rejects-valid-syntax`).
+A gap the language allows a break in stays eligible where tree-sitter-typescript misreads or rejects the break. The grammar's scanner, and for `let` its rule, is patched instead: `let⏎x = 1` reads as a declaration (`misreads-valid-syntax`), and `({a⏎}: Foo) => T` parses (`rejects-valid-syntax`).
 
 `Options::resolve` records which sites the options object named, one bit per site.
 
