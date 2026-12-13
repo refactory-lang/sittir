@@ -4866,6 +4866,10 @@ declare module './pattern.ts' {
 		}
 		interface Or<G extends GrammarMap, K extends gate.Under<'pattern.or'> = 'pattern.or'> extends matchExpressions
 			.Pattern.Or<G, K> {}
+		interface Parenthesized<
+			G extends GrammarMap,
+			K extends gate.Under<'pattern.parenthesized'> = 'pattern.parenthesized'
+		> extends tuplePatterns.Pattern.Parenthesized<G, K> {}
 		interface Range<
 			G extends GrammarMap,
 			K extends gate.Under<'pattern.range'> = 'pattern.range'
@@ -4956,6 +4960,7 @@ declare module './pattern.ts' {
 			| V.Pattern.Object.Assignment<G>
 			| V.Pattern.Object.Pair<G>
 			| V.Pattern.Or<G>
+			| V.Pattern.Parenthesized<G>
 			| V.Pattern.Range<G>
 			| V.Pattern.Range.Exclusive<G>
 			| V.Pattern.Range.Inclusive<G>
@@ -7231,6 +7236,7 @@ declare module './map.ts' {
 		readonly 'pattern.object.assignment': gate.In<G, features.ObjectPatterns, V.Pattern.Object.Assignment<G>>;
 		readonly 'pattern.object.pair': gate.In<G, features.ObjectPatterns, V.Pattern.Object.Pair<G>>;
 		readonly 'pattern.or': gate.In<G, features.MatchExpressions, V.Pattern.Or<G>>;
+		readonly 'pattern.parenthesized': gate.In<G, features.TuplePatterns, V.Pattern.Parenthesized<G>>;
 		readonly 'pattern.range': gate.In<G, features.RangeExpressions, V.Pattern.Range<G>>;
 		readonly 'pattern.range.exclusive': gate.In<G, features.RangeExpressions, V.Pattern.Range.Exclusive<G>>;
 		readonly 'pattern.range.inclusive': gate.In<G, features.RangeExpressions, V.Pattern.Range.Inclusive<G>>;

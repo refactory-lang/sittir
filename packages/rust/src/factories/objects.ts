@@ -10889,7 +10889,7 @@ export function buildClosureParameters(
 		[
 			[
 				329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316, 321,
-				314, 322, 323, 318, 319, 483, 486, 438, 423, 424, 422, 439, 440
+				314, 322, 323, 318, 319, 485, 488, 437, 438, 422, 423, 421, 439, 440
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -14764,124 +14764,6 @@ export function objectFieldInitializerListElements$with$items(this: WithMembers,
 	return callSetter(this, 'items', args);
 }
 export function objectFieldInitializerListElements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
-}
-
-export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildTuplePatternElements>;
-export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildTuplePatternElements>;
-export function buildTuplePatternElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern>)[]
-) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern>>;
-	return _buildTuplePatternElements(elements, options);
-}
-function _buildTuplePatternElements(
-	elements: NonEmptyArray<Admit<T.Pattern>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
-): T.TuplePatternElements.Bound {
-	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
-	const _item = elements;
-	const _delimiter = options.delimiter;
-	const listedLength = storedElements(_item).length;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
-	const node = {
-		$type: TSKindId.TuplePatternElements as const,
-		_item,
-		_delimiter,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		items: objectTuplePatternElements$items,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: _delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: elements,
-		[OPTIONS]: options,
-		[WITH]: buildTuplePatternElements$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		items: objectTuplePatternElements$with$items,
-		delimiter: objectTuplePatternElements$with$delimiter,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
-	return node as unknown as T.TuplePatternElements.Bound;
-}
-
-function buildTuplePatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	switch (setter) {
-		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildTuplePatternElements(options, ...vs))
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
-				rebuilt(node, handle, () => buildTuplePatternElements({ ...options, delimiter: v }, ...elements))
-			);
-	}
-	throw new Error(`tuple_pattern_elements has no $with.${setter}`);
-}
-export function objectTuplePatternElements$items(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_item');
-}
-export function objectTuplePatternElements$with$items(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'items', args);
-}
-export function objectTuplePatternElements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'delimiter', args);
 }
 
@@ -22887,6 +22769,57 @@ export function objectParenthesizedTraitBound$with$type(this: WithMembers, ...ar
 
 export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
+export function buildParenthesizedPattern<V extends Admit<T.Pattern>>(
+	value: V & RefuseUndeclared<V>
+): T.ParenthesizedPattern.Bound;
+export function buildParenthesizedPattern(value: Admit<T.Pattern>): T.ParenthesizedPattern.Bound {
+	const _pattern = rejectReservedText(
+		kindIdStorage<NonNullable<T.ParenthesizedPattern['_pattern']>>(value),
+		'ParenthesizedPattern.pattern',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_pattern', { pattern: _pattern });
+	const node = {
+		$type: TSKindId.ParenthesizedPattern as const,
+		_pattern,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		pattern: objectParenthesizedPattern$pattern,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildParenthesizedPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { pattern: objectParenthesizedPattern$with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedPattern.Bound;
+}
+
+function buildParenthesizedPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
+				rebuilt(node, handle, () => buildParenthesizedPattern(value))
+			);
+	}
+	throw new Error(`parenthesized_pattern has no $with.${setter}`);
+}
+export function objectParenthesizedPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_pattern');
+}
+export function objectParenthesizedPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'pattern', args);
+}
+
 export function buildOrPatternList<V extends Admit<T.OrPatternElements>>(
 	value: V & RefuseUndeclared<V>,
 	options?: T.OrPatternList.Options
@@ -23052,6 +22985,133 @@ export function objectOrPatternPrefix$patternNoTopAlt(this: Held & Readonly<Reco
 }
 export function objectOrPatternPrefix$with$patternNoTopAlt(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'patternNoTopAlt', args);
+}
+
+export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTuplePatternElements>;
+export function buildTuplePatternElements<A extends NonEmptyArray<Admit<T.Pattern>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTuplePatternElements>;
+export function buildTuplePatternElements(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern>)[]
+) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern>>;
+	return _buildTuplePatternElements(elements, options);
+}
+function _buildTuplePatternElements(
+	elements: NonEmptyArray<Admit<T.Pattern>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.TuplePatternElements.Bound {
+	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
+	const _item = elements;
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
+	const listedLength = storedElements(_item).length;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
+	const node = {
+		$type: TSKindId.TuplePatternElements as const,
+		_item,
+		_delimiter,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		items: objectTuplePatternElements$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: _delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: elements,
+		[OPTIONS]: options,
+		[WITH]: buildTuplePatternElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: objectTuplePatternElements$with$items,
+		delimiter: objectTuplePatternElements$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdBuiltItems(node, '_item');
+	return node as unknown as T.TuplePatternElements.Bound;
+}
+
+function buildTuplePatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern>>;
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
+				rebuilt(node, handle, () =>
+					buildTuplePatternElements(
+						vs.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options,
+						...vs
+					)
+				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+				rebuilt(node, handle, () => buildTuplePatternElements({ ...options, delimiter: v }, ...elements))
+			);
+	}
+	throw new Error(`tuple_pattern_elements has no $with.${setter}`);
+}
+export function objectTuplePatternElements$items(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_item');
+}
+export function objectTuplePatternElements$with$items(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'items', args);
+}
+export function objectTuplePatternElements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'delimiter', args);
 }
 
 export function buildArrayExpressionSemi<
@@ -25602,7 +25662,6 @@ export type FluentKindMap = {
 	type_arguments_elements: T.TypeArgumentsElements.Bound;
 	arguments_elements: T.ArgumentsElements.Bound;
 	field_initializer_list_elements: T.FieldInitializerListElements.Bound;
-	tuple_pattern_elements: T.TuplePatternElements.Bound;
 	patterns: T.Patterns.Bound;
 	struct_pattern_elements: T.StructPatternElements.Bound;
 	use_wildcard_group: T.UseWildcardGroup.Bound;
@@ -25694,8 +25753,10 @@ export type FluentKindMap = {
 	match_block_arms: T.MatchBlockArms.Bound;
 	parenthesized_trait_bound: T.ParenthesizedTraitBound.Bound;
 	wildcard_pattern: T.WildcardPattern;
+	parenthesized_pattern: T.ParenthesizedPattern.Bound;
 	or_pattern_list: T.OrPatternList.Bound;
 	or_pattern_prefix: T.OrPatternPrefix.Bound;
+	tuple_pattern_elements: T.TuplePatternElements.Bound;
 	array_expression_semi: T.ArrayExpressionSemi.Bound;
 	array_expression_list: T.ArrayExpressionList.Bound;
 	attributed_type_parameter: T.AttributedTypeParameter.Bound;
@@ -25880,7 +25941,6 @@ export const _factoryMap = {
 	type_arguments_elements: buildTypeArgumentsElements,
 	arguments_elements: buildArgumentsElements,
 	field_initializer_list_elements: buildFieldInitializerListElements,
-	tuple_pattern_elements: buildTuplePatternElements,
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
@@ -25972,8 +26032,10 @@ export const _factoryMap = {
 	match_block_arms: buildMatchBlockArms,
 	parenthesized_trait_bound: buildParenthesizedTraitBound,
 	wildcard_pattern: buildWildcardPattern,
+	parenthesized_pattern: buildParenthesizedPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,
+	tuple_pattern_elements: buildTuplePatternElements,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	attributed_type_parameter: buildAttributedTypeParameter,

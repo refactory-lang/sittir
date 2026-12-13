@@ -103,8 +103,13 @@ describe('a tuple type with one element', () => {
 });
 
 describe('a tuple pattern with one element', () => {
-	it('renders the separator when the delimiter asks for it', () => {
-		const text = build.tuplePattern({ elements: build.tuplePatternElements({ delimiter: Delimiter.Trailing }, build.identifier('a')) }).$render();
-		expect(text).toBe('(a,)');
+	it('renders the separator that makes it a tuple, when built', () => {
+		expect(build.tuplePattern({ elements: build.tuplePatternElements(build.identifier('a')) }).$render()).toBe('(a,)');
+	});
+
+	it('refuses a delimiter that drops the separator one element always spells', () => {
+		expect(() => build.tuplePatternElements({ delimiter: Delimiter.None }, build.identifier('a'))).toThrow(
+			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
 	});
 });

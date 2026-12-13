@@ -5947,6 +5947,36 @@
 			"field": "parenthesized_expression_after"
 		}
 	],
+	"parenthesized_pattern": [
+		{
+			"kind": "seam",
+			"field": "parenthesized_pattern_before"
+		},
+		{
+			"kind": "text",
+			"text": "("
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "pattern"
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_before"
+		},
+		{
+			"kind": "text",
+			"text": ")"
+		},
+		{
+			"kind": "seam",
+			"field": "parenthesized_pattern_after"
+		}
+	],
 	"parenthesized_trait_bound": [
 		{
 			"kind": "seam",

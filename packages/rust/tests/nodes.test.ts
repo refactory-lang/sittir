@@ -2718,18 +2718,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('tuple_pattern_elements', () => {
-		it('factory produces correct type', () => {
-			const node = ir.tuplePatternElements(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
-			expect(node.$type).toBe(TSKindId.TuplePatternElements);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.tuplePatternElements(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('patterns', () => {
 		it('factory produces correct type', () => {
 			const node = ir.patterns(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
@@ -3890,6 +3878,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('parenthesized_pattern', () => {
+		it('factory produces correct type', () => {
+			const node = ir.parenthesizedPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.ParenthesizedPattern);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.parenthesizedPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('or_pattern_list', () => {
 		it('factory produces correct type', () => {
 			const node = ir.orPatternList({
@@ -3921,6 +3923,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('tuple_pattern_elements', () => {
+		it('factory produces correct type', () => {
+			const node = ir.tuplePatternElements(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
+			expect(node.$type).toBe(TSKindId.TuplePatternElements);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.tuplePatternElements(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 

@@ -413,6 +413,7 @@
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (tuple_pattern) @pattern.tuple
+(parenthesized_pattern) @pattern.parenthesized
 (struct_pattern) @pattern.expression.call.construct
 (tuple_struct_pattern (patterns)? @arguments) @pattern.expression.call.construct
 (field_pattern ref: _? @byReference) @pattern.struct.field

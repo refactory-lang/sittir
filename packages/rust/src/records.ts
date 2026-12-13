@@ -576,7 +576,6 @@ export const records = {
 		builtWords: 3,
 		item: { word: 2, width: 1, run: 1, forms: 1, built: 2 }
 	},
-	TuplePatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	PatternsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	StructPatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	UseWildcardGroupNode: { words: 3, builtWords: 3, path: { word: 2, width: 1, forms: 3, built: 2 } },
@@ -951,6 +950,7 @@ export const records = {
 	},
 	MatchBlockArmsNode: { words: 3, builtWords: 3, arms: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	ParenthesizedTraitBoundNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 1, built: 2 } },
+	ParenthesizedPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
 	OrPatternListNode: {
 		words: 4,
 		builtWords: 4,
@@ -958,6 +958,7 @@ export const records = {
 		elements: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	OrPatternPrefixNode: { words: 3, builtWords: 3, pattern_no_top_alt: { word: 2, width: 1, forms: 3, built: 2 } },
+	TuplePatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ArrayExpressionSemiNode: {
 		words: 4,
 		builtWords: 4,

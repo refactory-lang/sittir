@@ -154,7 +154,6 @@ export const buildUseBoundsElements = dispatched(() => backend().buildUseBoundsE
 export const buildTypeArgumentsElements = dispatched(() => backend().buildTypeArgumentsElements);
 export const buildArgumentsElements = dispatched(() => backend().buildArgumentsElements);
 export const buildFieldInitializerListElements = dispatched(() => backend().buildFieldInitializerListElements);
-export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
 export const buildPatterns = dispatched(() => backend().buildPatterns);
 export const buildStructPatternElements = dispatched(() => backend().buildStructPatternElements);
 export const buildUseWildcardGroup = dispatched(() => backend().buildUseWildcardGroup);
@@ -246,8 +245,10 @@ export const buildTypeArgument = dispatched(() => backend().buildTypeArgument);
 export const buildMatchBlockArms = dispatched(() => backend().buildMatchBlockArms);
 export const buildParenthesizedTraitBound = dispatched(() => backend().buildParenthesizedTraitBound);
 export const buildWildcardPattern = O.buildWildcardPattern;
+export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
 export const buildOrPatternList = dispatched(() => backend().buildOrPatternList);
 export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
+export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
 export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
 export const buildAttributedTypeParameter = dispatched(() => backend().buildAttributedTypeParameter);
@@ -431,7 +432,6 @@ export const _factoryMap = {
 	type_arguments_elements: buildTypeArgumentsElements,
 	arguments_elements: buildArgumentsElements,
 	field_initializer_list_elements: buildFieldInitializerListElements,
-	tuple_pattern_elements: buildTuplePatternElements,
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
@@ -523,8 +523,10 @@ export const _factoryMap = {
 	match_block_arms: buildMatchBlockArms,
 	parenthesized_trait_bound: buildParenthesizedTraitBound,
 	wildcard_pattern: buildWildcardPattern,
+	parenthesized_pattern: buildParenthesizedPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,
+	tuple_pattern_elements: buildTuplePatternElements,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	attributed_type_parameter: buildAttributedTypeParameter,

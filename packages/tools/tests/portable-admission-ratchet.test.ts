@@ -9,7 +9,7 @@ const UNFORMED: Readonly<Record<string, number>> = { python: 0, rust: 0, typescr
 
 const RAW: Readonly<Record<string, { readonly kind: number; readonly value: number }>> = {
 	python: { kind: 3, value: 52 },
-	rust: { kind: 9, value: 66 },
+	rust: { kind: 9, value: 67 },
 	typescript: { kind: 2, value: 65 }
 };
 

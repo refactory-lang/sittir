@@ -138,6 +138,16 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
 ] as const;
 
+const PARENTHESIZED_PATTERN_GAP = [
+	{
+		text: 'fn f() { let (a) = t; }\n',
+		form: ['(', { symbol: '_pattern' }, ')'],
+		kind: 'tuple_pattern',
+		meaning:
+			"rustc reads `(p)` as a parenthesized pattern (PatKind::Paren), which binds as `p` does, and only `(p,)` and `(..)` as one-element tuple patterns (PatKind::Tuple); upstream's tuple_pattern takes both, so `(p)` reads as a tuple and a one-element tuple pattern's comma is optional to the writer"
+	}
+] as const;
+
 const TUPLE_PATTERN_ITEM_MISREAD = [
 	{ text: 'fn f() { let (|x| x, 1) = t; }\n', form: ['|', { symbol: 'identifier' }, '|', { symbol: 'identifier' }], kind: 'or_pattern', read: 'closure_expression' }
 ] as const;
@@ -575,10 +585,6 @@ export default grammar(enrich(base), wire({
 			1: field('initializers')
 		},
 
-		tuple_pattern: {
-			1: field('elements')
-		},
-
 		// A closure's untyped parameter is a pattern, which says nothing of its
 		// role; the alias names it as a parameter where it stands, at both of
 		// the list's occurrences of it. It comes before the field, since a
@@ -960,12 +966,18 @@ export default grammar(enrich(base), wire({
 		// gives it a real node, so every `_pattern` list position round-trips
 		// without render-side heuristics.
 		_pattern_without_range: vocabulary(() =>
-			edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
-				'.': narrow.except(match('or_pattern'), match('range_pattern')),
-				'-1': alias('wildcard_pattern'),
-				'(macro_invocation)': alias('macro_pattern'),
-				'(const_block)': alias('const_pattern')
-			})
+			edit(
+				edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
+					'.': narrow.except(match('or_pattern'), match('range_pattern')),
+					'-1': alias('wildcard_pattern'),
+					'(macro_invocation)': alias('macro_pattern'),
+					'(const_block)': alias('const_pattern')
+				}),
+				{
+					'.': ($, member) =>
+						choice(member, alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern) }), $.parenthesized_pattern))
+				}
+			)
 		),
 
 		parameter: reauthored('accepts-invalid-syntax', PARAMETER_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0', $._pattern_no_top_alt)),
@@ -980,8 +992,26 @@ export default grammar(enrich(base), wire({
 
 		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
 
-		tuple_pattern: reauthored('misreads-valid-syntax', TUPLE_PATTERN_ITEM_MISREAD, ($, original) =>
-			edit(original, { 'elements:/item:': narrow.except(match('closure_expression')) })
+		tuple_pattern: reauthored(
+			[
+				['misreads-valid-syntax', TUPLE_PATTERN_ITEM_MISREAD],
+				['semantic-gap', PARENTHESIZED_PATTERN_GAP]
+			],
+			($) =>
+				seq(
+					'(',
+					optional(
+						field(
+							'elements',
+							edit(copy('tuple_pattern_elements'), {
+								0: ($$) => seq(field('item', $$._pattern), ','),
+								'1/0': ($$) => seq(field('item', $$._pattern), ','),
+								2: ($$) => optional(field('item', $$._pattern))
+							})
+						)
+					),
+					')'
+				)
 		),
 
 		function_type: reauthored(

@@ -63,7 +63,12 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y18', 'type A = &(dyn B + C);\n', 'type.reference', { type: { $path: 'type.parenthesized', type: { $path: 'type.dynamic', bounds: ['B', 'C'] } } }, []],
 	['Y18', 'type A = Box<dyn (B) + C>;\n', 'type.dynamic', { bounds: [{ $path: 'type.parenthesized', type: 'B' }, 'C'] }, []],
 	['Y18', 'type A = Box<dyn (?Sized) + C>;\n', 'type.dynamic', { bounds: [{ $path: 'type.parenthesized', type: { $path: 'type.dynamic.bare' } }, 'C'] }, []],
-	['Y18', 'type A = (B) + C;\n', 'type.dynamic.bare', { bounds: [{ $path: 'type.parenthesized', type: 'B' }, 'C'] }, []]
+	['Y18', 'type A = (B) + C;\n', 'type.dynamic.bare', { bounds: [{ $path: 'type.parenthesized', type: 'B' }, 'C'] }, []],
+	['Y23', 'fn f() {\n    let (a) = t;\n}\n', 'pattern.parenthesized', { pattern: 'a' }, []],
+	['Y23', 'fn f() {\n    let (a,) = t;\n}\n', 'pattern.tuple', { elements: ['a'] }, []],
+	['Y23', 'fn f() {\n    let (..) = t;\n}\n', 'pattern.tuple', { elements: ['..'] }, []],
+	['Y23', 'fn f() {\n    let () = t;\n}\n', 'pattern.tuple', { elements: [] }, []],
+	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.reference.value', { pattern: { $path: 'pattern.parenthesized', pattern: { $path: 'pattern.or' } } }, []]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

@@ -136,7 +136,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeArgumentsElements: Overlay.Routes<Builders>['typeArgumentsElements'];
 	readonly argumentsElements: Overlay.Routes<Builders>['argumentsElements'];
 	readonly fieldInitializerListElements: Builders['buildFieldInitializerListElements'];
-	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly patterns: Builders['buildPatterns'];
 	readonly structPatternElements: Builders['buildStructPatternElements'];
 	readonly orPatternElements: Builders['buildOrPatternElements'];
@@ -200,8 +199,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly structItemTuple: Builders['buildStructItemTuple'];
 	readonly structItemUnit: Builders['buildStructItemUnit'];
 	readonly parenthesizedTraitBound: Builders['buildParenthesizedTraitBound'];
+	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
 	readonly orPatternList: Builders['buildOrPatternList'];
 	readonly orPatternPrefix: Overlay.Routes<Builders>['orPatternPrefix'];
+	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly arrayExpressionSemi: Builders['buildArrayExpressionSemi'];
 	readonly arrayExpressionList: Builders['buildArrayExpressionList'];
 	readonly traitInterfaceDeclarationBody: Builders['buildTraitInterfaceDeclarationBody'];
@@ -1004,7 +1005,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeArgumentsElements: typeArgumentsElements,
 		argumentsElements: argumentsElements,
 		fieldInitializerListElements: $at('buildFieldInitializerListElements'),
-		tuplePatternElements: $at('buildTuplePatternElements'),
 		patterns: $at('buildPatterns'),
 		structPatternElements: $at('buildStructPatternElements'),
 		orPatternElements: $at('buildOrPatternElements'),
@@ -1068,8 +1068,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		structItemTuple: $at('buildStructItemTuple'),
 		structItemUnit: $at('buildStructItemUnit'),
 		parenthesizedTraitBound: $at('buildParenthesizedTraitBound'),
+		parenthesizedPattern: $at('buildParenthesizedPattern'),
 		orPatternList: $at('buildOrPatternList'),
 		orPatternPrefix: orPatternPrefix,
+		tuplePatternElements: $at('buildTuplePatternElements'),
 		arrayExpressionSemi: $at('buildArrayExpressionSemi'),
 		arrayExpressionList: $at('buildArrayExpressionList'),
 		traitInterfaceDeclarationBody: $at('buildTraitInterfaceDeclarationBody'),
