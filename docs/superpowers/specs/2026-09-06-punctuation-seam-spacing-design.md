@@ -157,11 +157,14 @@ fallback < cascade < declared < slot < trivia
 - **declared:** a grammar row's default (a preference, a literal default,
   a keyword's word default), or a value set on the node.
 - **cascade:** what a kind edge takes from its edge token's face. A literal
-  token whose left slot isn't required writes its default at cascade too:
-  with the slot absent it faces outward, as a kind edge does. So rust's
-  leading `::` yields to the space after `use` (`use ::a::B`), and the `::`
-  that joins two segments stays tight, since the word before it writes no
-  mark (the user, 2026-12-12: "D: edge strength"). Codegen stamps the
+  token that can be its kind's first, because every member before it in the
+  kind can be absent, writes its literal default at cascade too: there it
+  faces outward, as a kind edge does. A keyword's word default and an
+  explicit preference row stay declared. So rust's leading `::` yields to
+  the space after `use` (`use ::a::B`), the `::` that joins two segments
+  stays tight, since the word before it writes no mark, and a `)` or `:`
+  after an optional slot keeps its default, since a required member stands
+  before it (the user, 2026-12-12: "D: edge strength"). Codegen stamps the
   strength on the site; nothing about it is decided at render time.
 - **slot:** a list slot's stored layout, which beats every option.
 - **trivia:** a whitespace trivia entry, which replaces the gap's default.
