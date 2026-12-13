@@ -43,6 +43,8 @@ interface Surface {
 
 class Refusal extends Error {}
 
+const isTagged = (value: unknown): value is { readonly $type: number } => typeof value === 'object' && value !== null && !Array.isArray(value) && '$type' in value && typeof (value as { $type: unknown }).$type === 'number' && Object.getPrototypeOf(value) === Object.prototype;
+
 const isNode = (value: unknown): value is PinnedNode => typeof value === 'object' && value !== null && '$type' in value;
 
 const camel = (name: string): string => name.charAt(0).toLowerCase() + name.slice(1);
@@ -60,28 +62,38 @@ function read(node: PinnedNode, accessor: string): unknown {
 	return typeof held === 'function' ? (held as () => unknown).call(node) : held;
 }
 
+function spelled(value: PinnedNode, kind: string, surface: Surface): string {
+	const span = surface.spanOf(value);
+	if (span === undefined) throw new Refusal(`${kind} has no span to spell`);
+	return surface.slice(span);
+}
+
 function rebuild(value: unknown, surface: Surface): unknown {
 	if (Array.isArray(value)) return value.map((element) => rebuild(element, surface));
 	if (!isNode(value)) return value;
 	const kind = String(surface.engine.kinds[value.$type]);
 	const builder = surface.engine.build[camel(kind)];
-	if (typeof builder !== 'function') throw new Refusal(`no builder for ${kind}`);
 	const rows = surface.slots[value.$type] ?? [];
-	if (rows.length === 0) {
-		const span = surface.spanOf(value);
-		if (span === undefined) throw new Refusal(`${kind} has no span to spell`);
-		return (builder as (text: string) => unknown)(surface.slice(span));
-	}
+	if (typeof builder !== 'function') return rows.length === 0 ? spelled(value, kind, surface) : { $type: value.$type, ...configOf(value, rows, surface) };
+	if (rows.length === 0) return (builder as (text: string) => unknown)(spelled(value, kind, surface));
 	if (rows.length === 1 && rows[0]?.[0] === 'items') {
 		const elements = rebuild(read(value, 'items') ?? [], surface) as unknown[];
 		return (builder as (...elements: unknown[]) => unknown)(...elements);
 	}
+	const config = configOf(value, rows, surface);
+	const held = Object.values(config);
+	if (rows.length === 1 && held.length === 1 && typeof held[0] === 'string') return (builder as (text: string) => unknown)(held[0]);
+	if (rows.length === 1 && held.length === 1 && isTagged(held[0])) return (builder as (arm: object) => unknown)(held[0]);
+	return (builder as (config: object) => unknown)(config);
+}
+
+function configOf(value: PinnedNode, rows: readonly SlotRow[], surface: Surface): Record<string, unknown> {
 	const config: Record<string, unknown> = {};
 	for (const row of rows) {
 		const held = read(value, row[0]);
 		if (held !== undefined) config[row[0]] = rebuild(held, surface);
 	}
-	return (builder as (config: object) => unknown)(config);
+	return config;
 }
 
 export async function rebuildFileInProcess({ language, source }: RebuildFileInput): Promise<RebuiltFileItem[]> {
