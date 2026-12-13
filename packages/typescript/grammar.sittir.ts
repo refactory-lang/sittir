@@ -218,6 +218,12 @@ const FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES = [
 const FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES = [
 	{ text: 'export { typeof X };\n', form: ['typeof', { symbol: '_module_export_name' }], kind: 'export_specifier', production: FLOW_TYPEOF_MODIFIER }
 ] as const;
+const IMPORT_ATTRIBUTE = 'TypeScript ImportAttributes (parseImportAttribute): each element is an ImportAttribute, a name, `:` and an expression; tsc refuses a shorthand, a spread and a method ("\':\' expected", TS1005; "Identifier or string literal expected", TS1478)';
+const IMPORT_ATTRIBUTE_WITNESSES = [
+	{ text: 'import j from "a" with { type };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
+	{ text: 'import j from "a" with { ...x };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
+	{ text: 'import j from "a" with { m() {} };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE }
+] as const;
 const FLOW_EXISTENTIAL_TYPE = "TypeScript Type: no type is `*`; Flow's existential type `*` reads in tsc as a JSDoc type, which only documentation comments take (tsc TS8020)";
 const FLOW_MAYBE_TYPE = "TypeScript Type: no type begins with `?`; Flow's maybe type `?T` is refused (tsc TS17020)";
 const FLOW_TYPE_WITNESSES = [
@@ -397,6 +403,7 @@ export default grammar(enrich(base), wire({
 		import_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		export_clause: { before: preference('space'), after: preference('space') },
 		export_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
+		import_attribute_elements: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		object: { 'properties:/start': preference('space'), 'properties:/end': preference('space') },
 		object_pattern: { 'properties:/start': preference('space'), 'properties:/end': preference('space') },
 		ternary_expression: { '"?"/after': preference('space'), '":"/before': preference('space') },
@@ -890,6 +897,10 @@ export default grammar(enrich(base), wire({
 			choice(...original.members.filter((member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === 'internal_module')))
 		),
 		import_statement: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_WITNESSES, ($, original) => edit(original, { '1/0': 'type' })),
+		_import_attribute_elements: vocabulary(($) => seq(field('item', $.pair), repeat(seq(',', field('item', $.pair))), optional(','))),
+		import_attribute: reauthored('accepts-invalid-syntax', IMPORT_ATTRIBUTE_WITNESSES, ($, original) =>
+			edit(original, { 1: seq('{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}') })
+		),
 		import_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
 		export_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
 		primary_type: reauthored(

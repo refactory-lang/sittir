@@ -174,6 +174,7 @@ export {
 	coerceToImportClauseGroup as buildImportClauseGroup,
 	coerceToCatchClauseGroup as buildCatchClauseGroup,
 	coerceToIndexSignatureArm as buildIndexSignatureArm,
+	coerceToImportAttributeElements as buildImportAttributeElements,
 	coerceToMappedTypeTypeParameter as buildMappedTypeTypeParameter,
 	coerceToMappedTypeReadonlyToken as buildMappedTypeReadonlyToken,
 	coerceToMappedTypeQuestionToken as buildMappedTypeQuestionToken,

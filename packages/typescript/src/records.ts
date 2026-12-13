@@ -42,7 +42,7 @@ export const records = {
 		words: 4,
 		builtWords: 4,
 		operator: { word: 2, width: 1, forms: 2, built: 2 },
-		object: { word: 3, width: 1, forms: 1, built: 3 }
+		elements: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ExpressionStatementNode: {
 		words: 4,
@@ -712,6 +712,7 @@ export const records = {
 		index_type: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	GetAccessorSignatureNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 1, built: 2 } },
+	ImportAttributeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	MappedTypeTypeParameterNode: {
 		words: 4,
 		builtWords: 4,

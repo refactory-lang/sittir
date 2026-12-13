@@ -185,6 +185,7 @@ export const buildImportClauseGroup = dispatched(() => backend().buildImportClau
 export const buildCatchClauseGroup = dispatched(() => backend().buildCatchClauseGroup);
 export const buildIndexSignatureArm = dispatched(() => backend().buildIndexSignatureArm);
 export const buildGetAccessorSignature = dispatched(() => backend().buildGetAccessorSignature);
+export const buildImportAttributeElements = dispatched(() => backend().buildImportAttributeElements);
 export const buildMappedTypeTypeParameter = dispatched(() => backend().buildMappedTypeTypeParameter);
 export const buildMappedTypeReadonlyToken = dispatched(() => backend().buildMappedTypeReadonlyToken);
 export const buildMappedTypeQuestionToken = dispatched(() => backend().buildMappedTypeQuestionToken);
@@ -472,6 +473,7 @@ export const _factoryMap = {
 	catch_clause_group: buildCatchClauseGroup,
 	index_signature_arm: buildIndexSignatureArm,
 	_get_accessor_signature: buildGetAccessorSignature,
+	import_attribute_elements: buildImportAttributeElements,
 	mapped_type_type_parameter: buildMappedTypeTypeParameter,
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,

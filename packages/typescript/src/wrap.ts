@@ -764,7 +764,7 @@ export function wrapImportAttribute(data: T.ImportAttribute, tree: TreeHandle): 
 		$type: TSKindId.ImportAttribute as const,
 		$with: undefined as unknown as object,
 		operator: O.objectImportAttribute$operator,
-		object: O.objectImportAttribute$object,
+		elements: O.objectImportAttribute$elements,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -783,7 +783,7 @@ export function wrapImportAttribute(data: T.ImportAttribute, tree: TreeHandle): 
 	};
 	node.$with = {
 		operator: O.objectImportAttribute$with$operator,
-		object: O.objectImportAttribute$with$object,
+		elements: O.objectImportAttribute$with$elements,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -803,22 +803,31 @@ function wrapImportAttribute$with(node: Held, setter: string, args: readonly unk
 					)
 				)
 			);
-		case 'object':
+		case 'elements':
 			return hoistedWith(
 				node,
-				'object',
-				'_object',
-				'properties',
-				false,
+				'elements',
+				'_elements',
+				'items',
+				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ImportAttribute['_object']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapImportAttribute(
-								{ ...$edited(data), _object: admitSlot(handle, TSKindId.ImportAttribute, 'object', v) },
-								tree
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.ImportAttributeElements as const,
+									optional: true,
+									make: RAW.buildImportAttributeElements
+								},
+								(v: NonNullable<T.ImportAttribute['_elements']>) =>
+									wrapImportAttribute(
+										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.ImportAttribute, 'elements', v) },
+										tree
+									)
 							)
 						)
 					),
@@ -826,18 +835,18 @@ function wrapImportAttribute$with(node: Held, setter: string, args: readonly unk
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						v.length === 0
-							? RAW.buildObject()
-							: (RAW.buildObject as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							? undefined
+							: (RAW.buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Object
+				TSKindId.ImportAttributeElements
 			);
 	}
 	throw new Error(`import_attribute has no $with.${setter}`);
 }
 
-function wrapImportAttribute$object$native(this: object) {
+function wrapImportAttribute$elements$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Object>(this, '_object', tree);
+	return hydrateSlot<T.ImportAttributeElements | undefined>(this, '_elements', tree);
 }
 
 export function wrapExpressionStatement(data: T.ExpressionStatement, tree: TreeHandle): T.ExpressionStatement.Parsed {
@@ -11922,6 +11931,102 @@ function wrapGetAccessorSignature$with(node: Held, setter: string, args: readonl
 	throw new Error(`_get_accessor_signature has no $with.${setter}`);
 }
 
+function wrapImportAttributeElements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+export function wrapImportAttributeElements(
+	data: T.ImportAttributeElements,
+	tree: TreeHandle
+): T.ImportAttributeElements.Parsed {
+	const handle = currentHandle();
+	const listedLength = storedElements(data._item).length;
+	const node = {
+		...data,
+		$type: TSKindId.ImportAttributeElements as const,
+		$with: undefined as unknown as object,
+		items: O.objectImportAttributeElements$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImportAttributeElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: O.objectImportAttributeElements$with$items,
+		delimiter: O.objectImportAttributeElements$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapImportAttributeElements$listRead);
+	return node as unknown as T.ImportAttributeElements.Parsed;
+}
+function wrapImportAttributeElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImportAttributeElements;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ImportAttributeElements['_item']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAttributeElements(
+						{
+							...$edited(data),
+							_item: admitSlot(handle, TSKindId.ImportAttributeElements, 'items', restItems('items', v))
+						},
+						tree
+					)
+				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
+				rebuilt(node, handle, () => wrapImportAttributeElements({ ...$edited(data), _delimiter: v }, tree))
+			);
+	}
+	throw new Error(`import_attribute_elements has no $with.${setter}`);
+}
+
 export function wrapMappedTypeTypeParameter(
 	data: T.MappedTypeTypeParameter,
 	tree: TreeHandle
@@ -19324,19 +19429,15 @@ function viewNamedImports(data: RecordPosition, tree: TreeHandle): T.NamedImport
 function viewImportAttribute$operator(this: RecordHandle) {
 	return childSlot(this, 2, 1, 2, 2);
 }
-function viewImportAttribute$object(this: RecordHandle) {
+function viewImportAttribute$elements(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Object>(this, 3, 1, 1, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>(this, 2, 1, 1, 1, 2);
-			}
-		],
+		viewSlot<T.ImportAttributeElements | undefined>(this, 3, 1, 1, 3),
+		[listElementsHop(undefined, 'items')],
 		true
 	);
 }
-function viewImportAttribute$object$native(this: RecordHandle) {
-	return viewSlot<T.Object>(this, 3, 1, 1, 3);
+function viewImportAttribute$elements$native(this: RecordHandle) {
+	return viewSlot<T.ImportAttributeElements | undefined>(this, 3, 1, 1, 3);
 }
 function viewImportAttribute(data: RecordPosition, tree: TreeHandle): T.ImportAttribute.Parsed {
 	const node = {
@@ -19347,7 +19448,7 @@ function viewImportAttribute(data: RecordPosition, tree: TreeHandle): T.ImportAt
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		operator: viewImportAttribute$operator,
-		object: viewImportAttribute$object,
+		elements: viewImportAttribute$elements,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -19359,7 +19460,7 @@ function viewImportAttribute(data: RecordPosition, tree: TreeHandle): T.ImportAt
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { operator: $with$operator, object: $with$object, [RECEIVER]: node };
+	node.$with = { operator: $with$operator, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportAttribute.Parsed;
 }
@@ -25565,6 +25666,72 @@ function viewGetAccessorSignature(data: RecordPosition, tree: TreeHandle): T.Get
 	return node as unknown as T.GetAccessorSignature.Parsed;
 }
 
+function viewImportAttributeElements$items(this: RecordHandle) {
+	return viewSlots<T.Pair>(this, 2, 1, 1, 1, 2);
+}
+function viewImportAttributeElements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewImportAttributeElements(data: RecordPosition, tree: TreeHandle): T.ImportAttributeElements.Parsed {
+	const node = {
+		$type: TSKindId.ImportAttributeElements as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewImportAttributeElements$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, 1, 1, 1, 2);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewImportAttributeElements$listRead);
+	return node as unknown as T.ImportAttributeElements.Parsed;
+}
+
 function viewMappedTypeTypeParameter$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
@@ -29786,6 +29953,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.CatchClauseGroup]: (d, t) => wrapCatchClauseGroup(d as unknown as T.CatchClauseGroup, t),
 	[TSKindId.IndexSignatureArm]: (d, t) => wrapIndexSignatureArm(d as unknown as T.IndexSignatureArm, t),
 	[TSKindId.GetAccessorSignature]: (d, t) => wrapGetAccessorSignature(d as unknown as T.GetAccessorSignature, t),
+	[TSKindId.ImportAttributeElements]: (d, t) =>
+		wrapImportAttributeElements(d as unknown as T.ImportAttributeElements, t),
 	[TSKindId.MappedTypeTypeParameter]: (d, t) =>
 		wrapMappedTypeTypeParameter(d as unknown as T.MappedTypeTypeParameter, t),
 	[TSKindId.MappedTypeReadonlyToken]: (d, t) =>
@@ -30078,6 +30247,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.CatchClauseGroup]: viewCatchClauseGroup,
 	[TSKindId.IndexSignatureArm]: viewIndexSignatureArm,
 	[TSKindId.GetAccessorSignature]: viewGetAccessorSignature,
+	[TSKindId.ImportAttributeElements]: viewImportAttributeElements,
 	[TSKindId.MappedTypeTypeParameter]: viewMappedTypeTypeParameter,
 	[TSKindId.MappedTypeReadonlyToken]: viewMappedTypeReadonlyToken,
 	[TSKindId.MappedTypeQuestionToken]: viewMappedTypeQuestionToken,
@@ -30176,10 +30346,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ImportAttribute]: Object.freeze({
-		object(this: object) {
+		elements(this: object) {
 			return isRecordPosition(this)
-				? viewImportAttribute$object$native.call(this as unknown as RecordHandle)
-				: wrapImportAttribute$object$native.call(this);
+				? viewImportAttribute$elements$native.call(this as unknown as RecordHandle)
+				: wrapImportAttribute$elements$native.call(this);
 		}
 	}),
 	[TSKindId.IfStatement]: Object.freeze({

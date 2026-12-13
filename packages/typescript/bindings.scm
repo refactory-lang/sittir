@@ -313,7 +313,7 @@
 (import_specifier_as type_keyword: "type" @typeOnly)
 (import_attribute) @clause.import.attribute
 (import_attribute "assert") @clause.import.attribute.legacy
-(import_attribute object: (object (_) @elements))
+(import_attribute (import_attribute_elements item: (_) @elements))
 (import_alias) @statement.import.alias
 (namespace_export) @clause.export.namespace
 (namespace_export (_) @name)

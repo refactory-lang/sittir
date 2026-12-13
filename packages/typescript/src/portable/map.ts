@@ -881,53 +881,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attribute': {
-			readonly elements:
-				| V.Read<TypeScriptMap, 'declaration.member.method'>
-				| V.Read<TypeScriptMap, 'declaration.member.method.private'>
-				| V.Read<TypeScriptMap, 'declaration.member.method.protected'>
-				| V.Read<TypeScriptMap, 'declaration.member.method.public'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter.private'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter.public'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter.private'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter.public'>
-				| V.Read<TypeScriptMap, 'element.pair'>
-				| V.Read<TypeScriptMap, 'element.spread'>
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MethodDefinitionGetter.Parsed
-				| T.MethodDefinitionPlain.Parsed
-				| T.MethodDefinitionSetter.Parsed
-				| T.Pair.Parsed
-				| T.SpreadElement.Parsed;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair'> | T.Pair.Parsed;
 			readonly $forms: V.Form<'operator'>;
 		};
 		readonly 'clause.import.attribute.legacy': {
-			readonly elements:
-				| V.Read<TypeScriptMap, 'declaration.member.method'>
-				| V.Read<TypeScriptMap, 'declaration.member.method.private'>
-				| V.Read<TypeScriptMap, 'declaration.member.method.protected'>
-				| V.Read<TypeScriptMap, 'declaration.member.method.public'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter.private'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.getter.public'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter.private'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.member.property.setter.public'>
-				| V.Read<TypeScriptMap, 'element.pair'>
-				| V.Read<TypeScriptMap, 'element.spread'>
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MethodDefinitionGetter.Parsed
-				| T.MethodDefinitionPlain.Parsed
-				| T.MethodDefinitionSetter.Parsed
-				| T.Pair.Parsed
-				| T.SpreadElement.Parsed;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair'> | T.Pair.Parsed;
 		};
 		readonly 'clause.import.names': {
 			readonly default: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -41801,6 +41759,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.export': { readonly specifiers: 'clause.export.specifier' };
 		readonly 'clause.export.namespace': { readonly name: 'literal.string' };
 		readonly 'clause.export.specifier': { readonly alias: 'literal.string'; readonly name: 'literal.string' };
+		readonly 'clause.import.attribute': { readonly elements: 'element.pair' };
+		readonly 'clause.import.attribute.legacy': { readonly elements: 'element.pair' };
 		readonly 'clause.import.specifier': { readonly name: 'literal.string' };
 		readonly 'declaration.function': {
 			readonly receiver: 'declaration.parameter.receiver';
@@ -42504,42 +42464,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.template': 'template';
 				readonly 'type.tuple': 'tuple';
 				readonly 'type.union': 'union';
-			};
-		};
-		readonly 'clause.import.attribute': {
-			readonly elements: {
-				readonly 'declaration.member.method': 'method';
-				readonly 'declaration.member.method.private': 'method.private';
-				readonly 'declaration.member.method.protected': 'method.protected';
-				readonly 'declaration.member.method.public': 'method.public';
-				readonly 'declaration.member.property.getter': 'getter';
-				readonly 'declaration.member.property.getter.private': 'getter.private';
-				readonly 'declaration.member.property.getter.protected': 'getter.protected';
-				readonly 'declaration.member.property.getter.public': 'getter.public';
-				readonly 'declaration.member.property.setter': 'setter';
-				readonly 'declaration.member.property.setter.private': 'setter.private';
-				readonly 'declaration.member.property.setter.protected': 'setter.protected';
-				readonly 'declaration.member.property.setter.public': 'setter.public';
-				readonly 'element.pair': 'pair';
-				readonly 'element.spread': 'spread';
-			};
-		};
-		readonly 'clause.import.attribute.legacy': {
-			readonly elements: {
-				readonly 'declaration.member.method': 'method';
-				readonly 'declaration.member.method.private': 'method.private';
-				readonly 'declaration.member.method.protected': 'method.protected';
-				readonly 'declaration.member.method.public': 'method.public';
-				readonly 'declaration.member.property.getter': 'getter';
-				readonly 'declaration.member.property.getter.private': 'getter.private';
-				readonly 'declaration.member.property.getter.protected': 'getter.protected';
-				readonly 'declaration.member.property.getter.public': 'getter.public';
-				readonly 'declaration.member.property.setter': 'setter';
-				readonly 'declaration.member.property.setter.private': 'setter.private';
-				readonly 'declaration.member.property.setter.protected': 'setter.protected';
-				readonly 'declaration.member.property.setter.public': 'setter.public';
-				readonly 'element.pair': 'pair';
-				readonly 'element.spread': 'spread';
 			};
 		};
 		readonly 'clause.import.names': {

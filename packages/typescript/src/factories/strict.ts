@@ -174,6 +174,7 @@ export {
 	buildImportClauseGroup,
 	buildCatchClauseGroup,
 	buildIndexSignatureArm,
+	buildImportAttributeElements,
 	buildMappedTypeTypeParameter,
 	buildMappedTypeReadonlyToken,
 	buildMappedTypeQuestionToken,

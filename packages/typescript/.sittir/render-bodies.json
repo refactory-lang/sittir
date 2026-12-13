@@ -4247,12 +4247,56 @@
 			"name": "operator"
 		},
 		{
-			"kind": "slot",
-			"name": "object"
+			"kind": "seam",
+			"field": "lbrace_before"
+		},
+		{
+			"kind": "text",
+			"text": "{"
+		},
+		{
+			"kind": "seam",
+			"field": "lbrace_after"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "elements",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "elements"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "rbrace_before"
+		},
+		{
+			"kind": "text",
+			"text": "}"
 		},
 		{
 			"kind": "seam",
 			"field": "import_attribute_after"
+		}
+	],
+	"import_attribute_elements": [
+		{
+			"kind": "seam",
+			"field": "import_attribute_elements_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item"
+		},
+		{
+			"kind": "seam",
+			"field": "import_attribute_elements_after"
 		}
 	],
 	"import_clause": [

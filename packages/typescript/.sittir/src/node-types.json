@@ -5056,12 +5056,28 @@
     "type": "import_attribute",
     "named": true,
     "fields": {
-      "object": {
+      "elements": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "import_attribute_elements",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "import_attribute_elements",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
         "required": true,
         "types": [
           {
-            "type": "object",
+            "type": "pair",
             "named": true
           }
         ]

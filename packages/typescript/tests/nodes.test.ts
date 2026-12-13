@@ -262,18 +262,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_attribute', () => {
 		it('factory produces correct type', () => {
-			const node = ir.importAttribute({
-				operator: 'with',
-				object: [{ $type: TSKindId.Identifier, text: 'test' } as never]
-			});
+			const node = ir.importAttribute({ operator: 'with' });
 			expect(node.$type).toBe(TSKindId.ImportAttribute);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.importAttribute({
-				operator: 'with',
-				object: [{ $type: TSKindId.Identifier, text: 'test' } as never]
-			});
+			const node = ir.importAttribute({ operator: 'with' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -281,14 +275,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_attribute sub-factories', () => {
 		it('with builds the parent', () => {
-			const node = ir.importAttribute.with({ object: [{ $type: TSKindId.Identifier, text: 'test' } as never] });
+			const node = ir.importAttribute.with({});
 			expect(node.$type).toBe(TSKindId.ImportAttribute);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.WithKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('assert builds the parent', () => {
-			const node = ir.importAttribute.assert({ object: [{ $type: TSKindId.Identifier, text: 'test' } as never] });
+			const node = ir.importAttribute.assert({});
 			expect(node.$type).toBe(TSKindId.ImportAttribute);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.AssertKeyword);
@@ -3348,6 +3342,34 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.tupleTypeMembers(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('import_attribute_elements', () => {
+		it('factory produces correct type', () => {
+			const node = ir.importAttributeElements(
+				...[
+					{
+						$type: TSKindId.Pair,
+						key: { $type: TSKindId.Identifier, text: 'test' } as never,
+						value: TSKindId.Undefined as never
+					} as never
+				]
+			);
+			expect(node.$type).toBe(TSKindId.ImportAttributeElements);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.importAttributeElements(
+				...[
+					{
+						$type: TSKindId.Pair,
+						key: { $type: TSKindId.Identifier, text: 'test' } as never,
+						value: TSKindId.Undefined as never
+					} as never
+				]
+			);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});

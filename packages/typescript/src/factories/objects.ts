@@ -999,31 +999,30 @@ export function objectNamedImports$with$importSpecifiers(this: WithMembers, ...a
 	return callSetter(this, 'importSpecifiers', args);
 }
 
-export function buildImportAttribute<ObjectSlot extends T.ImportAttribute.Config['object']>(
-	config: RefusingConfig<T.ImportAttribute.Config, { object: ObjectSlot }>
+export function buildImportAttribute<ElementsSlot extends T.ImportAttribute.Config['elements']>(
+	config: RefusingConfig<T.ImportAttribute.Config, { elements: ElementsSlot }>
 ): T.ImportAttribute.Bound;
 export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttribute, [config]);
 	const _operator = kindIdStorage<NonNullable<T.ImportAttribute['_operator']>>(config.operator);
-	const _object = orDefault(
-		wrapHoisted(
-			config.object,
-			(v: readonly never[]) =>
-				v.length === 0 ? buildObject() : (buildObject as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.Object
-		),
-		() => buildObject()
+	const _elements = wrapHoisted(
+		config.elements,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ImportAttributeElements
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_attribute', { operator: _operator, object: _object });
+	if (handle !== undefined) admitChildren(handle, 'import_attribute', { operator: _operator, elements: _elements });
 	const node = {
 		$type: TSKindId.ImportAttribute as const,
 		_operator,
-		_object,
+		_elements,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		operator: objectImportAttribute$operator,
-		object: objectImportAttribute$object,
+		elements: objectImportAttribute$elements,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1038,7 +1037,7 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 	};
 	node.$with = {
 		operator: objectImportAttribute$with$operator,
-		object: objectImportAttribute$with$object,
+		elements: objectImportAttribute$with$elements,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1053,28 +1052,35 @@ function buildImportAttribute$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (value: Admit<NonNullable<T.ImportAttribute.Config>['operator']>) =>
 				rebuilt(node, handle, () => buildImportAttribute({ ...config, operator: value }))
 			);
-		case 'object':
+		case 'elements':
 			return hoistedWith(
 				node,
-				'object',
-				'_object',
-				'properties',
-				false,
+				'elements',
+				'_elements',
+				'items',
+				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ImportAttribute.Config>['object']>) =>
-						rebuilt(node, handle, () => buildImportAttribute({ ...config, object: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ImportAttributeElements as const, optional: true, make: buildImportAttributeElements },
+								(value?: Admit<NonNullable<T.ImportAttribute.Config>['elements']>) =>
+									buildImportAttribute({ ...config, elements: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						v.length === 0
-							? buildObject()
-							: (buildObject as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							? undefined
+							: (buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Object
+				TSKindId.ImportAttributeElements
 			);
 	}
 	throw new Error(`import_attribute has no $with.${setter}`);
@@ -1082,15 +1088,15 @@ function buildImportAttribute$with(node: Held, setter: string, args: readonly un
 export function objectImportAttribute$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._operator;
 }
-const objectImportAttribute$object$hops: readonly HoistHop[] = [objectHop('properties', '_properties', true)];
-export function objectImportAttribute$object(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_object'), objectImportAttribute$object$hops, true);
+const objectImportAttribute$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
+export function objectImportAttribute$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_elements'), objectImportAttribute$elements$hops, true);
 }
 export function objectImportAttribute$with$operator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'operator', args);
 }
-export function objectImportAttribute$with$object(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'object', args);
+export function objectImportAttribute$with$elements(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'elements', args);
 }
 
 export function buildExpressionStatement<V extends Admit<T.Expression | T.SequenceExpression>>(
@@ -15677,6 +15683,124 @@ export function objectGetAccessorSignature$with$type(this: WithMembers, ...args:
 	return callSetter(this, 'type', args);
 }
 
+export function buildImportAttributeElements<A extends NonEmptyArray<Admit<T.Pair>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildImportAttributeElements>;
+export function buildImportAttributeElements<A extends NonEmptyArray<Admit<T.Pair>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildImportAttributeElements>;
+export function buildImportAttributeElements(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pair>)[]
+) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pair>>;
+	return _buildImportAttributeElements(elements, options);
+}
+function _buildImportAttributeElements(
+	elements: NonEmptyArray<Admit<T.Pair>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.ImportAttributeElements.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportAttributeElements, elements);
+	const _item = elements;
+	const _delimiter = options.delimiter;
+	const listedLength = storedElements(_item).length;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'import_attribute_elements', { items: _item });
+	const node = {
+		$type: TSKindId.ImportAttributeElements as const,
+		_item,
+		_delimiter,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		items: objectImportAttributeElements$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: _delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: elements,
+		[OPTIONS]: options,
+		[WITH]: buildImportAttributeElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: objectImportAttributeElements$with$items,
+		delimiter: objectImportAttributeElements$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdBuiltItems(node, '_item');
+	return node as unknown as T.ImportAttributeElements.Bound;
+}
+
+function buildImportAttributeElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pair>>;
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pair>>) =>
+				rebuilt(node, handle, () => buildImportAttributeElements(options, ...vs))
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+				rebuilt(node, handle, () => buildImportAttributeElements({ ...options, delimiter: v }, ...elements))
+			);
+	}
+	throw new Error(`import_attribute_elements has no $with.${setter}`);
+}
+export function objectImportAttributeElements$items(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_item');
+}
+export function objectImportAttributeElements$with$items(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'items', args);
+}
+export function objectImportAttributeElements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'delimiter', args);
+}
+
 export function buildMappedTypeTypeParameter<
 	NameSlot extends T.MappedTypeTypeParameter.Config['name'],
 	BoundsSlot extends T.MappedTypeTypeParameter.Config['bounds']
@@ -25085,6 +25209,7 @@ export type FluentKindMap = {
 	catch_clause_group: T.CatchClauseGroup.Bound;
 	index_signature_arm: T.IndexSignatureArm.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
+	import_attribute_elements: T.ImportAttributeElements.Bound;
 	mapped_type_type_parameter: T.MappedTypeTypeParameter.Bound;
 	mapped_type_readonly_token: T.MappedTypeReadonlyToken.Bound;
 	mapped_type_question_token: T.MappedTypeQuestionToken.Bound;
@@ -25359,6 +25484,7 @@ export const _factoryMap = {
 	catch_clause_group: buildCatchClauseGroup,
 	index_signature_arm: buildIndexSignatureArm,
 	_get_accessor_signature: buildGetAccessorSignature,
+	import_attribute_elements: buildImportAttributeElements,
 	mapped_type_type_parameter: buildMappedTypeTypeParameter,
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,
