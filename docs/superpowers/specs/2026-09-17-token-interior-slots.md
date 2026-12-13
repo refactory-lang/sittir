@@ -397,9 +397,11 @@ start's `quote` member. A string has one content fact on the portable surface, w
 - Only a token whose text can fail its interior reads opaque (2026-12-13): an external scanner's token whose
   interior the grammar layer authors (`renderAs`), as python's `string_start` and rust's `raw_string_literal_start`
   are. A token the grammar writes as its own rule has that rule as its interior, so any text the parser lexes as it
-  fits, and the slots of its holders carry no opaque arm. Codegen stamps each lexed token with where its interior
-  comes from, and only an authored interior adds the arm. The read never returns a raw node where its slot's type
-  has no raw arm.
+  fits, and the slots of its holders carry no opaque arm. That holds when the grammar's externals list also holds
+  the token, as typescript's `escape_sequence` is listed only so its scanner can see where the token is valid.
+  Codegen stamps each lexed token with where its interior comes from, and only an authored interior adds the arm.
+  The read never returns a raw node where its slot's type has no raw arm: if a scanner ever emits a token with
+  text its rule refuses, the read raises a defect error naming the grammar, the token and the text.
 - A t-string is `literal.string.interpolated.deferred`, with crossings `.raw`, `.multiline` and `.raw.multiline`.
   Its value is a `Template`, not a `str`; CPython's AST has `TemplateStr` beside `JoinedStr`.
 - A u-string is `literal.string.unicode`, the `unicode-strings` feature, with no crossings.
