@@ -18501,6 +18501,7 @@ fn prepare_source_file<N: SourceFilePrepare + ?Sized>(node: &mut N, overlay: &mu
     ::sittir_core::prepare::fill_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks);
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(176), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_statements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.statements, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_runs(&mut parts.statements, overlay, options::SEATS_SOURCE_FILE_STATEMENTS, options::RUNS_SOURCE_FILE_STATEMENTS, options::RUN_ANY_SOURCE_FILE_STATEMENTS, ctx);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.statements, overlay, options::SEATS_SOURCE_FILE_STATEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.shebang, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.statements, overlay, ctx)?;

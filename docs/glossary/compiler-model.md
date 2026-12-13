@@ -8184,3 +8184,7 @@ The storage kind name of a node reference whose storage kind differs from its pa
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registered`
 
 Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.
+
+### `packages/codegen/src/compiler/model/site-preferences.ts::RunSite`
+
+What marks a site preference as a run's: the seated item kind whose run it spaces, absent for the wildcard. A run site exists only where the `options` block declares its address. Its arms are the item kind's seat arms and `blank`, which sets nothing and leaves the gap to the seat.

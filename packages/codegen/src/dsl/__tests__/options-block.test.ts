@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readOptionsBlock } from '../wire/options-block.ts';
+import { readOptionsBlock, runDeclarationsOf } from '../wire/options-block.ts';
 import { preference } from '../primitives/preference.ts';
 
 const KINDS = new Set(['block', 'keyword_argument', 'object_type']);
@@ -63,5 +63,29 @@ describe('readOptionsBlock', () => {
 
 	it('rejects a value that is not a preference', () => {
 		expect(() => readOptionsBlock({ body: { before: 'indent' } }, KINDS)).toThrow(/takes preference\(arm\)/);
+	});
+
+	it('reads a run address as a run of the list slot, by the kind that ends it', () => {
+		const out = readOptionsBlock(
+			{
+				block: {
+					'statements:/(_)/run/after': preference('blankline'),
+					'statements:/(keyword_argument)/run/after': preference('newline'),
+					'statements:/(keyword_argument)/after': preference('space')
+				}
+			},
+			KINDS
+		);
+		expect(runDeclarationsOf(out.declarations)).toEqual([
+			{ path: 'block/statements:/(_)/run/after', kind: 'block', slot: 'statements', item: '_' },
+			{ path: 'block/statements:/(keyword_argument)/run/after', kind: 'block', slot: 'statements', item: 'keyword_argument' }
+		]);
+	});
+
+	it('refuses a run address that names no list slot or no kind', () => {
+		const run = (kind: string, relative: string) => runDeclarationsOf(readOptionsBlock({ [kind]: { [relative]: preference('blankline') } }, KINDS).declarations);
+		expect(() => run('block', 'run/after')).toThrow(/a run is declared as/);
+		expect(() => run('block', 'statements:/(_)/run/before')).toThrow(/a run is declared as/);
+		expect(() => run('_', 'statements:/(_)/run/after')).toThrow(/a run is declared as/);
 	});
 });

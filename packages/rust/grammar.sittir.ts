@@ -290,6 +290,8 @@ export default grammar(enrich(base), wire({
 			'statements:/(function_item)/after': preference('blankline'),
 			'statements:/(struct_item_brace)/after': preference('blankline'),
 			'statements:/(enum_item)/after': preference('blankline'),
+			'statements:/(_)/run/after': preference('blank'),
+			'statements:/(attribute_item)/run/after': preference('blank'),
 			'statements:/(impl_item_body)/after': preference('blankline'),
 			'statements:/(trait_item)/after': preference('blankline'),
 			'statements:/(mod_item_inline)/after': preference('blankline'),

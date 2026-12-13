@@ -953,3 +953,7 @@ Whether the member is read-only.
 ### `packages/codegen/src/dsl/primitives/spellings.ts::SpellingRule::singleLine`
 
 Whether the member is confined to one line.
+
+### `packages/codegen/src/dsl/primitives/preference-path.ts::RUN_SEGMENT`
+
+The segment `run` of a run address, `<kind>/<slot>:/(<item kind>)/run/after`: the gap where a list's run of one kind ends, as against the `after` gap a seat spaces between any two items.

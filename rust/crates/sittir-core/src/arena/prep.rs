@@ -17,7 +17,7 @@ use crate::delimiters::{DelimiterSlot, DelimiterToken, SetFacet, TokenFacts};
 use super::HasRecord;
 use crate::render::{Render, RenderResult, RenderSink};
 use crate::prepare::{
-    coord_seat, coordinate_edges, fill_coordinate_gap, fill_gaps, fill_node_gap, fill_seats, seat_coordinate, seat_node, seat_read_node, seat_site, ArmOf, EdgeItem, EdgeItems, FromKindId, GapItems,
+    coord_seat, coordinate_edges, fill_coordinate_gap, fill_gaps, fill_item_runs, fill_node_gap, fill_seats, seat_coordinate, seat_node, seat_read_node, seat_site, ArmOf, EdgeItem, EdgeItems, FromKindId, GapItems,
     LayoutTarget, Prepare, PresentItems, RenderContext, RenderSlot, SeatItems, SeatSlot, Setting, SlotTarget, SnapshotEdge, UnitSlot,
 };
 use crate::record::HEADER_WORDS;
@@ -670,24 +670,23 @@ impl<T, N: PrepareRecord<T>> GapItems for Fills<'_, '_, T, N> {
 }
 
 impl<T, N: PrepareRecord<T>> SeatItems for Fills<'_, '_, T, N> {
-    fn fill_seat(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>) {
+    fn seat_of(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>) -> Option<SiteId> {
         let item = self.items[at];
         if let Some(kind) = item.unit {
-            if let Some(seat) = seat_site(table, kind) {
-                seat_coordinate(self.prep.prepared.coordinate_edges_mut(item.site), seat, ctx);
-            }
-            return;
+            return seat_site(table, kind);
         }
         match item.row {
-            Some(row) => {
-                let Some(seat) = coord_seat(row.at(None), table, ctx) else { return };
-                seat_coordinate(self.prep.prepared.coordinate_edges_mut(item.site), seat, ctx);
-            }
-            None => {
-                if let Some((site, stored, seat)) = N::seat_record(self.prep, item.at, table, ctx) {
-                    seat_node(self.prep.prepared.site_edges_mut(site, stored), seat, ctx);
-                }
-            }
+            Some(row) => coord_seat(row.at(None), table, ctx),
+            None => N::seat_record(self.prep, item.at, table, ctx).map(|(_, _, seat)| seat),
+        }
+    }
+
+    fn fill_after(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>, seam: SeamArm) {
+        let item = self.items[at];
+        if item.row.is_some() || item.unit.is_some() {
+            seat_coordinate(self.prep.prepared.coordinate_edges_mut(item.site), seam);
+        } else if let Some((site, stored, _)) = N::seat_record(self.prep, item.at, table, ctx) {
+            seat_node(self.prep.prepared.site_edges_mut(site, stored), seam);
         }
     }
 }
@@ -710,6 +709,11 @@ impl<'r, T, N: PrepareRecord<T>, const ADJACENT: bool> SeatSlot<RecordPrep<'r, T
     fn fill_seats(&mut self, prep: &mut RecordPrep<'r, T>, table: &[Option<SiteId>], ctx: &RenderContext<'_>) {
         let items = self.present(prep);
         fill_seats(&mut Fills::<T, N> { prep, items, node: PhantomData }, table, ctx);
+    }
+
+    fn fill_runs(&mut self, prep: &mut RecordPrep<'r, T>, seats: &[Option<SiteId>], runs: &[(SiteId, SiteId)], wildcard: Option<SiteId>, ctx: &RenderContext<'_>) {
+        let items = self.present(prep);
+        fill_item_runs(&mut Fills::<T, N> { prep, items, node: PhantomData }, seats, runs, wildcard, ctx);
     }
 }
 

@@ -99,6 +99,7 @@ import { distinctNamer, pascalCase } from '../compiler/model/casing.ts';
 import {
 	carriesPerNodeValue,
 	seatTableName,
+	runTableNames,
 	seatedTableNames,
 	edgeSitesOf,
 	type EdgeSiteRow,
@@ -3295,6 +3296,7 @@ function seatedListFields(plan: RenderPlan, node: AssembledNode, nodeMap: NodeMa
 interface SeatedSlot {
 	readonly ident: string;
 	readonly table: string;
+	readonly runs?: ReturnType<typeof runTableNames>;
 }
 
 function seatedSlots(plan: RenderPlan, node: AssembledNode, nodeMap: NodeMap): SeatedSlot[] {
@@ -3303,12 +3305,23 @@ function seatedSlots(plan: RenderPlan, node: AssembledNode, nodeMap: NodeMap): S
 	return [...slotModel.named, ...slotModel.unnamed].flatMap((field) =>
 		field.name === undefined || !seated.has(field.name)
 			? []
-			: [{ ident: rustFieldIdent(field.storageName), table: `options::${seatTableName(node.kind, field.name)}` }]
+			: [
+					{
+						ident: rustFieldIdent(field.storageName),
+						table: `options::${seatTableName(node.kind, field.name)}`,
+						...(plan.spacingSites.some((site) => site.run !== undefined && site.source === node.kind && site.slot === field.name)
+							? { runs: runTableNames(node.kind, field.name) }
+							: {})
+					}
+				]
 	);
 }
 
 function seatLoops(seated: readonly SeatedSlot[]): string[] {
-	return seated.map(({ ident, table }) => `    ${PREPARE_MOD}::SeatSlot::fill_seats(&mut parts.${ident}, overlay, ${table}, ctx);`);
+	return seated.flatMap(({ ident, table, runs }) => [
+		...(runs === undefined ? [] : [`    ${PREPARE_MOD}::SeatSlot::fill_runs(&mut parts.${ident}, overlay, ${table}, options::${runs.name}, options::${runs.anyName}, ctx);`]),
+		`    ${PREPARE_MOD}::SeatSlot::fill_seats(&mut parts.${ident}, overlay, ${table}, ctx);`
+	]);
 }
 
 interface DefaultedSlot {
@@ -3327,7 +3340,8 @@ function defaultedSlots(plan: RenderPlan, node: AssembledNode): DefaultedSlot[] 
 					candidate.source === node.kind &&
 					candidate.slot === slot.name &&
 					candidate.spacing === undefined &&
-					candidate.seat === undefined
+					candidate.seat === undefined &&
+					candidate.run === undefined
 			);
 			if (site === undefined) {
 				throw emitShapeFailure({

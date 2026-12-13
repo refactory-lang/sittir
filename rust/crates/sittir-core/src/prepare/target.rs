@@ -9,7 +9,7 @@
 
 use std::borrow::Cow;
 
-use super::{fill_seated_gaps, fill_slot_gaps, EdgeItem, EdgeItems, Prepare, RenderContext, SeatTarget, SnapshotEdge};
+use super::{fill_runs, fill_seated_gaps, fill_slot_gaps, EdgeItem, EdgeItems, Prepare, RenderContext, SeatTarget, SnapshotEdge};
 use crate::layout::{Layout, NodeLayout, SlotLayout};
 use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink};
@@ -135,6 +135,8 @@ pub trait RenderSlot<O> {
 pub trait SeatSlot<O> {
     /// Fill the gap after each present item but the last from `table`.
     fn fill_seats(&mut self, overlay: &mut O, table: &[Option<SiteId>], ctx: &RenderContext<'_>);
+    /// Fill the gap after each present item that ends a run (`prepare::fill_runs`).
+    fn fill_runs(&mut self, overlay: &mut O, seats: &[Option<SiteId>], runs: &[(SiteId, SiteId)], wildcard: Option<SiteId>, ctx: &RenderContext<'_>);
 }
 
 /// An optional slot that holds a unit its option site chooses: unset, it
@@ -177,6 +179,11 @@ macro_rules! slot_target {
             fn fill_seats(&mut self, (): &mut (), table: &[Option<SiteId>], ctx: &RenderContext<'_>) {
                 let $s = self;
                 fill_seated_gaps($items_mut, table, ctx);
+            }
+
+            fn fill_runs(&mut self, (): &mut (), seats: &[Option<SiteId>], runs: &[(SiteId, SiteId)], wildcard: Option<SiteId>, ctx: &RenderContext<'_>) {
+                let $s = self;
+                fill_runs($items_mut, seats, runs, wildcard, ctx);
             }
         }
     };
@@ -228,6 +235,10 @@ impl<O, S: SlotTarget<O> + ?Sized> SlotTarget<O> for &mut S {
 impl<O, S: SeatSlot<O> + ?Sized> SeatSlot<O> for &mut S {
     fn fill_seats(&mut self, overlay: &mut O, table: &[Option<SiteId>], ctx: &RenderContext<'_>) {
         (**self).fill_seats(overlay, table, ctx);
+    }
+
+    fn fill_runs(&mut self, overlay: &mut O, seats: &[Option<SiteId>], runs: &[(SiteId, SiteId)], wildcard: Option<SiteId>, ctx: &RenderContext<'_>) {
+        (**self).fill_runs(overlay, seats, runs, wildcard, ctx);
     }
 }
 

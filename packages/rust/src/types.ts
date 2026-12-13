@@ -12398,9 +12398,37 @@ export namespace SourceFile {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly statements?: {
+				readonly _?: {
+					readonly run?: {
+						readonly after?:
+							| TSKindId.Tight
+							| TSKindId.Space
+							| TSKindId.Tab
+							| TSKindId.Newline
+							| TSKindId.Blankline
+							| TSKindId.DoubleBlankline
+							| TSKindId.Indent
+							| TSKindId.Dedent
+							| null;
+					};
+				};
 				readonly associatedType?: { readonly after?: LayoutKindId };
 				readonly asyncBlock?: { readonly after?: LayoutKindId };
-				readonly attributeItem?: { readonly after?: LayoutKindId };
+				readonly attributeItem?: {
+					readonly after?: LayoutKindId;
+					readonly run?: {
+						readonly after?:
+							| TSKindId.Tight
+							| TSKindId.Space
+							| TSKindId.Tab
+							| TSKindId.Newline
+							| TSKindId.Blankline
+							| TSKindId.DoubleBlankline
+							| TSKindId.Indent
+							| TSKindId.Dedent
+							| null;
+					};
+				};
 				readonly block?: { readonly after?: LayoutKindId };
 				readonly constBlock?: { readonly after?: LayoutKindId };
 				readonly constItem?: { readonly after?: LayoutKindId };

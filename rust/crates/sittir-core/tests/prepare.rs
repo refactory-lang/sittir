@@ -279,7 +279,7 @@ fn a_node_prepares_the_edge_of_the_arm_its_slot_holds() {
     assert_eq!(prepared(None), Some(stamped(5, SeamStrength::Cascade)));
 }
 
-use sittir_core::prepare::{fill_seated_gaps, seat_site, SeatTarget};
+use sittir_core::prepare::{fill_runs, fill_seated_gaps, seat_site, SeatTarget};
 
 struct Seatable {
     kind: u16,
@@ -740,4 +740,60 @@ fn a_slot_layout_leaves_an_edge_already_set_and_a_side_it_stores_nothing_for() {
     fill_slot_gaps(items.iter_mut().map(Option::as_mut), Some(&slot(Some(KindId(1)), None)));
     assert_eq!(edge_arms(items[0].as_ref()).1.map(|(arm, _)| arm), Some(KindId(2)));
     assert_eq!(edge_arms(items[1].as_ref()), (None, None));
+}
+
+/// Kinds 3, 4 and 5 are seated at sites 0, 1 and 2, whose arms are 70, 80
+/// and 85; site 3 is the slot's wildcard run and site 4 kind 5's own.
+static RUN_SEATS: &[Option<SiteId>] = &[None, None, None, Some(SiteId(0)), Some(SiteId(1)), Some(SiteId(2))];
+static RUNS: &[(SiteId, SiteId)] = &[(SiteId(2), SiteId(4))];
+
+fn run_options(wildcard: u16, kind_five: u16) -> ResolvedOptions {
+    ResolvedOptions { spacing: arms(&[70, 80, 85, wildcard, kind_five]), ..ResolvedOptions::default() }
+}
+
+fn filled<const N: usize>(opts: &ResolvedOptions, mut items: [Option<SlotValue<Seatable>>; N]) -> [Option<KindId>; N] {
+    let sources = Sources(HashMap::new());
+    let ctx = ctx(opts, &sources);
+    fill_runs(items.iter_mut().map(Option::as_mut), RUN_SEATS, RUNS, Some(SiteId(3)), &ctx);
+    fill_seated_gaps(items.iter_mut().map(Option::as_mut), RUN_SEATS, &ctx);
+    std::array::from_fn(|at| after_of(items[at].as_ref()))
+}
+
+#[test]
+fn a_run_boundary_takes_the_ending_kinds_run() {
+    let after = filled(&run_options(90, 0), [seatable(3), seatable(3), seatable(4)]);
+    assert_eq!(after[1], Some(KindId(90)));
+    assert_eq!(after[2], None);
+}
+
+#[test]
+fn a_same_kind_gap_keeps_its_seat() {
+    let after = filled(&run_options(90, 0), [seatable(3), seatable(3), seatable(4)]);
+    assert_eq!(after[0], Some(KindId(70)));
+}
+
+#[test]
+fn an_unset_run_leaves_the_seat() {
+    let after = filled(&run_options(KindId::BLANK.get(), KindId::BLANK.get()), [seatable(3), seatable(4), seatable(4)]);
+    assert_eq!(after[0], Some(KindId(70)));
+}
+
+#[test]
+fn a_kind_run_beats_the_wildcard_run_and_an_unset_one_falls_to_it() {
+    let set = filled(&run_options(90, 91), [seatable(5), seatable(4), seatable(4)]);
+    assert_eq!(set[0], Some(KindId(91)));
+    let unset = filled(&run_options(90, KindId::BLANK.get()), [seatable(5), seatable(4), seatable(4)]);
+    assert_eq!(unset[0], Some(KindId(90)));
+}
+
+#[test]
+fn an_edge_the_node_carries_keeps_its_value_against_a_run() {
+    let carried = Some(SlotValue::Node(Seatable { kind: 3, edges: Edges { before: None, after: Some(wire(1)) } }));
+    assert_eq!(filled(&run_options(90, 0), [carried, seatable(4)])[0], Some(KindId(1)));
+}
+
+#[test]
+fn a_run_is_never_written_after_the_last_present_item() {
+    let after = filled(&run_options(90, 0), [seatable(3), None, seatable(4), None]);
+    assert_eq!(after, [Some(KindId(90)), None, None, None]);
 }

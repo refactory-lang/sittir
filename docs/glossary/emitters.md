@@ -14304,3 +14304,15 @@ The emitter of `node-model.json5`: it writes the record `buildNodeModel` builds,
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::leaf`
 
 Set for a leaf kind's wrap. A leaf takes none of the parsed-only members, `$query` and `$snapshot`, even when `parsed` is set. A parsed node with `$text` that is no leaf, the error kind's, keeps them.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::RunTable`
+
+A list slot's run sites as `options.rs` writes them: a kind's own run by the seat site its items read, and the wildcard's run, if declared.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::runTableNames`
+
+The names of a list slot's two run statics, which `options.rs` declares and prepare's `fill_runs` call reads.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::runTablesOf`
+
+One `RunTable` per list slot with a run site. A kind's run is keyed by the kind's seat site rather than its kind id, because that site is what the seat descent answers with, through a wrapper as directly.
