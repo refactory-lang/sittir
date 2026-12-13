@@ -394,6 +394,12 @@ start's `quote` member. A string has one content fact on the portable surface, w
   type is the faceted one only. An opaque token renders its source bytes unchanged, also when its holder is edited.
   The claims still test its text, so the first claim that matches it holds: `bf` reads as
   `literal.string.interpolated`, `rr` as `literal.string.raw`, `ub` as `literal.string.bytes`.
+- Only a token whose text can fail its interior reads opaque (2026-12-13): an external scanner's token whose
+  interior the grammar layer authors (`renderAs`), as python's `string_start` and rust's `raw_string_literal_start`
+  are. A token the grammar writes as its own rule has that rule as its interior, so any text the parser lexes as it
+  fits, and the slots of its holders carry no opaque arm. Codegen stamps each lexed token with where its interior
+  comes from, and only an authored interior adds the arm. The read never returns a raw node where its slot's type
+  has no raw arm.
 - A t-string is `literal.string.interpolated.deferred`, with crossings `.raw`, `.multiline` and `.raw.multiline`.
   Its value is a `Template`, not a `str`; CPython's AST has `TemplateStr` beside `JoinedStr`.
 - A u-string is `literal.string.unicode`, the `unicode-strings` feature, with no crossings.
