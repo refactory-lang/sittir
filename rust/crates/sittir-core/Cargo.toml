@@ -17,6 +17,11 @@ read-debug-checks = []
 # default so `cargo test -p sittir-core` builds without Node.js symbols.
 napi-bindings = ["dep:napi", "dep:napi-derive"]
 
+# The counts a test reads of the work a call does (`side::run_entries_decoded`,
+# `side::side_facts_read`). Only test crates enable it, so a shipped addon
+# keeps no counter.
+read-counts = []
+
 # The record codec and its entry points, beside the object codec: additive,
 # never switching or removing the object wire.
 arena = ["dep:hashbrown"]

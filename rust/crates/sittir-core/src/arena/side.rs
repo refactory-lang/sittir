@@ -655,6 +655,7 @@ impl RunEntry {
 
     /// The entry at the start of `words` and the words it takes.
     fn take(words: &[u32]) -> Result<(RunEntry, usize), ArenaError> {
+        #[cfg(any(test, feature = "read-counts"))]
         RUN_ENTRIES_DECODED.with(|decoded| decoded.set(decoded.get() + 1));
         let &first = words.first().ok_or(malformed("run entry", 0))?;
         if first & packed::RECORD != 0 {
@@ -1354,6 +1355,7 @@ impl SideFacts {
     /// `ArenaError::Malformed` for a mask or a field it reads that does not
     /// read, and what reading its words refuses.
     pub(super) fn read(arena: &dyn ArenaRead, at: Address) -> Result<SideFacts, ArenaError> {
+        #[cfg(any(test, feature = "read-counts"))]
         SIDE_FACTS_READ.with(|read| read.set(read.get() + 1));
         match Self::fields_at(arena, at)? {
             Some((mut fields, at, flags)) => Self::read_fields(&mut fields, at, flags),
@@ -1916,6 +1918,7 @@ pub fn read_spans(arena: &dyn ArenaRead, read: Address) -> Result<Vec<std::ops::
     SideRecord::spans_at(arena, SideRecord::spans_and_starts_of(arena, read)?)
 }
 
+#[cfg(any(test, feature = "read-counts"))]
 thread_local! {
     static RUN_ENTRIES_DECODED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
     static SIDE_FACTS_READ: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
@@ -1923,6 +1926,7 @@ thread_local! {
 
 /// The side records whose facts this thread has read: a diagnostic, so a
 /// test counts the reads a call makes, never times them.
+#[cfg(any(test, feature = "read-counts"))]
 #[must_use]
 pub fn side_facts_read() -> u64 {
     SIDE_FACTS_READ.with(std::cell::Cell::get)
@@ -1930,6 +1934,7 @@ pub fn side_facts_read() -> u64 {
 
 /// The run entries this thread has decoded: a diagnostic, so a test counts
 /// the entries a call decodes, never times them.
+#[cfg(any(test, feature = "read-counts"))]
 #[must_use]
 pub fn run_entries_decoded() -> u64 {
     RUN_ENTRIES_DECODED.with(std::cell::Cell::get)
