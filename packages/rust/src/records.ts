@@ -160,6 +160,16 @@ export const records = {
 		left: { word: 3, width: 1, forms: 3, built: 3 },
 		bounds: { word: 4, width: 1, forms: 1, built: 4 }
 	},
+	ImplItemNode: {
+		words: 8,
+		builtWords: 8,
+		unsafe_: { word: 2, bit: 0 },
+		type_parameters: { word: 3, width: 1, forms: 1, built: 3 },
+		trait_: { word: 4, width: 1, forms: 1, built: 4 },
+		type_: { word: 5, width: 1, forms: 3, built: 5 },
+		where_clause: { word: 6, width: 1, forms: 1, built: 6 },
+		body: { word: 7, width: 1, forms: 1, built: 7 }
+	},
 	TraitItemNode: {
 		words: 9,
 		builtWords: 9,
@@ -712,25 +722,6 @@ export const records = {
 	ReferenceExpressionBareNode: { words: 3, builtWords: 3, argument: { word: 2, width: 1, forms: 3, built: 2 } },
 	ImplItemPositiveClauseNode: { words: 3, builtWords: 3, trait_: { word: 2, width: 1, forms: 1, built: 2 } },
 	ImplItemNegativeClauseNode: { words: 3, builtWords: 3, trait_: { word: 2, width: 1, forms: 1, built: 2 } },
-	ImplItemBodyNode: {
-		words: 8,
-		builtWords: 8,
-		unsafe_: { word: 2, bit: 0 },
-		type_parameters: { word: 3, width: 1, forms: 1, built: 3 },
-		trait_: { word: 4, width: 1, forms: 1, built: 4 },
-		type_: { word: 5, width: 1, forms: 3, built: 5 },
-		where_clause: { word: 6, width: 1, forms: 1, built: 6 },
-		body: { word: 7, width: 1, forms: 1, built: 7 }
-	},
-	ImplItemSemiNode: {
-		words: 7,
-		builtWords: 7,
-		unsafe_: { word: 2, bit: 0 },
-		type_parameters: { word: 3, width: 1, forms: 1, built: 3 },
-		trait_: { word: 4, width: 1, forms: 1, built: 4 },
-		type_: { word: 5, width: 1, forms: 3, built: 5 },
-		where_clause: { word: 6, width: 1, forms: 1, built: 6 }
-	},
 	VisibilityModifierPubScopeInPathNode: { words: 3, builtWords: 3, path: { word: 2, width: 1, forms: 3, built: 2 } },
 	VisibilityModifierPubScopeNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	VisibilityModifierPubNode: {

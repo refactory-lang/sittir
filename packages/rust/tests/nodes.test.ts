@@ -680,6 +680,42 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('impl_item', () => {
+		it('factory produces correct type', () => {
+			const node = ir.implItem({ type: TSKindId.UnitType as never, body: [TSKindId.EmptyStatement as never] });
+			expect(node.$type).toBe(TSKindId.ImplItem);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.implItem({ type: TSKindId.UnitType as never, body: [TSKindId.EmptyStatement as never] });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('impl_item sub-factories', () => {
+		it('positiveClause builds the parent', () => {
+			const node = ir.implItem.positiveClause({
+				type: TSKindId.UnitType as never,
+				body: [TSKindId.EmptyStatement as never],
+				trait: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.ImplItem);
+			expect((node as any).trait()?.$type).toBe(TSKindId.ImplItemPositiveClause);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('negativeClause builds the parent', () => {
+			const node = ir.implItem.negativeClause({
+				type: TSKindId.UnitType as never,
+				body: [TSKindId.EmptyStatement as never],
+				trait: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.ImplItem);
+			expect((node as any).trait()?.$type).toBe(TSKindId.ImplItemNegativeClause);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('trait_item', () => {
 		it('factory produces correct type', () => {
 			const node = ir.traitItem({
@@ -3135,76 +3171,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');
-		});
-	});
-
-	describe('impl_item_body', () => {
-		it('factory produces correct type', () => {
-			const node = ir.implItemBody({ type: TSKindId.UnitType as never, body: [TSKindId.EmptyStatement as never] });
-			expect(node.$type).toBe(TSKindId.ImplItemBody);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.implItemBody({ type: TSKindId.UnitType as never, body: [TSKindId.EmptyStatement as never] });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('impl_item_body sub-factories', () => {
-		it('positiveClause builds the parent', () => {
-			const node = ir.implItemBody.positiveClause({
-				type: TSKindId.UnitType as never,
-				body: [TSKindId.EmptyStatement as never],
-				trait: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImplItemBody);
-			expect((node as any).trait()?.$type).toBe(TSKindId.ImplItemPositiveClause);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('negativeClause builds the parent', () => {
-			const node = ir.implItemBody.negativeClause({
-				type: TSKindId.UnitType as never,
-				body: [TSKindId.EmptyStatement as never],
-				trait: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImplItemBody);
-			expect((node as any).trait()?.$type).toBe(TSKindId.ImplItemNegativeClause);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('impl_item_semi', () => {
-		it('factory produces correct type', () => {
-			const node = ir.implItemSemi({ type: TSKindId.UnitType as never });
-			expect(node.$type).toBe(TSKindId.ImplItemSemi);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.implItemSemi({ type: TSKindId.UnitType as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('impl_item_semi sub-factories', () => {
-		it('positiveClause builds the parent', () => {
-			const node = ir.implItemSemi.positiveClause({
-				type: TSKindId.UnitType as never,
-				trait: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImplItemSemi);
-			expect((node as any).trait()?.$type).toBe(TSKindId.ImplItemPositiveClause);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('negativeClause builds the parent', () => {
-			const node = ir.implItemSemi.negativeClause({
-				type: TSKindId.UnitType as never,
-				trait: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImplItemSemi);
-			expect((node as any).trait()?.$type).toBe(TSKindId.ImplItemNegativeClause);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 

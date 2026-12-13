@@ -68,7 +68,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y23', 'fn f() {\n    let (a,) = t;\n}\n', 'pattern.tuple', { elements: ['a'] }, []],
 	['Y23', 'fn f() {\n    let (..) = t;\n}\n', 'pattern.tuple', { elements: ['..'] }, []],
 	['Y23', 'fn f() {\n    let () = t;\n}\n', 'pattern.tuple', { elements: [] }, []],
-	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.reference.value', { pattern: { $path: 'pattern.parenthesized', pattern: { $path: 'pattern.or' } } }, []]
+	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.reference.value', { pattern: { $path: 'pattern.parenthesized', pattern: { $path: 'pattern.or' } } }, []],
+	['Y19', 'impl Send for X {}\n', 'declaration.extension', { implements: 'Send', type: 'X', members: [] }, ['trait']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -93,7 +94,11 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y18', 'type A = (B, C) + D;\n'],
 	['Y18', 'type A = Box<dyn (&B) + C>;\n'],
 	['Y18', "type A = Box<dyn ('a) + C>;\n"],
-	['Y18', 'type A = Box<dyn (B + C)>;\n']
+	['Y18', 'type A = Box<dyn (B + C)>;\n'],
+	['Y19', 'impl X;\n'],
+	['Y19', 'impl Send for X;\n'],
+	['Y19', 'unsafe impl<T> !Send for X;\n'],
+	['Y19', 'impl<T> X where T: Copy;\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [

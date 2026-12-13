@@ -69,7 +69,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'<'",
+          "'impl'",
           "'?'",
           "'impl'",
           "_trait_object_bound"
@@ -181,7 +181,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'<'",
+          "'impl'",
           "'?'",
           "'dyn'",
           "_trait_object_bound"
@@ -421,7 +421,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'<'",
+          "'impl'",
           "'('",
           "identifier"
         ],
@@ -588,7 +588,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'<'",
+          "'impl'",
           "'('",
           "function_type_trait_form"
         ],
@@ -1020,7 +1020,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "argument: arm 430 builds through its holder"
+    "message": "argument: arm 428 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1692,7 +1692,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 490 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 488 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1700,7 +1700,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 490 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 488 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1708,7 +1708,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 490 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 488 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1716,7 +1716,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 490 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 488 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1724,7 +1724,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 490 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 488 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1732,7 +1732,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 490 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 488 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1740,7 +1740,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 492 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 490 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1748,7 +1748,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 492 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 490 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1756,7 +1756,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 492 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 490 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1764,7 +1764,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 492 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 490 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1772,7 +1772,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 492 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 490 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1780,7 +1780,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 492 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 490 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -2212,7 +2212,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.type_argument: arm 432 builds through its holder"
+    "message": "element.type_argument: arm 430 builds through its holder"
   },
   {
     "scope": "grammar",

@@ -35,6 +35,7 @@ export const buildFunctionItem = dispatched(() => backend().buildFunctionItem);
 export const buildFunctionSignatureItem = dispatched(() => backend().buildFunctionSignatureItem);
 export const buildWhereClause = dispatched(() => backend().buildWhereClause);
 export const buildWherePredicate = dispatched(() => backend().buildWherePredicate);
+export const buildImplItem = dispatched(() => backend().buildImplItem);
 export const buildTraitItem = dispatched(() => backend().buildTraitItem);
 export const buildAssociatedType = dispatched(() => backend().buildAssociatedType);
 export const buildTraitBounds = dispatched(() => backend().buildTraitBounds);
@@ -189,8 +190,6 @@ export const buildReferenceExpressionMut = dispatched(() => backend().buildRefer
 export const buildReferenceExpressionBare = dispatched(() => backend().buildReferenceExpressionBare);
 export const buildImplItemPositiveClause = dispatched(() => backend().buildImplItemPositiveClause);
 export const buildImplItemNegativeClause = dispatched(() => backend().buildImplItemNegativeClause);
-export const buildImplItemBody = dispatched(() => backend().buildImplItemBody);
-export const buildImplItemSemi = dispatched(() => backend().buildImplItemSemi);
 export const buildVisibilityModifierPubScopeInPath = dispatched(() => backend().buildVisibilityModifierPubScopeInPath);
 export const buildVisibilityModifierPubScope = dispatched(() => backend().buildVisibilityModifierPubScope);
 export const buildVisibilityModifierPub = dispatched(() => backend().buildVisibilityModifierPub);
@@ -315,6 +314,7 @@ export const _factoryMap = {
 	function_signature_item: buildFunctionSignatureItem,
 	where_clause: buildWhereClause,
 	where_predicate: buildWherePredicate,
+	impl_item: buildImplItem,
 	trait_item: buildTraitItem,
 	associated_type: buildAssociatedType,
 	trait_bounds: buildTraitBounds,
@@ -467,8 +467,6 @@ export const _factoryMap = {
 	reference_expression_bare: buildReferenceExpressionBare,
 	impl_item_positive_clause: buildImplItemPositiveClause,
 	impl_item_negative_clause: buildImplItemNegativeClause,
-	impl_item_body: buildImplItemBody,
-	impl_item_semi: buildImplItemSemi,
 	visibility_modifier_pub_scope_in_path: buildVisibilityModifierPubScopeInPath,
 	visibility_modifier_pub_scope: buildVisibilityModifierPubScope,
 	visibility_modifier_pub: buildVisibilityModifierPub,

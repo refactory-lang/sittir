@@ -39476,7 +39476,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.constant.public.internal': TSKindId.ConstItem;
 			readonly 'declaration.constant.public.parent': TSKindId.ConstItem;
 			readonly 'declaration.constant.public.restricted': TSKindId.ConstItem;
-			readonly 'declaration.extension': TSKindId.ImplItemBody | TSKindId.ImplItemSemi;
+			readonly 'declaration.extension': TSKindId.ImplItem;
 			readonly 'declaration.function': TSKindId.FunctionItem;
 			readonly 'declaration.function.private': TSKindId.FunctionItem;
 			readonly 'declaration.function.public': TSKindId.FunctionItem;

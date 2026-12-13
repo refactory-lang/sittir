@@ -99,7 +99,7 @@ describe('emitPortableTyped', () => {
 	});
 
 	it("reads rust's implements through the positive clause only: a negative clause says the type does not implement the trait", () => {
-		const body = /function ImplItemBodyAsDeclarationExtension\d*\$implements\([^)]*\) \{([\s\S]*?)\n\}/.exec(typed.source)?.[1];
+		const body = /function ImplItemAsDeclarationExtension\d*\$implements\([^)]*\) \{([\s\S]*?)\n\}/.exec(typed.source)?.[1];
 		expect(body).toContain('TSKindId.ImplItemPositiveClause');
 		expect(body).not.toContain('TSKindId.ImplItemNegativeClause');
 	});

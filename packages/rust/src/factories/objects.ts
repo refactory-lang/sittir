@@ -4334,6 +4334,239 @@ export function objectWherePredicate$with$bounds(this: WithMembers, ...args: unk
 	return callSetter(this, 'bounds', args);
 }
 
+export function buildImplItem<
+	TypeParametersSlot extends T.ImplItem.Config['typeParameters'],
+	TraitSlot extends T.ImplItem.Config['trait'],
+	TypeSlot extends T.ImplItem.Config['type'],
+	WhereClauseSlot extends T.ImplItem.Config['whereClause'],
+	BodySlot extends T.ImplItem.Config['body']
+>(
+	config: RefusingConfig<
+		T.ImplItem.Config,
+		{
+			typeParameters: TypeParametersSlot;
+			trait: TraitSlot;
+			type: TypeSlot;
+			whereClause: WhereClauseSlot;
+			body: BodySlot;
+		}
+	>
+): T.ImplItem.Bound;
+export function buildImplItem(config: T.ImplItem.Config): T.ImplItem.Bound {
+	currentHandle()?.admit?.(TSKindId.ImplItem, [config]);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _trait = config.trait;
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ImplItem['_type']>>(config.type),
+		'ImplItem.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const _where_clause = config.whereClause;
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildExtensionDeclarationBody()
+					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
+			TSKindId.ExtensionDeclarationBody
+		),
+		() => buildExtensionDeclarationBody()
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'impl_item', {
+			unsafe: _unsafe,
+			typeParameters: _type_parameters,
+			trait: _trait,
+			type: _type,
+			whereClause: _where_clause,
+			body: _body
+		});
+	const node = {
+		$type: TSKindId.ImplItem as const,
+		_unsafe,
+		_type_parameters,
+		_trait,
+		_type,
+		_where_clause,
+		_body,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		unsafe: objectImplItem$unsafe,
+		typeParameters: objectImplItem$typeParameters,
+		trait: objectImplItem$trait,
+		type: objectImplItem$type,
+		whereClause: objectImplItem$whereClause,
+		body: objectImplItem$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildImplItem$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		unsafe: objectImplItem$with$unsafe,
+		typeParameters: objectImplItem$with$typeParameters,
+		trait: objectImplItem$with$trait,
+		type: objectImplItem$with$type,
+		whereClause: objectImplItem$with$whereClause,
+		body: objectImplItem$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImplItem.Bound;
+}
+
+function buildImplItem$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImplItem.Config;
+	switch (setter) {
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImplItem.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildImplItem({ ...config, unsafe: value }))
+			);
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(value?: Admit<NonNullable<T.ImplItem.Config>['typeParameters']>) =>
+									buildImplItem({ ...config, typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeParameters(
+									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
+			);
+		case 'trait':
+			return applySetter(args, (value?: Admit<T.ImplItemPositiveClause | T.ImplItemNegativeClause>) =>
+				rebuilt(node, handle, () => buildImplItem({ ...config, trait: value }))
+			);
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.ImplItem.Config>['type']>) =>
+				rebuilt(node, handle, () => buildImplItem({ ...config, type: value }))
+			);
+		case 'whereClause':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.WhereClause as const, optional: true, make: buildWhereClause },
+						(value?: Admit<T.WhereClause>) => buildImplItem({ ...config, whereClause: value })
+					)
+				)
+			);
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'declarations',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ImplItem.Config>['body']>) =>
+						rebuilt(node, handle, () => buildImplItem({ ...config, body: value }))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? buildExtensionDeclarationBody()
+							: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExtensionDeclarationBody
+			);
+	}
+	throw new Error(`impl_item has no $with.${setter}`);
+}
+export function objectImplItem$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._unsafe;
+}
+const objectImplItem$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
+export function objectImplItem$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type_parameters'), objectImplItem$typeParameters$hops, true);
+}
+export function objectImplItem$trait(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_trait');
+}
+export function objectImplItem$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
+}
+export function objectImplItem$whereClause(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_where_clause');
+}
+const objectImplItem$body$hops: readonly HoistHop[] = [objectHop('declarations', '_declarations', true)];
+export function objectImplItem$body(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_body'), objectImplItem$body$hops, true);
+}
+export function objectImplItem$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unsafe', args);
+}
+export function objectImplItem$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
+}
+export function objectImplItem$with$trait(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'trait', args);
+}
+export function objectImplItem$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+export function objectImplItem$with$whereClause(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'whereClause', args);
+}
+export function objectImplItem$with$body(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'body', args);
+}
+
 export function buildTraitItem<
 	VisibilityModifierSlot extends T.TraitItem.Config['visibilityModifier'],
 	NameSlot extends T.TraitItem.Config['name'],
@@ -10889,7 +11122,7 @@ export function buildClosureParameters(
 		[
 			[
 				329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316, 321,
-				314, 322, 323, 318, 319, 485, 488, 437, 438, 422, 423, 421, 439, 440
+				314, 322, 323, 318, 319, 483, 486, 435, 436, 420, 421, 419, 437, 438
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -17691,420 +17924,6 @@ export function objectImplItemNegativeClause$trait(this: Held & Readonly<Record<
 }
 export function objectImplItemNegativeClause$with$trait(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'trait', args);
-}
-
-export function buildImplItemBody<
-	TypeParametersSlot extends T.ImplItemBody.Config['typeParameters'],
-	TraitSlot extends T.ImplItemBody.Config['trait'],
-	TypeSlot extends T.ImplItemBody.Config['type'],
-	WhereClauseSlot extends T.ImplItemBody.Config['whereClause'],
-	BodySlot extends T.ImplItemBody.Config['body']
->(
-	config: RefusingConfig<
-		T.ImplItemBody.Config,
-		{
-			typeParameters: TypeParametersSlot;
-			trait: TraitSlot;
-			type: TypeSlot;
-			whereClause: WhereClauseSlot;
-			body: BodySlot;
-		}
-	>
-): T.ImplItemBody.Bound;
-export function buildImplItemBody(config: T.ImplItemBody.Config): T.ImplItemBody.Bound {
-	currentHandle()?.admit?.(TSKindId.ImplItemBody, [config]);
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait = config.trait;
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type),
-		'ImplItemBody.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _where_clause = config.whereClause;
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildExtensionDeclarationBody()
-					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ExtensionDeclarationBody
-		),
-		() => buildExtensionDeclarationBody()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'impl_item_body', {
-			unsafe: _unsafe,
-			typeParameters: _type_parameters,
-			trait: _trait,
-			type: _type,
-			whereClause: _where_clause,
-			body: _body
-		});
-	const node = {
-		$type: TSKindId.ImplItemBody as const,
-		_unsafe,
-		_type_parameters,
-		_trait,
-		_type,
-		_where_clause,
-		_body,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		unsafe: objectImplItemBody$unsafe,
-		typeParameters: objectImplItemBody$typeParameters,
-		trait: objectImplItemBody$trait,
-		type: objectImplItemBody$type,
-		whereClause: objectImplItemBody$whereClause,
-		body: objectImplItemBody$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildImplItemBody$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		unsafe: objectImplItemBody$with$unsafe,
-		typeParameters: objectImplItemBody$with$typeParameters,
-		trait: objectImplItemBody$with$trait,
-		type: objectImplItemBody$with$type,
-		whereClause: objectImplItemBody$with$whereClause,
-		body: objectImplItemBody$with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImplItemBody.Bound;
-}
-
-function buildImplItemBody$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ImplItemBody.Config;
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImplItemBody.Config>['unsafe']>) =>
-				rebuilt(node, handle, () => buildImplItemBody({ ...config, unsafe: value }))
-			);
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(value?: Admit<NonNullable<T.ImplItemBody.Config>['typeParameters']>) =>
-									buildImplItemBody({ ...config, typeParameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'trait':
-			return applySetter(args, (value?: Admit<T.ImplItemPositiveClause | T.ImplItemNegativeClause>) =>
-				rebuilt(node, handle, () => buildImplItemBody({ ...config, trait: value }))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.ImplItemBody.Config>['type']>) =>
-				rebuilt(node, handle, () => buildImplItemBody({ ...config, type: value }))
-			);
-		case 'whereClause':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.WhereClause as const, optional: true, make: buildWhereClause },
-						(value?: Admit<T.WhereClause>) => buildImplItemBody({ ...config, whereClause: value })
-					)
-				)
-			);
-		case 'body':
-			return hoistedWith(
-				node,
-				'body',
-				'_body',
-				'declarations',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ImplItemBody.Config>['body']>) =>
-						rebuilt(node, handle, () => buildImplItemBody({ ...config, body: value }))
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildExtensionDeclarationBody()
-							: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExtensionDeclarationBody
-			);
-	}
-	throw new Error(`impl_item_body has no $with.${setter}`);
-}
-export function objectImplItemBody$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._unsafe;
-}
-const objectImplItemBody$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
-export function objectImplItemBody$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectImplItemBody$typeParameters$hops, true);
-}
-export function objectImplItemBody$trait(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_trait');
-}
-export function objectImplItemBody$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectImplItemBody$whereClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_where_clause');
-}
-const objectImplItemBody$body$hops: readonly HoistHop[] = [objectHop('declarations', '_declarations', true)];
-export function objectImplItemBody$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_body'), objectImplItemBody$body$hops, true);
-}
-export function objectImplItemBody$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'unsafe', args);
-}
-export function objectImplItemBody$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeParameters', args);
-}
-export function objectImplItemBody$with$trait(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'trait', args);
-}
-export function objectImplItemBody$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function objectImplItemBody$with$whereClause(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'whereClause', args);
-}
-export function objectImplItemBody$with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-
-export function buildImplItemSemi<
-	TypeParametersSlot extends T.ImplItemSemi.Config['typeParameters'],
-	TraitSlot extends T.ImplItemSemi.Config['trait'],
-	TypeSlot extends T.ImplItemSemi.Config['type'],
-	WhereClauseSlot extends T.ImplItemSemi.Config['whereClause']
->(
-	config: RefusingConfig<
-		T.ImplItemSemi.Config,
-		{ typeParameters: TypeParametersSlot; trait: TraitSlot; type: TypeSlot; whereClause: WhereClauseSlot }
-	>
-): T.ImplItemSemi.Bound;
-export function buildImplItemSemi(config: T.ImplItemSemi.Config): T.ImplItemSemi.Bound {
-	currentHandle()?.admit?.(TSKindId.ImplItemSemi, [config]);
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait = config.trait;
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type),
-		'ImplItemSemi.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _where_clause = config.whereClause;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'impl_item_semi', {
-			unsafe: _unsafe,
-			typeParameters: _type_parameters,
-			trait: _trait,
-			type: _type,
-			whereClause: _where_clause
-		});
-	const node = {
-		$type: TSKindId.ImplItemSemi as const,
-		_unsafe,
-		_type_parameters,
-		_trait,
-		_type,
-		_where_clause,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		unsafe: objectImplItemSemi$unsafe,
-		typeParameters: objectImplItemSemi$typeParameters,
-		trait: objectImplItemSemi$trait,
-		type: objectImplItemSemi$type,
-		whereClause: objectImplItemSemi$whereClause,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildImplItemSemi$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		unsafe: objectImplItemSemi$with$unsafe,
-		typeParameters: objectImplItemSemi$with$typeParameters,
-		trait: objectImplItemSemi$with$trait,
-		type: objectImplItemSemi$with$type,
-		whereClause: objectImplItemSemi$with$whereClause,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImplItemSemi.Bound;
-}
-
-function buildImplItemSemi$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ImplItemSemi.Config;
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImplItemSemi.Config>['unsafe']>) =>
-				rebuilt(node, handle, () => buildImplItemSemi({ ...config, unsafe: value }))
-			);
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(value?: Admit<NonNullable<T.ImplItemSemi.Config>['typeParameters']>) =>
-									buildImplItemSemi({ ...config, typeParameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'trait':
-			return applySetter(args, (value?: Admit<T.ImplItemPositiveClause | T.ImplItemNegativeClause>) =>
-				rebuilt(node, handle, () => buildImplItemSemi({ ...config, trait: value }))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.ImplItemSemi.Config>['type']>) =>
-				rebuilt(node, handle, () => buildImplItemSemi({ ...config, type: value }))
-			);
-		case 'whereClause':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.WhereClause as const, optional: true, make: buildWhereClause },
-						(value?: Admit<T.WhereClause>) => buildImplItemSemi({ ...config, whereClause: value })
-					)
-				)
-			);
-	}
-	throw new Error(`impl_item_semi has no $with.${setter}`);
-}
-export function objectImplItemSemi$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._unsafe;
-}
-const objectImplItemSemi$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
-export function objectImplItemSemi$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectImplItemSemi$typeParameters$hops, true);
-}
-export function objectImplItemSemi$trait(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_trait');
-}
-export function objectImplItemSemi$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectImplItemSemi$whereClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_where_clause');
-}
-export function objectImplItemSemi$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'unsafe', args);
-}
-export function objectImplItemSemi$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeParameters', args);
-}
-export function objectImplItemSemi$with$trait(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'trait', args);
-}
-export function objectImplItemSemi$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function objectImplItemSemi$with$whereClause(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'whereClause', args);
 }
 
 export function buildVisibilityModifierPubScopeInPath<
@@ -25545,6 +25364,7 @@ export type FluentKindMap = {
 	function_signature_item: T.FunctionSignatureItem.Bound;
 	where_clause: T.WhereClause.Bound;
 	where_predicate: T.WherePredicate.Bound;
+	impl_item: T.ImplItem.Bound;
 	trait_item: T.TraitItem.Bound;
 	associated_type: T.AssociatedType.Bound;
 	trait_bounds: T.TraitBounds.Bound;
@@ -25697,8 +25517,6 @@ export type FluentKindMap = {
 	reference_expression_bare: T.ReferenceExpressionBare.Bound;
 	impl_item_positive_clause: T.ImplItemPositiveClause.Bound;
 	impl_item_negative_clause: T.ImplItemNegativeClause.Bound;
-	impl_item_body: T.ImplItemBody.Bound;
-	impl_item_semi: T.ImplItemSemi.Bound;
 	visibility_modifier_pub_scope_in_path: T.VisibilityModifierPubScopeInPath.Bound;
 	visibility_modifier_pub_scope: T.VisibilityModifierPubScope.Bound;
 	visibility_modifier_pub: T.VisibilityModifierPub.Bound;
@@ -25824,6 +25642,7 @@ export const _factoryMap = {
 	function_signature_item: buildFunctionSignatureItem,
 	where_clause: buildWhereClause,
 	where_predicate: buildWherePredicate,
+	impl_item: buildImplItem,
 	trait_item: buildTraitItem,
 	associated_type: buildAssociatedType,
 	trait_bounds: buildTraitBounds,
@@ -25976,8 +25795,6 @@ export const _factoryMap = {
 	reference_expression_bare: buildReferenceExpressionBare,
 	impl_item_positive_clause: buildImplItemPositiveClause,
 	impl_item_negative_clause: buildImplItemNegativeClause,
-	impl_item_body: buildImplItemBody,
-	impl_item_semi: buildImplItemSemi,
 	visibility_modifier_pub_scope_in_path: buildVisibilityModifierPubScopeInPath,
 	visibility_modifier_pub_scope: buildVisibilityModifierPubScope,
 	visibility_modifier_pub: buildVisibilityModifierPub,

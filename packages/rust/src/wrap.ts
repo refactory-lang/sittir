@@ -3000,6 +3000,166 @@ function wrapWherePredicate$bounds$native(this: object) {
 	return hydrateSlot<T.TraitBounds>(this, '_bounds', tree);
 }
 
+export function wrapImplItem(data: T.ImplItem, tree: TreeHandle): T.ImplItem.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImplItem as const,
+		$with: undefined as unknown as object,
+		unsafe: O.objectImplItem$unsafe,
+		typeParameters: O.objectImplItem$typeParameters,
+		trait: O.objectImplItem$trait,
+		type: O.objectImplItem$type,
+		whereClause: O.objectImplItem$whereClause,
+		body: O.objectImplItem$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImplItem$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		unsafe: O.objectImplItem$with$unsafe,
+		typeParameters: O.objectImplItem$with$typeParameters,
+		trait: O.objectImplItem$with$trait,
+		type: O.objectImplItem$with$type,
+		whereClause: O.objectImplItem$with$whereClause,
+		body: O.objectImplItem$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImplItem.Parsed;
+}
+function wrapImplItem$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImplItem;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'unsafe':
+			return applySetter(args, (v: NonNullable<T.ImplItem['_unsafe']>) =>
+				rebuilt(node, handle, () =>
+					wrapImplItem({ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.ImplItem, 'unsafe', v) }, tree)
+				)
+			);
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: RAW.buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: RAW.buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(v: NonNullable<T.ImplItem['_type_parameters']>) =>
+									wrapImplItem(
+										{ ...$edited(data), _type_parameters: admitSlot(handle, TSKindId.ImplItem, 'typeParameters', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeParameters(
+									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
+			);
+		case 'trait':
+			return applySetter(args, (v: NonNullable<T.ImplItem['_trait']>) =>
+				rebuilt(node, handle, () =>
+					wrapImplItem({ ...$edited(data), _trait: admitSlot(handle, TSKindId.ImplItem, 'trait', v) }, tree)
+				)
+			);
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.ImplItem['_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapImplItem({ ...$edited(data), _type: admitSlot(handle, TSKindId.ImplItem, 'type', v) }, tree)
+				)
+			);
+		case 'whereClause':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.WhereClause as const, optional: true, make: RAW.buildWhereClause },
+						(v: NonNullable<T.ImplItem['_where_clause']>) =>
+							wrapImplItem(
+								{ ...$edited(data), _where_clause: admitSlot(handle, TSKindId.ImplItem, 'whereClause', v) },
+								tree
+							)
+					)
+				)
+			);
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'declarations',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.ImplItem['_body']>) =>
+						rebuilt(node, handle, () =>
+							wrapImplItem({ ...$edited(data), _body: admitSlot(handle, TSKindId.ImplItem, 'body', v) }, tree)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildExtensionDeclarationBody()
+							: (RAW.buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExtensionDeclarationBody
+			);
+	}
+	throw new Error(`impl_item has no $with.${setter}`);
+}
+
+function wrapImplItem$typeParameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
+}
+
+function wrapImplItem$body$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ExtensionDeclarationBody>(this, '_body', tree);
+}
+
 export function wrapTraitItem(data: T.TraitItem, tree: TreeHandle): T.TraitItem.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -13151,300 +13311,6 @@ function wrapImplItemNegativeClause$with(node: Held, setter: string, args: reado
 	throw new Error(`impl_item_negative_clause has no $with.${setter}`);
 }
 
-export function wrapImplItemBody(data: T.ImplItemBody, tree: TreeHandle): T.ImplItemBody.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImplItemBody as const,
-		$with: undefined as unknown as object,
-		unsafe: O.objectImplItemBody$unsafe,
-		typeParameters: O.objectImplItemBody$typeParameters,
-		trait: O.objectImplItemBody$trait,
-		type: O.objectImplItemBody$type,
-		whereClause: O.objectImplItemBody$whereClause,
-		body: O.objectImplItemBody$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImplItemBody$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		unsafe: O.objectImplItemBody$with$unsafe,
-		typeParameters: O.objectImplItemBody$with$typeParameters,
-		trait: O.objectImplItemBody$with$trait,
-		type: O.objectImplItemBody$with$type,
-		whereClause: O.objectImplItemBody$with$whereClause,
-		body: O.objectImplItemBody$with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImplItemBody.Parsed;
-}
-function wrapImplItemBody$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImplItemBody;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (v: NonNullable<T.ImplItemBody['_unsafe']>) =>
-				rebuilt(node, handle, () =>
-					wrapImplItemBody({ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.ImplItemBody, 'unsafe', v) }, tree)
-				)
-			);
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: RAW.buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(v: NonNullable<T.ImplItemBody['_type_parameters']>) =>
-									wrapImplItemBody(
-										{
-											...$edited(data),
-											_type_parameters: admitSlot(handle, TSKindId.ImplItemBody, 'typeParameters', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'trait':
-			return applySetter(args, (v: NonNullable<T.ImplItemBody['_trait']>) =>
-				rebuilt(node, handle, () =>
-					wrapImplItemBody({ ...$edited(data), _trait: admitSlot(handle, TSKindId.ImplItemBody, 'trait', v) }, tree)
-				)
-			);
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.ImplItemBody['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapImplItemBody({ ...$edited(data), _type: admitSlot(handle, TSKindId.ImplItemBody, 'type', v) }, tree)
-				)
-			);
-		case 'whereClause':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.WhereClause as const, optional: true, make: RAW.buildWhereClause },
-						(v: NonNullable<T.ImplItemBody['_where_clause']>) =>
-							wrapImplItemBody(
-								{ ...$edited(data), _where_clause: admitSlot(handle, TSKindId.ImplItemBody, 'whereClause', v) },
-								tree
-							)
-					)
-				)
-			);
-		case 'body':
-			return hoistedWith(
-				node,
-				'body',
-				'_body',
-				'declarations',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.ImplItemBody['_body']>) =>
-						rebuilt(node, handle, () =>
-							wrapImplItemBody({ ...$edited(data), _body: admitSlot(handle, TSKindId.ImplItemBody, 'body', v) }, tree)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? RAW.buildExtensionDeclarationBody()
-							: (RAW.buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExtensionDeclarationBody
-			);
-	}
-	throw new Error(`impl_item_body has no $with.${setter}`);
-}
-
-function wrapImplItemBody$typeParameters$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
-}
-
-function wrapImplItemBody$body$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExtensionDeclarationBody>(this, '_body', tree);
-}
-
-export function wrapImplItemSemi(data: T.ImplItemSemi, tree: TreeHandle): T.ImplItemSemi.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImplItemSemi as const,
-		$with: undefined as unknown as object,
-		unsafe: O.objectImplItemSemi$unsafe,
-		typeParameters: O.objectImplItemSemi$typeParameters,
-		trait: O.objectImplItemSemi$trait,
-		type: O.objectImplItemSemi$type,
-		whereClause: O.objectImplItemSemi$whereClause,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImplItemSemi$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		unsafe: O.objectImplItemSemi$with$unsafe,
-		typeParameters: O.objectImplItemSemi$with$typeParameters,
-		trait: O.objectImplItemSemi$with$trait,
-		type: O.objectImplItemSemi$with$type,
-		whereClause: O.objectImplItemSemi$with$whereClause,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImplItemSemi.Parsed;
-}
-function wrapImplItemSemi$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImplItemSemi;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (v: NonNullable<T.ImplItemSemi['_unsafe']>) =>
-				rebuilt(node, handle, () =>
-					wrapImplItemSemi({ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.ImplItemSemi, 'unsafe', v) }, tree)
-				)
-			);
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: RAW.buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(v: NonNullable<T.ImplItemSemi['_type_parameters']>) =>
-									wrapImplItemSemi(
-										{
-											...$edited(data),
-											_type_parameters: admitSlot(handle, TSKindId.ImplItemSemi, 'typeParameters', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'trait':
-			return applySetter(args, (v: NonNullable<T.ImplItemSemi['_trait']>) =>
-				rebuilt(node, handle, () =>
-					wrapImplItemSemi({ ...$edited(data), _trait: admitSlot(handle, TSKindId.ImplItemSemi, 'trait', v) }, tree)
-				)
-			);
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.ImplItemSemi['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapImplItemSemi({ ...$edited(data), _type: admitSlot(handle, TSKindId.ImplItemSemi, 'type', v) }, tree)
-				)
-			);
-		case 'whereClause':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.WhereClause as const, optional: true, make: RAW.buildWhereClause },
-						(v: NonNullable<T.ImplItemSemi['_where_clause']>) =>
-							wrapImplItemSemi(
-								{ ...$edited(data), _where_clause: admitSlot(handle, TSKindId.ImplItemSemi, 'whereClause', v) },
-								tree
-							)
-					)
-				)
-			);
-	}
-	throw new Error(`impl_item_semi has no $with.${setter}`);
-}
-
-function wrapImplItemSemi$typeParameters$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
-}
-
 export function wrapVisibilityModifierPubScopeInPath(
 	data: T.VisibilityModifierPubScopeInPath,
 	tree: TreeHandle
@@ -20955,6 +20821,80 @@ function viewWherePredicate(data: RecordPosition, tree: TreeHandle): T.WherePred
 	return node as unknown as T.WherePredicate.Parsed;
 }
 
+function viewImplItem$unsafe(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewImplItem$typeParameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3),
+		[listElementsHop('elements', 'items')],
+		true
+	);
+}
+function viewImplItem$trait(this: RecordHandle) {
+	return viewSlot<T.ImplItemPositiveClause | T.ImplItemNegativeClause | undefined>(this, 4, 1, 1, 4);
+}
+function viewImplItem$type(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 5, 1, 3, 5);
+}
+function viewImplItem$whereClause(this: RecordHandle) {
+	return viewSlot<T.WhereClause | undefined>(this, 6, 1, 1, 6);
+}
+function viewImplItem$body(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ExtensionDeclarationBody>(this, 7, 1, 1, 7),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(this, 2, 1, 1, 3, 2);
+			}
+		],
+		true
+	);
+}
+function viewImplItem$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3);
+}
+function viewImplItem$body$native(this: RecordHandle) {
+	return viewSlot<T.ExtensionDeclarationBody>(this, 7, 1, 1, 7);
+}
+function viewImplItem(data: RecordPosition, tree: TreeHandle): T.ImplItem.Parsed {
+	const node = {
+		$type: TSKindId.ImplItem as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		unsafe: viewImplItem$unsafe,
+		typeParameters: viewImplItem$typeParameters,
+		trait: viewImplItem$trait,
+		type: viewImplItem$type,
+		whereClause: viewImplItem$whereClause,
+		body: viewImplItem$body,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		unsafe: $with$unsafe,
+		typeParameters: $with$typeParameters,
+		trait: $with$trait,
+		type: $with$type,
+		whereClause: $with$whereClause,
+		body: $with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ImplItem.Parsed;
+}
+
 function viewTraitItem$visibilityModifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.VisibilityModifier | undefined>(this, 3, 1, 1, 3),
@@ -26995,138 +26935,6 @@ function viewImplItemNegativeClause(data: RecordPosition, tree: TreeHandle): T.I
 	return node as unknown as T.ImplItemNegativeClause.Parsed;
 }
 
-function viewImplItemBody$unsafe(this: RecordHandle) {
-	return recordFlag(this, 2, 0);
-}
-function viewImplItemBody$typeParameters(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3),
-		[listElementsHop('elements', 'items')],
-		true
-	);
-}
-function viewImplItemBody$trait(this: RecordHandle) {
-	return viewSlot<T.ImplItemPositiveClause | T.ImplItemNegativeClause | undefined>(this, 4, 1, 1, 4);
-}
-function viewImplItemBody$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 5, 1, 3, 5);
-}
-function viewImplItemBody$whereClause(this: RecordHandle) {
-	return viewSlot<T.WhereClause | undefined>(this, 6, 1, 1, 6);
-}
-function viewImplItemBody$body(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExtensionDeclarationBody>(this, 7, 1, 1, 7),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(this, 2, 1, 1, 3, 2);
-			}
-		],
-		true
-	);
-}
-function viewImplItemBody$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3);
-}
-function viewImplItemBody$body$native(this: RecordHandle) {
-	return viewSlot<T.ExtensionDeclarationBody>(this, 7, 1, 1, 7);
-}
-function viewImplItemBody(data: RecordPosition, tree: TreeHandle): T.ImplItemBody.Parsed {
-	const node = {
-		$type: TSKindId.ImplItemBody as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		unsafe: viewImplItemBody$unsafe,
-		typeParameters: viewImplItemBody$typeParameters,
-		trait: viewImplItemBody$trait,
-		type: viewImplItemBody$type,
-		whereClause: viewImplItemBody$whereClause,
-		body: viewImplItemBody$body,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		unsafe: $with$unsafe,
-		typeParameters: $with$typeParameters,
-		trait: $with$trait,
-		type: $with$type,
-		whereClause: $with$whereClause,
-		body: $with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ImplItemBody.Parsed;
-}
-
-function viewImplItemSemi$unsafe(this: RecordHandle) {
-	return recordFlag(this, 2, 0);
-}
-function viewImplItemSemi$typeParameters(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3),
-		[listElementsHop('elements', 'items')],
-		true
-	);
-}
-function viewImplItemSemi$trait(this: RecordHandle) {
-	return viewSlot<T.ImplItemPositiveClause | T.ImplItemNegativeClause | undefined>(this, 4, 1, 1, 4);
-}
-function viewImplItemSemi$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 5, 1, 3, 5);
-}
-function viewImplItemSemi$whereClause(this: RecordHandle) {
-	return viewSlot<T.WhereClause | undefined>(this, 6, 1, 1, 6);
-}
-function viewImplItemSemi$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3);
-}
-function viewImplItemSemi(data: RecordPosition, tree: TreeHandle): T.ImplItemSemi.Parsed {
-	const node = {
-		$type: TSKindId.ImplItemSemi as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		unsafe: viewImplItemSemi$unsafe,
-		typeParameters: viewImplItemSemi$typeParameters,
-		trait: viewImplItemSemi$trait,
-		type: viewImplItemSemi$type,
-		whereClause: viewImplItemSemi$whereClause,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		unsafe: $with$unsafe,
-		typeParameters: $with$typeParameters,
-		trait: $with$trait,
-		type: $with$type,
-		whereClause: $with$whereClause,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ImplItemSemi.Parsed;
-}
-
 function viewVisibilityModifierPubScopeInPath$path(this: RecordHandle) {
 	return viewSlot<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>(
 		this,
@@ -30532,6 +30340,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.FunctionSignatureItem]: (d, t) => wrapFunctionSignatureItem(d as unknown as T.FunctionSignatureItem, t),
 	[TSKindId.WhereClause]: (d, t) => wrapWhereClause(d as unknown as T.WhereClause, t),
 	[TSKindId.WherePredicate]: (d, t) => wrapWherePredicate(d as unknown as T.WherePredicate, t),
+	[TSKindId.ImplItem]: (d, t) => wrapImplItem(d as unknown as T.ImplItem, t),
 	[TSKindId.TraitItem]: (d, t) => wrapTraitItem(d as unknown as T.TraitItem, t),
 	[TSKindId.AssociatedType]: (d, t) => wrapAssociatedType(d as unknown as T.AssociatedType, t),
 	[TSKindId.TraitBounds]: (d, t) => wrapTraitBounds(d as unknown as T.TraitBounds, t),
@@ -30688,8 +30497,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapReferenceExpressionBare(d as unknown as T.ReferenceExpressionBare, t),
 	[TSKindId.ImplItemPositiveClause]: (d, t) => wrapImplItemPositiveClause(d as unknown as T.ImplItemPositiveClause, t),
 	[TSKindId.ImplItemNegativeClause]: (d, t) => wrapImplItemNegativeClause(d as unknown as T.ImplItemNegativeClause, t),
-	[TSKindId.ImplItemBody]: (d, t) => wrapImplItemBody(d as unknown as T.ImplItemBody, t),
-	[TSKindId.ImplItemSemi]: (d, t) => wrapImplItemSemi(d as unknown as T.ImplItemSemi, t),
 	[TSKindId.VisibilityModifierPubScopeInPath]: (d, t) =>
 		wrapVisibilityModifierPubScopeInPath(d as unknown as T.VisibilityModifierPubScopeInPath, t),
 	[TSKindId.VisibilityModifierPubScope]: (d, t) =>
@@ -30826,6 +30633,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.FunctionSignatureItem]: viewFunctionSignatureItem,
 	[TSKindId.WhereClause]: viewWhereClause,
 	[TSKindId.WherePredicate]: viewWherePredicate,
+	[TSKindId.ImplItem]: viewImplItem,
 	[TSKindId.TraitItem]: viewTraitItem,
 	[TSKindId.AssociatedType]: viewAssociatedType,
 	[TSKindId.TraitBounds]: viewTraitBounds,
@@ -30965,8 +30773,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ReferenceExpressionBare]: viewReferenceExpressionBare,
 	[TSKindId.ImplItemPositiveClause]: viewImplItemPositiveClause,
 	[TSKindId.ImplItemNegativeClause]: viewImplItemNegativeClause,
-	[TSKindId.ImplItemBody]: viewImplItemBody,
-	[TSKindId.ImplItemSemi]: viewImplItemSemi,
 	[TSKindId.VisibilityModifierPubScopeInPath]: viewVisibilityModifierPubScopeInPath,
 	[TSKindId.VisibilityModifierPubScope]: viewVisibilityModifierPubScope,
 	[TSKindId.VisibilityModifierPub]: viewVisibilityModifierPub,
@@ -31197,6 +31003,18 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewWherePredicate$bounds$native.call(this as unknown as RecordHandle)
 				: wrapWherePredicate$bounds$native.call(this);
+		}
+	}),
+	[TSKindId.ImplItem]: Object.freeze({
+		typeParameters(this: object) {
+			return isRecordPosition(this)
+				? viewImplItem$typeParameters$native.call(this as unknown as RecordHandle)
+				: wrapImplItem$typeParameters$native.call(this);
+		},
+		body(this: object) {
+			return isRecordPosition(this)
+				? viewImplItem$body$native.call(this as unknown as RecordHandle)
+				: wrapImplItem$body$native.call(this);
 		}
 	}),
 	[TSKindId.TraitItem]: Object.freeze({
@@ -31469,25 +31287,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewClosureExpressionExpr$parameters$native.call(this as unknown as RecordHandle)
 				: wrapClosureExpressionExpr$parameters$native.call(this);
-		}
-	}),
-	[TSKindId.ImplItemBody]: Object.freeze({
-		typeParameters(this: object) {
-			return isRecordPosition(this)
-				? viewImplItemBody$typeParameters$native.call(this as unknown as RecordHandle)
-				: wrapImplItemBody$typeParameters$native.call(this);
-		},
-		body(this: object) {
-			return isRecordPosition(this)
-				? viewImplItemBody$body$native.call(this as unknown as RecordHandle)
-				: wrapImplItemBody$body$native.call(this);
-		}
-	}),
-	[TSKindId.ImplItemSemi]: Object.freeze({
-		typeParameters(this: object) {
-			return isRecordPosition(this)
-				? viewImplItemSemi$typeParameters$native.call(this as unknown as RecordHandle)
-				: wrapImplItemSemi$typeParameters$native.call(this);
 		}
 	}),
 	[TSKindId.VisibilityModifierPub]: Object.freeze({

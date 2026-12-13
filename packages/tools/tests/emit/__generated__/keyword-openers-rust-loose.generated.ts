@@ -96,7 +96,7 @@ export function rebuildKeywordOpenersRustLoose() {
 					name: "z",
 					value: rs.build.typeCastExpression({
 						expression: "a",
-						type: rs.build.tupleType("Foo"),
+						type: rs.build.parenthesizedType("Foo"),
 					}),
 				}), rs.build.letDeclaration({
 					name: "m",

@@ -86,11 +86,13 @@ that position again.
 
 `impl_item` is a full `rules:` replacement that splits the base rule's
 `optional('!')` trait clause into two arms, so the co-optional trait clause
-renders as a unit. Its variants are declared with `variant()` in three patch
-sets: the trait-clause arms per arm (`3/0/0/0` `positive_clause`, `3/0/0/1`
-`negative_clause`), the positive clause as the default arm, then the body
-choice whole-arm (`6/0` `body`, `6/1` `semi`), which flattens `impl_item` into
-a supertype of `impl_item_body` and `impl_item_semi`.
+renders as a unit, and ends in its body alone: the base rule's
+`choice(body, ';')` accepts `impl X;`, which rustc's parser refuses
+("expected `{}`, found `;`"), so the replacement also declares
+`accepts-invalid-syntax` with the bodiless forms as witnesses. Its variants are
+declared with `variant()` in two patch sets: the trait-clause arms per arm
+(`3/0/0/0` `positive_clause`, `3/0/0/1` `negative_clause`), then the positive
+clause as the default arm.
 
 ### `range_pattern` (`packages/rust/grammar.sittir.ts:187`)
 

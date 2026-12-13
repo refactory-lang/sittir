@@ -33,6 +33,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly functionSignatureItem: Builders['buildFunctionSignatureItem'];
 	readonly whereClause: Builders['buildWhereClause'];
 	readonly wherePredicate: Builders['buildWherePredicate'];
+	readonly implItem: Overlay.Routes<Builders>['implItem'];
 	readonly traitItem: Builders['buildTraitItem'];
 	readonly associatedType: Builders['buildAssociatedType'];
 	readonly traitBounds: Builders['buildTraitBounds'];
@@ -162,8 +163,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly referenceExpressionRawMut: Builders['buildReferenceExpressionRawMut'];
 	readonly referenceExpressionMut: Builders['buildReferenceExpressionMut'];
 	readonly referenceExpressionBare: Builders['buildReferenceExpressionBare'];
-	readonly implItemBody: Overlay.Routes<Builders>['implItemBody'];
-	readonly implItemSemi: Overlay.Routes<Builders>['implItemSemi'];
 	readonly functionTypeTraitForm: Builders['buildFunctionTypeTraitForm'];
 	readonly functionTypeFnForm: Builders['buildFunctionTypeFnForm'];
 	readonly modItemExternal: Builders['buildModItemExternal'];
@@ -221,7 +220,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly modItem: Overlay.Routes<Builders>['modItem'];
 	readonly foreignModItem: Overlay.Routes<Builders>['foreignModItem'];
 	readonly structItem: Overlay.Routes<Builders>['structItem'];
-	readonly implItem: Overlay.Routes<Builders>['implItem'];
 	readonly functionType: Overlay.Routes<Builders>['functionType'];
 	readonly pointerType: Overlay.Routes<Builders>['pointerType'];
 	readonly delimTokenTree: Overlay.Routes<Builders>['delimTokenTree'];
@@ -348,6 +346,20 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const orderedFieldDeclarationList: Overlay.Routes<Builders>['orderedFieldDeclarationList'] = $at(
 		'orderedFieldDeclarationList$seated'
+	);
+	const implItem$positiveClause: Overlay.Routes<Builders>['implItem$positiveClause'] = K.implItem$positiveClause(
+		$at('buildImplItem'),
+		$at('buildImplItemPositiveClause')
+	);
+	const implItem$negativeClause: Overlay.Routes<Builders>['implItem$negativeClause'] = K.implItem$negativeClause(
+		$at('buildImplItem'),
+		$at('buildImplItemNegativeClause')
+	);
+	const implItem: Overlay.Routes<Builders>['implItem'] = Object.freeze(
+		Object.assign(delegate($at('buildImplItem')), {
+			positiveClause: implItem$positiveClause,
+			negativeClause: implItem$negativeClause
+		} as const)
 	);
 	const typeParametersElements: Overlay.Routes<Builders>['typeParametersElements'] = $at(
 		'typeParametersElements$seated'
@@ -578,26 +590,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'] = $at('dynamicTypeElements$seated');
 	const abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'] = $at('abstractTypeElements$seated');
 	const boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'] = $at('boundedTypeElements$seated');
-	const implItemBody$positiveClause: Overlay.Routes<Builders>['implItemBody$positiveClause'] =
-		K.implItemBody$positiveClause($at('buildImplItemBody'), $at('buildImplItemPositiveClause'));
-	const implItemBody$negativeClause: Overlay.Routes<Builders>['implItemBody$negativeClause'] =
-		K.implItemBody$negativeClause($at('buildImplItemBody'), $at('buildImplItemNegativeClause'));
-	const implItemBody: Overlay.Routes<Builders>['implItemBody'] = Object.freeze(
-		Object.assign(delegate($at('buildImplItemBody')), {
-			positiveClause: implItemBody$positiveClause,
-			negativeClause: implItemBody$negativeClause
-		} as const)
-	);
-	const implItemSemi$positiveClause: Overlay.Routes<Builders>['implItemSemi$positiveClause'] =
-		K.implItemSemi$positiveClause($at('buildImplItemSemi'), $at('buildImplItemPositiveClause'));
-	const implItemSemi$negativeClause: Overlay.Routes<Builders>['implItemSemi$negativeClause'] =
-		K.implItemSemi$negativeClause($at('buildImplItemSemi'), $at('buildImplItemNegativeClause'));
-	const implItemSemi: Overlay.Routes<Builders>['implItemSemi'] = Object.freeze(
-		Object.assign(delegate($at('buildImplItemSemi')), {
-			positiveClause: implItemSemi$positiveClause,
-			negativeClause: implItemSemi$negativeClause
-		} as const)
-	);
 	const matchArmWithComma: Overlay.Routes<Builders>['matchArmWithComma'] = $at('matchArmWithComma$seated');
 	const matchArmBlockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'] = $at('matchArmBlockEnding$seated');
 	const macroDefinitionParen: Overlay.Routes<Builders>['macroDefinitionParen'] = $at('macroDefinitionParen$seated');
@@ -664,10 +656,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		brace: $at('buildStructItemBrace'),
 		tuple: $at('buildStructItemTuple'),
 		unit: $at('buildStructItemUnit')
-	} as const);
-	const implItem: Overlay.Routes<Builders>['implItem'] = Object.freeze({
-		body: implItemBody,
-		semi: implItemSemi
 	} as const);
 	const functionType: Overlay.Routes<Builders>['functionType'] = Object.freeze({
 		traitForm: $at('buildFunctionTypeTraitForm'),
@@ -902,6 +890,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		functionSignatureItem: $at('buildFunctionSignatureItem'),
 		whereClause: $at('buildWhereClause'),
 		wherePredicate: $at('buildWherePredicate'),
+		implItem: implItem,
 		traitItem: $at('buildTraitItem'),
 		associatedType: $at('buildAssociatedType'),
 		traitBounds: $at('buildTraitBounds'),
@@ -1031,8 +1020,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		referenceExpressionRawMut: $at('buildReferenceExpressionRawMut'),
 		referenceExpressionMut: $at('buildReferenceExpressionMut'),
 		referenceExpressionBare: $at('buildReferenceExpressionBare'),
-		implItemBody: implItemBody,
-		implItemSemi: implItemSemi,
 		functionTypeTraitForm: $at('buildFunctionTypeTraitForm'),
 		functionTypeFnForm: $at('buildFunctionTypeFnForm'),
 		modItemExternal: $at('buildModItemExternal'),
@@ -1090,7 +1077,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		modItem: modItem,
 		foreignModItem: foreignModItem,
 		structItem: structItem,
-		implItem: implItem,
 		functionType: functionType,
 		pointerType: pointerType,
 		delimTokenTree: delimTokenTree,

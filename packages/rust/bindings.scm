@@ -33,7 +33,7 @@
 (function_signature_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.function.signature.public.restricted
 (trait_item (declaration_list (function_signature_item) @declaration.member.method.signature))
 (trait_item body: (trait_interface_declaration_body declarations: (_) @members))
-(impl_item_body body: (extension_declaration_body declarations: (_) @members))
+(impl_item body: (extension_declaration_body declarations: (_) @members))
 (enum_item body: (enum_variant_list elements: (_) @members))
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.member.method.signature.private)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub))) @declaration.member.method.signature.public)
@@ -41,7 +41,7 @@
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.member.method.signature.public.crate)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.member.method.signature.public.parent)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.member.method.signature.public.restricted)
-(impl_item_body (declaration_list (function_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver))) @declaration.member.method))
+(impl_item (declaration_list (function_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver))) @declaration.member.method))
 ((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.member.method.private)
 ((method_declaration (visibility_modifier (visibility_modifier_pub))) @declaration.member.method.public)
 ((method_declaration (visibility_modifier (crate_visibility_modifier))) @declaration.member.method.public.crate)
@@ -50,9 +50,8 @@
 ((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.member.method.public.restricted)
 ((method_declaration (parameters (_)? @_list)) @declaration.member.method.static (#not-kind-eq? @_list "parameters_elements_receiver"))
 ((signature_method_declaration (parameters (_)? @_list)) @declaration.member.method.signature.static (#not-kind-eq? @_list "parameters_elements_receiver"))
-(impl_item_body) @declaration.impl
-(impl_item_semi) @declaration.impl
-(impl_item_body trait: (impl_item_positive_clause trait: (_) @implements))
+(impl_item) @declaration.impl
+(impl_item trait: (impl_item_positive_clause trait: (_) @implements))
 (trait_item) @declaration.type.interface.trait
 (trait_item bounds: (trait_bounds bounds: (_) @extends))
 (trait_item (declaration_list (function_item) @declaration.member.method))

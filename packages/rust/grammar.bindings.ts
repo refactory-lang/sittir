@@ -3,13 +3,13 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "42b1109f028250fedee690a96bf33f8a3680db7c8bdfd4cc83ae00e80ccb3ed2";
+export const hash = "5930a1790f362c3e15b3a8708ba16650c97d1ae8ee4766a7c091467c5ffeea15";
 
 export const renames = {
 	source_file: "file",
 	function_item: "function_declaration",
 	function_signature_item: "signature_function_declaration",
-	impl_item_body: "extension_declaration",
+	impl_item: "extension_declaration",
 	trait_item: "trait_interface_declaration",
 	struct_item: "struct_declaration",
 	struct_item_tuple: "tuple_struct_declaration",
@@ -161,7 +161,7 @@ export default grammar(
 			where_clause: { "1/0": field("where_predicates") },
 			parameters_elements: { ".": lead("attributed_parameter", "receiver", match("attributed_parameter", [match("self_parameter"), match("parameter", { "name": [match("self")] }, "receiver_parameter_declaration")])) },
 			trait_item: { "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_signature_item)": alias("signature_method_declaration"), "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_item)": alias("method_declaration") },
-			impl_item_body: { "body:/(declaration_list as extension_declaration_body)/declarations:/(function_item)": alias("method_declaration") }
+			impl_item: { "body:/(declaration_list as extension_declaration_body)/declarations:/(function_item)": alias("method_declaration") }
 		}
 	})
 );

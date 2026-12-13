@@ -48,7 +48,7 @@ export function rebuildSpliceGenerated() {
 					type: rs.kinds.U32Keyword,
 				})),
 			}).$trivia.leading(rs.build.lineComment.docOuter(rs.build.docComment(" `start_pos` or `end_pos` isn't a UTF-8 char boundary.\n")))),
-		}), rs.build.implItemBody.positiveClause({
+		}), rs.build.implItem.positiveClause({
 			trait: rs.build.qualifiedIdentifier({
 				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: rs.build.identifier("std"),
@@ -155,7 +155,7 @@ export function rebuildSpliceGenerated() {
 					}))],
 				}),
 			})),
-		}), rs.build.implItemBody.positiveClause({
+		}), rs.build.implItem.positiveClause({
 			trait: rs.build.qualifiedIdentifier({
 				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: rs.build.identifier("std"),

@@ -92,6 +92,38 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly fieldDeclarationList: Builders['fieldDeclarationList$seated'];
 	readonly orderedFieldDeclarationListElements: Builders['orderedFieldDeclarationListElements$seated'];
 	readonly orderedFieldDeclarationList: Builders['orderedFieldDeclarationList$seated'];
+	readonly implItem$positiveClause: <
+		const V extends OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildImplItem']>
+	) => ReturnType<Builders['buildImplItem']>;
+	readonly implItem$negativeClause: <
+		const V extends OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildImplItem']>
+	) => ReturnType<Builders['buildImplItem']>;
+	readonly implItem: Builders['buildImplItem'] & {
+		readonly positiveClause: Overlay.Routes<Builders>['implItem$positiveClause'];
+		readonly negativeClause: Overlay.Routes<Builders>['implItem$negativeClause'];
+	};
 	readonly typeParametersElements: Builders['typeParametersElements$seated'];
 	readonly typeParameters: Builders['typeParameters$seated'];
 	readonly useWildcard: Builders['useWildcard$seated'];
@@ -361,70 +393,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly dynamicTypeElements: Builders['dynamicTypeElements$seated'];
 	readonly abstractTypeElements: Builders['abstractTypeElements$seated'];
 	readonly boundedTypeElements: Builders['boundedTypeElements$seated'];
-	readonly implItemBody$positiveClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
-			trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
-					trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemBody']>
-	) => ReturnType<Builders['buildImplItemBody']>;
-	readonly implItemBody$negativeClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
-			trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
-					trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemBody']>
-	) => ReturnType<Builders['buildImplItemBody']>;
-	readonly implItemBody: Builders['buildImplItemBody'] & {
-		readonly positiveClause: Overlay.Routes<Builders>['implItemBody$positiveClause'];
-		readonly negativeClause: Overlay.Routes<Builders>['implItemBody$negativeClause'];
-	};
-	readonly implItemSemi$positiveClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
-			trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
-					trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemSemi']>
-	) => ReturnType<Builders['buildImplItemSemi']>;
-	readonly implItemSemi$negativeClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
-			trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
-					trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemSemi']>
-	) => ReturnType<Builders['buildImplItemSemi']>;
-	readonly implItemSemi: Builders['buildImplItemSemi'] & {
-		readonly positiveClause: Overlay.Routes<Builders>['implItemSemi$positiveClause'];
-		readonly negativeClause: Overlay.Routes<Builders>['implItemSemi$negativeClause'];
-	};
 	readonly matchArmWithComma: Builders['matchArmWithComma$seated'];
 	readonly matchArmBlockEnding: Builders['matchArmBlockEnding$seated'];
 	readonly macroDefinitionParen: Builders['macroDefinitionParen$seated'];
@@ -497,10 +465,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly brace: Builders['buildStructItemBrace'];
 		readonly tuple: Builders['buildStructItemTuple'];
 		readonly unit: Builders['buildStructItemUnit'];
-	};
-	readonly implItem: {
-		readonly body: Overlay.Routes<Builders>['implItemBody'];
-		readonly semi: Overlay.Routes<Builders>['implItemSemi'];
 	};
 	readonly functionType: {
 		readonly traitForm: Builders['buildFunctionTypeTraitForm'];
@@ -894,6 +858,19 @@ export const orderedFieldDeclarationList$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
+export const implItem$positiveClause =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
+	};
+export const implItem$negativeClause =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
+	};
+
 export const typeParametersElements$items = <
 	PF extends (...args: never[]) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -1235,32 +1212,6 @@ export const boundedTypeElements$items = <
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
-
-export const implItemBody$positiveClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { trait: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
-	};
-export const implItemBody$negativeClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { trait: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
-	};
-
-export const implItemSemi$positiveClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { trait: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
-	};
-export const implItemSemi$negativeClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { trait: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
-	};
 
 export const matchArmWithComma$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

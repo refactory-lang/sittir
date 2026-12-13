@@ -3821,10 +3821,10 @@
 			"field": "if_expression_after"
 		}
 	],
-	"impl_item_body": [
+	"impl_item": [
 		{
 			"kind": "seam",
-			"field": "impl_item_body_before"
+			"field": "impl_item_before"
 		},
 		{
 			"kind": "if",
@@ -3908,7 +3908,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "impl_item_body_after"
+			"field": "impl_item_after"
 		}
 	],
 	"impl_item_negative_clause": [
@@ -3961,100 +3961,6 @@
 		{
 			"kind": "seam",
 			"field": "impl_item_positive_clause_after"
-		}
-	],
-	"impl_item_semi": [
-		{
-			"kind": "seam",
-			"field": "impl_item_semi_before"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "unsafe",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "unsafe"
-						},
-						{
-							"kind": "seam",
-							"field": "unsafe_after"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "impl_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "impl"
-		},
-		{
-			"kind": "seam",
-			"field": "impl_keyword_after"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "type_parameters",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "type_parameters"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "trait",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "trait"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "slot",
-			"name": "type"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "where_clause",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "where_clause"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "semi_before"
-		},
-		{
-			"kind": "text",
-			"text": ";"
-		},
-		{
-			"kind": "seam",
-			"field": "impl_item_semi_after"
 		}
 	],
 	"index_expression": [

@@ -245,8 +245,7 @@ export interface SubBuilderRowKind {
 	'declarationStatement.foreignMod.semi': TSKindId.ForeignModItemSemi;
 	'declarationStatement.function': TSKindId.FunctionItem;
 	'declarationStatement.functionSignature': TSKindId.FunctionSignatureItem;
-	'declarationStatement.impl.body': TSKindId.ImplItemBody;
-	'declarationStatement.impl.semi': TSKindId.ImplItemSemi;
+	'declarationStatement.impl': TSKindId.ImplItem;
 	'declarationStatement.innerAttribute': TSKindId.InnerAttributeItem;
 	'declarationStatement.let': TSKindId.LetDeclaration;
 	'declarationStatement.macro': TSKindId.MacroDefinitionParen;
@@ -279,8 +278,6 @@ export interface SubBuilderRowKind {
 	'foreignModItem.semi': TSKindId.ForeignModItemSemi;
 	'functionType.fnForm': TSKindId.FunctionTypeFnForm;
 	'functionType.traitForm': TSKindId.FunctionTypeTraitForm;
-	'implItem.body': TSKindId.ImplItemBody;
-	'implItem.semi': TSKindId.ImplItemSemi;
 	integerLiteral: TSKindId.IntegerLiteralDecimal;
 	'integerLiteral.binary': TSKindId.IntegerLiteralBinary;
 	'integerLiteral.decimal': TSKindId.IntegerLiteralDecimal;

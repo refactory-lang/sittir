@@ -5680,6 +5680,351 @@ function withWherePredicate(node: object, setter: string, args: readonly unknown
 	throw new Error(`where_predicate has no $with.${setter}`);
 }
 
+export function buildImplItem<
+	TypeParametersSlot extends T.ImplItem.Config['typeParameters'],
+	TraitSlot extends T.ImplItem.Config['trait'],
+	TypeSlot extends T.ImplItem.Config['type'],
+	WhereClauseSlot extends T.ImplItem.Config['whereClause'],
+	BodySlot extends T.ImplItem.Config['body']
+>(
+	config: RefusingConfig<
+		T.ImplItem.Config,
+		{
+			typeParameters: TypeParametersSlot;
+			trait: TraitSlot;
+			type: TypeSlot;
+			whereClause: WhereClauseSlot;
+			body: BodySlot;
+		}
+	>
+): T.ImplItem.Bound;
+export function buildImplItem(config: T.ImplItem.Config): T.ImplItem.Bound {
+	currentHandle()?.admit?.(TSKindId.ImplItem, [config]);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _trait = config.trait;
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ImplItem['_type']>>(config.type),
+		'ImplItem.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const _where_clause = config.whereClause;
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildExtensionDeclarationBody()
+					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
+			TSKindId.ExtensionDeclarationBody
+		),
+		() => buildExtensionDeclarationBody()
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'impl_item', {
+			unsafe: _unsafe,
+			typeParameters: _type_parameters,
+			trait: _trait,
+			type: _type,
+			whereClause: _where_clause,
+			body: _body
+		});
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImplItem as const, {
+		_unsafe,
+		_type_parameters,
+		_trait,
+		_type,
+		_where_clause,
+		_body
+	});
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ImplItem as const);
+		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
+		storeCell(arena, record, 3, _type_parameters);
+		storeCell(arena, record, 4, _trait);
+		storeCell(arena, record, 5, _type);
+		storeCell(arena, record, 6, _where_clause);
+		storeCell(arena, record, 7, _body);
+		const node = arena.view(record);
+		return node as unknown as T.ImplItem.Bound;
+	});
+}
+
+function buildImplItem$patch(source: object, config: T.ImplItem.Config): T.ImplItem.Bound {
+	currentHandle()?.admit?.(TSKindId.ImplItem, [config]);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _trait = config.trait;
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ImplItem['_type']>>(config.type),
+		'ImplItem.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const _where_clause = config.whereClause;
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildExtensionDeclarationBody()
+					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
+			TSKindId.ExtensionDeclarationBody
+		),
+		() => buildExtensionDeclarationBody()
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'impl_item', {
+			unsafe: _unsafe,
+			typeParameters: _type_parameters,
+			trait: _trait,
+			type: _type,
+			whereClause: _where_clause,
+			body: _body
+		});
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImplItem as const, {
+		_unsafe,
+		_type_parameters,
+		_trait,
+		_type,
+		_where_clause,
+		_body
+	});
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ImplItem as const);
+		patchFlag(record, 2, 1, _unsafe);
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
+		const node = arena.view(record);
+		return node as unknown as T.ImplItem.Bound;
+	});
+}
+function buildImplItem$set(
+	source: object,
+	...[slot, input]:
+		| ['unsafe', Partial<T.ImplItem.Config>]
+		| ['typeParameters', Partial<T.ImplItem.Config>]
+		| ['trait', Partial<T.ImplItem.Config>]
+		| ['type', Partial<T.ImplItem.Config>]
+		| ['whereClause', Partial<T.ImplItem.Config>]
+		| ['body', Partial<T.ImplItem.Config>]
+): T.ImplItem.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'unsafe':
+			case 'typeParameters':
+			case 'trait':
+			case 'type':
+			case 'whereClause':
+			case 'body':
+				return buildImplItem$patch(source, { ...(inputs.config as T.ImplItem.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'unsafe': {
+			const config = input;
+			const _unsafe = strictBooleanStorage(config.unsafe);
+			return setSlot(
+				source,
+				TSKindId.ImplItem as const,
+				'impl_item',
+				0,
+				'unsafe',
+				_unsafe
+			) as unknown as T.ImplItem.Bound;
+		}
+		case 'typeParameters': {
+			const config = input;
+			const _type_parameters = wrapHoisted(
+				config.typeParameters,
+				(v: readonly never[]) =>
+					v.length === 0
+						? undefined
+						: buildTypeParameters(
+								(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							),
+				TSKindId.TypeParameters
+			);
+			return setSlot(
+				source,
+				TSKindId.ImplItem as const,
+				'impl_item',
+				1,
+				'typeParameters',
+				_type_parameters
+			) as unknown as T.ImplItem.Bound;
+		}
+		case 'trait': {
+			const config = input;
+			const _trait = config.trait;
+			return setSlot(
+				source,
+				TSKindId.ImplItem as const,
+				'impl_item',
+				2,
+				'trait',
+				_trait
+			) as unknown as T.ImplItem.Bound;
+		}
+		case 'type': {
+			const config = input;
+			const _type = rejectReservedText(
+				kindIdStorage<NonNullable<T.ImplItem['_type']>>(config.type),
+				'ImplItem.type',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
+			return setSlot(source, TSKindId.ImplItem as const, 'impl_item', 3, 'type', _type) as unknown as T.ImplItem.Bound;
+		}
+		case 'whereClause': {
+			const config = input;
+			const _where_clause = config.whereClause;
+			return setSlot(
+				source,
+				TSKindId.ImplItem as const,
+				'impl_item',
+				4,
+				'whereClause',
+				_where_clause
+			) as unknown as T.ImplItem.Bound;
+		}
+		case 'body': {
+			const config = input;
+			const _body = orDefault(
+				wrapHoisted(
+					config.body,
+					(v: readonly never[]) =>
+						v.length === 0
+							? buildExtensionDeclarationBody()
+							: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
+					TSKindId.ExtensionDeclarationBody
+				),
+				() => buildExtensionDeclarationBody()
+			);
+			return setSlot(source, TSKindId.ImplItem as const, 'impl_item', 5, 'body', _body) as unknown as T.ImplItem.Bound;
+		}
+	}
+}
+function withImplItem(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImplItem.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildImplItem$set(node, 'unsafe', { unsafe: value }))
+			);
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(value?: Admit<NonNullable<T.ImplItem.Config>['typeParameters']>) =>
+									buildImplItem$set(node, 'typeParameters', { typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeParameters(
+									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
+			);
+		case 'trait':
+			return applySetter(args, (value?: Admit<T.ImplItemPositiveClause | T.ImplItemNegativeClause>) =>
+				rebuilt(node, handle, () => buildImplItem$set(node, 'trait', { trait: value }))
+			);
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.ImplItem.Config>['type']>) =>
+				rebuilt(node, handle, () => buildImplItem$set(node, 'type', { type: value }))
+			);
+		case 'whereClause':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.WhereClause as const, optional: true, make: buildWhereClause },
+						(value?: Admit<T.WhereClause>) => buildImplItem$set(node, 'whereClause', { whereClause: value })
+					)
+				)
+			);
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'declarations',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ImplItem.Config>['body']>) =>
+						rebuilt(node, handle, () => buildImplItem$set(node, 'body', { body: value }))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? buildExtensionDeclarationBody()
+							: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExtensionDeclarationBody
+			);
+	}
+	throw new Error(`impl_item has no $with.${setter}`);
+}
+
 export function buildTraitItem<
 	VisibilityModifierSlot extends T.TraitItem.Config['visibilityModifier'],
 	NameSlot extends T.TraitItem.Config['name'],
@@ -13975,7 +14320,7 @@ export function buildClosureParameters(
 		[
 			[
 				329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316, 321,
-				314, 322, 323, 318, 319, 485, 488, 437, 438, 422, 423, 421, 439, 440
+				314, 322, 323, 318, 319, 483, 486, 435, 436, 420, 421, 419, 437, 438
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -14001,7 +14346,7 @@ function buildClosureParameters$patch(
 		[
 			[
 				329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316, 321,
-				314, 322, 323, 318, 319, 485, 488, 437, 438, 422, 423, 421, 439, 440
+				314, 322, 323, 318, 319, 483, 486, 435, 436, 420, 421, 419, 437, 438
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -22081,630 +22426,6 @@ function withImplItemNegativeClause(node: object, setter: string, args: readonly
 			);
 	}
 	throw new Error(`impl_item_negative_clause has no $with.${setter}`);
-}
-
-export function buildImplItemBody<
-	TypeParametersSlot extends T.ImplItemBody.Config['typeParameters'],
-	TraitSlot extends T.ImplItemBody.Config['trait'],
-	TypeSlot extends T.ImplItemBody.Config['type'],
-	WhereClauseSlot extends T.ImplItemBody.Config['whereClause'],
-	BodySlot extends T.ImplItemBody.Config['body']
->(
-	config: RefusingConfig<
-		T.ImplItemBody.Config,
-		{
-			typeParameters: TypeParametersSlot;
-			trait: TraitSlot;
-			type: TypeSlot;
-			whereClause: WhereClauseSlot;
-			body: BodySlot;
-		}
-	>
-): T.ImplItemBody.Bound;
-export function buildImplItemBody(config: T.ImplItemBody.Config): T.ImplItemBody.Bound {
-	currentHandle()?.admit?.(TSKindId.ImplItemBody, [config]);
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait = config.trait;
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type),
-		'ImplItemBody.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _where_clause = config.whereClause;
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildExtensionDeclarationBody()
-					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ExtensionDeclarationBody
-		),
-		() => buildExtensionDeclarationBody()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'impl_item_body', {
-			unsafe: _unsafe,
-			typeParameters: _type_parameters,
-			trait: _trait,
-			type: _type,
-			whereClause: _where_clause,
-			body: _body
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImplItemBody as const, {
-		_unsafe,
-		_type_parameters,
-		_trait,
-		_type,
-		_where_clause,
-		_body
-	});
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ImplItemBody as const);
-		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _type_parameters);
-		storeCell(arena, record, 4, _trait);
-		storeCell(arena, record, 5, _type);
-		storeCell(arena, record, 6, _where_clause);
-		storeCell(arena, record, 7, _body);
-		const node = arena.view(record);
-		return node as unknown as T.ImplItemBody.Bound;
-	});
-}
-
-function buildImplItemBody$patch(source: object, config: T.ImplItemBody.Config): T.ImplItemBody.Bound {
-	currentHandle()?.admit?.(TSKindId.ImplItemBody, [config]);
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait = config.trait;
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type),
-		'ImplItemBody.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _where_clause = config.whereClause;
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildExtensionDeclarationBody()
-					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ExtensionDeclarationBody
-		),
-		() => buildExtensionDeclarationBody()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'impl_item_body', {
-			unsafe: _unsafe,
-			typeParameters: _type_parameters,
-			trait: _trait,
-			type: _type,
-			whereClause: _where_clause,
-			body: _body
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImplItemBody as const, {
-		_unsafe,
-		_type_parameters,
-		_trait,
-		_type,
-		_where_clause,
-		_body
-	});
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ImplItemBody as const);
-		patchFlag(record, 2, 1, _unsafe);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'trait', _trait));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
-		const node = arena.view(record);
-		return node as unknown as T.ImplItemBody.Bound;
-	});
-}
-function buildImplItemBody$set(
-	source: object,
-	...[slot, input]:
-		| ['unsafe', Partial<T.ImplItemBody.Config>]
-		| ['typeParameters', Partial<T.ImplItemBody.Config>]
-		| ['trait', Partial<T.ImplItemBody.Config>]
-		| ['type', Partial<T.ImplItemBody.Config>]
-		| ['whereClause', Partial<T.ImplItemBody.Config>]
-		| ['body', Partial<T.ImplItemBody.Config>]
-): T.ImplItemBody.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'unsafe':
-			case 'typeParameters':
-			case 'trait':
-			case 'type':
-			case 'whereClause':
-			case 'body':
-				return buildImplItemBody$patch(source, { ...(inputs.config as T.ImplItemBody.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'unsafe': {
-			const config = input;
-			const _unsafe = strictBooleanStorage(config.unsafe);
-			return setSlot(
-				source,
-				TSKindId.ImplItemBody as const,
-				'impl_item_body',
-				0,
-				'unsafe',
-				_unsafe
-			) as unknown as T.ImplItemBody.Bound;
-		}
-		case 'typeParameters': {
-			const config = input;
-			const _type_parameters = wrapHoisted(
-				config.typeParameters,
-				(v: readonly never[]) =>
-					v.length === 0
-						? undefined
-						: buildTypeParameters(
-								(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-							),
-				TSKindId.TypeParameters
-			);
-			return setSlot(
-				source,
-				TSKindId.ImplItemBody as const,
-				'impl_item_body',
-				1,
-				'typeParameters',
-				_type_parameters
-			) as unknown as T.ImplItemBody.Bound;
-		}
-		case 'trait': {
-			const config = input;
-			const _trait = config.trait;
-			return setSlot(
-				source,
-				TSKindId.ImplItemBody as const,
-				'impl_item_body',
-				2,
-				'trait',
-				_trait
-			) as unknown as T.ImplItemBody.Bound;
-		}
-		case 'type': {
-			const config = input;
-			const _type = rejectReservedText(
-				kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type),
-				'ImplItemBody.type',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.ImplItemBody as const,
-				'impl_item_body',
-				3,
-				'type',
-				_type
-			) as unknown as T.ImplItemBody.Bound;
-		}
-		case 'whereClause': {
-			const config = input;
-			const _where_clause = config.whereClause;
-			return setSlot(
-				source,
-				TSKindId.ImplItemBody as const,
-				'impl_item_body',
-				4,
-				'whereClause',
-				_where_clause
-			) as unknown as T.ImplItemBody.Bound;
-		}
-		case 'body': {
-			const config = input;
-			const _body = orDefault(
-				wrapHoisted(
-					config.body,
-					(v: readonly never[]) =>
-						v.length === 0
-							? buildExtensionDeclarationBody()
-							: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
-					TSKindId.ExtensionDeclarationBody
-				),
-				() => buildExtensionDeclarationBody()
-			);
-			return setSlot(
-				source,
-				TSKindId.ImplItemBody as const,
-				'impl_item_body',
-				5,
-				'body',
-				_body
-			) as unknown as T.ImplItemBody.Bound;
-		}
-	}
-}
-function withImplItemBody(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImplItemBody.Config>['unsafe']>) =>
-				rebuilt(node, handle, () => buildImplItemBody$set(node, 'unsafe', { unsafe: value }))
-			);
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(value?: Admit<NonNullable<T.ImplItemBody.Config>['typeParameters']>) =>
-									buildImplItemBody$set(node, 'typeParameters', { typeParameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'trait':
-			return applySetter(args, (value?: Admit<T.ImplItemPositiveClause | T.ImplItemNegativeClause>) =>
-				rebuilt(node, handle, () => buildImplItemBody$set(node, 'trait', { trait: value }))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.ImplItemBody.Config>['type']>) =>
-				rebuilt(node, handle, () => buildImplItemBody$set(node, 'type', { type: value }))
-			);
-		case 'whereClause':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.WhereClause as const, optional: true, make: buildWhereClause },
-						(value?: Admit<T.WhereClause>) => buildImplItemBody$set(node, 'whereClause', { whereClause: value })
-					)
-				)
-			);
-		case 'body':
-			return hoistedWith(
-				node,
-				'body',
-				'_body',
-				'declarations',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ImplItemBody.Config>['body']>) =>
-						rebuilt(node, handle, () => buildImplItemBody$set(node, 'body', { body: value }))
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildExtensionDeclarationBody()
-							: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExtensionDeclarationBody
-			);
-	}
-	throw new Error(`impl_item_body has no $with.${setter}`);
-}
-
-export function buildImplItemSemi<
-	TypeParametersSlot extends T.ImplItemSemi.Config['typeParameters'],
-	TraitSlot extends T.ImplItemSemi.Config['trait'],
-	TypeSlot extends T.ImplItemSemi.Config['type'],
-	WhereClauseSlot extends T.ImplItemSemi.Config['whereClause']
->(
-	config: RefusingConfig<
-		T.ImplItemSemi.Config,
-		{ typeParameters: TypeParametersSlot; trait: TraitSlot; type: TypeSlot; whereClause: WhereClauseSlot }
-	>
-): T.ImplItemSemi.Bound;
-export function buildImplItemSemi(config: T.ImplItemSemi.Config): T.ImplItemSemi.Bound {
-	currentHandle()?.admit?.(TSKindId.ImplItemSemi, [config]);
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait = config.trait;
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type),
-		'ImplItemSemi.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _where_clause = config.whereClause;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'impl_item_semi', {
-			unsafe: _unsafe,
-			typeParameters: _type_parameters,
-			trait: _trait,
-			type: _type,
-			whereClause: _where_clause
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImplItemSemi as const, { _unsafe, _type_parameters, _trait, _type, _where_clause });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ImplItemSemi as const);
-		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _type_parameters);
-		storeCell(arena, record, 4, _trait);
-		storeCell(arena, record, 5, _type);
-		storeCell(arena, record, 6, _where_clause);
-		const node = arena.view(record);
-		return node as unknown as T.ImplItemSemi.Bound;
-	});
-}
-
-function buildImplItemSemi$patch(source: object, config: T.ImplItemSemi.Config): T.ImplItemSemi.Bound {
-	currentHandle()?.admit?.(TSKindId.ImplItemSemi, [config]);
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait = config.trait;
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type),
-		'ImplItemSemi.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _where_clause = config.whereClause;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'impl_item_semi', {
-			unsafe: _unsafe,
-			typeParameters: _type_parameters,
-			trait: _trait,
-			type: _type,
-			whereClause: _where_clause
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImplItemSemi as const, { _unsafe, _type_parameters, _trait, _type, _where_clause });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ImplItemSemi as const);
-		patchFlag(record, 2, 1, _unsafe);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'trait', _trait));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
-		const node = arena.view(record);
-		return node as unknown as T.ImplItemSemi.Bound;
-	});
-}
-function buildImplItemSemi$set(
-	source: object,
-	...[slot, input]:
-		| ['unsafe', Partial<T.ImplItemSemi.Config>]
-		| ['typeParameters', Partial<T.ImplItemSemi.Config>]
-		| ['trait', Partial<T.ImplItemSemi.Config>]
-		| ['type', Partial<T.ImplItemSemi.Config>]
-		| ['whereClause', Partial<T.ImplItemSemi.Config>]
-): T.ImplItemSemi.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'unsafe':
-			case 'typeParameters':
-			case 'trait':
-			case 'type':
-			case 'whereClause':
-				return buildImplItemSemi$patch(source, { ...(inputs.config as T.ImplItemSemi.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'unsafe': {
-			const config = input;
-			const _unsafe = strictBooleanStorage(config.unsafe);
-			return setSlot(
-				source,
-				TSKindId.ImplItemSemi as const,
-				'impl_item_semi',
-				0,
-				'unsafe',
-				_unsafe
-			) as unknown as T.ImplItemSemi.Bound;
-		}
-		case 'typeParameters': {
-			const config = input;
-			const _type_parameters = wrapHoisted(
-				config.typeParameters,
-				(v: readonly never[]) =>
-					v.length === 0
-						? undefined
-						: buildTypeParameters(
-								(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-							),
-				TSKindId.TypeParameters
-			);
-			return setSlot(
-				source,
-				TSKindId.ImplItemSemi as const,
-				'impl_item_semi',
-				1,
-				'typeParameters',
-				_type_parameters
-			) as unknown as T.ImplItemSemi.Bound;
-		}
-		case 'trait': {
-			const config = input;
-			const _trait = config.trait;
-			return setSlot(
-				source,
-				TSKindId.ImplItemSemi as const,
-				'impl_item_semi',
-				2,
-				'trait',
-				_trait
-			) as unknown as T.ImplItemSemi.Bound;
-		}
-		case 'type': {
-			const config = input;
-			const _type = rejectReservedText(
-				kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type),
-				'ImplItemSemi.type',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.ImplItemSemi as const,
-				'impl_item_semi',
-				3,
-				'type',
-				_type
-			) as unknown as T.ImplItemSemi.Bound;
-		}
-		case 'whereClause': {
-			const config = input;
-			const _where_clause = config.whereClause;
-			return setSlot(
-				source,
-				TSKindId.ImplItemSemi as const,
-				'impl_item_semi',
-				4,
-				'whereClause',
-				_where_clause
-			) as unknown as T.ImplItemSemi.Bound;
-		}
-	}
-}
-function withImplItemSemi(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImplItemSemi.Config>['unsafe']>) =>
-				rebuilt(node, handle, () => buildImplItemSemi$set(node, 'unsafe', { unsafe: value }))
-			);
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(value?: Admit<NonNullable<T.ImplItemSemi.Config>['typeParameters']>) =>
-									buildImplItemSemi$set(node, 'typeParameters', { typeParameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'trait':
-			return applySetter(args, (value?: Admit<T.ImplItemPositiveClause | T.ImplItemNegativeClause>) =>
-				rebuilt(node, handle, () => buildImplItemSemi$set(node, 'trait', { trait: value }))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.ImplItemSemi.Config>['type']>) =>
-				rebuilt(node, handle, () => buildImplItemSemi$set(node, 'type', { type: value }))
-			);
-		case 'whereClause':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.WhereClause as const, optional: true, make: buildWhereClause },
-						(value?: Admit<T.WhereClause>) => buildImplItemSemi$set(node, 'whereClause', { whereClause: value })
-					)
-				)
-			);
-	}
-	throw new Error(`impl_item_semi has no $with.${setter}`);
 }
 
 export function buildVisibilityModifierPubScopeInPath<
@@ -32371,6 +32092,7 @@ export type FluentKindMap = {
 	function_signature_item: T.FunctionSignatureItem.Bound;
 	where_clause: T.WhereClause.Bound;
 	where_predicate: T.WherePredicate.Bound;
+	impl_item: T.ImplItem.Bound;
 	trait_item: T.TraitItem.Bound;
 	associated_type: T.AssociatedType.Bound;
 	trait_bounds: T.TraitBounds.Bound;
@@ -32523,8 +32245,6 @@ export type FluentKindMap = {
 	reference_expression_bare: T.ReferenceExpressionBare.Bound;
 	impl_item_positive_clause: T.ImplItemPositiveClause.Bound;
 	impl_item_negative_clause: T.ImplItemNegativeClause.Bound;
-	impl_item_body: T.ImplItemBody.Bound;
-	impl_item_semi: T.ImplItemSemi.Bound;
 	visibility_modifier_pub_scope_in_path: T.VisibilityModifierPubScopeInPath.Bound;
 	visibility_modifier_pub_scope: T.VisibilityModifierPubScope.Bound;
 	visibility_modifier_pub: T.VisibilityModifierPub.Bound;
@@ -32650,6 +32370,7 @@ export const _factoryMap = {
 	function_signature_item: buildFunctionSignatureItem,
 	where_clause: buildWhereClause,
 	where_predicate: buildWherePredicate,
+	impl_item: buildImplItem,
 	trait_item: buildTraitItem,
 	associated_type: buildAssociatedType,
 	trait_bounds: buildTraitBounds,
@@ -32802,8 +32523,6 @@ export const _factoryMap = {
 	reference_expression_bare: buildReferenceExpressionBare,
 	impl_item_positive_clause: buildImplItemPositiveClause,
 	impl_item_negative_clause: buildImplItemNegativeClause,
-	impl_item_body: buildImplItemBody,
-	impl_item_semi: buildImplItemSemi,
 	visibility_modifier_pub_scope_in_path: buildVisibilityModifierPubScopeInPath,
 	visibility_modifier_pub_scope: buildVisibilityModifierPubScope,
 	visibility_modifier_pub: buildVisibilityModifierPub,
@@ -32946,6 +32665,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		209: withFunctionSignatureItem,
 		210: withWhereClause,
 		211: withWherePredicate,
+		212: withImplItem,
 		213: withTraitItem,
 		214: withAssociatedType,
 		215: withTraitBounds,
@@ -33071,77 +32791,75 @@ export const builtViews: BuiltViews = Object.freeze({
 		378: withReferenceExpressionBare,
 		379: withImplItemPositiveClause,
 		380: withImplItemNegativeClause,
-		381: withImplItemBody,
-		382: withImplItemSemi,
-		383: withVisibilityModifierPubScopeInPath,
-		384: withVisibilityModifierPubScope,
-		385: withVisibilityModifierPub,
-		386: withFunctionTypeTraitForm,
-		387: withFunctionTypeFnForm,
-		388: withModItemExternal,
-		389: withModItemInline,
-		390: withPointerTypeConst,
-		391: withPointerTypeMut,
-		392: withRangeExpressionBounded,
-		393: withRangeExpressionLowerBounded,
-		394: withRangeExpressionUpperBounded,
-		395: withRangeExpressionUnbounded,
-		396: withExpressionStatementWithSemi,
-		397: withForeignModItemSemi,
-		398: withForeignModItemBody,
-		399: withMatchArmWithComma,
-		400: withMatchArmBlockEnding,
-		402: withLineCommentDocOuter,
-		403: withLineCommentDocInner,
-		404: withBlockCommentDocOuter,
-		405: withBlockCommentDocInner,
-		407: withTokenTreePatternParen,
-		408: withTokenTreePatternBracket,
-		409: withTokenTreePatternBrace,
-		410: withTokenTreeParen,
-		411: withTokenTreeBracket,
-		412: withTokenTreeBrace,
-		413: withDelimTokenTreeParen,
-		414: withDelimTokenTreeBracket,
-		415: withDelimTokenTreeBrace,
-		416: withFieldPatternShorthand,
-		417: withFieldPatternNamed,
-		418: withMacroDefinitionParen,
-		419: withMacroDefinitionBracket,
-		420: withMacroDefinitionBrace,
-		421: withRangePatternUpperBounded,
-		422: withRangePatternBounded,
-		423: withRangePatternLowerBounded,
-		424: withStructItemBrace,
-		425: withStructItemTuple,
-		426: withStructItemUnit,
-		427: withAttributedFieldDeclaration,
-		428: withAttributedEnumVariant,
-		429: withAttributedParameter,
-		430: withArgument,
-		431: withAttributedOrderedField,
-		432: withTypeArgument,
-		433: withMatchBlockArms,
-		434: withParenthesizedTraitBound,
-		438: withParenthesizedPattern,
-		439: withOrPatternList,
-		440: withOrPatternPrefix,
-		441: withTuplePatternElements,
-		442: withArrayExpressionSemi,
-		443: withArrayExpressionList,
-		444: withAttributedTypeParameter,
-		445: withTraitInterfaceDeclarationBody,
-		446: withExtensionDeclarationBody,
-		447: withReceiverParameterDeclaration,
-		448: withAttributedParameterReceiver,
-		449: withParametersElementsReceiver,
-		450: withParametersElementsReceiverGroup,
-		484: withClosureParameter,
-		485: withConstPattern,
-		488: withMacroPattern,
-		489: withMacroType,
-		490: withMethodDeclaration,
-		492: withSignatureMethodDeclaration
+		381: withVisibilityModifierPubScopeInPath,
+		382: withVisibilityModifierPubScope,
+		383: withVisibilityModifierPub,
+		384: withFunctionTypeTraitForm,
+		385: withFunctionTypeFnForm,
+		386: withModItemExternal,
+		387: withModItemInline,
+		388: withPointerTypeConst,
+		389: withPointerTypeMut,
+		390: withRangeExpressionBounded,
+		391: withRangeExpressionLowerBounded,
+		392: withRangeExpressionUpperBounded,
+		393: withRangeExpressionUnbounded,
+		394: withExpressionStatementWithSemi,
+		395: withForeignModItemSemi,
+		396: withForeignModItemBody,
+		397: withMatchArmWithComma,
+		398: withMatchArmBlockEnding,
+		400: withLineCommentDocOuter,
+		401: withLineCommentDocInner,
+		402: withBlockCommentDocOuter,
+		403: withBlockCommentDocInner,
+		405: withTokenTreePatternParen,
+		406: withTokenTreePatternBracket,
+		407: withTokenTreePatternBrace,
+		408: withTokenTreeParen,
+		409: withTokenTreeBracket,
+		410: withTokenTreeBrace,
+		411: withDelimTokenTreeParen,
+		412: withDelimTokenTreeBracket,
+		413: withDelimTokenTreeBrace,
+		414: withFieldPatternShorthand,
+		415: withFieldPatternNamed,
+		416: withMacroDefinitionParen,
+		417: withMacroDefinitionBracket,
+		418: withMacroDefinitionBrace,
+		419: withRangePatternUpperBounded,
+		420: withRangePatternBounded,
+		421: withRangePatternLowerBounded,
+		422: withStructItemBrace,
+		423: withStructItemTuple,
+		424: withStructItemUnit,
+		425: withAttributedFieldDeclaration,
+		426: withAttributedEnumVariant,
+		427: withAttributedParameter,
+		428: withArgument,
+		429: withAttributedOrderedField,
+		430: withTypeArgument,
+		431: withMatchBlockArms,
+		432: withParenthesizedTraitBound,
+		436: withParenthesizedPattern,
+		437: withOrPatternList,
+		438: withOrPatternPrefix,
+		439: withTuplePatternElements,
+		440: withArrayExpressionSemi,
+		441: withArrayExpressionList,
+		442: withAttributedTypeParameter,
+		443: withTraitInterfaceDeclarationBody,
+		444: withExtensionDeclarationBody,
+		445: withReceiverParameterDeclaration,
+		446: withAttributedParameterReceiver,
+		447: withParametersElementsReceiver,
+		448: withParametersElementsReceiverGroup,
+		482: withClosureParameter,
+		483: withConstPattern,
+		486: withMacroPattern,
+		487: withMacroType,
+		488: withMethodDeclaration,
+		490: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		128: 4,
@@ -33187,6 +32905,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		209: 10,
 		210: 3,
 		211: 5,
+		212: 8,
 		213: 9,
 		214: 6,
 		215: 3,
@@ -33312,30 +33031,30 @@ export const builtViews: BuiltViews = Object.freeze({
 		378: 3,
 		379: 3,
 		380: 3,
-		381: 8,
-		382: 7,
+		381: 3,
+		382: 3,
 		383: 3,
-		384: 3,
-		385: 3,
-		386: 5,
-		387: 7,
-		388: 4,
-		389: 5,
-		390: 3,
+		384: 5,
+		385: 7,
+		386: 4,
+		387: 5,
+		388: 3,
+		389: 3,
+		390: 5,
 		391: 3,
-		392: 5,
-		393: 3,
+		392: 3,
+		393: 2,
 		394: 3,
-		395: 2,
-		396: 3,
-		397: 4,
+		395: 4,
+		396: 5,
+		397: 5,
 		398: 5,
-		399: 5,
-		400: 5,
+		400: 3,
+		401: 3,
 		402: 3,
 		403: 3,
-		404: 3,
 		405: 3,
+		406: 3,
 		407: 3,
 		408: 3,
 		409: 3,
@@ -33343,46 +33062,44 @@ export const builtViews: BuiltViews = Object.freeze({
 		411: 3,
 		412: 3,
 		413: 3,
-		414: 3,
-		415: 3,
+		414: 4,
+		415: 5,
 		416: 4,
-		417: 5,
+		417: 4,
 		418: 4,
 		419: 4,
-		420: 4,
-		421: 4,
-		422: 5,
-		423: 3,
-		424: 7,
-		425: 7,
-		426: 5,
+		420: 5,
+		421: 3,
+		422: 7,
+		423: 7,
+		424: 5,
+		425: 4,
+		426: 4,
 		427: 4,
 		428: 4,
-		429: 4,
+		429: 5,
 		430: 4,
-		431: 5,
-		432: 4,
-		433: 3,
-		434: 3,
+		431: 3,
+		432: 3,
+		436: 3,
+		437: 4,
 		438: 3,
-		439: 4,
-		440: 3,
+		439: 3,
+		440: 4,
 		441: 3,
 		442: 4,
 		443: 3,
-		444: 4,
-		445: 3,
-		446: 3,
+		444: 3,
+		445: 4,
+		446: 4,
 		447: 4,
-		448: 4,
-		449: 4,
-		450: 3,
-		484: 3,
-		485: 3,
-		488: 4,
-		489: 4,
-		490: 11,
-		492: 10
+		448: 3,
+		482: 3,
+		483: 3,
+		486: 4,
+		487: 4,
+		488: 11,
+		490: 10
 	}),
 	cells: Object.freeze({
 		128: 2,
@@ -33428,6 +33145,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		209: 3,
 		210: 2,
 		211: 2,
+		212: 3,
 		213: 3,
 		214: 2,
 		215: 2,
@@ -33553,13 +33271,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		378: 2,
 		379: 2,
 		380: 2,
-		381: 3,
-		382: 3,
+		381: 2,
+		382: 2,
 		383: 2,
 		384: 2,
-		385: 2,
+		385: 3,
 		386: 2,
-		387: 3,
+		387: 2,
 		388: 2,
 		389: 2,
 		390: 2,
@@ -33567,16 +33285,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		392: 2,
 		393: 2,
 		394: 2,
-		395: 2,
-		396: 2,
-		397: 3,
-		398: 3,
-		399: 2,
+		395: 3,
+		396: 3,
+		397: 2,
+		398: 2,
 		400: 2,
+		401: 2,
 		402: 2,
 		403: 2,
-		404: 2,
 		405: 2,
+		406: 2,
 		407: 2,
 		408: 2,
 		409: 2,
@@ -33584,10 +33302,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		411: 2,
 		412: 2,
 		413: 2,
-		414: 2,
-		415: 2,
-		416: 3,
-		417: 3,
+		414: 3,
+		415: 3,
+		416: 2,
+		417: 2,
 		418: 2,
 		419: 2,
 		420: 2,
@@ -33603,8 +33321,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		430: 2,
 		431: 2,
 		432: 2,
-		433: 2,
-		434: 2,
+		436: 2,
+		437: 2,
 		438: 2,
 		439: 2,
 		440: 2,
@@ -33612,18 +33330,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		442: 2,
 		443: 2,
 		444: 2,
-		445: 2,
+		445: 3,
 		446: 2,
-		447: 3,
+		447: 2,
 		448: 2,
-		449: 2,
-		450: 2,
-		484: 2,
-		485: 2,
-		488: 2,
-		489: 2,
-		490: 3,
-		492: 3
+		482: 2,
+		483: 2,
+		486: 2,
+		487: 2,
+		488: 3,
+		490: 3
 	}),
 	places: Object.freeze({
 		128: [[2, 2, 2, 4, 0, '_content']],
@@ -33791,6 +33507,14 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 3, 0, '_left'],
 			[4, 4, 1, 1, 0, '_bounds']
+		],
+		212: [
+			[2, 0, '_unsafe'],
+			[3, 3, 1, 1, 0, '_type_parameters'],
+			[4, 4, 1, 1, 0, '_trait'],
+			[5, 5, 1, 3, 0, '_type'],
+			[6, 6, 1, 1, 0, '_where_clause'],
+			[7, 7, 1, 1, 0, '_body']
 		],
 		213: [
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
@@ -34173,212 +33897,197 @@ export const builtViews: BuiltViews = Object.freeze({
 		378: [[2, 2, 1, 3, 0, '_argument']],
 		379: [[2, 2, 1, 1, 0, '_trait']],
 		380: [[2, 2, 1, 1, 0, '_trait']],
-		381: [
-			[2, 0, '_unsafe'],
-			[3, 3, 1, 1, 0, '_type_parameters'],
-			[4, 4, 1, 1, 0, '_trait'],
-			[5, 5, 1, 3, 0, '_type'],
-			[6, 6, 1, 1, 0, '_where_clause'],
-			[7, 7, 1, 1, 0, '_body']
-		],
-		382: [
-			[2, 0, '_unsafe'],
-			[3, 3, 1, 1, 0, '_type_parameters'],
-			[4, 4, 1, 1, 0, '_trait'],
-			[5, 5, 1, 3, 0, '_type'],
-			[6, 6, 1, 1, 0, '_where_clause']
-		],
-		383: [[2, 2, 1, 3, 0, '_path']],
-		384: [[2, 2, 1, 3, 0, '_content']],
-		385: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
-		386: [
+		381: [[2, 2, 1, 3, 0, '_path']],
+		382: [[2, 2, 1, 3, 0, '_content']],
+		383: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
+		384: [
 			[2, 2, 1, 1, 0, '_trait'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 3, 0, '_return_type']
 		],
-		387: [
+		385: [
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[2, 0, '_unsafe'],
 			[4, 4, 1, 1, 0, '_extern'],
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 3, 0, '_return_type']
 		],
-		388: [
+		386: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		389: [
+		387: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		390: [[2, 2, 1, 3, 0, '_type']],
-		391: [[2, 2, 1, 3, 0, '_type']],
-		392: [
+		388: [[2, 2, 1, 3, 0, '_type']],
+		389: [[2, 2, 1, 3, 0, '_type']],
+		390: [
 			[2, 2, 1, 3, 0, '_start'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_end']
 		],
-		393: [[2, 2, 1, 3, 0, '_start']],
-		394: [[2, 2, 1, 3, 0, '_end']],
-		395: [],
-		396: [[2, 2, 1, 3, 0, '_expression']],
-		397: [
+		391: [[2, 2, 1, 3, 0, '_start']],
+		392: [[2, 2, 1, 3, 0, '_end']],
+		393: [],
+		394: [[2, 2, 1, 3, 0, '_expression']],
+		395: [
 			[2, 0, '_unsafe'],
 			[3, 3, 1, 1, 0, '_extern_modifier']
 		],
-		398: [
+		396: [
 			[2, 0, '_unsafe'],
 			[3, 3, 1, 1, 0, '_extern_modifier'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		399: [
+		397: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_match'],
 			[4, 4, 1, 3, 0, '_body']
 		],
-		400: [
+		398: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_match'],
 			[4, 4, 1, 1, 0, '_body']
 		],
+		400: [[2, 2, 1, 1, 0, '_doc']],
+		401: [[2, 2, 1, 1, 0, '_doc']],
 		402: [[2, 2, 1, 1, 0, '_doc']],
 		403: [[2, 2, 1, 1, 0, '_doc']],
-		404: [[2, 2, 1, 1, 0, '_doc']],
-		405: [[2, 2, 1, 1, 0, '_doc']],
+		405: [[2, 2, 1, 1, 1, '_token_patterns']],
+		406: [[2, 2, 1, 1, 1, '_token_patterns']],
 		407: [[2, 2, 1, 1, 1, '_token_patterns']],
-		408: [[2, 2, 1, 1, 1, '_token_patterns']],
-		409: [[2, 2, 1, 1, 1, '_token_patterns']],
+		408: [[2, 2, 1, 1, 1, '_tokens']],
+		409: [[2, 2, 1, 1, 1, '_tokens']],
 		410: [[2, 2, 1, 1, 1, '_tokens']],
-		411: [[2, 2, 1, 1, 1, '_tokens']],
-		412: [[2, 2, 1, 1, 1, '_tokens']],
+		411: [[2, 2, 1, 3, 1, '_delim_tokens']],
+		412: [[2, 2, 1, 3, 1, '_delim_tokens']],
 		413: [[2, 2, 1, 3, 1, '_delim_tokens']],
-		414: [[2, 2, 1, 3, 1, '_delim_tokens']],
-		415: [[2, 2, 1, 3, 1, '_delim_tokens']],
-		416: [
+		414: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		417: [
+		415: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 3, 0, '_pattern']
+		],
+		416: [
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
+		],
+		417: [
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		418: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		419: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_macro_rules']
-		],
-		420: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_macro_rules']
-		],
-		421: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_end']
 		],
-		422: [
+		420: [
 			[2, 2, 1, 3, 0, '_start'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_end']
 		],
-		423: [[2, 2, 1, 3, 0, '_start']],
-		424: [
+		421: [[2, 2, 1, 3, 0, '_start']],
+		422: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_where_clause'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		425: [
+		423: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_body'],
 			[6, 6, 1, 1, 0, '_where_clause']
 		],
-		426: [
+		424: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters']
 		],
-		427: [
+		425: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_field_declaration']
 		],
-		428: [
+		426: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_enum_variant']
 		],
-		429: [
+		427: [
 			[2, 2, 1, 1, 0, '_attribute_item'],
 			[3, 3, 1, 3, 0, '_content']
 		],
-		430: [
+		428: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 3, 0, '_expression']
 		],
-		431: [
+		429: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[4, 4, 1, 3, 0, '_type']
 		],
-		432: [
+		430: [
 			[2, 2, 1, 3, 0, '_content'],
 			[3, 3, 1, 1, 0, '_trait_bounds']
 		],
-		433: [[2, 2, 1, 1, 1, '_arms']],
-		434: [[2, 2, 1, 1, 0, '_type']],
-		438: [[2, 2, 1, 3, 0, '_pattern']],
-		439: [
+		431: [[2, 2, 1, 1, 1, '_arms']],
+		432: [[2, 2, 1, 1, 0, '_type']],
+		436: [[2, 2, 1, 3, 0, '_pattern']],
+		437: [
 			[2, 2, 1, 18, 0, '_leading_vert'],
 			[3, 3, 1, 1, 0, '_elements']
 		],
-		440: [[2, 2, 1, 3, 0, '_pattern_no_top_alt']],
-		441: [
+		438: [[2, 2, 1, 3, 0, '_pattern_no_top_alt']],
+		439: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		442: [
+		440: [
 			[2, 2, 1, 3, 0, '_element'],
 			[3, 3, 1, 3, 0, '_length']
 		],
-		443: [[2, 2, 1, 1, 0, '_elements']],
-		444: [
+		441: [[2, 2, 1, 1, 0, '_elements']],
+		442: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		445: [[2, 2, 1, 3, 1, '_declarations']],
-		446: [[2, 2, 1, 3, 1, '_declarations']],
-		447: [
+		443: [[2, 2, 1, 3, 1, '_declarations']],
+		444: [[2, 2, 1, 3, 1, '_declarations']],
+		445: [
 			[2, 0, '_mutable'],
 			[3, 3, 1, 3, 0, '_type']
 		],
-		448: [
+		446: [
 			[2, 2, 1, 1, 0, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		449: [
+		447: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_parameters_elements_receiver_group']
 		],
-		450: [[2, 2, 1, 1, 0, '_elements']],
-		484: [[2, 2, 1, 3, 0, '_content']],
-		485: [[2, 2, 1, 1, 0, '_body']],
+		448: [[2, 2, 1, 1, 0, '_elements']],
+		482: [[2, 2, 1, 3, 0, '_content']],
+		483: [[2, 2, 1, 1, 0, '_body']],
+		486: [
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
+		487: [
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
 		488: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
-		489: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
-		490: [
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -34392,7 +34101,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, 9, 1, 1, 0, '_where_clause'],
 			[10, 10, 1, 1, 0, '_body']
 		],
-		492: [
+		490: [
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -34418,7 +34127,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		165: leafBlockCommentContent,
 		166: leafDocComment,
 		167: leafErrorSentinel,
-		401: leafLineCommentExtraSlashes,
-		406: leafBlockCommentRegular
+		399: leafLineCommentExtraSlashes,
+		404: leafBlockCommentRegular
 	})
 });

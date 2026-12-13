@@ -319,6 +319,21 @@ const FUNCTION_TYPE_QUALIFIER_WITNESSES = [
 	{ text: 'type F = extern "C" unsafe fn();\n', form: FUNCTION_TYPE_FORM, kind: 'function_type', production: FUNCTION_TYPE_QUALIFIERS_PRODUCTION }
 ] as const;
 
+const IMPLEMENTATION_PRODUCTION =
+	'Rust reference Implementation: InherentImpl is `impl` GenericParams? Type WhereClause? `{` InnerAttribute* AssociatedItem* `}`, and TraitImpl is `unsafe`? `impl` GenericParams? `!`? TypePath `for` Type WhereClause? `{` InnerAttribute* AssociatedItem* `}`. An impl always has a body; rustc rejects `impl X;` with "expected `{}`, found `;`"';
+
+const IMPL_BODY_WITNESSES = [
+	{ text: 'impl X;\n', form: ['impl', { symbol: '_type' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION },
+	{ text: 'impl Send for X;\n', form: ['impl', { symbol: '_type_identifier' }, 'for', { symbol: '_type' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION },
+	{
+		text: 'unsafe impl<T> !Send for X;\n',
+		form: ['unsafe', 'impl', { symbol: 'type_parameters' }, '!', { symbol: '_type_identifier' }, 'for', { symbol: '_type' }, ';'],
+		kind: 'impl_item',
+		production: IMPLEMENTATION_PRODUCTION
+	},
+	{ text: 'impl<T> X where T: Copy;\n', form: ['impl', { symbol: 'type_parameters' }, { symbol: '_type' }, { symbol: 'where_clause' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION }
+] as const;
+
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 	[optional(field('unsafe', 'unsafe')), optional(field('extern', $.extern_modifier))] as const;
 
@@ -456,7 +471,7 @@ export default grammar(enrich(base), wire({
 			'statements:/(function_item)/after': preference('blankline'),
 			'statements:/(struct_item_brace)/after': preference('blankline'),
 			'statements:/(enum_item)/after': preference('blankline'),
-			'statements:/(impl_item_body)/after': preference('blankline'),
+			'statements:/(impl_item)/after': preference('blankline'),
 			'statements:/(trait_item)/after': preference('blankline'),
 			'statements:/(mod_item_inline)/after': preference('blankline'),
 			'statements:/(attribute_item)/after': preference('newline')
@@ -654,8 +669,7 @@ export default grammar(enrich(base), wire({
 		// sub-factory.
 		impl_item: [
 			{ '3/0/0/0': variant('positive_clause'), '3/0/0/1': variant('negative_clause') },
-			{ '3/0/0/0': arm.default },
-			{ '6/0': variant('body'), '6/1': variant('semi') }
+			{ '3/0/0/0': arm.default }
 		],
 
 		visibility_modifier: [
@@ -1192,7 +1206,7 @@ export default grammar(enrich(base), wire({
 		),
 
 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
-		impl_item: reauthored('ambiguity', ($) =>
+		impl_item: reauthored([['ambiguity'], ['accepts-invalid-syntax', IMPL_BODY_WITNESSES]], ($) =>
 			seq(
 				optional(field('unsafe', $._impl_item_unsafe_marker)),
 				'impl',
@@ -1208,7 +1222,7 @@ export default grammar(enrich(base), wire({
 				),
 				field('type', $._type),
 				optional(field('where_clause', $.where_clause)),
-				choice(field('body', $.declaration_list), ';')
+				field('body', $.declaration_list)
 			)
 		)
 	},
