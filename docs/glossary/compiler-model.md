@@ -3337,15 +3337,19 @@ when the token can be its kind's first: the seq is at the rule's left edge
 (`opensRule`). Such a token faces whatever precedes the node, as a kind edge
 does, so its literal default is written at cascade strength.
 
-### `packages/codegen/src/compiler/model/render-rules.ts::canBeAbsent`
+### `packages/codegen/src/compiler/model/render-rules.ts::writesNothing`
 
-Whether a member may write nothing by its own multiplicity: `optional` or
-`array`.
+The emptiness reader `opensRule` passes to the shared law (`realizesEmpty`):
+whether a render rule can write nothing at all. A multiplicity that doesn't
+guarantee one settles it as empty, and a rule with no children writes its
+text. A seq is then empty when every member is and a choice when any arm is.
+It differs from `slotEmptiness`, which asks whether a rule realises with no
+slot value and so counts a literal as empty.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::opensRule`
 
 Whether what follows these members can be the first thing their seq writes:
-each is a whitespace choice or can be absent.
+each is a whitespace choice or can write nothing.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::leftEdgeSeqIdsOf`
 
@@ -3354,7 +3358,9 @@ rule itself, a choice's arms, and any seq reached over members that can all be
 absent. A seq that is itself optional is left out. Its members are written
 only together, and its `optional` is pushed down onto them, so a member's own
 multiplicity can't say whether it is absent alone: the `:` of
-`optional(seq(label, ':'))` never opens its node.
+`optional(seq(label, ':'))` never opens its node. The seams of a choice's
+punctuation arms (`withArmSeams`, `withArmEdgeSeams`) are not stamped
+`outward`.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::edgeMember`
 

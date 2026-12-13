@@ -7,6 +7,7 @@ import { findAnonEntryForLiteralText, findEntryForLiteralText, modelKindOfEntry,
 import { aliasTargetOf, guaranteesOne, isRepeatedMultiplicity, type Multiplicity, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '../../types/rule.ts';
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
+import { realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
 import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, layoutNodeOf, leftmostTerminalImmediate, slotWrittenAt, storageNodeOf, type AdmitsOnlyTightCtx } from './node-map.ts';
 import { resolveFieldStorageInfo } from './field-storage.ts';
@@ -833,13 +834,17 @@ function gluedBefore(rule: RenderRule): RenderRule {
 	return { ...(rule as object), staticSeamBefore: 'glued' } as unknown as RenderRule;
 }
 
-function canBeAbsent(rule: RenderRule): boolean {
-	const r = bag(rule);
-	return r.multiplicity === 'optional' || r.multiplicity === 'array';
-}
+const writesNothing: EmptinessCtx<RenderRule> = {
+	settled(rule) {
+		if (!guaranteesOne(bag(rule).multiplicity)) return true;
+		return walker.childrenOf(rule).length === 0 ? false : undefined;
+	},
+	children: (rule) => walker.childrenOf(rule),
+	isChoice: (rule) => rule.type === CHOICE
+};
 
 function opensRule(before: readonly RenderRule[]): boolean {
-	return before.every((m) => isAnyWhitespaceChoice(m) || canBeAbsent(m));
+	return before.every((m) => isAnyWhitespaceChoice(m) || realizesEmpty(m, writesNothing));
 }
 
 function leftEdgeSeqIdsOf(rule: RenderRule, out: Set<string> = new Set()): ReadonlySet<string> {
