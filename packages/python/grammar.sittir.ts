@@ -11,7 +11,6 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import upstreamGrammar from 'tree-sitter-python/src/grammar.json' with { type: 'json' };
-import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import {
 	role,
 	field,
@@ -30,7 +29,8 @@ import {
 	edit,
 	narrow,
 	match,
-	reserved
+	reserved,
+	tupleElements
 } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const ANY_CASE_EITHER_ORDER = { case: true, order: true } as const;
@@ -56,10 +56,6 @@ const STRING_ESCAPE = { escape: '\\' } as const;
 const comprehensionClauses = rule('comprehension_clauses', ($) =>
 	field('content', repeat1(choice($.for_in_clause, $.if_clause)))
 );
-
-function tupleElements(element: AuthoringRule) {
-	return seq(seq(element, ','), repeat(seq(element, ',')), optional(element));
-}
 
 const MATCH_BLOCK_WITNESSES = [
 	{

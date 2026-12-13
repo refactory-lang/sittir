@@ -93,6 +93,14 @@ interface AuthoringPrec {
 	right<R extends AuthoringRule>(value: number | string, rule: R): PrecRightRule<ToGrammarRule<R>>;
 	dynamic<R extends AuthoringRule>(value: number, rule: R): PrecDynamicRule<ToGrammarRule<R>>;
 }
+const runtimeSeq = runtimeDsl('seq') as (...members: readonly AuthoringRule[]) => AuthoringRule;
+const runtimeRepeat = runtimeDsl('repeat') as (rule: AuthoringRule) => AuthoringRule;
+const runtimeOptional = runtimeDsl('optional') as (rule: AuthoringRule) => AuthoringRule;
+
+export function tupleElements(element: AuthoringRule): AuthoringRule {
+	return runtimeSeq(runtimeSeq(element, ','), runtimeRepeat(runtimeSeq(element, ',')), runtimeOptional(element));
+}
+
 export const prec = Object.assign(runtimeDsl('prec'), {
 	left: runtimeDsl('prec', 'left'),
 	right: runtimeDsl('prec', 'right'),

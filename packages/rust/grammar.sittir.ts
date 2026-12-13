@@ -31,6 +31,7 @@ import {
 	narrow,
 	match,
 	vocabulary,
+	tupleElements,
 	enrich,
 	wire
 } from '../codegen/src/dsl/dsl-authoring.ts';
@@ -326,8 +327,6 @@ const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 
 const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
 	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait_form)] as const;
-
-const tupleElements = (element: AuthoringRule) => seq(seq(element, ','), repeat(seq(element, ',')), optional(element));
 
 const staticLifetime = ($: Readonly<Record<string, SymbolRule<string>>>, member: any): any => choice(member, alias('static', $.identifier));
 

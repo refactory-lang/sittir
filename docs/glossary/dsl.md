@@ -8475,6 +8475,10 @@ The authoring surface for `spellings`: it builds a spelling choice from members 
 
 `copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). The copy references the grammar's rules, so a base body reaching a rule enrich minted upstream that the grammar dropped or changed is refused too, once the layer settles (`edit-entry-invalid`, naming the mint; `wire/wire.ts::refuseChangedBaseCopyMints`), and so is one reaching an upstream rule a later rename took the name of (`wire/wire.ts::freshCopyBody`). The source is the upstream rule that bears its name now, and the copied body takes the names now. A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
 
+### `packages/codegen/src/dsl/dsl-authoring.ts::tupleElements`
+
+`tupleElements(element)`: a comma list whose first element always spells its comma, `seq(seq(element, ','), repeat(seq(element, ',')), optional(element))`. A list of one is `x,`, and a longer list ends with or without a trailing comma. A layer writes a tuple's elements with it where one element without a comma is another construct: python's and rust's `(x)` is a parenthesized expression, type or pattern, and only `(x,)` is a one-element tuple. It builds through each runtime's own `seq`, `repeat` and `optional` (`runtimeDsl`), so tree-sitter's CLI and `evaluate()` read the same rule.
+
 ### `packages/codegen/src/dsl/enrich-shapes.ts::EnrichShape`
 
 One shape that enrich rewrote: its code, from the `ENRICH_SHAPES` table, and the name of the rule that held it.
