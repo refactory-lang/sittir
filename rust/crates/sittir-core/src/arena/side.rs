@@ -2173,7 +2173,7 @@ mod tests {
             let edge = Some(EdgeArm { arm: KindId(3), strength: Some(strength) });
             assert_eq!(read_edge(edge_word(edge)), Ok(edge));
         }
-        assert_eq!(SeamStrength::from_code(5), None);
+        assert_eq!(SeamStrength::from_code(6), None);
     }
 }
 

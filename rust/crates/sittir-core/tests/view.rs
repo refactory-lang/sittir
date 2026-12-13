@@ -338,7 +338,7 @@ fn a_separator_with_no_stamp_resolves_its_site_and_a_stamped_one_keeps_its_arm()
 }
 
 #[derive(Default)]
-struct Calls(Vec<String>);
+struct Calls(Vec<String>, Vec<bool>);
 
 impl Output for Calls {
     const LAYS_OUT: bool = true;
@@ -346,7 +346,8 @@ impl Output for Calls {
         self.0.push(s.to_string());
         Ok(())
     }
-    fn gap(&mut self, _: &str, _: GapFacts) -> std::fmt::Result {
+    fn gap(&mut self, _: &str, facts: GapFacts) -> std::fmt::Result {
+        self.1.push(facts.explicit);
         Ok(())
     }
     fn indent(&mut self, _: &str, _: usize) -> std::fmt::Result {
@@ -377,4 +378,27 @@ fn a_list_reports_where_it_opens_separates_and_closes() {
     ListView { template: "({})", ..list(&items, TIGHT, ",", SPACE, false, false) }.render(&mut w).unwrap();
     w.finish().unwrap();
     assert_eq!(out.0, ["(", "open", "Head", "a", ",", "AfterSeparator", "b", "Tail", "close", ")"]);
+}
+
+#[test]
+fn a_gap_is_explicit_when_its_arm_was_named_or_stamped() {
+    static SITES: &[SiteSpec] = &[SiteSpec { default_arm: SPACE, strength: SeamStrength::Declared }];
+    let items = [node("a"), node("b")];
+    let explicit = |after: SeparatorSpacing, options: &ResolvedOptions| {
+        let mut out = Calls::default();
+        let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_options(options);
+        ListView { after, before: SeparatorSpacing { stamped: None, site: None }, ..list(&items, TIGHT, ",", SPACE, false, false) }
+            .render(&mut w)
+            .unwrap();
+        w.finish().unwrap();
+        out.1
+    };
+    let defaults = ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITES), sites: SITES, ..ResolvedOptions::default() };
+    let mut named = defaults.clone();
+    named.set_arm(sittir_core::types::SiteId(0), SPACE);
+    let site = SeparatorSpacing { stamped: None, site: Some(sittir_core::types::SiteId(0)) };
+    let stamped = SeparatorSpacing { stamped: Some(SPACE), site: site.site };
+    assert_eq!(explicit(site, &defaults), [false]);
+    assert_eq!(explicit(site, &named), [true]);
+    assert_eq!(explicit(stamped, &defaults), [true]);
 }

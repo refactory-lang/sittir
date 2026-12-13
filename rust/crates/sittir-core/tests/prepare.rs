@@ -148,11 +148,11 @@ fn at_defaults(sites: &'static [SiteSpec]) -> ResolvedOptions {
 }
 
 #[test]
-fn a_resolved_arm_carries_the_spec_strength_for_the_default_and_declared_otherwise() {
+fn a_resolved_arm_carries_the_spec_strength_for_the_default_and_named_when_set() {
     let mut opts = at_defaults(two_sites());
     opts.set_arm(SiteId(1), KindId(9));
     assert_eq!(opts.site_arm(SiteId(0)), SeamArm { arm: KindId(7), strength: SeamStrength::Cascade });
-    assert_eq!(opts.site_arm(SiteId(1)), SeamArm { arm: KindId(9), strength: SeamStrength::Declared });
+    assert_eq!(opts.site_arm(SiteId(1)), SeamArm { arm: KindId(9), strength: SeamStrength::Named });
 }
 
 fn ws_text(kind: KindId) -> &'static str {
@@ -213,7 +213,7 @@ fn an_edged_node_prepares_its_edges_from_the_edge_row() {
 #[test]
 fn a_wire_stamp_takes_its_site_spec_strength_and_a_render_stamp_keeps_its_own() {
     let opts = edged_options();
-    assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(wire(9)), None), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Declared }));
+    assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(wire(9)), None), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Named }));
     assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(wire(6)), None), Some(SeamArm { arm: KindId(6), strength: SeamStrength::Cascade }));
     assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(stamped(6, SeamStrength::Fallback)), None), Some(SeamArm { arm: KindId(6), strength: SeamStrength::Fallback }));
     assert_eq!(opts.edge_arm(KindId(3), Side::Before, None, None), Some(SeamArm { arm: KindId(5), strength: SeamStrength::Cascade }));
@@ -242,7 +242,7 @@ fn an_edge_arm_picks_its_own_site_and_any_other_arm_the_shared_one() {
     let mut opts = arm_options();
     opts.set_arm(SiteId(2), KindId(9));
     let at = |arm: Option<u16>| opts.edge_arm(KindId(3), Side::Before, None, arm.map(KindId));
-    assert_eq!(at(Some(40)), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Declared }));
+    assert_eq!(at(Some(40)), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Named }));
     assert_eq!(at(Some(41)), Some(SeamArm { arm: KindId(5), strength: SeamStrength::Cascade }));
     assert_eq!(at(Some(42)), at(None));
     assert_eq!(opts.edge_arm(KindId(3), Side::After, None, Some(KindId(40))), Some(SeamArm { arm: KindId(6), strength: SeamStrength::Cascade }));
@@ -274,7 +274,7 @@ fn a_node_prepares_the_edge_of_the_arm_its_slot_holds() {
         prepare_edges(&mut node.edges, KindId(3), arms, &ctx);
         node.edges.before
     };
-    assert_eq!(prepared(Some(SlotValue::Node(Token(41)))), Some(stamped(9, SeamStrength::Declared)));
+    assert_eq!(prepared(Some(SlotValue::Node(Token(41)))), Some(stamped(9, SeamStrength::Named)));
     assert_eq!(prepared(Some(SlotValue::Node(Token(40)))), Some(stamped(5, SeamStrength::Cascade)));
     assert_eq!(prepared(None), Some(stamped(5, SeamStrength::Cascade)));
 }

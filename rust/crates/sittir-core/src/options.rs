@@ -310,11 +310,17 @@ impl ResolvedOptions {
         self.delimiter[site.index()]
     }
 
-    /// Resolve `site` to an arm an options object names. A named arm writes at
-    /// declared strength even when it is the site's default: the caller chose
-    /// it, so it must win a seam merge the default would lose.
+    /// Resolve `site` to an arm an options object names. A named arm weighs as
+    /// a declared one even when it is the site's default: the caller chose it,
+    /// so it must win a seam merge the default would lose.
     pub fn set_arm(&mut self, site: SiteId, arm: KindId) {
-        self.spacing[site.index()] = crate::slot::SeamArm { arm, strength: crate::spacing::SeamStrength::Declared };
+        self.spacing[site.index()] = crate::slot::SeamArm { arm, strength: crate::spacing::SeamStrength::Named };
+    }
+
+    /// Whether an engine or per-call options object named `site`.
+    #[must_use]
+    pub fn is_named(&self, site: SiteId) -> bool {
+        self.spacing.get(site.index()).is_some_and(|arm| arm.strength == crate::spacing::SeamStrength::Named)
     }
 
     /// What one side of a kind's edge writes: the stamp when one is set (at its
@@ -353,7 +359,11 @@ impl ResolvedOptions {
         let site = site.index();
         match stamped {
             Some(EdgeArm { arm, strength: Some(strength) }) => crate::slot::SeamArm { arm, strength },
-            Some(EdgeArm { arm, strength: None }) => self.sites[site].seam(arm),
+            Some(EdgeArm { arm, strength: None }) => {
+                let seam = self.sites[site].seam(arm);
+                let strength = if seam.strength == crate::spacing::SeamStrength::Declared { crate::spacing::SeamStrength::Named } else { seam.strength };
+                crate::slot::SeamArm { arm, strength }
+            }
             None => self.spacing[site],
         }
     }
@@ -772,7 +782,7 @@ impl InferredOptions {
             table.indent.clone_from(indent);
         }
         for &(site, arm) in &self.edges {
-            table.set_arm(site, arm);
+            table.spacing[site.index()] = crate::slot::SeamArm { arm, strength: crate::spacing::SeamStrength::Declared };
         }
         table
     }

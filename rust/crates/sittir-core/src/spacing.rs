@@ -131,6 +131,9 @@ pub enum SeamStrength {
     Declared = 2,
     Slot = 3,
     Trivia = 4,
+    /// A site's arm the caller's options object named. It weighs what
+    /// `Declared` does.
+    Named = 5,
 }
 
 impl SeamStrength {
@@ -143,8 +146,30 @@ impl SeamStrength {
             2 => Some(Self::Declared),
             3 => Some(Self::Slot),
             4 => Some(Self::Trivia),
+            5 => Some(Self::Named),
             _ => None,
         }
+    }
+
+    /// The strength this one is compared at where two marks meet.
+    #[must_use]
+    pub const fn weight(self) -> Self {
+        match self {
+            Self::Named => Self::Declared,
+            other => other,
+        }
+    }
+
+    /// Whether the caller or the node asked for the mark's spelling.
+    #[must_use]
+    pub const fn is_explicit(self) -> bool {
+        matches!(self, Self::Named | Self::Slot | Self::Trivia)
+    }
+
+    /// The heavier of two marks' strengths; this one on a tie.
+    #[must_use]
+    pub fn or_heavier(self, other: Self) -> Self {
+        if other.weight() > self.weight() { other } else { self }
     }
 }
 
@@ -198,6 +223,9 @@ pub struct SpacingWriter<'a, O: Output + ?Sized> {
     indent_pending: bool,
     seam: Option<SeamRank>,
     seam_strength: SeamStrength,
+    /// Whether any mark that met at the held seam was asked for
+    /// (`SeamStrength::is_explicit`).
+    seam_explicit: bool,
     seam_set: LayoutKinds,
     seam_pick: LayoutKinds,
     seam_token: Option<SeamToken>,
@@ -387,6 +415,7 @@ struct HeldContext {
     indent_armed: bool,
     seam: Option<SeamRank>,
     seam_strength: SeamStrength,
+    seam_explicit: bool,
     seam_set: LayoutKinds,
     seam_pick: LayoutKinds,
     seam_token: Option<SeamToken>,
@@ -675,6 +704,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             indent_pending: false,
             seam: None,
             seam_strength: SeamStrength::Fallback,
+            seam_explicit: false,
             seam_set: LayoutKinds::NONE,
             seam_pick: LayoutKinds::NONE,
             seam_token: None,
@@ -1124,6 +1154,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             indent_armed: self.depth.levels(self.sources).arm(false),
             seam: self.seam.take(),
             seam_strength: std::mem::replace(&mut self.seam_strength, SeamStrength::Fallback),
+            seam_explicit: self.seam_explicit,
             seam_set: std::mem::take(&mut self.seam_set),
             seam_pick: std::mem::take(&mut self.seam_pick),
             seam_token: self.seam_token.take(),
@@ -1142,6 +1173,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.depth.levels(self.sources).arm(held.indent_armed);
         self.seam = held.seam;
         self.seam_strength = held.seam_strength;
+        self.seam_explicit = held.seam_explicit;
         self.seam_set = held.seam_set;
         self.seam_pick = held.seam_pick;
         self.seam_token = held.seam_token;
@@ -1334,7 +1366,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.flushed_template = Some(payload.set);
         }
         let text = self.payload_text(payload);
-        let facts = GapFacts { admits_break: payload.set.has(LayoutKinds::NEWLINE), explicit: false };
+        let facts = GapFacts { admits_break: payload.set.has(LayoutKinds::NEWLINE), explicit: self.seam_explicit };
         self.write_as(text, Some(facts))
     }
 
@@ -1576,6 +1608,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let end = self.document && side == crate::options::Side::After;
         let floor = self.seam_token == Some(SeamToken::Lexeme) || (!end && self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks());        if !(floor && self.seam.is_some_and(|held| held >= gap.rank())) {
             self.set_payload(Payload { set: gap, pick: gap });
+            self.seam_explicit = strength.is_explicit();
             self.seam_strength = strength;
             self.seam_is_flank = false;
             self.seam_token = None;
@@ -1594,8 +1627,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if self.glued.is_some_and(|glued| glued.refuses(strength == SeamStrength::Trivia, breaks)) {
             return false;
         }
+        self.seam_explicit = (self.seam.is_some() && self.seam_explicit) || strength.is_explicit();
         if let Some(current) = self.seam {
-            let keeps = match strength.cmp(&self.seam_strength) {
+            let keeps = match strength.weight().cmp(&self.seam_strength.weight()) {
                 std::cmp::Ordering::Less => true,
                 std::cmp::Ordering::Greater => false,
                 std::cmp::Ordering::Equal if flank != self.seam_is_flank => self.seam_is_flank,
@@ -1607,7 +1641,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                 return false;
             }
         }
-        let strength = if self.line_end_held.is_some() { strength.max(self.seam_strength) } else { strength };
+        let strength = if self.line_end_held.is_some() { strength.or_heavier(self.seam_strength) } else { strength };
         if self.glued.is_some() {
             self.tail = None;
         }
@@ -1815,7 +1849,8 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn separator_at(&mut self, site: crate::types::SiteId) {
         debug_assert!(self.options.is_some(), "a render that writes option sites must attach the resolved options");
         if let Some(options) = self.options {
-            self.site_with(options.site_arm(site).arm, SeamStrength::Declared);
+            let strength = if options.is_named(site) { SeamStrength::Named } else { SeamStrength::Declared };
+            self.site_with(options.site_arm(site).arm, strength);
         }
     }
 
@@ -2110,6 +2145,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             kinds: payload.set,
             pick: payload.pick,
             strength: std::mem::replace(&mut self.seam_strength, SeamStrength::Fallback),
+            explicit: self.seam_explicit,
             token: self.seam_token.take(),
             flank: std::mem::replace(&mut self.seam_is_flank, false),
             root: std::mem::replace(&mut self.seam_is_root, false),
@@ -2131,12 +2167,14 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
                 self.set_payload(Payload { set: held.kinds, pick: held.pick });
                 self.seam_is_flank = held.flank;
             }
-            self.seam_strength = self.seam_strength.max(held.strength);
+            self.seam_explicit |= held.explicit;
+            self.seam_strength = self.seam_strength.or_heavier(held.strength);
             self.seam_is_root |= held.root;
             return;
         }
         let was = (self.seam, self.seam_strength);
         self.merge_payload(Payload { set: held.kinds, pick: held.pick }, held.strength, held.flank);
+        self.seam_explicit |= held.explicit && self.seam.is_some();
         if held.token.is_some() && (self.seam, self.seam_strength) != was {
             self.seam_token = held.token;
         }

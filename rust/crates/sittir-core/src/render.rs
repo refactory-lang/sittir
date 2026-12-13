@@ -995,6 +995,8 @@ pub struct HeldSeam {
     pub kinds: crate::layout_kinds::LayoutKinds,
     pub pick: crate::layout_kinds::LayoutKinds,
     pub strength: crate::spacing::SeamStrength,
+    /// Whether any mark that met there was asked for.
+    pub explicit: bool,
     pub token: Option<crate::spacing::SeamToken>,
     pub flank: bool,
     pub root: bool,

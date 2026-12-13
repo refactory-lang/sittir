@@ -9,6 +9,7 @@
 //! how a boolean primitive renders its keyword.
 
 use crate::output::ListPlace;
+use crate::spacing::SeamStrength;
 use crate::render::{Render, RenderResult, RenderSink};
 use crate::slot::SlotValue;
 use crate::types::KindId;
@@ -265,7 +266,7 @@ pub struct SeparatorSpacing {
 impl SeparatorSpacing {
     fn write(self, w: &mut dyn RenderSink) {
         match (self.stamped, self.site) {
-            (Some(arm), _) => w.site(arm),
+            (Some(arm), _) => w.site_with(arm, SeamStrength::Named),
             (None, Some(site)) => w.separator_at(site),
             (None, None) => {}
         }
