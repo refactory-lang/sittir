@@ -6245,6 +6245,10 @@ Token rules grouped by body (`tokenBodyKey`), in the order given: for each body,
 
 Rewrites each alias to a word display (`wordDisplaysOf`) to the word itself, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites. Only a choice holding a site it rewrote drops an equal arm.
 
+### `packages/codegen/src/dsl/rule-transforms.ts::shownDisplaysOf`
+
+Each symbol mapped to the displays the rules show it as: the value of every named alias site whose content is that symbol. `displayFamiliesOf` reads it to decide whether a copy's display is one its source is shown as. It counts every site, declared or not, unlike `unaliasOverloadedDisplays`, which collects only the sites no family declares.
+
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
 A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
@@ -7086,7 +7090,7 @@ Fills the options from a pass's output: `name` when the config gives none, its l
 ### `packages/codegen/src/dsl/layer.ts::enrichFixpoint`
 
 Runs enrich once over a layer's result, with the sidecars of the base it completed (`enrich.ts::withEnrichSidecarsOf`)
-and the display families an effect log declares (`verbs/effects.ts::displayFamiliesOf`), and names every rule enrich
+and the display families the layer's effect log declares (`verbs/effects.ts::displayFamiliesOf`) over the displays its rules show each rule as (`rule-transforms.ts::shownDisplaysOf`), and names every rule enrich
 would add, remove or change, sorted, with the fields enrich adds to them (`fieldsAddedTo`), so the diagnostic can name the
 field the author must write (`fixpointProposal`). A merge a layer declared therefore passes. The result is the `LayerFixpoint`: the checked run, which the layer above
 takes as its base, and the `layer-not-enrich-fixpoint` naming those rules at the layer's depth, or none.

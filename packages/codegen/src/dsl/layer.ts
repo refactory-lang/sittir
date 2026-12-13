@@ -26,7 +26,8 @@ import { ruleOf, symbolNames } from './rule-patterns.ts';
 import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
-import type { DisplayFamilies } from './rule-transforms.ts';
+import { shownDisplaysOf } from './rule-transforms.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
 import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect, type Provenance } from './verbs/effects.ts';
@@ -324,8 +325,9 @@ function layerResult(ctx: LayerCtx, bodies: ReadonlyMap<string, unknown>, lists:
 	});
 }
 
-function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, displayFamilies: DisplayFamilies): LayerFixpoint {
+function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[]): LayerFixpoint {
 	const before = baseRulesOf<unknown>(result) ?? {};
+	const displayFamilies = displayFamiliesOf(effects, shownDisplaysOf(before as Record<string, AnyRule>));
 	const checked = enrich(withEnrichSidecarsOf(result, ctx.base), { displayFamilies }) as unknown as GrammarResult;
 	const after = baseRulesOf<unknown>(checked) ?? {};
 	const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])]
@@ -611,9 +613,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	};
 	const effects = [...(ctx.inherited?.effects ?? []), ...ctx.effects];
 	const result = layerResult(ctx, bodies, lists);
-	const displayFamilies = displayFamiliesOf(effects);
 	let fixpointResult: LayerFixpoint | undefined;
-	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, displayFamilies));
+	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects));
 	const generated = ctx.config.generated === true;
 	if (!generated) ctx.diagnostics.push(...fixpoint().diagnostics);
 	const own = ownRecordsOf(wire, { supertypes: [...symbolNamesOf(supertypes)], roles, unmatchedGroups: unmatchedGroupPatterns(rules, baseRules, wire) });

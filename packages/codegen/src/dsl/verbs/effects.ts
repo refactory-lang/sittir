@@ -544,12 +544,12 @@ function leadEffectOf(lead: LeadCopies, rules: Readonly<Record<string, unknown>>
 	};
 }
 
-export function displayFamiliesOf(effects: readonly Effect[]): DisplayFamilies {
+export function displayFamiliesOf(effects: readonly Effect[], shown: ReadonlyMap<string, ReadonlySet<string>>): DisplayFamilies {
 	const members = new Map<string, Set<string>>();
 	const add = (display: string, member: string): void => void members.set(display, (members.get(display) ?? new Set()).add(member));
 	for (const effect of effects) {
 		if (effect.kind === 'alias') add(effect.to, effect.from);
-		if (effect.kind === 'copy' && effect.display === effect.source) {
+		if (effect.kind === 'copy' && effect.display !== undefined && (effect.display === effect.source || shown.get(effect.source)?.has(effect.display) === true)) {
 			add(effect.display, effect.source);
 			add(effect.display, effect.copy);
 		}

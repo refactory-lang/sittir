@@ -27,10 +27,13 @@ An alias edit's effect: the member displayed as `from` now shows as `to`. On inh
 ### `packages/codegen/src/dsl/verbs/effects.ts::displayFamiliesOf`
 
 The display families an effect log declares (`rule-transforms.ts::DisplayFamilies`): each display that alias effects
-give two or more distinct members (`AliasEffect.to`), with those members (`from`). A copy shown as its source
-(`CopyEffect.display` is its `source`) puts the source and the copy in the source's family, since the tree shows both
-storages under the source's name. A display that one member shows, however often, is not a family. Enrich's fixpoint
-run reads them (`layer.ts::enrichFixpoint`).
+give two or more distinct members (`AliasEffect.to`), with those members (`from`). A copy shown as a display its source
+is shown as puts the source and the copy in that display's family, since the tree shows both storages under it. A
+source is shown as its own name, or as the display of a named alias site that holds it (`shown`, from
+`rule-transforms.ts::shownDisplaysOf`). So a copy of a hidden list shown as the list's visible kind keeps that kind, as a
+copy of a visible kind shown as that kind does. A copy shown as a display its source is never shown as declares nothing,
+and enrich's overload check gives it a display of its own. A display that one member shows, however often, is not a
+family. Enrich's fixpoint run reads them (`layer.ts::enrichFixpoint`).
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::RenameEffect`
 
