@@ -150,7 +150,6 @@ export const buildWherePredicates = dispatched(() => backend().buildWherePredica
 export const buildTypeParametersElements = dispatched(() => backend().buildTypeParametersElements);
 export const buildUseClauses = dispatched(() => backend().buildUseClauses);
 export const buildParametersElements = dispatched(() => backend().buildParametersElements);
-export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildUseBoundsElements = dispatched(() => backend().buildUseBoundsElements);
 export const buildTypeArgumentsElements = dispatched(() => backend().buildTypeArgumentsElements);
 export const buildArgumentsElements = dispatched(() => backend().buildArgumentsElements);
@@ -163,6 +162,8 @@ export const buildOrPatternElements = dispatched(() => backend().buildOrPatternE
 export const buildDynamicTypeElements = dispatched(() => backend().buildDynamicTypeElements);
 export const buildAbstractTypeElements = dispatched(() => backend().buildAbstractTypeElements);
 export const buildBoundedTypeElements = dispatched(() => backend().buildBoundedTypeElements);
+export const buildParenthesizedType = dispatched(() => backend().buildParenthesizedType);
+export const buildTupleTypeElements = dispatched(() => backend().buildTupleTypeElements);
 export const buildAttributedElement = dispatched(() => backend().buildAttributedElement);
 export const buildArrayExpressionListElements = dispatched(() => backend().buildArrayExpressionListElements);
 export const buildTupleExpressionElements = dispatched(() => backend().buildTupleExpressionElements);
@@ -243,6 +244,7 @@ export const buildArgument = dispatched(() => backend().buildArgument);
 export const buildAttributedOrderedField = dispatched(() => backend().buildAttributedOrderedField);
 export const buildTypeArgument = dispatched(() => backend().buildTypeArgument);
 export const buildMatchBlockArms = dispatched(() => backend().buildMatchBlockArms);
+export const buildParenthesizedTraitBound = dispatched(() => backend().buildParenthesizedTraitBound);
 export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildOrPatternList = dispatched(() => backend().buildOrPatternList);
 export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
@@ -425,7 +427,6 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	use_clauses: buildUseClauses,
 	parameters_elements: buildParametersElements,
-	types: buildTypes,
 	use_bounds_elements: buildUseBoundsElements,
 	type_arguments_elements: buildTypeArgumentsElements,
 	arguments_elements: buildArgumentsElements,
@@ -438,6 +439,8 @@ export const _factoryMap = {
 	dynamic_type_elements: buildDynamicTypeElements,
 	abstract_type_elements: buildAbstractTypeElements,
 	bounded_type_elements: buildBoundedTypeElements,
+	parenthesized_type: buildParenthesizedType,
+	tuple_type_elements: buildTupleTypeElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -518,6 +521,7 @@ export const _factoryMap = {
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
+	parenthesized_trait_bound: buildParenthesizedTraitBound,
 	wildcard_pattern: buildWildcardPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,

@@ -5947,6 +5947,66 @@
 			"field": "parenthesized_expression_after"
 		}
 	],
+	"parenthesized_trait_bound": [
+		{
+			"kind": "seam",
+			"field": "parenthesized_trait_bound_before"
+		},
+		{
+			"kind": "text",
+			"text": "("
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "type"
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_before"
+		},
+		{
+			"kind": "text",
+			"text": ")"
+		},
+		{
+			"kind": "seam",
+			"field": "parenthesized_trait_bound_after"
+		}
+	],
+	"parenthesized_type": [
+		{
+			"kind": "seam",
+			"field": "parenthesized_type_before"
+		},
+		{
+			"kind": "text",
+			"text": "("
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "type"
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_before"
+		},
+		{
+			"kind": "text",
+			"text": ")"
+		},
+		{
+			"kind": "seam",
+			"field": "parenthesized_type_after"
+		}
+	],
 	"patterns": [
 		{
 			"kind": "seam",
@@ -8364,7 +8424,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "types"
+			"name": "elements"
 		},
 		{
 			"kind": "seam",
@@ -8377,6 +8437,20 @@
 		{
 			"kind": "seam",
 			"field": "tuple_type_after"
+		}
+	],
+	"tuple_type_elements": [
+		{
+			"kind": "seam",
+			"field": "tuple_type_elements_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item"
+		},
+		{
+			"kind": "seam",
+			"field": "tuple_type_elements_after"
 		}
 	],
 	"type_argument": [
@@ -8749,20 +8823,6 @@
 		{
 			"kind": "seam",
 			"field": "type_parameters_elements_after"
-		}
-	],
-	"types": [
-		{
-			"kind": "seam",
-			"field": "types_before"
-		},
-		{
-			"kind": "slot",
-			"name": "item"
-		},
-		{
-			"kind": "seam",
-			"field": "types_after"
 		}
 	],
 	"unary_expression": [

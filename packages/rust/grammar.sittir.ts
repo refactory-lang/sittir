@@ -172,6 +172,19 @@ const TRAIT_OBJECT_BOUNDS_GAP = {
 	relaxed: [{ text: 'type A = &?Sized;\n', form: [{ symbol: 'removed_trait_bound' }], kind: '_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }]
 } as const;
 
+const PARENTHESIZED_TYPE_MEANING =
+	"rustc reads `(T)` as a parenthesized type (TyKind::Paren), as syn does (Type::Paren), and only `(T,)` as a one-element tuple (TyKind::Tup); upstream's tuple_type takes both, so `(T)` reads as a tuple and a one-element tuple's comma is optional to the writer";
+
+const PARENTHESIZED_TYPE_GAP = [{ text: 'type A = (B);\n', form: ['(', { symbol: '_type' }, ')'], kind: 'tuple_type', meaning: PARENTHESIZED_TYPE_MEANING }] as const;
+
+const PARENTHESIZED_BOUND_PRODUCTION =
+	'Rust reference TraitBound: `?`? ForLifetimes? TypePath, or the same in parentheses, so a parenthesized bound holds one trait path; rustc refuses `dyn (&B)` ("expected a trait, found type"), `dyn (\'a)` ("lifetime bounds may not be parenthesized") and a tuple before `+` (E0178 "expected a path on the left-hand side of `+`")';
+
+const PARENTHESIZED_BOUND_WITNESSES = {
+	dynamic: [{ text: 'type A = Box<dyn (&B) + C>;\n', form: ['dyn', { symbol: 'tuple_type' }], kind: 'dynamic_type', production: PARENTHESIZED_BOUND_PRODUCTION }],
+	bare: [{ text: 'type A = (B, C) + D;\n', form: [{ symbol: 'tuple_type' }, '+', { symbol: '_type' }], kind: 'bounded_type', production: PARENTHESIZED_BOUND_PRODUCTION }]
+} as const;
+
 const TRAIT_BOUND_PRODUCTION =
 	"Rust reference TraitBound: `?`? ForLifetimes? TypePath, or the same in parentheses. `?` and `for<...>` each take one trait path, so a `+` after either starts the next bound, and rustc refuses `??Sized` (\"expected a trait, found type\") and `for<'a> ?Sized` (\"`for<...>` binder not allowed with `?` trait polarity modifier\")";
 
@@ -300,8 +313,10 @@ const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($)] as const;
 
-const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>) =>
-	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, $.function_type_trait_form] as const;
+const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
+	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait_form)] as const;
+
+const tupleElements = (element: Parameters<typeof seq>[0]) => seq(seq(element, ','), repeat(seq(element, ',')), optional(element));
 
 const staticLifetime = ($: Readonly<Record<string, SymbolRule<string>>>, member: any): any => choice(member, alias('static', $.identifier));
 
@@ -867,7 +882,17 @@ export default grammar(enrich(base), wire({
 		removed_trait_bound: reauthored('accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.relaxed, ($, original) => edit(original, { 'type:': $._bound_type })),
 		higher_ranked_trait_bound: reauthored('accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.higherRanked, ($, original) => edit(original, { 'type:': choice(...traitPaths($)) })),
 
-		_trait_object_bound: vocabulary(($) => choice($.lifetime, $.use_bounds, $.higher_ranked_trait_bound, $.removed_trait_bound, ...traitPaths($), $.tuple_type)),
+		// rustc reads a `+` after Fn-sugar's return as the next bound, never inside the return type.
+		_trait_object_bound: vocabulary(($) =>
+			choice(
+				$.lifetime,
+				$.use_bounds,
+				$.higher_ranked_trait_bound,
+				$.removed_trait_bound,
+				...traitPaths($, (form) => prec.dynamic(1, form)),
+				alias(edit(copy('parenthesized_type'), { 'type:': choice(...traitPaths($), $.bounded_type) }), $.parenthesized_trait_bound)
+			)
+		),
 		_dynamic_type_elements: vocabulary(($) => traitObjectBounds($)),
 		_abstract_type_elements: vocabulary(($) => traitObjectBounds($)),
 		_bounded_type_elements: vocabulary(($) =>
@@ -876,11 +901,21 @@ export default grammar(enrich(base), wire({
 		bounded_type: reauthored(
 			[
 				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.bare],
-				['rejects-valid-syntax', BARE_HIGHER_RANKED_WITNESSES]
+				['rejects-valid-syntax', BARE_HIGHER_RANKED_WITNESSES],
+				['accepts-invalid-syntax', PARENTHESIZED_BOUND_WITNESSES.bare]
 			],
 			($) => prec.left(-1, field('elements', alias($._bounded_type_elements, $.bounded_type_elements)))
 		),
-		dynamic_type: reauthored('semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.dynamic, ($) => seq('dyn', field('elements', alias($._dynamic_type_elements, $.dynamic_type_elements)))),
+		dynamic_type: reauthored(
+			[
+				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.dynamic],
+				['accepts-invalid-syntax', PARENTHESIZED_BOUND_WITNESSES.dynamic]
+			],
+			($) => seq('dyn', field('elements', alias($._dynamic_type_elements, $.dynamic_type_elements)))
+		),
+		parenthesized_type: vocabulary(($) => seq('(', field('type', $._type), ')')),
+		_tuple_type_elements: vocabulary(($) => tupleElements(field('item', $._type))),
+		tuple_type: reauthored('semantic-gap', PARENTHESIZED_TYPE_GAP, ($) => seq('(', field('elements', alias($._tuple_type_elements, $.tuple_type_elements)), ')')),
 		abstract_type: reauthored('semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.abstract, ($) =>
 			seq('impl', field('elements', alias($._abstract_type_elements, $.abstract_type_elements)))
 		),
@@ -1111,7 +1146,7 @@ export default grammar(enrich(base), wire({
 				['accepts-invalid-syntax', TYPE_METAVARIABLE_WITNESSES],
 				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.relaxed]
 			],
-			($, original) => edit(original, { '.': narrow.except(match('metavariable'), match('removed_trait_bound')) })
+			($, original) => choice(...edit(original, { '.': narrow.except(match('metavariable'), match('removed_trait_bound')) }).members, $.parenthesized_type)
 		),
 		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),

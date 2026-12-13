@@ -273,7 +273,7 @@ export const records = {
 		element: { word: 2, width: 1, forms: 3, built: 2 },
 		length: { word: 3, width: 1, forms: 3, built: 3 }
 	},
-	TupleTypeNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, forms: 1, built: 2 } },
+	TupleTypeNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
 	GenericFunctionNode: {
 		words: 4,
 		builtWords: 4,
@@ -568,7 +568,6 @@ export const records = {
 	TypeParametersElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	UseClausesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ParametersElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
-	TypesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	UseBoundsElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	TypeArgumentsElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	ArgumentsElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
@@ -585,6 +584,8 @@ export const records = {
 	DynamicTypeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	AbstractTypeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	BoundedTypeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	ParenthesizedTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
+	TupleTypeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	AttributedElementNode: {
 		words: 4,
 		builtWords: 4,
@@ -949,6 +950,7 @@ export const records = {
 		trait_bounds: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	MatchBlockArmsNode: { words: 3, builtWords: 3, arms: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	ParenthesizedTraitBoundNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 1, built: 2 } },
 	OrPatternListNode: {
 		words: 4,
 		builtWords: 4,

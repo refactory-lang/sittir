@@ -20,6 +20,7 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 		| 'delimTokenTreeBracket'
 		| 'delimTokenTreeParen'
 		| 'parenthesizedExpression'
+		| 'parenthesizedType'
 		| 'pointerTypeConst'
 		| 'pointerTypeMut'
 		| 'rangeExpressionLowerBounded'

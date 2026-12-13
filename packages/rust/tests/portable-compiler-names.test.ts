@@ -49,7 +49,21 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y17', "fn f() where for<'a> fn(&'a u8): Copy {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: { $path: 'type.function', typeParameters: [] } }, []],
 	['Y17', 'fn f() where fn(u8): Copy {}\n', 'clause.where.predicate', { left: { $path: 'type.function' } }, []],
 	['Y22', 'extern crate self as x;\n', 'statement.import.package', { alias: 'x' }, []],
-	['Y22', "type A = &'static u8;\n", 'type.reference', { lifetime: { $path: 'identifier.lifetime', name: 'static' } }, []]
+	['Y22', "type A = &'static u8;\n", 'type.reference', { lifetime: { $path: 'identifier.lifetime', name: 'static' } }, []],
+	['Y18', 'type A = Fn() -> B + C;\n', 'type.dynamic.bare', { bounds: [{ $path: 'type.function', trait: 'Fn', returnType: 'B' }, 'C'] }, []],
+	['Y18', 'type A = &dyn B;\n', 'type.reference', { type: { $path: 'type.dynamic', bounds: ['B'] } }, []],
+	['Y18', 'fn f(x: &impl B) {}\n', 'type.reference', { type: { $path: 'type.abstract', bounds: ['B'] } }, []],
+	['Y18', "type A = &for<'a> Fn(&'a u8);\n", 'type.reference', { type: { $path: 'type.dynamic.bare', bounds: [{ $path: 'clause.bounds.higher_ranked' }] } }, []],
+	['Y18', 'type A = &?Sized;\n', 'type.reference', { type: { $path: 'type.dynamic.bare', bounds: [{ $path: 'clause.bounds.removed' }] } }, []],
+	['Y18', 'type A = fn() -> &dyn B;\n', 'type.function', { returnType: { $path: 'type.reference', type: { $path: 'type.dynamic', bounds: ['B'] } } }, []],
+	['Y18', 'type A = Box<dyn Fn() -> u8 + Send>;\n', 'type.dynamic', { bounds: [{ $path: 'type.function', trait: 'Fn', returnType: 'u8' }, 'Send'] }, []],
+	['Y18', 'fn f() -> impl A + B {}\n', 'declaration.function', { returnType: { $path: 'type.abstract', bounds: ['A', 'B'] } }, []],
+	['Y18', 'type A = (B);\n', 'type.parenthesized', { type: 'B' }, []],
+	['Y18', 'type A = (B,);\n', 'type.tuple', { elements: ['B'] }, []],
+	['Y18', 'type A = &(dyn B + C);\n', 'type.reference', { type: { $path: 'type.parenthesized', type: { $path: 'type.dynamic', bounds: ['B', 'C'] } } }, []],
+	['Y18', 'type A = Box<dyn (B) + C>;\n', 'type.dynamic', { bounds: [{ $path: 'type.parenthesized', type: 'B' }, 'C'] }, []],
+	['Y18', 'type A = Box<dyn (?Sized) + C>;\n', 'type.dynamic', { bounds: [{ $path: 'type.parenthesized', type: { $path: 'type.dynamic.bare' } }, 'C'] }, []],
+	['Y18', 'type A = (B) + C;\n', 'type.dynamic.bare', { bounds: [{ $path: 'type.parenthesized', type: 'B' }, 'C'] }, []]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -59,7 +73,22 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y22', 'fn f() {\n    let fn = 1;\n}\n'],
 	['Y22', 'type F = Box<dyn fn(u8)>;\n'],
 	['Y22', 'fn f() {\n    \'fn: loop {}\n}\n'],
-	['Y22', "fn f<'fn>() {}\n"]
+	['Y22', "fn f<'fn>() {}\n"],
+	['Y18', 'type A = &B + C;\n'],
+	['Y18', 'type A = &dyn B + C;\n'],
+	['Y18', "type A = &'a dyn B + C;\n"],
+	['Y18', "type A = &dyn for<'a> Fn(&'a u8) + Send;\n"],
+	['Y18', 'type A = &?Sized + B;\n'],
+	['Y18', 'type A = *const dyn B + C;\n'],
+	['Y18', 'type A = *mut B + C;\n'],
+	['Y18', 'type A = fn() -> B + C;\n'],
+	['Y18', 'type A = fn() -> impl B + C;\n'],
+	['Y18', 'type A = &Fn() -> B + C;\n'],
+	['Y18', 'fn f(x: &impl A + B) {}\n'],
+	['Y18', 'type A = (B, C) + D;\n'],
+	['Y18', 'type A = Box<dyn (&B) + C>;\n'],
+	['Y18', "type A = Box<dyn ('a) + C>;\n"],
+	['Y18', 'type A = Box<dyn (B + C)>;\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [

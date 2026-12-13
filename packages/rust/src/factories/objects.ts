@@ -6813,7 +6813,7 @@ export function objectArrayType$with$length(this: WithMembers, ...args: unknown[
 	return callSetter(this, 'length', args);
 }
 
-export function buildTupleType<V extends Admit<T.Types>>(
+export function buildTupleType<V extends Admit<T.TupleTypeElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTupleType>;
 export function buildTupleType<A extends NonEmptyArray<Admit<T.Type>>>(
@@ -6830,7 +6830,7 @@ export function buildTupleType(...args: unknown[]) {
 	const built =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Types as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.TupleTypeElements as const);
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -6845,20 +6845,22 @@ export function buildTupleType(...args: unknown[]) {
 	}
 	return built && args[1] === undefined
 		? _buildTupleType(args[0] as Parameters<typeof _buildTupleType>[0])
-		: _buildTupleType((buildTypes as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildTupleType>[0]);
+		: _buildTupleType(
+				(buildTupleTypeElements as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildTupleType>[0]
+			);
 }
-function _buildTupleType(value: Admit<T.Types>): T.TupleType.Bound {
-	const _types = hydrateStored(value);
-	const listView = ownerView(_types, '_item');
-	if (listView.length === undefined) refuseParsedStub('_types');
+function _buildTupleType(value: Admit<T.TupleTypeElements>): T.TupleType.Bound {
+	const _elements = hydrateStored(value);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'tuple_type', { types: _types });
+	if (handle !== undefined) admitChildren(handle, 'tuple_type', { elements: _elements });
 	const node = {
 		$type: TSKindId.TupleType as const,
-		_types,
+		_elements,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		types: objectTupleType$types,
+		elements: objectTupleType$elements,
 		length: listView.length,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -6902,7 +6904,7 @@ function _buildTupleType(value: Admit<T.Types>): T.TupleType.Bound {
 		[WITH]: buildTupleType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { types: objectTupleType$with$types, [RECEIVER]: node };
+	node.$with = { elements: objectTupleType$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdListItems(node, heldItems(listView.list));
 	return node as unknown as T.TupleType.Bound;
@@ -6911,11 +6913,11 @@ function _buildTupleType(value: Admit<T.Types>): T.TupleType.Bound {
 function buildTupleType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'types':
+		case 'elements':
 			return hoistedWith(
 				node,
-				'types',
-				'_types',
+				'elements',
+				'_elements',
 				'items',
 				false,
 				undefined,
@@ -6926,26 +6928,27 @@ function buildTupleType$with(node: Held, setter: string, args: readonly unknown[
 						rebuilt(node, handle, () =>
 							listSlotWith(
 								args,
-								{ kind: TSKindId.Types as const, optional: false, make: buildTypes },
-								(value: Admit<NonNullable<T.Types>>) => _buildTupleType(value)
+								{ kind: TSKindId.TupleTypeElements as const, optional: false, make: buildTupleTypeElements },
+								(value: Admit<NonNullable<T.TupleTypeElements>>) => _buildTupleType(value)
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+					((v: readonly never[]) =>
+						(buildTupleTypeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Types
+				TSKindId.TupleTypeElements
 			);
 	}
 	throw new Error(`tuple_type has no $with.${setter}`);
 }
-const objectTupleType$types$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
-export function objectTupleType$types(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_types'), objectTupleType$types$hops, true);
+const objectTupleType$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
+export function objectTupleType$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_elements'), objectTupleType$elements$hops, true);
 }
-export function objectTupleType$with$types(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'types', args);
+export function objectTupleType$with$elements(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'elements', args);
 }
 
 export const buildUnitType: TSKindId.UnitType = TSKindId.UnitType;
@@ -7308,7 +7311,7 @@ export function buildBoundedType<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildBoundedType>;
@@ -7931,7 +7934,7 @@ export function buildAbstractType<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildAbstractType>;
@@ -8036,7 +8039,7 @@ export function buildDynamicType<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildDynamicType>;
@@ -10886,7 +10889,7 @@ export function buildClosureParameters(
 		[
 			[
 				329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316, 321,
-				314, 322, 323, 318, 319, 481, 484, 436, 422, 423, 421, 437, 438
+				314, 322, 323, 318, 319, 483, 486, 438, 423, 424, 422, 439, 440
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -14228,118 +14231,6 @@ export function objectParametersElements$with$delimiter(this: WithMembers, ...ar
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildTypes>;
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildTypes>;
-export function buildTypes(...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type>)[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
-	return _buildTypes(elements, options);
-}
-function _buildTypes(
-	elements: NonEmptyArray<Admit<T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
-): T.Types.Bound {
-	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
-	const _delimiter = options.delimiter;
-	const listedLength = storedElements(_item).length;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
-	const node = {
-		$type: TSKindId.Types as const,
-		_item,
-		_delimiter,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		items: objectTypes$items,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: _delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: elements,
-		[OPTIONS]: options,
-		[WITH]: buildTypes$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { items: objectTypes$with$items, delimiter: objectTypes$with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
-	return node as unknown as T.Types.Bound;
-}
-
-function buildTypes$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Type>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	switch (setter) {
-		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildTypes(options, ...vs))
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
-				rebuilt(node, handle, () => buildTypes({ ...options, delimiter: v }, ...elements))
-			);
-	}
-	throw new Error(`types has no $with.${setter}`);
-}
-export function objectTypes$items(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_item');
-}
-export function objectTypes$with$items(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'items', args);
-}
-export function objectTypes$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
-}
-
 export function buildUseBoundsElements<A extends NonEmptyArray<Admit<T.Lifetime | T.Identifier>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildUseBoundsElements>;
@@ -15354,7 +15245,7 @@ export function buildDynamicTypeElements<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): T.DynamicTypeElements.Bound;
@@ -15369,7 +15260,7 @@ export function buildDynamicTypeElements(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.DynamicTypeElements.Bound {
@@ -15419,7 +15310,7 @@ function buildDynamicTypeElements$with(node: Held, setter: string, args: readonl
 									| T.QualifiedIdentifier
 									| T.GenericType
 									| T.FunctionTypeTraitForm
-									| T.TupleType
+									| T.ParenthesizedTraitBound
 								>
 							>
 						) => buildDynamicTypeElements(...restItems('items', vs))
@@ -15447,7 +15338,7 @@ export function buildAbstractTypeElements<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): T.AbstractTypeElements.Bound;
@@ -15462,7 +15353,7 @@ export function buildAbstractTypeElements(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.AbstractTypeElements.Bound {
@@ -15517,7 +15408,7 @@ function buildAbstractTypeElements$with(node: Held, setter: string, args: readon
 									| T.QualifiedIdentifier
 									| T.GenericType
 									| T.FunctionTypeTraitForm
-									| T.TupleType
+									| T.ParenthesizedTraitBound
 								>
 							>
 						) => buildAbstractTypeElements(...restItems('items', vs))
@@ -15545,7 +15436,7 @@ export function buildBoundedTypeElements<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): T.BoundedTypeElements.Bound;
@@ -15560,7 +15451,7 @@ export function buildBoundedTypeElements(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.BoundedTypeElements.Bound {
@@ -15610,7 +15501,7 @@ function buildBoundedTypeElements$with(node: Held, setter: string, args: readonl
 									| T.QualifiedIdentifier
 									| T.GenericType
 									| T.FunctionTypeTraitForm
-									| T.TupleType
+									| T.ParenthesizedTraitBound
 								>
 							>
 						) => buildBoundedTypeElements(...restItems('items', vs))
@@ -15625,6 +15516,184 @@ export function objectBoundedTypeElements$items(this: Held & Readonly<Record<str
 }
 export function objectBoundedTypeElements$with$items(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'items', args);
+}
+
+export function buildParenthesizedType<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V>
+): T.ParenthesizedType.Bound;
+export function buildParenthesizedType(value: Admit<T.Type>): T.ParenthesizedType.Bound {
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ParenthesizedType['_type']>>(value),
+		'ParenthesizedType.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_type', { type: _type });
+	const node = {
+		$type: TSKindId.ParenthesizedType as const,
+		_type,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		type: objectParenthesizedType$type,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildParenthesizedType$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { type: objectParenthesizedType$with$type, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedType.Bound;
+}
+
+function buildParenthesizedType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
+				rebuilt(node, handle, () => buildParenthesizedType(value))
+			);
+	}
+	throw new Error(`parenthesized_type has no $with.${setter}`);
+}
+export function objectParenthesizedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
+}
+export function objectParenthesizedType$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+
+export function buildTupleTypeElements<A extends NonEmptyArray<Admit<T.Type>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTupleTypeElements>;
+export function buildTupleTypeElements<A extends NonEmptyArray<Admit<T.Type>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTupleTypeElements>;
+export function buildTupleTypeElements(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type>)[]
+) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
+	return _buildTupleTypeElements(elements, options);
+}
+function _buildTupleTypeElements(
+	elements: NonEmptyArray<Admit<T.Type>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.TupleTypeElements.Bound {
+	currentHandle()?.admit?.(TSKindId.TupleTypeElements, elements);
+	const _item = elements;
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'tuple_type_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
+	const listedLength = storedElements(_item).length;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
+	const node = {
+		$type: TSKindId.TupleTypeElements as const,
+		_item,
+		_delimiter,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		items: objectTupleTypeElements$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: _delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: elements,
+		[OPTIONS]: options,
+		[WITH]: buildTupleTypeElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: objectTupleTypeElements$with$items,
+		delimiter: objectTupleTypeElements$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdBuiltItems(node, '_item');
+	return node as unknown as T.TupleTypeElements.Bound;
+}
+
+function buildTupleTypeElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Type>>;
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () =>
+					buildTupleTypeElements(
+						vs.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options,
+						...vs
+					)
+				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+				rebuilt(node, handle, () => buildTupleTypeElements({ ...options, delimiter: v }, ...elements))
+			);
+	}
+	throw new Error(`tuple_type_elements has no $with.${setter}`);
+}
+export function objectTupleTypeElements$items(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_item');
+}
+export function objectTupleTypeElements$with$items(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'items', args);
+}
+export function objectTupleTypeElements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'delimiter', args);
 }
 
 export function buildAttributedElement<
@@ -22765,6 +22834,57 @@ export function objectMatchBlockArms$with$arms(this: WithMembers, ...args: unkno
 	return callSetter(this, 'arms', args);
 }
 
+export function buildParenthesizedTraitBound<
+	V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+>(value: V & RefuseUndeclared<V>): T.ParenthesizedTraitBound.Bound;
+export function buildParenthesizedTraitBound(
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+): T.ParenthesizedTraitBound.Bound {
+	const _type = rejectReservedText(value, 'ParenthesizedTraitBound.type', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_trait_bound', { type: _type });
+	const node = {
+		$type: TSKindId.ParenthesizedTraitBound as const,
+		_type,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		type: objectParenthesizedTraitBound$type,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildParenthesizedTraitBound$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { type: objectParenthesizedTraitBound$with$type, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedTraitBound.Bound;
+}
+
+function buildParenthesizedTraitBound$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'type':
+			return applySetter(
+				args,
+				(
+					value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+				) => rebuilt(node, handle, () => buildParenthesizedTraitBound(value))
+			);
+	}
+	throw new Error(`parenthesized_trait_bound has no $with.${setter}`);
+}
+export function objectParenthesizedTraitBound$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
+}
+export function objectParenthesizedTraitBound$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+
 export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
 export function buildOrPatternList<V extends Admit<T.OrPatternElements>>(
@@ -25478,7 +25598,6 @@ export type FluentKindMap = {
 	type_parameters_elements: T.TypeParametersElements.Bound;
 	use_clauses: T.UseClauses.Bound;
 	parameters_elements: T.ParametersElements.Bound;
-	types: T.Types.Bound;
 	use_bounds_elements: T.UseBoundsElements.Bound;
 	type_arguments_elements: T.TypeArgumentsElements.Bound;
 	arguments_elements: T.ArgumentsElements.Bound;
@@ -25491,6 +25610,8 @@ export type FluentKindMap = {
 	dynamic_type_elements: T.DynamicTypeElements.Bound;
 	abstract_type_elements: T.AbstractTypeElements.Bound;
 	bounded_type_elements: T.BoundedTypeElements.Bound;
+	parenthesized_type: T.ParenthesizedType.Bound;
+	tuple_type_elements: T.TupleTypeElements.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -25571,6 +25692,7 @@ export type FluentKindMap = {
 	attributed_ordered_field: T.AttributedOrderedField.Bound;
 	type_argument: T.TypeArgument.Bound;
 	match_block_arms: T.MatchBlockArms.Bound;
+	parenthesized_trait_bound: T.ParenthesizedTraitBound.Bound;
 	wildcard_pattern: T.WildcardPattern;
 	or_pattern_list: T.OrPatternList.Bound;
 	or_pattern_prefix: T.OrPatternPrefix.Bound;
@@ -25754,7 +25876,6 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	use_clauses: buildUseClauses,
 	parameters_elements: buildParametersElements,
-	types: buildTypes,
 	use_bounds_elements: buildUseBoundsElements,
 	type_arguments_elements: buildTypeArgumentsElements,
 	arguments_elements: buildArgumentsElements,
@@ -25767,6 +25888,8 @@ export const _factoryMap = {
 	dynamic_type_elements: buildDynamicTypeElements,
 	abstract_type_elements: buildAbstractTypeElements,
 	bounded_type_elements: buildBoundedTypeElements,
+	parenthesized_type: buildParenthesizedType,
+	tuple_type_elements: buildTupleTypeElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -25847,6 +25970,7 @@ export const _factoryMap = {
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
+	parenthesized_trait_bound: buildParenthesizedTraitBound,
 	wildcard_pattern: buildWildcardPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,

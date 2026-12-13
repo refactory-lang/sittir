@@ -473,7 +473,9 @@
 (pointer_type_mut (mutable_specifier) @writable)
 (array_type) @type.array
 (tuple_type) @type.tuple
-(tuple_type (types item: (_) @elements))
+(tuple_type (tuple_type_elements item: (_) @elements))
+(parenthesized_type) @type.parenthesized
+(parenthesized_trait_bound) @type.parenthesized
 (unit_type) @type.unit
 (never_type) @type.primitive.never
 (function_type_trait_form) @type.function

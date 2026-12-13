@@ -1244,7 +1244,7 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'type.operator.readonly': 'TypeAlgebra',
 	'type.operator.unique': 'TypeAlgebra',
 	'type.optional': 'TypeAlgebra',
-	'type.parenthesized': 'TypeAlgebra',
+	'type.parenthesized': 'StaticTypes',
 	'type.pointer': 'SystemsTypes',
 	'type.predicate': 'TypeAlgebra',
 	'type.primitive': 'StaticTypes',

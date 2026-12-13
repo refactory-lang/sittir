@@ -12,7 +12,6 @@ import type {
 	UseWildcard,
 	BracketedType,
 	Lifetime,
-	TupleType,
 	GenericFunction,
 	GenericType,
 	GenericTypeWithTurbofish,
@@ -50,6 +49,7 @@ import type {
 	Block,
 	Metavariable,
 	FunctionTypeTraitForm,
+	ParenthesizedTraitBound,
 	UnitExpression,
 	Identifier,
 	Self,
@@ -141,7 +141,7 @@ export type TraitObjectBound =
 	| ScopedTypeIdentifier
 	| GenericType
 	| FunctionTypeTraitForm
-	| TupleType;
+	| ParenthesizedTraitBound;
 
 export namespace TokenPattern {
 	export type Kind = '_token_pattern';

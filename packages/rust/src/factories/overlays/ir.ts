@@ -132,7 +132,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParametersElements: Overlay.Routes<Builders>['typeParametersElements'];
 	readonly useClauses: Builders['buildUseClauses'];
 	readonly parametersElements: Overlay.Routes<Builders>['parametersElements'];
-	readonly types: Builders['buildTypes'];
 	readonly useBoundsElements: Builders['buildUseBoundsElements'];
 	readonly typeArgumentsElements: Overlay.Routes<Builders>['typeArgumentsElements'];
 	readonly argumentsElements: Overlay.Routes<Builders>['argumentsElements'];
@@ -144,6 +143,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'];
 	readonly abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'];
 	readonly boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'];
+	readonly parenthesizedType: Builders['buildParenthesizedType'];
+	readonly tupleTypeElements: Builders['buildTupleTypeElements'];
 	readonly attributedElement: Builders['buildAttributedElement'];
 	readonly arrayExpressionListElements: Builders['buildArrayExpressionListElements'];
 	readonly tupleExpressionElements: Builders['buildTupleExpressionElements'];
@@ -198,6 +199,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly structItemBrace: Builders['buildStructItemBrace'];
 	readonly structItemTuple: Builders['buildStructItemTuple'];
 	readonly structItemUnit: Builders['buildStructItemUnit'];
+	readonly parenthesizedTraitBound: Builders['buildParenthesizedTraitBound'];
 	readonly orPatternList: Builders['buildOrPatternList'];
 	readonly orPatternPrefix: Overlay.Routes<Builders>['orPatternPrefix'];
 	readonly arrayExpressionSemi: Builders['buildArrayExpressionSemi'];
@@ -998,7 +1000,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParametersElements: typeParametersElements,
 		useClauses: $at('buildUseClauses'),
 		parametersElements: parametersElements,
-		types: $at('buildTypes'),
 		useBoundsElements: $at('buildUseBoundsElements'),
 		typeArgumentsElements: typeArgumentsElements,
 		argumentsElements: argumentsElements,
@@ -1010,6 +1011,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		dynamicTypeElements: dynamicTypeElements,
 		abstractTypeElements: abstractTypeElements,
 		boundedTypeElements: boundedTypeElements,
+		parenthesizedType: $at('buildParenthesizedType'),
+		tupleTypeElements: $at('buildTupleTypeElements'),
 		attributedElement: $at('buildAttributedElement'),
 		arrayExpressionListElements: $at('buildArrayExpressionListElements'),
 		tupleExpressionElements: $at('buildTupleExpressionElements'),
@@ -1064,6 +1067,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		structItemBrace: $at('buildStructItemBrace'),
 		structItemTuple: $at('buildStructItemTuple'),
 		structItemUnit: $at('buildStructItemUnit'),
+		parenthesizedTraitBound: $at('buildParenthesizedTraitBound'),
 		orPatternList: $at('buildOrPatternList'),
 		orPatternPrefix: orPatternPrefix,
 		arrayExpressionSemi: $at('buildArrayExpressionSemi'),
@@ -1173,7 +1177,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			macro: $at('buildMacroType'),
 			never: F.buildNeverType,
 			dynamic: $at('buildDynamicType'),
-			bounded: $at('buildBoundedType')
+			bounded: $at('buildBoundedType'),
+			parenthesized: $at('buildParenthesizedType')
 		} as const),
 		expression: Object.freeze({
 			unary: $at('buildUnaryExpression'),

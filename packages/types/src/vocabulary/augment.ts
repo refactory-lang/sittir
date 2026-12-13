@@ -5637,7 +5637,7 @@ declare module './type.ts' {
 		interface Parenthesized<
 			G extends GrammarMap,
 			K extends gate.Under<'type.parenthesized'> = 'type.parenthesized'
-		> extends typeAlgebra.Type.Parenthesized<G, K> {}
+		> extends staticTypes.Type.Parenthesized<G, K> {}
 		interface Pointer<G extends GrammarMap, K extends gate.Under<'type.pointer'> = 'type.pointer'> extends systemsTypes
 			.Type.Pointer<G, K> {
 			readonly writable?: gate.In<G, features.References, references.Type.Pointer<G, K>['writable']>;
@@ -7384,7 +7384,7 @@ declare module './map.ts' {
 		readonly 'type.operator.readonly': gate.In<G, features.TypeAlgebra, V.Type.Operator.Readonly<G>>;
 		readonly 'type.operator.unique': gate.In<G, features.TypeAlgebra, V.Type.Operator.Unique<G>>;
 		readonly 'type.optional': gate.In<G, features.TypeAlgebra, V.Type.Optional<G>>;
-		readonly 'type.parenthesized': gate.In<G, features.TypeAlgebra, V.Type.Parenthesized<G>>;
+		readonly 'type.parenthesized': gate.In<G, features.StaticTypes, V.Type.Parenthesized<G>>;
 		readonly 'type.pointer': gate.In<G, features.SystemsTypes, V.Type.Pointer<G>>;
 		readonly 'type.predicate': gate.In<G, features.TypeAlgebra, V.Type.Predicate<G>>;
 		readonly 'type.primitive': gate.In<G, features.StaticTypes, V.Type.Primitive<G>>;

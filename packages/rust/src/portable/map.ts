@@ -316,6 +316,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -1382,6 +1383,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -1497,6 +1499,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -1678,6 +1681,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -1859,6 +1863,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -2040,6 +2045,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -2221,6 +2227,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -2409,6 +2416,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -2693,6 +2701,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -2754,6 +2763,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -2805,6 +2815,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -3222,6 +3233,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -3273,6 +3285,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -3690,6 +3703,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -3741,6 +3755,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -4158,6 +4173,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -4209,6 +4225,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -4626,6 +4643,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -4677,6 +4695,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5094,6 +5113,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5145,6 +5165,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5569,6 +5590,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5620,6 +5642,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5683,6 +5706,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5734,6 +5758,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5797,6 +5822,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5848,6 +5874,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5911,6 +5938,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -5962,6 +5990,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -6025,6 +6054,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -6076,6 +6106,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -6139,6 +6170,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -6190,6 +6222,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -8854,6 +8887,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -8906,6 +8940,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -8958,6 +8993,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -9010,6 +9046,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -9062,6 +9099,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -9121,6 +9159,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -9176,6 +9215,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -9227,6 +9267,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -9644,6 +9685,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -9695,6 +9737,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -10112,6 +10155,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -10163,6 +10207,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -10580,6 +10625,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -10631,6 +10677,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -11048,6 +11095,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -11099,6 +11147,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -11516,6 +11565,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -11567,6 +11617,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -11991,6 +12042,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12042,6 +12094,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12105,6 +12158,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12156,6 +12210,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12219,6 +12274,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12270,6 +12326,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12333,6 +12390,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12384,6 +12442,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12447,6 +12506,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12498,6 +12558,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12561,6 +12622,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -12612,6 +12674,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -13458,6 +13521,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -13513,6 +13577,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -13812,6 +13877,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -13971,6 +14037,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -14130,6 +14197,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -14289,6 +14357,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -14448,6 +14517,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -14607,6 +14677,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15084,6 +15155,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15137,6 +15209,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15203,6 +15276,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15261,6 +15335,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15319,6 +15394,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15377,6 +15453,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15442,6 +15519,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15605,6 +15683,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15652,6 +15731,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15706,6 +15786,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15793,6 +15874,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -15900,6 +15982,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -16082,6 +16165,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -16264,6 +16348,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -16446,6 +16531,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -16628,6 +16714,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -16817,6 +16904,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -19504,6 +19592,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -19567,6 +19656,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -19618,6 +19708,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -28638,6 +28729,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -29378,6 +29470,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -38480,7 +38573,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.tuple'>;
+				| V.Read<RustMap, 'type.parenthesized'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.array': {
@@ -38495,6 +38588,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -38674,7 +38768,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.tuple'>;
+				| V.Read<RustMap, 'type.parenthesized'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.dynamic.bare': {
@@ -38688,7 +38782,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.tuple'>;
+				| V.Read<RustMap, 'type.parenthesized'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.function': {
@@ -38707,6 +38801,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -38757,6 +38852,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -38831,6 +38927,124 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
+		readonly 'type.parenthesized': {
+			readonly type:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.array'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.function'>
+				| V.Read<RustMap, 'type.generic'>
+				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
+				| V.Read<RustMap, 'type.pointer'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Read<RustMap, 'type.reference'>
+				| V.Read<RustMap, 'type.tuple'>
+				| V.Text<RustMap, 'type.unit'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize'
+				| T.ArrayType.Parsed;
+			readonly $forms:
+				| V.Form<
+						never,
+						never,
+						{
+							readonly type:
+								| V.Read<RustMap, 'identifier'>
+								| V.Text<RustMap, 'identifier'>
+								| V.Read<RustMap, 'identifier.qualified'>
+								| V.Read<RustMap, 'type.dynamic.bare'>
+								| V.Read<RustMap, 'type.function'>
+								| V.Read<RustMap, 'type.generic'>;
+						}
+				  >
+				| V.Form<
+						never,
+						never,
+						{
+							readonly type:
+								| V.Read<RustMap, 'identifier'>
+								| V.Text<RustMap, 'identifier'>
+								| V.Read<RustMap, 'identifier.qualified'>
+								| V.Read<RustMap, 'type.abstract'>
+								| V.Read<RustMap, 'type.array'>
+								| V.Read<RustMap, 'type.dynamic'>
+								| V.Read<RustMap, 'type.dynamic.bare'>
+								| V.Read<RustMap, 'type.function'>
+								| V.Read<RustMap, 'type.generic'>
+								| V.Read<RustMap, 'type.macro'>
+								| V.Read<RustMap, 'type.parenthesized'>
+								| V.Read<RustMap, 'type.pointer'>
+								| V.Text<RustMap, 'type.primitive.boolean'>
+								| V.Text<RustMap, 'type.primitive.character'>
+								| V.Text<RustMap, 'type.primitive.floating.float32'>
+								| V.Text<RustMap, 'type.primitive.floating.float64'>
+								| V.Text<RustMap, 'type.primitive.integral.int128'>
+								| V.Text<RustMap, 'type.primitive.integral.int16'>
+								| V.Text<RustMap, 'type.primitive.integral.int32'>
+								| V.Text<RustMap, 'type.primitive.integral.int64'>
+								| V.Text<RustMap, 'type.primitive.integral.int8'>
+								| V.Text<RustMap, 'type.primitive.integral.size'>
+								| V.Text<RustMap, 'type.primitive.never'>
+								| V.Text<RustMap, 'type.primitive.string'>
+								| V.Read<RustMap, 'type.reference'>
+								| V.Read<RustMap, 'type.tuple'>
+								| V.Text<RustMap, 'type.unit'>
+								| '!'
+								| '()'
+								| 'bool'
+								| 'char'
+								| 'f32'
+								| 'f64'
+								| 'i128'
+								| 'i16'
+								| 'i32'
+								| 'i64'
+								| 'i8'
+								| 'isize'
+								| 'str'
+								| 'u128'
+								| 'u16'
+								| 'u32'
+								| 'u64'
+								| 'u8'
+								| 'usize'
+								| T.ArrayType.Parsed;
+						}
+				  >;
+		};
 		readonly 'type.pointer': {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
@@ -38843,6 +39057,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -38931,6 +39146,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -38978,6 +39194,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -39029,6 +39246,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -39079,6 +39297,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
+				| V.Read<RustMap, 'type.parenthesized'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
@@ -39482,6 +39701,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.generic': TSKindId.GenericType;
 			readonly 'type.generic.turbofish': TSKindId.GenericTypeWithTurbofish;
 			readonly 'type.macro': TSKindId.MacroType;
+			readonly 'type.parenthesized': TSKindId.ParenthesizedTraitBound | TSKindId.ParenthesizedType;
 			readonly 'type.pointer': TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 			readonly 'type.primitive.boolean': TSKindId.BoolKeyword;
 			readonly 'type.primitive.character': TSKindId.CharKeyword;
@@ -39810,6 +40030,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.generic': never;
 		readonly 'type.generic.turbofish': never;
 		readonly 'type.macro': never;
+		readonly 'type.parenthesized': never;
 		readonly 'type.pointer': 'writable';
 		readonly 'type.primitive': never;
 		readonly 'type.primitive.boolean': never;
@@ -42705,6 +42926,14 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
+		readonly 'type.parenthesized': {
+			readonly type: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
 		readonly 'type.pointer': {
 			readonly type: {
 				readonly 'identifier.qualified':
@@ -42942,6 +43171,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -43496,6 +43726,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -43550,6 +43781,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -43662,6 +43894,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -43774,6 +44007,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -43886,6 +44120,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -43998,6 +44233,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -44111,6 +44347,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -44318,6 +44555,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -44354,6 +44592,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -44380,6 +44619,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -44674,6 +44914,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -44700,6 +44941,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -44994,6 +45236,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -45020,6 +45263,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -45314,6 +45558,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -45340,6 +45585,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -45634,6 +45880,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -45660,6 +45907,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -45954,6 +46202,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -45980,6 +46229,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46275,6 +46525,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46301,6 +46552,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46337,6 +46589,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46363,6 +46616,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46399,6 +46653,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46425,6 +46680,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46461,6 +46717,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46487,6 +46744,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46523,6 +46781,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46549,6 +46808,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46585,6 +46845,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -46611,6 +46872,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48340,6 +48602,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48368,6 +48631,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48396,6 +48660,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48424,6 +48689,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48452,6 +48718,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48481,6 +48748,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48512,6 +48780,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48538,6 +48807,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48832,6 +49102,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -48858,6 +49129,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -49152,6 +49424,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -49178,6 +49451,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -49472,6 +49746,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -49498,6 +49773,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -49792,6 +50068,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -49818,6 +50095,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50112,6 +50390,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50138,6 +50417,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50433,6 +50713,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50459,6 +50740,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50495,6 +50777,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50521,6 +50804,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50557,6 +50841,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50583,6 +50868,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50619,6 +50905,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50645,6 +50932,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50681,6 +50969,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50707,6 +50996,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50743,6 +51033,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -50769,6 +51060,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -51511,6 +51803,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -51539,6 +51832,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -51767,6 +52061,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -51896,6 +52191,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52025,6 +52321,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52154,6 +52451,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52283,6 +52581,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52412,6 +52711,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52770,6 +53070,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52800,6 +53101,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52838,6 +53140,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52871,6 +53174,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52904,6 +53208,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52937,6 +53242,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -52971,6 +53277,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53092,6 +53399,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53118,6 +53426,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53148,6 +53457,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53194,6 +53504,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53256,6 +53567,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53368,6 +53680,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53480,6 +53793,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53592,6 +53906,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53704,6 +54019,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -53817,6 +54133,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -54667,6 +54984,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'primitive.character';
@@ -54695,6 +55013,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -54723,6 +55042,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -60539,6 +60859,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -61005,6 +61326,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67017,7 +67339,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
-				readonly 'type.tuple': 'tuple';
+				readonly 'type.parenthesized': 'parenthesized';
 			};
 		};
 		readonly 'type.array': {
@@ -67030,6 +67352,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67141,7 +67464,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
-				readonly 'type.tuple': 'tuple';
+				readonly 'type.parenthesized': 'parenthesized';
 			};
 		};
 		readonly 'type.dynamic.bare': {
@@ -67153,7 +67476,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
-				readonly 'type.tuple': 'tuple';
+				readonly 'type.parenthesized': 'parenthesized';
 			};
 		};
 		readonly 'type.function': {
@@ -67169,6 +67492,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67195,6 +67519,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67229,6 +67554,35 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly function: { readonly 'identifier.qualified': 'qualified' };
 		};
+		readonly 'type.parenthesized': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.array': 'array';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.function': 'function';
+				readonly 'type.generic': 'generic';
+				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
+				readonly 'type.pointer': 'pointer';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int128': 'int128';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.integral.size': 'size';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.string': 'string';
+				readonly 'type.reference': 'reference';
+				readonly 'type.tuple': 'tuple';
+				readonly 'type.unit': 'unit';
+			};
+		};
 		readonly 'type.pointer': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -67239,6 +67593,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67266,6 +67621,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67292,6 +67648,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67320,6 +67677,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
@@ -67348,6 +67706,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
+				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';

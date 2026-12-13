@@ -36,6 +36,10 @@
         "named": true
       },
       {
+        "type": "parenthesized_type",
+        "named": true
+      },
+      {
         "type": "pointer_type",
         "named": true
       },
@@ -520,6 +524,10 @@
         "named": true
       },
       {
+        "type": "parenthesized_type",
+        "named": true
+      },
+      {
         "type": "pointer_type",
         "named": true
       },
@@ -966,15 +974,15 @@
             "named": true
           },
           {
+            "type": "parenthesized_trait_bound",
+            "named": true
+          },
+          {
             "type": "qualified_identifier",
             "named": true
           },
           {
             "type": "removed_trait_bound",
-            "named": true
-          },
-          {
-            "type": "tuple_type",
             "named": true
           },
           {
@@ -1780,15 +1788,15 @@
             "named": true
           },
           {
+            "type": "parenthesized_trait_bound",
+            "named": true
+          },
+          {
             "type": "qualified_identifier",
             "named": true
           },
           {
             "type": "removed_trait_bound",
-            "named": true
-          },
-          {
-            "type": "tuple_type",
             "named": true
           },
           {
@@ -2643,15 +2651,15 @@
             "named": true
           },
           {
+            "type": "parenthesized_trait_bound",
+            "named": true
+          },
+          {
             "type": "qualified_identifier",
             "named": true
           },
           {
             "type": "removed_trait_bound",
-            "named": true
-          },
-          {
-            "type": "tuple_type",
             "named": true
           },
           {
@@ -5519,6 +5527,54 @@
     }
   },
   {
+    "type": "parenthesized_trait_bound",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bounded_type",
+            "named": true
+          },
+          {
+            "type": "function_type_trait_form",
+            "named": true
+          },
+          {
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parenthesized_type",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "patterns",
     "named": true,
     "fields": {
@@ -7456,16 +7512,33 @@
   {
     "type": "tuple_type",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "types",
-          "named": true
-        }
-      ]
+    "fields": {
+      "elements": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tuple_type_elements",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tuple_type_elements",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "_type",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -7725,22 +7798,6 @@
         "types": [
           {
             "type": "attributed_type_parameter",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "types",
-    "named": true,
-    "fields": {
-      "item": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "_type",
             "named": true
           }
         ]

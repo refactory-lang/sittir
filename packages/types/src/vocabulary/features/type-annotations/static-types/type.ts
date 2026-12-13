@@ -34,6 +34,11 @@ export namespace Type {
 		// claimed by rt
 		export type String<G extends GrammarMap> = Text<G, 'type.primitive.string'>;
 	}
+	export interface Parenthesized<G extends GrammarMap, K extends Under<'type.parenthesized'> = 'type.parenthesized'> extends SubKindOf<V.Type<G, K>> {
+		// claimed by rt
+		readonly $path: K;
+		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+	}
 	export interface Tuple<G extends GrammarMap, K extends Under<'type.tuple'> = 'type.tuple'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by rt
 		readonly $path: K;

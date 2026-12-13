@@ -3641,6 +3641,15 @@
               "definedBy": "enrich"
             }
           }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "parenthesized_type",
+          "annotations": {
+            "variant": "parenthesized",
+            "variantOf": "_type",
+            "definedBy": "enrich"
+          }
         }
       ]
     },
@@ -3832,10 +3841,19 @@
           "value": "("
         },
         {
-          "type": "SYMBOL",
-          "name": "types",
+          "type": "FIELD",
+          "name": "elements",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_tuple_type_elements"
+            },
+            "named": true,
+            "value": "tuple_type_elements"
+          },
           "annotations": {
-            "symbolSource": "group-lift"
+            "fieldSource": "override"
           }
         },
         {
@@ -9598,60 +9616,6 @@
     "lifetimes": {
       "type": "BLANK"
     },
-    "types": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "item",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_type"
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "FIELD",
-                "name": "item",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_type"
-                },
-                "annotations": {
-                  "fieldSource": "enriched"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": ","
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "use_bounds_elements": {
       "type": "SEQ",
       "members": [
@@ -10426,22 +10390,31 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "function_type_trait_form",
-          "annotations": {
-            "variant": "function_type_form",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
+          "type": "PREC_DYNAMIC",
+          "value": 1,
+          "content": {
+            "type": "SYMBOL",
+            "name": "function_type_trait_form",
+            "annotations": {
+              "variant": "function_type_form",
+              "variantOf": "_trait_object_bound",
+              "definedBy": "enrich"
+            }
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "tuple_type",
-          "annotations": {
-            "variant": "tuple",
-            "variantOf": "_trait_object_bound",
-            "definedBy": "enrich"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_parenthesized_type_trait_object_bound",
+            "annotations": {
+              "variant": "parenthesized",
+              "variantOf": "_trait_object_bound",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "parenthesized_trait_bound"
         }
       ]
     },
@@ -10594,6 +10567,97 @@
             "variantOf": "_bounded_type_elements",
             "definedBy": "enrich"
           }
+        }
+      ]
+    },
+    "parenthesized_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_type"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "_tuple_type_elements": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "item",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_type"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "STRING",
+              "value": ","
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "item",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_type"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "STRING",
+                "value": ","
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "item",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_type"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -15315,6 +15379,56 @@
         "hoisted": true
       }
     },
+    "_parenthesized_type_trait_object_bound": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_type_identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "scoped_type_identifier"
+                },
+                "named": true,
+                "value": "qualified_identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "generic_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "function_type_trait_form"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "bounded_type"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
     "_bound_type": {
       "type": "CHOICE",
       "members": [
@@ -15456,6 +15570,15 @@
               "variantOf": "_type",
               "definedBy": "enrich"
             }
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "parenthesized_type",
+          "annotations": {
+            "variant": "parenthesized",
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -16785,6 +16908,15 @@
     ],
     [
       "_type",
+      "_parenthesized_type_trait_object_bound",
+      "_pattern_without_range"
+    ],
+    [
+      "_type",
+      "_parenthesized_type_trait_object_bound"
+    ],
+    [
+      "_type",
       "_pattern_without_range"
     ],
     [
@@ -16795,6 +16927,10 @@
       "_type",
       "mut_pattern",
       "_pattern_without_range"
+    ],
+    [
+      "function_type",
+      "_parenthesized_type_trait_object_bound"
     ],
     [
       "function_type",

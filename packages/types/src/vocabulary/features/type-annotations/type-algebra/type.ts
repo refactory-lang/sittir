@@ -134,11 +134,6 @@ export namespace Type {
 		readonly $path: K;
 		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
-	export interface Parenthesized<G extends GrammarMap, K extends Under<'type.parenthesized'> = 'type.parenthesized'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-	}
 	export interface Predicate<G extends GrammarMap, K extends Under<'type.predicate'> = 'type.predicate'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;

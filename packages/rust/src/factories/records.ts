@@ -8971,7 +8971,7 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 	throw new Error(`array_type has no $with.${setter}`);
 }
 
-export function buildTupleType<V extends Admit<T.Types>>(
+export function buildTupleType<V extends Admit<T.TupleTypeElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTupleType>;
 export function buildTupleType<A extends NonEmptyArray<Admit<T.Type>>>(
@@ -8988,7 +8988,7 @@ export function buildTupleType(...args: unknown[]) {
 	const built =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Types as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.TupleTypeElements as const);
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -9003,35 +9003,37 @@ export function buildTupleType(...args: unknown[]) {
 	}
 	return built && args[1] === undefined
 		? _buildTupleType(args[0] as Parameters<typeof _buildTupleType>[0])
-		: _buildTupleType((buildTypes as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildTupleType>[0]);
+		: _buildTupleType(
+				(buildTupleTypeElements as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildTupleType>[0]
+			);
 }
-function _buildTupleType(value: Admit<T.Types>): T.TupleType.Bound {
-	const _types = hydrateStored(value);
-	const listView = ownerView(_types, '_item');
-	if (listView.length === undefined) refuseParsedStub('_types');
+function _buildTupleType(value: Admit<T.TupleTypeElements>): T.TupleType.Bound {
+	const _elements = hydrateStored(value);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'tuple_type', { types: _types });
+	if (handle !== undefined) admitChildren(handle, 'tuple_type', { elements: _elements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TupleType as const, { _types });
+	handle?.verifyStored?.(TSKindId.TupleType as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleType as const);
-		storeCell(arena, record, 2, _types);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TupleType.Bound;
 	});
 }
 
-function _buildTupleType$patch(source: object, value: Admit<T.Types>): T.TupleType.Bound {
-	const _types = hydrateStored(value);
-	const listView = ownerView(_types, '_item');
-	if (listView.length === undefined) refuseParsedStub('_types');
+function _buildTupleType$patch(source: object, value: Admit<T.TupleTypeElements>): T.TupleType.Bound {
+	const _elements = hydrateStored(value);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'tuple_type', { types: _types });
+	if (handle !== undefined) admitChildren(handle, 'tuple_type', { elements: _elements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TupleType as const, { _types });
+	handle?.verifyStored?.(TSKindId.TupleType as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TupleType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'types', _types));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'elements', _elements));
 		const node = arena.view(record);
 		return node as unknown as T.TupleType.Bound;
 	});
@@ -9039,11 +9041,11 @@ function _buildTupleType$patch(source: object, value: Admit<T.Types>): T.TupleTy
 function withTupleType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'types':
+		case 'elements':
 			return hoistedWith(
 				node,
-				'types',
-				'_types',
+				'elements',
+				'_elements',
 				'items',
 				false,
 				undefined,
@@ -9054,16 +9056,17 @@ function withTupleType(node: object, setter: string, args: readonly unknown[]): 
 						rebuilt(node, handle, () =>
 							listSlotWith(
 								args,
-								{ kind: TSKindId.Types as const, optional: false, make: buildTypes },
-								(value: Admit<NonNullable<T.Types>>) => _buildTupleType$patch(node, value)
+								{ kind: TSKindId.TupleTypeElements as const, optional: false, make: buildTupleTypeElements },
+								(value: Admit<NonNullable<T.TupleTypeElements>>) => _buildTupleType$patch(node, value)
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+					((v: readonly never[]) =>
+						(buildTupleTypeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.Types
+				TSKindId.TupleTypeElements
 			);
 	}
 	throw new Error(`tuple_type has no $with.${setter}`);
@@ -9566,7 +9569,7 @@ export function buildBoundedType<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildBoundedType>;
@@ -10216,7 +10219,7 @@ export function buildAbstractType<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildAbstractType>;
@@ -10315,7 +10318,7 @@ export function buildDynamicType<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildDynamicType>;
@@ -13972,7 +13975,7 @@ export function buildClosureParameters(
 		[
 			[
 				329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316, 321,
-				314, 322, 323, 318, 319, 481, 484, 436, 422, 423, 421, 437, 438
+				314, 322, 323, 318, 319, 483, 486, 438, 423, 424, 422, 439, 440
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -13998,7 +14001,7 @@ function buildClosureParameters$patch(
 		[
 			[
 				329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316, 321,
-				314, 322, 323, 318, 319, 481, 484, 436, 422, 423, 421, 437, 438
+				314, 322, 323, 318, 319, 483, 486, 438, 423, 424, 422, 439, 440
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -17877,118 +17880,6 @@ function withParametersElements(node: object, setter: string, args: readonly unk
 	throw new Error(`parameters_elements has no $with.${setter}`);
 }
 
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildTypes>;
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildTypes>;
-export function buildTypes(...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type>)[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
-	return _buildTypes(elements, options);
-}
-function _buildTypes(
-	elements: NonEmptyArray<Admit<T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
-): T.Types.Bound {
-	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
-	const _delimiter = options.delimiter;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Types as const, { _item });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.Types as const);
-		storeList(arena, record, 2, _item);
-		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.view(record);
-		return node as unknown as T.Types.Bound;
-	});
-}
-
-function _buildTypes$patch(
-	source: object,
-	elements: NonEmptyArray<Admit<T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
-): T.Types.Bound {
-	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = elements;
-	const _delimiter = options.delimiter;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Types as const, { _item });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.Types as const);
-		patchList(arena, record, 2, 2, _item);
-		patchListOptions(arena, record, _delimiter, undefined);
-		const node = arena.view(record);
-		return node as unknown as T.Types.Bound;
-	});
-}
-function _buildTypes$set(
-	source: object,
-	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Type>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
-): T.Types.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'items':
-				return _buildTypes$patch(source, input, inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing });
-			case 'delimiter':
-				return _buildTypes$patch(source, inputs.elements as NonEmptyArray<Admit<T.Type>>, {
-					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'items': {
-			const elements = input;
-			const _item = elements;
-			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
-		}
-		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
-			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.Types as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.Types.Bound;
-			});
-		}
-	}
-}
-function withTypes(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => _buildTypes$set(node, 'items', vs))
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
-				rebuilt(node, handle, () => _buildTypes$set(node, 'delimiter', { delimiter: v }))
-			);
-	}
-	throw new Error(`types has no $with.${setter}`);
-}
-
 export function buildUseBoundsElements<A extends NonEmptyArray<Admit<T.Lifetime | T.Identifier>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildUseBoundsElements>;
@@ -19076,7 +18967,7 @@ export function buildDynamicTypeElements<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): T.DynamicTypeElements.Bound;
@@ -19091,7 +18982,7 @@ export function buildDynamicTypeElements(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.DynamicTypeElements.Bound {
@@ -19121,7 +19012,7 @@ function buildDynamicTypeElements$patch(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.DynamicTypeElements.Bound {
@@ -19158,7 +19049,7 @@ function withDynamicTypeElements(node: object, setter: string, args: readonly un
 									| T.QualifiedIdentifier
 									| T.GenericType
 									| T.FunctionTypeTraitForm
-									| T.TupleType
+									| T.ParenthesizedTraitBound
 								>
 							>
 						) => buildDynamicTypeElements$patch(node, ...restItems('items', vs))
@@ -19180,7 +19071,7 @@ export function buildAbstractTypeElements<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): T.AbstractTypeElements.Bound;
@@ -19195,7 +19086,7 @@ export function buildAbstractTypeElements(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.AbstractTypeElements.Bound {
@@ -19230,7 +19121,7 @@ function buildAbstractTypeElements$patch(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.AbstractTypeElements.Bound {
@@ -19272,7 +19163,7 @@ function withAbstractTypeElements(node: object, setter: string, args: readonly u
 									| T.QualifiedIdentifier
 									| T.GenericType
 									| T.FunctionTypeTraitForm
-									| T.TupleType
+									| T.ParenthesizedTraitBound
 								>
 							>
 						) => buildAbstractTypeElements$patch(node, ...restItems('items', vs))
@@ -19294,7 +19185,7 @@ export function buildBoundedTypeElements<
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): T.BoundedTypeElements.Bound;
@@ -19309,7 +19200,7 @@ export function buildBoundedTypeElements(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.BoundedTypeElements.Bound {
@@ -19339,7 +19230,7 @@ function buildBoundedTypeElements$patch(
 			| T.QualifiedIdentifier
 			| T.GenericType
 			| T.FunctionTypeTraitForm
-			| T.TupleType
+			| T.ParenthesizedTraitBound
 		>
 	>
 ): T.BoundedTypeElements.Bound {
@@ -19376,7 +19267,7 @@ function withBoundedTypeElements(node: object, setter: string, args: readonly un
 									| T.QualifiedIdentifier
 									| T.GenericType
 									| T.FunctionTypeTraitForm
-									| T.TupleType
+									| T.ParenthesizedTraitBound
 								>
 							>
 						) => buildBoundedTypeElements$patch(node, ...restItems('items', vs))
@@ -19385,6 +19276,153 @@ function withBoundedTypeElements(node: object, setter: string, args: readonly un
 			);
 	}
 	throw new Error(`bounded_type_elements has no $with.${setter}`);
+}
+
+export function buildParenthesizedType<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V>
+): T.ParenthesizedType.Bound;
+export function buildParenthesizedType(value: Admit<T.Type>): T.ParenthesizedType.Bound {
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ParenthesizedType['_type']>>(value),
+		'ParenthesizedType.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_type', { type: _type });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedType as const, { _type });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ParenthesizedType as const);
+		storeCell(arena, record, 2, _type);
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedType.Bound;
+	});
+}
+
+function buildParenthesizedType$patch(source: object, value: Admit<T.Type>): T.ParenthesizedType.Bound {
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.ParenthesizedType['_type']>>(value),
+		'ParenthesizedType.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_type', { type: _type });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedType as const, { _type });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ParenthesizedType as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedType.Bound;
+	});
+}
+function withParenthesizedType(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
+				rebuilt(node, handle, () => buildParenthesizedType$patch(node, value))
+			);
+	}
+	throw new Error(`parenthesized_type has no $with.${setter}`);
+}
+
+export function buildTupleTypeElements<A extends NonEmptyArray<Admit<T.Type>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTupleTypeElements>;
+export function buildTupleTypeElements<A extends NonEmptyArray<Admit<T.Type>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildTupleTypeElements>;
+export function buildTupleTypeElements(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type>)[]
+) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
+	return _buildTupleTypeElements(elements, options);
+}
+function _buildTupleTypeElements(
+	elements: NonEmptyArray<Admit<T.Type>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.TupleTypeElements.Bound {
+	currentHandle()?.admit?.(TSKindId.TupleTypeElements, elements);
+	const _item = elements;
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'tuple_type_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.TupleTypeElements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.TupleTypeElements as const);
+		storeList(arena, record, 2, _item);
+		storeListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.TupleTypeElements.Bound;
+	});
+}
+
+function _buildTupleTypeElements$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.Type>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.TupleTypeElements.Bound {
+	currentHandle()?.admit?.(TSKindId.TupleTypeElements, elements);
+	const _item = elements;
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'tuple_type_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.TupleTypeElements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.TupleTypeElements as const);
+		patchList(arena, record, 2, 2, _item);
+		patchListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.TupleTypeElements.Bound;
+	});
+}
+function withTupleTypeElements(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items': {
+			const inputs = builtInputs(node);
+			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing };
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () =>
+					_buildTupleTypeElements$patch(
+						node,
+						vs,
+						vs.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options
+					)
+				)
+			);
+		}
+		case 'delimiter': {
+			const inputs = builtInputs(node);
+			const elements = inputs.elements as NonEmptyArray<Admit<T.Type>>;
+			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing };
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+				rebuilt(node, handle, () => _buildTupleTypeElements$patch(node, elements, { ...options, delimiter: v }))
+			);
+		}
+	}
+	throw new Error(`tuple_type_elements has no $with.${setter}`);
 }
 
 export function buildAttributedElement<
@@ -28877,6 +28915,55 @@ function withMatchBlockArms(node: object, setter: string, args: readonly unknown
 	throw new Error(`match_block_arms has no $with.${setter}`);
 }
 
+export function buildParenthesizedTraitBound<
+	V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+>(value: V & RefuseUndeclared<V>): T.ParenthesizedTraitBound.Bound;
+export function buildParenthesizedTraitBound(
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+): T.ParenthesizedTraitBound.Bound {
+	const _type = rejectReservedText(value, 'ParenthesizedTraitBound.type', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_trait_bound', { type: _type });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedTraitBound as const, { _type });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ParenthesizedTraitBound as const);
+		storeCell(arena, record, 2, _type);
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedTraitBound.Bound;
+	});
+}
+
+function buildParenthesizedTraitBound$patch(
+	source: object,
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+): T.ParenthesizedTraitBound.Bound {
+	const _type = rejectReservedText(value, 'ParenthesizedTraitBound.type', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_trait_bound', { type: _type });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedTraitBound as const, { _type });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ParenthesizedTraitBound as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedTraitBound.Bound;
+	});
+}
+function withParenthesizedTraitBound(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'type':
+			return applySetter(
+				args,
+				(
+					value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+				) => rebuilt(node, handle, () => buildParenthesizedTraitBound$patch(node, value))
+			);
+	}
+	throw new Error(`parenthesized_trait_bound has no $with.${setter}`);
+}
+
 export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
 export function buildOrPatternList<V extends Admit<T.OrPatternElements>>(
@@ -32375,7 +32462,6 @@ export type FluentKindMap = {
 	type_parameters_elements: T.TypeParametersElements.Bound;
 	use_clauses: T.UseClauses.Bound;
 	parameters_elements: T.ParametersElements.Bound;
-	types: T.Types.Bound;
 	use_bounds_elements: T.UseBoundsElements.Bound;
 	type_arguments_elements: T.TypeArgumentsElements.Bound;
 	arguments_elements: T.ArgumentsElements.Bound;
@@ -32388,6 +32474,8 @@ export type FluentKindMap = {
 	dynamic_type_elements: T.DynamicTypeElements.Bound;
 	abstract_type_elements: T.AbstractTypeElements.Bound;
 	bounded_type_elements: T.BoundedTypeElements.Bound;
+	parenthesized_type: T.ParenthesizedType.Bound;
+	tuple_type_elements: T.TupleTypeElements.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -32468,6 +32556,7 @@ export type FluentKindMap = {
 	attributed_ordered_field: T.AttributedOrderedField.Bound;
 	type_argument: T.TypeArgument.Bound;
 	match_block_arms: T.MatchBlockArms.Bound;
+	parenthesized_trait_bound: T.ParenthesizedTraitBound.Bound;
 	wildcard_pattern: T.WildcardPattern;
 	or_pattern_list: T.OrPatternList.Bound;
 	or_pattern_prefix: T.OrPatternPrefix.Bound;
@@ -32651,7 +32740,6 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	use_clauses: buildUseClauses,
 	parameters_elements: buildParametersElements,
-	types: buildTypes,
 	use_bounds_elements: buildUseBoundsElements,
 	type_arguments_elements: buildTypeArgumentsElements,
 	arguments_elements: buildArgumentsElements,
@@ -32664,6 +32752,8 @@ export const _factoryMap = {
 	dynamic_type_elements: buildDynamicTypeElements,
 	abstract_type_elements: buildAbstractTypeElements,
 	bounded_type_elements: buildBoundedTypeElements,
+	parenthesized_type: buildParenthesizedType,
+	tuple_type_elements: buildTupleTypeElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -32744,6 +32834,7 @@ export const _factoryMap = {
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
+	parenthesized_trait_bound: buildParenthesizedTraitBound,
 	wildcard_pattern: buildWildcardPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,
@@ -32931,99 +33022,101 @@ export const builtViews: BuiltViews = Object.freeze({
 		344: withTypeParametersElements,
 		345: withUseClauses,
 		346: withParametersElements,
-		347: withTypes,
-		348: withUseBoundsElements,
-		349: withTypeArgumentsElements,
-		350: withArgumentsElements,
-		351: withFieldInitializerListElements,
-		352: withTuplePatternElements,
-		353: withPatterns,
-		354: withStructPatternElements,
-		355: withUseWildcardGroup,
-		356: withOrPatternElements,
-		360: withDynamicTypeElements,
-		361: withAbstractTypeElements,
-		362: withBoundedTypeElements,
-		367: withAttributedElement,
-		368: withArrayExpressionListElements,
-		369: withTupleExpressionElements,
-		372: withAttributeInput,
-		373: withClosureExpressionBlock,
-		374: withClosureExpressionExpr,
-		375: withReferenceExpressionRawConst,
-		376: withReferenceExpressionRawMut,
-		377: withReferenceExpressionMut,
-		378: withReferenceExpressionBare,
-		379: withImplItemPositiveClause,
-		380: withImplItemNegativeClause,
-		381: withImplItemBody,
-		382: withImplItemSemi,
-		383: withVisibilityModifierPubScopeInPath,
-		384: withVisibilityModifierPubScope,
-		385: withVisibilityModifierPub,
-		386: withFunctionTypeTraitForm,
-		387: withFunctionTypeFnForm,
-		388: withModItemExternal,
-		389: withModItemInline,
-		390: withPointerTypeConst,
-		391: withPointerTypeMut,
-		392: withRangeExpressionBounded,
-		393: withRangeExpressionLowerBounded,
-		394: withRangeExpressionUpperBounded,
-		395: withRangeExpressionUnbounded,
-		396: withExpressionStatementWithSemi,
-		397: withForeignModItemSemi,
-		398: withForeignModItemBody,
-		399: withMatchArmWithComma,
-		400: withMatchArmBlockEnding,
-		402: withLineCommentDocOuter,
-		403: withLineCommentDocInner,
-		404: withBlockCommentDocOuter,
-		405: withBlockCommentDocInner,
-		407: withTokenTreePatternParen,
-		408: withTokenTreePatternBracket,
-		409: withTokenTreePatternBrace,
-		410: withTokenTreeParen,
-		411: withTokenTreeBracket,
-		412: withTokenTreeBrace,
-		413: withDelimTokenTreeParen,
-		414: withDelimTokenTreeBracket,
-		415: withDelimTokenTreeBrace,
-		416: withFieldPatternShorthand,
-		417: withFieldPatternNamed,
-		418: withMacroDefinitionParen,
-		419: withMacroDefinitionBracket,
-		420: withMacroDefinitionBrace,
-		421: withRangePatternUpperBounded,
-		422: withRangePatternBounded,
-		423: withRangePatternLowerBounded,
-		424: withStructItemBrace,
-		425: withStructItemTuple,
-		426: withStructItemUnit,
-		427: withAttributedFieldDeclaration,
-		428: withAttributedEnumVariant,
-		429: withAttributedParameter,
-		430: withArgument,
-		431: withAttributedOrderedField,
-		432: withTypeArgument,
-		433: withMatchBlockArms,
-		437: withOrPatternList,
-		438: withOrPatternPrefix,
-		439: withArrayExpressionSemi,
-		440: withArrayExpressionList,
-		441: withAttributedTypeParameter,
-		442: withTraitInterfaceDeclarationBody,
-		443: withExtensionDeclarationBody,
-		444: withReceiverParameterDeclaration,
-		445: withAttributedParameterReceiver,
-		446: withParametersElementsReceiver,
-		447: withParametersElementsReceiverGroup,
-		480: withClosureParameter,
-		481: withConstPattern,
-		484: withMacroPattern,
-		485: withMacroType,
-		486: withMethodDeclaration,
-		488: withSignatureMethodDeclaration
+		347: withUseBoundsElements,
+		348: withTypeArgumentsElements,
+		349: withArgumentsElements,
+		350: withFieldInitializerListElements,
+		351: withTuplePatternElements,
+		352: withPatterns,
+		353: withStructPatternElements,
+		354: withUseWildcardGroup,
+		355: withOrPatternElements,
+		359: withDynamicTypeElements,
+		360: withAbstractTypeElements,
+		361: withBoundedTypeElements,
+		362: withParenthesizedType,
+		363: withTupleTypeElements,
+		368: withAttributedElement,
+		369: withArrayExpressionListElements,
+		370: withTupleExpressionElements,
+		373: withAttributeInput,
+		374: withClosureExpressionBlock,
+		375: withClosureExpressionExpr,
+		376: withReferenceExpressionRawConst,
+		377: withReferenceExpressionRawMut,
+		378: withReferenceExpressionMut,
+		379: withReferenceExpressionBare,
+		380: withImplItemPositiveClause,
+		381: withImplItemNegativeClause,
+		382: withImplItemBody,
+		383: withImplItemSemi,
+		384: withVisibilityModifierPubScopeInPath,
+		385: withVisibilityModifierPubScope,
+		386: withVisibilityModifierPub,
+		387: withFunctionTypeTraitForm,
+		388: withFunctionTypeFnForm,
+		389: withModItemExternal,
+		390: withModItemInline,
+		391: withPointerTypeConst,
+		392: withPointerTypeMut,
+		393: withRangeExpressionBounded,
+		394: withRangeExpressionLowerBounded,
+		395: withRangeExpressionUpperBounded,
+		396: withRangeExpressionUnbounded,
+		397: withExpressionStatementWithSemi,
+		398: withForeignModItemSemi,
+		399: withForeignModItemBody,
+		400: withMatchArmWithComma,
+		401: withMatchArmBlockEnding,
+		403: withLineCommentDocOuter,
+		404: withLineCommentDocInner,
+		405: withBlockCommentDocOuter,
+		406: withBlockCommentDocInner,
+		408: withTokenTreePatternParen,
+		409: withTokenTreePatternBracket,
+		410: withTokenTreePatternBrace,
+		411: withTokenTreeParen,
+		412: withTokenTreeBracket,
+		413: withTokenTreeBrace,
+		414: withDelimTokenTreeParen,
+		415: withDelimTokenTreeBracket,
+		416: withDelimTokenTreeBrace,
+		417: withFieldPatternShorthand,
+		418: withFieldPatternNamed,
+		419: withMacroDefinitionParen,
+		420: withMacroDefinitionBracket,
+		421: withMacroDefinitionBrace,
+		422: withRangePatternUpperBounded,
+		423: withRangePatternBounded,
+		424: withRangePatternLowerBounded,
+		425: withStructItemBrace,
+		426: withStructItemTuple,
+		427: withStructItemUnit,
+		428: withAttributedFieldDeclaration,
+		429: withAttributedEnumVariant,
+		430: withAttributedParameter,
+		431: withArgument,
+		432: withAttributedOrderedField,
+		433: withTypeArgument,
+		434: withMatchBlockArms,
+		435: withParenthesizedTraitBound,
+		439: withOrPatternList,
+		440: withOrPatternPrefix,
+		441: withArrayExpressionSemi,
+		442: withArrayExpressionList,
+		443: withAttributedTypeParameter,
+		444: withTraitInterfaceDeclarationBody,
+		445: withExtensionDeclarationBody,
+		446: withReceiverParameterDeclaration,
+		447: withAttributedParameterReceiver,
+		448: withParametersElementsReceiver,
+		449: withParametersElementsReceiverGroup,
+		482: withClosureParameter,
+		483: withConstPattern,
+		486: withMacroPattern,
+		487: withMacroType,
+		488: withMethodDeclaration,
+		490: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		128: 4,
@@ -33178,47 +33271,47 @@ export const builtViews: BuiltViews = Object.freeze({
 		353: 3,
 		354: 3,
 		355: 3,
-		356: 3,
+		359: 3,
 		360: 3,
 		361: 3,
 		362: 3,
-		367: 4,
-		368: 3,
+		363: 3,
+		368: 4,
 		369: 3,
-		372: 4,
-		373: 6,
-		374: 5,
-		375: 3,
+		370: 3,
+		373: 4,
+		374: 6,
+		375: 5,
 		376: 3,
 		377: 3,
 		378: 3,
 		379: 3,
 		380: 3,
-		381: 8,
-		382: 7,
-		383: 3,
+		381: 3,
+		382: 8,
+		383: 7,
 		384: 3,
 		385: 3,
-		386: 5,
-		387: 7,
-		388: 4,
-		389: 5,
-		390: 3,
+		386: 3,
+		387: 5,
+		388: 7,
+		389: 4,
+		390: 5,
 		391: 3,
-		392: 5,
-		393: 3,
+		392: 3,
+		393: 5,
 		394: 3,
-		395: 2,
-		396: 3,
-		397: 4,
-		398: 5,
+		395: 3,
+		396: 2,
+		397: 3,
+		398: 4,
 		399: 5,
 		400: 5,
-		402: 3,
+		401: 5,
 		403: 3,
 		404: 3,
 		405: 3,
-		407: 3,
+		406: 3,
 		408: 3,
 		409: 3,
 		410: 3,
@@ -33227,41 +33320,43 @@ export const builtViews: BuiltViews = Object.freeze({
 		413: 3,
 		414: 3,
 		415: 3,
-		416: 4,
-		417: 5,
-		418: 4,
+		416: 3,
+		417: 4,
+		418: 5,
 		419: 4,
 		420: 4,
 		421: 4,
-		422: 5,
-		423: 3,
-		424: 7,
+		422: 4,
+		423: 5,
+		424: 3,
 		425: 7,
-		426: 5,
-		427: 4,
+		426: 7,
+		427: 5,
 		428: 4,
 		429: 4,
 		430: 4,
-		431: 5,
-		432: 4,
-		433: 3,
-		437: 4,
-		438: 3,
+		431: 4,
+		432: 5,
+		433: 4,
+		434: 3,
+		435: 3,
 		439: 4,
 		440: 3,
 		441: 4,
 		442: 3,
-		443: 3,
-		444: 4,
-		445: 4,
+		443: 4,
+		444: 3,
+		445: 3,
 		446: 4,
-		447: 3,
-		480: 3,
-		481: 3,
-		484: 4,
-		485: 4,
-		486: 11,
-		488: 10
+		447: 4,
+		448: 4,
+		449: 3,
+		482: 3,
+		483: 3,
+		486: 4,
+		487: 4,
+		488: 11,
+		490: 10
 	}),
 	cells: Object.freeze({
 		128: 2,
@@ -33416,30 +33511,30 @@ export const builtViews: BuiltViews = Object.freeze({
 		353: 2,
 		354: 2,
 		355: 2,
-		356: 2,
+		359: 2,
 		360: 2,
 		361: 2,
 		362: 2,
-		367: 2,
+		363: 2,
 		368: 2,
 		369: 2,
-		372: 2,
-		373: 3,
+		370: 2,
+		373: 2,
 		374: 3,
-		375: 2,
+		375: 3,
 		376: 2,
 		377: 2,
 		378: 2,
 		379: 2,
 		380: 2,
-		381: 3,
+		381: 2,
 		382: 3,
-		383: 2,
+		383: 3,
 		384: 2,
 		385: 2,
 		386: 2,
-		387: 3,
-		388: 2,
+		387: 2,
+		388: 3,
 		389: 2,
 		390: 2,
 		391: 2,
@@ -33448,15 +33543,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		394: 2,
 		395: 2,
 		396: 2,
-		397: 3,
+		397: 2,
 		398: 3,
-		399: 2,
+		399: 3,
 		400: 2,
-		402: 2,
+		401: 2,
 		403: 2,
 		404: 2,
 		405: 2,
-		407: 2,
+		406: 2,
 		408: 2,
 		409: 2,
 		410: 2,
@@ -33465,9 +33560,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		413: 2,
 		414: 2,
 		415: 2,
-		416: 3,
+		416: 2,
 		417: 3,
-		418: 2,
+		418: 3,
 		419: 2,
 		420: 2,
 		421: 2,
@@ -33483,23 +33578,25 @@ export const builtViews: BuiltViews = Object.freeze({
 		431: 2,
 		432: 2,
 		433: 2,
-		437: 2,
-		438: 2,
+		434: 2,
+		435: 2,
 		439: 2,
 		440: 2,
 		441: 2,
 		442: 2,
 		443: 2,
-		444: 3,
+		444: 2,
 		445: 2,
-		446: 2,
+		446: 3,
 		447: 2,
-		480: 2,
-		481: 2,
-		484: 2,
-		485: 2,
-		486: 3,
-		488: 3
+		448: 2,
+		449: 2,
+		482: 2,
+		483: 2,
+		486: 2,
+		487: 2,
+		488: 3,
+		490: 3
 	}),
 	places: Object.freeze({
 		128: [[2, 2, 2, 4, 0, '_content']],
@@ -33751,7 +33848,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 3, 0, '_element'],
 			[3, 3, 1, 3, 0, '_length']
 		],
-		240: [[2, 2, 1, 1, 0, '_types']],
+		240: [[2, 2, 1, 1, 0, '_elements']],
 		242: [
 			[2, 2, 1, 1, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments']
@@ -33979,7 +34076,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		347: [
-			[2, 2, 1, 3, 1, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		348: [
@@ -33995,7 +34092,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		351: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		352: [
@@ -34006,32 +34103,33 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		354: [
-			[2, 2, 1, 3, 1, '_item'],
-			['side', true, false]
-		],
-		355: [[2, 2, 1, 3, 0, '_path']],
-		356: [[2, 2, 1, 3, 1, '_item']],
+		354: [[2, 2, 1, 3, 0, '_path']],
+		355: [[2, 2, 1, 3, 1, '_item']],
+		359: [[2, 2, 1, 1, 1, '_item']],
 		360: [[2, 2, 1, 1, 1, '_item']],
 		361: [[2, 2, 1, 1, 1, '_item']],
-		362: [[2, 2, 1, 1, 1, '_item']],
-		367: [
-			[2, 2, 1, 1, 1, '_attributes'],
-			[3, 3, 1, 3, 0, '_expression']
-		],
-		368: [
+		362: [[2, 2, 1, 3, 0, '_type']],
+		363: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
+		],
+		368: [
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 3, 0, '_expression']
 		],
 		369: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		372: [
+		370: [
+			[2, 2, 1, 3, 1, '_item'],
+			['side', true, false]
+		],
+		373: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		373: [
+		374: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
@@ -34039,20 +34137,20 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 3, 0, '_return_type'],
 			[5, 5, 1, 1, 0, '_body']
 		],
-		374: [
+		375: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 3, 0, '_body']
 		],
-		375: [[2, 2, 1, 3, 0, '_argument']],
 		376: [[2, 2, 1, 3, 0, '_argument']],
 		377: [[2, 2, 1, 3, 0, '_argument']],
 		378: [[2, 2, 1, 3, 0, '_argument']],
-		379: [[2, 2, 1, 1, 0, '_trait']],
+		379: [[2, 2, 1, 3, 0, '_argument']],
 		380: [[2, 2, 1, 1, 0, '_trait']],
-		381: [
+		381: [[2, 2, 1, 1, 0, '_trait']],
+		382: [
 			[2, 0, '_unsafe'],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_trait'],
@@ -34060,94 +34158,90 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_where_clause'],
 			[7, 7, 1, 1, 0, '_body']
 		],
-		382: [
+		383: [
 			[2, 0, '_unsafe'],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_trait'],
 			[5, 5, 1, 3, 0, '_type'],
 			[6, 6, 1, 1, 0, '_where_clause']
 		],
-		383: [[2, 2, 1, 3, 0, '_path']],
-		384: [[2, 2, 1, 3, 0, '_content']],
-		385: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
-		386: [
+		384: [[2, 2, 1, 3, 0, '_path']],
+		385: [[2, 2, 1, 3, 0, '_content']],
+		386: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
+		387: [
 			[2, 2, 1, 1, 0, '_trait'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 3, 0, '_return_type']
 		],
-		387: [
+		388: [
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[2, 0, '_unsafe'],
 			[4, 4, 1, 1, 0, '_extern'],
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 3, 0, '_return_type']
 		],
-		388: [
+		389: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		389: [
+		390: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		390: [[2, 2, 1, 3, 0, '_type']],
 		391: [[2, 2, 1, 3, 0, '_type']],
-		392: [
+		392: [[2, 2, 1, 3, 0, '_type']],
+		393: [
 			[2, 2, 1, 3, 0, '_start'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_end']
 		],
-		393: [[2, 2, 1, 3, 0, '_start']],
-		394: [[2, 2, 1, 3, 0, '_end']],
-		395: [],
-		396: [[2, 2, 1, 3, 0, '_expression']],
-		397: [
+		394: [[2, 2, 1, 3, 0, '_start']],
+		395: [[2, 2, 1, 3, 0, '_end']],
+		396: [],
+		397: [[2, 2, 1, 3, 0, '_expression']],
+		398: [
 			[2, 0, '_unsafe'],
 			[3, 3, 1, 1, 0, '_extern_modifier']
 		],
-		398: [
+		399: [
 			[2, 0, '_unsafe'],
 			[3, 3, 1, 1, 0, '_extern_modifier'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		399: [
+		400: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_match'],
 			[4, 4, 1, 3, 0, '_body']
 		],
-		400: [
+		401: [
 			[2, 2, 1, 1, 1, '_attributes'],
 			[3, 3, 1, 1, 0, '_match'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		402: [[2, 2, 1, 1, 0, '_doc']],
 		403: [[2, 2, 1, 1, 0, '_doc']],
 		404: [[2, 2, 1, 1, 0, '_doc']],
 		405: [[2, 2, 1, 1, 0, '_doc']],
-		407: [[2, 2, 1, 1, 1, '_token_patterns']],
+		406: [[2, 2, 1, 1, 0, '_doc']],
 		408: [[2, 2, 1, 1, 1, '_token_patterns']],
 		409: [[2, 2, 1, 1, 1, '_token_patterns']],
-		410: [[2, 2, 1, 1, 1, '_tokens']],
+		410: [[2, 2, 1, 1, 1, '_token_patterns']],
 		411: [[2, 2, 1, 1, 1, '_tokens']],
 		412: [[2, 2, 1, 1, 1, '_tokens']],
-		413: [[2, 2, 1, 3, 1, '_delim_tokens']],
+		413: [[2, 2, 1, 1, 1, '_tokens']],
 		414: [[2, 2, 1, 3, 1, '_delim_tokens']],
 		415: [[2, 2, 1, 3, 1, '_delim_tokens']],
-		416: [
+		416: [[2, 2, 1, 3, 1, '_delim_tokens']],
+		417: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		417: [
+		418: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 3, 0, '_pattern']
-		],
-		418: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		419: [
 			[2, 2, 1, 1, 0, '_name'],
@@ -34158,100 +34252,105 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		421: [
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
+		],
+		422: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_end']
 		],
-		422: [
+		423: [
 			[2, 2, 1, 3, 0, '_start'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_end']
 		],
-		423: [[2, 2, 1, 3, 0, '_start']],
-		424: [
+		424: [[2, 2, 1, 3, 0, '_start']],
+		425: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_where_clause'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		425: [
+		426: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_body'],
 			[6, 6, 1, 1, 0, '_where_clause']
 		],
-		426: [
+		427: [
 			[2, 2, 1, 1, 0, '_visibility_modifier'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters']
 		],
-		427: [
+		428: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_field_declaration']
 		],
-		428: [
+		429: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_enum_variant']
 		],
-		429: [
+		430: [
 			[2, 2, 1, 1, 0, '_attribute_item'],
 			[3, 3, 1, 3, 0, '_content']
 		],
-		430: [
+		431: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 3, 0, '_expression']
 		],
-		431: [
+		432: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[4, 4, 1, 3, 0, '_type']
 		],
-		432: [
+		433: [
 			[2, 2, 1, 3, 0, '_content'],
 			[3, 3, 1, 1, 0, '_trait_bounds']
 		],
-		433: [[2, 2, 1, 1, 1, '_arms']],
-		437: [
+		434: [[2, 2, 1, 1, 1, '_arms']],
+		435: [[2, 2, 1, 1, 0, '_type']],
+		439: [
 			[2, 2, 1, 18, 0, '_leading_vert'],
 			[3, 3, 1, 1, 0, '_elements']
 		],
-		438: [[2, 2, 1, 3, 0, '_pattern_no_top_alt']],
-		439: [
+		440: [[2, 2, 1, 3, 0, '_pattern_no_top_alt']],
+		441: [
 			[2, 2, 1, 3, 0, '_element'],
 			[3, 3, 1, 3, 0, '_length']
 		],
-		440: [[2, 2, 1, 1, 0, '_elements']],
-		441: [
+		442: [[2, 2, 1, 1, 0, '_elements']],
+		443: [
 			[2, 2, 1, 1, 1, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		442: [[2, 2, 1, 3, 1, '_declarations']],
-		443: [[2, 2, 1, 3, 1, '_declarations']],
-		444: [
+		444: [[2, 2, 1, 3, 1, '_declarations']],
+		445: [[2, 2, 1, 3, 1, '_declarations']],
+		446: [
 			[2, 0, '_mutable'],
 			[3, 3, 1, 3, 0, '_type']
 		],
-		445: [
+		447: [
 			[2, 2, 1, 1, 0, '_attribute_item'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		446: [
+		448: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_parameters_elements_receiver_group']
 		],
-		447: [[2, 2, 1, 1, 0, '_elements']],
-		480: [[2, 2, 1, 3, 0, '_content']],
-		481: [[2, 2, 1, 1, 0, '_body']],
-		484: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
-		485: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
+		449: [[2, 2, 1, 1, 0, '_elements']],
+		482: [[2, 2, 1, 3, 0, '_content']],
+		483: [[2, 2, 1, 1, 0, '_body']],
 		486: [
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
+		487: [
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
+		488: [
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -34265,7 +34364,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, 9, 1, 1, 0, '_where_clause'],
 			[10, 10, 1, 1, 0, '_body']
 		],
-		488: [
+		490: [
 			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -34291,7 +34390,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		165: leafBlockCommentContent,
 		166: leafDocComment,
 		167: leafErrorSentinel,
-		401: leafLineCommentExtraSlashes,
-		406: leafBlockCommentRegular
+		402: leafLineCommentExtraSlashes,
+		407: leafBlockCommentRegular
 	})
 });

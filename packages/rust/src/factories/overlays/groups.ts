@@ -45,6 +45,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly never: typeof F.buildNeverType;
 		readonly dynamic: Builders['buildDynamicType'];
 		readonly bounded: Builders['buildBoundedType'];
+		readonly parenthesized: Builders['buildParenthesizedType'];
 	};
 	readonly expression: {
 		readonly unary: Builders['buildUnaryExpression'];
