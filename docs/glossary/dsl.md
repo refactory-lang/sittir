@@ -2249,7 +2249,7 @@ The fused element absorbs the head's id (and, for the separator-choice idiom, th
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::edit`
 
-The authoring view of `transform/transform.ts::edit`: `edit(previous, ...sets)` applies each set, keyed by path as an `edits:` entry is, to the rule a `rules:` callback received, or to a copy's body when `previous` is a reference `copy()` returned. It is the same application as the kind's `edits:` entry, which the layer lowers to `transform(result, edits[K])` after the callback, so it records the same patch sites and effects.
+The authoring view of `transform/transform.ts::edit`: `edit(previous, ...sets)` applies each set in order, keyed by path as an `edits:` entry is, to the rule a `rules:` callback received, or to a copy's body when `previous` is a reference `copy()` returned. It is the same application as the kind's `edits:` entry, which the layer lowers to `transform(result, edits[K])` after the callback, so it records the same patch sites and effects. A set's entry is a rule, a placeholder or `replace`'s `($, member) => rule`, so a function entry takes that function's parameter types.
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::replace`
 

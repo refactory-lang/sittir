@@ -7,7 +7,6 @@ import { refine as refineImpl, type FormMap, type RefineOptions, type RefinePlac
 import { edit as editImpl, replace as replaceImpl } from './transform/transform.ts';
 import { copy as copyImpl, type CopyOptions } from './primitives/copy.ts';
 import { spellings as spellingsImpl, type SpellingOptions, type SpellingRule } from './primitives/spellings.ts';
-import type { PatchMap } from './wire/wire.ts';
 import type { FieldRule, AliasRule, GrammarRule, SymbolRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, TokenRule, ImmediateTokenRule } from '@sittir/model/grammar-json';
 import type { AuthoringRule, ToGrammarRule } from '../grammar-shapes/authoring-rule.ts';
 
@@ -60,7 +59,7 @@ export type { SpellingOptions, SpellingRule } from './primitives/spellings.ts';
 export const spellings = spellingsImpl as unknown as (members: Readonly<Record<string, SpellingRule>>, options?: SpellingOptions) => AuthoringRule;
 
 interface AuthoringEdit {
-	<R extends AuthoringRule>(previous: R, ...sets: readonly PatchMap[]): R;
+	<R extends AuthoringRule>(previous: R, ...sets: readonly AuthoringEditSet[]): R;
 }
 export const edit = editImpl as unknown as AuthoringEdit;
 
@@ -71,6 +70,7 @@ interface AuthoringCopy {
 export const copy = copyImpl as unknown as AuthoringCopy;
 
 type AuthoringReplacement = AuthoringRule | (($: Readonly<Record<string, SymbolRule<string>>>, member: GrammarRule) => AuthoringRule);
+type AuthoringEditSet = { readonly [path: string]: AuthoringReplacement | object };
 interface AuthoringReplace {
 	<R extends AuthoringRule>(previous: R, path: string, rule: AuthoringReplacement): R;
 }

@@ -10,6 +10,7 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { SymbolRule } from '@sittir/model/grammar-json';
+import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 
 import {
 	field,
@@ -326,11 +327,11 @@ const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
 	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait_form)] as const;
 
-const tupleElements = (element: Parameters<typeof seq>[0]) => seq(seq(element, ','), repeat(seq(element, ',')), optional(element));
+const tupleElements = (element: AuthoringRule) => seq(seq(element, ','), repeat(seq(element, ',')), optional(element));
 
 const staticLifetime = ($: Readonly<Record<string, SymbolRule<string>>>, member: any): any => choice(member, alias('static', $.identifier));
 
-const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: typeof repeat = repeat) => {
+const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: (rule: AuthoringRule) => AuthoringRule = repeat) => {
 	const item = field('item', $._trait_object_bound);
 	return seq(item, more(seq('+', item)));
 };
@@ -967,12 +968,13 @@ export default grammar(enrich(base), wire({
 		// without render-side heuristics.
 		_pattern_without_range: vocabulary(() =>
 			edit(
-				edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
+				copy.base('_pattern', { name: '_pattern_without_range' }),
+				{
 					'.': narrow.except(match('or_pattern'), match('range_pattern')),
 					'-1': alias('wildcard_pattern'),
 					'(macro_invocation)': alias('macro_pattern'),
 					'(const_block)': alias('const_pattern')
-				}),
+				},
 				{
 					'.': ($, member) =>
 						choice(member, alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern) }), $.parenthesized_pattern))
@@ -1021,7 +1023,7 @@ export default grammar(enrich(base), wire({
 				['semantic-gap', FUNCTION_TYPE_BINDER_GAP]
 			],
 			($) => {
-				const signature = (head: Parameters<typeof seq>[0]) => seq(prec(15, seq(head, field('parameters', $.parameters))), optional($._function_item_optional1));
+				const signature = (head: AuthoringRule) => seq(prec(15, seq(head, field('parameters', $.parameters))), optional($._function_item_optional1));
 				return choice(
 					signature(field('trait', choice($._type_identifier, $.scoped_type_identifier))),
 					seq(optional($._function_type_fn_form_optional1), signature(prec(15, seq(...fnPointerQualifiers($), 'fn'))))
