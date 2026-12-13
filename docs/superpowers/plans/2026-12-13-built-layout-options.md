@@ -160,7 +160,7 @@ Byte-identical.
 - Modify: the grammar config's type and reader, beside `options` and read as `readOptionsBlock` reads it: a top-level `layout` key, `{ newline: 'lists' }`. Like `options`, it never reaches tree-sitter's `grammar()`.
 - Modify: `packages/types/src/options.ts` (`WidthOption`, inside `LayoutOption`)
 - Modify: the options emitters that write `layout` today (`indent`, `newline`): they write `width` for a grammar that declares it
-- Modify: `packages/rust/grammar.sittir.ts`, `packages/typescript/grammar.sittir.ts` (`layout: { newline: 'lists' }`)
+- Modify: `packages/rust/grammar.sittir.ts`, `packages/typescript/grammar.sittir.ts` (`layout: { newline: 'lists' }`; typescript's two patches in Step 6)
 - Modify: `rust/crates/sittir-core/src/options.rs` (`Options::read_layout`, `ResolvedOptions.width: Option<u32>`)
 - Create: `rust/crates/sittir-core/src/break_output.rs`
 - Modify: `rust/crates/sittir-core/src/render.rs` (`write_root` and `render_to_string` choose the output by `width`)
@@ -187,7 +187,7 @@ Byte-identical.
   - `a_nested_list_is_judged_on_its_new_line`: `f(g(a, b), c)` at 12, giving `f(\n    g(a, b),\n    c\n)`.
   - `a_list_is_judged_by_its_first_line`: an item whose text holds a line break doesn't force its list apart.
   - `a_list_broken_as_written_breaks_its_other_gaps`.
-  - `an_explicit_site_is_not_adjusted`.
+  - `an_explicit_site_is_not_adjusted`: `send(alpha, beta)` at 12 with the separator site set explicitly to a space gives `send(\n    alpha, beta\n)`.
   - `a_tab_counts_two_columns`.
   - `a_node_rendered_on_its_own_starts_at_column_zero`.
   - Review Focus 1: `a_line_comment_between_items_breaks_the_list_as_written`.
@@ -198,8 +198,12 @@ Byte-identical.
 - [ ] **Step 3: Run** `cargo test -p sittir-core --test break_output` and `pnpm vitest run packages/rust/tests/width.test.ts`. Expect failures on the missing output and option.
 - [ ] **Step 4: Implement** the declaration, the option, `BreakOutput` and the choice of output.
 - [ ] **Step 5: Regenerate. Run the tests and expect a pass.**
-- [ ] **Step 6: The legality gate.** Run `pnpm exec tsx packages/cli/src/cli.ts validate counts rust typescript --render-options '{"layout":{"width":1}}'` and compare every count with the same run without the option. Expected: equal counts in both grammars. At width 1 every eligible list breaks.
-- [ ] **Step 7: Commit** (`feat(core): lists break by width under the group rule`).
+- [ ] **Step 6: Patch typescript's two misread breaks**, each in its own commit, red first (the case fails to read today). The language allows both breaks, so the gaps stay eligible. Both fixes are in the scanner, made in typescript's tracked copy `packages/typescript/common/scanner.h`, which the generated scanner includes. Each one adds a never-emitted external to its rule, declared with the existing role verb as `role($._x, 'sentinel')`, the glossary's word for a zero-width external (upstream rust's `_error_sentinel` is one). Link resolves a reference to a sentinel as nothing, where it already reads the other external roles. So the reference reaches only tree-sitter's grammar, and sittir's model has no kind, slot or factory for it. The role primitive's glossary entry gains the role. The sentinels sit after sittir's layout externals, and the scanner's token enum lists every external in the grammar's order. Each change gets an entry in the copy's header naming its cause word and witness. Upstream's package stays unpatched, because it is the judge every witness is read against.
+  - `({a\n}: Foo) => T` is a parse error upstream: the scanner withholds the semicolon before `}:` only when `}` is on the same line. A scanner-only fix can't work, because the scanner gets the same valid tokens there as after `return`, `break` or `debugger` before a `}` in `c ? () => {\nreturn\n} : b`. So a second never-emitted external goes optionally before `}` in `object_pattern`, and the `}:` check after a line break applies only when that external is valid. `object_pattern` is reauthored with `rejects-valid-syntax` and the witness. The three ternary bodies are controls that keep their reading. Also try gating upstream's same-line `}:` check on the same external: upstream misreads the one-line `c ? () => { return } : b`, the same check misfiring. If gating fixes it with no other read moving, it rides this commit with its own witness. If it moves anything else, report it.
+  - `let\nx = 1` reads upstream as the identifier `let` plus an automatic semicolon. A hidden external that the scanner never emits goes optionally after `let` in `lexical_declaration`, as sittir's layout kinds already are. When it and the semicolon are both valid, the scanner withholds the semicolon if the next line starts a binding (an identifier, `{` or `[`), keeping the `in`/`instanceof` handling. A word in the grammar's `global` reserved set (`if`, `return`, `function`, …) isn't a binding, so the semicolon stays; a test fails if the scanner's word list differs from that set. The rule edit is reauthored with `misreads-valid-syntax`, MisreadWitness kind `lexical_declaration`, read `expression_statement`. In the GLR parse, the identifier reading may still survive beside the declaration. If it does, report which reading wins before adding a dynamic precedence.
+  - Each commit reports its parser-conflict count and `parser.c` size before and after. Each parse change is an API row in the PR body.
+- [ ] **Step 7: The legality gate.** Run `pnpm exec tsx packages/cli/src/cli.ts validate counts rust typescript --render-options '{"layout":{"width":1}}'` and compare every count with the same run without the option. Expected: equal counts in both grammars. At width 1 every eligible list breaks.
+- [ ] **Step 8: Commit** (`feat(core): lists break by width under the group rule`).
 
 ### Task 6: `Delimiter.TrailingIfBroken`
 
@@ -208,6 +212,7 @@ Byte-identical.
 - Modify: `rust/crates/sittir-core/src/types.rs` (`Delimiter`), `view.rs` (`ListView.trailing`)
 - Modify: `packages/codegen/src/compiler/model/node-map.ts` (`delimiterMembersFor`: admitted wherever `Trailing` is)
 - Modify: `packages/rust/grammar.sittir.ts` (every rust list whose grammar spells an optional trailing separator defaults to it, by the wildcard kind as rust's other defaults are declared, else per list)
+- Modify: `packages/tools/src/emit/factory-source.ts` (a source list without a trailing separator states no delimiter when the default is `TrailingIfBroken`)
 - Test: `rust/crates/sittir-core/tests/view.rs`, a type test in `packages/rust/tests/` that `TrailingIfBroken` is admitted exactly where `Trailing` is
 
 **Interfaces:**
@@ -219,6 +224,7 @@ Byte-identical.
   - `trailing_if_broken_writes_it_on_a_list_broken_as_written_without_a_width`.
   - Review Focus 3: a one-item list at width 1 gives `[\n    a,\n]`.
   - The type test.
+  - `a_rebuild_states_no_delimiter_for_a_list_without_a_trailing_separator`: `rs.build.typeArguments("Edit")`, with no `delimiter: Delimiter.None`; a source list written with a trailing comma still states `Delimiter.Trailing`.
 - [ ] **Step 2: Run** them and expect failures on the missing member.
 - [ ] **Step 3: Implement**, then regenerate. Moved bytes are expected only where a rust list is broken as written and its default changed from `None`: list each such site in the commit message.
 - [ ] **Step 4: Run** the tests and expect a pass.
