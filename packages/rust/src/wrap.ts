@@ -2874,6 +2874,7 @@ export function wrapWherePredicate(data: T.WherePredicate, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.WherePredicate as const,
 		$with: undefined as unknown as object,
+		typeParameters: O.objectWherePredicate$typeParameters,
 		left: O.objectWherePredicate$left,
 		bounds: O.objectWherePredicate$bounds,
 		$render: objectRender,
@@ -2892,7 +2893,12 @@ export function wrapWherePredicate(data: T.WherePredicate, tree: TreeHandle): T.
 		[WITH]: wrapWherePredicate$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: O.objectWherePredicate$with$left, bounds: O.objectWherePredicate$with$bounds, [RECEIVER]: node };
+	node.$with = {
+		typeParameters: O.objectWherePredicate$with$typeParameters,
+		left: O.objectWherePredicate$with$left,
+		bounds: O.objectWherePredicate$with$bounds,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.WherePredicate.Parsed;
 }
@@ -2901,6 +2907,53 @@ function wrapWherePredicate$with(node: Held, setter: string, args: readonly unkn
 	const data = node[INPUT] as T.WherePredicate;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: RAW.buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: RAW.buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(v: NonNullable<T.WherePredicate['_type_parameters']>) =>
+									wrapWherePredicate(
+										{
+											...$edited(data),
+											_type_parameters: admitSlot(handle, TSKindId.WherePredicate, 'typeParameters', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeParameters(
+									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
+			);
 		case 'left':
 			return applySetter(args, (v: NonNullable<T.WherePredicate['_left']>) =>
 				rebuilt(node, handle, () =>
@@ -2935,6 +2988,11 @@ function wrapWherePredicate$with(node: Held, setter: string, args: readonly unkn
 			);
 	}
 	throw new Error(`where_predicate has no $with.${setter}`);
+}
+
+function wrapWherePredicate$typeParameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
 }
 
 function wrapWherePredicate$bounds$native(this: object) {
@@ -4820,121 +4878,6 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 	throw new Error(`array_type has no $with.${setter}`);
 }
 
-function wrapForLifetimes$listRead(this: { readonly lifetimes: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.lifetimes(), 'items'), undefined);
-}
-export function wrapForLifetimes(data: T.ForLifetimes, tree: TreeHandle): T.ForLifetimes.Parsed {
-	const handle = currentHandle();
-	const listView = ownerView(data._lifetimes, '_item', (list) =>
-		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
-	);
-	const node = {
-		...data,
-		$type: TSKindId.ForLifetimes as const,
-		$with: undefined as unknown as object,
-		lifetimes: O.objectForLifetimes$lifetimes,
-		length: listView.length,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: listOption(listView.list, 'delimiter', undefined),
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapForLifetimes$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { lifetimes: O.objectForLifetimes$with$lifetimes, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapForLifetimes$listRead)
-	);
-	return node as unknown as T.ForLifetimes.Parsed;
-}
-function wrapForLifetimes$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForLifetimes;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'lifetimes':
-			return hoistedWith(
-				node,
-				'lifetimes',
-				'_lifetimes',
-				'items',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.Lifetimes as const, optional: false, make: RAW.buildLifetimes },
-								(v: NonNullable<T.ForLifetimes['_lifetimes']>) =>
-									wrapForLifetimes(
-										{ ...$edited(data), _lifetimes: admitSlot(handle, TSKindId.ForLifetimes, 'lifetimes', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) => (RAW.buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
-				],
-				TSKindId.Lifetimes
-			);
-	}
-	throw new Error(`for_lifetimes has no $with.${setter}`);
-}
-
-function wrapForLifetimes$lifetimes$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Lifetimes>(this, '_lifetimes', tree);
-}
-
 function wrapTupleType$listRead(this: { readonly types: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.types(), 'items'), undefined);
 }
@@ -5350,8 +5293,7 @@ export function wrapBoundedType(data: T.BoundedType, tree: TreeHandle): T.Bounde
 		...data,
 		$type: TSKindId.BoundedType as const,
 		$with: undefined as unknown as object,
-		left: O.objectBoundedType$left,
-		right: O.objectBoundedType$right,
+		elements: O.objectBoundedType$elements,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5368,7 +5310,7 @@ export function wrapBoundedType(data: T.BoundedType, tree: TreeHandle): T.Bounde
 		[WITH]: wrapBoundedType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: O.objectBoundedType$with$left, right: O.objectBoundedType$with$right, [RECEIVER]: node };
+	node.$with = { elements: O.objectBoundedType$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BoundedType.Parsed;
 }
@@ -5377,20 +5319,39 @@ function wrapBoundedType$with(node: Held, setter: string, args: readonly unknown
 	const data = node[INPUT] as T.BoundedType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.BoundedType['_left']>) =>
-				rebuilt(node, handle, () =>
-					wrapBoundedType({ ...$edited(data), _left: admitSlot(handle, TSKindId.BoundedType, 'left', v) }, tree)
-				)
-			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.BoundedType['_right']>) =>
-				rebuilt(node, handle, () =>
-					wrapBoundedType({ ...$edited(data), _right: admitSlot(handle, TSKindId.BoundedType, 'right', v) }, tree)
-				)
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.BoundedType['_elements']>) =>
+						rebuilt(node, handle, () =>
+							wrapBoundedType(
+								{ ...$edited(data), _elements: admitSlot(handle, TSKindId.BoundedType, 'elements', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildBoundedTypeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.BoundedTypeElements
 			);
 	}
 	throw new Error(`bounded_type has no $with.${setter}`);
+}
+
+function wrapBoundedType$elements$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.BoundedTypeElements>(this, '_elements', tree);
 }
 
 function wrapUseBounds$listRead(this: { readonly bounds: () => unknown }): readonly unknown[] {
@@ -5811,8 +5772,7 @@ export function wrapAbstractType(data: T.AbstractType, tree: TreeHandle): T.Abst
 		...data,
 		$type: TSKindId.AbstractType as const,
 		$with: undefined as unknown as object,
-		typeParameters: O.objectAbstractType$typeParameters,
-		trait: O.objectAbstractType$trait,
+		elements: O.objectAbstractType$elements,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5829,11 +5789,7 @@ export function wrapAbstractType(data: T.AbstractType, tree: TreeHandle): T.Abst
 		[WITH]: wrapAbstractType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		typeParameters: O.objectAbstractType$with$typeParameters,
-		trait: O.objectAbstractType$with$trait,
-		[RECEIVER]: node
-	};
+	node.$with = { elements: O.objectAbstractType$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AbstractType.Parsed;
 }
@@ -5842,66 +5798,39 @@ function wrapAbstractType$with(node: Held, setter: string, args: readonly unknow
 	const data = node[INPUT] as T.AbstractType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'typeParameters':
+		case 'elements':
 			return hoistedWith(
 				node,
-				'typeParameters',
-				'_type_parameters',
 				'elements',
-				true,
+				'_elements',
+				'items',
+				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...args: unknown[]) =>
+					applySetter(args, (v: NonNullable<T.AbstractType['_elements']>) =>
 						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: RAW.buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(v: NonNullable<T.AbstractType['_type_parameters']>) =>
-									wrapAbstractType(
-										{
-											...$edited(data),
-											_type_parameters: admitSlot(handle, TSKindId.AbstractType, 'typeParameters', v)
-										},
-										tree
-									)
+							wrapAbstractType(
+								{ ...$edited(data), _elements: admitSlot(handle, TSKindId.AbstractType, 'elements', v) },
+								tree
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+						(RAW.buildAbstractTypeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.TypeParameters
-			);
-		case 'trait':
-			return applySetter(args, (v: NonNullable<T.AbstractType['_trait']>) =>
-				rebuilt(node, handle, () =>
-					wrapAbstractType({ ...$edited(data), _trait: admitSlot(handle, TSKindId.AbstractType, 'trait', v) }, tree)
-				)
+				TSKindId.AbstractTypeElements
 			);
 	}
 	throw new Error(`abstract_type has no $with.${setter}`);
 }
 
-function wrapAbstractType$typeParameters$native(this: object) {
+function wrapAbstractType$elements$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
+	return hydrateSlot<T.AbstractTypeElements>(this, '_elements', tree);
 }
 
 export function wrapDynamicType(data: T.DynamicType, tree: TreeHandle): T.DynamicType.Parsed {
@@ -5910,7 +5839,7 @@ export function wrapDynamicType(data: T.DynamicType, tree: TreeHandle): T.Dynami
 		...data,
 		$type: TSKindId.DynamicType as const,
 		$with: undefined as unknown as object,
-		trait: O.objectDynamicType$trait,
+		elements: O.objectDynamicType$elements,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5927,7 +5856,7 @@ export function wrapDynamicType(data: T.DynamicType, tree: TreeHandle): T.Dynami
 		[WITH]: wrapDynamicType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { trait: O.objectDynamicType$with$trait, [RECEIVER]: node };
+	node.$with = { elements: O.objectDynamicType$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DynamicType.Parsed;
 }
@@ -5936,14 +5865,39 @@ function wrapDynamicType$with(node: Held, setter: string, args: readonly unknown
 	const data = node[INPUT] as T.DynamicType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'trait':
-			return applySetter(args, (v: NonNullable<T.DynamicType['_trait']>) =>
-				rebuilt(node, handle, () =>
-					wrapDynamicType({ ...$edited(data), _trait: admitSlot(handle, TSKindId.DynamicType, 'trait', v) }, tree)
-				)
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.DynamicType['_elements']>) =>
+						rebuilt(node, handle, () =>
+							wrapDynamicType(
+								{ ...$edited(data), _elements: admitSlot(handle, TSKindId.DynamicType, 'elements', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildDynamicTypeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.DynamicTypeElements
 			);
 	}
 	throw new Error(`dynamic_type has no $with.${setter}`);
+}
+
+function wrapDynamicType$elements$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.DynamicTypeElements>(this, '_elements', tree);
 }
 
 export function wrapMacroInvocation(data: T.MacroInvocation, tree: TreeHandle): T.MacroInvocation.Parsed {
@@ -10595,92 +10549,6 @@ function wrapParametersElements$with(node: Held, setter: string, args: readonly 
 	throw new Error(`parameters_elements has no $with.${setter}`);
 }
 
-function wrapLifetimes$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'items'), undefined);
-}
-export function wrapLifetimes(data: T.Lifetimes, tree: TreeHandle): T.Lifetimes.Parsed {
-	const handle = currentHandle();
-	const listedLength = storedElements(data._item).length;
-	const node = {
-		...data,
-		$type: TSKindId.Lifetimes as const,
-		$with: undefined as unknown as object,
-		items: O.objectLifetimes$items,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapLifetimes$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { items: O.objectLifetimes$with$items, delimiter: O.objectLifetimes$with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(node, wrapLifetimes$listRead);
-	return node as unknown as T.Lifetimes.Parsed;
-}
-function wrapLifetimes$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.Lifetimes;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'items':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Lifetimes['_item']>[number]>) =>
-				rebuilt(node, handle, () =>
-					wrapLifetimes(
-						{ ...$edited(data), _item: admitSlot(handle, TSKindId.Lifetimes, 'items', restItems('items', v)) },
-						tree
-					)
-				)
-			);
-		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapLifetimes({ ...$edited(data), _delimiter: v }, tree))
-			);
-	}
-	throw new Error(`lifetimes has no $with.${setter}`);
-}
-
 function wrapTypes$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
@@ -11538,6 +11406,168 @@ function wrapOrPatternElements$with(node: Held, setter: string, args: readonly u
 			);
 	}
 	throw new Error(`or_pattern_elements has no $with.${setter}`);
+}
+
+export function wrapDynamicTypeElements(data: T.DynamicTypeElements, tree: TreeHandle): T.DynamicTypeElements.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.DynamicTypeElements as const,
+		$with: undefined as unknown as object,
+		items: O.objectDynamicTypeElements$items,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapDynamicTypeElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { items: O.objectDynamicTypeElements$with$items, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.DynamicTypeElements.Parsed;
+}
+function wrapDynamicTypeElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.DynamicTypeElements;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					elementsWith(
+						args,
+						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTraitForm },
+						(...v: NonEmptyArray<NonNullable<T.DynamicTypeElements['_item']>[number]>) =>
+							wrapDynamicTypeElements(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.DynamicTypeElements, 'items', restItems('items', v))
+								},
+								tree
+							)
+					)
+				)
+			);
+	}
+	throw new Error(`dynamic_type_elements has no $with.${setter}`);
+}
+
+export function wrapAbstractTypeElements(
+	data: T.AbstractTypeElements,
+	tree: TreeHandle
+): T.AbstractTypeElements.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.AbstractTypeElements as const,
+		$with: undefined as unknown as object,
+		items: O.objectAbstractTypeElements$items,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapAbstractTypeElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { items: O.objectAbstractTypeElements$with$items, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.AbstractTypeElements.Parsed;
+}
+function wrapAbstractTypeElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.AbstractTypeElements;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					elementsWith(
+						args,
+						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTraitForm },
+						(...v: NonEmptyArray<NonNullable<T.AbstractTypeElements['_item']>[number]>) =>
+							wrapAbstractTypeElements(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.AbstractTypeElements, 'items', restItems('items', v))
+								},
+								tree
+							)
+					)
+				)
+			);
+	}
+	throw new Error(`abstract_type_elements has no $with.${setter}`);
+}
+
+export function wrapBoundedTypeElements(data: T.BoundedTypeElements, tree: TreeHandle): T.BoundedTypeElements.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.BoundedTypeElements as const,
+		$with: undefined as unknown as object,
+		items: O.objectBoundedTypeElements$items,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapBoundedTypeElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { items: O.objectBoundedTypeElements$with$items, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.BoundedTypeElements.Parsed;
+}
+function wrapBoundedTypeElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.BoundedTypeElements;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					elementsWith(
+						args,
+						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: RAW.buildFunctionTypeTraitForm },
+						(...v: NonEmptyArray<NonNullable<T.BoundedTypeElements['_item']>[number]>) =>
+							wrapBoundedTypeElements(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.BoundedTypeElements, 'items', restItems('items', v))
+								},
+								tree
+							)
+					)
+				)
+			);
+	}
+	throw new Error(`bounded_type_elements has no $with.${setter}`);
 }
 
 export function wrapAttributedElement(data: T.AttributedElement, tree: TreeHandle): T.AttributedElement.Parsed {
@@ -13646,7 +13676,6 @@ export function wrapFunctionTypeTraitForm(
 		...data,
 		$type: TSKindId.FunctionTypeTraitForm as const,
 		$with: undefined as unknown as object,
-		typeParameters: O.objectFunctionTypeTraitForm$typeParameters,
 		trait: O.objectFunctionTypeTraitForm$trait,
 		parameters: O.objectFunctionTypeTraitForm$parameters,
 		returnType: O.objectFunctionTypeTraitForm$returnType,
@@ -13667,7 +13696,6 @@ export function wrapFunctionTypeTraitForm(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeParameters: O.objectFunctionTypeTraitForm$with$typeParameters,
 		trait: O.objectFunctionTypeTraitForm$with$trait,
 		parameters: O.objectFunctionTypeTraitForm$with$parameters,
 		returnType: O.objectFunctionTypeTraitForm$with$returnType,
@@ -13681,44 +13709,6 @@ function wrapFunctionTypeTraitForm$with(node: Held, setter: string, args: readon
 	const data = node[INPUT] as T.FunctionTypeTraitForm;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'lifetimes',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.ForLifetimes as const, optional: true, make: RAW.buildForLifetimes },
-								(v: NonNullable<T.FunctionTypeTraitForm['_type_parameters']>) =>
-									wrapFunctionTypeTraitForm(
-										{
-											...$edited(data),
-											_type_parameters: admitSlot(handle, TSKindId.FunctionTypeTraitForm, 'typeParameters', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildForLifetimes(
-									(RAW.buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.ForLifetimes
-			);
 		case 'trait':
 			return applySetter(args, (v: NonNullable<T.FunctionTypeTraitForm['_trait']>) =>
 				rebuilt(node, handle, () =>
@@ -13798,11 +13788,6 @@ function wrapFunctionTypeTraitForm$with(node: Held, setter: string, args: readon
 	throw new Error(`function_type_trait_form has no $with.${setter}`);
 }
 
-function wrapFunctionTypeTraitForm$typeParameters$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ForLifetimes | undefined>(this, '_type_parameters', tree);
-}
-
 function wrapFunctionTypeTraitForm$parameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
@@ -13856,7 +13841,7 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 				node,
 				'typeParameters',
 				'_type_parameters',
-				'lifetimes',
+				'elements',
 				true,
 				undefined,
 				handle,
@@ -13866,7 +13851,16 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 						rebuilt(node, handle, () =>
 							listSlotWith(
 								args,
-								{ kind: TSKindId.ForLifetimes as const, optional: true, make: RAW.buildForLifetimes },
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: RAW.buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: RAW.buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
 								(v: NonNullable<T.FunctionTypeFnForm['_type_parameters']>) =>
 									wrapFunctionTypeFnForm(
 										{
@@ -13883,11 +13877,11 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: RAW.buildForLifetimes(
-									(RAW.buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+							: RAW.buildTypeParameters(
+									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(args)
 				],
-				TSKindId.ForLifetimes
+				TSKindId.TypeParameters
 			);
 		case 'unsafe':
 			return applySetter(args, (v: NonNullable<T.FunctionTypeFnForm['_unsafe']>) =>
@@ -13976,7 +13970,7 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 
 function wrapFunctionTypeFnForm$typeParameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ForLifetimes | undefined>(this, '_type_parameters', tree);
+	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
 }
 
 function wrapFunctionTypeFnForm$parameters$native(this: object) {
@@ -20196,7 +20190,7 @@ function viewExternCrateDeclaration$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewExternCrateDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier | TSKindId.Self>(this, 3, 1, 3, 3);
 }
 function viewExternCrateDeclaration$alias(this: RecordHandle) {
 	return viewSlot<T.Identifier | undefined>(this, 4, 1, 1, 4);
@@ -20728,6 +20722,13 @@ function viewWhereClause(data: RecordPosition, tree: TreeHandle): T.WhereClause.
 	return node as unknown as T.WhereClause.Parsed;
 }
 
+function viewWherePredicate$typeParameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TypeParameters | undefined>(this, 2, 1, 1, 2),
+		[listElementsHop('elements', 'items')],
+		true
+	);
+}
 function viewWherePredicate$left(this: RecordHandle) {
 	return viewSlot<
 		| T.Lifetime
@@ -20738,7 +20739,7 @@ function viewWherePredicate$left(this: RecordHandle) {
 		| T.PointerType
 		| T.TupleType
 		| T.ArrayType
-		| T.HigherRankedTraitBound
+		| T.FunctionType
 		| TSKindId.U8Keyword
 		| TSKindId.I8Keyword
 		| TSKindId.U16Keyword
@@ -20756,21 +20757,29 @@ function viewWherePredicate$left(this: RecordHandle) {
 		| TSKindId.BoolKeyword
 		| TSKindId.StrKeyword
 		| TSKindId.CharKeyword
-	>(this, 2, 1, 3, 2);
+	>(this, 3, 1, 3, 3);
 }
 function viewWherePredicate$bounds(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TraitBounds>(this, 3, 1, 1, 3),
+		viewSlot<T.TraitBounds>(this, 4, 1, 1, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.Lifetime | T.HigherRankedTraitBound>(this, 2, 1, 1, 3, 2);
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
 	);
 }
+function viewWherePredicate$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParameters | undefined>(this, 2, 1, 1, 2);
+}
 function viewWherePredicate$bounds$native(this: RecordHandle) {
-	return viewSlot<T.TraitBounds>(this, 3, 1, 1, 3);
+	return viewSlot<T.TraitBounds>(this, 4, 1, 1, 4);
 }
 function viewWherePredicate(data: RecordPosition, tree: TreeHandle): T.WherePredicate.Parsed {
 	const node = {
@@ -20780,6 +20789,7 @@ function viewWherePredicate(data: RecordPosition, tree: TreeHandle): T.WherePred
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		typeParameters: viewWherePredicate$typeParameters,
 		left: viewWherePredicate$left,
 		bounds: viewWherePredicate$bounds,
 		$with: undefined as unknown as object,
@@ -20793,7 +20803,7 @@ function viewWherePredicate(data: RecordPosition, tree: TreeHandle): T.WherePred
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, bounds: $with$bounds, [RECEIVER]: node };
+	node.$with = { typeParameters: $with$typeParameters, left: $with$left, bounds: $with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.WherePredicate.Parsed;
 }
@@ -20827,7 +20837,12 @@ function viewTraitItem$bounds(this: RecordHandle) {
 		viewSlot<T.TraitBounds | undefined>(this, 6, 1, 1, 6),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.Lifetime | T.HigherRankedTraitBound>(this, 2, 1, 1, 3, 2);
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
@@ -20918,7 +20933,12 @@ function viewAssociatedType$bounds(this: RecordHandle) {
 		viewSlot<T.TraitBounds | undefined>(this, 4, 1, 1, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.Lifetime | T.HigherRankedTraitBound>(this, 2, 1, 1, 3, 2);
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
@@ -20968,7 +20988,9 @@ function viewAssociatedType(data: RecordPosition, tree: TreeHandle): T.Associate
 }
 
 function viewTraitBounds$bounds(this: RecordHandle) {
-	return viewSlots<T.Type | T.Lifetime | T.HigherRankedTraitBound>(this, 2, 1, 1, 3, 2);
+	return viewSlots<
+		Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm> | T.Lifetime | T.HigherRankedTraitBound | T.RemovedTraitBound
+	>(this, 2, 1, 1, 3, 2);
 }
 function viewTraitBounds(data: RecordPosition, tree: TreeHandle): T.TraitBounds.Parsed {
 	const node = {
@@ -20999,7 +21021,7 @@ function viewHigherRankedTraitBound$typeParameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeParameters>(this, 2, 1, 1, 2), [listElementsHop('elements', 'items')], true);
 }
 function viewHigherRankedTraitBound$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 3, 1, 3, 3);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm>(this, 3, 1, 1, 3);
 }
 function viewHigherRankedTraitBound$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameters>(this, 2, 1, 1, 2);
@@ -21031,7 +21053,7 @@ function viewHigherRankedTraitBound(data: RecordPosition, tree: TreeHandle): T.H
 }
 
 function viewRemovedTraitBound$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2, 1, 3, 2);
+	return viewSlot<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>(this, 2, 1, 3, 2);
 }
 function viewRemovedTraitBound(data: RecordPosition, tree: TreeHandle): T.RemovedTraitBound.Parsed {
 	const node = {
@@ -21177,7 +21199,12 @@ function viewTypeParameter$bounds(this: RecordHandle) {
 		viewSlot<T.TraitBounds | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.Lifetime | T.HigherRankedTraitBound>(this, 2, 1, 1, 3, 2);
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
@@ -21224,7 +21251,12 @@ function viewLifetimeParameter$bounds(this: RecordHandle) {
 		viewSlot<T.TraitBounds | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.Lifetime | T.HigherRankedTraitBound>(this, 2, 1, 1, 3, 2);
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
@@ -21734,7 +21766,7 @@ function viewBracketedType$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2, 1, 3, 2);
 }
 function viewBracketedType$trait(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 3, 1, 3, 3);
+	return viewSlot<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm> | undefined>(this, 3, 1, 3, 3);
 }
 function viewBracketedType(data: RecordPosition, tree: TreeHandle): T.BracketedType.Parsed {
 	const node = {
@@ -21820,76 +21852,6 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 	node.$with = { element: $with$element, length: $with$length, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Parsed;
-}
-
-function viewForLifetimes$lifetimes(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Lifetimes>(this, 2, 1, 1, 2), [listElementsHop(undefined, 'items')], true);
-}
-function viewForLifetimes$lifetimes$native(this: RecordHandle) {
-	return viewSlot<T.Lifetimes>(this, 2, 1, 1, 2);
-}
-function viewForLifetimes$listRead(this: { readonly lifetimes: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.lifetimes(), 'items'), undefined);
-}
-function viewForLifetimes(data: RecordPosition, tree: TreeHandle): T.ForLifetimes.Parsed {
-	const node = {
-		$type: TSKindId.ForLifetimes as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		lifetimes: viewForLifetimes$lifetimes,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: undefined as unknown,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { lifetimes: $with$lifetimes, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, 1, 1, 2, _wrap), '_item', (list) => hydrate(list, tree));
-	node.length = listView.length ?? 0;
-	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
-	holdReadItems(node, viewForLifetimes$listRead);
-	return node as unknown as T.ForLifetimes.Parsed;
 }
 
 function viewTupleType$types(this: RecordHandle) {
@@ -22067,11 +22029,29 @@ function viewGenericTypeWithTurbofish(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.GenericTypeWithTurbofish.Parsed;
 }
 
-function viewBoundedType$left(this: RecordHandle) {
-	return viewSlot<T.Lifetime | T.Type | T.UseBounds>(this, 2, 1, 3, 2);
+function viewBoundedType$elements(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.BoundedTypeElements>(this, 2, 1, 1, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<
+					| T.Lifetime
+					| T.UseBounds
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+					| T.Identifier
+					| T.ScopedTypeIdentifier
+					| T.GenericType
+					| T.FunctionTypeTraitForm
+					| T.TupleType
+				>(this, 2, 1, 1, 1, 2);
+			}
+		],
+		true
+	);
 }
-function viewBoundedType$right(this: RecordHandle) {
-	return viewSlot<T.Lifetime | T.Type | T.UseBounds>(this, 3, 1, 3, 3);
+function viewBoundedType$elements$native(this: RecordHandle) {
+	return viewSlot<T.BoundedTypeElements>(this, 2, 1, 1, 2);
 }
 function viewBoundedType(data: RecordPosition, tree: TreeHandle): T.BoundedType.Parsed {
 	const node = {
@@ -22081,8 +22061,7 @@ function viewBoundedType(data: RecordPosition, tree: TreeHandle): T.BoundedType.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewBoundedType$left,
-		right: viewBoundedType$right,
+		elements: viewBoundedType$elements,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -22094,7 +22073,7 @@ function viewBoundedType(data: RecordPosition, tree: TreeHandle): T.BoundedType.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
+	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.BoundedType.Parsed;
 }
@@ -22327,26 +22306,29 @@ function viewReferenceType(data: RecordPosition, tree: TreeHandle): T.ReferenceT
 	return node as unknown as T.ReferenceType.Parsed;
 }
 
-function viewAbstractType$typeParameters(this: RecordHandle) {
+function viewAbstractType$elements(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 2, 1, 1, 2),
-		[listElementsHop('elements', 'items')],
+		viewSlot<T.AbstractTypeElements>(this, 2, 1, 1, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<
+					| T.Lifetime
+					| T.UseBounds
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+					| T.Identifier
+					| T.ScopedTypeIdentifier
+					| T.GenericType
+					| T.FunctionTypeTraitForm
+					| T.TupleType
+				>(this, 2, 1, 1, 1, 2);
+			}
+		],
 		true
 	);
 }
-function viewAbstractType$trait(this: RecordHandle) {
-	return viewSlot<
-		| T.Identifier
-		| T.ScopedTypeIdentifier
-		| T.RemovedTraitBound
-		| T.GenericType
-		| T.FunctionType
-		| T.TupleType
-		| T.BoundedType
-	>(this, 3, 1, 1, 3);
-}
-function viewAbstractType$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 2, 1, 1, 2);
+function viewAbstractType$elements$native(this: RecordHandle) {
+	return viewSlot<T.AbstractTypeElements>(this, 2, 1, 1, 2);
 }
 function viewAbstractType(data: RecordPosition, tree: TreeHandle): T.AbstractType.Parsed {
 	const node = {
@@ -22356,8 +22338,7 @@ function viewAbstractType(data: RecordPosition, tree: TreeHandle): T.AbstractTyp
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeParameters: viewAbstractType$typeParameters,
-		trait: viewAbstractType$trait,
+		elements: viewAbstractType$elements,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -22369,15 +22350,34 @@ function viewAbstractType(data: RecordPosition, tree: TreeHandle): T.AbstractTyp
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeParameters: $with$typeParameters, trait: $with$trait, [RECEIVER]: node };
+	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AbstractType.Parsed;
 }
 
-function viewDynamicType$trait(this: RecordHandle) {
-	return viewSlot<
-		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
-	>(this, 2, 1, 1, 2);
+function viewDynamicType$elements(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.DynamicTypeElements>(this, 2, 1, 1, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<
+					| T.Lifetime
+					| T.UseBounds
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+					| T.Identifier
+					| T.ScopedTypeIdentifier
+					| T.GenericType
+					| T.FunctionTypeTraitForm
+					| T.TupleType
+				>(this, 2, 1, 1, 1, 2);
+			}
+		],
+		true
+	);
+}
+function viewDynamicType$elements$native(this: RecordHandle) {
+	return viewSlot<T.DynamicTypeElements>(this, 2, 1, 1, 2);
 }
 function viewDynamicType(data: RecordPosition, tree: TreeHandle): T.DynamicType.Parsed {
 	const node = {
@@ -22387,7 +22387,7 @@ function viewDynamicType(data: RecordPosition, tree: TreeHandle): T.DynamicType.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		trait: viewDynamicType$trait,
+		elements: viewDynamicType$elements,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -22399,7 +22399,7 @@ function viewDynamicType(data: RecordPosition, tree: TreeHandle): T.DynamicType.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { trait: $with$trait, [RECEIVER]: node };
+	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.DynamicType.Parsed;
 }
@@ -25173,72 +25173,6 @@ function viewParametersElements(data: RecordPosition, tree: TreeHandle): T.Param
 	return node as unknown as T.ParametersElements.Parsed;
 }
 
-function viewLifetimes$items(this: RecordHandle) {
-	return viewSlots<T.Lifetime>(this, 2, 1, 1, 1, 2);
-}
-function viewLifetimes$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'items'), undefined);
-}
-function viewLifetimes(data: RecordPosition, tree: TreeHandle): T.Lifetimes.Parsed {
-	const node = {
-		$type: TSKindId.Lifetimes as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		items: viewLifetimes$items,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: undefined as unknown,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, 1, 1, 1, 2);
-	node.delimiter = recordDelimiter(node) ?? undefined;
-	holdReadItems(node, viewLifetimes$listRead);
-	return node as unknown as T.Lifetimes.Parsed;
-}
-
 function viewTypes$items(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
 }
@@ -25836,6 +25770,120 @@ function viewOrPatternElements(data: RecordPosition, tree: TreeHandle): T.OrPatt
 	node.$with = { items: $with$items, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.OrPatternElements.Parsed;
+}
+
+function viewDynamicTypeElements$items(this: RecordHandle) {
+	return viewSlots<
+		| T.Lifetime
+		| T.UseBounds
+		| T.HigherRankedTraitBound
+		| T.RemovedTraitBound
+		| T.Identifier
+		| T.ScopedTypeIdentifier
+		| T.GenericType
+		| T.FunctionTypeTraitForm
+		| T.TupleType
+	>(this, 2, 1, 1, 1, 2);
+}
+function viewDynamicTypeElements(data: RecordPosition, tree: TreeHandle): T.DynamicTypeElements.Parsed {
+	const node = {
+		$type: TSKindId.DynamicTypeElements as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewDynamicTypeElements$items,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.DynamicTypeElements.Parsed;
+}
+
+function viewAbstractTypeElements$items(this: RecordHandle) {
+	return viewSlots<
+		| T.Lifetime
+		| T.UseBounds
+		| T.HigherRankedTraitBound
+		| T.RemovedTraitBound
+		| T.Identifier
+		| T.ScopedTypeIdentifier
+		| T.GenericType
+		| T.FunctionTypeTraitForm
+		| T.TupleType
+	>(this, 2, 1, 1, 1, 2);
+}
+function viewAbstractTypeElements(data: RecordPosition, tree: TreeHandle): T.AbstractTypeElements.Parsed {
+	const node = {
+		$type: TSKindId.AbstractTypeElements as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewAbstractTypeElements$items,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.AbstractTypeElements.Parsed;
+}
+
+function viewBoundedTypeElements$items(this: RecordHandle) {
+	return viewSlots<
+		| T.Lifetime
+		| T.UseBounds
+		| T.HigherRankedTraitBound
+		| T.RemovedTraitBound
+		| T.Identifier
+		| T.ScopedTypeIdentifier
+		| T.GenericType
+		| T.FunctionTypeTraitForm
+		| T.TupleType
+	>(this, 2, 1, 1, 1, 2);
+}
+function viewBoundedTypeElements(data: RecordPosition, tree: TreeHandle): T.BoundedTypeElements.Parsed {
+	const node = {
+		$type: TSKindId.BoundedTypeElements as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewBoundedTypeElements$items,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.BoundedTypeElements.Parsed;
 }
 
 function viewAttributedElement$attributes(this: RecordHandle) {
@@ -27086,19 +27134,12 @@ function viewVisibilityModifierPub(data: RecordPosition, tree: TreeHandle): T.Vi
 	return node as unknown as T.VisibilityModifierPub.Parsed;
 }
 
-function viewFunctionTypeTraitForm$typeParameters(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ForLifetimes | undefined>(this, 2, 1, 1, 2),
-		[listElementsHop('lifetimes', 'items')],
-		true
-	);
-}
 function viewFunctionTypeTraitForm$trait(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 2, 1, 1, 2);
 }
 function viewFunctionTypeTraitForm$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters>(this, 4, 1, 1, 4),
+		viewSlot<T.Parameters>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 1, 1, 2);
@@ -27108,13 +27149,10 @@ function viewFunctionTypeTraitForm$parameters(this: RecordHandle) {
 	);
 }
 function viewFunctionTypeTraitForm$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 5, 1, 3, 5);
-}
-function viewFunctionTypeTraitForm$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.ForLifetimes | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Type | undefined>(this, 4, 1, 3, 4);
 }
 function viewFunctionTypeTraitForm$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 4, 1, 1, 4);
+	return viewSlot<T.Parameters>(this, 3, 1, 1, 3);
 }
 function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.FunctionTypeTraitForm.Parsed {
 	const node = {
@@ -27124,7 +27162,6 @@ function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.Fu
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeParameters: viewFunctionTypeTraitForm$typeParameters,
 		trait: viewFunctionTypeTraitForm$trait,
 		parameters: viewFunctionTypeTraitForm$parameters,
 		returnType: viewFunctionTypeTraitForm$returnType,
@@ -27139,21 +27176,15 @@ function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.Fu
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		typeParameters: $with$typeParameters,
-		trait: $with$trait,
-		parameters: $with$parameters,
-		returnType: $with$returnType,
-		[RECEIVER]: node
-	};
+	node.$with = { trait: $with$trait, parameters: $with$parameters, returnType: $with$returnType, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionTypeTraitForm.Parsed;
 }
 
 function viewFunctionTypeFnForm$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ForLifetimes | undefined>(this, 3, 1, 1, 3),
-		[listElementsHop('lifetimes', 'items')],
+		viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3),
+		[listElementsHop('elements', 'items')],
 		true
 	);
 }
@@ -27178,7 +27209,7 @@ function viewFunctionTypeFnForm$returnType(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 6, 1, 3, 6);
 }
 function viewFunctionTypeFnForm$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.ForLifetimes | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3);
 }
 function viewFunctionTypeFnForm$parameters$native(this: RecordHandle) {
 	return viewSlot<T.Parameters>(this, 5, 1, 1, 5);
@@ -28844,7 +28875,12 @@ function viewTypeArgument$traitBounds(this: RecordHandle) {
 		viewSlot<T.TraitBounds | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.Lifetime | T.HigherRankedTraitBound>(this, 2, 1, 1, 3, 2);
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
@@ -30003,9 +30039,6 @@ function $with$length(this: Received<RecordPosition>, ...args: unknown[]): unkno
 function $with$lifetime(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.lifetime'), _wrap, 'lifetime', args);
 }
-function $with$lifetimes(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.lifetimes'), _wrap, 'lifetimes', args);
-}
 function $with$list(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.list'), _wrap, 'list', args);
 }
@@ -30289,7 +30322,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.BracketedType]: (d, t) => wrapBracketedType(d as unknown as T.BracketedType, t),
 	[TSKindId.Lifetime]: (d, t) => wrapLifetime(d as unknown as T.Lifetime, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
-	[TSKindId.ForLifetimes]: (d, t) => wrapForLifetimes(d as unknown as T.ForLifetimes, t),
 	[TSKindId.TupleType]: (d, t) => wrapTupleType(d as unknown as T.TupleType, t),
 	[TSKindId.GenericFunction]: (d, t) => wrapGenericFunction(d as unknown as T.GenericFunction, t),
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
@@ -30373,7 +30405,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParametersElements]: (d, t) => wrapTypeParametersElements(d as unknown as T.TypeParametersElements, t),
 	[TSKindId.UseClauses]: (d, t) => wrapUseClauses(d as unknown as T.UseClauses, t),
 	[TSKindId.ParametersElements]: (d, t) => wrapParametersElements(d as unknown as T.ParametersElements, t),
-	[TSKindId.Lifetimes]: (d, t) => wrapLifetimes(d as unknown as T.Lifetimes, t),
 	[TSKindId.Types]: (d, t) => wrapTypes(d as unknown as T.Types, t),
 	[TSKindId.UseBoundsElements]: (d, t) => wrapUseBoundsElements(d as unknown as T.UseBoundsElements, t),
 	[TSKindId.TypeArgumentsElements]: (d, t) => wrapTypeArgumentsElements(d as unknown as T.TypeArgumentsElements, t),
@@ -30385,6 +30416,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.StructPatternElements]: (d, t) => wrapStructPatternElements(d as unknown as T.StructPatternElements, t),
 	[TSKindId.UseWildcardGroup]: (d, t) => wrapUseWildcardGroup(d as unknown as T.UseWildcardGroup, t),
 	[TSKindId.OrPatternElements]: (d, t) => wrapOrPatternElements(d as unknown as T.OrPatternElements, t),
+	[TSKindId.DynamicTypeElements]: (d, t) => wrapDynamicTypeElements(d as unknown as T.DynamicTypeElements, t),
+	[TSKindId.AbstractTypeElements]: (d, t) => wrapAbstractTypeElements(d as unknown as T.AbstractTypeElements, t),
+	[TSKindId.BoundedTypeElements]: (d, t) => wrapBoundedTypeElements(d as unknown as T.BoundedTypeElements, t),
 	[TSKindId.AttributedElement]: (d, t) => wrapAttributedElement(d as unknown as T.AttributedElement, t),
 	[TSKindId.ArrayExpressionListElements]: (d, t) =>
 		wrapArrayExpressionListElements(d as unknown as T.ArrayExpressionListElements, t),
@@ -30578,7 +30612,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.BracketedType]: viewBracketedType,
 	[TSKindId.Lifetime]: viewLifetime,
 	[TSKindId.ArrayType]: viewArrayType,
-	[TSKindId.ForLifetimes]: viewForLifetimes,
 	[TSKindId.TupleType]: viewTupleType,
 	[TSKindId.GenericFunction]: viewGenericFunction,
 	[TSKindId.GenericType]: viewGenericType,
@@ -30656,7 +30689,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeParametersElements]: viewTypeParametersElements,
 	[TSKindId.UseClauses]: viewUseClauses,
 	[TSKindId.ParametersElements]: viewParametersElements,
-	[TSKindId.Lifetimes]: viewLifetimes,
 	[TSKindId.Types]: viewTypes,
 	[TSKindId.UseBoundsElements]: viewUseBoundsElements,
 	[TSKindId.TypeArgumentsElements]: viewTypeArgumentsElements,
@@ -30667,6 +30699,9 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.StructPatternElements]: viewStructPatternElements,
 	[TSKindId.UseWildcardGroup]: viewUseWildcardGroup,
 	[TSKindId.OrPatternElements]: viewOrPatternElements,
+	[TSKindId.DynamicTypeElements]: viewDynamicTypeElements,
+	[TSKindId.AbstractTypeElements]: viewAbstractTypeElements,
+	[TSKindId.BoundedTypeElements]: viewBoundedTypeElements,
 	[TSKindId.AttributedElement]: viewAttributedElement,
 	[TSKindId.ArrayExpressionListElements]: viewArrayExpressionListElements,
 	[TSKindId.TupleExpressionElements]: viewTupleExpressionElements,
@@ -30912,6 +30947,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.WherePredicate]: Object.freeze({
+		typeParameters(this: object) {
+			return isRecordPosition(this)
+				? viewWherePredicate$typeParameters$native.call(this as unknown as RecordHandle)
+				: wrapWherePredicate$typeParameters$native.call(this);
+		},
 		bounds(this: object) {
 			return isRecordPosition(this)
 				? viewWherePredicate$bounds$native.call(this as unknown as RecordHandle)
@@ -31001,13 +31041,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapUseList$useClauses$native.call(this);
 		}
 	}),
-	[TSKindId.ForLifetimes]: Object.freeze({
-		lifetimes(this: object) {
-			return isRecordPosition(this)
-				? viewForLifetimes$lifetimes$native.call(this as unknown as RecordHandle)
-				: wrapForLifetimes$lifetimes$native.call(this);
-		}
-	}),
 	[TSKindId.TupleType]: Object.freeze({
 		types(this: object) {
 			return isRecordPosition(this)
@@ -31036,6 +31069,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapGenericTypeWithTurbofish$typeArguments$native.call(this);
 		}
 	}),
+	[TSKindId.BoundedType]: Object.freeze({
+		elements(this: object) {
+			return isRecordPosition(this)
+				? viewBoundedType$elements$native.call(this as unknown as RecordHandle)
+				: wrapBoundedType$elements$native.call(this);
+		}
+	}),
 	[TSKindId.UseBounds]: Object.freeze({
 		bounds(this: object) {
 			return isRecordPosition(this)
@@ -31058,10 +31098,17 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.AbstractType]: Object.freeze({
-		typeParameters(this: object) {
+		elements(this: object) {
 			return isRecordPosition(this)
-				? viewAbstractType$typeParameters$native.call(this as unknown as RecordHandle)
-				: wrapAbstractType$typeParameters$native.call(this);
+				? viewAbstractType$elements$native.call(this as unknown as RecordHandle)
+				: wrapAbstractType$elements$native.call(this);
+		}
+	}),
+	[TSKindId.DynamicType]: Object.freeze({
+		elements(this: object) {
+			return isRecordPosition(this)
+				? viewDynamicType$elements$native.call(this as unknown as RecordHandle)
+				: wrapDynamicType$elements$native.call(this);
 		}
 	}),
 	[TSKindId.CallExpression]: Object.freeze({
@@ -31210,11 +31257,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.FunctionTypeTraitForm]: Object.freeze({
-		typeParameters(this: object) {
-			return isRecordPosition(this)
-				? viewFunctionTypeTraitForm$typeParameters$native.call(this as unknown as RecordHandle)
-				: wrapFunctionTypeTraitForm$typeParameters$native.call(this);
-		},
 		parameters(this: object) {
 			return isRecordPosition(this)
 				? viewFunctionTypeTraitForm$parameters$native.call(this as unknown as RecordHandle)

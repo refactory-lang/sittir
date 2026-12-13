@@ -90,7 +90,7 @@ export const records = {
 		words: 5,
 		builtWords: 5,
 		visibility_modifier: { word: 2, width: 1, forms: 1, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 },
+		name: { word: 3, width: 1, forms: 3, built: 3 },
 		alias: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	ConstItemNode: {
@@ -154,10 +154,11 @@ export const records = {
 	},
 	WhereClauseNode: { words: 3, builtWords: 3, where_predicates: { word: 2, width: 1, forms: 1, built: 2 } },
 	WherePredicateNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 3, built: 2 },
-		bounds: { word: 3, width: 1, forms: 1, built: 3 }
+		words: 5,
+		builtWords: 5,
+		type_parameters: { word: 2, width: 1, forms: 1, built: 2 },
+		left: { word: 3, width: 1, forms: 3, built: 3 },
+		bounds: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	TraitItemNode: {
 		words: 9,
@@ -183,7 +184,7 @@ export const records = {
 		words: 4,
 		builtWords: 4,
 		type_parameters: { word: 2, width: 1, forms: 1, built: 2 },
-		type_: { word: 3, width: 1, forms: 3, built: 3 }
+		type_: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	RemovedTraitBoundNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	TypeParametersNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -272,7 +273,6 @@ export const records = {
 		element: { word: 2, width: 1, forms: 3, built: 2 },
 		length: { word: 3, width: 1, forms: 3, built: 3 }
 	},
-	ForLifetimesNode: { words: 3, builtWords: 3, lifetimes: { word: 2, width: 1, forms: 1, built: 2 } },
 	TupleTypeNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, forms: 1, built: 2 } },
 	GenericFunctionNode: {
 		words: 4,
@@ -292,12 +292,7 @@ export const records = {
 		name: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	BoundedTypeNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 3, built: 2 },
-		right: { word: 3, width: 1, forms: 3, built: 3 }
-	},
+	BoundedTypeNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
 	UseBoundsNode: { words: 3, builtWords: 3, bounds: { word: 2, width: 1, forms: 1, built: 2 } },
 	TypeArgumentsNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
 	TypeBindingNode: {
@@ -314,13 +309,8 @@ export const records = {
 		exclusive: { word: 2, bit: 0 },
 		type_: { word: 4, width: 1, forms: 3, built: 4 }
 	},
-	AbstractTypeNode: {
-		words: 4,
-		builtWords: 4,
-		type_parameters: { word: 2, width: 1, forms: 1, built: 2 },
-		trait_: { word: 3, width: 1, forms: 1, built: 3 }
-	},
-	DynamicTypeNode: { words: 3, builtWords: 3, trait_: { word: 2, width: 1, forms: 1, built: 2 } },
+	AbstractTypeNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
+	DynamicTypeNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
 	MacroInvocationNode: {
 		words: 4,
 		builtWords: 4,
@@ -578,7 +568,6 @@ export const records = {
 	TypeParametersElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	UseClausesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ParametersElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
-	LifetimesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	TypesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	UseBoundsElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	TypeArgumentsElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
@@ -593,6 +582,9 @@ export const records = {
 	StructPatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	UseWildcardGroupNode: { words: 3, builtWords: 3, path: { word: 2, width: 1, forms: 3, built: 2 } },
 	OrPatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	DynamicTypeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	AbstractTypeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	BoundedTypeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	AttributedElementNode: {
 		words: 4,
 		builtWords: 4,
@@ -747,12 +739,11 @@ export const records = {
 		visibility_modifier_pub_scope: { word: 2, width: 1, forms: 1, built: 2 }
 	},
 	FunctionTypeTraitFormNode: {
-		words: 6,
-		builtWords: 6,
-		type_parameters: { word: 2, width: 1, forms: 1, built: 2 },
-		trait_: { word: 3, width: 1, forms: 1, built: 3 },
-		parameters: { word: 4, width: 1, forms: 1, built: 4 },
-		return_type: { word: 5, width: 1, forms: 3, built: 5 }
+		words: 5,
+		builtWords: 5,
+		trait_: { word: 2, width: 1, forms: 1, built: 2 },
+		parameters: { word: 3, width: 1, forms: 1, built: 3 },
+		return_type: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	FunctionTypeFnFormNode: {
 		words: 7,

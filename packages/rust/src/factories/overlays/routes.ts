@@ -358,6 +358,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly regular: Overlay.Routes<Builders>['blockComment$regular'];
 	};
 	readonly parametersElements: Builders['parametersElements$seated'];
+	readonly dynamicTypeElements: Builders['dynamicTypeElements$seated'];
+	readonly abstractTypeElements: Builders['abstractTypeElements$seated'];
+	readonly boundedTypeElements: Builders['boundedTypeElements$seated'];
 	readonly implItemBody$positiveClause: <
 		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
 			trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
@@ -1193,6 +1196,42 @@ export const parametersElements$items = <
 	child: CF
 ) => {
 	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItem', 'content']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const dynamicTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const abstractTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const boundedTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };

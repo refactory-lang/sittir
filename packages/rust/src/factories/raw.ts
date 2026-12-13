@@ -59,7 +59,6 @@ export const buildVisibilityModifier = dispatched(() => backend().buildVisibilit
 export const buildBracketedType = dispatched(() => backend().buildBracketedType);
 export const buildLifetime = dispatched(() => backend().buildLifetime);
 export const buildArrayType = dispatched(() => backend().buildArrayType);
-export const buildForLifetimes = dispatched(() => backend().buildForLifetimes);
 export const buildTupleType = dispatched(() => backend().buildTupleType);
 export const buildUnitType = O.buildUnitType;
 export const buildGenericFunction = dispatched(() => backend().buildGenericFunction);
@@ -151,7 +150,6 @@ export const buildWherePredicates = dispatched(() => backend().buildWherePredica
 export const buildTypeParametersElements = dispatched(() => backend().buildTypeParametersElements);
 export const buildUseClauses = dispatched(() => backend().buildUseClauses);
 export const buildParametersElements = dispatched(() => backend().buildParametersElements);
-export const buildLifetimes = dispatched(() => backend().buildLifetimes);
 export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildUseBoundsElements = dispatched(() => backend().buildUseBoundsElements);
 export const buildTypeArgumentsElements = dispatched(() => backend().buildTypeArgumentsElements);
@@ -162,6 +160,9 @@ export const buildPatterns = dispatched(() => backend().buildPatterns);
 export const buildStructPatternElements = dispatched(() => backend().buildStructPatternElements);
 export const buildUseWildcardGroup = dispatched(() => backend().buildUseWildcardGroup);
 export const buildOrPatternElements = dispatched(() => backend().buildOrPatternElements);
+export const buildDynamicTypeElements = dispatched(() => backend().buildDynamicTypeElements);
+export const buildAbstractTypeElements = dispatched(() => backend().buildAbstractTypeElements);
+export const buildBoundedTypeElements = dispatched(() => backend().buildBoundedTypeElements);
 export const buildAttributedElement = dispatched(() => backend().buildAttributedElement);
 export const buildArrayExpressionListElements = dispatched(() => backend().buildArrayExpressionListElements);
 export const buildTupleExpressionElements = dispatched(() => backend().buildTupleExpressionElements);
@@ -335,7 +336,6 @@ export const _factoryMap = {
 	bracketed_type: buildBracketedType,
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
-	for_lifetimes: buildForLifetimes,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,
@@ -425,7 +425,6 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	use_clauses: buildUseClauses,
 	parameters_elements: buildParametersElements,
-	lifetimes: buildLifetimes,
 	types: buildTypes,
 	use_bounds_elements: buildUseBoundsElements,
 	type_arguments_elements: buildTypeArgumentsElements,
@@ -436,6 +435,9 @@ export const _factoryMap = {
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
 	or_pattern_elements: buildOrPatternElements,
+	dynamic_type_elements: buildDynamicTypeElements,
+	abstract_type_elements: buildAbstractTypeElements,
+	bounded_type_elements: buildBoundedTypeElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,

@@ -23,6 +23,7 @@ import type {
 	Asynchronous,
 	AttributedTypes,
 	Attributes,
+	BareTraitObjects,
 	BareTuples,
 	BigIntegerRadixes,
 	BlockComments,
@@ -349,7 +350,8 @@ export interface PythonFeatures
 
 /** Rust's features, operator overloading through its traits included. */
 export interface RustFeatures
-	extends Annotated,
+	extends
+		Annotated,
 		AnnotatedLambdas,
 		Arguments,
 		AssociatedTypes,
@@ -358,6 +360,7 @@ export interface RustFeatures
 		AsyncLambdas,
 		Asynchronous,
 		Attributes,
+		BareTraitObjects,
 		BoundClauses,
 		ByteStrings,
 		CStrings,

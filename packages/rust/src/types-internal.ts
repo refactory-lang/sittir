@@ -4,14 +4,19 @@ import type {
 	TokenBindingPattern,
 	TokenRepetitionPattern,
 	NonSpecialToken,
+	HigherRankedTraitBound,
+	RemovedTraitBound,
 	ScopedUseList,
 	UseList,
 	UseAsClause,
 	UseWildcard,
 	BracketedType,
+	Lifetime,
+	TupleType,
 	GenericFunction,
 	GenericType,
 	GenericTypeWithTurbofish,
+	UseBounds,
 	MacroInvocation,
 	UnaryExpression,
 	TryExpression,
@@ -44,6 +49,7 @@ import type {
 	TryBlock,
 	Block,
 	Metavariable,
+	FunctionTypeTraitForm,
 	UnitExpression,
 	Identifier,
 	Self,
@@ -126,6 +132,17 @@ export type NonDelimToken = NonSpecialToken | Dollar;
 
 export type Condition = Expression | LetCondition | LetChain;
 
+export type TraitObjectBound =
+	| Lifetime
+	| UseBounds
+	| HigherRankedTraitBound
+	| RemovedTraitBound
+	| Identifier
+	| ScopedTypeIdentifier
+	| GenericType
+	| FunctionTypeTraitForm
+	| TupleType;
+
 export namespace TokenPattern {
 	export type Kind = '_token_pattern';
 }
@@ -148,6 +165,10 @@ export namespace NonDelimToken {
 
 export namespace Condition {
 	export type Kind = '_condition';
+}
+
+export namespace TraitObjectBound {
+	export type Kind = '_trait_object_bound';
 }
 
 export type ScopedIdentifier = {

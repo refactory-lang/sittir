@@ -293,53 +293,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'clause.bounds.higher_ranked': {
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
-				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
-				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.macro'>
-				| V.Read<RustMap, 'type.pointer'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| V.Read<RustMap, 'type.reference'>
-				| V.Read<RustMap, 'type.tuple'>
-				| V.Text<RustMap, 'type.unit'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize'
-				| T.ArrayType.Parsed;
+				| V.Read<RustMap, 'type.generic'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -349,13 +307,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'clause.bounds.removed': {
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -1422,7 +1378,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -1464,12 +1419,12 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed;
 			readonly left:
-				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.lifetime'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.array'>
+				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.pointer'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
@@ -1503,6 +1458,11 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize'
 				| T.ArrayType.Parsed;
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>
+				| T.ConstParameter.Parsed;
 			readonly wherePredicates: never;
 			readonly $forms: V.Form<'left', never, {}, 'bounds'>;
 		};
@@ -1527,14 +1487,13 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -1709,14 +1668,13 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant.private': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -1891,14 +1849,13 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant.public': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -2073,14 +2030,13 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant.public.internal': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -2255,14 +2211,13 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant.public.parent': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -2444,14 +2399,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super';
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -2729,14 +2683,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.MethodDeclaration.Parsed
 				| T.StaticItem.Parsed;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -2788,7 +2741,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -2797,8 +2749,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -2843,14 +2795,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -3258,7 +3209,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -3267,8 +3217,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -3313,14 +3263,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -3728,7 +3677,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -3737,8 +3685,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -3783,14 +3731,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -4198,7 +4145,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -4207,8 +4153,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -4253,14 +4199,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -4668,7 +4613,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -4677,8 +4621,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -4723,14 +4667,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5138,7 +5081,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -5147,8 +5089,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5193,14 +5135,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5615,7 +5556,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -5624,8 +5564,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5670,14 +5610,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5731,7 +5670,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -5740,8 +5678,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5786,14 +5724,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5847,7 +5784,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -5856,8 +5792,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5902,14 +5838,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -5963,7 +5898,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -5972,8 +5906,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -6018,14 +5952,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -6079,7 +6012,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -6088,8 +6020,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -6134,14 +6066,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -6195,7 +6126,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -6204,8 +6134,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -6250,14 +6180,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -8915,14 +8844,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -8968,14 +8896,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9021,14 +8948,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9074,14 +9000,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9127,14 +9052,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9187,14 +9111,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super';
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9240,7 +9163,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -9249,8 +9171,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9295,14 +9217,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9710,7 +9631,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -9719,8 +9639,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -9765,14 +9685,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -10180,7 +10099,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -10189,8 +10107,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -10235,14 +10153,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -10650,7 +10567,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -10659,8 +10575,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -10705,14 +10621,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -11120,7 +11035,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -11129,8 +11043,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -11175,14 +11089,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -11590,7 +11503,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -11599,8 +11511,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -11645,14 +11557,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12067,7 +11978,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -12076,8 +11986,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12122,14 +12032,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12183,7 +12092,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -12192,8 +12100,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12238,14 +12146,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12299,7 +12206,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -12308,8 +12214,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12354,14 +12260,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12415,7 +12320,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -12424,8 +12328,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12470,14 +12374,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12531,7 +12434,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -12540,8 +12442,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12586,14 +12488,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12647,7 +12548,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -12656,8 +12556,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -12702,14 +12602,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -13549,14 +13448,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferencePattern.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -13605,14 +13503,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly lifetime: V.Read<RustMap, 'identifier.lifetime'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -13911,7 +13808,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -14071,7 +13967,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -14231,7 +14126,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -14391,7 +14285,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -14551,7 +14444,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -14711,7 +14603,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -15183,14 +15074,13 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly value:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -15243,7 +15133,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -15304,14 +15193,13 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly value:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -15363,14 +15251,13 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly value:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -15422,14 +15309,13 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly value:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -15481,14 +15367,13 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly value:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -15547,14 +15432,13 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly value:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -15717,7 +15601,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -15759,14 +15642,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed;
 			readonly default:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -15820,7 +15702,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -15902,14 +15783,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.StringLiteral.Parsed;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -16010,14 +15890,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferencePattern.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -16193,14 +16072,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly alternative: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -16376,14 +16254,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly alternative: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -16559,14 +16436,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly alternative: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -16742,14 +16618,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly alternative: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -16932,14 +16807,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super';
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -19603,7 +19477,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'element.type_argument': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'element.type_binding'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -19626,8 +19499,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -19690,7 +19563,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -19736,14 +19608,13 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'element.type_binding': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -28757,14 +28628,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -29498,14 +29368,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.ClosureParameter.Parsed
 				| T.Parameter.Parsed;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -36794,37 +36663,61 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'statement.import.package': {
 			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly argument: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly name:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'statement.import.package.private': {
 			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly argument: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly name:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'statement.import.package.public': {
 			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly argument: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly name:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'statement.import.package.public.internal': {
 			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly argument: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly name:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'statement.import.package.public.parent': {
 			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly argument: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly name:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'statement.import.package.public.restricted': {
 			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly argument: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly name:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
 			readonly scope:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -38577,32 +38470,28 @@ export interface RustMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 		};
 		readonly 'type.abstract': {
-			readonly trait:
+			readonly bounds:
+				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
 				| V.Read<RustMap, 'clause.bounds.removed'>
+				| V.Read<RustMap, 'clause.bounds.use'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.lifetime'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.tuple'>;
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>
-				| T.ConstParameter.Parsed;
-			readonly $forms: V.Form<'trait'>;
+			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.array': {
 			readonly element:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -38774,124 +38663,37 @@ export interface RustMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly $forms: V.Form<'element'>;
 		};
-		readonly 'type.bounded': {
-			readonly left:
-				| V.Read<RustMap, 'clause.bounds.removed'>
-				| V.Read<RustMap, 'clause.bounds.use'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.function'>
-				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.macro'>
-				| V.Read<RustMap, 'type.pointer'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| V.Read<RustMap, 'type.reference'>
-				| V.Read<RustMap, 'type.tuple'>
-				| V.Text<RustMap, 'type.unit'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize'
-				| T.ArrayType.Parsed;
-			readonly right:
-				| V.Read<RustMap, 'clause.bounds.removed'>
-				| V.Read<RustMap, 'clause.bounds.use'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.function'>
-				| V.Read<RustMap, 'type.generic'>
-				| V.Read<RustMap, 'type.macro'>
-				| V.Read<RustMap, 'type.pointer'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| V.Read<RustMap, 'type.reference'>
-				| V.Read<RustMap, 'type.tuple'>
-				| V.Text<RustMap, 'type.unit'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize'
-				| T.ArrayType.Parsed;
-			readonly $forms: V.Form<'left' | 'right'>;
-		};
 		readonly 'type.dynamic': {
-			readonly trait:
+			readonly bounds:
 				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
+				| V.Read<RustMap, 'clause.bounds.removed'>
+				| V.Read<RustMap, 'clause.bounds.use'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.lifetime'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.tuple'>;
-			readonly $forms: V.Form<'trait'>;
+			readonly $forms: V.Form<never, never, {}, 'bounds'>;
+		};
+		readonly 'type.dynamic.bare': {
+			readonly bounds:
+				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
+				| V.Read<RustMap, 'clause.bounds.removed'>
+				| V.Read<RustMap, 'clause.bounds.use'>
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.lifetime'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'type.function'>
+				| V.Read<RustMap, 'type.generic'>
+				| V.Read<RustMap, 'type.tuple'>;
+			readonly $forms: V.Form<never, never, {}, 'bounds'>;
 		};
 		readonly 'type.function': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly parameters:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'declaration.parameter'>
 				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
@@ -38900,8 +38702,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -38945,14 +38747,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly returnType:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -38996,8 +38797,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>;
-			readonly typeParameters: V.Read<RustMap, 'identifier.lifetime'>;
-			readonly $forms: V.Form<'trait', 'extern'> | V.Form<never, 'trait'>;
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>
+				| T.ConstParameter.Parsed;
+			readonly $forms: V.Form<'trait', 'extern' | 'typeParameters'> | V.Form<never, 'trait'>;
 		};
 		readonly 'type.generic': {
 			readonly name:
@@ -39028,14 +38833,13 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.pointer': {
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -39118,13 +38922,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.qualified': {
 			readonly trait:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
@@ -39166,14 +38968,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -39218,14 +39019,13 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.reference': {
 			readonly lifetime: V.Read<RustMap, 'identifier.lifetime'>;
 			readonly type:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -39269,14 +39069,13 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.tuple': {
 			readonly elements:
-				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.abstract'>
 				| V.Read<RustMap, 'type.array'>
-				| V.Read<RustMap, 'type.bounded'>
 				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.macro'>
@@ -39677,8 +39476,8 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'statement.return': TSKindId.ReturnExpression;
 			readonly 'type.abstract': TSKindId.AbstractType;
 			readonly 'type.array': TSKindId.ArrayType;
-			readonly 'type.bounded': TSKindId.BoundedType;
 			readonly 'type.dynamic': TSKindId.DynamicType;
+			readonly 'type.dynamic.bare': TSKindId.BoundedType;
 			readonly 'type.function': TSKindId.FunctionTypeFnForm | TSKindId.FunctionTypeTraitForm;
 			readonly 'type.generic': TSKindId.GenericType;
 			readonly 'type.generic.turbofish': TSKindId.GenericTypeWithTurbofish;
@@ -40005,8 +39804,8 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'statement.return': never;
 		readonly 'type.abstract': never;
 		readonly 'type.array': never;
-		readonly 'type.bounded': never;
 		readonly 'type.dynamic': never;
+		readonly 'type.dynamic.bare': never;
 		readonly 'type.function': 'unsafe';
 		readonly 'type.generic': never;
 		readonly 'type.generic.turbofish': never;
@@ -40321,11 +40120,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'statement.loop.for_each': { readonly label: 'identifier.label' };
 		readonly 'statement.loop.while': { readonly label: 'identifier.label' };
 		readonly 'statement.match': { readonly arms: 'clause.case.match' };
-		readonly 'type.function': {
-			readonly extern: 'modifier.extern';
-			readonly trait: 'identifier.qualified';
-			readonly typeParameters: 'identifier.lifetime';
-		};
+		readonly 'type.function': { readonly extern: 'modifier.extern'; readonly trait: 'identifier.qualified' };
 		readonly 'type.generic': { readonly name: 'identifier.qualified'; readonly typeArguments: 'element.type_argument' };
 		readonly 'type.generic.turbofish': {
 			readonly name: 'identifier.qualified';
@@ -42829,7 +42624,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.abstract': {
-			readonly trait: {
+			readonly bounds: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
@@ -42850,22 +42645,16 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
-		readonly 'type.bounded': {
-			readonly left: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-			readonly right: {
+		readonly 'type.dynamic': {
+			readonly bounds: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
 			};
 		};
-		readonly 'type.dynamic': {
-			readonly trait: {
+		readonly 'type.dynamic.bare': {
+			readonly bounds: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
@@ -43134,31 +42923,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'clause.bounds.higher_ranked': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
-				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
-				readonly 'type.macro': 'macro';
-				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.reference': 'reference';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.unit': 'unit';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -43168,11 +42935,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'clause.bounds.removed': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -43727,7 +43492,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -43750,10 +43514,10 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly left: {
-				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
+				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.pointer': 'pointer';
 				readonly 'type.primitive.boolean': 'boolean';
@@ -43770,15 +43534,19 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.reference': 'reference';
 				readonly 'type.tuple': 'tuple';
 			};
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
 		};
 		readonly 'declaration.constant': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -43886,12 +43654,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.constant.private': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -43999,12 +43766,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.constant.public': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44112,12 +43878,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.constant.public.internal': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44225,12 +43990,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.constant.public.parent': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44339,12 +44103,11 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant.public.restricted': {
 			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44547,12 +44310,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.import.public.restricted': 'import.public.restricted';
 			};
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44581,15 +44343,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44611,12 +44372,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44903,15 +44663,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.private': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -44933,12 +44692,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -45225,15 +44983,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -45255,12 +45012,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -45547,15 +45303,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public.internal': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -45577,12 +45332,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -45869,15 +45623,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public.parent': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -45899,12 +45652,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46191,15 +45943,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public.restricted': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46221,12 +45972,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46514,15 +46264,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46544,12 +46293,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46578,15 +46326,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.private': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46608,12 +46355,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46642,15 +46388,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46672,12 +46417,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46706,15 +46450,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public.internal': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46736,12 +46479,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46770,15 +46512,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public.parent': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46800,12 +46541,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46834,15 +46574,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public.restricted': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -46864,12 +46603,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48594,12 +48332,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48623,12 +48360,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field.private': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48652,12 +48388,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field.public': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48681,12 +48416,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field.public.internal': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48710,12 +48444,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field.public.parent': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48740,12 +48473,11 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.member.field.public.restricted': {
 			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48769,15 +48501,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -48799,12 +48530,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -49091,15 +48821,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.private': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -49121,12 +48850,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -49413,15 +49141,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -49443,12 +49170,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -49735,15 +49461,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public.internal': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -49765,12 +49490,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50057,15 +49781,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public.parent': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50087,12 +49810,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50379,15 +50101,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public.restricted': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50409,12 +50130,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50702,15 +50422,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50732,12 +50451,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50766,15 +50484,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50796,12 +50513,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50830,15 +50546,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50860,12 +50575,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50894,15 +50608,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public.internal': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50924,12 +50637,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50958,15 +50670,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public.parent': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -50988,12 +50699,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -51022,15 +50732,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public.restricted': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -51052,12 +50761,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -51795,12 +51503,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -51824,12 +51531,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -52057,7 +51763,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -52187,7 +51892,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -52317,7 +52021,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -52447,7 +52150,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -52577,7 +52279,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -52707,7 +52408,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -53062,12 +52762,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 			readonly value: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53097,7 +52796,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -53132,12 +52830,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 			readonly value: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53166,12 +52863,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 			readonly value: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53200,12 +52896,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 			readonly value: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53234,12 +52929,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 			readonly value: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53269,12 +52963,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 			readonly value: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53395,7 +53088,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -53418,12 +53110,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly default: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53453,7 +53144,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -53496,12 +53186,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 			};
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53559,12 +53248,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53672,12 +53360,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable.private': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53785,12 +53472,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable.public': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -53898,12 +53584,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable.public.internal': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -54011,12 +53696,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable.public.parent': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -54125,12 +53809,11 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.variable.public.restricted': {
 			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -54961,7 +54644,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'element.type_argument': {
 			readonly argument: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'element.type_binding': 'type_binding';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
@@ -54980,8 +54662,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.block': 'block';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -55009,7 +54691,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -55034,12 +54715,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'element.type_binding': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -60851,12 +60531,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.return': 'return';
 			};
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -61318,12 +60997,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -66115,7 +65793,17 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
+		readonly 'statement.import.package': { readonly name: { readonly 'identifier.receiver': 'receiver' } };
+		readonly 'statement.import.package.private': { readonly name: { readonly 'identifier.receiver': 'receiver' } };
+		readonly 'statement.import.package.public': { readonly name: { readonly 'identifier.receiver': 'receiver' } };
+		readonly 'statement.import.package.public.internal': {
+			readonly name: { readonly 'identifier.receiver': 'receiver' };
+		};
+		readonly 'statement.import.package.public.parent': {
+			readonly name: { readonly 'identifier.receiver': 'receiver' };
+		};
 		readonly 'statement.import.package.public.restricted': {
+			readonly name: { readonly 'identifier.receiver': 'receiver' };
 			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'statement.import.private': {
@@ -67321,28 +67009,24 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.abstract': {
-			readonly trait: {
+			readonly bounds: {
+				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
 				readonly 'clause.bounds.removed': 'removed';
+				readonly 'clause.bounds.use': 'use';
+				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.tuple': 'tuple';
 			};
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
 		};
 		readonly 'type.array': {
 			readonly element: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -67448,69 +67132,24 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.return': 'return';
 			};
 		};
-		readonly 'type.bounded': {
-			readonly left: {
+		readonly 'type.dynamic': {
+			readonly bounds: {
+				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'clause.bounds.use': 'use';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
-				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
-				readonly 'type.macro': 'macro';
-				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.reference': 'reference';
 				readonly 'type.tuple': 'tuple';
-				readonly 'type.unit': 'unit';
-			};
-			readonly right: {
-				readonly 'clause.bounds.removed': 'removed';
-				readonly 'clause.bounds.use': 'use';
-				readonly 'identifier.lifetime': 'lifetime';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.macro': 'macro';
-				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.reference': 'reference';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.unit': 'unit';
 			};
 		};
-		readonly 'type.dynamic': {
-			readonly trait: {
+		readonly 'type.dynamic.bare': {
+			readonly bounds: {
 				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
+				readonly 'clause.bounds.removed': 'removed';
+				readonly 'clause.bounds.use': 'use';
+				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -67519,15 +67158,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.function': {
 			readonly parameters: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -67549,12 +67187,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly returnType: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -67576,6 +67213,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly trait: { readonly 'identifier.qualified': 'qualified' };
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
 		};
 		readonly 'type.generic': { readonly name: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'type.generic.turbofish': { readonly name: { readonly 'identifier.qualified': 'qualified' } };
@@ -67589,12 +67231,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.pointer': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -67618,11 +67259,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.qualified': {
 			readonly trait: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
@@ -67645,12 +67284,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.unit': 'unit';
 			};
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -67674,12 +67312,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.reference': {
 			readonly type: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';
@@ -67703,12 +67340,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.tuple': {
 			readonly elements: {
-				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.array': 'array';
-				readonly 'type.bounded': 'bounded';
 				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.function': 'function';
 				readonly 'type.generic': 'generic';
 				readonly 'type.macro': 'macro';

@@ -24,6 +24,7 @@ import type * as asyncIteration from './features/async-await/async-iteration/ind
 import type * as asyncLambdas from './features/async-await/async-lambdas/index.ts';
 import type * as attributedTypes from './features/attributed-types/index.ts';
 import type * as attributes from './features/attributes/index.ts';
+import type * as bareTraitObjects from './features/type-annotations/systems-types/bare-trait-objects/index.ts';
 import type * as bareTuples from './features/tuples/bare-tuples/index.ts';
 import type * as bigIntegerRadixes from './features/arbitrary-precision-integers/big-integer-radixes/index.ts';
 import type * as blockComments from './features/block-comments/index.ts';
@@ -5406,16 +5407,12 @@ declare module './type.ts' {
 		interface Abstract<
 			G extends GrammarMap,
 			K extends gate.Under<'type.abstract'> = 'type.abstract'
-		> extends systemsTypes.Type.Abstract<G, K> {
-			readonly typeParameters?: gate.In<G, features.GenericItems, genericItems.Type.Abstract<G, K>['typeParameters']>;
-		}
+		> extends systemsTypes.Type.Abstract<G, K> {}
 		type AnyWithBounds<G extends GrammarMap> = boundClauses.Type.AnyWithBounds<G>;
 		type AnyWithExpression<G extends GrammarMap> = pythonTypeForms.Type.AnyWithExpression<G>;
 		type AnyWithTypeArgument<G extends GrammarMap> = genericItems.Type.AnyWithTypeArgument<G>;
 		interface Array<G extends GrammarMap, K extends gate.Under<'type.array'> = 'type.array'> extends staticTypes.Type
 			.Array<G, K> {}
-		interface Bounded<G extends GrammarMap, K extends gate.Under<'type.bounded'> = 'type.bounded'> extends systemsTypes
-			.Type.Bounded<G, K> {}
 		interface Channel<G extends GrammarMap, K extends gate.Under<'type.channel'> = 'type.channel'> extends goTypes.Type
 			.Channel<G, K> {}
 		namespace Channel {
@@ -5456,6 +5453,13 @@ declare module './type.ts' {
 		}
 		interface Dynamic<G extends GrammarMap, K extends gate.Under<'type.dynamic'> = 'type.dynamic'> extends systemsTypes
 			.Type.Dynamic<G, K> {}
+		namespace Dynamic {
+			interface Bare<
+				G extends GrammarMap,
+				K extends gate.Under<'type.dynamic.bare'> = 'type.dynamic.bare'
+			> extends bareTraitObjects.Type.Dynamic.Bare<G, K> {}
+			type Any<G extends GrammarMap> = V.Type.Dynamic<G> | V.Type.Dynamic.Bare<G>;
+		}
 		namespace Element {
 			interface Attributed<
 				G extends GrammarMap,
@@ -5732,7 +5736,6 @@ declare module './type.ts' {
 			| V.Type<G>
 			| V.Type.Abstract<G>
 			| V.Type.Array<G>
-			| V.Type.Bounded<G>
 			| V.Type.Channel<G>
 			| V.Type.Channel.ReceiveOnly<G>
 			| V.Type.Channel.SendOnly<G>
@@ -5741,6 +5744,7 @@ declare module './type.ts' {
 			| V.Type.Declaration.Interface<G>
 			| V.Type.Declaration.TypeParameter<G>
 			| V.Type.Dynamic<G>
+			| V.Type.Dynamic.Bare<G>
 			| V.Type.Element.Attributed<G>
 			| V.Type.Expression.Collection.Map<G>
 			| V.Type.Expression.Unary.Underlying<G>
@@ -7342,7 +7346,6 @@ declare module './map.ts' {
 		readonly type: V.Type<G>;
 		readonly 'type.abstract': gate.In<G, features.SystemsTypes, V.Type.Abstract<G>>;
 		readonly 'type.array': gate.In<G, features.StaticTypes, V.Type.Array<G>>;
-		readonly 'type.bounded': gate.In<G, features.SystemsTypes, V.Type.Bounded<G>>;
 		readonly 'type.channel': gate.In<G, features.GoTypes, V.Type.Channel<G>>;
 		readonly 'type.channel.receive_only': gate.In<G, features.GoTypes, V.Type.Channel.ReceiveOnly<G>>;
 		readonly 'type.channel.send_only': gate.In<G, features.GoTypes, V.Type.Channel.SendOnly<G>>;
@@ -7351,6 +7354,7 @@ declare module './map.ts' {
 		readonly 'type.declaration.interface': gate.In<G, features.GoTypes, V.Type.Declaration.Interface<G>>;
 		readonly 'type.declaration.type_parameter': gate.In<G, features.TypeAlgebra, V.Type.Declaration.TypeParameter<G>>;
 		readonly 'type.dynamic': gate.In<G, features.SystemsTypes, V.Type.Dynamic<G>>;
+		readonly 'type.dynamic.bare': gate.In<G, features.BareTraitObjects, V.Type.Dynamic.Bare<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
 		readonly 'type.expression.collection.map': gate.In<G, features.MapTypes, V.Type.Expression.Collection.Map<G>>;
 		readonly 'type.expression.unary.underlying': gate.In<G, features.GoTypes, V.Type.Expression.Unary.Underlying<G>>;

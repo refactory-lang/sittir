@@ -283,7 +283,6 @@
 (higher_ranked_trait_bound) @clause.bounds.higher_ranked
 (removed_trait_bound) @clause.bounds.removed
 (use_bounds) @clause.bounds.use
-(for_lifetimes (lifetimes) @element)
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────
 ((argument (attribute_item) (_) @value) @argument (#set! claim argument))
@@ -479,14 +478,15 @@
 (never_type) @type.primitive.never
 (function_type_trait_form) @type.function
 (function_type_fn_form) @type.function
-(function_type_trait_form for_lifetimes: (_) @typeParameters)
-(function_type_fn_form for_lifetimes: (_) @typeParameters)
 (function_type_trait_form trait: (_) @trait)
 (function_type_fn_form "unsafe" @unsafe)
 (function_type_fn_form (extern_modifier) @extern)
 (abstract_type) @type.abstract
+(abstract_type (abstract_type_elements item: (_) @bounds))
 (dynamic_type) @type.dynamic
-(bounded_type) @type.bounded
+(dynamic_type (dynamic_type_elements item: (_) @bounds))
+(bounded_type) @type.dynamic.bare
+(bounded_type (bounded_type_elements item: (_) @bounds))
 (macro_type) @type.macro
 (bracketed_type) @type.qualified
 (scoped_type_identifier) @identifier.scoped

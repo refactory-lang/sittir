@@ -23,6 +23,7 @@ import {
 	spellings,
 	preference,
 	reauthored,
+	reserved,
 	replace,
 	edit,
 	copy,
@@ -161,6 +162,80 @@ const QUALIFIED_SELF_GAP = [
 	}
 ] as const;
 
+const TRAIT_OBJECT_BOUNDS_MEANING =
+	'rustc holds a trait object as one list of bounds after an optional `dyn` (TyKind::TraitObject(bounds, syntax)), an impl type as one list after `impl` (TyKind::ImplTrait(bounds)), and a `?Trait` alone in a type position as a trait object of that one bound; tree-sitter nests `+` to the left, binds `dyn` and `impl` to the first bound, and holds a lone `?Trait` as the bound itself';
+
+const TRAIT_OBJECT_BOUNDS_GAP = {
+	bare: [{ text: 'type A = B + C + ?Sized;\n', form: [{ symbol: '_type' }, '+', { symbol: '_type' }], kind: 'bounded_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }],
+	dynamic: [{ text: 'type A = Box<dyn B + C>;\n', form: ['dyn', { symbol: 'generic_type' }], kind: 'dynamic_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }],
+	abstract: [{ text: 'fn f() -> impl B + C {}\n', form: ['impl', { symbol: 'bounded_type' }], kind: 'abstract_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }],
+	relaxed: [{ text: 'type A = &?Sized;\n', form: [{ symbol: 'removed_trait_bound' }], kind: '_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }]
+} as const;
+
+const TRAIT_BOUND_PRODUCTION =
+	"Rust reference TraitBound: `?`? ForLifetimes? TypePath, or the same in parentheses. `?` and `for<...>` each take one trait path, so a `+` after either starts the next bound, and rustc refuses `??Sized` (\"expected a trait, found type\") and `for<'a> ?Sized` (\"`for<...>` binder not allowed with `?` trait polarity modifier\")";
+
+const QUALIFIED_SELF_TRAIT_PRODUCTION =
+	'Rust reference QualifiedPathType: `<` Type ( `as` TypePath )? `>`. The trait after `as` is a path, so rustc refuses `<B as ?Sized>` ("expected identifier, found `?`")';
+
+const TRAIT_BOUND_WITNESSES = {
+	relaxed: [{ text: 'fn f<T: ??Sized>() {}\n', form: ['?', { symbol: 'removed_trait_bound' }], kind: 'removed_trait_bound', production: TRAIT_BOUND_PRODUCTION }],
+	higherRanked: [
+		{ text: "fn f<T>() where T: for<'a> ?Sized {}\n", form: ['for', { symbol: 'type_parameters' }, { symbol: 'removed_trait_bound' }], kind: 'higher_ranked_trait_bound', production: TRAIT_BOUND_PRODUCTION },
+		{ text: "type A = Box<dyn for<'a> &'a u8>;\n", form: ['for', { symbol: 'type_parameters' }, { symbol: 'reference_type' }], kind: 'higher_ranked_trait_bound', production: TRAIT_BOUND_PRODUCTION }
+	],
+	qualifiedSelf: [{ text: 'type A = <B as ?Sized>::X;\n', form: ['<', { symbol: 'qualified_type' }, '>'], kind: 'bracketed_type', production: QUALIFIED_SELF_TRAIT_PRODUCTION }]
+} as const;
+
+const BOUND_LIST_GAP = [
+	{
+		text: 'fn f<T: ?Sized + Send>() {}\n',
+		form: [':', { symbol: '_type' }, '+', { symbol: '_type' }],
+		kind: 'trait_bounds',
+		meaning:
+			'rustc holds a bound list as GenericBounds, each `?Trait` in it a bound (GenericBound::Trait with polarity Maybe), never a trait object; tree-sitter reaches a `?Trait` in a bound list through its type choice'
+	}
+] as const;
+
+const BOUND_FN_POINTER_WITNESSES = [
+	{
+		text: 'fn f<T: fn(u8)>() {}\n',
+		form: [':', { symbol: 'function_type' }],
+		kind: 'trait_bounds',
+		production:
+			'Rust reference TypeParamBound: Lifetime | TraitBound | UseBound, a TraitBound naming a TypePath (`Fn(u8)` is one); a fn pointer type is no path, and rustc refuses it as a bound ("expected identifier, found keyword `fn`")'
+	}
+] as const;
+
+const BARE_HIGHER_RANKED_WITNESSES = [
+	{ text: "type A = for<'a> Tr<'a>;\n", form: [{ symbol: 'higher_ranked_trait_bound' }], kind: 'bounded_type' },
+	{ text: "type A = for<'a> Tr<'a> + Send;\n", form: [{ symbol: 'higher_ranked_trait_bound' }, '+', { symbol: '_type_identifier' }], kind: 'bounded_type' }
+] as const;
+
+const FUNCTION_TYPE_BINDER_WITNESSES = [
+	{ text: 'type F = for<T> fn(T);\n', form: ['for', { symbol: 'type_parameters' }, 'fn', { symbol: 'parameters' }], kind: 'function_type' },
+	{ text: "type F = for<'a: 'b> fn(&'a u8);\n", form: ['for', { symbol: 'type_parameters' }, 'fn', { symbol: 'parameters' }], kind: 'function_type' }
+] as const;
+
+const BINDERS_MEANING =
+	"rustc reads two binders: a bound's `for<...>` binds over one trait path (PolyTraitRef), so `for<'a> Fn(&'a u8)` in a type position is a trait object of that one higher-ranked bound (TyKind::TraitObject), while a fn pointer's `for<...>` is the pointer's own generic parameters (BareFnTy.generic_params) and a where predicate's is the predicate's, over any type (WhereBoundPredicate.bound_generic_params; syn's PredicateType.lifetimes). tree-sitter holds the trait form's binder as a fn pointer's, and a where predicate's as a higher-ranked trait bound";
+
+const FUNCTION_TYPE_BINDER_GAP = [
+	{ text: "type F = for<'a> Fn(&'a u8);\n", form: [{ symbol: 'for_lifetimes' }, { symbol: '_type_identifier' }, { symbol: 'parameters' }], kind: 'function_type', meaning: BINDERS_MEANING }
+] as const;
+
+const WHERE_BINDER_GAP = [
+	{ text: "fn f() where for<'a> F: Fn(&'a u8) {}\n", form: [{ symbol: 'higher_ranked_trait_bound' }, { symbol: 'trait_bounds' }], kind: 'where_predicate', meaning: BINDERS_MEANING }
+] as const;
+
+const WHERE_FUNCTION_TYPE_WITNESSES = [{ text: 'fn f() where fn(u8): Copy {}\n', form: [{ symbol: 'function_type' }, { symbol: 'trait_bounds' }], kind: 'where_predicate' }] as const;
+
+const EXTERN_CRATE_SELF_MISREAD = [
+	{ text: 'extern crate self as x;\n', form: ['extern', { symbol: 'crate' }, { symbol: 'self' }, 'as', { symbol: 'identifier' }, ';'], kind: 'self', read: 'identifier' }
+] as const;
+
+const STRICT_KEYWORDS = ['as', 'break', 'const', 'continue', 'crate', 'else', 'enum', 'extern', 'false', 'fn', 'for', 'if', 'impl', 'in', 'let', 'loop', 'match', 'mod', 'move', 'mut', 'pub', 'ref', 'return', 'self', 'static', 'struct', 'super', 'trait', 'true', 'type', 'unsafe', 'use', 'where', 'while', 'yield'] as const;
+
 const METAVARIABLE_OUTSIDE_MACRO =
 	"Rust reference Macros By Example: a metavariable `$name` is a token of a macro matcher or transcriber, which only a macro's token trees hold; no Type, Expression, Path, function name or GenericParam begins with `$` (rustc: expected type, expression or identifier, found `$`)";
 
@@ -225,9 +300,23 @@ const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($)] as const;
 
+const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>) =>
+	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, $.function_type_trait_form] as const;
+
+const staticLifetime = ($: Readonly<Record<string, SymbolRule<string>>>, member: any): any => choice(member, alias('static', $.identifier));
+
+const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: typeof repeat = repeat) => {
+	const item = field('item', $._trait_object_bound);
+	return seq(item, more(seq('+', item)));
+};
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
+	reserved: {
+		global: () => [...STRICT_KEYWORDS],
+		tokens: () => []
+	},
 	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt],
 
 	groups: {
@@ -352,7 +441,9 @@ export default grammar(enrich(base), wire({
 		removed_trait_bound: { '"?"/after': preference('tight') },
 		type_parameters: { before: preference('tight') },
 		lifetime: { after: preference('space') },
-		bounded_type: { '"+"/after': preference('space') },
+		bounded_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
+		dynamic_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
+		abstract_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
 		trait_bounds: { before: preference('tight') },
 		pointer_type_const: { '"*"/after': preference('tight') },
 		pointer_type_mut: { '"*"/after': preference('tight') },
@@ -485,9 +576,6 @@ export default grammar(enrich(base), wire({
 		struct_pattern: {
 			2: field('fields')
 		},
-		trait_bounds: {
-			1: field('bounds')
-		},
 		use_bounds: {
 			2: field('bounds')
 		},
@@ -514,11 +602,6 @@ export default grammar(enrich(base), wire({
 
 		block: {
 			3: field('trailing_expression')
-		},
-
-		bounded_type: {
-			0: field('left'),
-			2: field('right')
 		},
 
 		_let_chain: {
@@ -567,7 +650,7 @@ export default grammar(enrich(base), wire({
 			{ '0': alias('crate_visibility_modifier') }
 		],
 
-		function_type: { '1/0/0': variant('trait_form'), '1/0/1': variant('fn_form') },
+		function_type: { 0: variant('trait_form'), 1: variant('fn_form') },
 
 		gen_block: {
 			2: field('body')
@@ -668,7 +751,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		extern_modifier: { '1/0': field('abi') },
-		lifetime: { 1: field('name') },
+		lifetime: [{ 1: field('name') }, { 'name:': staticLifetime }],
 		label: { 1: field('name') },
 		captured_pattern: { 0: field('name') },
 		base_field_initializer: { 1: field('value') },
@@ -773,8 +856,65 @@ export default grammar(enrich(base), wire({
 
 		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
 
-		bracketed_type: reauthored('semantic-gap', QUALIFIED_SELF_GAP, ($) => seq('<', field('type', $._type), optional($._bracketed_type_optional1), '>')),
-		_bracketed_type_optional1: vocabulary(($) => seq('as', field('trait', $._type))),
+		bracketed_type: reauthored(
+			[
+				['semantic-gap', QUALIFIED_SELF_GAP],
+				['accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.qualifiedSelf]
+			],
+			($) => seq('<', field('type', $._type), optional($._bracketed_type_optional1), '>')
+		),
+		_bracketed_type_optional1: vocabulary(($) => seq('as', field('trait', $._bound_type))),
+		removed_trait_bound: reauthored('accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.relaxed, ($, original) => edit(original, { 'type:': $._bound_type })),
+		higher_ranked_trait_bound: reauthored('accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.higherRanked, ($, original) => edit(original, { 'type:': choice(...traitPaths($)) })),
+
+		_trait_object_bound: vocabulary(($) => choice($.lifetime, $.use_bounds, $.higher_ranked_trait_bound, $.removed_trait_bound, ...traitPaths($), $.tuple_type)),
+		_dynamic_type_elements: vocabulary(($) => traitObjectBounds($)),
+		_abstract_type_elements: vocabulary(($) => traitObjectBounds($)),
+		_bounded_type_elements: vocabulary(($) =>
+			choice(traitObjectBounds($, repeat1), field('item', $.removed_trait_bound), field('item', $.higher_ranked_trait_bound))
+		),
+		bounded_type: reauthored(
+			[
+				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.bare],
+				['rejects-valid-syntax', BARE_HIGHER_RANKED_WITNESSES]
+			],
+			($) => prec.left(-1, field('elements', alias($._bounded_type_elements, $.bounded_type_elements)))
+		),
+		dynamic_type: reauthored('semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.dynamic, ($) => seq('dyn', field('elements', alias($._dynamic_type_elements, $.dynamic_type_elements)))),
+		abstract_type: reauthored('semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.abstract, ($) =>
+			seq('impl', field('elements', alias($._abstract_type_elements, $.abstract_type_elements)))
+		),
+		_bound_type: vocabulary(() =>
+			edit(copy('_type', { name: '_bound_type' }), {
+				'.': narrow.except(match('bounded_type'), match('removed_trait_bound'), match('metavariable'), match('function_type_fn_form'))
+			})
+		),
+		trait_bounds: reauthored(
+			[
+				['semantic-gap', BOUND_LIST_GAP],
+				['accepts-invalid-syntax', BOUND_FN_POINTER_WITNESSES]
+			],
+			($) => {
+				const bound = field('bounds', choice($._bound_type, $.lifetime, $.higher_ranked_trait_bound, $.removed_trait_bound));
+				return seq(':', bound, repeat(seq('+', bound)));
+			}
+		),
+
+		_function_type_fn_form_optional1: vocabulary(($) => seq('for', field('type_parameters', $.type_parameters))),
+
+		// A `for<...>` that opens a predicate binds over the predicate, as
+		// rustc reads it, so where a fn pointer's own binder could take it
+		// (`where for<'a> fn(&'a u8): Copy`) the predicate's parse wins.
+		where_predicate: reauthored(
+			[
+				['semantic-gap', WHERE_BINDER_GAP],
+				['rejects-valid-syntax', WHERE_FUNCTION_TYPE_WITNESSES]
+			],
+			($, original) =>
+				seq(optional(prec.dynamic(1, seq('for', field('type_parameters', $.type_parameters)))), ...replace(original, 'left:/8', $.function_type).members)
+		),
+
+		extern_crate_declaration: reauthored('misreads-valid-syntax', EXTERN_CRATE_SELF_MISREAD, ($, original) => edit(original, { 'name:': choice($.identifier, $.self) })),
 
 		// The wildcard `_` is a bare literal alternative of the `_pattern`
 		// supertype choice, so it is one of PatternWithoutRange's arms. At multi-valued list positions (`sepBy(',',
@@ -809,7 +949,20 @@ export default grammar(enrich(base), wire({
 			edit(original, { 'elements:/item:': narrow.except(match('closure_expression')) })
 		),
 
-		function_type: reauthored('accepts-invalid-syntax', FUNCTION_TYPE_QUALIFIER_WITNESSES, ($, original) => replace(original, '1/0/1/0', seq(...fnPointerQualifiers($)))),
+		function_type: reauthored(
+			[
+				['accepts-invalid-syntax', FUNCTION_TYPE_QUALIFIER_WITNESSES],
+				['rejects-valid-syntax', FUNCTION_TYPE_BINDER_WITNESSES],
+				['semantic-gap', FUNCTION_TYPE_BINDER_GAP]
+			],
+			($) => {
+				const signature = (head: Parameters<typeof seq>[0]) => seq(prec(15, seq(head, field('parameters', $.parameters))), optional($._function_item_optional1));
+				return choice(
+					signature(field('trait', choice($._type_identifier, $.scoped_type_identifier))),
+					seq(optional($._function_type_fn_form_optional1), signature(prec(15, seq(...fnPointerQualifiers($), 'fn'))))
+				);
+			}
+		),
 
 		struct_pattern: reauthored('rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))
@@ -864,13 +1017,16 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
-		// The first seven base alternatives stay; the punctuation choice
+		// The first seven base alternatives stay, the identifier taking any
+		// word (a token tree holds keywords as words); the punctuation choice
 		// becomes a reference to the `_token_tree_punctuation` rule shown
 		// as `token_tree_punctuation`, and the keyword literals become one
 		// `_token_keywords` reference.
 		_non_special_token: reauthored('alias-shape', ($, original) =>
 			choice(
-				...original.members.slice(0, 7),
+				original.members[0],
+				reserved('tokens', original.members[1]),
+				...original.members.slice(2, 7),
 				prec.right(0, alias($._token_tree_punctuation, $.token_tree_punctuation)),
 				$._token_keywords
 			)
@@ -950,7 +1106,13 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
-		_type: reauthored('accepts-invalid-syntax', TYPE_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		_type: reauthored(
+			[
+				['accepts-invalid-syntax', TYPE_METAVARIABLE_WITNESSES],
+				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.relaxed]
+			],
+			($, original) => edit(original, { '.': narrow.except(match('metavariable'), match('removed_trait_bound')) })
+		),
 		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		function_item: reauthored('accepts-invalid-syntax', [...FUNCTION_QUALIFIER_WITNESSES, ...FUNCTION_NAME_METAVARIABLE_WITNESSES], ($, original) =>

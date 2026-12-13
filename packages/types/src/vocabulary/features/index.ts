@@ -23,6 +23,7 @@ export type { AsyncLambdas } from './async-await/async-lambdas/index.ts';
 export type { Asynchronous } from './asynchronous/index.ts';
 export type { AttributedTypes } from './attributed-types/index.ts';
 export type { Attributes } from './attributes/index.ts';
+export type { BareTraitObjects } from './type-annotations/systems-types/bare-trait-objects/index.ts';
 export type { BareTuples } from './tuples/bare-tuples/index.ts';
 export type { BigIntegerRadixes } from './arbitrary-precision-integers/big-integer-radixes/index.ts';
 export type { BlockComments } from './block-comments/index.ts';

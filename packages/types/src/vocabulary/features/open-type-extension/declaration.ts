@@ -7,6 +7,6 @@ export namespace Declaration {
 		readonly $path: K;
 		readonly members: Slot<G, K, 'members', V.Statement.Any<G>>[];
 		readonly implements?: Slot<G, K, 'implements', unknown>;
-		readonly type: Slot<G, K, 'type', V.Clause.Bounds.Removed<G> | V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 }

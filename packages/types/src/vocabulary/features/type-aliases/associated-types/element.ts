@@ -6,7 +6,7 @@ export namespace Element {
 		// claimed by r
 		readonly $path: K;
 		readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly type: Slot<G, K, 'type', V.Clause.Bounds.Removed<G> | V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 		readonly typeArguments?: Slot<G, K, 'typeArguments', V.Element.TypeArgument<G>>[];
 	}
 }

@@ -6,7 +6,7 @@ export namespace Clause {
 		export interface Removed<G extends GrammarMap, K extends Under<'clause.bounds.removed'> = 'clause.bounds.removed'> extends SubKindOf<V.Clause.Bounds<G, K>> {
 			// claimed by r
 			readonly $path: K;
-			readonly type: Slot<G, K, 'type', V.Clause.Bounds.Removed<G> | V.Identifier.Any<G> | V.Type.Any<G>>;
+			readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 		}
 		export interface Use<G extends GrammarMap, K extends Under<'clause.bounds.use'> = 'clause.bounds.use'> extends SubKindOf<V.Clause.Bounds<G, K>> {
 			// claimed by r
@@ -25,6 +25,12 @@ export namespace Clause {
 			readonly $path: K;
 			readonly bounds: Slot<G, K, 'bounds', V.Type.AnyWithBounds<G>>[];
 			readonly left: Slot<G, K, 'left', V.Type.AnyWithBounds<G>>;
+			readonly typeParameters?: Slot<
+				G,
+				K,
+				'typeParameters',
+				V.Declaration.TypeParameter<G> | V.Declaration.TypeParameter.Lifetime<G> | V.Declaration.TypeParameter.Value<G>
+			>[];
 		}
 	}
 }

@@ -28,7 +28,6 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 		| 'referenceExpressionMut'
 		| 'referenceExpressionRawConst'
 		| 'referenceExpressionRawMut'
-		| 'removedTraitBound'
 		| 'returnExpression'
 		| 'slicePattern'
 		| 'tokenTreeBrace'

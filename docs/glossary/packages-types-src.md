@@ -3087,3 +3087,23 @@ The generic-signatures type namespace: the type kinds the generic-signatures fea
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type::Function`
 
 A function type's `typeParameters`: the type parameters and lifetimes a generic function type declares. The slot sits in generic-signatures rather than parametric-polymorphism, so a grammar that composes parametric polymorphism without generic signatures, as python does, holds no such slot.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/index.ts::BareTraitObjects`
+
+The bare-trait-objects vocabulary feature: a trait object written without `dyn`, which rustc still parses (`TraitObjectSyntax::None`). It extends systems types, and only rust composes it.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/index.ts::BareTraitObjects::bare-trait-objects`
+
+The `bare-trait-objects` feature key of the bare-trait-objects vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/type.ts::Type`
+
+The bare-trait-objects type namespace: the type kinds the bare-trait-objects feature defines.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/type.ts::Type::Dynamic`
+
+The trait-object namespace under bare-trait-objects, which holds the bare refinement of `type.dynamic`.
+
+### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/type.ts::Type::Dynamic::Bare`
+
+The `type.dynamic.bare` node: a trait object written without `dyn`. It holds the same `bounds` as `type.dynamic`. Rust's `B + Send` reads it, and so does a `?Sized` alone in a type position, which rustc reads as a trait object of that one bound. It is a refinement, not a spelling, because the bare form is one the language offers and rustc's AST keeps the difference, as with turbofish.

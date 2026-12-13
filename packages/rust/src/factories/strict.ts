@@ -58,7 +58,6 @@ export {
 	buildBracketedType,
 	buildLifetime,
 	buildArrayType,
-	buildForLifetimes,
 	buildTupleType,
 	buildUnitType,
 	buildGenericFunction,
@@ -148,7 +147,6 @@ export {
 	buildTypeParametersElements,
 	buildUseClauses,
 	buildParametersElements,
-	buildLifetimes,
 	buildTypes,
 	buildUseBoundsElements,
 	buildTypeArgumentsElements,
@@ -159,6 +157,9 @@ export {
 	buildStructPatternElements,
 	buildUseWildcardGroup,
 	buildOrPatternElements,
+	buildDynamicTypeElements,
+	buildAbstractTypeElements,
+	buildBoundedTypeElements,
 	buildAttributedElement,
 	buildArrayExpressionListElements,
 	buildTupleExpressionElements,
@@ -379,6 +380,21 @@ export const parametersElements$seated: Seat<
 	T.ParametersElements.BuildArgs,
 	ReturnType<typeof F.buildParametersElements>
 > = K.parametersElements$items(F.buildParametersElements, F.buildAttributedParameter);
+
+export const dynamicTypeElements$seated: Seat<
+	T.DynamicTypeElements.BuildArgs,
+	ReturnType<typeof F.buildDynamicTypeElements>
+> = K.dynamicTypeElements$items(F.buildDynamicTypeElements, F.buildFunctionTypeTraitForm);
+
+export const abstractTypeElements$seated: Seat<
+	T.AbstractTypeElements.BuildArgs,
+	ReturnType<typeof F.buildAbstractTypeElements>
+> = K.abstractTypeElements$items(F.buildAbstractTypeElements, F.buildFunctionTypeTraitForm);
+
+export const boundedTypeElements$seated: Seat<
+	T.BoundedTypeElements.BuildArgs,
+	ReturnType<typeof F.buildBoundedTypeElements>
+> = K.boundedTypeElements$items(F.buildBoundedTypeElements, F.buildFunctionTypeTraitForm);
 
 export const matchArmWithComma$seated: Seat<
 	T.MatchArmWithComma.BuildArgs,

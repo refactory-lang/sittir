@@ -57,7 +57,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly bracketedType: Builders['buildBracketedType'];
 	readonly lifetime: Builders['buildLifetime'];
 	readonly arrayType: Builders['buildArrayType'];
-	readonly forLifetimes: Builders['buildForLifetimes'];
 	readonly tupleType: Builders['buildTupleType'];
 	readonly genericFunction: Builders['buildGenericFunction'];
 	readonly genericType: Builders['buildGenericType'];
@@ -133,7 +132,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParametersElements: Overlay.Routes<Builders>['typeParametersElements'];
 	readonly useClauses: Builders['buildUseClauses'];
 	readonly parametersElements: Overlay.Routes<Builders>['parametersElements'];
-	readonly lifetimes: Builders['buildLifetimes'];
 	readonly types: Builders['buildTypes'];
 	readonly useBoundsElements: Builders['buildUseBoundsElements'];
 	readonly typeArgumentsElements: Overlay.Routes<Builders>['typeArgumentsElements'];
@@ -143,6 +141,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly patterns: Builders['buildPatterns'];
 	readonly structPatternElements: Builders['buildStructPatternElements'];
 	readonly orPatternElements: Builders['buildOrPatternElements'];
+	readonly dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'];
+	readonly abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'];
+	readonly boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'];
 	readonly attributedElement: Builders['buildAttributedElement'];
 	readonly arrayExpressionListElements: Builders['buildArrayExpressionListElements'];
 	readonly tupleExpressionElements: Builders['buildTupleExpressionElements'];
@@ -571,6 +572,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const parametersElements: Overlay.Routes<Builders>['parametersElements'] = $at('parametersElements$seated');
+	const dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'] = $at('dynamicTypeElements$seated');
+	const abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'] = $at('abstractTypeElements$seated');
+	const boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'] = $at('boundedTypeElements$seated');
 	const implItemBody$positiveClause: Overlay.Routes<Builders>['implItemBody$positiveClause'] =
 		K.implItemBody$positiveClause($at('buildImplItemBody'), $at('buildImplItemPositiveClause'));
 	const implItemBody$negativeClause: Overlay.Routes<Builders>['implItemBody$negativeClause'] =
@@ -919,7 +923,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		bracketedType: $at('buildBracketedType'),
 		lifetime: $at('buildLifetime'),
 		arrayType: $at('buildArrayType'),
-		forLifetimes: $at('buildForLifetimes'),
 		tupleType: $at('buildTupleType'),
 		genericFunction: $at('buildGenericFunction'),
 		genericType: $at('buildGenericType'),
@@ -995,7 +998,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParametersElements: typeParametersElements,
 		useClauses: $at('buildUseClauses'),
 		parametersElements: parametersElements,
-		lifetimes: $at('buildLifetimes'),
 		types: $at('buildTypes'),
 		useBoundsElements: $at('buildUseBoundsElements'),
 		typeArgumentsElements: typeArgumentsElements,
@@ -1005,6 +1007,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		patterns: $at('buildPatterns'),
 		structPatternElements: $at('buildStructPatternElements'),
 		orPatternElements: $at('buildOrPatternElements'),
+		dynamicTypeElements: dynamicTypeElements,
+		abstractTypeElements: abstractTypeElements,
+		boundedTypeElements: boundedTypeElements,
 		attributedElement: $at('buildAttributedElement'),
 		arrayExpressionListElements: $at('buildArrayExpressionListElements'),
 		tupleExpressionElements: $at('buildTupleExpressionElements'),
@@ -1168,8 +1173,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			macro: $at('buildMacroType'),
 			never: F.buildNeverType,
 			dynamic: $at('buildDynamicType'),
-			bounded: $at('buildBoundedType'),
-			removedTraitBound: $at('buildRemovedTraitBound')
+			bounded: $at('buildBoundedType')
 		} as const),
 		expression: Object.freeze({
 			unary: $at('buildUnaryExpression'),

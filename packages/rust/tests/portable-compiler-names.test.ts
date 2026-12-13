@@ -22,7 +22,7 @@ const readsAt = (value: unknown, path: string, found: Read[] = []): Read[] => {
 
 const rows: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, gone: readonly string[]]> = [
 	['N1', 'type A = <T as Iterator>::Item;\n', 'type.qualified', { type: 'T', trait: 'Iterator' }, ['alias']],
-	['N10', "type F = for<'a> fn(&'a u8);\n", 'type.function', { typeParameters: [{ $path: 'identifier.lifetime', name: 'a' }] }, ['forLifetimes']],
+	['N10', "type F = for<'a> fn(&'a u8);\n", 'type.function', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime', name: { $path: 'identifier.lifetime', name: 'a' } }] }, ['forLifetimes']],
 	['N14', 'use a::{b, c};\n', 'clause.import.list', { items: ['b', 'c'] }, ['useClauses']],
 	['N15', 'union U {\n    a: u8,\n}\n', 'declaration.type.union', { fields: [{ $path: 'declaration.member.field', name: 'a', type: 'u8' }] }, ['body']],
 	['U2', 'type A = Vec<u8>;\n', 'type.generic', { name: 'Vec' }, ['type']],
@@ -35,7 +35,31 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['X2', 'fn f() {\n    let m!() = x;\n}\n', 'pattern.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
 	['X3', 'fn f() {\n    match x {\n        const {\n            N\n        } => {}\n    }\n}\n', 'pattern.const', { trailingExpression: 'N' }, []],
 	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.macro', function: 'm' }] }, []],
-	['Y14', 'fn f() {\n    match x {\n        A | B | C => {}\n    }\n}\n', 'pattern.or', { patterns: ['A', 'B', 'C'] }, ['left', 'right']]
+	['Y14', 'fn f() {\n    match x {\n        A | B | C => {}\n    }\n}\n', 'pattern.or', { patterns: ['A', 'B', 'C'] }, ['left', 'right']],
+	['Y16', 'type A = Box<dyn B + Send>;\n', 'type.dynamic', { bounds: ['B', 'Send'] }, ['trait', 'left', 'right']],
+	['Y16', 'type A = B + Send;\n', 'type.dynamic.bare', { bounds: ['B', 'Send'] }, ['left', 'right']],
+	['Y16', 'fn f() -> impl A + B {}\n', 'type.abstract', { bounds: ['A', 'B'] }, ['trait', 'typeParameters']],
+	['Y16', 'type A = &?Sized;\n', 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.removed', type: 'Sized' }] }, []],
+	['Y17', 'type F = for<T> fn(T);\n', 'type.function', { typeParameters: [{ $path: 'declaration.type_parameter', name: 'T' }] }, ['forLifetimes']],
+	['Y17', "type F = for<'a: 'b> fn(&'a u8);\n", 'type.function', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime', bounds: [{ $path: 'identifier.lifetime', name: 'b' }] }] }, []],
+	['Y17', "type A = for<'a> Tr<'a>;\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.generic', name: 'Tr' } }] }, []],
+	['Y17', "type A = for<'a> Tr<'a> + Send;\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked' }, 'Send'] }, []],
+	['Y17', "type F = for<'a> Fn(&'a u8);\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.function', trait: 'Fn' } }] }, []],
+	['Y17', "fn f() where for<'a> F: Fn(&'a u8) {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: 'F' }, []],
+	['Y17', "fn f() where for<'a> fn(&'a u8): Copy {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: { $path: 'type.function', typeParameters: [] } }, []],
+	['Y17', 'fn f() where fn(u8): Copy {}\n', 'clause.where.predicate', { left: { $path: 'type.function' } }, []],
+	['Y22', 'extern crate self as x;\n', 'statement.import.package', { alias: 'x' }, []],
+	['Y22', "type A = &'static u8;\n", 'type.reference', { lifetime: { $path: 'identifier.lifetime', name: 'static' } }, []]
+];
+
+const refused: ReadonlyArray<readonly [row: string, source: string]> = [
+	['Y17', 'fn f<T: fn(u8)>() {}\n'],
+	['Y17', "type A = Box<dyn for<'a> &'a u8>;\n"],
+	['Y17', "type F = for<'a> for<'b> fn(&'a u8);\n"],
+	['Y22', 'fn f() {\n    let fn = 1;\n}\n'],
+	['Y22', 'type F = Box<dyn fn(u8)>;\n'],
+	['Y22', 'fn f() {\n    \'fn: loop {}\n}\n'],
+	['Y22', "fn f<'fn>() {}\n"]
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [
@@ -56,6 +80,10 @@ describe.each(Object.entries(engines))('rust reads take the compiler names, and 
 		expect(found).toMatchObject(read);
 		for (const member of gone) expect(found).not.toHaveProperty(member);
 		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(source);
+	});
+
+	it.each(refused)('%s: %j is refused at parse, as rustc refuses it', (_row, source) => {
+		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
 	});
 
 	it('Y14: a built or-pattern writes its cases without a leading bar', async () => {
