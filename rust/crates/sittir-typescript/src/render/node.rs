@@ -16318,6 +16318,8 @@ impl ::sittir_core::render::Render for TemplateTypeTypeNodeSlotRecord<'_> {
 pub enum TemplateLiteralTypeElementsNodeSlot {
     #[kind(kind::_TEMPLATE_CHARS)]
     TemplateChars(TemplateCharsNode),
+    #[kind(kind::ESCAPE_SEQUENCE)]
+    EscapeSequence(EscapeSequenceNode),
     #[kind(kind::TEMPLATE_TYPE)]
     TemplateType(TemplateTypeNode),
     #[node(verbatim)]
@@ -16328,6 +16330,7 @@ impl ::sittir_core::prepare::Prepare for TemplateLiteralTypeElementsNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
             TemplateLiteralTypeElementsNodeSlot::TemplateChars(t) => t.prepare(ctx),
+            TemplateLiteralTypeElementsNodeSlot::EscapeSequence(t) => t.prepare(ctx),
             TemplateLiteralTypeElementsNodeSlot::TemplateType(t) => t.prepare(ctx),
             TemplateLiteralTypeElementsNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
@@ -16335,6 +16338,7 @@ impl ::sittir_core::prepare::Prepare for TemplateLiteralTypeElementsNodeSlot {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             TemplateLiteralTypeElementsNodeSlot::TemplateChars(t) => t.gap_edges(),
+            TemplateLiteralTypeElementsNodeSlot::EscapeSequence(t) => t.gap_edges(),
             TemplateLiteralTypeElementsNodeSlot::TemplateType(t) => t.gap_edges(),
             TemplateLiteralTypeElementsNodeSlot::Verbatim(t) => t.gap_edges(),
         }
@@ -16342,6 +16346,7 @@ impl ::sittir_core::prepare::Prepare for TemplateLiteralTypeElementsNodeSlot {
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             TemplateLiteralTypeElementsNodeSlot::TemplateChars(t) => t.snapshot_edge(),
+            TemplateLiteralTypeElementsNodeSlot::EscapeSequence(t) => t.snapshot_edge(),
             TemplateLiteralTypeElementsNodeSlot::TemplateType(t) => t.snapshot_edge(),
             TemplateLiteralTypeElementsNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
@@ -16349,6 +16354,7 @@ impl ::sittir_core::prepare::Prepare for TemplateLiteralTypeElementsNodeSlot {
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TemplateLiteralTypeElementsNodeSlot::TemplateChars(t) => t.source_coordinate(),
+            TemplateLiteralTypeElementsNodeSlot::EscapeSequence(t) => t.source_coordinate(),
             TemplateLiteralTypeElementsNodeSlot::TemplateType(t) => t.source_coordinate(),
             TemplateLiteralTypeElementsNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
@@ -16365,6 +16371,7 @@ impl ::sittir_core::view::KindOf for TemplateLiteralTypeElementsNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::TemplateChars(inner) => inner.kind_in(kinds),
+            Self::EscapeSequence(inner) => inner.kind_in(kinds),
             Self::TemplateType(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(175)].iter().any(|k| kinds.contains(k)),
         }
@@ -16375,6 +16382,7 @@ impl ::sittir_core::render::Render for TemplateLiteralTypeElementsNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             TemplateLiteralTypeElementsNodeSlot::TemplateChars(inner) => inner.render(w),
+            TemplateLiteralTypeElementsNodeSlot::EscapeSequence(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
             TemplateLiteralTypeElementsNodeSlot::TemplateType(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
             TemplateLiteralTypeElementsNodeSlot::Verbatim(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
         }
@@ -16386,6 +16394,7 @@ impl ::sittir_core::view::KindOf for TemplateLiteralTypeElementsNodeSlotRecord<'
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::TemplateChars(inner) => inner.kind_in(kinds),
+            Self::EscapeSequence(inner) => inner.kind_in(kinds),
             Self::TemplateType(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(175)].iter().any(|k| kinds.contains(k)),
         }
@@ -16396,6 +16405,7 @@ impl ::sittir_core::render::Render for TemplateLiteralTypeElementsNodeSlotRecord
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             TemplateLiteralTypeElementsNodeSlotRecord::TemplateChars(inner) => inner.render(w),
+            TemplateLiteralTypeElementsNodeSlotRecord::EscapeSequence(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
             TemplateLiteralTypeElementsNodeSlotRecord::TemplateType(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
             TemplateLiteralTypeElementsNodeSlotRecord::Verbatim(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
         }

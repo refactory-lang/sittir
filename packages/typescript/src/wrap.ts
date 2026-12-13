@@ -23605,7 +23605,7 @@ function viewTemplateType(data: RecordPosition, tree: TreeHandle): T.TemplateTyp
 }
 
 function viewTemplateLiteralType$elements(this: RecordHandle) {
-	return viewSlots<T.TemplateChars | T.TemplateType>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.TemplateChars | T.EscapeSequence | T.TemplateType>(this, 2, 1, 1, 1, 2);
 }
 function viewTemplateLiteralType(data: RecordPosition, tree: TreeHandle): T.TemplateLiteralType.Parsed {
 	const node = {
