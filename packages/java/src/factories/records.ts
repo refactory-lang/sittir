@@ -5542,7 +5542,7 @@ export function buildResourceSpecification<V extends Admit<T.Resources>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildResourceSpecification>;
 export function buildResourceSpecification<A extends NonEmptyArray<Admit<T.Resource>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildResourceSpecification>;
 export function buildResourceSpecification<A extends NonEmptyArray<Admit<T.Resource>>>(
@@ -6704,7 +6704,7 @@ export function buildElementValueArrayInitializer<V extends Admit<T.ElementValue
 export function buildElementValueArrayInitializer<
 	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildElementValueArrayInitializer>;
 export function buildElementValueArrayInitializer<
@@ -11944,7 +11944,7 @@ export function buildArrayInitializer<V extends Admit<T.VariableInitializers>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildArrayInitializer>;
 export function buildArrayInitializer<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildArrayInitializer>;
 export function buildArrayInitializer<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
@@ -15524,23 +15524,27 @@ export function buildResources<A extends NonEmptyArray<Admit<T.Resource>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildResources>;
 export function buildResources<A extends NonEmptyArray<Admit<T.Resource>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildResources>;
-export function buildResources(...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Resource>)[]) {
+export function buildResources(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } | Admit<T.Resource>)[]
+) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Resource>>;
 	return _buildResources(elements, options);
 }
 function _buildResources(
 	elements: NonEmptyArray<Admit<T.Resource>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Resources.Bound {
 	currentHandle()?.admit?.(TSKindId.Resources, elements);
 	const _item = elements;
@@ -15561,7 +15565,7 @@ function _buildResources(
 function _buildResources$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.Resource>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Resources.Bound {
 	currentHandle()?.admit?.(TSKindId.Resources, elements);
 	const _item = elements;
@@ -15582,7 +15586,7 @@ function _buildResources$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.Resource>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.Resources.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -15591,11 +15595,11 @@ function _buildResources$set(
 				return _buildResources$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildResources$patch(source, inputs.elements as NonEmptyArray<Admit<T.Resource>>, {
-					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
+					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 					...input
 				});
 		}
@@ -15614,7 +15618,10 @@ function _buildResources$set(
 			) as unknown as T.Resources.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -15650,7 +15657,7 @@ function withResources(node: object, setter: string, args: readonly unknown[]): 
 				TSKindId.Resource
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildResources$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -15663,12 +15670,12 @@ export function buildElementValues<
 export function buildElementValues<
 	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildElementValues>;
 export function buildElementValues(
 	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		| Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>
 	)[]
 ) {
@@ -15678,7 +15685,9 @@ export function buildElementValues(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>
 	>;
@@ -15686,7 +15695,7 @@ export function buildElementValues(
 }
 function _buildElementValues(
 	elements: NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ElementValues.Bound {
 	currentHandle()?.admit?.(TSKindId.ElementValues, elements);
 	const _item = elements;
@@ -15707,7 +15716,7 @@ function _buildElementValues(
 function _buildElementValues$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ElementValues.Bound {
 	currentHandle()?.admit?.(TSKindId.ElementValues, elements);
 	const _item = elements;
@@ -15728,7 +15737,7 @@ function _buildElementValues$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.ElementValues.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -15737,7 +15746,7 @@ function _buildElementValues$set(
 				return _buildElementValues$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildElementValues$patch(
@@ -15745,7 +15754,10 @@ function _buildElementValues$set(
 					inputs.elements as NonEmptyArray<
 						Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>
 					>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
 				);
 		}
 	}
@@ -15763,7 +15775,10 @@ function _buildElementValues$set(
 			) as unknown as T.ElementValues.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -15788,7 +15803,7 @@ function withElementValues(node: object, setter: string, args: readonly unknown[
 				) => rebuilt(node, handle, () => _buildElementValues$set(node, 'items', vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildElementValues$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -15799,11 +15814,14 @@ export function buildEnumConstants<A extends NonEmptyArray<Admit<T.EnumConstant 
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumConstants>;
 export function buildEnumConstants<A extends NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumConstants>;
 export function buildEnumConstants(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.EnumConstant | T.Identifier>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.EnumConstant | T.Identifier>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -15811,7 +15829,9 @@ export function buildEnumConstants(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.EnumConstant | T.Identifier>
 	>;
@@ -15819,7 +15839,7 @@ export function buildEnumConstants(
 }
 function _buildEnumConstants(
 	elements: NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumConstants.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumConstants, elements);
 	const _mapped = elements.map(
@@ -15847,7 +15867,7 @@ function _buildEnumConstants(
 function _buildEnumConstants$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumConstants.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumConstants, elements);
 	const _mapped = elements.map(
@@ -15875,7 +15895,7 @@ function _buildEnumConstants$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.EnumConstants.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -15884,13 +15904,16 @@ function _buildEnumConstants$set(
 				return _buildEnumConstants$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildEnumConstants$patch(
 					source,
 					inputs.elements as NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
 				);
 		}
 	}
@@ -15915,7 +15938,10 @@ function _buildEnumConstants$set(
 			) as unknown as T.EnumConstants.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -15943,7 +15969,7 @@ function withEnumConstants(node: object, setter: string, args: readonly unknown[
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildEnumConstants$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -16186,11 +16212,14 @@ export function buildVariableInitializers<A extends NonEmptyArray<Admit<T.Expres
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildVariableInitializers>;
 export function buildVariableInitializers<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildVariableInitializers>;
 export function buildVariableInitializers(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Expression | T.ArrayInitializer>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.Expression | T.ArrayInitializer>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -16198,7 +16227,9 @@ export function buildVariableInitializers(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.Expression | T.ArrayInitializer>
 	>;
@@ -16206,7 +16237,7 @@ export function buildVariableInitializers(
 }
 function _buildVariableInitializers(
 	elements: NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.VariableInitializers.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableInitializers, elements);
 	const _item = elements;
@@ -16227,7 +16258,7 @@ function _buildVariableInitializers(
 function _buildVariableInitializers$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.VariableInitializers.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableInitializers, elements);
 	const _item = elements;
@@ -16248,7 +16279,7 @@ function _buildVariableInitializers$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.VariableInitializers.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -16257,13 +16288,16 @@ function _buildVariableInitializers$set(
 				return _buildVariableInitializers$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildVariableInitializers$patch(
 					source,
 					inputs.elements as NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
 				);
 		}
 	}
@@ -16281,7 +16315,10 @@ function _buildVariableInitializers$set(
 			) as unknown as T.VariableInitializers.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -16303,7 +16340,7 @@ function withVariableInitializers(node: object, setter: string, args: readonly u
 				rebuilt(node, handle, () => _buildVariableInitializers$set(node, 'items', vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildVariableInitializers$set(node, 'delimiter', { delimiter: v }))
 			);
 	}

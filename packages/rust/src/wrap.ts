@@ -9899,8 +9899,11 @@ function wrapMacroRules$with(node: Held, setter: string, args: readonly unknown[
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapMacroRules({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapMacroRules({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`macro_rules has no $with.${setter}`);
@@ -10010,8 +10013,11 @@ function wrapEnumVariantListElements$with(node: Held, setter: string, args: read
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapEnumVariantListElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapEnumVariantListElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`enum_variant_list_elements has no $with.${setter}`);
@@ -10121,8 +10127,11 @@ function wrapFieldDeclarationListElements$with(node: Held, setter: string, args:
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapFieldDeclarationListElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapFieldDeclarationListElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`field_declaration_list_elements has no $with.${setter}`);
@@ -10235,8 +10244,14 @@ function wrapOrderedFieldDeclarationListElements$with(node: Held, setter: string
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapOrderedFieldDeclarationListElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) =>
+					rebuilt(node, handle, () =>
+						wrapOrderedFieldDeclarationListElements({ ...$edited(data), _delimiter: v }, tree)
+					)
 			);
 	}
 	throw new Error(`ordered_field_declaration_list_elements has no $with.${setter}`);
@@ -10325,8 +10340,11 @@ function wrapWherePredicates$with(node: Held, setter: string, args: readonly unk
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapWherePredicates({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapWherePredicates({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`where_predicates has no $with.${setter}`);
@@ -10436,8 +10454,11 @@ function wrapTypeParametersElements$with(node: Held, setter: string, args: reado
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTypeParametersElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTypeParametersElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`type_parameters_elements has no $with.${setter}`);
@@ -10522,8 +10543,11 @@ function wrapUseClauses$with(node: Held, setter: string, args: readonly unknown[
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapUseClauses({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapUseClauses({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`use_clauses has no $with.${setter}`);
@@ -10630,8 +10654,11 @@ function wrapParametersElements$with(node: Held, setter: string, args: readonly 
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapParametersElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapParametersElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`parameters_elements has no $with.${setter}`);
@@ -10716,8 +10743,11 @@ function wrapLifetimes$with(node: Held, setter: string, args: readonly unknown[]
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapLifetimes({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapLifetimes({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`lifetimes has no $with.${setter}`);
@@ -10802,8 +10832,11 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTypes({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTypes({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`types has no $with.${setter}`);
@@ -10892,8 +10925,11 @@ function wrapUseBoundsElements$with(node: Held, setter: string, args: readonly u
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapUseBoundsElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapUseBoundsElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`use_bounds_elements has no $with.${setter}`);
@@ -11003,8 +11039,11 @@ function wrapTypeArgumentsElements$with(node: Held, setter: string, args: readon
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTypeArgumentsElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTypeArgumentsElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`type_arguments_elements has no $with.${setter}`);
@@ -11111,8 +11150,11 @@ function wrapArgumentsElements$with(node: Held, setter: string, args: readonly u
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapArgumentsElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapArgumentsElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`arguments_elements has no $with.${setter}`);
@@ -11207,8 +11249,11 @@ function wrapFieldInitializerListElements$with(node: Held, setter: string, args:
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapFieldInitializerListElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapFieldInitializerListElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`field_initializer_list_elements has no $with.${setter}`);
@@ -11303,8 +11348,11 @@ function wrapTuplePatternElements$with(node: Held, setter: string, args: readonl
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTuplePatternElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTuplePatternElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`tuple_pattern_elements has no $with.${setter}`);
@@ -11389,8 +11437,11 @@ function wrapPatterns$with(node: Held, setter: string, args: readonly unknown[])
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapPatterns({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapPatterns({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`patterns has no $with.${setter}`);
@@ -11485,8 +11536,11 @@ function wrapStructPatternElements$with(node: Held, setter: string, args: readon
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapStructPatternElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapStructPatternElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`struct_pattern_elements has no $with.${setter}`);
@@ -11708,8 +11762,11 @@ function wrapArrayExpressionListElements$with(node: Held, setter: string, args: 
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapArrayExpressionListElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapArrayExpressionListElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`array_expression_list_elements has no $with.${setter}`);
@@ -11804,8 +11861,11 @@ function wrapTupleExpressionElements$with(node: Held, setter: string, args: read
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTupleExpressionElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTupleExpressionElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`tuple_expression_elements has no $with.${setter}`);

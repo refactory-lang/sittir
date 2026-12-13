@@ -76,7 +76,7 @@ fn render_function<N: FunctionFields + ?Sized>(node: &N, w: &mut dyn RenderSink)
         token: ",",
         after: SeparatorSpacing { stamped: None, site: None },
         leading: false,
-        trailing: false,
+        trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
         units: node.layout().list_units("_parameters"),

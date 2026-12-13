@@ -273,6 +273,28 @@ impl SeparatorSpacing {
     }
 }
 
+/// Whether a list writes its separator after its last item.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Trailing {
+    No,
+    Always,
+    /// Only when the list is broken: by the writer, or as written by a line
+    /// break in one of its own gaps.
+    IfBroken,
+}
+
+impl Trailing {
+    /// What a list's delimiter flags ask for.
+    #[must_use]
+    pub fn of(delimiter: Option<crate::types::Delimiter>) -> Self {
+        match delimiter {
+            Some(flags) if flags.has(crate::types::Delimiter::TRAILING) => Self::Always,
+            Some(flags) if flags.has(crate::types::Delimiter::TRAILING_IF_BROKEN) => Self::IfBroken,
+            _ => Self::No,
+        }
+    }
+}
+
 /// A repeated slot with everything its rendering needs. Between items every
 /// separator part is written; a leading flank writes the token and what
 /// follows it, a trailing flank what precedes it and the token, so the
@@ -292,7 +314,7 @@ pub struct ListView<'a, L: SlotItems> {
     /// The spacing after the separator token.
     pub after: SeparatorSpacing,
     pub leading: bool,
-    pub trailing: bool,
+    pub trailing: Trailing,
     /// Spacing site read from the resolved options inside the template, before the first item.
     pub head: Option<crate::types::SiteId>,
     /// Spacing site read from the resolved options inside the template, after the last item.
@@ -377,7 +399,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         write_literal(prefix, w)?;
         let separated = !self.token.is_empty();
         if separated {
-            w.list_open();
+            w.list_open(self.trailing == Trailing::IfBroken);
             w.list_gap(ListPlace::Head, self.head);
         }
         if let Some(head) = self.head {
@@ -407,9 +429,13 @@ impl<L: SlotItems> Render for ListView<'_, L> {
             }
         }
         w.take_blank_seam();
-        if self.trailing {
-            self.before.write(w);
-            w.text(self.token)?;
+        match self.trailing {
+            Trailing::Always => {
+                self.before.write(w);
+                w.text(self.token)?;
+            }
+            Trailing::IfBroken => w.trailing_if_broken(self.token)?,
+            Trailing::No => {}
         }
         if separated {
             w.list_gap(ListPlace::Tail, self.tail);

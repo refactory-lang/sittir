@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import rust from '../src/index.ts';
+import { Delimiter } from '@sittir/common/utils';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 
@@ -13,13 +14,17 @@ describe('a width breaks the lists of a built node that do not fit', () => {
 	});
 
 	it('breaks a list that does not fit its width', () => {
-		expect(rs.render(call(), { layout: { width: 12 } }).toString()).toBe('send(\n    alpha,\n    beta\n)');
+		expect(rs.render(call(), { layout: { width: 12 } }).toString()).toBe('send(\n    alpha,\n    beta,\n)');
 	});
 
 	it('leaves the gaps of a list with no separator', () => {
 		const file = rs.build.sourceFile({ statements: [rs.build.expressionStatement(rs.build.identifier('x')), rs.build.expressionStatement(rs.build.identifier('y'))] });
 
 		expect(rs.render(file, { layout: { width: 1 } }).toString()).toBe(rs.render(file).toString());
+	});
+
+	it('writes no trailing separator on a broken list whose delimiter says none', () => {
+		expect(rs.render(call(), { layout: { width: 12 }, argumentsElements: { item: { delimiter: Delimiter.None } } }).toString()).toBe('send(\n    alpha,\n    beta\n)');
 	});
 
 	it('refuses a width that is not a positive column count', () => {

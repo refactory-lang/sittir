@@ -771,9 +771,16 @@ function separatorTextFn(
 	return `|kind| match kind { ${[...arms, `_ => ${fallbackSeparator}`].join(', ')} }`;
 }
 
-function delimiterExpr(mode: ListDelimiters['leadingDelimiter'], side: 'LEADING' | 'TRAILING'): string {
-	if (mode === 'optional') return `node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::${side}))`;
+function leadingExprOf(mode: ListDelimiters['leadingDelimiter']): string {
+	if (mode === 'optional') return 'node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING))';
 	return mode === 'mandatory' ? 'true' : 'false';
+}
+
+const TRAILING_ALWAYS = '::sittir_core::view::Trailing::Always';
+
+function trailingExprOf(mode: ListDelimiters['trailingDelimiter']): string {
+	if (mode === 'optional') return '::sittir_core::view::Trailing::of(node.delimiter())';
+	return mode === 'mandatory' ? TRAILING_ALWAYS : '::sittir_core::view::Trailing::No';
 }
 
 function buildTypedTemplateBody(
@@ -836,10 +843,10 @@ function buildTypedTemplateBody(
 			const delimiters = listDelimitersOf(slotByStorage.get(f.storageName), nodeStorage);
 			const fieldSepLiteral = rustStringLiteral(delimiters.separator);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-			const leadingExpr = delimiterExpr(delimiters.leadingDelimiter, 'LEADING');
-			const trailingOption = delimiterExpr(delimiters.trailingDelimiter, 'TRAILING');
+			const leadingExpr = leadingExprOf(delimiters.leadingDelimiter);
+			const trailingOption = trailingExprOf(delimiters.trailingDelimiter);
 			const trailingExpr = separatedList?.singleElementNeedsTrailing
-				? `::sittir_core::view::SlotItems::count(&${f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS'}) == 1 || ${trailingOption}`
+				? `if ::sittir_core::view::SlotItems::count(&${f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS'}) == 1 { ${TRAILING_ALWAYS} } else { ${trailingOption} }`
 				: trailingOption;
 			const separatorSite = separatedList === undefined ? undefined : separatorSiteOf(plan, separatedList);
 			const fallback =

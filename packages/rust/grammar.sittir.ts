@@ -218,6 +218,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		_: {
+			'item:/delimiter': preference('Delimiter.TrailingIfBroken'),
 			'_/separator/"+"/before': preference('space'),
 			'_/separator/"+"/after': preference('space'),
 			'"("/before': preference('tight'),

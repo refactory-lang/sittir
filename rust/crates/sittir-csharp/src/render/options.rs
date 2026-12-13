@@ -4146,16 +4146,16 @@ pub const LEAF_EDGES: &[u16] = &[
 
 /// (kind, `<slot>_delimiter` key, allowed delimiters, default delimiters), in site order.
 pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[
-    ("anonymous_object_member_declarators", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("arguments", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("attributes", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("collection_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("enum_member_declaration_list_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("expressions", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("list_pattern_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("subpatterns", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("switch_expression_arms", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("with_initializers", "item_delimiter", Delimiter(2), Delimiter(0)),
+    ("anonymous_object_member_declarators", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("arguments", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("attributes", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("collection_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("enum_member_declaration_list_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("expressions", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("list_pattern_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("subpatterns", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("switch_expression_arms", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("with_initializers", "item_delimiter", Delimiter(6), Delimiter(0)),
 ];
 
 pub const INDENT_KIND: KindId = KindId(250);

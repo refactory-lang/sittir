@@ -49,6 +49,8 @@ enum Event {
     Indent(usize),
     Open(usize),
     Close(usize),
+    /// A list's trailing separator, written if the list is broken.
+    Trailing(usize, String),
 }
 
 /// An [`Output`] that breaks lists to keep lines within `width` columns, a
@@ -154,7 +156,7 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
                     column += columns(&gap.text);
                 }
                 Event::Close(other) => closed |= *other == list,
-                Event::Indent(_) | Event::Open(_) => {}
+                Event::Indent(_) | Event::Open(_) | Event::Trailing(..) => {}
             }
         }
         column
@@ -229,6 +231,14 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
             }
             Event::Close(_) => {
                 self.written_open.pop();
+                Ok(())
+            }
+            Event::Trailing(list, token) => {
+                let list = &self.lists[*list];
+                if list.broken || list.written_break {
+                    self.blank_line = false;
+                    self.write_str(token)?;
+                }
                 Ok(())
             }
         }
@@ -333,8 +343,11 @@ impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
         }
     }
 
-    fn trailing_if_broken(&mut self, _: &str) -> fmt::Result {
-        Ok(())
+    fn trailing_if_broken(&mut self, token: &str) -> fmt::Result {
+        match self.open.last() {
+            Some(&list) => self.push(Event::Trailing(list, token.to_owned())),
+            None => Ok(()),
+        }
     }
 
     /// Nothing follows a list place still waiting here, so it is no gap.

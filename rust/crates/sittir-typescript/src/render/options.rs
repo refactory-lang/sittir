@@ -3467,14 +3467,14 @@ pub const LEAF_EDGES: &[u16] = &[
 
 /// (kind, `<slot>_delimiter` key, allowed delimiters, default delimiters), in site order.
 pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[
-    ("enum_body_elements", "item_delimiter", Delimiter(2), Delimiter(2)),
-    ("export_specifiers", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("formal_parameters_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("import_specifiers", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("object_type_content", "item_delimiter", Delimiter(3), Delimiter(2)),
-    ("tuple_type_members", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("type_parameters_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("types", "item_delimiter", Delimiter(2), Delimiter(0)),
+    ("enum_body_elements", "item_delimiter", Delimiter(6), Delimiter(2)),
+    ("export_specifiers", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("formal_parameters_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("import_specifiers", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("object_type_content", "item_delimiter", Delimiter(7), Delimiter(2)),
+    ("tuple_type_members", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("type_parameters_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("types", "item_delimiter", Delimiter(6), Delimiter(0)),
 ];
 
 pub const INDENT_KIND: KindId = KindId(187);

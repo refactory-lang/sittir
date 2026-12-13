@@ -8198,8 +8198,11 @@ function wrapTypeParameterDeclarations$with(node: Held, setter: string, args: re
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTypeParameterDeclarations({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTypeParameterDeclarations({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`type_parameter_declarations has no $with.${setter}`);
@@ -8294,8 +8297,11 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapParameterListElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapParameterListElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`parameter_list_elements has no $with.${setter}`);
@@ -8478,8 +8484,11 @@ function wrapTypeElems$with(node: Held, setter: string, args: readonly unknown[]
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTypeElems({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTypeElems({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`type_elems has no $with.${setter}`);
@@ -9060,8 +9069,11 @@ function wrapArgumentListElements$with(node: Held, setter: string, args: readonl
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapArgumentListElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapArgumentListElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`argument_list_elements has no $with.${setter}`);
@@ -9146,8 +9158,11 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapTypes({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapTypes({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`types has no $with.${setter}`);
@@ -9242,8 +9257,11 @@ function wrapLiteralValueElements$with(node: Held, setter: string, args: readonl
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapLiteralValueElements({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapLiteralValueElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`literal_value_elements has no $with.${setter}`);

@@ -711,12 +711,18 @@ pub trait RenderSink {
     fn separator_at(&mut self, site: crate::types::SiteId) {
         self.site_at(site);
     }
-    /// A list with items opens, before its head gap.
-    fn list_open(&mut self) {}
+    /// A list with items opens, before its head gap. `trailing_if_broken`
+    /// says it will ask `trailing_if_broken` at its end.
+    fn list_open(&mut self, _trailing_if_broken: bool) {}
     /// Which gap of the open list comes next, and the site that spells it.
     fn list_gap(&mut self, _: crate::output::ListPlace, _: Option<crate::types::SiteId>) {}
     /// The open list closes, after its tail gap.
     fn list_close(&mut self) {}
+    /// Writes `token` if the open list is broken, before its tail gap. A sink
+    /// that lays nothing out and watches no list writes nothing.
+    fn trailing_if_broken(&mut self, _token: &str) -> RenderResult {
+        Ok(())
+    }
     /// A list's start or end flank site, looked up as `site_at` does. At one
     /// gap, a flank mark beats any other mark of equal strength; a sink that
     /// knows no strengths writes it as a plain site.

@@ -3686,7 +3686,10 @@ export interface ResourceSpecification {
 	};
 	readonly __slotHints__?: {
 		readonly resources: SlotHint<NonNullable<T.Resources>>;
-		readonly $listView: ListViewHint<T.Resource, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listView: ListViewHint<
+			T.Resource,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly resources: () => readonly (ResourceArm | Identifier | FieldAccess)[];
 }
@@ -4026,12 +4029,12 @@ export interface ElementValueArrayInitializer {
 		readonly elementValues: SlotHint<NonNullable<T.ElementValues>, true>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly elementValues: ListSlotHint<
 				T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4307,7 +4310,7 @@ export interface EnumBody {
 		readonly $listSlots: {
 			readonly enumConstants: ListSlotHint<
 				T.EnumConstant | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -5580,12 +5583,12 @@ export interface ArrayInitializer {
 		readonly variableInitializers: SlotHint<NonNullable<T.VariableInitializers>, true>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.ArrayInitializer,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly variableInitializers: ListSlotHint<
 				T.Expression | T.ArrayInitializer,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -6285,7 +6288,7 @@ export interface ArrayCreationExpressionArm2 {
 		readonly $listSlots: {
 			readonly value: ListSlotHint<
 				T.Expression | T.ArrayInitializer,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -6308,8 +6311,11 @@ export interface Resources {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Resource>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.Resource, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $listView: ListViewHint<
+			T.Resource,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly items: () => NonEmptyArray<ResourceArm | Identifier | FieldAccess>;
 }
@@ -6327,10 +6333,10 @@ export interface ElementValues {
 			false,
 			true
 		>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation>;
@@ -6348,10 +6354,10 @@ export interface EnumConstants {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.EnumConstant | T.Identifier>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.EnumConstant | T.Identifier,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<EnumConstant>;
@@ -6415,10 +6421,10 @@ export interface VariableInitializers {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Expression | T.ArrayInitializer>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.ArrayInitializer,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<Expression | ArrayInitializer>;
@@ -9210,7 +9216,7 @@ export namespace Resources {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly fieldAccess?: { readonly after?: LayoutKindId };
 				readonly resourceArm?: { readonly after?: LayoutKindId };
@@ -9235,7 +9241,7 @@ export namespace ElementValues {
 				readonly assignmentExpression?: { readonly after?: LayoutKindId };
 				readonly binaryExpression?: { readonly after?: LayoutKindId };
 				readonly classLiteral?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly elementValueArrayInitializer?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
 				readonly false?: { readonly after?: LayoutKindId };
@@ -9275,7 +9281,7 @@ export namespace EnumConstants {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly enumConstant?: { readonly after?: LayoutKindId };
 				readonly separator?: {
@@ -9316,7 +9322,7 @@ export namespace VariableInitializers {
 				readonly assignmentExpression?: { readonly after?: LayoutKindId };
 				readonly binaryExpression?: { readonly after?: LayoutKindId };
 				readonly classLiteral?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly fieldAccess?: { readonly after?: LayoutKindId };
@@ -16714,7 +16720,7 @@ export namespace Resources {
 	export type BuildArgs =
 		| [element: Admit<T.Resource>, ...elements: Admit<T.Resource>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.Resource>,
 				...elements: Admit<T.Resource>[]
 		  ];
@@ -16724,7 +16730,7 @@ export namespace Resources {
 				...elements: (T.Resources.Loose | LooseValue<T.Resource, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: T.Resources.Loose | LooseValue<T.Resource, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (T.Resources.Loose | LooseValue<T.Resource, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ];
@@ -16759,7 +16765,7 @@ export namespace ElementValues {
 				...elements: Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>,
 				...elements: Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>[]
 		  ];
@@ -16784,7 +16790,7 @@ export namespace ElementValues {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.ElementValues.Loose
 					| LooseValue<
@@ -16831,7 +16837,7 @@ export namespace EnumConstants {
 	export type BuildArgs =
 		| [element: Admit<T.EnumConstant | T.Identifier>, ...elements: Admit<T.EnumConstant | T.Identifier>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.EnumConstant | T.Identifier>,
 				...elements: Admit<T.EnumConstant | T.Identifier>[]
 		  ];
@@ -16846,7 +16852,7 @@ export namespace EnumConstants {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.EnumConstants.Loose
 					| LooseValue<T.EnumConstant | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
@@ -16936,7 +16942,7 @@ export namespace VariableInitializers {
 	export type BuildArgs =
 		| [element: Admit<T.Expression | T.ArrayInitializer>, ...elements: Admit<T.Expression | T.ArrayInitializer>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.Expression | T.ArrayInitializer>,
 				...elements: Admit<T.Expression | T.ArrayInitializer>[]
 		  ];
@@ -16951,7 +16957,7 @@ export namespace VariableInitializers {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.VariableInitializers.Loose
 					| LooseValue<T.Expression | T.ArrayInitializer, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,

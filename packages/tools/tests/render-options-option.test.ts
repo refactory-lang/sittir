@@ -23,7 +23,7 @@ describe('the render options a validation run renders with', () => {
 			arguments: build.arguments({ elements: [build.identifier('alpha'), build.identifier('beta')] })
 		});
 
-		expect(render(call)).toBe('send(\n    alpha,\n    beta\n)');
+		expect(render(call)).toBe('send(\n    alpha,\n    beta,\n)');
 		expect(() => useValidationRenderOptions(undefined)).toThrow(/before the first engine loads/);
 		await disposeNativeEngines();
 	});

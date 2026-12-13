@@ -7,7 +7,7 @@ use sittir_core::options::{ResolvedOptions, SiteSpec};
 use sittir_core::render::{Render, RenderResult, RenderSink, WhitespaceTable};
 use sittir_core::spacing::{SeamStrength, SpacingWriter, WordMatcher};
 use sittir_core::types::{KindId, SiteId};
-use sittir_core::view::{ListView, SeparatorSpacing};
+use sittir_core::view::{ListView, SeparatorSpacing, Trailing};
 use sittir_core::SlotValue;
 
 const TIGHT: KindId = KindId(1);
@@ -61,6 +61,8 @@ enum Node {
     Call(&'static str, Vec<SlotValue<Node>>),
     /// An item an own-line line comment leads.
     Commented(&'static str),
+    /// An item a same-line line comment trails.
+    Trailed(&'static str),
     /// An item the source put on its own line.
     OnNewLine(&'static str),
     Block(Box<Node>),
@@ -68,12 +70,19 @@ enum Node {
     Bare(Vec<SlotValue<Node>>),
     /// A call whose list's separator token is itself a line break.
     Lines(Vec<SlotValue<Node>>),
+    /// A bracketed list whose trailing separator is written only when broken.
+    Array(Vec<SlotValue<Node>>),
 }
 
 impl Render for Node {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         match self {
             Node::Bare(items) => list(items).render(w),
+            Node::Array(items) => {
+                w.text("[")?;
+                ListView { trailing: Trailing::IfBroken, ..list(items) }.render(w)?;
+                w.text("]")
+            }
             Node::Lines(items) => {
                 w.text("f(")?;
                 ListView { token: "\n", ..list(items) }.render(w)?;
@@ -84,6 +93,12 @@ impl Render for Node {
                 w.text("// c")?;
                 w.trivia_seam(LayoutKinds::NEWLINE);
                 w.text(text)
+            }
+            Node::Trailed(text) => {
+                w.text(text)?;
+                w.text(" // c")?;
+                w.hold_line_end(sittir_core::render::LineHold::Terminated);
+                Ok(())
             }
             Node::OnNewLine(text) => {
                 w.trivia_seam(LayoutKinds::NEWLINE);
@@ -115,7 +130,7 @@ fn list(items: &[SlotValue<Node>]) -> ListView<'_, &[SlotValue<Node>]> {
         token: ",",
         after: SeparatorSpacing { stamped: None, site: Some(AFTER) },
         leading: false,
-        trailing: false,
+        trailing: Trailing::No,
         head: Some(HEAD),
         tail: Some(TAIL),
         units: None,
@@ -172,6 +187,55 @@ fn a_list_with_nothing_around_it_keeps_a_nested_list_at_its_level() {
 #[test]
 fn a_gap_after_a_token_that_ends_the_line_adds_no_blank_line() {
     assert_eq!(at(&Node::Lines(vec![word("alpha"), word("beta")]), 5), "f(\n    alpha\n    beta\n)");
+}
+
+#[test]
+fn trailing_if_broken_writes_nothing_on_a_flat_list() {
+    assert_eq!(at(&Node::Array(vec![word("a"), word("b")]), 80), "[a, b]");
+}
+
+#[test]
+fn trailing_if_broken_writes_the_separator_on_a_broken_list() {
+    assert_eq!(at(&Node::Array(vec![word("a"), word("b")]), 4), "[\n    a,\n    b,\n]");
+}
+
+#[test]
+fn a_one_item_list_broken_by_width_takes_its_trailing_separator() {
+    assert_eq!(at(&Node::Array(vec![word("a")]), 1), "[\n    a,\n]");
+}
+
+#[test]
+fn trailing_if_broken_writes_it_on_a_list_broken_as_written_under_a_width() {
+    assert_eq!(at(&Node::Array(vec![word("a"), SlotValue::Node(Node::OnNewLine("b"))]), 80), "[\n    a,\n    b,\n]");
+}
+
+#[test]
+fn trailing_if_broken_writes_it_on_a_list_broken_as_written_without_a_width() {
+    let mut out = String::new();
+    let options = options_over(SITES);
+    let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("    ").with_options(&options);
+    Node::Array(vec![word("a"), SlotValue::Node(Node::OnNewLine("b"))]).render(&mut w).unwrap();
+    Node::Array(vec![word("c"), word("d")]).render(&mut w).unwrap();
+    w.finish().unwrap();
+    assert_eq!(out, "[a,\nb,][c, d]");
+}
+
+#[test]
+fn a_line_break_inside_an_item_does_not_break_the_list_around_it() {
+    let inner = SlotValue::Node(Node::Array(vec![word("a"), SlotValue::Node(Node::OnNewLine("b"))]));
+    let mut out = String::new();
+    let options = options_over(SITES);
+    let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("    ").with_options(&options);
+    Node::Array(vec![inner, word("c")]).render(&mut w).unwrap();
+    w.finish().unwrap();
+    assert_eq!(out, "[[a,\nb,], c]");
+}
+
+#[test]
+fn a_trailing_separator_is_never_written_inside_a_line_comment() {
+    let out = at(&Node::Array(vec![word("a"), SlotValue::Node(Node::Trailed("b"))]), 4);
+    assert!(out.lines().all(|line| !line.split_once("//").is_some_and(|(_, comment)| comment.contains(','))), "{out:?}");
+    assert_eq!(out.matches(',').count(), 2, "{out:?}");
 }
 
 #[test]

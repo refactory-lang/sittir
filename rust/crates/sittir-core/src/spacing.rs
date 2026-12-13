@@ -211,6 +211,12 @@ struct Frame {
 ///
 /// a seam following `"fn "` has `last = ' '` (not word-class) → no insert.
 pub struct SpacingWriter<'a, O: Output + ?Sized> {
+    /// The open lists of a render that lays nothing out, innermost last, each
+    /// with whether one of its own gaps broke when it asks for that. Empty
+    /// unless a list does.
+    watched: Vec<Option<bool>>,
+    /// Whether the next gap is one of the innermost watched list's own.
+    own_gap: bool,
     inner: &'a mut O,
     last: Option<char>,
     word: &'a WordMatcher,
@@ -721,6 +727,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             deferred: Vec::new(),
             line_end_held: None,
             leaf_trailing: None,
+            watched: Vec::new(),
+            own_gap: false,
             leaf_lexed: false,
             indent_lazy: false,
             trailing_accepts: LayoutKinds::ALL,
@@ -1327,6 +1335,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// A line break the text before it already ended with counts toward a
     /// breaking seam: the seam writes one fewer.
     fn flush_seam(&mut self) -> std::fmt::Result {
+        let own_gap = std::mem::take(&mut self.own_gap);
         let dropped = self.held_seam_dropped();
         let line_end = self.line_end_held.take();
         self.flushed_template = None;
@@ -1363,6 +1372,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.flushed_template = Some(payload.set);
         }
         let text = self.payload_text(payload);
+        if own_gap && text.contains('\n') {
+            if let Some(Some(broken)) = self.watched.last_mut() {
+                *broken = true;
+            }
+        }
         let facts = GapFacts { explicit: self.seam_explicit };
         self.write_as(text, Some(facts))
     }
@@ -1728,6 +1742,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         let s = s.as_ref();
         self.write_chunk(s)?;
         if !s.is_empty() {
+            self.own_gap = false;
             self.end_leaf();
         }
         Ok(())
@@ -1861,19 +1876,49 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         }
     }
 
-    fn list_open(&mut self) {
-        self.inner.list_open();
+    fn list_open(&mut self, trailing_if_broken: bool) {
+        if O::LAYS_OUT {
+            self.inner.list_open();
+        } else if trailing_if_broken || !self.watched.is_empty() {
+            self.watched.push(trailing_if_broken.then_some(false));
+        }
     }
 
     fn list_gap(&mut self, place: crate::output::ListPlace, site: Option<crate::types::SiteId>) {
         if O::LAYS_OUT {
             let admits_break = site.is_some_and(|site| self.admits_break(site));
             self.inner.list_gap(place, admits_break);
+        } else {
+            self.own_gap = matches!(self.watched.last(), Some(Some(_)));
         }
     }
 
     fn list_close(&mut self) {
-        self.inner.list_close();
+        if O::LAYS_OUT {
+            self.inner.list_close();
+        } else {
+            self.watched.pop();
+        }
+    }
+
+    /// The separator belongs right after the last item, ahead of the gap held
+    /// there, so it is written without resolving that gap. A line comment's
+    /// held line end resolves first, or the token would fall inside it.
+    fn trailing_if_broken(&mut self, token: &str) -> crate::render::RenderResult {
+        if !O::LAYS_OUT && !matches!(self.watched.last(), Some(Some(true))) {
+            return Ok(());
+        }
+        self.write_deferred(None)?;
+        if self.line_end_held.is_some() {
+            self.flush_seam()?;
+        }
+        if O::LAYS_OUT {
+            self.inner.trailing_if_broken(token)?;
+        } else {
+            self.emit(token)?;
+            self.last = token.chars().next_back().or(self.last);
+        }
+        Ok(())
     }
 
     fn flank_at(&mut self, site: crate::types::SiteId) {
