@@ -86,7 +86,7 @@ The October note also named a `breaking` key to select the rule. With `group` as
 - no mark that met at the gap was set explicitly: by a stamp on the node, or by an options object that named the site;
 - the gap's site isn't typescript's line-sensitive position (after `return`, `break`, `continue` or `throw`, before a postfix `++` or `--`). None of those is a list gap. The legality gate below proves that for every case.
 
-A gap the language allows a break in stays eligible where tree-sitter-typescript misreads or rejects the break. The grammar's scanner and rule are patched instead: `let⏎x = 1` reads as a declaration (`misreads-valid-syntax`), and `({a⏎}: Foo) => T` parses (`rejects-valid-syntax`).
+A gap the language allows a break in stays eligible where tree-sitter-typescript misreads or rejects the break. The grammar's scanner and rule are patched instead: `let⏎x = 1` reads as a declaration (`misreads-valid-syntax`), and `({a⏎}: Foo) => T` parses (`rejects-valid-syntax`). The object pattern's sentinel sits before every object pattern's `}`, and grows typescript's parser by about a tenth (parser.c 11.51 → 12.62 MB, parser.wasm 1.94 → 2.12 MB) with no measurable parse-time cost. The user kept it over a closing-brace gap that takes no newline (2026-12-13: "Keep the fix"). A placement in function types alone would take a hidden copy of every rule on the way down to the pattern.
 
 `Options::resolve` records which sites the options object named, one bit per site.
 
