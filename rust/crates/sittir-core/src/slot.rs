@@ -350,8 +350,8 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn list_close(&mut self) {
         self.w.list_close();
     }
-    fn trailing_if_broken(&mut self, token: &str) -> crate::render::RenderResult {
-        self.w.trailing_if_broken(token)
+    fn trailing_if_broken(&mut self, token: &str, tail: Option<crate::types::SiteId>) -> crate::render::RenderResult {
+        self.w.trailing_if_broken(token, tail)
     }
     fn edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>) {
         self.w.edge(kind, side, stamped);

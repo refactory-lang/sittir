@@ -4,10 +4,12 @@
 use std::fmt;
 
 /// What is known of a resolved gap: whether its spelling was asked for by the
-/// caller or the node.
+/// caller or the node, and whether it is a comment's line break standing in the
+/// open list's own gap.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct GapFacts {
     pub explicit: bool,
+    pub between_items: bool,
 }
 
 /// Which gap of a list the next gap is.
@@ -31,7 +33,9 @@ pub trait Output {
     /// when `admits_break`.
     fn list_gap(&mut self, place: ListPlace, admits_break: bool);
     fn list_close(&mut self);
-    fn trailing_if_broken(&mut self, token: &str) -> fmt::Result;
+    /// The open list asks for its trailing separator, ahead of a tail gap that
+    /// takes a line break when `tail_admits_break`.
+    fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool) -> fmt::Result;
     fn finish(&mut self) -> fmt::Result;
 }
 
@@ -59,7 +63,7 @@ impl<W: fmt::Write + ?Sized> Output for W {
 
     fn list_close(&mut self) {}
 
-    fn trailing_if_broken(&mut self, _: &str) -> fmt::Result {
+    fn trailing_if_broken(&mut self, _: &str, _: bool) -> fmt::Result {
         Ok(())
     }
 

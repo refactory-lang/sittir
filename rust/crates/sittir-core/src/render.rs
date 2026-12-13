@@ -718,9 +718,10 @@ pub trait RenderSink {
     fn list_gap(&mut self, _: crate::output::ListPlace, _: Option<crate::types::SiteId>) {}
     /// The open list closes, after its tail gap.
     fn list_close(&mut self) {}
-    /// Writes `token` if the open list is broken, before its tail gap. A sink
-    /// that lays nothing out and watches no list writes nothing.
-    fn trailing_if_broken(&mut self, _token: &str) -> RenderResult {
+    /// Writes `token` if the open list is broken, before its tail gap, which
+    /// the site `_tail` spells. A sink that lays nothing out and watches no
+    /// list writes nothing.
+    fn trailing_if_broken(&mut self, _token: &str, _tail: Option<crate::types::SiteId>) -> RenderResult {
         Ok(())
     }
     /// A list's start or end flank site, looked up as `site_at` does. At one

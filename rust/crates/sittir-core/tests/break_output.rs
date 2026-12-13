@@ -35,6 +35,7 @@ const TABLE: WhitespaceTable = WhitespaceTable {
 const HEAD: SiteId = SiteId(0);
 const AFTER: SiteId = SiteId(1);
 const TAIL: SiteId = SiteId(2);
+const TAIL_BREAKS: SiteId = SiteId(3);
 
 fn allowed(_: SiteId) -> &'static [KindId] {
     &[TIGHT, SPACE, NEWLINE]
@@ -44,6 +45,7 @@ static SITES: &[SiteSpec] = &[
     SiteSpec { default_arm: TIGHT, strength: SeamStrength::Fallback },
     SiteSpec { default_arm: SPACE, strength: SeamStrength::Fallback },
     SiteSpec { default_arm: TIGHT, strength: SeamStrength::Fallback },
+    SiteSpec { default_arm: NEWLINE, strength: SeamStrength::Fallback },
 ];
 
 static DEPTH_SITES: &[SiteSpec] = &[
@@ -72,6 +74,8 @@ enum Node {
     Lines(Vec<SlotValue<Node>>),
     /// A bracketed list whose trailing separator is written only when broken.
     Array(Vec<SlotValue<Node>>),
+    /// A bracketed list whose tail gap holds a line break.
+    Closed(Vec<SlotValue<Node>>),
 }
 
 impl Render for Node {
@@ -81,6 +85,11 @@ impl Render for Node {
             Node::Array(items) => {
                 w.text("[")?;
                 ListView { trailing: Trailing::IfBroken, ..list(items) }.render(w)?;
+                w.text("]")
+            }
+            Node::Closed(items) => {
+                w.text("[")?;
+                ListView { tail: Some(TAIL_BREAKS), trailing: Trailing::IfBroken, ..list(items) }.render(w)?;
                 w.text("]")
             }
             Node::Lines(items) => {
@@ -311,4 +320,47 @@ fn what_follows_a_list_on_its_line_counts_against_it() {
     let node = Node::Block(Box::new(call("f", vec![word("aaaa")])));
     assert_eq!(at(&node, 11), "{\n    f(aaaa)\n}");
     assert_eq!(at(&node, 10), "{\n    f(\n        aaaa\n    )\n}");
+}
+
+fn flat(node: &Node) -> String {
+    let mut out = String::new();
+    let options = options_over(SITES);
+    let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("    ").with_options(&options);
+    node.render(&mut w).unwrap();
+    w.finish().unwrap();
+    out
+}
+
+#[test]
+fn a_nested_lists_tail_break_does_not_break_the_list_around_it() {
+    let node = Node::Array(vec![SlotValue::Node(Node::Closed(vec![word("a"), word("b")])), word("x")]);
+    assert_eq!(flat(&node), "[[a, b\n], x]");
+    assert!(!at(&node, 80).ends_with(",]"), "{:?}", at(&node, 80));
+}
+
+#[test]
+fn a_list_none_of_whose_gaps_may_break_takes_no_trailing_separator() {
+    let mut options = options_over(SITES);
+    options.set_arm(HEAD, TIGHT);
+    options.set_arm(AFTER, SPACE);
+    options.set_arm(TAIL, TIGHT);
+    assert_eq!(laid_out(&Node::Array(vec![word("alpha"), word("beta")]), &options, "    ", 1), "[alpha, beta]");
+}
+
+#[test]
+fn a_comment_inside_an_item_leaves_the_list_around_it_flat() {
+    let node = call("f", vec![SlotValue::Node(Node::Block(Box::new(Node::Commented("a"))))]);
+    assert_eq!(at(&node, 80), "f({\n    // c\n    a\n})");
+}
+
+#[test]
+fn a_break_written_after_a_lists_first_line_breaks_the_gaps_after_it() {
+    let node = call("f", vec![word("x\ny"), word("c"), SlotValue::Node(Node::OnNewLine("d")), word("e")]);
+    assert_eq!(at(&node, 80), "f(x\ny, c,\n    d,\n    e\n)");
+}
+
+#[test]
+fn a_comment_between_items_breaks_the_list_as_written_without_a_width() {
+    let node = Node::Array(vec![word("a"), SlotValue::Node(Node::Commented("b"))]);
+    assert_eq!(flat(&node), "[a, // c\nb,]");
 }

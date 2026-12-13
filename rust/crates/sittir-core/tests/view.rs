@@ -362,7 +362,7 @@ impl Output for Calls {
     fn list_close(&mut self) {
         self.0.push("close".to_string());
     }
-    fn trailing_if_broken(&mut self, _: &str) -> std::fmt::Result {
+    fn trailing_if_broken(&mut self, _: &str, _: bool) -> std::fmt::Result {
         Ok(())
     }
     fn finish(&mut self) -> std::fmt::Result {

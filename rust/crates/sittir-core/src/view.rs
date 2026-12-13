@@ -434,7 +434,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
                 self.before.write(w);
                 w.text(self.token)?;
             }
-            Trailing::IfBroken => w.trailing_if_broken(self.token)?,
+            Trailing::IfBroken => w.trailing_if_broken(self.token, self.tail)?,
             Trailing::No => {}
         }
         if separated {

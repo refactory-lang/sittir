@@ -38,8 +38,8 @@ struct Gap {
     text: String,
     explicit: bool,
     places: Vec<Place>,
-    /// The innermost list open where the gap is.
-    inside: Option<usize>,
+    /// The list in whose own gap this comment's line break stands.
+    between_items_of: Option<usize>,
 }
 
 #[derive(Debug)]
@@ -49,8 +49,9 @@ enum Event {
     Indent(usize),
     Open(usize),
     Close(usize),
-    /// A list's trailing separator, written if the list is broken.
-    Trailing(usize, String),
+    /// A list's trailing separator, written if one of the list's own gaps
+    /// breaks: one already written, or the tail gap that follows.
+    Trailing { list: usize, token: String, tail_admits_break: bool },
 }
 
 /// An [`Output`] that breaks lists to keep lines within `width` columns, a
@@ -156,7 +157,7 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
                     column += columns(&gap.text);
                 }
                 Event::Close(other) => closed |= *other == list,
-                Event::Indent(_) | Event::Open(_) | Event::Trailing(..) => {}
+                Event::Indent(_) | Event::Open(_) | Event::Trailing { .. } => {}
             }
         }
         column
@@ -233,9 +234,9 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
                 self.written_open.pop();
                 Ok(())
             }
-            Event::Trailing(list, token) => {
+            Event::Trailing { list, token, tail_admits_break } => {
                 let list = &self.lists[*list];
-                if list.broken || list.written_break {
+                if list.written_break || list.breaks_a_gap || (list.broken && *tail_admits_break) {
                     self.blank_line = false;
                     self.write_str(token)?;
                 }
@@ -269,13 +270,8 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
         }
         if gap.text.contains('\n') {
             self.depth = 0;
-            for place in &gap.places {
-                self.lists[place.list].breaks_a_gap = true;
-            }
-            if gap.places.is_empty() {
-                if let Some(list) = gap.inside.filter(|_| gap.explicit) {
-                    self.lists[list].breaks_a_gap = true;
-                }
+            for list in gap.places.iter().map(|place| place.list).chain(gap.between_items_of) {
+                self.lists[list].breaks_a_gap = true;
             }
             self.after_break.clone_from(&gap.places);
         }
@@ -290,7 +286,7 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
         if self.places.is_empty() {
             return Ok(());
         }
-        self.gap("", GapFacts { explicit: false })
+        self.gap("", GapFacts { explicit: false, between_items: false })
     }
 }
 
@@ -304,16 +300,15 @@ impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
 
     fn gap(&mut self, text: &str, facts: GapFacts) -> fmt::Result {
         let places = std::mem::take(&mut self.places);
-        let inside = self.open.last().copied();
+        let between_items_of = self.open.last().copied().filter(|_| facts.between_items);
         if text.contains('\n') {
-            for place in &places {
-                self.lists[place.list].written_break = true;
-            }
-            if let Some(list) = inside.filter(|_| facts.explicit) {
-                self.lists[list].written_break = true;
+            for list in places.iter().map(|place| place.list).chain(between_items_of) {
+                let list = &mut self.lists[list];
+                list.written_break = true;
+                list.broken = true;
             }
         }
-        self.push(Event::Gap(Gap { text: text.to_owned(), explicit: facts.explicit, places, inside }))
+        self.push(Event::Gap(Gap { text: text.to_owned(), explicit: facts.explicit, places, between_items_of }))
     }
 
     fn indent(&mut self, _: &str, depth: usize) -> fmt::Result {
@@ -343,9 +338,9 @@ impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
         }
     }
 
-    fn trailing_if_broken(&mut self, token: &str) -> fmt::Result {
+    fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool) -> fmt::Result {
         match self.open.last() {
-            Some(&list) => self.push(Event::Trailing(list, token.to_owned())),
+            Some(&list) => self.push(Event::Trailing { list, token: token.to_owned(), tail_admits_break }),
             None => Ok(()),
         }
     }
