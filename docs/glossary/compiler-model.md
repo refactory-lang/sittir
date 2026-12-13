@@ -3004,7 +3004,10 @@ every such address in one halt.
 `origin` is the `SeamOrigin` `withDeclaredArms` recorded when a declaration
 reached the site; an undeclared site has none and plans as the fallback.
 `edgeLiterals` rides through from the `RuleSpacingSite` so the cascade paths can
-be built here as well as in `render-rules.ts`.
+be built here as well as in `render-rules.ts`. `outward` rides through the same
+way: the options table lowers an outward site's literal default to cascade
+strength, and leaves a keyword's word default or an explicit preference
+declared, since those state what the grammar's author wants at that gap.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::collectSitePreferences`
 
@@ -3124,7 +3127,8 @@ separator or flank the kind whose rule carries the multiplicity, the slot
 the rule id maps to, the address (`spacing`) and its label, and the resolved
 default; for a token seam the kind whose seq holds the choice, the token's
 kind name as the slot, and the field name (`<token>_<side>`) as the key. Each
-site carries the address its part was minted with; nothing parses one back. A seam whose token is the kind's own
+site carries the address its part was minted with; nothing parses one back.
+A site is `outward` only when every occurrence of it is. A seam whose token is the kind's own
 display is the kind's edge, and its site is stamped `kindEdge` here, where
 that is known. Rule order is what the depth walk
 (`validateIndentDepth`, `DEPTH_SITES`) relies on: a flank's start precedes
@@ -3327,7 +3331,30 @@ left one (`tightAfter`) gets the same stamp when the left member is
 required; when the left member is optional, the right token's before seam
 goes in the absent branch (`inAbsentBranch`), rendering only when the left
 member is absent; a left member of any other multiplicity fails generation
-(`tight-boundary-shape`).
+(`tight-boundary-shape`). A right token's before seam is stamped `outward`
+when the token can be its kind's first: the seq is at the rule's left edge
+(`leftEdgeSeqIdsOf`) and every member before the token can be absent
+(`opensRule`). Such a token faces whatever precedes the node, as a kind edge
+does, so its literal default is written at cascade strength.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::canBeAbsent`
+
+Whether a member may write nothing by its own multiplicity: `optional` or
+`array`.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::opensRule`
+
+Whether what follows these members can be the first thing their seq writes:
+each is a whitespace choice or can be absent.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::leftEdgeSeqIdsOf`
+
+The ids of the seqs whose first written thing can be the rule's first: the
+rule itself, a choice's arms, and any seq reached over members that can all be
+absent. A seq that is itself optional is left out. Its members are written
+only together, and its `optional` is pushed down onto them, so a member's own
+multiplicity can't say whether it is absent alone: the `:` of
+`optional(seq(label, ':'))` never opens its node.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::edgeMember`
 
