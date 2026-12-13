@@ -416,8 +416,6 @@ function listOptionsAreDefault(
 	if (typeof options.delimiter !== 'number') return false;
 	const arm = ctx.delimiterArmOfId(options.delimiter);
 	const byDefault = ctx.facts.listDefaults[listKind];
-	// A list with no trailing separator renders the same flat under a default
-	// that writes one only when broken, and broken it should take one.
 	return arm === byDefault || (arm === 'Delimiter.None' && byDefault === 'Delimiter.TrailingIfBroken');
 }
 
