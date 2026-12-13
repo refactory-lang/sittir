@@ -110,14 +110,14 @@ import {
 	_slotRe_buildImaginaryLiteralArm9Arm1_content,
 	_slotRe_buildImaginaryLiteralArm9Arm2_content,
 	_slotRe_buildImaginaryLiteralArm9Arm3_content,
-	_slotRe_buildRuneLiteralArm1_content,
-	_slotRe_buildRuneLiteralArm2Arm1_content,
-	_slotRe_buildRuneLiteralArm2Arm2_content,
-	_slotRe_buildRuneLiteralArm2Arm3_content,
-	_slotRe_buildRuneLiteralArm2Arm4_content,
-	_slotRe_buildRuneLiteralArm2Arm5_content,
 	_slotRe_buildCommentArm1_content,
 	_slotRe_buildCommentArm2_content,
+	_slotRe_buildRuneLiteralPlain_content,
+	_slotRe_buildRuneLiteralEscapedHexByte_content,
+	_slotRe_buildRuneLiteralEscapedOctalByte_content,
+	_slotRe_buildRuneLiteralEscapedLittleU_content,
+	_slotRe_buildRuneLiteralEscapedBigU_content,
+	_slotRe_buildRuneLiteralEscapedChar_content,
 	_delimited_buildCommentArm2
 } from './objects.js';
 
@@ -10757,376 +10757,6 @@ function withImaginaryLiteralArm9Arm3(node: object, setter: string, args: readon
 	throw new Error(`imaginary_literal_arm9_arm3 has no $with.${setter}`);
 }
 
-export function buildRuneLiteralArm1(content: string, affix?: true): T.RuneLiteralArm1.Bound;
-export function buildRuneLiteralArm1(text: `'${string}'`, affix: false): T.RuneLiteralArm1.Bound;
-export function buildRuneLiteralArm1(input: string, affix: boolean = true): T.RuneLiteralArm1.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm1_content.test(_content))
-		throw new Error(`rune_literal_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm1', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm1 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.RuneLiteralArm1 as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm1.Bound;
-	});
-}
-
-function buildRuneLiteralArm1$patch(source: object, input: string, affix: boolean = true): T.RuneLiteralArm1.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm1_content.test(_content))
-		throw new Error(`rune_literal_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm1', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm1 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.RuneLiteralArm1 as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm1.Bound;
-	});
-}
-function withRuneLiteralArm1(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRuneLiteralArm1$patch(node, value))
-			);
-	}
-	throw new Error(`rune_literal_arm1 has no $with.${setter}`);
-}
-
-export function buildRuneLiteralArm2Arm1(content: string, affix?: true): T.RuneLiteralArm2Arm1.Bound;
-export function buildRuneLiteralArm2Arm1(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm1.Bound;
-export function buildRuneLiteralArm2Arm1(input: string, affix: boolean = true): T.RuneLiteralArm2Arm1.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm1_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm1', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm1 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.RuneLiteralArm2Arm1 as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm1.Bound;
-	});
-}
-
-function buildRuneLiteralArm2Arm1$patch(
-	source: object,
-	input: string,
-	affix: boolean = true
-): T.RuneLiteralArm2Arm1.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm1_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm1', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm1 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.RuneLiteralArm2Arm1 as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm1.Bound;
-	});
-}
-function withRuneLiteralArm2Arm1(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRuneLiteralArm2Arm1$patch(node, value))
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm1 has no $with.${setter}`);
-}
-
-export function buildRuneLiteralArm2Arm2(content: string, affix?: true): T.RuneLiteralArm2Arm2.Bound;
-export function buildRuneLiteralArm2Arm2(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm2.Bound;
-export function buildRuneLiteralArm2Arm2(input: string, affix: boolean = true): T.RuneLiteralArm2Arm2.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm2');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm2_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm2', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm2 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.RuneLiteralArm2Arm2 as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm2.Bound;
-	});
-}
-
-function buildRuneLiteralArm2Arm2$patch(
-	source: object,
-	input: string,
-	affix: boolean = true
-): T.RuneLiteralArm2Arm2.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm2');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm2_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm2', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm2 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.RuneLiteralArm2Arm2 as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm2.Bound;
-	});
-}
-function withRuneLiteralArm2Arm2(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRuneLiteralArm2Arm2$patch(node, value))
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm2 has no $with.${setter}`);
-}
-
-export function buildRuneLiteralArm2Arm3(content: string, affix?: true): T.RuneLiteralArm2Arm3.Bound;
-export function buildRuneLiteralArm2Arm3(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm3.Bound;
-export function buildRuneLiteralArm2Arm3(input: string, affix: boolean = true): T.RuneLiteralArm2Arm3.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm3.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm3');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm3_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm3', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm3 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.RuneLiteralArm2Arm3 as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm3.Bound;
-	});
-}
-
-function buildRuneLiteralArm2Arm3$patch(
-	source: object,
-	input: string,
-	affix: boolean = true
-): T.RuneLiteralArm2Arm3.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm3.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm3');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm3_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm3', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm3 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.RuneLiteralArm2Arm3 as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm3.Bound;
-	});
-}
-function withRuneLiteralArm2Arm3(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRuneLiteralArm2Arm3$patch(node, value))
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm3 has no $with.${setter}`);
-}
-
-export function buildRuneLiteralArm2Arm4(content: string, affix?: true): T.RuneLiteralArm2Arm4.Bound;
-export function buildRuneLiteralArm2Arm4(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm4.Bound;
-export function buildRuneLiteralArm2Arm4(input: string, affix: boolean = true): T.RuneLiteralArm2Arm4.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm4.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm4');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm4.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm4_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm4.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm4', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm4 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.RuneLiteralArm2Arm4 as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm4.Bound;
-	});
-}
-
-function buildRuneLiteralArm2Arm4$patch(
-	source: object,
-	input: string,
-	affix: boolean = true
-): T.RuneLiteralArm2Arm4.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm4.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm4');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm4.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm4_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm4.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm4', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm4 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.RuneLiteralArm2Arm4 as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm4.Bound;
-	});
-}
-function withRuneLiteralArm2Arm4(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRuneLiteralArm2Arm4$patch(node, value))
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm4 has no $with.${setter}`);
-}
-
-export function buildRuneLiteralArm2Arm5<V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>>(
-	value: V & RefuseUndeclared<V>
-): T.RuneLiteralArm2Arm5.Bound;
-export function buildRuneLiteralArm2Arm5(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
-): T.RuneLiteralArm2Arm5.Bound {
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm5.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm5_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm5.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm5', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm5 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.RuneLiteralArm2Arm5 as const);
-		storeCell(arena, record, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm5.Bound;
-	});
-}
-
-function buildRuneLiteralArm2Arm5$patch(
-	source: object,
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
-): T.RuneLiteralArm2Arm5.Bound {
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm5.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm5_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm5.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm5', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RuneLiteralArm2Arm5 as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.RuneLiteralArm2Arm5 as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.RuneLiteralArm2Arm5.Bound;
-	});
-}
-function withRuneLiteralArm2Arm5(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>) =>
-				rebuilt(node, handle, () => buildRuneLiteralArm2Arm5$patch(node, value))
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm5 has no $with.${setter}`);
-}
-
 export function buildCommentArm1(content: string, affix?: true): T.CommentArm1.Bound;
 export function buildCommentArm1(text: `//${string}`, affix: false): T.CommentArm1.Bound;
 export function buildCommentArm1(input: string, affix: boolean = true): T.CommentArm1.Bound {
@@ -15099,6 +14729,388 @@ function withChannelTypeReceiveOnly(node: object, setter: string, args: readonly
 	throw new Error(`channel_type_receive_only has no $with.${setter}`);
 }
 
+export function buildRuneLiteralPlain(content: string, affix?: true): T.RuneLiteralPlain.Bound;
+export function buildRuneLiteralPlain(text: `'${string}'`, affix: false): T.RuneLiteralPlain.Bound;
+export function buildRuneLiteralPlain(input: string, affix: boolean = true): T.RuneLiteralPlain.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_plain.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_plain');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_plain.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralPlain_content.test(_content))
+		throw new Error(`rune_literal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_plain', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralPlain as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.RuneLiteralPlain as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralPlain.Bound;
+	});
+}
+
+function buildRuneLiteralPlain$patch(source: object, input: string, affix: boolean = true): T.RuneLiteralPlain.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_plain.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_plain');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_plain.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralPlain_content.test(_content))
+		throw new Error(`rune_literal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_plain', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralPlain as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.RuneLiteralPlain as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralPlain.Bound;
+	});
+}
+function withRuneLiteralPlain(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralPlain$patch(node, value))
+			);
+	}
+	throw new Error(`rune_literal_plain has no $with.${setter}`);
+}
+
+export function buildRuneLiteralEscapedHexByte(content: string, affix?: true): T.RuneLiteralEscapedHexByte.Bound;
+export function buildRuneLiteralEscapedHexByte(text: `'${string}'`, affix: false): T.RuneLiteralEscapedHexByte.Bound;
+export function buildRuneLiteralEscapedHexByte(
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedHexByte.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_hex_byte');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedHexByte_content.test(_content))
+		throw new Error(`rune_literal_escaped_hex_byte.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_hex_byte', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedHexByte as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.RuneLiteralEscapedHexByte as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedHexByte.Bound;
+	});
+}
+
+function buildRuneLiteralEscapedHexByte$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedHexByte.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_hex_byte');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedHexByte_content.test(_content))
+		throw new Error(`rune_literal_escaped_hex_byte.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_hex_byte', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedHexByte as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.RuneLiteralEscapedHexByte as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedHexByte.Bound;
+	});
+}
+function withRuneLiteralEscapedHexByte(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedHexByte$patch(node, value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_hex_byte has no $with.${setter}`);
+}
+
+export function buildRuneLiteralEscapedOctalByte(content: string, affix?: true): T.RuneLiteralEscapedOctalByte.Bound;
+export function buildRuneLiteralEscapedOctalByte(
+	text: `'${string}'`,
+	affix: false
+): T.RuneLiteralEscapedOctalByte.Bound;
+export function buildRuneLiteralEscapedOctalByte(
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedOctalByte.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_octal_byte');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedOctalByte_content.test(_content))
+		throw new Error(`rune_literal_escaped_octal_byte.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_octal_byte', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedOctalByte as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.RuneLiteralEscapedOctalByte as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedOctalByte.Bound;
+	});
+}
+
+function buildRuneLiteralEscapedOctalByte$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedOctalByte.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_octal_byte');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedOctalByte_content.test(_content))
+		throw new Error(`rune_literal_escaped_octal_byte.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_octal_byte', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedOctalByte as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.RuneLiteralEscapedOctalByte as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedOctalByte.Bound;
+	});
+}
+function withRuneLiteralEscapedOctalByte(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedOctalByte$patch(node, value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_octal_byte has no $with.${setter}`);
+}
+
+export function buildRuneLiteralEscapedLittleU(content: string, affix?: true): T.RuneLiteralEscapedLittleU.Bound;
+export function buildRuneLiteralEscapedLittleU(text: `'${string}'`, affix: false): T.RuneLiteralEscapedLittleU.Bound;
+export function buildRuneLiteralEscapedLittleU(
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedLittleU.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_little_u');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedLittleU_content.test(_content))
+		throw new Error(`rune_literal_escaped_little_u.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_little_u', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedLittleU as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.RuneLiteralEscapedLittleU as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedLittleU.Bound;
+	});
+}
+
+function buildRuneLiteralEscapedLittleU$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedLittleU.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_little_u');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedLittleU_content.test(_content))
+		throw new Error(`rune_literal_escaped_little_u.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_little_u', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedLittleU as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.RuneLiteralEscapedLittleU as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedLittleU.Bound;
+	});
+}
+function withRuneLiteralEscapedLittleU(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedLittleU$patch(node, value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_little_u has no $with.${setter}`);
+}
+
+export function buildRuneLiteralEscapedBigU(content: string, affix?: true): T.RuneLiteralEscapedBigU.Bound;
+export function buildRuneLiteralEscapedBigU(text: `'${string}'`, affix: false): T.RuneLiteralEscapedBigU.Bound;
+export function buildRuneLiteralEscapedBigU(input: string, affix: boolean = true): T.RuneLiteralEscapedBigU.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_big_u');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedBigU_content.test(_content))
+		throw new Error(`rune_literal_escaped_big_u.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_big_u', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedBigU as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.RuneLiteralEscapedBigU as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedBigU.Bound;
+	});
+}
+
+function buildRuneLiteralEscapedBigU$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedBigU.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_big_u');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedBigU_content.test(_content))
+		throw new Error(`rune_literal_escaped_big_u.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_big_u', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedBigU as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.RuneLiteralEscapedBigU as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedBigU.Bound;
+	});
+}
+function withRuneLiteralEscapedBigU(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedBigU$patch(node, value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_big_u has no $with.${setter}`);
+}
+
+export function buildRuneLiteralEscapedChar<
+	V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+>(value: V & RefuseUndeclared<V>): T.RuneLiteralEscapedChar.Bound;
+export function buildRuneLiteralEscapedChar(
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+): T.RuneLiteralEscapedChar.Bound {
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_char.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedChar_content.test(_content))
+		throw new Error(`rune_literal_escaped_char.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_char', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedChar as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.RuneLiteralEscapedChar as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedChar.Bound;
+	});
+}
+
+function buildRuneLiteralEscapedChar$patch(
+	source: object,
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+): T.RuneLiteralEscapedChar.Bound {
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_char.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedChar_content.test(_content))
+		throw new Error(`rune_literal_escaped_char.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_char', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.RuneLiteralEscapedChar as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.RuneLiteralEscapedChar as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.RuneLiteralEscapedChar.Bound;
+	});
+}
+function withRuneLiteralEscapedChar(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedChar$patch(node, value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_char has no $with.${setter}`);
+}
+
 export const buildTight: TSKindId.Tight = TSKindId.Tight;
 
 export const buildSpace: TSKindId.Space = TSKindId.Space;
@@ -15284,12 +15296,6 @@ export type FluentKindMap = {
 	imaginary_literal_arm9_arm1: T.ImaginaryLiteralArm9Arm1.Bound;
 	imaginary_literal_arm9_arm2: T.ImaginaryLiteralArm9Arm2.Bound;
 	imaginary_literal_arm9_arm3: T.ImaginaryLiteralArm9Arm3.Bound;
-	rune_literal_arm1: T.RuneLiteralArm1.Bound;
-	rune_literal_arm2_arm1: T.RuneLiteralArm2Arm1.Bound;
-	rune_literal_arm2_arm2: T.RuneLiteralArm2Arm2.Bound;
-	rune_literal_arm2_arm3: T.RuneLiteralArm2Arm3.Bound;
-	rune_literal_arm2_arm4: T.RuneLiteralArm2Arm4.Bound;
-	rune_literal_arm2_arm5: T.RuneLiteralArm2Arm5.Bound;
 	comment_arm1: T.CommentArm1.Bound;
 	comment_arm2: T.CommentArm2.Bound;
 	source_file_arm1: T.SourceFileArm1.Bound;
@@ -15324,6 +15330,12 @@ export type FluentKindMap = {
 	channel_type_bidirectional: T.ChannelTypeBidirectional.Bound;
 	channel_type_send_only: T.ChannelTypeSendOnly.Bound;
 	channel_type_receive_only: T.ChannelTypeReceiveOnly.Bound;
+	rune_literal_plain: T.RuneLiteralPlain.Bound;
+	rune_literal_escaped_hex_byte: T.RuneLiteralEscapedHexByte.Bound;
+	rune_literal_escaped_octal_byte: T.RuneLiteralEscapedOctalByte.Bound;
+	rune_literal_escaped_little_u: T.RuneLiteralEscapedLittleU.Bound;
+	rune_literal_escaped_big_u: T.RuneLiteralEscapedBigU.Bound;
+	rune_literal_escaped_char: T.RuneLiteralEscapedChar.Bound;
 	_tight: T.Tight;
 	_space: T.Space;
 	_tab: T.Tab;
@@ -15461,12 +15473,6 @@ export const _factoryMap = {
 	imaginary_literal_arm9_arm1: buildImaginaryLiteralArm9Arm1,
 	imaginary_literal_arm9_arm2: buildImaginaryLiteralArm9Arm2,
 	imaginary_literal_arm9_arm3: buildImaginaryLiteralArm9Arm3,
-	rune_literal_arm1: buildRuneLiteralArm1,
-	rune_literal_arm2_arm1: buildRuneLiteralArm2Arm1,
-	rune_literal_arm2_arm2: buildRuneLiteralArm2Arm2,
-	rune_literal_arm2_arm3: buildRuneLiteralArm2Arm3,
-	rune_literal_arm2_arm4: buildRuneLiteralArm2Arm4,
-	rune_literal_arm2_arm5: buildRuneLiteralArm2Arm5,
 	comment_arm1: buildCommentArm1,
 	comment_arm2: buildCommentArm2,
 	source_file_arm1: buildSourceFileArm1,
@@ -15501,6 +15507,12 @@ export const _factoryMap = {
 	channel_type_bidirectional: buildChannelTypeBidirectional,
 	channel_type_send_only: buildChannelTypeSendOnly,
 	channel_type_receive_only: buildChannelTypeReceiveOnly,
+	rune_literal_plain: buildRuneLiteralPlain,
+	rune_literal_escaped_hex_byte: buildRuneLiteralEscapedHexByte,
+	rune_literal_escaped_octal_byte: buildRuneLiteralEscapedOctalByte,
+	rune_literal_escaped_little_u: buildRuneLiteralEscapedLittleU,
+	rune_literal_escaped_big_u: buildRuneLiteralEscapedBigU,
+	rune_literal_escaped_char: buildRuneLiteralEscapedChar,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,
@@ -15536,14 +15548,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		100: withImaginaryLiteralArm9Arm1,
 		101: withImaginaryLiteralArm9Arm2,
 		102: withImaginaryLiteralArm9Arm3,
-		103: withRuneLiteralArm1,
-		104: withRuneLiteralArm2Arm1,
-		105: withRuneLiteralArm2Arm2,
-		106: withRuneLiteralArm2Arm3,
-		107: withRuneLiteralArm2Arm4,
-		108: withRuneLiteralArm2Arm5,
-		109: withCommentArm1,
-		110: withCommentArm2,
+		103: withCommentArm1,
+		104: withCommentArm2,
+		118: withRuneLiteralPlain,
+		119: withRuneLiteralEscapedHexByte,
+		120: withRuneLiteralEscapedOctalByte,
+		121: withRuneLiteralEscapedLittleU,
+		122: withRuneLiteralEscapedBigU,
+		123: withRuneLiteralEscapedChar,
 		132: withSourceFile,
 		133: withPackageClause,
 		134: withImportDeclaration,
@@ -15630,37 +15642,37 @@ export const builtViews: BuiltViews = Object.freeze({
 		225: withQualifiedType,
 		226: withRawStringLiteral,
 		227: withInterpretedStringLiteral,
-		236: withSourceFileArm1,
-		237: withSourceFileArm2,
-		238: withImportSpecs,
-		239: withTypeParameterDeclarations,
-		240: withParameterListElements,
-		241: withTypeDeclarationElements,
-		242: withTypeElems,
-		243: withFieldDeclarations,
-		244: withInterfaceElems,
-		245: withStatements,
-		246: withCallExpressionArm1,
-		247: withCallExpressionArm2,
-		248: withArgumentListElements,
-		249: withTypes,
-		250: withLiteralValueElements,
-		252: withImportSpecListGroup,
-		253: withConstDeclarationArm,
-		254: withConstSpecGroup,
-		255: withVarSpecArm,
-		256: withTypeDeclarationGroup,
-		257: withTypeDeclarationArm,
-		258: withFieldDeclarationListGroup,
-		259: withFieldDeclarationArm,
-		260: withInterfaceTypeGroup,
-		261: withStatementListGroup,
-		262: withStatementListArm,
-		263: withReceiveStatementGroup,
-		264: withSpecialArgumentListGroup,
-		265: withChannelTypeBidirectional,
-		266: withChannelTypeSendOnly,
-		267: withChannelTypeReceiveOnly,
+		235: withSourceFileArm1,
+		236: withSourceFileArm2,
+		237: withImportSpecs,
+		238: withTypeParameterDeclarations,
+		239: withParameterListElements,
+		240: withTypeDeclarationElements,
+		241: withTypeElems,
+		242: withFieldDeclarations,
+		243: withInterfaceElems,
+		244: withStatements,
+		245: withCallExpressionArm1,
+		246: withCallExpressionArm2,
+		247: withArgumentListElements,
+		248: withTypes,
+		249: withLiteralValueElements,
+		251: withImportSpecListGroup,
+		252: withConstDeclarationArm,
+		253: withConstSpecGroup,
+		254: withVarSpecArm,
+		255: withTypeDeclarationGroup,
+		256: withTypeDeclarationArm,
+		257: withFieldDeclarationListGroup,
+		258: withFieldDeclarationArm,
+		259: withInterfaceTypeGroup,
+		260: withStatementListGroup,
+		261: withStatementListArm,
+		262: withReceiveStatementGroup,
+		263: withSpecialArgumentListGroup,
+		264: withChannelTypeBidirectional,
+		265: withChannelTypeSendOnly,
+		266: withChannelTypeReceiveOnly,
 		293: withTypeConstraint
 	}),
 	words: Object.freeze({
@@ -15687,12 +15699,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		102: 4,
 		103: 4,
 		104: 4,
-		105: 4,
-		106: 4,
-		107: 4,
-		108: 4,
-		109: 4,
-		110: 4,
+		118: 4,
+		119: 4,
+		120: 4,
+		121: 4,
+		122: 4,
+		123: 4,
 		132: 4,
 		133: 3,
 		134: 3,
@@ -15779,8 +15791,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		225: 4,
 		226: 3,
 		227: 3,
+		235: 4,
 		236: 4,
-		237: 4,
+		237: 3,
 		238: 3,
 		239: 3,
 		240: 3,
@@ -15788,28 +15801,27 @@ export const builtViews: BuiltViews = Object.freeze({
 		242: 3,
 		243: 3,
 		244: 3,
-		245: 3,
-		246: 4,
-		247: 5,
+		245: 4,
+		246: 5,
+		247: 3,
 		248: 3,
 		249: 3,
-		250: 3,
-		252: 4,
-		253: 3,
+		251: 4,
+		252: 3,
+		253: 4,
 		254: 4,
 		255: 4,
-		256: 4,
-		257: 3,
-		258: 4,
-		259: 3,
+		256: 3,
+		257: 4,
+		258: 3,
+		259: 4,
 		260: 4,
 		261: 4,
 		262: 4,
-		263: 4,
-		264: 5,
+		263: 5,
+		264: 3,
 		265: 3,
 		266: 3,
-		267: 3,
 		293: 3
 	}),
 	cells: Object.freeze({
@@ -15836,12 +15848,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		102: 2,
 		103: 2,
 		104: 2,
-		105: 2,
-		106: 2,
-		107: 2,
-		108: 2,
-		109: 2,
-		110: 2,
+		118: 2,
+		119: 2,
+		120: 2,
+		121: 2,
+		122: 2,
+		123: 2,
 		132: 2,
 		133: 2,
 		134: 2,
@@ -15928,6 +15940,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		225: 2,
 		226: 2,
 		227: 2,
+		235: 2,
 		236: 2,
 		237: 2,
 		238: 2,
@@ -15942,7 +15955,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		247: 2,
 		248: 2,
 		249: 2,
-		250: 2,
+		251: 2,
 		252: 2,
 		253: 2,
 		254: 2,
@@ -15958,7 +15971,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		264: 2,
 		265: 2,
 		266: 2,
-		267: 2,
 		293: 2
 	}),
 	places: Object.freeze({
@@ -15997,12 +16009,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		102: [[2, 2, 2, 4, 0, '_content']],
 		103: [[2, 2, 2, 4, 0, '_content']],
 		104: [[2, 2, 2, 4, 0, '_content']],
-		105: [[2, 2, 2, 4, 0, '_content']],
-		106: [[2, 2, 2, 4, 0, '_content']],
-		107: [[2, 2, 2, 4, 0, '_content']],
-		108: [[2, 2, 2, 4, 0, '_content']],
-		109: [[2, 2, 2, 4, 0, '_content']],
-		110: [[2, 2, 2, 4, 0, '_content']],
+		118: [[2, 2, 2, 4, 0, '_content']],
+		119: [[2, 2, 2, 4, 0, '_content']],
+		120: [[2, 2, 2, 4, 0, '_content']],
+		121: [[2, 2, 2, 4, 0, '_content']],
+		122: [[2, 2, 2, 4, 0, '_content']],
+		123: [[2, 2, 2, 4, 0, '_content']],
 		132: [
 			[2, 2, 1, 1, 1, '_elements'],
 			[3, 3, 1, 1, 0, '_top_level_declaration']
@@ -16244,17 +16256,21 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		226: [[2, 2, 1, 1, 0, '_raw_string_literal_content']],
 		227: [[2, 2, 1, 1, 1, '_elements']],
-		236: [
+		235: [
 			[2, 2, 1, 3, 0, '_statement'],
 			[3, 3, 1, 3, 0, '_terminator']
 		],
-		237: [
+		236: [
 			[2, 2, 1, 1, 0, '_top_level_declaration'],
 			[3, 3, 1, 3, 0, '_terminator']
 		],
-		238: [
+		237: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', false, true]
+		],
+		238: [
+			[2, 2, 1, 1, 1, '_item'],
+			['side', true, false]
 		],
 		239: [
 			[2, 2, 1, 1, 1, '_item'],
@@ -16262,99 +16278,95 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		240: [
 			[2, 2, 1, 1, 1, '_item'],
-			['side', true, false]
+			['side', false, true]
 		],
 		241: [
 			[2, 2, 1, 1, 1, '_item'],
-			['side', false, true]
+			['side', true, false]
 		],
 		242: [
 			[2, 2, 1, 1, 1, '_item'],
-			['side', true, false]
+			['side', false, true]
 		],
 		243: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', false, true]
 		],
 		244: [
-			[2, 2, 1, 1, 1, '_item'],
-			['side', false, true]
-		],
-		245: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', false, true]
 		],
-		246: [
+		245: [
 			[2, 2, 1, 1, 0, '_function'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		247: [
+		246: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],
-		248: [
+		247: [
 			[2, 2, 1, 3, 1, '_item'],
+			['side', true, false]
+		],
+		248: [
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		249: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		250: [
-			[2, 2, 1, 1, 1, '_item'],
-			['side', true, false]
-		],
-		252: [
+		251: [
 			[2, 2, 1, 1, 0, '_import_specs'],
 			[3, 3, 1, 1, 0, '_import_spec_list_arm']
 		],
-		253: [
+		252: [
 			[2, 2, 1, 1, 1, '_const_spec'],
 			['side', false, true]
+		],
+		253: [
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_value']
 		],
 		254: [
 			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_value']
 		],
 		255: [
-			[2, 2, 1, 1, 0, '_type'],
-			[3, 3, 1, 1, 0, '_value']
-		],
-		256: [
 			[2, 2, 1, 1, 0, '_elements'],
 			[3, 3, 1, 1, 0, '_import_spec_list_arm']
 		],
-		257: [[2, 2, 1, 1, 0, '_type_declaration_group']],
-		258: [
+		256: [[2, 2, 1, 1, 0, '_type_declaration_group']],
+		257: [
 			[2, 2, 1, 1, 0, '_field_declarations'],
 			[3, 3, 1, 1, 0, '_import_spec_list_arm']
 		],
-		259: [[2, 2, 1, 1, 0, '_type']],
-		260: [
+		258: [[2, 2, 1, 1, 0, '_type']],
+		259: [
 			[2, 2, 1, 1, 0, '_interface_elems'],
 			[3, 3, 1, 1, 0, '_import_spec_list_arm']
 		],
-		261: [
+		260: [
 			[2, 2, 1, 3, 0, '_source_file_text'],
 			[3, 3, 1, 1, 0, '_empty_labeled_statement']
 		],
-		262: [
+		261: [
 			[2, 2, 1, 1, 0, '_statements'],
 			[3, 3, 1, 1, 0, '_statement_list_group']
 		],
-		263: [
+		262: [
 			[2, 2, 1, 1, 0, '_left'],
 			[3, 3, 1, 2, 0, '_operator']
 		],
-		264: [
+		263: [
 			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 3, 1, '_expression'],
 			[4, 4, 1, 18, 0, '_trailing_comma']
 		],
+		264: [[2, 2, 1, 1, 0, '_value']],
 		265: [[2, 2, 1, 1, 0, '_value']],
 		266: [[2, 2, 1, 1, 0, '_value']],
-		267: [[2, 2, 1, 1, 0, '_value']],
 		293: [[2, 2, 1, 1, 1, '_type']]
 	} as const),
 	leaves: Object.freeze({
@@ -16367,6 +16379,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		84: leafIntLiteralArm4,
 		85: leafIntLiteralArm5,
 		87: leafFloatLiteralArm2,
-		251: leafImportSpecListArm
+		250: leafImportSpecListArm
 	})
 });

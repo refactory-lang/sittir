@@ -96,21 +96,27 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	imaginary_literal_arm9_arm1: { factory: (content: string) => _resolveByKind('imaginary_literal_arm9_arm1', content) },
 	imaginary_literal_arm9_arm2: { factory: (content: string) => _resolveByKind('imaginary_literal_arm9_arm2', content) },
 	imaginary_literal_arm9_arm3: { factory: (content: string) => _resolveByKind('imaginary_literal_arm9_arm3', content) },
-	rune_literal_arm1: { factory: (content: string) => _resolveByKind('rune_literal_arm1', content) },
-	rune_literal_arm2_arm1: { factory: (content: string) => _resolveByKind('rune_literal_arm2_arm1', content) },
-	rune_literal_arm2_arm2: { factory: (content: string) => _resolveByKind('rune_literal_arm2_arm2', content) },
-	rune_literal_arm2_arm3: { factory: (content: string) => _resolveByKind('rune_literal_arm2_arm3', content) },
-	rune_literal_arm2_arm4: { factory: (content: string) => _resolveByKind('rune_literal_arm2_arm4', content) },
-	rune_literal_arm2_arm5: {
-		pattern: interiorPattern(TOKEN_INTERIORS['rune_literal_arm2_arm5']),
-		factory: (text: string) => {
-			const cfg = lexedConfig(text, TOKEN_INTERIORS['rune_literal_arm2_arm5'], 'rune_literal_arm2_arm5');
-			return F.buildRuneLiteralArm2Arm5(cfg['content'] as never);
-		}
-	},
 	comment_arm1: { factory: (content: string) => _resolveByKind('comment_arm1', content) },
 	comment_arm2: { factory: (content: string) => _resolveByKind('comment_arm2', content) },
-	import_spec_list_arm: { pattern: F._leafRe_buildImportSpecListArm, factory: F.buildImportSpecListArm }
+	import_spec_list_arm: { pattern: F._leafRe_buildImportSpecListArm, factory: F.buildImportSpecListArm },
+	rune_literal_plain: { factory: (content: string) => _resolveByKind('rune_literal_plain', content) },
+	rune_literal_escaped_hex_byte: {
+		factory: (content: string) => _resolveByKind('rune_literal_escaped_hex_byte', content)
+	},
+	rune_literal_escaped_octal_byte: {
+		factory: (content: string) => _resolveByKind('rune_literal_escaped_octal_byte', content)
+	},
+	rune_literal_escaped_little_u: {
+		factory: (content: string) => _resolveByKind('rune_literal_escaped_little_u', content)
+	},
+	rune_literal_escaped_big_u: { factory: (content: string) => _resolveByKind('rune_literal_escaped_big_u', content) },
+	rune_literal_escaped_char: {
+		pattern: interiorPattern(TOKEN_INTERIORS['rune_literal_escaped_char']),
+		factory: (text: string) => {
+			const cfg = lexedConfig(text, TOKEN_INTERIORS['rune_literal_escaped_char'], 'rune_literal_escaped_char');
+			return F.buildRuneLiteralEscapedChar(cfg['content'] as never);
+		}
+	}
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'escape_sequence_arm1',
@@ -133,13 +139,13 @@ const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'imaginary_literal_arm9_arm1',
 	'imaginary_literal_arm9_arm2',
 	'imaginary_literal_arm9_arm3',
-	'rune_literal_arm1',
-	'rune_literal_arm2_arm1',
-	'rune_literal_arm2_arm2',
-	'rune_literal_arm2_arm3',
-	'rune_literal_arm2_arm4',
 	'comment_arm1',
-	'comment_arm2'
+	'comment_arm2',
+	'rune_literal_plain',
+	'rune_literal_escaped_hex_byte',
+	'rune_literal_escaped_octal_byte',
+	'rune_literal_escaped_little_u',
+	'rune_literal_escaped_big_u'
 ]);
 const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'source_file_text',
@@ -192,7 +198,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'int_literal_arm5',
 	'float_literal_arm1',
 	'float_literal_arm2',
-	'rune_literal_arm2_arm5'
+	'rune_literal_escaped_char'
 ];
 
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
@@ -366,43 +372,43 @@ const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set([
 const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
 	34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64,
-	65, 66, 67, 68, 70, 71, 72, 73, 82, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
+	65, 66, 67, 68, 70, 71, 72, 73, 82, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 124, 125, 126,
 	127, 128, 129, 130, 131, 136, 176, 187
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	package_clause: new Set([1]),
-	import_declaration: new Set([135, 137, 252]),
-	import_spec_list: new Set([252]),
-	const_declaration: new Set([140, 253]),
+	import_declaration: new Set([135, 137, 251]),
+	import_spec_list: new Set([251]),
+	const_declaration: new Set([140, 252]),
 	var_declaration: new Set([142, 143]),
 	var_spec_list: new Set([142]),
-	type_parameter_list: new Set([147, 239]),
-	parameter_list: new Set([149, 150, 240]),
-	type_declaration: new Set([151, 153, 256, 257]),
-	parenthesized_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
-	type_arguments: new Set([169, 242]),
-	pointer_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
+	type_parameter_list: new Set([147, 238]),
+	parameter_list: new Set([149, 150, 239]),
+	type_declaration: new Set([151, 153, 255, 256]),
+	parenthesized_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266]),
+	type_arguments: new Set([169, 241]),
+	pointer_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266]),
 	implicit_length_array_type: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266
 	]),
-	slice_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
-	struct_type: new Set([165, 258]),
-	negated_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
-	field_declaration_list: new Set([258]),
-	interface_type: new Set([260]),
-	block: new Set([1, 174, 186, 262]),
-	statement_list: new Set([1, 186, 262]),
+	slice_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266]),
+	struct_type: new Set([165, 257]),
+	negated_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266]),
+	field_declaration_list: new Set([257]),
+	interface_type: new Set([259]),
+	block: new Set([1, 174, 186, 261]),
+	statement_list: new Set([1, 186, 261]),
 	expression_statement: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
 	inc_statement: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
 	dec_statement: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
 	empty_labeled_statement: new Set([1]),
 	break_statement: new Set([1]),
@@ -411,37 +417,37 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	return_statement: new Set([154]),
 	go_statement: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
 	defer_statement: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
-	default_case: new Set([1, 174, 186, 262]),
+	default_case: new Set([1, 174, 186, 261]),
 	parenthesized_expression: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
-	call_expression: new Set([246, 247]),
+	call_expression: new Set([245, 246]),
 	variadic_argument: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
-	special_argument_list: new Set([264]),
+	special_argument_list: new Set([263]),
 	argument_list: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 209, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247,
-		248
+		118, 119, 120, 121, 122, 123, 207, 208, 209, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246,
+		247
 	]),
 	literal_value: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227,
-		246, 247, 250
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227,
+		245, 246, 249
 	]),
 	literal_element: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227,
-		246, 247, 250
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227,
+		245, 246, 249
 	]),
 	raw_string_literal: new Set([74]),
 	import_specs: new Set([74, 135, 226, 227]),
@@ -453,31 +459,31 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	interface_elems: new Set([168, 169]),
 	statements: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 139, 140, 141, 142, 143, 151, 152, 153, 154, 173, 174, 176, 178, 179, 181, 182, 183,
+		118, 119, 120, 121, 122, 123, 139, 140, 141, 142, 143, 151, 152, 153, 154, 173, 174, 176, 178, 179, 181, 182, 183,
 		184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 198, 201, 204, 207, 208, 212, 213, 214, 215, 216, 217,
-		218, 222, 223, 224, 226, 227, 246, 247, 253, 256, 257, 262
+		218, 222, 223, 224, 226, 227, 245, 246, 252, 255, 256, 261
 	]),
 	argument_list_elements: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 209, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
+		118, 119, 120, 121, 122, 123, 207, 208, 209, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 245, 246
 	]),
-	types: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
+	types: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266]),
 	literal_value_elements: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
-		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227,
-		246, 247, 250
+		118, 119, 120, 121, 122, 123, 207, 208, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227,
+		245, 246, 249
 	]),
 	const_declaration_arm: new Set([140]),
-	type_declaration_arm: new Set([256]),
+	type_declaration_arm: new Set([255]),
 	field_declaration_arm: new Set([1, 157, 159, 225]),
 	channel_type_bidirectional: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266
 	]),
 	channel_type_send_only: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266
 	]),
 	channel_type_receive_only: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 257, 259, 264, 265, 266
 	])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {};
@@ -1131,12 +1137,12 @@ const _K14: readonly string[] = [
 	'imaginary_literal_arm9_arm1',
 	'imaginary_literal_arm9_arm2',
 	'imaginary_literal_arm9_arm3',
-	'rune_literal_arm1',
-	'rune_literal_arm2_arm1',
-	'rune_literal_arm2_arm2',
-	'rune_literal_arm2_arm3',
-	'rune_literal_arm2_arm4',
-	'rune_literal_arm2_arm5',
+	'rune_literal_plain',
+	'rune_literal_escaped_hex_byte',
+	'rune_literal_escaped_octal_byte',
+	'rune_literal_escaped_little_u',
+	'rune_literal_escaped_big_u',
+	'rune_literal_escaped_char',
 	'parenthesized_expression'
 ];
 const _K15: readonly string[] = ['qualified_type'];
@@ -1197,12 +1203,12 @@ const _K20: readonly string[] = [
 	'imaginary_literal_arm9_arm1',
 	'imaginary_literal_arm9_arm2',
 	'imaginary_literal_arm9_arm3',
-	'rune_literal_arm1',
-	'rune_literal_arm2_arm1',
-	'rune_literal_arm2_arm2',
-	'rune_literal_arm2_arm3',
-	'rune_literal_arm2_arm4',
-	'rune_literal_arm2_arm5',
+	'rune_literal_plain',
+	'rune_literal_escaped_hex_byte',
+	'rune_literal_escaped_octal_byte',
+	'rune_literal_escaped_little_u',
+	'rune_literal_escaped_big_u',
+	'rune_literal_escaped_char',
 	'parenthesized_expression',
 	'for_clause',
 	'range_clause'
@@ -1252,12 +1258,12 @@ const _K28: readonly string[] = [
 	'imaginary_literal_arm9_arm1',
 	'imaginary_literal_arm9_arm2',
 	'imaginary_literal_arm9_arm3',
-	'rune_literal_arm1',
-	'rune_literal_arm2_arm1',
-	'rune_literal_arm2_arm2',
-	'rune_literal_arm2_arm3',
-	'rune_literal_arm2_arm4',
-	'rune_literal_arm2_arm5',
+	'rune_literal_plain',
+	'rune_literal_escaped_hex_byte',
+	'rune_literal_escaped_octal_byte',
+	'rune_literal_escaped_little_u',
+	'rune_literal_escaped_big_u',
+	'rune_literal_escaped_char',
 	'parenthesized_expression',
 	'literal_value'
 ];
@@ -1295,12 +1301,12 @@ const _K33: readonly string[] = [
 	'imaginary_literal_arm9_arm1',
 	'imaginary_literal_arm9_arm2',
 	'imaginary_literal_arm9_arm3',
-	'rune_literal_arm1',
-	'rune_literal_arm2_arm1',
-	'rune_literal_arm2_arm2',
-	'rune_literal_arm2_arm3',
-	'rune_literal_arm2_arm4',
-	'rune_literal_arm2_arm5',
+	'rune_literal_plain',
+	'rune_literal_escaped_hex_byte',
+	'rune_literal_escaped_octal_byte',
+	'rune_literal_escaped_little_u',
+	'rune_literal_escaped_big_u',
+	'rune_literal_escaped_char',
 	'parenthesized_expression',
 	'variadic_argument'
 ];
@@ -4812,194 +4818,6 @@ export function coerceToImaginaryLiteralArm9Arm3(
 	);
 }
 
-export function resolveRuneLiteralArm1_content(
-	value: T.RuneLiteralArm1.LooseConfig['content']
-): Admit<T.RuneLiteralArm1['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
-}
-
-export function coerceToRuneLiteralArm1<const I extends T.RuneLiteralArm1.Loose>(
-	input: RefusingInput<I, T.RuneLiteralArm1.Loose>
-): ReturnType<typeof F.buildRuneLiteralArm1>;
-export function coerceToRuneLiteralArm1(input: T.RuneLiteralArm1.Loose): ReturnType<typeof F.buildRuneLiteralArm1> {
-	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm1>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm1))
-		currentHandle()?.admit?.(TSKindId.RuneLiteralArm1, [input], undefined, true);
-	return F.buildRuneLiteralArm1(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralArm1_content) : input,
-				TSKindId.RuneLiteralArm1
-			),
-			_K0,
-			_K0
-		)
-	);
-}
-
-export function resolveRuneLiteralArm2Arm1_content(
-	value: T.RuneLiteralArm2Arm1.LooseConfig['content']
-): Admit<T.RuneLiteralArm2Arm1['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
-}
-
-export function coerceToRuneLiteralArm2Arm1<const I extends T.RuneLiteralArm2Arm1.Loose>(
-	input: RefusingInput<I, T.RuneLiteralArm2Arm1.Loose>
-): ReturnType<typeof F.buildRuneLiteralArm2Arm1>;
-export function coerceToRuneLiteralArm2Arm1(
-	input: T.RuneLiteralArm2Arm1.Loose
-): ReturnType<typeof F.buildRuneLiteralArm2Arm1> {
-	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm1>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm1))
-		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm1, [input], undefined, true);
-	return F.buildRuneLiteralArm2Arm1(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralArm2Arm1_content)
-						: input,
-				TSKindId.RuneLiteralArm2Arm1
-			),
-			_K0,
-			_K0
-		)
-	);
-}
-
-export function resolveRuneLiteralArm2Arm2_content(
-	value: T.RuneLiteralArm2Arm2.LooseConfig['content']
-): Admit<T.RuneLiteralArm2Arm2['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
-}
-
-export function coerceToRuneLiteralArm2Arm2<const I extends T.RuneLiteralArm2Arm2.Loose>(
-	input: RefusingInput<I, T.RuneLiteralArm2Arm2.Loose>
-): ReturnType<typeof F.buildRuneLiteralArm2Arm2>;
-export function coerceToRuneLiteralArm2Arm2(
-	input: T.RuneLiteralArm2Arm2.Loose
-): ReturnType<typeof F.buildRuneLiteralArm2Arm2> {
-	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm2>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm2))
-		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm2, [input], undefined, true);
-	return F.buildRuneLiteralArm2Arm2(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralArm2Arm2_content)
-						: input,
-				TSKindId.RuneLiteralArm2Arm2
-			),
-			_K0,
-			_K0
-		)
-	);
-}
-
-export function resolveRuneLiteralArm2Arm3_content(
-	value: T.RuneLiteralArm2Arm3.LooseConfig['content']
-): Admit<T.RuneLiteralArm2Arm3['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
-}
-
-export function coerceToRuneLiteralArm2Arm3<const I extends T.RuneLiteralArm2Arm3.Loose>(
-	input: RefusingInput<I, T.RuneLiteralArm2Arm3.Loose>
-): ReturnType<typeof F.buildRuneLiteralArm2Arm3>;
-export function coerceToRuneLiteralArm2Arm3(
-	input: T.RuneLiteralArm2Arm3.Loose
-): ReturnType<typeof F.buildRuneLiteralArm2Arm3> {
-	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm3>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm3))
-		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm3, [input], undefined, true);
-	return F.buildRuneLiteralArm2Arm3(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralArm2Arm3_content)
-						: input,
-				TSKindId.RuneLiteralArm2Arm3
-			),
-			_K0,
-			_K0
-		)
-	);
-}
-
-export function resolveRuneLiteralArm2Arm4_content(
-	value: T.RuneLiteralArm2Arm4.LooseConfig['content']
-): Admit<T.RuneLiteralArm2Arm4['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
-}
-
-export function coerceToRuneLiteralArm2Arm4<const I extends T.RuneLiteralArm2Arm4.Loose>(
-	input: RefusingInput<I, T.RuneLiteralArm2Arm4.Loose>
-): ReturnType<typeof F.buildRuneLiteralArm2Arm4>;
-export function coerceToRuneLiteralArm2Arm4(
-	input: T.RuneLiteralArm2Arm4.Loose
-): ReturnType<typeof F.buildRuneLiteralArm2Arm4> {
-	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm4>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm4))
-		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm4, [input], undefined, true);
-	return F.buildRuneLiteralArm2Arm4(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralArm2Arm4_content)
-						: input,
-				TSKindId.RuneLiteralArm2Arm4
-			),
-			_K0,
-			_K0
-		)
-	);
-}
-
-export function resolveRuneLiteralArm2Arm5_content(
-	value: T.RuneLiteralArm2Arm5.LooseConfig['content']
-): Admit<T.RuneLiteralArm2Arm5['_content']> {
-	return _resolveOne<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(value, _K0, _K0);
-}
-
-export function coerceToRuneLiteralArm2Arm5<const I extends T.RuneLiteralArm2Arm5.Loose>(
-	input: RefusingInput<I, T.RuneLiteralArm2Arm5.Loose>
-): ReturnType<typeof F.buildRuneLiteralArm2Arm5>;
-export function coerceToRuneLiteralArm2Arm5(
-	input: T.RuneLiteralArm2Arm5.Loose
-): ReturnType<typeof F.buildRuneLiteralArm2Arm5> {
-	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm5>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm5))
-		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm5, [input], undefined, true);
-	return F.buildRuneLiteralArm2Arm5(
-		_resolveOne<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, "'\\", "'", F._slotRe_buildRuneLiteralArm2Arm5_content)
-						: input,
-				TSKindId.RuneLiteralArm2Arm5
-			),
-			_K0,
-			_K0
-		)
-	);
-}
-
 export function resolveCommentArm1_content(
 	value: T.CommentArm1.LooseConfig['content']
 ): Admit<T.CommentArm1['_content']> {
@@ -5517,12 +5335,12 @@ export function coerceToArgumentListElements(
 				'imaginary_literal_arm9_arm1',
 				'imaginary_literal_arm9_arm2',
 				'imaginary_literal_arm9_arm3',
-				'rune_literal_arm1',
-				'rune_literal_arm2_arm1',
-				'rune_literal_arm2_arm2',
-				'rune_literal_arm2_arm3',
-				'rune_literal_arm2_arm4',
-				'rune_literal_arm2_arm5',
+				'rune_literal_plain',
+				'rune_literal_escaped_hex_byte',
+				'rune_literal_escaped_octal_byte',
+				'rune_literal_escaped_little_u',
+				'rune_literal_escaped_big_u',
+				'rune_literal_escaped_char',
 				'parenthesized_expression',
 				'variadic_argument'
 			]
@@ -6082,6 +5900,194 @@ export function coerceToChannelTypeReceiveOnly(
 	);
 }
 
+export function resolveRuneLiteralPlain_content(
+	value: T.RuneLiteralPlain.LooseConfig['content']
+): Admit<T.RuneLiteralPlain['_content']> {
+	return _resolveOne<string>(value, _K0, _K0);
+}
+
+export function coerceToRuneLiteralPlain<const I extends T.RuneLiteralPlain.Loose>(
+	input: RefusingInput<I, T.RuneLiteralPlain.Loose>
+): ReturnType<typeof F.buildRuneLiteralPlain>;
+export function coerceToRuneLiteralPlain(input: T.RuneLiteralPlain.Loose): ReturnType<typeof F.buildRuneLiteralPlain> {
+	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralPlain>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralPlain))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralPlain, [input], undefined, true);
+	return F.buildRuneLiteralPlain(
+		_resolveOne<string>(
+			configFieldOr(
+				input,
+				'content',
+				() =>
+					typeof input === 'string' ? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralPlain_content) : input,
+				TSKindId.RuneLiteralPlain
+			),
+			_K0,
+			_K0
+		)
+	);
+}
+
+export function resolveRuneLiteralEscapedHexByte_content(
+	value: T.RuneLiteralEscapedHexByte.LooseConfig['content']
+): Admit<T.RuneLiteralEscapedHexByte['_content']> {
+	return _resolveOne<string>(value, _K0, _K0);
+}
+
+export function coerceToRuneLiteralEscapedHexByte<const I extends T.RuneLiteralEscapedHexByte.Loose>(
+	input: RefusingInput<I, T.RuneLiteralEscapedHexByte.Loose>
+): ReturnType<typeof F.buildRuneLiteralEscapedHexByte>;
+export function coerceToRuneLiteralEscapedHexByte(
+	input: T.RuneLiteralEscapedHexByte.Loose
+): ReturnType<typeof F.buildRuneLiteralEscapedHexByte> {
+	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralEscapedHexByte>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralEscapedHexByte))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralEscapedHexByte, [input], undefined, true);
+	return F.buildRuneLiteralEscapedHexByte(
+		_resolveOne<string>(
+			configFieldOr(
+				input,
+				'content',
+				() =>
+					typeof input === 'string'
+						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedHexByte_content)
+						: input,
+				TSKindId.RuneLiteralEscapedHexByte
+			),
+			_K0,
+			_K0
+		)
+	);
+}
+
+export function resolveRuneLiteralEscapedOctalByte_content(
+	value: T.RuneLiteralEscapedOctalByte.LooseConfig['content']
+): Admit<T.RuneLiteralEscapedOctalByte['_content']> {
+	return _resolveOne<string>(value, _K0, _K0);
+}
+
+export function coerceToRuneLiteralEscapedOctalByte<const I extends T.RuneLiteralEscapedOctalByte.Loose>(
+	input: RefusingInput<I, T.RuneLiteralEscapedOctalByte.Loose>
+): ReturnType<typeof F.buildRuneLiteralEscapedOctalByte>;
+export function coerceToRuneLiteralEscapedOctalByte(
+	input: T.RuneLiteralEscapedOctalByte.Loose
+): ReturnType<typeof F.buildRuneLiteralEscapedOctalByte> {
+	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralEscapedOctalByte>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralEscapedOctalByte))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralEscapedOctalByte, [input], undefined, true);
+	return F.buildRuneLiteralEscapedOctalByte(
+		_resolveOne<string>(
+			configFieldOr(
+				input,
+				'content',
+				() =>
+					typeof input === 'string'
+						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedOctalByte_content)
+						: input,
+				TSKindId.RuneLiteralEscapedOctalByte
+			),
+			_K0,
+			_K0
+		)
+	);
+}
+
+export function resolveRuneLiteralEscapedLittleU_content(
+	value: T.RuneLiteralEscapedLittleU.LooseConfig['content']
+): Admit<T.RuneLiteralEscapedLittleU['_content']> {
+	return _resolveOne<string>(value, _K0, _K0);
+}
+
+export function coerceToRuneLiteralEscapedLittleU<const I extends T.RuneLiteralEscapedLittleU.Loose>(
+	input: RefusingInput<I, T.RuneLiteralEscapedLittleU.Loose>
+): ReturnType<typeof F.buildRuneLiteralEscapedLittleU>;
+export function coerceToRuneLiteralEscapedLittleU(
+	input: T.RuneLiteralEscapedLittleU.Loose
+): ReturnType<typeof F.buildRuneLiteralEscapedLittleU> {
+	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralEscapedLittleU>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralEscapedLittleU))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralEscapedLittleU, [input], undefined, true);
+	return F.buildRuneLiteralEscapedLittleU(
+		_resolveOne<string>(
+			configFieldOr(
+				input,
+				'content',
+				() =>
+					typeof input === 'string'
+						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedLittleU_content)
+						: input,
+				TSKindId.RuneLiteralEscapedLittleU
+			),
+			_K0,
+			_K0
+		)
+	);
+}
+
+export function resolveRuneLiteralEscapedBigU_content(
+	value: T.RuneLiteralEscapedBigU.LooseConfig['content']
+): Admit<T.RuneLiteralEscapedBigU['_content']> {
+	return _resolveOne<string>(value, _K0, _K0);
+}
+
+export function coerceToRuneLiteralEscapedBigU<const I extends T.RuneLiteralEscapedBigU.Loose>(
+	input: RefusingInput<I, T.RuneLiteralEscapedBigU.Loose>
+): ReturnType<typeof F.buildRuneLiteralEscapedBigU>;
+export function coerceToRuneLiteralEscapedBigU(
+	input: T.RuneLiteralEscapedBigU.Loose
+): ReturnType<typeof F.buildRuneLiteralEscapedBigU> {
+	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralEscapedBigU>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralEscapedBigU))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralEscapedBigU, [input], undefined, true);
+	return F.buildRuneLiteralEscapedBigU(
+		_resolveOne<string>(
+			configFieldOr(
+				input,
+				'content',
+				() =>
+					typeof input === 'string'
+						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedBigU_content)
+						: input,
+				TSKindId.RuneLiteralEscapedBigU
+			),
+			_K0,
+			_K0
+		)
+	);
+}
+
+export function resolveRuneLiteralEscapedChar_content(
+	value: T.RuneLiteralEscapedChar.LooseConfig['content']
+): Admit<T.RuneLiteralEscapedChar['_content']> {
+	return _resolveOne<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(value, _K0, _K0);
+}
+
+export function coerceToRuneLiteralEscapedChar<const I extends T.RuneLiteralEscapedChar.Loose>(
+	input: RefusingInput<I, T.RuneLiteralEscapedChar.Loose>
+): ReturnType<typeof F.buildRuneLiteralEscapedChar>;
+export function coerceToRuneLiteralEscapedChar(
+	input: T.RuneLiteralEscapedChar.Loose
+): ReturnType<typeof F.buildRuneLiteralEscapedChar> {
+	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralEscapedChar>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralEscapedChar))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralEscapedChar, [input], undefined, true);
+	return F.buildRuneLiteralEscapedChar(
+		_resolveOne<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(
+			configFieldOr(
+				input,
+				'content',
+				() =>
+					typeof input === 'string'
+						? spelledInterior(input, "'\\", "'", F._slotRe_buildRuneLiteralEscapedChar_content)
+						: input,
+				TSKindId.RuneLiteralEscapedChar
+			),
+			_K0,
+			_K0
+		)
+	);
+}
+
 export function coerceToTight(_input?: T.Tight.Loose): typeof F.buildTight {
 	return F.buildTight;
 }
@@ -6260,12 +6266,6 @@ export interface _FromMap {
 	readonly imaginary_literal_arm9_arm1: typeof coerceToImaginaryLiteralArm9Arm1;
 	readonly imaginary_literal_arm9_arm2: typeof coerceToImaginaryLiteralArm9Arm2;
 	readonly imaginary_literal_arm9_arm3: typeof coerceToImaginaryLiteralArm9Arm3;
-	readonly rune_literal_arm1: typeof coerceToRuneLiteralArm1;
-	readonly rune_literal_arm2_arm1: typeof coerceToRuneLiteralArm2Arm1;
-	readonly rune_literal_arm2_arm2: typeof coerceToRuneLiteralArm2Arm2;
-	readonly rune_literal_arm2_arm3: typeof coerceToRuneLiteralArm2Arm3;
-	readonly rune_literal_arm2_arm4: typeof coerceToRuneLiteralArm2Arm4;
-	readonly rune_literal_arm2_arm5: typeof coerceToRuneLiteralArm2Arm5;
 	readonly comment_arm1: typeof coerceToCommentArm1;
 	readonly comment_arm2: typeof coerceToCommentArm2;
 	readonly source_file_arm1: typeof coerceToSourceFileArm1;
@@ -6300,6 +6300,12 @@ export interface _FromMap {
 	readonly channel_type_bidirectional: typeof coerceToChannelTypeBidirectional;
 	readonly channel_type_send_only: typeof coerceToChannelTypeSendOnly;
 	readonly channel_type_receive_only: typeof coerceToChannelTypeReceiveOnly;
+	readonly rune_literal_plain: typeof coerceToRuneLiteralPlain;
+	readonly rune_literal_escaped_hex_byte: typeof coerceToRuneLiteralEscapedHexByte;
+	readonly rune_literal_escaped_octal_byte: typeof coerceToRuneLiteralEscapedOctalByte;
+	readonly rune_literal_escaped_little_u: typeof coerceToRuneLiteralEscapedLittleU;
+	readonly rune_literal_escaped_big_u: typeof coerceToRuneLiteralEscapedBigU;
+	readonly rune_literal_escaped_char: typeof coerceToRuneLiteralEscapedChar;
 	readonly _tight: typeof coerceToTight;
 	readonly _space: typeof coerceToSpace;
 	readonly _tab: typeof coerceToTab;
@@ -6436,12 +6442,6 @@ export const _fromMap: _FromMap = {
 	imaginary_literal_arm9_arm1: coerceToImaginaryLiteralArm9Arm1,
 	imaginary_literal_arm9_arm2: coerceToImaginaryLiteralArm9Arm2,
 	imaginary_literal_arm9_arm3: coerceToImaginaryLiteralArm9Arm3,
-	rune_literal_arm1: coerceToRuneLiteralArm1,
-	rune_literal_arm2_arm1: coerceToRuneLiteralArm2Arm1,
-	rune_literal_arm2_arm2: coerceToRuneLiteralArm2Arm2,
-	rune_literal_arm2_arm3: coerceToRuneLiteralArm2Arm3,
-	rune_literal_arm2_arm4: coerceToRuneLiteralArm2Arm4,
-	rune_literal_arm2_arm5: coerceToRuneLiteralArm2Arm5,
 	comment_arm1: coerceToCommentArm1,
 	comment_arm2: coerceToCommentArm2,
 	source_file_arm1: coerceToSourceFileArm1,
@@ -6476,6 +6476,12 @@ export const _fromMap: _FromMap = {
 	channel_type_bidirectional: coerceToChannelTypeBidirectional,
 	channel_type_send_only: coerceToChannelTypeSendOnly,
 	channel_type_receive_only: coerceToChannelTypeReceiveOnly,
+	rune_literal_plain: coerceToRuneLiteralPlain,
+	rune_literal_escaped_hex_byte: coerceToRuneLiteralEscapedHexByte,
+	rune_literal_escaped_octal_byte: coerceToRuneLiteralEscapedOctalByte,
+	rune_literal_escaped_little_u: coerceToRuneLiteralEscapedLittleU,
+	rune_literal_escaped_big_u: coerceToRuneLiteralEscapedBigU,
+	rune_literal_escaped_char: coerceToRuneLiteralEscapedChar,
 	_tight: coerceToTight,
 	_space: coerceToSpace,
 	_tab: coerceToTab,
@@ -6604,12 +6610,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		imaginary_literal_arm9_arm1: ['content'],
 		imaginary_literal_arm9_arm2: ['content'],
 		imaginary_literal_arm9_arm3: ['content'],
-		rune_literal_arm1: ['content'],
-		rune_literal_arm2_arm1: ['content'],
-		rune_literal_arm2_arm2: ['content'],
-		rune_literal_arm2_arm3: ['content'],
-		rune_literal_arm2_arm4: ['content'],
-		rune_literal_arm2_arm5: ['content'],
 		comment_arm1: ['content'],
 		comment_arm2: ['content'],
 		source_file_arm1: ['statement', 'terminator'],
@@ -6643,6 +6643,12 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		channel_type_bidirectional: ['value'],
 		channel_type_send_only: ['value'],
 		channel_type_receive_only: ['value'],
+		rune_literal_plain: ['content'],
+		rune_literal_escaped_hex_byte: ['content'],
+		rune_literal_escaped_octal_byte: ['content'],
+		rune_literal_escaped_little_u: ['content'],
+		rune_literal_escaped_big_u: ['content'],
+		rune_literal_escaped_char: ['content'],
 		type_constraint: ['types']
 	}
 );

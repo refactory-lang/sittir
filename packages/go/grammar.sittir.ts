@@ -59,6 +59,15 @@ export default grammar(enrich(base), wire({
 				return field('type', choice(replace(copy($.pointer_type), 'type:', type.content), type.content));
 			}
 		},
+		rune_literal: {
+			0: variant('plain', { default: true }),
+			1: variant('escaped'),
+			'1/0': variant('hex_byte', { default: true }),
+			'1/1': variant('octal_byte'),
+			'1/2': variant('little_u'),
+			'1/3': variant('big_u'),
+			'1/4': variant('char')
+		},
 		source_file: { '0/0/0/0/1': field('terminator'), '0/0/0/1/1': field('terminator') },
 		special_argument_list_group: { 0: field('type'), '1/0/1': field('expression'), '2/0': field('trailing_comma') },
 		type_conversion_expression: { '3/0': field('trailing_comma') },

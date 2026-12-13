@@ -2753,7 +2753,7 @@
 			"field": "return_statement_after"
 		}
 	],
-	"rune_literal_arm1": [
+	"rune_literal_escaped_big_u": [
 		{
 			"kind": "text",
 			"text": "'"
@@ -2773,87 +2773,7 @@
 			"text": "'"
 		}
 	],
-	"rune_literal_arm2_arm1": [
-		{
-			"kind": "text",
-			"text": "'"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "slot",
-			"name": "content"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "text",
-			"text": "'"
-		}
-	],
-	"rune_literal_arm2_arm2": [
-		{
-			"kind": "text",
-			"text": "'"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "slot",
-			"name": "content"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "text",
-			"text": "'"
-		}
-	],
-	"rune_literal_arm2_arm3": [
-		{
-			"kind": "text",
-			"text": "'"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "slot",
-			"name": "content"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "text",
-			"text": "'"
-		}
-	],
-	"rune_literal_arm2_arm4": [
-		{
-			"kind": "text",
-			"text": "'"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "slot",
-			"name": "content"
-		},
-		{
-			"kind": "adjacent"
-		},
-		{
-			"kind": "text",
-			"text": "'"
-		}
-	],
-	"rune_literal_arm2_arm5": [
+	"rune_literal_escaped_char": [
 		{
 			"kind": "text",
 			"text": "'"
@@ -2864,6 +2784,86 @@
 		{
 			"kind": "text",
 			"text": "\\"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "'"
+		}
+	],
+	"rune_literal_escaped_hex_byte": [
+		{
+			"kind": "text",
+			"text": "'"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "'"
+		}
+	],
+	"rune_literal_escaped_little_u": [
+		{
+			"kind": "text",
+			"text": "'"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "'"
+		}
+	],
+	"rune_literal_escaped_octal_byte": [
+		{
+			"kind": "text",
+			"text": "'"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "'"
+		}
+	],
+	"rune_literal_plain": [
+		{
+			"kind": "text",
+			"text": "'"
 		},
 		{
 			"kind": "adjacent"

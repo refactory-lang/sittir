@@ -250,27 +250,27 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[100, 'imaginary_literal_arm9_arm1'],
 	[101, 'imaginary_literal_arm9_arm2'],
 	[102, 'imaginary_literal_arm9_arm3'],
-	[103, 'rune_literal_arm1'],
-	[104, 'rune_literal_arm2_arm1'],
-	[105, 'rune_literal_arm2_arm2'],
-	[106, 'rune_literal_arm2_arm3'],
-	[107, 'rune_literal_arm2_arm4'],
-	[108, 'rune_literal_arm2_arm5'],
-	[109, 'comment_arm1'],
-	[110, 'comment_arm2'],
-	[111, 'else_keyword'],
-	[112, 'star_eq'],
-	[113, 'slash_eq'],
-	[114, 'percent_eq'],
-	[115, 'lt_lt_eq'],
-	[116, 'gt_gt_eq'],
-	[117, 'amp_eq'],
-	[118, 'amp_caret_eq'],
-	[119, 'plus_eq'],
-	[120, 'dash_eq'],
-	[121, 'pipe_eq'],
-	[122, 'caret_eq'],
-	[123, 'chan_keyword'],
+	[103, 'comment_arm1'],
+	[104, 'comment_arm2'],
+	[105, 'else_keyword'],
+	[106, 'star_eq'],
+	[107, 'slash_eq'],
+	[108, 'percent_eq'],
+	[109, 'lt_lt_eq'],
+	[110, 'gt_gt_eq'],
+	[111, 'amp_eq'],
+	[112, 'amp_caret_eq'],
+	[113, 'plus_eq'],
+	[114, 'dash_eq'],
+	[115, 'pipe_eq'],
+	[116, 'caret_eq'],
+	[117, 'chan_keyword'],
+	[118, 'rune_literal_plain'],
+	[119, 'rune_literal_escaped_hex_byte'],
+	[120, 'rune_literal_escaped_octal_byte'],
+	[121, 'rune_literal_escaped_little_u'],
+	[122, 'rune_literal_escaped_big_u'],
+	[123, 'rune_literal_escaped_char'],
 	[124, '_tight'],
 	[125, '_space'],
 	[126, '_tab'],
@@ -382,39 +382,39 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[232, 'rune_literal'],
 	[233, 'float_literal_arm4'],
 	[234, 'imaginary_literal_arm9'],
-	[235, 'rune_literal_arm2'],
-	[236, 'source_file_arm1'],
-	[237, 'source_file_arm2'],
-	[238, 'import_specs'],
-	[239, 'type_parameter_declarations'],
-	[240, 'parameter_list_elements'],
-	[241, 'type_declaration_elements'],
-	[242, 'type_elems'],
-	[243, 'field_declarations'],
-	[244, 'interface_elems'],
-	[245, 'statements'],
-	[246, 'call_expression_arm1'],
-	[247, 'call_expression_arm2'],
-	[248, 'argument_list_elements'],
-	[249, 'types'],
-	[250, 'literal_value_elements'],
-	[251, 'import_spec_list_arm'],
-	[252, 'import_spec_list_group'],
-	[253, 'const_declaration_arm'],
-	[254, 'const_spec_group'],
-	[255, 'var_spec_arm'],
-	[256, 'type_declaration_group'],
-	[257, 'type_declaration_arm'],
-	[258, 'field_declaration_list_group'],
-	[259, 'field_declaration_arm'],
-	[260, 'interface_type_group'],
-	[261, 'statement_list_group'],
-	[262, 'statement_list_arm'],
-	[263, 'receive_statement_group'],
-	[264, 'special_argument_list_group'],
-	[265, 'channel_type_bidirectional'],
-	[266, 'channel_type_send_only'],
-	[267, 'channel_type_receive_only'],
+	[235, 'source_file_arm1'],
+	[236, 'source_file_arm2'],
+	[237, 'import_specs'],
+	[238, 'type_parameter_declarations'],
+	[239, 'parameter_list_elements'],
+	[240, 'type_declaration_elements'],
+	[241, 'type_elems'],
+	[242, 'field_declarations'],
+	[243, 'interface_elems'],
+	[244, 'statements'],
+	[245, 'call_expression_arm1'],
+	[246, 'call_expression_arm2'],
+	[247, 'argument_list_elements'],
+	[248, 'types'],
+	[249, 'literal_value_elements'],
+	[250, 'import_spec_list_arm'],
+	[251, 'import_spec_list_group'],
+	[252, 'const_declaration_arm'],
+	[253, 'const_spec_group'],
+	[254, 'var_spec_arm'],
+	[255, 'type_declaration_group'],
+	[256, 'type_declaration_arm'],
+	[257, 'field_declaration_list_group'],
+	[258, 'field_declaration_arm'],
+	[259, 'interface_type_group'],
+	[260, 'statement_list_group'],
+	[261, 'statement_list_arm'],
+	[262, 'receive_statement_group'],
+	[263, 'special_argument_list_group'],
+	[264, 'channel_type_bidirectional'],
+	[265, 'channel_type_send_only'],
+	[266, 'channel_type_receive_only'],
+	[267, 'rune_literal_escaped'],
 	[269, 'source_file_repeat1'],
 	[270, 'const_spec_repeat1'],
 	[271, 'var_spec_repeat1'],
@@ -547,27 +547,27 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[100, 'imaginary_literal_arm9_arm1'],
 	[101, 'imaginary_literal_arm9_arm2'],
 	[102, 'imaginary_literal_arm9_arm3'],
-	[103, 'rune_literal_arm1'],
-	[104, 'rune_literal_arm2_arm1'],
-	[105, 'rune_literal_arm2_arm2'],
-	[106, 'rune_literal_arm2_arm3'],
-	[107, 'rune_literal_arm2_arm4'],
-	[108, 'rune_literal_arm2_arm5'],
-	[109, 'comment_arm1'],
-	[110, 'comment_arm2'],
-	[111, 'else'],
-	[112, '*='],
-	[113, '/='],
-	[114, '%='],
-	[115, '<<='],
-	[116, '>>='],
-	[117, '&='],
-	[118, '&^='],
-	[119, '+='],
-	[120, '-='],
-	[121, '|='],
-	[122, '^='],
-	[123, 'chan'],
+	[103, 'comment_arm1'],
+	[104, 'comment_arm2'],
+	[105, 'else'],
+	[106, '*='],
+	[107, '/='],
+	[108, '%='],
+	[109, '<<='],
+	[110, '>>='],
+	[111, '&='],
+	[112, '&^='],
+	[113, '+='],
+	[114, '-='],
+	[115, '|='],
+	[116, '^='],
+	[117, 'chan'],
+	[118, 'rune_literal_plain'],
+	[119, 'rune_literal_escaped_hex_byte'],
+	[120, 'rune_literal_escaped_octal_byte'],
+	[121, 'rune_literal_escaped_little_u'],
+	[122, 'rune_literal_escaped_big_u'],
+	[123, 'rune_literal_escaped_char'],
 	[124, '_tight'],
 	[125, '_space'],
 	[126, '_tab'],
@@ -679,39 +679,39 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[232, 'rune_literal'],
 	[233, 'float_literal_arm4'],
 	[234, 'imaginary_literal_arm9'],
-	[235, 'rune_literal_arm2'],
-	[236, 'source_file_arm1'],
-	[237, 'source_file_arm2'],
-	[238, 'import_specs'],
-	[239, 'type_parameter_declarations'],
-	[240, 'parameter_list_elements'],
-	[241, 'type_declaration_elements'],
-	[242, 'type_elems'],
-	[243, 'field_declarations'],
-	[244, 'interface_elems'],
-	[245, 'statements'],
-	[246, 'call_expression_arm1'],
-	[247, 'call_expression_arm2'],
-	[248, 'argument_list_elements'],
-	[249, 'types'],
-	[250, 'literal_value_elements'],
-	[251, 'import_spec_list_arm'],
-	[252, 'import_spec_list_group'],
-	[253, 'const_declaration_arm'],
-	[254, 'const_spec_group'],
-	[255, 'var_spec_arm'],
-	[256, 'type_declaration_group'],
-	[257, 'type_declaration_arm'],
-	[258, 'field_declaration_list_group'],
-	[259, 'field_declaration_arm'],
-	[260, 'interface_type_group'],
-	[261, 'statement_list_group'],
-	[262, 'statement_list_arm'],
-	[263, 'receive_statement_group'],
-	[264, 'special_argument_list_group'],
-	[265, 'channel_type_bidirectional'],
-	[266, 'channel_type_send_only'],
-	[267, 'channel_type_receive_only'],
+	[235, 'source_file_arm1'],
+	[236, 'source_file_arm2'],
+	[237, 'import_specs'],
+	[238, 'type_parameter_declarations'],
+	[239, 'parameter_list_elements'],
+	[240, 'type_declaration_elements'],
+	[241, 'type_elems'],
+	[242, 'field_declarations'],
+	[243, 'interface_elems'],
+	[244, 'statements'],
+	[245, 'call_expression_arm1'],
+	[246, 'call_expression_arm2'],
+	[247, 'argument_list_elements'],
+	[248, 'types'],
+	[249, 'literal_value_elements'],
+	[250, 'import_spec_list_arm'],
+	[251, 'import_spec_list_group'],
+	[252, 'const_declaration_arm'],
+	[253, 'const_spec_group'],
+	[254, 'var_spec_arm'],
+	[255, 'type_declaration_group'],
+	[256, 'type_declaration_arm'],
+	[257, 'field_declaration_list_group'],
+	[258, 'field_declaration_arm'],
+	[259, 'interface_type_group'],
+	[260, 'statement_list_group'],
+	[261, 'statement_list_arm'],
+	[262, 'receive_statement_group'],
+	[263, 'special_argument_list_group'],
+	[264, 'channel_type_bidirectional'],
+	[265, 'channel_type_send_only'],
+	[266, 'channel_type_receive_only'],
+	[267, 'rune_literal_escaped'],
 	[269, 'source_file_repeat1'],
 	[270, 'const_spec_repeat1'],
 	[271, 'var_spec_repeat1'],
@@ -953,18 +953,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ImaginaryLiteralArm9Arm2;
 		case 'imaginary_literal_arm9_arm3':
 			return TSKindId.ImaginaryLiteralArm9Arm3;
-		case 'rune_literal_arm1':
-			return TSKindId.RuneLiteralArm1;
-		case 'rune_literal_arm2_arm1':
-			return TSKindId.RuneLiteralArm2Arm1;
-		case 'rune_literal_arm2_arm2':
-			return TSKindId.RuneLiteralArm2Arm2;
-		case 'rune_literal_arm2_arm3':
-			return TSKindId.RuneLiteralArm2Arm3;
-		case 'rune_literal_arm2_arm4':
-			return TSKindId.RuneLiteralArm2Arm4;
-		case 'rune_literal_arm2_arm5':
-			return TSKindId.RuneLiteralArm2Arm5;
 		case 'comment_arm1':
 			return TSKindId.CommentArm1;
 		case 'comment_arm2':
@@ -995,6 +983,18 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.CaretEq;
 		case 'chan_keyword':
 			return TSKindId.ChanKeyword;
+		case 'rune_literal_plain':
+			return TSKindId.RuneLiteralPlain;
+		case 'rune_literal_escaped_hex_byte':
+			return TSKindId.RuneLiteralEscapedHexByte;
+		case 'rune_literal_escaped_octal_byte':
+			return TSKindId.RuneLiteralEscapedOctalByte;
+		case 'rune_literal_escaped_little_u':
+			return TSKindId.RuneLiteralEscapedLittleU;
+		case 'rune_literal_escaped_big_u':
+			return TSKindId.RuneLiteralEscapedBigU;
+		case 'rune_literal_escaped_char':
+			return TSKindId.RuneLiteralEscapedChar;
 		case '_tight':
 			return TSKindId.Tight;
 		case '_space':
@@ -1217,8 +1217,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.FloatLiteralArm4;
 		case 'imaginary_literal_arm9':
 			return TSKindId.ImaginaryLiteralArm9;
-		case 'rune_literal_arm2':
-			return TSKindId.RuneLiteralArm2;
 		case 'source_file_arm1':
 			return TSKindId.SourceFileArm1;
 		case 'source_file_arm2':
@@ -1283,6 +1281,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ChannelTypeSendOnly;
 		case 'channel_type_receive_only':
 			return TSKindId.ChannelTypeReceiveOnly;
+		case 'rune_literal_escaped':
+			return TSKindId.RuneLiteralEscaped;
 		case 'source_file_repeat1':
 			return TSKindId.SourceFileRepeat1;
 		case 'const_spec_repeat1':
@@ -1635,8 +1635,8 @@ export enum ImaginaryLiteralKind {
 }
 
 export enum RuneLiteralKind {
-	RuneLiteralArm1 = 'rune_literal_arm1',
-	RuneLiteralArm2 = 'rune_literal_arm2'
+	RuneLiteralPlain = 'rune_literal_plain',
+	RuneLiteralEscaped = 'rune_literal_escaped'
 }
 
 export enum CommentKind {
@@ -1656,12 +1656,12 @@ export enum ImaginaryLiteralArm9Kind {
 	ImaginaryLiteralArm9Arm3 = 'imaginary_literal_arm9_arm3'
 }
 
-export enum RuneLiteralArm2Kind {
-	RuneLiteralArm2Arm1 = 'rune_literal_arm2_arm1',
-	RuneLiteralArm2Arm2 = 'rune_literal_arm2_arm2',
-	RuneLiteralArm2Arm3 = 'rune_literal_arm2_arm3',
-	RuneLiteralArm2Arm4 = 'rune_literal_arm2_arm4',
-	RuneLiteralArm2Arm5 = 'rune_literal_arm2_arm5'
+export enum RuneLiteralEscapedKind {
+	RuneLiteralEscapedHexByte = 'rune_literal_escaped_hex_byte',
+	RuneLiteralEscapedOctalByte = 'rune_literal_escaped_octal_byte',
+	RuneLiteralEscapedLittleU = 'rune_literal_escaped_little_u',
+	RuneLiteralEscapedBigU = 'rune_literal_escaped_big_u',
+	RuneLiteralEscapedChar = 'rune_literal_escaped_char'
 }
 
 export enum LayoutKind {
@@ -4023,78 +4023,6 @@ export interface ImaginaryLiteralArm9Arm3 {
 	readonly content: () => string;
 }
 
-export interface RuneLiteralArm1 {
-	readonly $type: TSKindId.RuneLiteralArm1;
-	readonly _content: string;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
-	};
-	readonly content: () => string;
-}
-
-export interface RuneLiteralArm2Arm1 {
-	readonly $type: TSKindId.RuneLiteralArm2Arm1;
-	readonly _content: string;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
-	};
-	readonly content: () => string;
-}
-
-export interface RuneLiteralArm2Arm2 {
-	readonly $type: TSKindId.RuneLiteralArm2Arm2;
-	readonly _content: string;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
-	};
-	readonly content: () => string;
-}
-
-export interface RuneLiteralArm2Arm3 {
-	readonly $type: TSKindId.RuneLiteralArm2Arm3;
-	readonly _content: string;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
-	};
-	readonly content: () => string;
-}
-
-export interface RuneLiteralArm2Arm4 {
-	readonly $type: TSKindId.RuneLiteralArm2Arm4;
-	readonly _content: string;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
-	};
-	readonly content: () => string;
-}
-
-export interface RuneLiteralArm2Arm5 {
-	readonly $type: TSKindId.RuneLiteralArm2Arm5;
-	readonly _content: 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"';
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>;
-	};
-	readonly content: () => 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"';
-}
-
 export interface CommentArm1 {
 	readonly $type: TSKindId.CommentArm1;
 	readonly _content: string;
@@ -4796,6 +4724,78 @@ export interface ChannelTypeReceiveOnly {
 	readonly value: () => Type;
 }
 
+export interface RuneLiteralPlain {
+	readonly $type: TSKindId.RuneLiteralPlain;
+	readonly _content: string;
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<string>;
+	};
+	readonly content: () => string;
+}
+
+export interface RuneLiteralEscapedHexByte {
+	readonly $type: TSKindId.RuneLiteralEscapedHexByte;
+	readonly _content: string;
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<string>;
+	};
+	readonly content: () => string;
+}
+
+export interface RuneLiteralEscapedOctalByte {
+	readonly $type: TSKindId.RuneLiteralEscapedOctalByte;
+	readonly _content: string;
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<string>;
+	};
+	readonly content: () => string;
+}
+
+export interface RuneLiteralEscapedLittleU {
+	readonly $type: TSKindId.RuneLiteralEscapedLittleU;
+	readonly _content: string;
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<string>;
+	};
+	readonly content: () => string;
+}
+
+export interface RuneLiteralEscapedBigU {
+	readonly $type: TSKindId.RuneLiteralEscapedBigU;
+	readonly _content: string;
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<string>;
+	};
+	readonly content: () => string;
+}
+
+export interface RuneLiteralEscapedChar {
+	readonly $type: TSKindId.RuneLiteralEscapedChar;
+	readonly _content: 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"';
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>;
+	};
+	readonly content: () => 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"';
+}
+
 export interface TypeConstraint {
 	readonly $type: TSKindId.TypeConstraint;
 	readonly _type: NonEmptyArray<Type>;
@@ -4932,7 +4932,7 @@ export type ImaginaryLiteral =
 	| ImaginaryLiteralArm8
 	| ImaginaryLiteralArm9;
 
-export type RuneLiteral = RuneLiteralArm1 | RuneLiteralArm2;
+export type RuneLiteral = RuneLiteralPlain | RuneLiteralEscaped;
 
 export type Comment = CommentArm1 | CommentArm2;
 
@@ -4940,12 +4940,12 @@ export type FloatLiteralArm4 = FloatLiteralArm4Arm1 | FloatLiteralArm4Arm2 | Flo
 
 export type ImaginaryLiteralArm9 = ImaginaryLiteralArm9Arm1 | ImaginaryLiteralArm9Arm2 | ImaginaryLiteralArm9Arm3;
 
-export type RuneLiteralArm2 =
-	| RuneLiteralArm2Arm1
-	| RuneLiteralArm2Arm2
-	| RuneLiteralArm2Arm3
-	| RuneLiteralArm2Arm4
-	| RuneLiteralArm2Arm5;
+export type RuneLiteralEscaped =
+	| RuneLiteralEscapedHexByte
+	| RuneLiteralEscapedOctalByte
+	| RuneLiteralEscapedLittleU
+	| RuneLiteralEscapedBigU
+	| RuneLiteralEscapedChar;
 
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline | Indent | Dedent;
 
@@ -5033,10 +5033,10 @@ export namespace ImaginaryLiteralArm9 {
 	export type Parsed = SupertypeSurface<ImaginaryLiteralArm9, ParsedByKindId>;
 }
 
-export namespace RuneLiteralArm2 {
-	export type Kind = 'rune_literal_arm2';
-	export type Bound = SupertypeSurface<RuneLiteralArm2, BoundByKindId>;
-	export type Parsed = SupertypeSurface<RuneLiteralArm2, ParsedByKindId>;
+export namespace RuneLiteralEscaped {
+	export type Kind = 'rune_literal_escaped';
+	export type Bound = SupertypeSurface<RuneLiteralEscaped, BoundByKindId>;
+	export type Parsed = SupertypeSurface<RuneLiteralEscaped, ParsedByKindId>;
 }
 
 export namespace Layout {
@@ -8145,90 +8145,6 @@ export interface ImaginaryLiteralArm9Arm3Ns extends NodeNs<
 	readonly BuildArgs: ImaginaryLiteralArm9Arm3.BuildArgs;
 	readonly LooseArgs: ImaginaryLiteralArm9Arm3.LooseArgs;
 }
-export interface RuneLiteralArm1Ns extends NodeNs<
-	RuneLiteralArm1,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	RuneLiteralArm1.Bound,
-	'content',
-	TSKindId.RuneLiteralArm1,
-	RuneLiteralArm1.Parsed,
-	never
-> {
-	readonly BuildArgs: RuneLiteralArm1.BuildArgs;
-	readonly LooseArgs: RuneLiteralArm1.LooseArgs;
-}
-export interface RuneLiteralArm2Arm1Ns extends NodeNs<
-	RuneLiteralArm2Arm1,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	RuneLiteralArm2Arm1.Bound,
-	'content',
-	TSKindId.RuneLiteralArm2Arm1,
-	RuneLiteralArm2Arm1.Parsed,
-	never
-> {
-	readonly BuildArgs: RuneLiteralArm2Arm1.BuildArgs;
-	readonly LooseArgs: RuneLiteralArm2Arm1.LooseArgs;
-}
-export interface RuneLiteralArm2Arm2Ns extends NodeNs<
-	RuneLiteralArm2Arm2,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	RuneLiteralArm2Arm2.Bound,
-	'content',
-	TSKindId.RuneLiteralArm2Arm2,
-	RuneLiteralArm2Arm2.Parsed,
-	never
-> {
-	readonly BuildArgs: RuneLiteralArm2Arm2.BuildArgs;
-	readonly LooseArgs: RuneLiteralArm2Arm2.LooseArgs;
-}
-export interface RuneLiteralArm2Arm3Ns extends NodeNs<
-	RuneLiteralArm2Arm3,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	RuneLiteralArm2Arm3.Bound,
-	'content',
-	TSKindId.RuneLiteralArm2Arm3,
-	RuneLiteralArm2Arm3.Parsed,
-	never
-> {
-	readonly BuildArgs: RuneLiteralArm2Arm3.BuildArgs;
-	readonly LooseArgs: RuneLiteralArm2Arm3.LooseArgs;
-}
-export interface RuneLiteralArm2Arm4Ns extends NodeNs<
-	RuneLiteralArm2Arm4,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	RuneLiteralArm2Arm4.Bound,
-	'content',
-	TSKindId.RuneLiteralArm2Arm4,
-	RuneLiteralArm2Arm4.Parsed,
-	never
-> {
-	readonly BuildArgs: RuneLiteralArm2Arm4.BuildArgs;
-	readonly LooseArgs: RuneLiteralArm2Arm4.LooseArgs;
-}
-export interface RuneLiteralArm2Arm5Ns extends NodeNs<
-	RuneLiteralArm2Arm5,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	RuneLiteralArm2Arm5.Bound,
-	'content',
-	TSKindId.RuneLiteralArm2Arm5,
-	RuneLiteralArm2Arm5.Parsed,
-	never
-> {
-	readonly BuildArgs: RuneLiteralArm2Arm5.BuildArgs;
-	readonly LooseArgs: RuneLiteralArm2Arm5.LooseArgs;
-}
 export interface CommentArm1Ns extends NodeNs<
 	CommentArm1,
 	LeafScalarMap,
@@ -8691,6 +8607,90 @@ export interface ChannelTypeReceiveOnlyNs extends NodeNs<
 	readonly BuildArgs: ChannelTypeReceiveOnly.BuildArgs;
 	readonly LooseArgs: ChannelTypeReceiveOnly.LooseArgs;
 }
+export interface RuneLiteralPlainNs extends NodeNs<
+	RuneLiteralPlain,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	RuneLiteralPlain.Bound,
+	'content',
+	TSKindId.RuneLiteralPlain,
+	RuneLiteralPlain.Parsed,
+	never
+> {
+	readonly BuildArgs: RuneLiteralPlain.BuildArgs;
+	readonly LooseArgs: RuneLiteralPlain.LooseArgs;
+}
+export interface RuneLiteralEscapedHexByteNs extends NodeNs<
+	RuneLiteralEscapedHexByte,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	RuneLiteralEscapedHexByte.Bound,
+	'content',
+	TSKindId.RuneLiteralEscapedHexByte,
+	RuneLiteralEscapedHexByte.Parsed,
+	never
+> {
+	readonly BuildArgs: RuneLiteralEscapedHexByte.BuildArgs;
+	readonly LooseArgs: RuneLiteralEscapedHexByte.LooseArgs;
+}
+export interface RuneLiteralEscapedOctalByteNs extends NodeNs<
+	RuneLiteralEscapedOctalByte,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	RuneLiteralEscapedOctalByte.Bound,
+	'content',
+	TSKindId.RuneLiteralEscapedOctalByte,
+	RuneLiteralEscapedOctalByte.Parsed,
+	never
+> {
+	readonly BuildArgs: RuneLiteralEscapedOctalByte.BuildArgs;
+	readonly LooseArgs: RuneLiteralEscapedOctalByte.LooseArgs;
+}
+export interface RuneLiteralEscapedLittleUNs extends NodeNs<
+	RuneLiteralEscapedLittleU,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	RuneLiteralEscapedLittleU.Bound,
+	'content',
+	TSKindId.RuneLiteralEscapedLittleU,
+	RuneLiteralEscapedLittleU.Parsed,
+	never
+> {
+	readonly BuildArgs: RuneLiteralEscapedLittleU.BuildArgs;
+	readonly LooseArgs: RuneLiteralEscapedLittleU.LooseArgs;
+}
+export interface RuneLiteralEscapedBigUNs extends NodeNs<
+	RuneLiteralEscapedBigU,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	RuneLiteralEscapedBigU.Bound,
+	'content',
+	TSKindId.RuneLiteralEscapedBigU,
+	RuneLiteralEscapedBigU.Parsed,
+	never
+> {
+	readonly BuildArgs: RuneLiteralEscapedBigU.BuildArgs;
+	readonly LooseArgs: RuneLiteralEscapedBigU.LooseArgs;
+}
+export interface RuneLiteralEscapedCharNs extends NodeNs<
+	RuneLiteralEscapedChar,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	RuneLiteralEscapedChar.Bound,
+	'content',
+	TSKindId.RuneLiteralEscapedChar,
+	RuneLiteralEscapedChar.Parsed,
+	never
+> {
+	readonly BuildArgs: RuneLiteralEscapedChar.BuildArgs;
+	readonly LooseArgs: RuneLiteralEscapedChar.LooseArgs;
+}
 export interface TypeConstraintNs extends NodeNs<
 	TypeConstraint,
 	LeafScalarMap,
@@ -8890,12 +8890,6 @@ export interface NamespaceMap {
 	[TSKindId.ImaginaryLiteralArm9Arm1]: ImaginaryLiteralArm9Arm1Ns;
 	[TSKindId.ImaginaryLiteralArm9Arm2]: ImaginaryLiteralArm9Arm2Ns;
 	[TSKindId.ImaginaryLiteralArm9Arm3]: ImaginaryLiteralArm9Arm3Ns;
-	[TSKindId.RuneLiteralArm1]: RuneLiteralArm1Ns;
-	[TSKindId.RuneLiteralArm2Arm1]: RuneLiteralArm2Arm1Ns;
-	[TSKindId.RuneLiteralArm2Arm2]: RuneLiteralArm2Arm2Ns;
-	[TSKindId.RuneLiteralArm2Arm3]: RuneLiteralArm2Arm3Ns;
-	[TSKindId.RuneLiteralArm2Arm4]: RuneLiteralArm2Arm4Ns;
-	[TSKindId.RuneLiteralArm2Arm5]: RuneLiteralArm2Arm5Ns;
 	[TSKindId.CommentArm1]: CommentArm1Ns;
 	[TSKindId.CommentArm2]: CommentArm2Ns;
 	[TSKindId.SourceFileArm1]: SourceFileArm1Ns;
@@ -8929,6 +8923,12 @@ export interface NamespaceMap {
 	[TSKindId.ChannelTypeBidirectional]: ChannelTypeBidirectionalNs;
 	[TSKindId.ChannelTypeSendOnly]: ChannelTypeSendOnlyNs;
 	[TSKindId.ChannelTypeReceiveOnly]: ChannelTypeReceiveOnlyNs;
+	[TSKindId.RuneLiteralPlain]: RuneLiteralPlainNs;
+	[TSKindId.RuneLiteralEscapedHexByte]: RuneLiteralEscapedHexByteNs;
+	[TSKindId.RuneLiteralEscapedOctalByte]: RuneLiteralEscapedOctalByteNs;
+	[TSKindId.RuneLiteralEscapedLittleU]: RuneLiteralEscapedLittleUNs;
+	[TSKindId.RuneLiteralEscapedBigU]: RuneLiteralEscapedBigUNs;
+	[TSKindId.RuneLiteralEscapedChar]: RuneLiteralEscapedCharNs;
 	[TSKindId.TypeConstraint]: TypeConstraintNs;
 	[TSKindId.Dot]: DotNs;
 	[TSKindId.BlankIdentifier]: BlankIdentifierNs;
@@ -9067,12 +9067,6 @@ export interface BoundByKindId {
 	[TSKindId.ImaginaryLiteralArm9Arm1]: ImaginaryLiteralArm9Arm1.Bound;
 	[TSKindId.ImaginaryLiteralArm9Arm2]: ImaginaryLiteralArm9Arm2.Bound;
 	[TSKindId.ImaginaryLiteralArm9Arm3]: ImaginaryLiteralArm9Arm3.Bound;
-	[TSKindId.RuneLiteralArm1]: RuneLiteralArm1.Bound;
-	[TSKindId.RuneLiteralArm2Arm1]: RuneLiteralArm2Arm1.Bound;
-	[TSKindId.RuneLiteralArm2Arm2]: RuneLiteralArm2Arm2.Bound;
-	[TSKindId.RuneLiteralArm2Arm3]: RuneLiteralArm2Arm3.Bound;
-	[TSKindId.RuneLiteralArm2Arm4]: RuneLiteralArm2Arm4.Bound;
-	[TSKindId.RuneLiteralArm2Arm5]: RuneLiteralArm2Arm5.Bound;
 	[TSKindId.CommentArm1]: CommentArm1.Bound;
 	[TSKindId.CommentArm2]: CommentArm2.Bound;
 	[TSKindId.SourceFileArm1]: SourceFileArm1.Bound;
@@ -9106,6 +9100,12 @@ export interface BoundByKindId {
 	[TSKindId.ChannelTypeBidirectional]: ChannelTypeBidirectional.Bound;
 	[TSKindId.ChannelTypeSendOnly]: ChannelTypeSendOnly.Bound;
 	[TSKindId.ChannelTypeReceiveOnly]: ChannelTypeReceiveOnly.Bound;
+	[TSKindId.RuneLiteralPlain]: RuneLiteralPlain.Bound;
+	[TSKindId.RuneLiteralEscapedHexByte]: RuneLiteralEscapedHexByte.Bound;
+	[TSKindId.RuneLiteralEscapedOctalByte]: RuneLiteralEscapedOctalByte.Bound;
+	[TSKindId.RuneLiteralEscapedLittleU]: RuneLiteralEscapedLittleU.Bound;
+	[TSKindId.RuneLiteralEscapedBigU]: RuneLiteralEscapedBigU.Bound;
+	[TSKindId.RuneLiteralEscapedChar]: RuneLiteralEscapedChar.Bound;
 	[TSKindId.TypeConstraint]: TypeConstraint.Bound;
 	[TSKindId.SourceFileText]: SourceFileText.Bound;
 	[TSKindId.Identifier]: Identifier.Bound;
@@ -9227,12 +9227,6 @@ export interface ParsedByKindId {
 	[TSKindId.ImaginaryLiteralArm9Arm1]: ImaginaryLiteralArm9Arm1.Parsed;
 	[TSKindId.ImaginaryLiteralArm9Arm2]: ImaginaryLiteralArm9Arm2.Parsed;
 	[TSKindId.ImaginaryLiteralArm9Arm3]: ImaginaryLiteralArm9Arm3.Parsed;
-	[TSKindId.RuneLiteralArm1]: RuneLiteralArm1.Parsed;
-	[TSKindId.RuneLiteralArm2Arm1]: RuneLiteralArm2Arm1.Parsed;
-	[TSKindId.RuneLiteralArm2Arm2]: RuneLiteralArm2Arm2.Parsed;
-	[TSKindId.RuneLiteralArm2Arm3]: RuneLiteralArm2Arm3.Parsed;
-	[TSKindId.RuneLiteralArm2Arm4]: RuneLiteralArm2Arm4.Parsed;
-	[TSKindId.RuneLiteralArm2Arm5]: RuneLiteralArm2Arm5.Parsed;
 	[TSKindId.CommentArm1]: CommentArm1.Parsed;
 	[TSKindId.CommentArm2]: CommentArm2.Parsed;
 	[TSKindId.SourceFileArm1]: SourceFileArm1.Parsed;
@@ -9266,6 +9260,12 @@ export interface ParsedByKindId {
 	[TSKindId.ChannelTypeBidirectional]: ChannelTypeBidirectional.Parsed;
 	[TSKindId.ChannelTypeSendOnly]: ChannelTypeSendOnly.Parsed;
 	[TSKindId.ChannelTypeReceiveOnly]: ChannelTypeReceiveOnly.Parsed;
+	[TSKindId.RuneLiteralPlain]: RuneLiteralPlain.Parsed;
+	[TSKindId.RuneLiteralEscapedHexByte]: RuneLiteralEscapedHexByte.Parsed;
+	[TSKindId.RuneLiteralEscapedOctalByte]: RuneLiteralEscapedOctalByte.Parsed;
+	[TSKindId.RuneLiteralEscapedLittleU]: RuneLiteralEscapedLittleU.Parsed;
+	[TSKindId.RuneLiteralEscapedBigU]: RuneLiteralEscapedBigU.Parsed;
+	[TSKindId.RuneLiteralEscapedChar]: RuneLiteralEscapedChar.Parsed;
 	[TSKindId.TypeConstraint]: TypeConstraint.Parsed;
 	[TSKindId.SourceFileText]: SourceFileText.Parsed;
 	[TSKindId.Identifier]: Identifier.Parsed;
@@ -9481,12 +9481,6 @@ export interface TypeKeyOf {
 	[TSKindId.ImaginaryLiteralArm9Arm1]: 'imaginaryLiteralArm9Arm1';
 	[TSKindId.ImaginaryLiteralArm9Arm2]: 'imaginaryLiteralArm9Arm2';
 	[TSKindId.ImaginaryLiteralArm9Arm3]: 'imaginaryLiteralArm9Arm3';
-	[TSKindId.RuneLiteralArm1]: 'runeLiteralArm1';
-	[TSKindId.RuneLiteralArm2Arm1]: 'runeLiteralArm2Arm1';
-	[TSKindId.RuneLiteralArm2Arm2]: 'runeLiteralArm2Arm2';
-	[TSKindId.RuneLiteralArm2Arm3]: 'runeLiteralArm2Arm3';
-	[TSKindId.RuneLiteralArm2Arm4]: 'runeLiteralArm2Arm4';
-	[TSKindId.RuneLiteralArm2Arm5]: 'runeLiteralArm2Arm5';
 	[TSKindId.CommentArm1]: 'commentArm1';
 	[TSKindId.CommentArm2]: 'commentArm2';
 	[TSKindId.SourceFileArm1]: 'sourceFileArm1';
@@ -9520,6 +9514,12 @@ export interface TypeKeyOf {
 	[TSKindId.ChannelTypeBidirectional]: 'channelTypeBidirectional';
 	[TSKindId.ChannelTypeSendOnly]: 'channelTypeSendOnly';
 	[TSKindId.ChannelTypeReceiveOnly]: 'channelTypeReceiveOnly';
+	[TSKindId.RuneLiteralPlain]: 'runeLiteralPlain';
+	[TSKindId.RuneLiteralEscapedHexByte]: 'runeLiteralEscapedHexByte';
+	[TSKindId.RuneLiteralEscapedOctalByte]: 'runeLiteralEscapedOctalByte';
+	[TSKindId.RuneLiteralEscapedLittleU]: 'runeLiteralEscapedLittleU';
+	[TSKindId.RuneLiteralEscapedBigU]: 'runeLiteralEscapedBigU';
+	[TSKindId.RuneLiteralEscapedChar]: 'runeLiteralEscapedChar';
 	[TSKindId.TypeConstraint]: 'typeConstraint';
 	[TSKindId.Dot]: 'dot';
 	[TSKindId.BlankIdentifier]: 'blankIdentifier';
@@ -12458,155 +12458,6 @@ export namespace ImaginaryLiteralArm9Arm3 {
 	export type LooseArgs = [content: string, affix?: true] | [text: `${string}i`, affix: false];
 	export type Kind = TSKindId.ImaginaryLiteralArm9Arm3;
 }
-export namespace RuneLiteralArm1 {
-	export type Config = ConfigFor<TSKindId.RuneLiteralArm1>;
-	export interface Bound extends BoundOf<T.RuneLiteralArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.RuneLiteralArm1['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.RuneLiteralArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.RuneLiteralArm1['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.RuneLiteralArm1['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.RuneLiteralArm1>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralArm1>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type Kind = TSKindId.RuneLiteralArm1;
-}
-export namespace RuneLiteralArm2Arm1 {
-	export type Config = ConfigFor<TSKindId.RuneLiteralArm2Arm1>;
-	export interface Bound extends BoundOf<T.RuneLiteralArm2Arm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.RuneLiteralArm2Arm1['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.RuneLiteralArm2Arm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.RuneLiteralArm2Arm1['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.RuneLiteralArm2Arm1['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.RuneLiteralArm2Arm1>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralArm2Arm1>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type Kind = TSKindId.RuneLiteralArm2Arm1;
-}
-export namespace RuneLiteralArm2Arm2 {
-	export type Config = ConfigFor<TSKindId.RuneLiteralArm2Arm2>;
-	export interface Bound extends BoundOf<T.RuneLiteralArm2Arm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.RuneLiteralArm2Arm2['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.RuneLiteralArm2Arm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.RuneLiteralArm2Arm2['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.RuneLiteralArm2Arm2['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.RuneLiteralArm2Arm2>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralArm2Arm2>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type Kind = TSKindId.RuneLiteralArm2Arm2;
-}
-export namespace RuneLiteralArm2Arm3 {
-	export type Config = ConfigFor<TSKindId.RuneLiteralArm2Arm3>;
-	export interface Bound extends BoundOf<T.RuneLiteralArm2Arm3, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.RuneLiteralArm2Arm3['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.RuneLiteralArm2Arm3, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.RuneLiteralArm2Arm3['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.RuneLiteralArm2Arm3['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.RuneLiteralArm2Arm3>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralArm2Arm3>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type Kind = TSKindId.RuneLiteralArm2Arm3;
-}
-export namespace RuneLiteralArm2Arm4 {
-	export type Config = ConfigFor<TSKindId.RuneLiteralArm2Arm4>;
-	export interface Bound extends BoundOf<T.RuneLiteralArm2Arm4, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.RuneLiteralArm2Arm4['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.RuneLiteralArm2Arm4, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.RuneLiteralArm2Arm4['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.RuneLiteralArm2Arm4['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.RuneLiteralArm2Arm4>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralArm2Arm4>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type Kind = TSKindId.RuneLiteralArm2Arm4;
-}
-export namespace RuneLiteralArm2Arm5 {
-	export type Config = ConfigFor<TSKindId.RuneLiteralArm2Arm5>;
-	export interface Bound extends BoundOf<T.RuneLiteralArm2Arm5, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.RuneLiteralArm2Arm5['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.RuneLiteralArm2Arm5, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.RuneLiteralArm2Arm5['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.RuneLiteralArm2Arm5['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.RuneLiteralArm2Arm5> | string;
-	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralArm2Arm5>;
-	export type BuildArgs = [value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>];
-	export type LooseArgs = [value: T.RuneLiteralArm2Arm5.Loose];
-	export type Kind = TSKindId.RuneLiteralArm2Arm5;
-}
 export namespace CommentArm1 {
 	export type Config = ConfigFor<TSKindId.CommentArm1>;
 	export interface Bound extends BoundOf<T.CommentArm1, BoundByKindId>, NodeMethods, HoldsSource {
@@ -13778,6 +13629,155 @@ export namespace ChannelTypeReceiveOnly {
 	export type BuildArgs = [value: Admit<T.Type>];
 	export type LooseArgs = [value: T.ChannelTypeReceiveOnly.Loose];
 	export type Kind = TSKindId.ChannelTypeReceiveOnly;
+}
+export namespace RuneLiteralPlain {
+	export type Config = ConfigFor<TSKindId.RuneLiteralPlain>;
+	export interface Bound extends BoundOf<T.RuneLiteralPlain, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.RuneLiteralPlain['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.RuneLiteralPlain, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.RuneLiteralPlain['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.RuneLiteralPlain['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.RuneLiteralPlain>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralPlain>;
+	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type Kind = TSKindId.RuneLiteralPlain;
+}
+export namespace RuneLiteralEscapedHexByte {
+	export type Config = ConfigFor<TSKindId.RuneLiteralEscapedHexByte>;
+	export interface Bound extends BoundOf<T.RuneLiteralEscapedHexByte, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.RuneLiteralEscapedHexByte['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.RuneLiteralEscapedHexByte, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.RuneLiteralEscapedHexByte['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.RuneLiteralEscapedHexByte['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedHexByte>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedHexByte>;
+	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type Kind = TSKindId.RuneLiteralEscapedHexByte;
+}
+export namespace RuneLiteralEscapedOctalByte {
+	export type Config = ConfigFor<TSKindId.RuneLiteralEscapedOctalByte>;
+	export interface Bound extends BoundOf<T.RuneLiteralEscapedOctalByte, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.RuneLiteralEscapedOctalByte['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.RuneLiteralEscapedOctalByte, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.RuneLiteralEscapedOctalByte['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.RuneLiteralEscapedOctalByte['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedOctalByte>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedOctalByte>;
+	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type Kind = TSKindId.RuneLiteralEscapedOctalByte;
+}
+export namespace RuneLiteralEscapedLittleU {
+	export type Config = ConfigFor<TSKindId.RuneLiteralEscapedLittleU>;
+	export interface Bound extends BoundOf<T.RuneLiteralEscapedLittleU, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.RuneLiteralEscapedLittleU['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.RuneLiteralEscapedLittleU, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.RuneLiteralEscapedLittleU['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.RuneLiteralEscapedLittleU['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedLittleU>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedLittleU>;
+	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type Kind = TSKindId.RuneLiteralEscapedLittleU;
+}
+export namespace RuneLiteralEscapedBigU {
+	export type Config = ConfigFor<TSKindId.RuneLiteralEscapedBigU>;
+	export interface Bound extends BoundOf<T.RuneLiteralEscapedBigU, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.RuneLiteralEscapedBigU['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.RuneLiteralEscapedBigU, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.RuneLiteralEscapedBigU['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.RuneLiteralEscapedBigU['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedBigU>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedBigU>;
+	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type Kind = TSKindId.RuneLiteralEscapedBigU;
+}
+export namespace RuneLiteralEscapedChar {
+	export type Config = ConfigFor<TSKindId.RuneLiteralEscapedChar>;
+	export interface Bound extends BoundOf<T.RuneLiteralEscapedChar, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.RuneLiteralEscapedChar['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.RuneLiteralEscapedChar, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.RuneLiteralEscapedChar['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.RuneLiteralEscapedChar['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedChar> | string;
+	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedChar>;
+	export type BuildArgs = [value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>];
+	export type LooseArgs = [value: T.RuneLiteralEscapedChar.Loose];
+	export type Kind = TSKindId.RuneLiteralEscapedChar;
 }
 export namespace TypeConstraint {
 	export type Config = ConfigFor<TSKindId.TypeConstraint>;

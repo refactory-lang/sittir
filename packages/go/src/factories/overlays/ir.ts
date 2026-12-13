@@ -97,7 +97,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly floatLiteralArm4Arm1: Builders['buildFloatLiteralArm4Arm1'];
 	readonly floatLiteralArm4Arm2: Builders['buildFloatLiteralArm4Arm2'];
 	readonly floatLiteralArm4Arm3: Builders['buildFloatLiteralArm4Arm3'];
-	readonly runeLiteralArm2Arm5: Builders['buildRuneLiteralArm2Arm5'];
 	readonly importSpecs: Builders['buildImportSpecs'];
 	readonly typeParameterDeclarations: Builders['buildTypeParameterDeclarations'];
 	readonly parameterListElements: Builders['buildParameterListElements'];
@@ -114,6 +113,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly channelTypeBidirectional: Builders['buildChannelTypeBidirectional'];
 	readonly channelTypeSendOnly: Builders['buildChannelTypeSendOnly'];
 	readonly channelTypeReceiveOnly: Builders['buildChannelTypeReceiveOnly'];
+	readonly runeLiteralEscapedChar: Builders['buildRuneLiteralEscapedChar'];
 	readonly typeConstraint: Builders['buildTypeConstraint'];
 	readonly channelType: Overlay.Routes<Builders>['channelType'];
 	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
@@ -122,7 +122,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly comment: Overlay.Routes<Builders>['comment'];
 	readonly floatLiteralArm4: Overlay.Routes<Builders>['floatLiteralArm4'];
 	readonly imaginaryLiteralArm9: Overlay.Routes<Builders>['imaginaryLiteralArm9'];
-	readonly runeLiteralArm2: Overlay.Routes<Builders>['runeLiteralArm2'];
+	readonly runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'];
 	readonly simpleType: Overlay.Routes<Builders>['simpleType'];
 	readonly floatLiteral: Overlay.Routes<Builders>['floatLiteral'];
 	readonly imaginaryLiteral: Overlay.Routes<Builders>['imaginaryLiteral'];
@@ -153,13 +153,13 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly imaginaryLiteralArm9Arm1: typeof F.buildImaginaryLiteralArm9Arm1;
 	readonly imaginaryLiteralArm9Arm2: typeof F.buildImaginaryLiteralArm9Arm2;
 	readonly imaginaryLiteralArm9Arm3: typeof F.buildImaginaryLiteralArm9Arm3;
-	readonly runeLiteralArm1: typeof F.buildRuneLiteralArm1;
-	readonly runeLiteralArm2Arm1: typeof F.buildRuneLiteralArm2Arm1;
-	readonly runeLiteralArm2Arm2: typeof F.buildRuneLiteralArm2Arm2;
-	readonly runeLiteralArm2Arm3: typeof F.buildRuneLiteralArm2Arm3;
-	readonly runeLiteralArm2Arm4: typeof F.buildRuneLiteralArm2Arm4;
 	readonly commentArm1: typeof F.buildCommentArm1;
 	readonly commentArm2: typeof F.buildCommentArm2;
+	readonly runeLiteralPlain: typeof F.buildRuneLiteralPlain;
+	readonly runeLiteralEscapedHexByte: typeof F.buildRuneLiteralEscapedHexByte;
+	readonly runeLiteralEscapedOctalByte: typeof F.buildRuneLiteralEscapedOctalByte;
+	readonly runeLiteralEscapedLittleU: typeof F.buildRuneLiteralEscapedLittleU;
+	readonly runeLiteralEscapedBigU: typeof F.buildRuneLiteralEscapedBigU;
 	readonly sourceFileText: typeof F.buildSourceFileText;
 	readonly identifier: typeof F.buildIdentifier;
 	readonly rawStringLiteralContent: typeof F.buildRawStringLiteralContent;
@@ -520,13 +520,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			arm3: F.buildImaginaryLiteralArm9Arm3
 		} as const)
 	);
-	const runeLiteralArm2: Overlay.Routes<Builders>['runeLiteralArm2'] = Object.freeze(
-		Object.assign(delegate(F.buildRuneLiteralArm2Arm1), {
-			arm1: F.buildRuneLiteralArm2Arm1,
-			runeLiteralArm2Arm2: F.buildRuneLiteralArm2Arm2,
-			arm3: F.buildRuneLiteralArm2Arm3,
-			arm4: F.buildRuneLiteralArm2Arm4,
-			arm5: $at('buildRuneLiteralArm2Arm5')
+	const runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'] = Object.freeze(
+		Object.assign(delegate(F.buildRuneLiteralEscapedHexByte), {
+			hexByte: F.buildRuneLiteralEscapedHexByte,
+			octalByte: F.buildRuneLiteralEscapedOctalByte,
+			littleU: F.buildRuneLiteralEscapedLittleU,
+			bigU: F.buildRuneLiteralEscapedBigU,
+			char: $at('buildRuneLiteralEscapedChar')
 		} as const)
 	);
 	const simpleType: Overlay.Routes<Builders>['simpleType'] = Object.freeze({
@@ -565,7 +565,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const runeLiteral: Overlay.Routes<Builders>['runeLiteral'] = Object.freeze(
-		Object.assign(delegate(F.buildRuneLiteralArm1), { arm1: F.buildRuneLiteralArm1, arm2: runeLiteralArm2 } as const)
+		Object.assign(delegate(F.buildRuneLiteralPlain), {
+			plain: F.buildRuneLiteralPlain,
+			escaped: runeLiteralEscaped
+		} as const)
 	);
 	const type: Overlay.Routes<Builders>['type'] = Object.freeze({
 		simple: simpleType,
@@ -662,7 +665,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		floatLiteralArm4Arm1: $at('buildFloatLiteralArm4Arm1'),
 		floatLiteralArm4Arm2: $at('buildFloatLiteralArm4Arm2'),
 		floatLiteralArm4Arm3: $at('buildFloatLiteralArm4Arm3'),
-		runeLiteralArm2Arm5: $at('buildRuneLiteralArm2Arm5'),
 		importSpecs: $at('buildImportSpecs'),
 		typeParameterDeclarations: $at('buildTypeParameterDeclarations'),
 		parameterListElements: $at('buildParameterListElements'),
@@ -679,6 +681,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		channelTypeBidirectional: $at('buildChannelTypeBidirectional'),
 		channelTypeSendOnly: $at('buildChannelTypeSendOnly'),
 		channelTypeReceiveOnly: $at('buildChannelTypeReceiveOnly'),
+		runeLiteralEscapedChar: $at('buildRuneLiteralEscapedChar'),
 		typeConstraint: $at('buildTypeConstraint'),
 		channelType: channelType,
 		simpleStatement: simpleStatement,
@@ -687,7 +690,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		comment: comment,
 		floatLiteralArm4: floatLiteralArm4,
 		imaginaryLiteralArm9: imaginaryLiteralArm9,
-		runeLiteralArm2: runeLiteralArm2,
+		runeLiteralEscaped: runeLiteralEscaped,
 		simpleType: simpleType,
 		floatLiteral: floatLiteral,
 		imaginaryLiteral: imaginaryLiteral,
@@ -718,13 +721,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		imaginaryLiteralArm9Arm1: F.buildImaginaryLiteralArm9Arm1,
 		imaginaryLiteralArm9Arm2: F.buildImaginaryLiteralArm9Arm2,
 		imaginaryLiteralArm9Arm3: F.buildImaginaryLiteralArm9Arm3,
-		runeLiteralArm1: F.buildRuneLiteralArm1,
-		runeLiteralArm2Arm1: F.buildRuneLiteralArm2Arm1,
-		runeLiteralArm2Arm2: F.buildRuneLiteralArm2Arm2,
-		runeLiteralArm2Arm3: F.buildRuneLiteralArm2Arm3,
-		runeLiteralArm2Arm4: F.buildRuneLiteralArm2Arm4,
 		commentArm1: F.buildCommentArm1,
 		commentArm2: F.buildCommentArm2,
+		runeLiteralPlain: F.buildRuneLiteralPlain,
+		runeLiteralEscapedHexByte: F.buildRuneLiteralEscapedHexByte,
+		runeLiteralEscapedOctalByte: F.buildRuneLiteralEscapedOctalByte,
+		runeLiteralEscapedLittleU: F.buildRuneLiteralEscapedLittleU,
+		runeLiteralEscapedBigU: F.buildRuneLiteralEscapedBigU,
 		sourceFileText: F.buildSourceFileText,
 		identifier: F.buildIdentifier,
 		rawStringLiteralContent: F.buildRawStringLiteralContent,

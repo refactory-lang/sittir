@@ -160,16 +160,16 @@ export const _slotRe_buildImaginaryLiteralArm9Arm2_content =
 	/^(?:0(?:x|X)(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
 export const _slotRe_buildImaginaryLiteralArm9Arm3_content =
 	/^(?:0(?:x|X)\.(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildRuneLiteralArm1_content = /^(?:(?:[^'\\]))$/u;
-export const _slotRe_buildRuneLiteralArm2Arm1_content = /^(?:\\x(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
-export const _slotRe_buildRuneLiteralArm2Arm2_content = /^(?:\\(?:[0-7])(?:[0-7])(?:[0-7]))$/u;
-export const _slotRe_buildRuneLiteralArm2Arm3_content =
-	/^(?:\\u(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
-export const _slotRe_buildRuneLiteralArm2Arm4_content =
-	/^(?:\\U(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
-export const _slotRe_buildRuneLiteralArm2Arm5_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
 export const _slotRe_buildCommentArm1_content = /^(?:(?:[^\x0A]*))$/u;
 export const _slotRe_buildCommentArm2_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildRuneLiteralPlain_content = /^(?:(?:[^'\\]))$/u;
+export const _slotRe_buildRuneLiteralEscapedHexByte_content = /^(?:\\x(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
+export const _slotRe_buildRuneLiteralEscapedOctalByte_content = /^(?:\\(?:[0-7])(?:[0-7])(?:[0-7]))$/u;
+export const _slotRe_buildRuneLiteralEscapedLittleU_content =
+	/^(?:\\u(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
+export const _slotRe_buildRuneLiteralEscapedBigU_content =
+	/^(?:\\U(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
+export const _slotRe_buildRuneLiteralEscapedChar_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
 export const _delimited_buildCommentArm2: DelimitedSpec = {
 	kind: 'comment_arm2',
 	id: TSKindId.CommentArm2 as const,
@@ -9159,323 +9159,6 @@ export function objectImaginaryLiteralArm9Arm3$with$content(this: WithMembers, .
 	return callSetter(this, 'content', args);
 }
 
-export function buildRuneLiteralArm1(content: string, affix?: true): T.RuneLiteralArm1.Bound;
-export function buildRuneLiteralArm1(text: `'${string}'`, affix: false): T.RuneLiteralArm1.Bound;
-export function buildRuneLiteralArm1(input: string, affix: boolean = true): T.RuneLiteralArm1.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm1_content.test(_content))
-		throw new Error(`rune_literal_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm1', { content: _content });
-	const node = {
-		$type: TSKindId.RuneLiteralArm1 as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectRuneLiteralArm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildRuneLiteralArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectRuneLiteralArm1$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm1.Bound;
-}
-
-function buildRuneLiteralArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildRuneLiteralArm1(value)));
-	}
-	throw new Error(`rune_literal_arm1 has no $with.${setter}`);
-}
-export function objectRuneLiteralArm1$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRuneLiteralArm1$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRuneLiteralArm2Arm1(content: string, affix?: true): T.RuneLiteralArm2Arm1.Bound;
-export function buildRuneLiteralArm2Arm1(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm1.Bound;
-export function buildRuneLiteralArm2Arm1(input: string, affix: boolean = true): T.RuneLiteralArm2Arm1.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm1_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm1', { content: _content });
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm1 as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectRuneLiteralArm2Arm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildRuneLiteralArm2Arm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectRuneLiteralArm2Arm1$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm1.Bound;
-}
-
-function buildRuneLiteralArm2Arm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildRuneLiteralArm2Arm1(value)));
-	}
-	throw new Error(`rune_literal_arm2_arm1 has no $with.${setter}`);
-}
-export function objectRuneLiteralArm2Arm1$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRuneLiteralArm2Arm1$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRuneLiteralArm2Arm2(content: string, affix?: true): T.RuneLiteralArm2Arm2.Bound;
-export function buildRuneLiteralArm2Arm2(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm2.Bound;
-export function buildRuneLiteralArm2Arm2(input: string, affix: boolean = true): T.RuneLiteralArm2Arm2.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm2');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm2_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm2', { content: _content });
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm2 as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectRuneLiteralArm2Arm2$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildRuneLiteralArm2Arm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectRuneLiteralArm2Arm2$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm2.Bound;
-}
-
-function buildRuneLiteralArm2Arm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildRuneLiteralArm2Arm2(value)));
-	}
-	throw new Error(`rune_literal_arm2_arm2 has no $with.${setter}`);
-}
-export function objectRuneLiteralArm2Arm2$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRuneLiteralArm2Arm2$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRuneLiteralArm2Arm3(content: string, affix?: true): T.RuneLiteralArm2Arm3.Bound;
-export function buildRuneLiteralArm2Arm3(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm3.Bound;
-export function buildRuneLiteralArm2Arm3(input: string, affix: boolean = true): T.RuneLiteralArm2Arm3.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm3.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm3');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm3_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm3', { content: _content });
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm3 as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectRuneLiteralArm2Arm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildRuneLiteralArm2Arm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectRuneLiteralArm2Arm3$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm3.Bound;
-}
-
-function buildRuneLiteralArm2Arm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildRuneLiteralArm2Arm3(value)));
-	}
-	throw new Error(`rune_literal_arm2_arm3 has no $with.${setter}`);
-}
-export function objectRuneLiteralArm2Arm3$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRuneLiteralArm2Arm3$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRuneLiteralArm2Arm4(content: string, affix?: true): T.RuneLiteralArm2Arm4.Bound;
-export function buildRuneLiteralArm2Arm4(text: `'${string}'`, affix: false): T.RuneLiteralArm2Arm4.Bound;
-export function buildRuneLiteralArm2Arm4(input: string, affix: boolean = true): T.RuneLiteralArm2Arm4.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`rune_literal_arm2_arm4.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_arm2_arm4');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm4.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm4_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm4.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm4', { content: _content });
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm4 as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectRuneLiteralArm2Arm4$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildRuneLiteralArm2Arm4$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectRuneLiteralArm2Arm4$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm4.Bound;
-}
-
-function buildRuneLiteralArm2Arm4$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildRuneLiteralArm2Arm4(value)));
-	}
-	throw new Error(`rune_literal_arm2_arm4 has no $with.${setter}`);
-}
-export function objectRuneLiteralArm2Arm4$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRuneLiteralArm2Arm4$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRuneLiteralArm2Arm5<V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>>(
-	value: V & RefuseUndeclared<V>
-): T.RuneLiteralArm2Arm5.Bound;
-export function buildRuneLiteralArm2Arm5(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
-): T.RuneLiteralArm2Arm5.Bound {
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_arm2_arm5.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralArm2Arm5_content.test(_content))
-		throw new Error(`rune_literal_arm2_arm5.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'rune_literal_arm2_arm5', { content: _content });
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm5 as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectRuneLiteralArm2Arm5$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildRuneLiteralArm2Arm5$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectRuneLiteralArm2Arm5$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm5.Bound;
-}
-
-function buildRuneLiteralArm2Arm5$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>) =>
-				rebuilt(node, handle, () => buildRuneLiteralArm2Arm5(value))
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm5 has no $with.${setter}`);
-}
-export function objectRuneLiteralArm2Arm5$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRuneLiteralArm2Arm5$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
 export function buildCommentArm1(content: string, affix?: true): T.CommentArm1.Bound;
 export function buildCommentArm1(text: `//${string}`, affix: false): T.CommentArm1.Bound;
 export function buildCommentArm1(input: string, affix: boolean = true): T.CommentArm1.Bound {
@@ -12772,6 +12455,343 @@ export function objectChannelTypeReceiveOnly$with$value(this: WithMembers, ...ar
 	return callSetter(this, 'value', args);
 }
 
+export function buildRuneLiteralPlain(content: string, affix?: true): T.RuneLiteralPlain.Bound;
+export function buildRuneLiteralPlain(text: `'${string}'`, affix: false): T.RuneLiteralPlain.Bound;
+export function buildRuneLiteralPlain(input: string, affix: boolean = true): T.RuneLiteralPlain.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_plain.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_plain');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_plain.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralPlain_content.test(_content))
+		throw new Error(`rune_literal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_plain', { content: _content });
+	const node = {
+		$type: TSKindId.RuneLiteralPlain as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectRuneLiteralPlain$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildRuneLiteralPlain$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectRuneLiteralPlain$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralPlain.Bound;
+}
+
+function buildRuneLiteralPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildRuneLiteralPlain(value)));
+	}
+	throw new Error(`rune_literal_plain has no $with.${setter}`);
+}
+export function objectRuneLiteralPlain$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectRuneLiteralPlain$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildRuneLiteralEscapedHexByte(content: string, affix?: true): T.RuneLiteralEscapedHexByte.Bound;
+export function buildRuneLiteralEscapedHexByte(text: `'${string}'`, affix: false): T.RuneLiteralEscapedHexByte.Bound;
+export function buildRuneLiteralEscapedHexByte(
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedHexByte.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_hex_byte');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedHexByte_content.test(_content))
+		throw new Error(`rune_literal_escaped_hex_byte.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_hex_byte', { content: _content });
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedHexByte as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectRuneLiteralEscapedHexByte$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildRuneLiteralEscapedHexByte$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectRuneLiteralEscapedHexByte$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedHexByte.Bound;
+}
+
+function buildRuneLiteralEscapedHexByte$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedHexByte(value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_hex_byte has no $with.${setter}`);
+}
+export function objectRuneLiteralEscapedHexByte$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectRuneLiteralEscapedHexByte$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildRuneLiteralEscapedOctalByte(content: string, affix?: true): T.RuneLiteralEscapedOctalByte.Bound;
+export function buildRuneLiteralEscapedOctalByte(
+	text: `'${string}'`,
+	affix: false
+): T.RuneLiteralEscapedOctalByte.Bound;
+export function buildRuneLiteralEscapedOctalByte(
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedOctalByte.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_octal_byte');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedOctalByte_content.test(_content))
+		throw new Error(`rune_literal_escaped_octal_byte.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_octal_byte', { content: _content });
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedOctalByte as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectRuneLiteralEscapedOctalByte$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildRuneLiteralEscapedOctalByte$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectRuneLiteralEscapedOctalByte$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedOctalByte.Bound;
+}
+
+function buildRuneLiteralEscapedOctalByte$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedOctalByte(value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_octal_byte has no $with.${setter}`);
+}
+export function objectRuneLiteralEscapedOctalByte$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectRuneLiteralEscapedOctalByte$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildRuneLiteralEscapedLittleU(content: string, affix?: true): T.RuneLiteralEscapedLittleU.Bound;
+export function buildRuneLiteralEscapedLittleU(text: `'${string}'`, affix: false): T.RuneLiteralEscapedLittleU.Bound;
+export function buildRuneLiteralEscapedLittleU(
+	input: string,
+	affix: boolean = true
+): T.RuneLiteralEscapedLittleU.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_little_u');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedLittleU_content.test(_content))
+		throw new Error(`rune_literal_escaped_little_u.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_little_u', { content: _content });
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedLittleU as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectRuneLiteralEscapedLittleU$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildRuneLiteralEscapedLittleU$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectRuneLiteralEscapedLittleU$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedLittleU.Bound;
+}
+
+function buildRuneLiteralEscapedLittleU$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedLittleU(value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_little_u has no $with.${setter}`);
+}
+export function objectRuneLiteralEscapedLittleU$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectRuneLiteralEscapedLittleU$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildRuneLiteralEscapedBigU(content: string, affix?: true): T.RuneLiteralEscapedBigU.Bound;
+export function buildRuneLiteralEscapedBigU(text: `'${string}'`, affix: false): T.RuneLiteralEscapedBigU.Bound;
+export function buildRuneLiteralEscapedBigU(input: string, affix: boolean = true): T.RuneLiteralEscapedBigU.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'", "'", 'rune_literal_escaped_big_u');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedBigU_content.test(_content))
+		throw new Error(`rune_literal_escaped_big_u.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_big_u', { content: _content });
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedBigU as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectRuneLiteralEscapedBigU$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildRuneLiteralEscapedBigU$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectRuneLiteralEscapedBigU$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedBigU.Bound;
+}
+
+function buildRuneLiteralEscapedBigU$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedBigU(value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_big_u has no $with.${setter}`);
+}
+export function objectRuneLiteralEscapedBigU$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectRuneLiteralEscapedBigU$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildRuneLiteralEscapedChar<
+	V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+>(value: V & RefuseUndeclared<V>): T.RuneLiteralEscapedChar.Bound;
+export function buildRuneLiteralEscapedChar(
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+): T.RuneLiteralEscapedChar.Bound {
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`rune_literal_escaped_char.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedChar_content.test(_content))
+		throw new Error(`rune_literal_escaped_char.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rune_literal_escaped_char', { content: _content });
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedChar as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectRuneLiteralEscapedChar$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildRuneLiteralEscapedChar$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectRuneLiteralEscapedChar$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedChar.Bound;
+}
+
+function buildRuneLiteralEscapedChar$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>) =>
+				rebuilt(node, handle, () => buildRuneLiteralEscapedChar(value))
+			);
+	}
+	throw new Error(`rune_literal_escaped_char has no $with.${setter}`);
+}
+export function objectRuneLiteralEscapedChar$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectRuneLiteralEscapedChar$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
 export const buildTight: TSKindId.Tight = TSKindId.Tight;
 
 export const buildSpace: TSKindId.Space = TSKindId.Space;
@@ -12961,12 +12981,6 @@ export type FluentKindMap = {
 	imaginary_literal_arm9_arm1: T.ImaginaryLiteralArm9Arm1.Bound;
 	imaginary_literal_arm9_arm2: T.ImaginaryLiteralArm9Arm2.Bound;
 	imaginary_literal_arm9_arm3: T.ImaginaryLiteralArm9Arm3.Bound;
-	rune_literal_arm1: T.RuneLiteralArm1.Bound;
-	rune_literal_arm2_arm1: T.RuneLiteralArm2Arm1.Bound;
-	rune_literal_arm2_arm2: T.RuneLiteralArm2Arm2.Bound;
-	rune_literal_arm2_arm3: T.RuneLiteralArm2Arm3.Bound;
-	rune_literal_arm2_arm4: T.RuneLiteralArm2Arm4.Bound;
-	rune_literal_arm2_arm5: T.RuneLiteralArm2Arm5.Bound;
 	comment_arm1: T.CommentArm1.Bound;
 	comment_arm2: T.CommentArm2.Bound;
 	source_file_arm1: T.SourceFileArm1.Bound;
@@ -13001,6 +13015,12 @@ export type FluentKindMap = {
 	channel_type_bidirectional: T.ChannelTypeBidirectional.Bound;
 	channel_type_send_only: T.ChannelTypeSendOnly.Bound;
 	channel_type_receive_only: T.ChannelTypeReceiveOnly.Bound;
+	rune_literal_plain: T.RuneLiteralPlain.Bound;
+	rune_literal_escaped_hex_byte: T.RuneLiteralEscapedHexByte.Bound;
+	rune_literal_escaped_octal_byte: T.RuneLiteralEscapedOctalByte.Bound;
+	rune_literal_escaped_little_u: T.RuneLiteralEscapedLittleU.Bound;
+	rune_literal_escaped_big_u: T.RuneLiteralEscapedBigU.Bound;
+	rune_literal_escaped_char: T.RuneLiteralEscapedChar.Bound;
 	_tight: T.Tight;
 	_space: T.Space;
 	_tab: T.Tab;
@@ -13138,12 +13158,6 @@ export const _factoryMap = {
 	imaginary_literal_arm9_arm1: buildImaginaryLiteralArm9Arm1,
 	imaginary_literal_arm9_arm2: buildImaginaryLiteralArm9Arm2,
 	imaginary_literal_arm9_arm3: buildImaginaryLiteralArm9Arm3,
-	rune_literal_arm1: buildRuneLiteralArm1,
-	rune_literal_arm2_arm1: buildRuneLiteralArm2Arm1,
-	rune_literal_arm2_arm2: buildRuneLiteralArm2Arm2,
-	rune_literal_arm2_arm3: buildRuneLiteralArm2Arm3,
-	rune_literal_arm2_arm4: buildRuneLiteralArm2Arm4,
-	rune_literal_arm2_arm5: buildRuneLiteralArm2Arm5,
 	comment_arm1: buildCommentArm1,
 	comment_arm2: buildCommentArm2,
 	source_file_arm1: buildSourceFileArm1,
@@ -13178,6 +13192,12 @@ export const _factoryMap = {
 	channel_type_bidirectional: buildChannelTypeBidirectional,
 	channel_type_send_only: buildChannelTypeSendOnly,
 	channel_type_receive_only: buildChannelTypeReceiveOnly,
+	rune_literal_plain: buildRuneLiteralPlain,
+	rune_literal_escaped_hex_byte: buildRuneLiteralEscapedHexByte,
+	rune_literal_escaped_octal_byte: buildRuneLiteralEscapedOctalByte,
+	rune_literal_escaped_little_u: buildRuneLiteralEscapedLittleU,
+	rune_literal_escaped_big_u: buildRuneLiteralEscapedBigU,
+	rune_literal_escaped_char: buildRuneLiteralEscapedChar,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,

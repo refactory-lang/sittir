@@ -489,42 +489,6 @@ export const records = {
 		content: { word: 2, width: 2, forms: 4, built: 2 },
 		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
 	},
-	RuneLiteralArm1Node: {
-		words: 6,
-		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
-	},
-	RuneLiteralArm2Arm1Node: {
-		words: 6,
-		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
-	},
-	RuneLiteralArm2Arm2Node: {
-		words: 6,
-		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
-	},
-	RuneLiteralArm2Arm3Node: {
-		words: 6,
-		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
-	},
-	RuneLiteralArm2Arm4Node: {
-		words: 6,
-		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
-	},
-	RuneLiteralArm2Arm5Node: {
-		words: 6,
-		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
-	},
 	CommentArm1Node: {
 		words: 6,
 		builtWords: 4,
@@ -644,5 +608,41 @@ export const records = {
 	},
 	ChannelTypeBidirectionalNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } },
 	ChannelTypeSendOnlyNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } },
-	ChannelTypeReceiveOnlyNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } }
+	ChannelTypeReceiveOnlyNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } },
+	RuneLiteralPlainNode: {
+		words: 6,
+		builtWords: 4,
+		content: { word: 2, width: 2, forms: 4, built: 2 },
+		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+	},
+	RuneLiteralEscapedHexByteNode: {
+		words: 6,
+		builtWords: 4,
+		content: { word: 2, width: 2, forms: 4, built: 2 },
+		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+	},
+	RuneLiteralEscapedOctalByteNode: {
+		words: 6,
+		builtWords: 4,
+		content: { word: 2, width: 2, forms: 4, built: 2 },
+		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+	},
+	RuneLiteralEscapedLittleUNode: {
+		words: 6,
+		builtWords: 4,
+		content: { word: 2, width: 2, forms: 4, built: 2 },
+		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+	},
+	RuneLiteralEscapedBigUNode: {
+		words: 6,
+		builtWords: 4,
+		content: { word: 2, width: 2, forms: 4, built: 2 },
+		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+	},
+	RuneLiteralEscapedCharNode: {
+		words: 6,
+		builtWords: 4,
+		content: { word: 2, width: 2, forms: 4, built: 2 },
+		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+	}
 } as const;

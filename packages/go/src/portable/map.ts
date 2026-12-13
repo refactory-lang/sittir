@@ -5507,12 +5507,12 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'literal.boolean.false': TSKindId.False;
 			readonly 'literal.boolean.true': TSKindId.True;
 			readonly 'literal.character':
-				| TSKindId.RuneLiteralArm1
-				| TSKindId.RuneLiteralArm2Arm1
-				| TSKindId.RuneLiteralArm2Arm2
-				| TSKindId.RuneLiteralArm2Arm3
-				| TSKindId.RuneLiteralArm2Arm4
-				| TSKindId.RuneLiteralArm2Arm5;
+				| TSKindId.RuneLiteralEscapedBigU
+				| TSKindId.RuneLiteralEscapedChar
+				| TSKindId.RuneLiteralEscapedHexByte
+				| TSKindId.RuneLiteralEscapedLittleU
+				| TSKindId.RuneLiteralEscapedOctalByte
+				| TSKindId.RuneLiteralPlain;
 			readonly 'literal.null': TSKindId.Nil;
 			readonly 'literal.number.float':
 				| TSKindId.FloatLiteralArm1

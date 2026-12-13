@@ -629,7 +629,7 @@
     "code": "accessor-class-clash",
     "severity": "warning",
     "canProceed": true,
-    "message": "accessor 'content' holds single (import_declaration, const_declaration, var_declaration, var_spec, type_declaration, statement_list, for_statement, call_expression, literal_element, escape_sequence_arm1, escape_sequence_arm2, escape_sequence_arm3, escape_sequence_arm4, escape_sequence_arm5, float_literal_arm1, float_literal_arm3, float_literal_arm4_arm1, float_literal_arm4_arm2, float_literal_arm4_arm3, imaginary_literal_arm1, imaginary_literal_arm2, imaginary_literal_arm3, imaginary_literal_arm4, imaginary_literal_arm5, imaginary_literal_arm6, imaginary_literal_arm7, imaginary_literal_arm8, imaginary_literal_arm9_arm1, imaginary_literal_arm9_arm2, imaginary_literal_arm9_arm3, rune_literal_arm1, rune_literal_arm2_arm1, rune_literal_arm2_arm2, rune_literal_arm2_arm3, rune_literal_arm2_arm4, comment_arm1, comment_arm2); choice (rune_literal_arm2_arm5); rename the choice side, or name the slot for what it holds",
+    "message": "accessor 'content' holds single (import_declaration, const_declaration, var_declaration, var_spec, type_declaration, statement_list, for_statement, call_expression, literal_element, escape_sequence_arm1, escape_sequence_arm2, escape_sequence_arm3, escape_sequence_arm4, escape_sequence_arm5, float_literal_arm1, float_literal_arm3, float_literal_arm4_arm1, float_literal_arm4_arm2, float_literal_arm4_arm3, imaginary_literal_arm1, imaginary_literal_arm2, imaginary_literal_arm3, imaginary_literal_arm4, imaginary_literal_arm5, imaginary_literal_arm6, imaginary_literal_arm7, imaginary_literal_arm8, imaginary_literal_arm9_arm1, imaginary_literal_arm9_arm2, imaginary_literal_arm9_arm3, comment_arm1, comment_arm2, rune_literal_plain, rune_literal_escaped_hex_byte, rune_literal_escaped_octal_byte, rune_literal_escaped_little_u, rune_literal_escaped_big_u); choice (rune_literal_escaped_char); rename the choice side, or name the slot for what it holds",
     "details": {
       "name": "content",
       "classes": {
@@ -664,16 +664,16 @@
           "imaginary_literal_arm9_arm1",
           "imaginary_literal_arm9_arm2",
           "imaginary_literal_arm9_arm3",
-          "rune_literal_arm1",
-          "rune_literal_arm2_arm1",
-          "rune_literal_arm2_arm2",
-          "rune_literal_arm2_arm3",
-          "rune_literal_arm2_arm4",
           "comment_arm1",
-          "comment_arm2"
+          "comment_arm2",
+          "rune_literal_plain",
+          "rune_literal_escaped_hex_byte",
+          "rune_literal_escaped_octal_byte",
+          "rune_literal_escaped_little_u",
+          "rune_literal_escaped_big_u"
         ],
         "choice": [
-          "rune_literal_arm2_arm5"
+          "rune_literal_escaped_char"
         ]
       }
     }
