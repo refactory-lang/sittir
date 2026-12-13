@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { evaluateSittirGrammar, writeSittirGrammarPackage, type FixtureLayers } from '../../__tests__/helpers/sittir-grammar.ts';
-import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
-import { GRAMMAR_ENTRY } from '../../grammars.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { GRAMMAR_ENTRY } from '@sittir/model/grammars';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
 import { evaluate } from '../evaluate.ts';
 

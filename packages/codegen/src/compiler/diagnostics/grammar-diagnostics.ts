@@ -15,28 +15,23 @@ import { diagnoseRepeatedSeqGrouping, type SlotGroupingDiagnostic } from './slot
 import { isLiteralOnlyRule } from '../../dsl/rule-transforms.ts';
 import { boundNameOf } from '../../dsl/bind.ts';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar, DesugarDivergenceEvent, ReservedWordsets, RuleCatalog } from '../types.ts';
-import {
-	collectGeneratedKindEntries,
-	predictedEntriesOf,
-	predictedIdTablesOf,
-	renameAwareSymbolSource,
-	reservedWordset,
-	type GeneratedIdTables,
-	type KindEntryLike
-} from '../../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, predictedEntriesOf, predictedIdTablesOf, renameAwareSymbolSource, reservedWordset, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
+import type { KindEntryLike } from '@sittir/model/symbol-table';
 import type { CompilerDiagnostic, PickDiagnosticCode } from '../../types/diagnostics.ts';
 import type { Diagnostic, GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from './alias-distributed.ts';
 import { emptyChoiceRecords } from './empty-choice.ts';
 import { flaggedPatternRecords } from './flagged-pattern.ts';
 import { patternBacktrackingRecords } from './pattern-backtracking.ts';
-import { isParserHiddenName, isTerminalRootRule, ruleListParts, symbolFactsOf } from '../../dsl/rule-patterns.ts';
+import { isTerminalRootRule, ruleListParts, symbolFactsOf } from '../../dsl/rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { ALIAS, SYMBOL } from '@sittir/model/rule-types';
 import { eofPlacements } from '../../dsl/eof-placement.ts';
 import { rootRuleName } from '../../util/reachable-rules.ts';
 import type { Rule } from '@sittir/model/rule';
 import { lineTerminated, triviaKinds } from '../model/trivia.ts';
-import { indentChars, indentProblemOf } from '../model/layout-kinds.ts';
+import { indentChars } from '../model/layout-kinds.ts';
+import { indentProblemOf } from '@sittir/model/layout-kinds';
 
 import { displayedKinds } from '../model/display-name.ts';
 import { readOptionsBlock } from '../../dsl/wire/options-block.ts';
@@ -44,6 +39,7 @@ import type { NodeMap } from '../types.ts';
 import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
 import { SITE_EDITS_KEY } from '../../dsl/wire/wire.ts';
 import { unresolvedEnumTextsOf } from '../model/field-storage.ts';
+import { blockedRecords, type DiagnosticFloors } from '@sittir/model/grammar-diagnostics';
 
 
 export interface AssembledDiagnosis {
@@ -64,19 +60,6 @@ export class GrammarDiagnosticError extends Error {
 		this.name = 'GrammarDiagnosticError';
 		this.codes = diagnostics.map((diagnostic) => diagnostic.code);
 	}
-}
-
-export type DiagnosticFloors = Readonly<Record<string, readonly string[]>> | undefined;
-
-export function blockedRecords(
-	records: readonly GrammarDiagnostic[],
-	floors: DiagnosticFloors,
-	allow: ReadonlySet<string> = new Set()
-): GrammarDiagnostic[] {
-	return records.filter(
-		(record) =>
-			record.canProceed === false && !allow.has(record.code) && !isExpectedDiagnostic(floors, record.code, record.ownerKind)
-	);
 }
 
 export function assertGatePasses(
@@ -251,15 +234,6 @@ export function expectationsInEitherSpelling(
 	if (raw.expectDiagnostics === undefined || raw.renamedFrom === undefined) return raw.expectDiagnostics;
 	const bound = boundNameOf(raw.renamedFrom);
 	return Object.fromEntries(Object.entries(raw.expectDiagnostics).map(([code, kinds]) => [code, kinds.flatMap((kind) => [kind, bound(kind)])]));
-}
-
-export function isExpectedDiagnostic(
-	expectDiagnostics: Readonly<Record<string, readonly string[]>> | undefined,
-	code: string,
-	ownerKind: string | undefined
-): boolean {
-	if (ownerKind === undefined) return false;
-	return (expectDiagnostics?.[code] ?? []).includes(ownerKind);
 }
 
 export function fromBodyPatternZeroMatch(grammar: string, hiddenName: string): GrammarDiagnostic {
@@ -804,16 +778,6 @@ export function diagnoseStage(raw: RawGrammar): { diagnostics: GrammarDiagnostic
 export function withoutOrphanedGroups(raw: Pick<RawGrammar, 'orphanedSyntheticGroups'>, records: GrammarDiagnostic[]): GrammarDiagnostic[] {
 	const orphaned = new Set(raw.orphanedSyntheticGroups ?? []);
 	return orphaned.size === 0 ? records : records.filter((d) => d.ownerKind === undefined || !orphaned.has(d.ownerKind));
-}
-
-export function formatGrammarDiagnostics(diagnostics: readonly GrammarDiagnostic[]): string {
-	if (diagnostics.length === 0) return 'No grammar diagnostics.';
-	return diagnostics
-		.map(
-			(d) =>
-				`[${d.severity}] ${d.code}  ${d.ownerKind ?? '-'}.${d.slotName ?? '-'}\n  ${d.message}${d.proposal !== undefined ? `\n  Proposal: ${d.proposal}` : ''}`
-		)
-		.join('\n');
 }
 
 export function writeDiagnostics<D extends { readonly severity: string }>(diagnostics: readonly D[], format: (diagnostics: readonly D[]) => string): void {

@@ -1,4 +1,4 @@
-import { NO_FILE_TYPES } from './upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { AnyRule, RenderRule, SimplifiedRule, ChoiceRule, SeqRule } from '@sittir/model/rule';
 import { isBlank, isSpliceableBareMember, collectFixedLiteral } from '../dsl/rule-patterns.ts';

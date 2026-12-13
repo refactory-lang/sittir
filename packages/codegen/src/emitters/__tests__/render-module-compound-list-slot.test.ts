@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '../render-body.ts';
+import { slot } from '@sittir/model/render-body';
 import { type Body } from '@sittir/model/render-body';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { DelimiterMode, RenderRule } from '@sittir/model/rule';
@@ -10,7 +10,8 @@ import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { emitRenderModule } from '../render-module.ts';
-import { findEntryForLiteralText, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
+import { type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
+import { findEntryForLiteralText } from '@sittir/model/symbol-table';
 
 interface Member {
 	readonly kind: string;

@@ -4,7 +4,7 @@ import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { AutomaticVariants } from './automatic-variants.ts';
 import type { ConflictResolutionsInput } from './conflict-resolutions.ts';
 import type { GrammarResult } from './enrich.ts';
-import { isRecord } from './rule-patterns.ts';
+import { isRecord } from '@sittir/model/rule-patterns';
 import type { Effect, Provenance } from './verbs/effects.ts';
 import type { DerivationRecords } from './wire/derivation-records.ts';
 import type { LiftName } from './wire/lift-names.ts';

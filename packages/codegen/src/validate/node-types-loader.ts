@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackage, packageRequire, sittirDirOf, upstreamPackage, type GrammarPackage } from '../grammars.ts';
+import { grammarPackage, packageRequire, sittirDirOf, type GrammarPackage } from '../grammars.ts';
+import { upstreamPackage } from '@sittir/model/grammars';
 
 
 function loadJson(filePath: string): RawNodeEntry[] {

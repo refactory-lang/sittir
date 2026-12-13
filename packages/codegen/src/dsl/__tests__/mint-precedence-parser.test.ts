@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Language, Parser, type Node } from 'web-tree-sitter';
 import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
-import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
 import { stubScannerSource } from '../../transpile/transpile-overrides.ts';
 import { evaluate } from '../evaluate.ts';

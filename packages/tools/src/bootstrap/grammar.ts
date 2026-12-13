@@ -1,17 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import {
-	BOOTSTRAP_INDENT_UNIT,
-	GRAMMAR_ENTRY,
-	GRAMMAR_SHAPE_EMIT_SCRIPT,
-	REPO_ROOT,
-	grammarDisplayName,
-	grammarPackageDir,
-	languageApiName,
-	nativeCrateDir,
-	upstreamPackage
-} from '@sittir/codegen/grammars';
+import { REPO_ROOT, grammarDisplayName, grammarPackageDir, nativeCrateDir } from '@sittir/codegen/grammars';
+import { BOOTSTRAP_INDENT_UNIT, GRAMMAR_ENTRY, GRAMMAR_SHAPE_EMIT_SCRIPT, languageApiName, upstreamPackage } from '@sittir/model/grammars';
 import { fetchUpstreamCorpus } from '../corpus/fetch.ts';
 import { grammarPackageFiles, type GrammarTemplateVars, type TemplateFile } from './templates.ts';
 

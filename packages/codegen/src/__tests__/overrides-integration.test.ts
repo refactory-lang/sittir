@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
 import { grammarPackage, layerPath } from '../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from './helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 describe('Overrides integration', () => {
 	it('evaluates Python with grammar.sittir.ts', async () => {

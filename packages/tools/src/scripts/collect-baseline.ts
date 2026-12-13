@@ -43,7 +43,8 @@ import { KindCases, type CasesByKind } from '../validate/kind-cases.ts';
 import { deriveRuleKinds } from '../validate/render-bodies.ts';
 import { load } from '../codegen-surface.ts';
 import { measureBuilt } from '../built.ts';
-import { REPO_ROOT, stableGrammars, type GrammarName } from '@sittir/codegen/grammars';
+import { REPO_ROOT, stableGrammars } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 
 const { renderModuleFixturesPath, renderModuleLeftOutPath } = await load('renderModulePaths');
 

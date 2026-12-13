@@ -1,6 +1,6 @@
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { elementConfigsOf, groupSeatHints, listSlotHints, wrappedItemLists } from '../factories.ts';

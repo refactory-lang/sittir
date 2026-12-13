@@ -18,7 +18,7 @@ import {
 	storageNodeOf,	storageTargetOf
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import { foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';

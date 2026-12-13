@@ -21,6 +21,7 @@
 
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { evaluateGrammar, invoke, type GeneratedIdTables, type RawGrammar } from '../codegen-surface.ts';
+import { formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
 
 export type DiagnosedStage = 'raw' | 'enriched';
 
@@ -45,13 +46,13 @@ export async function run(opts: GrammarDiagnosticsOptions): Promise<number> {
 export async function diagnoseEvaluated(grammar: string, evaluated: RawGrammar, generatedIdTables: GeneratedIdTables): Promise<number> {
 	const diagnosis = await invoke('compile', 'diagnoseGrammar', { grammar, evaluated, generatedIdTables });
 	const { grammarDiagnostics, blocked } = await invoke('surfaceDiagnostics', 'surfaceDiagnosis', diagnosis);
-	process.stdout.write((await invoke('grammarDiagnostics', 'formatGrammarDiagnostics', grammarDiagnostics)) + '\n');
+	process.stdout.write(formatGrammarDiagnostics(grammarDiagnostics) + '\n');
 	if (blocked.length === 0) return 0;
 	process.stderr.write(`${grammar}: generation is blocked by ${blocked.length} diagnostic(s): ${[...new Set(blocked.map((d) => d.code))].join(', ')}\n`);
 	return 1;
 }
 
 async function report({ diagnostics }: { readonly diagnostics: readonly GrammarDiagnostic[] }): Promise<number> {
-	process.stdout.write((await invoke('grammarDiagnostics', 'formatGrammarDiagnostics', diagnostics)) + '\n');
+	process.stdout.write(formatGrammarDiagnostics(diagnostics) + '\n');
 	return diagnostics.length > 0 ? 1 : 0;
 }

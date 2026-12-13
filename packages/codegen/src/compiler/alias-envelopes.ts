@@ -2,7 +2,8 @@ import { foldDisplays, type KindDisplay } from './fold-displays.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { SUPERTYPE } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { AnyRule, SimplifiedRule } from '@sittir/model/rule';
-import { findEntryForKindName, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
+import { type GeneratedKindEntry } from '../dsl/symbol-table.ts';
+import { findEntryForKindName } from '@sittir/model/symbol-table';
 import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';

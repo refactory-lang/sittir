@@ -1,6 +1,7 @@
 import { carryingRecords, completeNodeMap, type Compilation } from '../../compiler/compile.ts';
 import { backtrackingRecord } from '../../compiler/diagnostics/pattern-backtracking.ts';
-import { blockedRecords, EXPECT_DIAGNOSTICS_STALE, type AssembledDiagnosis, expectationsInEitherSpelling, staleExpectEntries, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
+import { EXPECT_DIAGNOSTICS_STALE, type AssembledDiagnosis, expectationsInEitherSpelling, staleExpectEntries, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
+import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';

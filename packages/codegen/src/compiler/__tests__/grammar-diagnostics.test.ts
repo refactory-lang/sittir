@@ -3,13 +3,8 @@ import { withPredictedKinds, diagnosePredicted } from '../../__tests__/helpers/l
 import { describe, expect, it } from 'vitest';
 import { structuralBuilder } from '../../dsl/builders.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
-import {
-	blockedRecords,
-	collectGrammarDiagnostics,
-	collectGrammarDiagnosticsForGrammar,
-	evaluateRecords,
-	GrammarDiagnosticError
-} from '../diagnostics/grammar-diagnostics.ts';
+import { collectGrammarDiagnostics, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError } from '../diagnostics/grammar-diagnostics.ts';
+import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import { diagnoseSlotGrouping } from '../diagnostics/slot-grouping.ts';
 import type { SimplifiedRule } from '@sittir/model/rule';
 import type { RawGrammar } from '../types.ts';

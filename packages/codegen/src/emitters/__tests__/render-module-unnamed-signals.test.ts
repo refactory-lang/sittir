@@ -1,8 +1,8 @@
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '../render-body.ts';
+import { slot } from '@sittir/model/render-body';
 import { describe, expect, it } from 'vitest';
 import { AssembledBranch, AssembledPattern } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';

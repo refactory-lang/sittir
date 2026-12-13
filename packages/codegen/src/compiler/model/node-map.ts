@@ -26,7 +26,8 @@ import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { CycleRole } from '../../dsl/rule-transforms.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
-import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
+import { isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
+import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { foldOf, readBag } from '../../dsl/annotations.ts';
@@ -47,6 +48,7 @@ import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
 import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@sittir/model/node-model-members';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
+import { storageKeyOf } from '@sittir/model/node-map';
 
 const renderRuleWalker = new RuleWalker<RenderRule>();
 const anyRuleWalker = new RuleWalker<AnyRule>();
@@ -426,10 +428,6 @@ export function snakeToCamel(name: string): string {
 	const [first = '', ...rest] = casingWords(name);
 	const camel = first + rest.map((word) => (word === '' ? '_' : word.charAt(0).toUpperCase() + word.slice(1))).join('');
 	return RESERVED_ACCESSOR_NAMES.has(camel) ? `${camel}_` : camel;
-}
-
-export function storageKeyOf(storageName: string): string {
-	return `_${storageName}`;
 }
 
 export function slotPropertyName(slot: {

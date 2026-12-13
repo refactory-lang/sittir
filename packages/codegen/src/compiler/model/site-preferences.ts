@@ -1,6 +1,6 @@
 import type { NodeMap } from '../types.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import { findEntryForLiteralText, type KindEntryLike } from '../../dsl/symbol-table.ts';
+import { findEntryForLiteralText, type KindEntryLike } from '@sittir/model/symbol-table';
 import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { SeamOrigin } from '@sittir/model/rule';
 import { DELIMITER_LABEL, SEPARATOR_LABEL, VARIANT_LABEL } from '../../dsl/primitives/spacing.ts';

@@ -55,9 +55,11 @@
 import { spawnSync } from 'node:child_process';
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
-import { NATIVE_LOADER, NATIVE_NAPI_CONFIG, NATIVE_TYPINGS, REPO_ROOT, assertGrammar, nativeBinaryName, nativeBindingDir, nativeBuildEnv, nativeCrateDir } from '../packages/codegen/src/grammars.ts';
+import { REPO_ROOT, assertGrammar, nativeBindingDir, nativeBuildEnv, nativeCrateDir } from '../packages/codegen/src/grammars.ts';
+import { NATIVE_LOADER, NATIVE_NAPI_CONFIG, NATIVE_TYPINGS, nativeBinaryName } from '@sittir/model/grammars';
 import { CARGO_MESSAGE_FORMAT, artifactFile, linkerMapFile, parseCargoArtifacts } from '../packages/codegen/src/scripts/native-artifacts.ts';
-import { type NativeProfile, linkerMapOf, llvmTool, nativeBuildFingerprint, rustHost, unstrippedBinaryPath, writeNativeBuildStamp } from '../packages/codegen/src/scripts/native-binary-freshness.ts';
+import { llvmTool, nativeBuildFingerprint, rustHost, unstrippedBinaryPath, writeNativeBuildStamp } from '../packages/codegen/src/scripts/native-binary-freshness.ts';
+import { type NativeProfile, linkerMapOf } from '@sittir/model/native-binary-freshness';
 import { addonFileName, engineLibraryName, engineStampOf, hostPlatform, isStdLibrary, platformSuffix, targetSuffix } from '../packages/common/src/native-binding.ts';
 
 const [name, ...flags] = process.argv.slice(2);

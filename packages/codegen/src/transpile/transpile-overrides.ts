@@ -1,6 +1,7 @@
 import { mkdirSync, existsSync, writeFileSync, renameSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, posix } from 'node:path';
-import { GRAMMAR_ENTRY, grammarTypePrefix, layerPath, packageRequire, parserNameOf, sittirDirOf, topLayerPath, upstreamPackage, type GrammarPackage } from '../grammars.ts';
+import { layerPath, packageRequire, parserNameOf, sittirDirOf, topLayerPath, type GrammarPackage } from '../grammars.ts';
+import { GRAMMAR_ENTRY, grammarTypePrefix, upstreamPackage } from '@sittir/model/grammars';
 import { upstreamFileTypes } from '../compiler/upstream-file-types.ts';
 import { ensureConflictResolutions } from './conflict-resolutions-file.ts';
 

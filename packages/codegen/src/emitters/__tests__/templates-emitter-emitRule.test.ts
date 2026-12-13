@@ -26,7 +26,7 @@ import type {
 } from '@sittir/model/rule';
 import { AbstractAssembledCompound, type AssembledNonterminal, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import { emitRule, type EmitCtx } from '../templates.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { showBody } from './support/show-body.ts';
 import type { RenderRule } from '@sittir/model/rule';
 import type { Body } from '@sittir/model/render-body';

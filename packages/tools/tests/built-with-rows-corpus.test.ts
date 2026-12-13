@@ -6,7 +6,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../codegen/src/__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { useValidationNodeStorage, disposeNativeEngines } from '../src/validate/common.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
 import { structureOf } from '../../../examples/helpers.ts';

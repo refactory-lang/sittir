@@ -15,7 +15,8 @@ import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
 import { SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { extrasClosure } from '../../dsl/extras.ts';
-import { DEDENT_TEXT, isDepthText } from '../../dsl/primitives/spacing.ts';
+import { isDepthText } from '../../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT } from '@sittir/model/spacing';
 import { admitsWhitespaceMember } from '../../dsl/whitespace.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';

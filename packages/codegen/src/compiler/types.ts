@@ -21,7 +21,7 @@ export type { ExternalRole };
 export type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import type { BindingEffect } from '../dsl/verbs/effects.ts';
-import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
+import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import type { RuleCauseDeclaration } from '../dsl/primitives/rule-cause.ts';
 import type { SpellingFields } from '../dsl/primitives/spellings.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';

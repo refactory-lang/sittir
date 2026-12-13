@@ -1,7 +1,8 @@
 import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import { byCodepoint, compositionOf, lineageOf, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { posix } from 'node:path';
-import { PORTABLE_FITS_TEST, PORTABLE_MAP_FILE, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier, type GrammarName } from '../../../grammars.ts';
+import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { builtFlags, containerSetFlags, textBuilt } from '@sittir/common/engine';
 import type { PortableBuildArm, PortableBuildTable, PortablePickTest } from '@sittir/types';

@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { PORTABLE_TABLE_FILE, grammarPackageDir, isGrammar } from '@sittir/codegen/grammars';
+import { grammarPackageDir, isGrammar } from '@sittir/codegen/grammars';
+import { PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { ReparseHosts } from '@sittir/common';
 import type { BackendStatusLike } from '@sittir/common/engine';
 import type { TokenInterior, TreeHandle } from '@sittir/common/utils';

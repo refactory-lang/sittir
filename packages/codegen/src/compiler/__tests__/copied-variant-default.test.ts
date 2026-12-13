@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { compileGrammar } from '../compile.ts';
 import { AssembledSupertype, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';

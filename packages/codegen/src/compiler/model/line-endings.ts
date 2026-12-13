@@ -13,17 +13,8 @@ import {
 } from '../../dsl/whitespace.ts';
 import type { TreeShape } from '../../dsl/symbol-table.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
-import {
-	CharSet,
-	absorbsRestOfLine,
-	armsThrough,
-	edgeChars,
-	lineBreaksOf,
-	patternDfa,
-	shortestAccepted,
-	type LineBreaks,
-	type PatternDfa
-} from './pattern-automaton.ts';
+import { absorbsRestOfLine, armsThrough, edgeChars, lineBreaksOf, patternDfa, type LineBreaks } from './pattern-automaton.ts';
+import { CharSet, shortestAccepted, type PatternDfa } from '@sittir/model/pattern-automaton';
 
 export interface LineGrammar {
 	readonly name: string;

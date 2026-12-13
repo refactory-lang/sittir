@@ -1,20 +1,6 @@
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
-import {
-	aliasOf,
-	countSymbols,
-	isBlank,
-	isParserHiddenName,
-	isRecord,
-	listedNames,
-	OPAQUE_RULES,
-	optionalContentOf,
-	refKind,
-	refRule,
-	replaceSymbols,
-	throughPrec,
-	unwrapPrec,
-	type GrammarRecord
-} from '../rule-patterns.ts';
+import { aliasOf, countSymbols, isBlank, listedNames, OPAQUE_RULES, optionalContentOf, refKind, refRule, replaceSymbols, throughPrec, unwrapPrec } from '../rule-patterns.ts';
+import { isParserHiddenName, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { withOwnAnnotations } from '../annotations.ts';
 import { applyPathInRules, ApplyPathSkip, blankSiteSkip, parsePath } from '../transform/transform-path.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';

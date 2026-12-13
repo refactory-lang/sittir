@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { absorbAlignedIds, absorbDroppedIds } from '../../dsl/rule-attrs.ts';
 import { attributeBuilder } from '../../dsl/builders.ts';
 import { compileGrammar } from '../compile.ts';

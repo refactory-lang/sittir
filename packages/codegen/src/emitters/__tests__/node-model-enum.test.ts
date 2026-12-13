@@ -1,6 +1,6 @@
 import { CHOICE, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { AssembledEnum, type AssembledNode } from '../../compiler/model/node-map.ts';

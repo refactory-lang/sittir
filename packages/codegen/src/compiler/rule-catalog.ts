@@ -23,6 +23,7 @@ import { assertNever } from '../polymorph-variant.ts';
 import { collectOrphanedRules } from '../util/reachable-rules.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import type { RuleCatalog, RuleCatalogEntry, RuleClassification, RulePathSegment } from './types.ts';
+import { RULE_ID_SCHEME } from '@sittir/model/rule-catalog';
 
 interface BuildResult {
 	readonly rule: Rule<'evaluate'>;
@@ -285,8 +286,6 @@ function classifyIntrinsic(
 	return classifyByType(rule.type, anyChildNonterminal);
 }
 
-const RULE_ID_SCHEME = 'rule:';
-
 export function createRuleId(ownerKind: string, ctx: { readonly path: readonly RulePathSegment[] }): RuleId {
 	const owner = `${RULE_ID_SCHEME}${encodeURIComponent(ownerKind)}:`;
 	return ctx.path.length === 0 ? `${owner}root` : `${owner}${ctx.path.map(formatPathSegment).join('/')}`;
@@ -313,10 +312,6 @@ export function isRuleIdUnder(id: RuleId, ancestor: RuleId): boolean {
 
 export function ruleIdPath(id: RuleId): string {
 	return id.slice(id.indexOf(':', RULE_ID_SCHEME.length) + 1);
-}
-
-export function ruleIdOwner(id: RuleId): string {
-	return decodeURIComponent(id.slice(RULE_ID_SCHEME.length, id.indexOf(':', RULE_ID_SCHEME.length)));
 }
 
 function formatPathSegment(segment: RulePathSegment): string {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
-import { NO_JOINS } from '../model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { runTemplateEmitter } from '../../emitters/templates.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });

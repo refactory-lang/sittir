@@ -6,7 +6,8 @@ import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
-import { isDepthText, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
+import { isDepthText, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
+import { INDENT_TEXT } from '@sittir/model/spacing';
 import type { SpacingAddress } from '@sittir/model/spacing';
 import {
 	displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, layoutNodeOf, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
@@ -121,12 +122,14 @@ import {
 } from '../compiler/model/render-rules.ts';
 import { escapeBraces, doubledFlanks, liftGates, mentions, printRustBody, references, isWhitespaceOnly, joinArmConst, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type ViewKind } from './render-body.ts';
 import { type Body } from '@sittir/model/render-body';
-import { findEntryForLiteralText, generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { joinArmOf, type JoinFacts } from '../compiler/model/join-seams/index.ts';
+import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
+import { findEntryForLiteralText } from '@sittir/model/symbol-table';
+import { joinArmOf } from '../compiler/model/join-seams/index.ts';
+import type { JoinFacts } from '@sittir/model/join-seams';
 import type { CodegenEmitter } from './emitter.ts';
 import type { Rule } from '@sittir/model/rule';
-import type { KindEntryLike } from '../dsl/symbol-table.ts';
-import type { GrammarName } from '../grammars.ts';
+import type { KindEntryLike } from '@sittir/model/symbol-table';
+import type { GrammarName } from '@sittir/model/grammars';
 import type { HelperSlotRead } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { continuationTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
 import { RESERVED_SUPERTYPE_ENUM_NAMES, classifySlotForEmit, supertypeNodeKinds } from '../compiler/model/slot-kinds.ts';

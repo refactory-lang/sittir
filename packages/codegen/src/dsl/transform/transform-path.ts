@@ -12,8 +12,10 @@ import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { wireAtomic, wireCopy, wireCopyBody, wireCopyEdited, wireCopyOf, wireEnteringRule, wireGetLiftBody, wireIsInsideCopy, wireNoteCopyReference, wireSetLiftBody, wireWithLiftScope, withWireContext } from '../wire/wire.ts';
 import type { WireCopyRequest } from '../wire/wire.ts';
 import { copyReference, reachedCopyReference } from '../primitives/copy.ts';
-import { annotationsOf, isVisibleGroupAlias, readAnnotations, withAnnotations } from '../annotations.ts';
-import { isBlank, isEnrichedField, isParserHiddenName } from '../rule-patterns.ts';
+import { annotationsOf, isVisibleGroupAlias, withAnnotations } from '../annotations.ts';
+import { readAnnotations } from '@sittir/model/annotations';
+import { isBlank, isEnrichedField } from '../rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 
 interface RuntimeDsl {
 	seq?: (...members: RuntimeRule[]) => RuntimeRule;

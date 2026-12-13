@@ -16,7 +16,7 @@ import { emitAll } from '../emit.ts';
 import { TemplateEmitter } from '../templates.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 
 function labelRender(label: string) {
 	return flatten({ type: SEQ, members: [{ type: STRING, value: label }] } satisfies SeqRule<'link'>);

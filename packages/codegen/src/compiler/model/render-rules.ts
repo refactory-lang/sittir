@@ -3,7 +3,7 @@ import { ownRuleIds } from '../../dsl/rule-attrs.ts';
 import { admitsWhitespaceMember, SPACE_MEMBER } from '../../dsl/whitespace.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../types.ts';
-import { findAnonEntryForLiteralText, findEntryForLiteralText, modelKindOfEntry, type KindEntryLike } from '../../dsl/symbol-table.ts';
+import { findAnonEntryForLiteralText, findEntryForLiteralText, modelKindOfEntry, type KindEntryLike } from '@sittir/model/symbol-table';
 import { aliasTargetOf, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '@sittir/model/rule';
 import { guaranteesOne, isRepeatedMultiplicity, type Multiplicity } from '@sittir/model/multiplicity';
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts

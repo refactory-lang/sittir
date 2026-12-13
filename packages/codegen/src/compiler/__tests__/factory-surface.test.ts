@@ -3,7 +3,7 @@ import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtu
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { REPARSE_HOSTS } from '../../../../rust/src/reparse-hosts.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import type { NodeMap } from '../types.ts';

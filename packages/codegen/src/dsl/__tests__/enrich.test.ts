@@ -3,7 +3,7 @@ import { describe, it, expect, vi, afterEach, beforeAll, afterAll } from 'vitest
 import { enrich } from '../enrich.ts';
 import type { Rule } from '@sittir/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { readAnnotations } from '../annotations.ts';
+import { readAnnotations } from '@sittir/model/annotations';
 
 // Minimal helper: build a tree-sitter grammar result in the shape our
 // grammarFn produces — `{ grammar: { name, rules } }`.

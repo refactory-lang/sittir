@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gzipSync } from 'node:zlib';
-import { upstreamPackage } from '@sittir/codegen/grammars';
+import { upstreamPackage } from '@sittir/model/grammars';
 import { archiveCommit, candidateRefs, flattenCorpusFiles, githubRepoOf } from '../fetch.ts';
 
 const SHA = '0123456789abcdef0123456789abcdef01234567';

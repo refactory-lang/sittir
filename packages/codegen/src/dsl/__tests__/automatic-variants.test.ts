@@ -9,7 +9,8 @@ import { getEnrichAutomaticVariants, isSupertypeOwner, relabelledArm } from '../
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { variantChildrenOf } from '../../compiler/model/variant-children.ts';
-import { readBag, makeAnnotations, withoutSourceKeys, type RuleAnnotationsShape } from '../annotations.ts';
+import { readBag, makeAnnotations, withoutSourceKeys } from '../annotations.ts';
+import type { RuleAnnotationsShape } from '@sittir/model/annotations';
 import { armOf } from '../../compiler/model/node-map.ts';
 import type { Rule } from '@sittir/model/rule';
 import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';

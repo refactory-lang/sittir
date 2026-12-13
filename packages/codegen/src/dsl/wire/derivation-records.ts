@@ -1,5 +1,5 @@
 import { RuleWalker } from '../rule-walker.ts';
-import { readAnnotations } from '../annotations.ts';
+import { readAnnotations } from '@sittir/model/annotations';
 import type { AnyRule } from '@sittir/model/rule';
 import { upstreamConflictSets, upstreamSymbolNames } from './wire.ts';
 import { liftRenames, type LiftName } from './lift-names.ts';

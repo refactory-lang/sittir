@@ -75,14 +75,16 @@ import {
 } from '../grammar-internals.ts';
 import { resolvedModelNodes } from '@sittir/codegen/bindings';
 import type { NodeModelRecord } from '@sittir/model/node-model';
-import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, REPO_ROOT, UPSTREAM_WASM, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf, upstreamPackage } from '@sittir/codegen/grammars';
+import { REPO_ROOT, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
+import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, UPSTREAM_WASM, upstreamPackage } from '@sittir/model/grammars';
 import type { CodegenSurface, ParserLanguage, FactorySlotMeta } from '../codegen-surface.ts';
 import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@sittir/model/node-model-members';
+import { slotKindsOf } from '@sittir/model/node-model-read';
+import { storageKeyOf } from '@sittir/model/node-map';
 
 const { languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
-const { storageKeyOf } = await load('modelNodeMap');
-const { factorySlotMetaOf, slotKindsOf } = await load('nodeModelRead');
+const { factorySlotMetaOf } = await load('nodeModelRead');
 
 type SlotArity = 'one' | 'many';
 type SlotOrigin = 'field' | 'kind';

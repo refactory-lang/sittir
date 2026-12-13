@@ -1,4 +1,4 @@
-import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
+import { isBlankVariantName } from '@sittir/model/variant';
 import type { PortableMountCall } from '@sittir/types';
 import type { NodeMap } from '../types.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';

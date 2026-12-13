@@ -408,10 +408,6 @@ The SHA-256 of a `bindings.scm` and every vocabulary source the reader reads (`v
 
 `bindingsSourceHash` of a grammar's own `bindings.scm` and the vocabulary.
 
-### `packages/codegen/src/bindings/hash.ts::REGENERATE_BINDINGS_COMMAND`
-
-The command that writes every `grammar.bindings.ts`. The module's banner and the stale-bindings refusal both name it.
-
 ### `packages/codegen/src/bindings/hash.ts::StaleBindingsError`
 
 Generation refused over a grammar's committed grammar bindings: missing, or derived from other sources than the grammar's `bindings.scm` and the vocabulary now.

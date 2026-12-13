@@ -59,7 +59,7 @@ import {
 	resolveFieldStorageInfo,
 	valueStorageOf
 } from '../compiler/model/field-storage.ts';
-import { findOwnKindEntry } from '../dsl/symbol-table.ts';
+import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { DelimiterMode } from '@sittir/model/rule';
 
 export { isAuthoredCompound, canonicalSeparatedListField };

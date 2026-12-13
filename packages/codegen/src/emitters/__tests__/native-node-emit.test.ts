@@ -1,7 +1,7 @@
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { EMPTY, slot } from '../render-body.ts';
+import { EMPTY, slot } from '@sittir/model/render-body';
 import { describe, expect, it } from 'vitest';
 
 import {

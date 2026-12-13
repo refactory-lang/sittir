@@ -1,6 +1,6 @@
 import { compileGrammar } from '../../compiler/compile.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';

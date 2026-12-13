@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { NODE_MODEL_FILE, nodeModelPath } from '../../codegen/src/grammars.ts';
+import { nodeModelPath } from '../../codegen/src/grammars.ts';
+import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import type { Admit } from '@sittir/types';
 import type { DocComment, Identifier, LineComment, LineCommentDocOuter, VisibilityModifierPubScope, VisibilityModifierPubScopeInPath } from '../src/types.ts';

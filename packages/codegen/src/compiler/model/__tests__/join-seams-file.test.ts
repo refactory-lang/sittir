@@ -15,7 +15,7 @@ import {
 	type JoinStamp
 } from '../join-seams/file.ts';
 import { joinInputsHash } from '../join-seams/index.ts';
-import { CharSet } from '../pattern-automaton.ts';
+import { CharSet } from '@sittir/model/pattern-automaton';
 
 const stamp: JoinStamp = { parser: { source: 's1', wasm: 'w1' }, inputs: 'i1' };
 

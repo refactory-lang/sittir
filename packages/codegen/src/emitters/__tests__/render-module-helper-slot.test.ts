@@ -1,4 +1,4 @@
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { describe, expect, it } from 'vitest';
 import { FIELD, OPTIONAL, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
@@ -7,7 +7,7 @@ import { flatten } from '../../compiler/flatten.ts';
 import { fromHelperSlotRead } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { emitRenderModule } from '../render-module.ts';
-import { gate, slot } from '../render-body.ts';
+import { gate, slot } from '@sittir/model/render-body';
 import { emittedTemplates } from './support/emitted-templates.ts';
 
 /** A parent whose template names `value` optionally, a field only its hidden helper `_holder` holds. */

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import * as ruleTypes from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledNodeBase, type AssembledList, type AssembledNode } from '../model/node-map.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 const RULE_TYPES = new Set<string>(Object.values(ruleTypes));
 

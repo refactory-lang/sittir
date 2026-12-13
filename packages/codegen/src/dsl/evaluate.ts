@@ -4,7 +4,8 @@ import type { AliasRule, FieldRule, Rule, StringRule, SymbolRule, TokenRule } fr
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
-import { isRecord, precedenceEntryOf, ruleKey, ruleListEntryOf, ruleOf, type PrecedenceEntry, type RuleListEntry } from './rule-patterns.ts';
+import { precedenceEntryOf, ruleKey, ruleListEntryOf, ruleOf, type PrecedenceEntry, type RuleListEntry } from './rule-patterns.ts';
+import { isRecord } from '@sittir/model/rule-patterns';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';

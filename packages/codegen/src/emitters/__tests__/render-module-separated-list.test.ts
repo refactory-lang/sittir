@@ -14,8 +14,8 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '../render-body.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { slot } from '@sittir/model/render-body';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { CHOICE, FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { preference } from '../../dsl/primitives/preference.ts';

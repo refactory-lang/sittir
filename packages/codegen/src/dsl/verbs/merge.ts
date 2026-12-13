@@ -1,6 +1,6 @@
 import { alias } from '../primitives/alias.ts';
 import { nativeRuleFn } from '../enrich.ts';
-import { isParserHiddenName, isRecord } from '../rule-patterns.ts';
+import { isParserHiddenName, isRecord } from '@sittir/model/rule-patterns';
 import { applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 
 export interface MergeEntry {

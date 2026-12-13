@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { NODE_MODEL_FILE, nodeModelPath } from '../../codegen/src/grammars.ts';
+import { nodeModelPath } from '../../codegen/src/grammars.ts';
+import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { describe, expect, it } from 'vitest';
 import { Delimiter } from '@sittir/common/utils';
 import type { GenericType } from '../src/types.ts';

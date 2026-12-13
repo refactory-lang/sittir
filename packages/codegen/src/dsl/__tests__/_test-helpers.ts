@@ -19,7 +19,7 @@
 
 import type { Rule, SymbolRule } from '@sittir/model/rule';
 import { structuralBuilder } from '../builders.ts';
-import { isRecord } from '../rule-patterns.ts';
+import { isRecord } from '@sittir/model/rule-patterns';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { transform } from '../transform/transform.ts';
 import { withWireContext } from '../wire/wire.ts';

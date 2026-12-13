@@ -5,7 +5,7 @@ import { installFakeDsl, restoreFakeDsl } from '../../dsl/__tests__/_test-helper
 import { structuralBuilder } from '../../dsl/builders.ts';
 import { evaluateDsl } from '../../dsl/evaluate.ts';
 import { evaluate } from '../../dsl/evaluate.ts';
-import { NO_FILE_TYPES } from '../upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { predictKindCatalog } from '../../dsl/symbol-table.ts';
 
 beforeAll(() => installFakeDsl());

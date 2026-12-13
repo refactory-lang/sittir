@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { assemblePredicted, assembleUnsurfaced, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
@@ -12,7 +12,8 @@ import type { RenderRule } from '@sittir/model/rule';
 import { STRING as STRING_TYPE } from '@sittir/model/rule-types';
 import { preference } from '../../dsl/primitives/preference.ts';
 import { hydrateSlotRefs } from '../assemble.ts';
-import { joinArmOf, NO_JOINS, ruleJoinArm } from '../model/join-seams/index.ts';
+import { joinArmOf, ruleJoinArm } from '../model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
 import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode } from '../model/node-map.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';

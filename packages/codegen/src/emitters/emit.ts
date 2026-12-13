@@ -1,5 +1,5 @@
 import type { OptionsConfig } from '../dsl/wire/options-block.ts';
-import { assertReparseHostKeys, type ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
+import { assertReparseHostKeys, type ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import { emitReparseHosts } from './reparse-hosts.ts';
 import { isBuilderlessPunctuationLeaf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledEnum, AssembledKeyword, AssembledList, AssembledPattern, AssembledPunctuation, AuthoredCompound, SlotBearingCompound } from '../compiler/model/node-map.ts';
@@ -10,7 +10,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { collectGeneratedKindEntries, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { EmittedTemplates } from './templates.ts';
 import type { RenderModuleBundle } from './render-module.ts';
-import type { GrammarName } from '../grammars.ts';
+import type { GrammarName } from '@sittir/model/grammars';
 
 import { FactoryEmitter } from './factories.ts';
 import { FromEmitter } from './from.ts';
@@ -31,7 +31,8 @@ import { classifyTemplateEmission, classifyWrapEmission, reportSkippedParserSymb
 import { classifyFactoryEmission, classifyFromEmission } from '../compiler/model/shared.ts';
 import { builderNamespaceFiles } from './overlays/builder-namespace.ts';
 import { collectPolymorphWires } from '../compiler/model/polymorphs.ts';
-import { joinsOutsideLists, unreachedJoinSeams, type JoinFacts } from '../compiler/model/join-seams/index.ts';
+import { joinsOutsideLists, unreachedJoinSeams } from '../compiler/model/join-seams/index.ts';
+import type { JoinFacts } from '@sittir/model/join-seams';
 
 export interface EmitAllConfig {
 	grammar: string;

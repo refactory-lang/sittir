@@ -2,7 +2,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { REGENERATE_BINDINGS_COMMAND, StaleBindingsError, assertBindingsFresh, bindingsSourceHash } from '../index.ts';
+import { StaleBindingsError, assertBindingsFresh, bindingsSourceHash } from '../index.ts';
+import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
 import { bindingsStaleness } from '../hash.ts';
 
 function sources(scm: string, vocabulary: Readonly<Record<string, string>>): { scm: string; vocabulary: string } {

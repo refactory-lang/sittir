@@ -28,12 +28,14 @@ import type { Rule, RuleBase, RenderRule, SeamOrigin, RuleSeparator } from '@sit
 import type { Multiplicity } from '@sittir/model/multiplicity';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
 import type { DroppedTokens, MisplacedToken } from '../compiler/diagnostics/grammar-diagnostics.ts';
-import { DEDENT_TEXT, INDENT_TEXT, type Layout } from '../dsl/primitives/spacing.ts';
+import { type Layout } from '../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import type { CodegenEmitter } from './emitter.ts';
 import { classifyTemplateEmission, listDelimitersOf, type ListDelimiters } from './shared.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
-import { ruleJoinArm, type JoinFacts } from '../compiler/model/join-seams/index.ts';
+import { ruleJoinArm } from '../compiler/model/join-seams/index.ts';
+import type { JoinFacts } from '@sittir/model/join-seams';
 import {
 	flanksOf,
 	hasArmEdgeSeams,
@@ -47,8 +49,9 @@ import {
 	spacingSitesOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import type { KindEntryLike } from '../dsl/symbol-table.ts';
-import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, EMPTY, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, concat, edgeChar, equalBodies, gate, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, slot as slotRef, text, weight, writesTokenSeam, withJoinArm, armTests } from './render-body.ts';
+import type { KindEntryLike } from '@sittir/model/symbol-table';
+import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, edgeChar, equalBodies, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, weight, writesTokenSeam, withJoinArm, armTests } from './render-body.ts';
+import { EMPTY, concat, gate, slot as slotRef, text } from '@sittir/model/render-body';
 import { type Body, type BodyNode, type IfArm } from '@sittir/model/render-body';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';

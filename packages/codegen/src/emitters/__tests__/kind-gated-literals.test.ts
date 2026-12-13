@@ -2,7 +2,7 @@ import { AbstractAssembledCompound } from '../../compiler/model/node-map.ts';
 import { describe, expect, it } from 'vitest';
 import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledKeyword, AssembledSupertype } from '../../compiler/model/node-map.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { emitKindGatedLiterals, emitRule, type EmitCtx } from '../templates.ts';
 import type { RenderRule } from '@sittir/model/rule';
 

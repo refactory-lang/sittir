@@ -3,7 +3,7 @@ import { ALIAS, CHOICE, PATTERN, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '@sit
 import type { AnyRule } from '@sittir/model/rule';
 import type { RuleListEntry } from '../../../dsl/rule-patterns.ts';
 import { admittedLineEndings, type LineGrammar } from '../line-endings.ts';
-import { CharSet } from '../pattern-automaton.ts';
+import { CharSet } from '@sittir/model/pattern-automaton';
 
 const layout = (...members: string[]): AnyRule =>
 	({

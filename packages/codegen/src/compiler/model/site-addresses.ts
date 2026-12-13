@@ -6,7 +6,7 @@ import {
 	parsePreferencePath,
 	type PreferenceSegment
 } from '../../dsl/primitives/preference-path.ts';
-import { findEntryForKindName, type KindEntryLike } from '../../dsl/symbol-table.ts';
+import { findEntryForKindName, type KindEntryLike } from '@sittir/model/symbol-table';
 import type { NodeMap } from '../types.ts';
 import { displayNameOf } from './display-name.ts';
 import { writtenWordOf } from './node-map.ts';

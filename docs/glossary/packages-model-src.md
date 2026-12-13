@@ -2211,3 +2211,383 @@ The fact that a narrow placed this string or alias at a site through a supertype
 ### `packages/model/src/rule-annotations-brand.ts::RuleAnnotations`
 
 The opaque bag of the facts the DSL records on a rule. A rule pass carries it and never reads it; the only key a pass can read is `hoisted`, until the hoisted groups leave the bag. The shape is `RuleAnnotationsShape`, read through `readAnnotations` and written through `makeAnnotations`.
+
+### `packages/model/src/hash.ts::REGENERATE_BINDINGS_COMMAND`
+
+The command that writes every `grammar.bindings.ts`. The module's banner and the stale-bindings refusal both name it.
+
+### `packages/model/src/grammar-diagnostics.ts::isExpectedDiagnostic`
+
+Is `ownerKind` floor-listed for `code` in the grammar's own `expectDiagnostics:` block (threaded through
+`RawGrammar.expectDiagnostics`)? A floor is per code and per owner: an owner listed for one code still blocks on
+another. The gate (`blockedRecords`) is its one caller, so a floor applies in exactly one place; records carry
+their code's intrinsic `canProceed`.
+
+### `packages/model/src/grammar-diagnostics.ts::DiagnosticFloors`
+
+A grammar's `expectDiagnostics` map, code to floor-listed owner kinds, as the gate reads it.
+
+### `packages/model/src/grammar-diagnostics.ts::blockedRecords`
+
+The gate's verdict: the records with `canProceed: false` whose code the caller does not allow and whose owner is
+not floor-listed for that code (`isExpectedDiagnostic`). The one place a floor or an allowed code applies.
+
+### `packages/model/src/pattern-automaton.ts::CodeRange`
+
+An inclusive range of Unicode code points, `[lo, hi]`.
+
+### `packages/model/src/pattern-automaton.ts::MAX_CODE_POINT`
+
+The last Unicode code point, `0x10FFFF`: the top of every `CharSet`.
+
+### `packages/model/src/pattern-automaton.ts::CharSet`
+
+An exact set of code points held as sorted, disjoint, non-adjacent `CodeRange`s. The constructor is private, so every set is built normalised through `of`; `EMPTY` and `ALL` are the two bounds. Sets are exact rather than sampled, which is what lets the automaton answer questions such as "does this state accept every character of a line" with a proof instead of a probe.
+
+### `packages/model/src/pattern-automaton.ts::DfaEdge`
+
+A DFA transition: the set of code points it reads and the state it leads to.
+
+### `packages/model/src/pattern-automaton.ts::DfaState`
+
+A DFA state: whether it accepts, and its outgoing edges, whose sets are disjoint.
+
+### `packages/model/src/pattern-automaton.ts::PatternDfa`
+
+A deterministic automaton for a pattern, state 0 the start. It accepts exactly the texts that the pattern's anchored JavaScript regex (`anchoredLeafRegex`) accepts; a test checks this on every pattern of every grammar, both in `grammar.json` and in the node map's rules (render-only rules included). `[]` is empty and `[^]` is every code point, as in JavaScript.
+
+### `packages/model/src/node-map.ts::storageKeyOf`
+
+A slot's storage key: its storage name with a leading `_`. The slot's `storageKey` getter and the readers of `node-model.json5` (whose slot `name` is the storage name) both derive it here.
+
+### `packages/model/src/pattern-automaton.ts::shortestAccepted`
+
+The shortest text a pattern accepts, found breadth-first. The test emitter spells a delimiter leaf's sample with it, so a generated test pairs the shortest start with the shortest end (`"` with `"`, `r"` with `"`).
+
+### `packages/model/src/upstream-file-types.ts::NO_FILE_TYPES`
+
+The file types of a grammar built outside a grammar package (a test's synthetic grammar or fixture): none. A grammar package always declares its own, through `evaluatePackage`; an analysis of a real package that passed none would build a model that disagrees with the generator's about the language.
+
+### `packages/model/src/rule-catalog.ts::ruleIdOwner`
+
+The source kind a rule id was minted under, decoded; the other inverse of `createRuleId`.
+
+### `packages/model/src/variant.ts::isBlankVariantName`
+
+The one test for a blank variant name, the name of the default variant that has no name of its own. The ir namespace, the guards, the seats, the entry rows and the sub-factories skip a variant it holds for, while the parent still builds it.
+
+### `packages/model/src/spacing.ts::INDENT_TEXT`
+
+The literal text of the `indent` whitespace kind: the core writer's INDENT
+mark (U+FDD0) followed by a newline — "go one level deeper, then break".
+`indent()` in a grammar's `visibleExternals` is `string(INDENT_TEXT)`, so
+`_indent` is a fixed-text token like every other whitespace kind, and the
+render crate's `spacing_text` table carries the mark itself rather than a
+core constant.
+
+### `packages/model/src/spacing.ts::DEDENT_TEXT`
+
+The literal text of the `dedent` whitespace kind: the DEDENT mark (U+FDD1)
+and a newline. `dedent()` is `string(DEDENT_TEXT)`.
+
+### `packages/model/src/reparse-hosts.ts::ReparseHostsConfig`
+
+The grammar's `reparseHosts` block: a template per supertype or kind whose `$r` hole takes rendered text so it parses as a whole file, the priority order between reachable supertype hosts, and the kinds whose own host applies only when a variant is adopted. It passes through wire, evaluate and generate untouched and is emitted as data; the validator and the delimiter check both read it.
+
+### `packages/model/src/reparse-hosts.ts::assertReparseHostKeys`
+
+Every key in the `reparseHosts` block's `hosts`, `priority` and `gated` must name a kind of the grammar, or generation throws naming each unknown key and the list it sits in. A kind is a name in the node map or in the kind-id catalog, by its kind name or its parse (display) name, so a hidden supertype (`_simple_statement`) and an aliased kind (`lhs_expression`) both count. A host looked up by an unknown key never matches anything, so a misspelled key silently excluded every candidate that depended on it from the reparse lanes; the check makes that a generation error. The shared default `priority` is not checked: it lists names common to the grammars and a grammar that lacks one of them simply has no host reached through it.
+
+### `packages/model/src/rule-patterns.ts::isParserHiddenName`
+
+```text
+/**
+ * The parser's own hiddenness rule: a symbol name beginning with `_`. The
+ * DSL-phase answer to "the parser hides this symbol", used where no parser
+ * catalog exists yet (grammar.js runs before parser.c is generated):
+ * `selfReferentialFoldOf` reads it on a self-reference's name, and
+ * `parserHiddenOf` falls back to it for a name with no catalog row. Distinct from
+ * `RuleBase.hidden` (sittir's own PUBLISHED visibility fact, stamped by
+ * link from the parser catalog): a
+ * symbol occurrence is parser-hidden purely by its name, independent of
+ * whatever visibility sittir later publishes the rule under.
+ */
+```
+
+### `packages/model/src/rule-patterns.ts::GrammarRecord`
+
+A grammar, a rule or any grammar sub-record as untyped JSON-like data. The bind functions and the effect table take the evaluated grammar this way, since they run on what `grammar()` returned, before sittir types any of it. The grammar bindings walk the base grammar as the same type.
+
+### `packages/model/src/rule-patterns.ts::isRecord`
+
+A grammar value that is a record (a rule, or a map of rules or names), not an array or a scalar. The bind functions, the effect table and the grammar bindings walk rules with it.
+
+### `packages/model/src/rule-patterns.ts::fieldNames`
+
+Every field name a rule uses, at any depth.
+
+### `packages/model/src/symbol-table.ts::findEntryForKindName`
+
+```text
+/**
+ * THE kind-name resolution chain — for callers holding a KIND / RULE NAME
+ * (never a bare literal token text; those go through
+ * {@link findEntryForLiteralText}).
+ *
+ * 1. Exact catalog key (the canonical case).
+ * 2. `_`-prefixed key — visible variant-child kinds emitted from hidden
+ *    alias sources (`closure_expression_expr` → `_closure_expression_expr`).
+ * 3. ANON-scoped symbolName — anonymous tokens whose display string differs
+ *    from their key (`anon_sym_PLUS` → key `plus`, symbolName `"+"`).
+ *    Anon-scoping is load-bearing: a general symbolName match at this
+ *    position caused the `_as_pattern` shadowing bug (hidden `_as_pattern`
+ *    symbolName `"as_pattern"` shadowing the real `as_pattern` entry).
+ * 4. Named symbolName — hidden NAMED compound tokens whose display string
+ *    is not a valid key spelling (`sym__is_not` → key `_is_not`, symbolName
+ *    `"is not"`). Ordered AFTER the anon step so an anon twin always wins
+ *    for texts both could match; reachable only when steps 1-3 all miss.
+ */
+```
+
+#### body
+
+```text
+An `alias_sym` row is never claimed by an exact parser-name match: its
+parser name is `_<display>`, which collides with hidden rules and minted
+content unions of that name. The row resolves only through its display name.
+modelKindOfEntry (kind-discriminant.ts) is the inverse.
+
+The exclusion covers the exact-name step only: the symbol-name steps (3, 4)
+still return an alias row whose display string matches. A caller that must
+never land on another kind's row resolves through `findOwnKindEntry`
+(kind-discriminant.ts), which keeps this chain's answer only when its
+`modelKindOfEntry` is the requested kind.
+```
+
+### `packages/model/src/symbol-table.ts::findAnonEntryForLiteralText`
+
+```text
+/**
+ * The ANONYMOUS token whose verbatim literal text (`literalText`, never
+ * `symbolName` — that is the parser's display name, which for an aliased
+ * anon token differs from the text it lexes) is exactly this string, or
+ * `undefined`. The strict half of the literal-text chain: it answers "does
+ * the grammar already lex this text as an anonymous token?" and never falls
+ * back to the kind-name chain.
+ *
+ * Callers deciding whether a literal-text spelling already HAS an identity
+ * must use this rather than {@link findEntryForLiteralText} — the fallback
+ * there matches named symbols too, so a scanner symbol whose name happens to
+ * read as text (`_template_chars`) would answer yes and lose its own rule.
+ */
+```
+
+### `packages/model/src/symbol-table.ts::findEntryForLiteralText`
+
+```text
+/**
+ * THE literal-text resolution chain — for callers holding a LITERAL TOKEN
+ * TEXT (a `STRING` rule's value / enum member text), matched against each
+ * entry's `literalText` (its verbatim text, distinct from `symbolName`, the
+ * parser's display name). The anon-scoped match runs FIRST: the caller holds
+ * a literal, so the anonymous token is the correct identity even when a
+ * NAMED rule shares the spelling (python's `'type'` keyword vs the `type`
+ * rule). Falls back to the literal-rule chain for literals with no anon
+ * twin — a named rule whose body is exactly a bare STRING or an unnamed
+ * ALIAS (rust `'crate'`/`'self'`, python's `'is not'`/`'not in'`). The last
+ * arm is the lexical fact: a terminal row carrying `literalText` is a string
+ * token whatever its namedness, which catches a token every use aliases to a
+ * named kind (regex `'\-'` under `alias('\-', $.identity_escape)`): tree-sitter
+ * stamps it `.named`, so it has no `anon` and the first arm misses it.
+ */
+```
+
+### `packages/model/src/symbol-table.ts::KindEntryLike`
+
+```text
+/**
+ * Minimal structural shape shared by every catalog-entry type that the kind
+ * resolution chain operates on (`GeneratedKindEntry` here, `KindEnumEntry`
+ * in emitters/kind-discriminant.ts). There is exactly ONE resolution chain
+ * pair in the codebase: two chains whose scopes disagree would resolve an
+ * anonymous token and a same-spelled named rule to different kinds.
+ */
+```
+
+`aliasedNonTerminal` is the parser's fact that some `alias()` shows the nonterminal under another name; `isAliasedHiddenStorage` reads it.
+
+### `packages/model/src/symbol-table.ts::isRenamedEntry`
+
+Whether a catalog row is a hidden rule the parser shows under another name: not an alias, anonymous or literal row, not declared in the grammar's `visibleExternals` (`visibleExternal`, so a declared whitespace external keeps its own kind), visible in the parser, not an alias fold (`parseId` unset, so its `symbolName` is its own symbol's), its `symbolName` differs from its grammar name, and exactly one visible row carries that tree name (`visibleTreeNameCount`). Such a row's model kind is its tree name.
+
+### `packages/model/src/symbol-table.ts::visibleTreeNameCount`
+
+How many visible, named rows show a tree name, counted once per entry list (cached by list identity).
+
+### `packages/model/src/symbol-table.ts::modelKindOfEntry`
+
+The model kind a catalog row names: an alias row's display name, a renamed row's tree name (`isRenamedEntry`), otherwise its grammar name. The inverse of `findEntryForKindName`; the id → name tables and the `TSKindId` member names read it so both directions agree.
+
+### `packages/model/src/symbol-table.ts::findOwnKindEntry`
+
+The catalog row whose model kind is exactly `kind` (`findEntryForKindName`, then `modelKindOfEntry` must agree), or `undefined` for a name with no row. Whether any row owns `kind` is one lookup in a per-catalog `modelKind → row` index (`modelKindOwner`), so a rowless name returns without scanning the catalog. A kind that some row names as its model kind but that the resolution chain misses throws: a rowless fallback (the leading-underscore name rule) is only for synthetic grammars and sittir mints, never for a kind the catalog owns.
+
+### `packages/model/src/symbol-table.ts::modelKindOwner`
+
+The first catalog row whose `modelKindOfEntry` is `kind`, from an index built once per catalog array and cached in a WeakMap keyed by that array (the same scheme as `visibleTreeNameCount`).
+
+### `packages/model/src/symbol-table.ts::treeNameOf`
+
+The name a kind entry carries in the parse tree.
+
+### `packages/model/src/annotations.ts::readAnnotations`
+
+The rule's annotation bag, or `undefined` when it has none. The one read of the bag for every phase that may branch on a fact the DSL layer recorded.
+
+### `packages/model/src/annotations.ts::RuleAnnotationsShape`
+
+The facts the opaque rule bag holds, one key per fact: how a field, a symbol reference or an alias arose, where a narrow placed a node, a variant's label and owner, which step made the label, the default arm, the flattened parent, the token form, the empty-choice records and whether a group is hoisted. Only the DSL, diagnostics, assembly and the emitters read it.
+
+### `packages/model/src/annotations.ts::AnnotatedRule`
+
+What the annotation readers take: any view of a rule, by its `type` and `annotations`. A model node has neither, so passing one fails to type-check where a parameter typed `unknown` would answer `undefined`.
+
+### `packages/model/src/render-body.ts::concat`
+
+Flattens its inputs and merges adjacent literal text, so two bodies that
+print the same compare equal node for node; every other node stays its own
+node.
+
+### `packages/model/src/from.ts::TextKindCheck`
+
+One text kind's bare-text check: `values` for a fixed-text kind, `pattern` for a pattern, interior or alias-of-pattern kind. `buildLeafRegistryEntries` builds it and prints the registry row from it; the `text-kind-overlap` tool reads the same checks.
+
+### `packages/model/src/from.ts::textCheckAccepts`
+
+Whether a `TextKindCheck` accepts a text: membership in `values`, else a test of `pattern`. It is the build-time mirror of the emitted `_resolveBareText` row test.
+
+### `packages/model/src/node-model-read.ts::valueNameOf`
+
+A value's grammar kind: its `name`, or its `parseKind` where the record omits `name` because the two are equal (`serializeValue`).
+
+### `packages/model/src/node-model-read.ts::slotKindsOf`
+
+The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference values, in value order. The record stores no separate kind list.
+
+### `packages/model/src/grammars.ts::BASE_ENTRY`
+
+The per-package file that names the upstream grammar (`base.ts`). It is the
+one place a grammar's upstream package is written down: `grammar.sittir.ts`
+imports the base from it, and the shape emitter reads its `import raw from
+'<upstream grammar.js>'` line to find the matching `src/grammar.json`, so a
+grammar's runtime base and its type-level shape cannot name different sources.
+`base.ts` is loaded by Node type stripping (through tree-sitter's grammar
+run), so it holds only erasable syntax. It is a source input of the
+generated manifest (`grammarSourceInputs`).
+
+### `packages/model/src/grammars.ts::GRAMMAR_TSCONFIG`
+
+Each grammar package's type-check config for its entry. It extends the root config of the same name, which turns on `erasableSyntaxOnly`, and includes only the entry, so the check covers exactly the files tree-sitter loads through Node's type stripping. The root config also turns `noUncheckedIndexedAccess` off: `$` is a proxy that answers every rule name, and some names exist only through `$` itself (alias targets and supertypes the config mints), so the DSL symbol types carry a string index fallback that the flag would type `| undefined`.
+
+### `packages/model/src/grammars.ts::GRAMMAR_TYPECHECK_SCRIPT`
+
+The package script that type-checks the entry with `GRAMMAR_TSCONFIG`. It stays out of `type-check`, because a grammar may carry errors up to its recorded ceiling.
+
+### `packages/model/src/grammars.ts::GRAMMAR_TYPECHECK_CEILING`
+
+Each grammar package's type-check ceiling: a file-to-maximum map in the same shape as `examples/generated-typecheck-ceiling.json`. An entry is a count, or a `{ max, issue }` pair for errors a tracking issue owns. The grammar type-check ratchet fails above a ceiling; a count below it lowers the ceiling in the same change.
+
+### `packages/model/src/grammars.ts::upstreamPackage`
+
+The dependency name a grammar package declares for its upstream tree-sitter grammar: `tree-sitter-<name>`. A grammar whose upstream publishes under another name (or not on npm) declares it under this name with an `npm:` alias or a git spec.
+
+### `packages/model/src/grammars.ts::UPSTREAM_WASM`
+
+The upstream judge's file name in a grammar's `.sittir` directory, shared by the regen that writes it and the validators that read it.
+
+### `packages/model/src/grammars.ts::GRAMMAR_ENTRY`
+
+The file name of a package's authored layer, layer 1, and the marker that makes a directory under `packages/` a grammar package (`grammarPackages`).
+
+### `packages/model/src/grammars.ts::BINDINGS_MODULE`
+
+The file name of a package's generated layer, beside its `grammar.sittir.ts`. `bindings-inventory --write` writes it from `bindings.scm` and the vocabulary (`bindings/module.ts::printBindingsModule`); where it exists it is the package's top layer.
+
+### `packages/model/src/grammars.ts::GRAMMAR_LAYERS`
+
+The layers a package's grammar is evaluated at: `sittir`, the authored layer 1, and `top`, the layer tree-sitter and codegen build from. Each names one file (`layerPath`), so choosing a layer is choosing the file to import; nothing in the environment changes what a file evaluates to.
+
+### `packages/model/src/grammars.ts::NATIVE_LOADER`
+
+The loader's file name. It is CommonJS (`.cjs`) because the grammar package is an ES module package and napi's loader is written with `require`; `backend.ts` loads it through `createRequire`.
+
+### `packages/model/src/grammars.ts::NATIVE_TARGETS`
+
+The targets a release ships a binary for. One list feeds the crate manifest's `napi.targets` and the release pack check, so a target cannot be declared in one and forgotten in the other.
+
+### `packages/model/src/grammars.ts::grammarTypePrefix`
+
+The prefix generated TypeScript type names take from a grammar's name: its first letter capitalized (`rust` → `Rust`, `typescript` → `Typescript`), as in `RustNode`, `RustAPI` and the upstream tree-sitter config's `camelcase`. Unlike `grammarDisplayName` it reads no manifest, so every type name stays stable whatever display name a package declares.
+
+### `packages/model/src/grammars.ts::languageApiName`
+
+The name of a grammar's language API type, `<Prefix>API` (`RustAPI`, `TypescriptAPI`), from the same type prefix as the grammar's node union (`RustNode`). The engine and index emitters declare and export it under this name; bootstrap's `LanguageApis` entry imports it by the same name.
+
+### `packages/model/src/grammars.ts::PORTABLE_TABLE_FILE`
+
+Where a grammar package keeps its portable build table, beside the generated build module: `portable/table.ts`. The build hook's loader, the tools' delimiter spellings and the grammar-internals module list read the table there.
+
+### `packages/model/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
+
+The script that writes a grammar's shape and upstream declaration, relative to the repository root. It takes grammar names as arguments (`shapePackages`).
+
+### `packages/model/src/native-binary-freshness.ts::NativeProfile`
+
+The cargo profile a binary was built under: `release` (fat LTO; CI and publishing), `gate` (optimized without LTO; local generation and validation) or `dev` (debug).
+
+### `packages/model/src/evaluate-for-derivation.ts::canonical`
+
+```text
+A value with every object's keys sorted and every Map and Set as sorted
+entries, so its JSON depends only on content, not on insertion order.
+
+It throws on a value that JSON would drop or turn into null: a function, a
+bigint, a non-finite number, an object that is not plain (a Date, a RegExp,
+a class instance), and an undefined element of an array, Map or Set. Two
+values still read alike when one has an undefined member and the other
+lacks it, or when one holds a Set or Map and the other holds the same
+sorted entries in an array.
+```
+
+### `packages/model/src/evaluate-for-derivation.ts::canonicalElement`
+
+```text
+The canonical form of an element of an array, Map or Set. It throws on
+undefined, which JSON would print as null.
+```
+
+### `packages/model/src/evaluate-for-derivation.ts::byJson`
+
+```text
+Orders two canonical values by their JSON text.
+```
+
+### `packages/model/src/evaluate-for-derivation.ts::unprintable`
+
+Throws that the value has no canonical JSON form. `canonical()` calls it for a value that JSON would drop or turn into null (functions, bigints, non-finite numbers, non-plain objects, undefined array elements). Why: a snapshot or a conflict hash must not flatten such a value silently.
+
+### `packages/model/src/rule-catalog.ts::RULE_ID_SCHEME`
+
+The prefix of every rule id. The owner kind follows it, URI-encoded, up to the next `:`, so `ruleIdOwner` and the functions codegen builds and reads ids with slice at the same place.
+
+### `packages/model/src/render-body.ts::armOf`
+
+The join arm of a body node: `undefined` when neither side joins, so a node with no join carries no `join` key.
+
+### `packages/model/src/pattern-automaton.ts::lowestCode`
+
+The first code point of a set, the pick that makes `shortestPathFrom` answer the lowest of the shortest strings.
+
+### `packages/model/src/pattern-automaton.ts::shortestPathFrom`
+
+A shortest string that leads from `start` to an accepting state, found breadth first, or `undefined` when none is reachable. `pick` chooses the character written for each edge, so a caller can ask for the lowest code point or for a printable one.

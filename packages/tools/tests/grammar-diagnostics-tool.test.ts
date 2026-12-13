@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { evaluate } from '../../codegen/src/dsl/evaluate.ts';
 import { evaluateTempGrammar } from '../../codegen/src/__tests__/helpers/temp-grammar.ts';
 import { predictedIdTablesOf } from '../../codegen/src/dsl/symbol-table.ts';
-import { NO_FILE_TYPES } from '../../codegen/src/compiler/upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { diagnoseEvaluated, run } from '../src/inspect/grammar-diagnostics.ts';
 
 const RULE_CAUSE_FIXTURE = resolve(__dirname, '../../codegen/src/__tests__/fixtures/rule-cause-grammar.ts');

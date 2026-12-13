@@ -14,7 +14,7 @@ import {
 	SYMBOL,
 	TOKEN,
 } from '@sittir/model/rule-types'; // @rule-type-consts
-import { DEDENT_TEXT, INDENT_TEXT } from './primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import type {
 	AliasRule,
 	BlankRule,

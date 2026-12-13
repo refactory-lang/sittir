@@ -23,7 +23,7 @@ import { stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../..
 import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
 import type { KindParserMetadata, NodeMap } from '../../compiler/types.ts';
 import { ERROR_KIND_ROW, collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
-import { isParserHiddenName } from '../../dsl/rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { flatten } from '../../compiler/flatten.ts';

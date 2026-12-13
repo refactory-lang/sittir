@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
