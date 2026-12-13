@@ -121,6 +121,8 @@ export interface WireContext {
 	readonly authoredRuleNames: ReadonlySet<string>;
 	readonly ruleCauses: ReadonlyMap<string, RuleCauseDeclaration>;
 	readonly undeclaredRules: ReadonlySet<string>;
+	readonly reservedCauses: ReadonlyMap<string, RuleCauseDeclaration>;
+	readonly undeclaredReserved: ReadonlySet<string>;
 	readonly patchSites: Map<string, PatchSite>;
 	readonly bindingEffects: RecordedBindingEffect[];
 	extraRuleNames: ReadonlySet<string>;
@@ -197,6 +199,8 @@ export const WIRE_ENTRY_ROLES = {
 	authoredRuleNames: 'outside',
 	ruleCauses: 'outside',
 	undeclaredRules: 'outside',
+	reservedCauses: 'outside',
+	undeclaredReserved: 'outside',
 	patchSites: 'undone',
 	bindingEffects: 'undone',
 	extraRuleNames: 'outside',
@@ -963,6 +967,8 @@ export function withWireContext<T>(
 		authoredRuleNames: new Set(),
 		ruleCauses: new Map(),
 		undeclaredRules: new Set(),
+		reservedCauses: new Map(),
+		undeclaredReserved: new Set(),
 		patchSites: new Map(),
 		bindingEffects: [],
 		extraRuleNames: new Set(),
@@ -1219,6 +1225,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		applyingEntries: false,
 		authoredRuleNames: new Set(Object.keys(cfg.rules ?? {})),
 		...declaredRuleCauses(cfg.rules ?? {}),
+		...declaredReservedCauses(cfg.reserved ?? {}),
 		bindingEffects: [],
 		extraRuleNames: new Set(),
 		flattenedParents: new Set(),
@@ -1332,21 +1339,33 @@ export function protectedWireRuleNames(context: WireContext): string[] {
 	return [...context.deposits.keys(), ...Object.keys(context.renderAs ?? {})];
 }
 
-function declaredRuleCauses(rules: Record<string, RuleFn>): Pick<WireContext, 'ruleCauses' | 'undeclaredRules' | 'patchSites'> {
-	const ruleCauses = new Map<string, RuleCauseDeclaration>();
-	const undeclaredRules = new Set<string>();
-	const patchSites = new Map<string, PatchSite>();
-	for (const [name, fn] of Object.entries(rules)) {
+function declaredCauses(declared: Readonly<Record<string, unknown>>): { readonly causes: Map<string, RuleCauseDeclaration>; readonly undeclared: Set<string> } {
+	const causes = new Map<string, RuleCauseDeclaration>();
+	const undeclared = new Set<string>();
+	for (const [name, fn] of Object.entries(declared)) {
 		const declaration = ruleCauseOf(fn);
-		if (declaration === undefined) undeclaredRules.add(name);
-		else ruleCauses.set(name, declaration);
-		const fields = declaration?.kind === 'reauthored' ? declaration.fields : undefined;
+		if (declaration === undefined) undeclared.add(name);
+		else causes.set(name, declaration);
+	}
+	return { causes, undeclared };
+}
+
+function declaredRuleCauses(rules: Record<string, RuleFn>): Pick<WireContext, 'ruleCauses' | 'undeclaredRules' | 'patchSites'> {
+	const { causes: ruleCauses, undeclared: undeclaredRules } = declaredCauses(rules);
+	const patchSites = new Map<string, PatchSite>();
+	for (const [name, declaration] of ruleCauses) {
+		const fields = declaration.kind === 'reauthored' ? declaration.fields : undefined;
 		for (const [path, field] of Object.entries(fields ?? {})) {
 			const site: PatchSite = { ownerKind: name, path, form: 'field', name: field };
 			patchSites.set(patchSiteKey(site), site);
 		}
 	}
 	return { ruleCauses, undeclaredRules, patchSites };
+}
+
+function declaredReservedCauses(reserved: Readonly<Record<string, unknown>>): Pick<WireContext, 'reservedCauses' | 'undeclaredReserved'> {
+	const { causes: reservedCauses, undeclared: undeclaredReserved } = declaredCauses(reserved);
+	return { reservedCauses, undeclaredReserved };
 }
 
 function baseWordOf(base: BaseArg | undefined): string | undefined {

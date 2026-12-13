@@ -855,12 +855,31 @@ read from each rule function with `ruleCauseOf`. Together with
 
 The `rules:` entries whose function carries no declaration (bare bodies).
 
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::reservedCauses`
+
+The config's `reserved:` sets' declarations by set name, read from each set's function with `ruleCauseOf`. With
+`undeclaredReserved` it partitions the sets the config declares.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::undeclaredReserved`
+
+The config's `reserved:` sets whose function carries no declaration.
+
+### `packages/codegen/src/dsl/wire/wire.ts::declaredCauses`
+
+Partitions config functions by whether `ruleCauseOf` finds a declaration on them: the declarations by name, and the
+names with none. Rules and reserved sets are declared the one way.
+
 ### `packages/codegen/src/dsl/wire/wire.ts::declaredRuleCauses`
 
 Partitions the config's `rules:` functions into `ruleCauses` and
-`undeclaredRules` for the wire context, and seeds its `patchSites` with a
+`undeclaredRules` for the wire context (`declaredCauses`), and seeds its `patchSites` with a
 `field` site for each field a `reauthored` rule declares an upstream path moved
 to (`ReauthoredOptions`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::declaredReservedCauses`
+
+Partitions the config's `reserved:` sets into `reservedCauses` and `undeclaredReserved` for the wire context
+(`declaredCauses`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchSite`
 

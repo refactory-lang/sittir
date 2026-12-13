@@ -72,3 +72,11 @@ point literals, each hex one with its binary exponent" is that entry with
 ### `expectDiagnostics` (`packages/java/grammar.sittir.ts`)
 
 The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. They are seated by forms the vocabulary has no claim for yet: `package_declaration`, the module directives (`exports`, `opens`, `provides`, `requires`, `uses`), `annotation_type_declaration`, `annotated_type`, `variable_declarator`, `formal_parameters_list`, `constructor_body`, `enum_body`, `synchronized_statement`, `try_statement_catches`, `catch_formal_parameter`, the annotation element forms (`element_value_pair`, `element_value_array_initializer`), `wildcard`, and the arms of array and object creation, assert, cast, record pattern components, resources and switch labels. Each leaves when a claim reads it.
+
+### `global` — keywords and literals are no names (`packages/java/grammar.sittir.ts`, `reserved:`)
+
+Reauthored with `accepts-invalid-syntax`. JLS 3.8: an Identifier is IdentifierChars that is not a ReservedKeyword,
+BooleanLiteral or NullLiteral. Upstream declares no reserved set, so where a name stands it reads any of them as
+`identifier`: `int class = 1;` and `int null;` parse. The set holds the reserved keywords and `true`, `false` and
+`null`; the word refuses them wherever the grammar reads a name, and the builders refuse them as a name's text. The
+witnesses name `identifier` itself, the grammar's word, with the one text each spells.

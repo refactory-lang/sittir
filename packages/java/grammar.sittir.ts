@@ -177,9 +177,16 @@ const RESERVED_WORDS = [
 	'void', 'volatile', 'while', 'true', 'false', 'null'
 ] as const;
 
+const IDENTIFIER_PRODUCTION = 'JLS 3.8 Identifier: IdentifierChars but not a ReservedKeyword, BooleanLiteral or NullLiteral';
+
+const RESERVED_WORD_WITNESSES = [
+	{ text: 'class C { void f() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION },
+	{ text: 'class C { int null; }\n', form: ['null'], kind: 'identifier', production: IDENTIFIER_PRODUCTION }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
-	reserved: { global: () => [...RESERVED_WORDS] },
+	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_WORD_WITNESSES, () => [...RESERVED_WORDS]) },
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['hex_floating_point_literal_arm1'],

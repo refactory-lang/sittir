@@ -562,7 +562,13 @@ The loop every witnessed cause shares. A declaration without witnesses, or with
 an empty array, is a `rule-cause-mismatch`: grammar files are not type-checked,
 so the non-empty tuple type alone does not hold it; otherwise each witness is judged in order, and the first
 that fails is the `rule-cause-mismatch`, naming its index and text. The
-mismatch message ends with the cause's own requirement, which the caller states.
+mismatch message ends with the cause's own requirement, which the caller states,
+and opens with the config section the declaration sits in (`Section`).
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::Section`
+
+The config section a judged declaration sits in, `rules` or `reserved`. It opens every message the witness judge
+writes, so a reserved set's verdict names `reserved: '<set>'` where a rule's names `rules: '<rule>'`.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeOtherKindWitnesses`
 
@@ -580,7 +586,17 @@ which rule wins, and a test parses every declared witness text with it. The same
 Whether a rule can produce a sequence of literal tokens and symbols. A string
 matches its literal; a symbol matches an item naming it, and a symbol the caller
 expands is also followed into its own body. By default only hidden symbols
-(leading underscore) expand, since they leave no node of its own. Sequences, choices, optionals and repeats are followed; fields,
+(leading underscore) expand, since they leave no node of its own. The grammar's
+word symbol also matches a string item its pattern accepts, so a form can spell
+the text a word reads (`let fn = 1;`), unless that text is in the reserved set
+of the word's context. The context is the innermost `reserved()` wrapper around
+the word in the rule being followed, else the global set; a symbol's body starts
+again in the global set, as tree-sitter's lexer does: a wrapper reaches only the
+words written inside it, never one inside a rule it references. The caller names
+the judged rule rather than passing its body, so a witness whose kind is the
+word itself reads its one text in the global set too: csharp's upstream word is
+a hidden token under the visible `identifier`, and its witness names
+`identifier`. Sequences, choices, optionals and repeats are followed; fields,
 aliases and tokens are transparent; `EOF` and `BLANK` match nothing and end where they start. Recursion is solved as a least fixed
 point. A rule re-entered at the same position yields what it has reached so
 far, and passes repeat until no rule reaches a new end. So a left-recursive rule
@@ -596,6 +612,30 @@ the evaluated grammar's own, with `rules:` applied. Witnesses that claim what
 upstream derives are judged against the upstream rules. Only
 `'accepts-invalid-syntax'` and `'ruled-narrowing'` also read the authored rules, to show the authored
 body no longer derives the excluded form.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::WordGrammar`
+
+What a derivation reads from a grammar: its rules, its word rule and its reserved sets. The upstream side is the raw
+stage, with upstream's own sets; the authored side is the evaluated grammar, whose sets are the ones its config
+declares, or its base's when it declares none.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::derivationOf`
+
+One side's `Derivation`: the grammar's rules, which symbols expand, the word, and each reserved set's words. A set's
+words are its string members and the members naming a rule whose body is a string (`dsl/symbol-table.ts::reservedWordset`);
+a member with no literal text refuses nothing here, and `reserved-member-not-literal` reports it.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::isNarrowing`
+
+Whether a cause is one of the two narrowing causes `judgeNarrowingWitnesses` judges (`NARROWING_JUSTIFICATIONS`).
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeReservedSet`
+
+Judges a reserved set the grammar's config declares with a cause. A set narrows what the word reads, so its cause
+must be a narrowing one (`isNarrowing`), and each is judged as a narrowing rule's is: the witness's rule upstream
+derives the form, with upstream's sets, and the authored rule of that name does not, with the grammar's own. A set
+declared `vocabulary`, or with a cause that does not narrow, is `rule-cause-mismatch`; one declared reauthored with no
+cause is `rule-cause-missing`, as a bare set is (`RawGrammar::undeclaredReserved`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeNarrowingWitnesses`
 
@@ -900,7 +940,7 @@ The cause code for a rule with a gap in its semantics.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RuleCausesInput`
 
-The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation.
+The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, and the reserved sets' causes. `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingVerdict`
 

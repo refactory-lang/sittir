@@ -1778,6 +1778,15 @@ rule, which is what the hand-written rule ratchet counts.
 
 The grammar's `rules:` entries with a bare body, sorted.
 
+### `packages/codegen/src/compiler/types.ts::RawGrammar::reservedCauses`
+
+The reserved sets the grammar's config declares with a `reauthored` or `vocabulary` declaration, by set name. Set names
+are not rule names: a kind rename leaves them as they are.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::undeclaredReserved`
+
+The reserved sets the grammar's config declares as a bare list, sorted. Each is `rule-cause-missing`.
+
 ### `packages/codegen/src/compiler/rule-catalog.ts::classifyIntrinsic`
 
 ```text

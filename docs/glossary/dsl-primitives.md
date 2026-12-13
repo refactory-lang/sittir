@@ -262,6 +262,14 @@ parser accepts a form the maintainer ruled out, where no production excludes it.
 It is judged as the fifth is, with the ruling's constraint stated in words in
 place of a production (`RuledNarrowingWitness`).
 
+A reserved set the config declares narrows what the word reads, so it carries
+one of these two causes the same way a rule does:
+`reserved: { global: reauthored('accepts-invalid-syntax', witnesses, ($) => [...]) }`.
+Its witness names a rule upstream reads the form through with the word, and the
+judge derives it with each side's sets: rust's `let fn = 1;` reads `fn` as the
+word upstream, which declares no set, and the authored `global` set refuses it.
+A set declared with a bare list is refused (`rule-cause-missing`).
+
 A rule with more than one cause declares them together:
 `reauthored([[cause, witnesses], [cause, witnesses], ...], body)` takes two or
 more cause pairs (`CausePair`), and the gate judges each cause on its own. The

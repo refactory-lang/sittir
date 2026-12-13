@@ -24,18 +24,24 @@ function fired(code: string, ownerKind: string, canProceed = true): GrammarDiagn
 function diagnose(input: {
 	ruleCauses?: Record<string, RuleCauseDeclaration>;
 	undeclaredRules?: readonly string[];
+	reservedCauses?: Record<string, RuleCauseDeclaration>;
+	undeclaredReserved?: readonly string[];
 	renderAs?: readonly string[];
 	enriched: StageDiagnosis;
 	upstreamRules?: Record<string, unknown>;
+	upstreamWords?: Words;
 	supertypes?: readonly string[];
 	inline?: readonly string[];
 	authoredRules?: Record<string, unknown>;
+	authoredWords?: Words;
 }): GrammarDiagnostic[] {
 	return diagnoseRuleCauses({
 		grammar: 'synth',
 		raw: {
 			ruleCauses: input.ruleCauses,
 			undeclaredRules: input.undeclaredRules,
+			reservedCauses: input.reservedCauses,
+			undeclaredReserved: input.undeclaredReserved,
 			renderAs:
 				input.renderAs === undefined
 					? undefined
@@ -45,9 +51,16 @@ function diagnose(input: {
 		upstream:
 			input.upstreamRules === undefined
 				? undefined
-				: { rules: input.upstreamRules as never, supertypes: input.supertypes, inline: input.inline },
-		authoredRules: input.authoredRules as never
+				: { rules: input.upstreamRules as never, supertypes: input.supertypes, inline: input.inline, word: input.upstreamWords?.word, reserved: input.upstreamWords?.reserved as never },
+		authored:
+			input.authoredRules === undefined
+				? undefined
+				: { rules: input.authoredRules as never, word: input.authoredWords?.word, reserved: input.authoredWords?.reserved as never }
 	});
+}
+interface Words {
+	readonly word: string;
+	readonly reserved?: Record<string, readonly unknown[]>;
 }
 const codesOf = (ds: readonly GrammarDiagnostic[]) => ds.map((d) => `${d.code}:${d.ownerKind}`).sort();
 
@@ -954,5 +967,101 @@ describe('a helper that serves a witnessed reauthoring', () => {
 		const input = raw({ ok: verified, block: verified, labelled: serving('block') }, [{ from: 'ok', to: 'labelled' }], ['ok', 'block']);
 		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
 		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
+});
+
+describe('a reserved set reauthored because upstream accepts a word the language reserves', () => {
+	const str = (value: string) => ({ type: 'STRING', value });
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const reserved = (context_name: string, content: unknown) => ({ type: 'RESERVED', context_name, content });
+	const rules = {
+		let_declaration: seq(str('let'), sym('identifier'), str('='), sym('integer_literal'), str(';')),
+		function_item: seq(str('fn'), sym('identifier')),
+		identifier: { type: 'PATTERN', value: '[a-z]+' },
+		integer_literal: { type: 'PATTERN', value: '[0-9]+' }
+	};
+	const keywords = { global: [str('fn'), str('let')] };
+	const witness = {
+		text: 'fn f() { let fn = 1; }',
+		form: ['let', 'fn', '=', { symbol: 'integer_literal' }, ';'],
+		kind: 'let_declaration',
+		production: 'Rust reference IDENTIFIER_OR_KEYWORD: a strict keyword is no identifier'
+	};
+	const judge = ({
+		witnesses = [witness],
+		declaration = { kind: 'reauthored', causes: [{ cause: 'accepts-invalid-syntax', witnesses: witnesses as never }] },
+		authoredRules = rules,
+		authoredReserved = keywords,
+		upstreamReserved
+	}: {
+		witnesses?: readonly (typeof witness)[];
+		declaration?: RuleCauseDeclaration;
+		authoredRules?: Record<string, unknown>;
+		authoredReserved?: Record<string, readonly unknown[]>;
+		upstreamReserved?: Record<string, readonly unknown[]>;
+	} = {}) =>
+		diagnose({
+			reservedCauses: { global: declaration },
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			upstreamWords: { word: 'identifier', ...(upstreamReserved === undefined ? {} : { reserved: upstreamReserved }) },
+			authoredRules,
+			authoredWords: { word: 'identifier', reserved: authoredReserved }
+		});
+
+	it("verifies rust's `let fn = 1;` witness: upstream reads `fn` as the word, and the authored global set refuses it", () => {
+		expect(judge()).toEqual([]);
+	});
+
+	it('is a mismatch when the set does not hold the word the witness spells', () => {
+		const ds = judge({ witnesses: [{ ...witness, text: 'fn f() { let x = 1; }', form: ['let', 'x', '=', { symbol: 'integer_literal' }, ';'] }] });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
+		expect(ds[0]!.message).toContain('the authored rule still derives');
+	});
+
+	it("is a mismatch when upstream's own set already refuses the word", () => {
+		const ds = judge({ upstreamReserved: keywords });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("upstream 'let_declaration' does not derive the witness form");
+	});
+
+	it("reads a word inside a `reserved()` wrapper against the wrapper's set", () => {
+		const loose = { ...rules, let_declaration: seq(str('let'), reserved('loose', sym('identifier')), str('='), sym('integer_literal'), str(';')) };
+		const ds = judge({ authoredRules: loose, authoredReserved: { ...keywords, loose: [str('let')] } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain('the authored rule still derives');
+	});
+
+	it("reads a word inside another rule against the global set, even when a wrapper holds that rule's reference", () => {
+		const nested = {
+			...rules,
+			let_declaration: seq(str('let'), reserved('loose', sym('_binding')), str('='), sym('integer_literal'), str(';')),
+			_binding: sym('identifier')
+		};
+		expect(judge({ authoredRules: nested, authoredReserved: { ...keywords, loose: [str('let')] } })).toEqual([]);
+	});
+
+	it('reads the word, judged as the witness kind itself, against the global set', () => {
+		expect(judge({ witnesses: [{ ...witness, form: ['fn'], kind: 'identifier' }] })).toEqual([]);
+	});
+
+	it('refuses a set declared with no cause', () => {
+		const ds = diagnose({ undeclaredReserved: ['global'], enriched: enriched({}) });
+		expect(codesOf(ds)).toEqual(['rule-cause-missing:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
+	});
+
+	it('refuses a cause that does not narrow the word', () => {
+		const ds = judge({ declaration: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
+	});
+
+	it('refuses a set declared as vocabulary', () => {
+		const ds = judge({ declaration: { kind: 'vocabulary' } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
 	});
 });

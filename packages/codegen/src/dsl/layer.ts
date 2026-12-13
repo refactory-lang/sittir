@@ -513,7 +513,7 @@ function factoryInlineNames(source: GrammarResult, config: LayerConfig): Readonl
 }
 
 function departsFromBase(wire: WireContext, config: LayerConfig): boolean {
-	return wire.authoredRuleNames.size > 0 || Object.keys(config.edits ?? {}).length > 0;
+	return wire.authoredRuleNames.size > 0 || wire.reservedCauses.size > 0 || wire.undeclaredReserved.size > 0 || Object.keys(config.edits ?? {}).length > 0;
 }
 
 function layerView(name: string, rules: Record<string, Rule<'evaluate'>>, evaluated: Omit<LayerLists, 'conflicts'>, base: GrammarResult): GrammarRecord {
@@ -679,6 +679,7 @@ export interface OwnRecordFacts {
 
 export function ownRecordsOf(wire: WireContext, facts: OwnRecordFacts): LayerRecords {
 	const undeclaredRules = [...wire.undeclaredRules].sort();
+	const undeclaredReserved = [...wire.undeclaredReserved].sort();
 	const patchSites = [...wire.patchSites]
 		.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
 		.map(([key, site]) => {
@@ -698,6 +699,8 @@ export function ownRecordsOf(wire: WireContext, facts: OwnRecordFacts): LayerRec
 		refineDefaults: wire.refineDefaults.size === 0 ? undefined : new Map(wire.refineDefaults),
 		ruleCauses: wire.ruleCauses.size === 0 ? undefined : Object.fromEntries(wire.ruleCauses),
 		undeclaredRules: undeclaredRules.length === 0 ? undefined : undeclaredRules,
+		reservedCauses: wire.reservedCauses.size === 0 ? undefined : Object.fromEntries(wire.reservedCauses),
+		undeclaredReserved: undeclaredReserved.length === 0 ? undefined : undeclaredReserved,
 		patchSites: patchSites.length === 0 ? undefined : patchSites,
 		externalRoles: facts.roles.size === 0 ? undefined : new Map(facts.roles),
 		expectDiagnostics: definedEntries(wire.expectDiagnostics),

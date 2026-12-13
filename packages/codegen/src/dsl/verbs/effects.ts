@@ -379,7 +379,7 @@ function splitFromOf(effects: readonly Effect[]): Record<string, string> {
 	return splitFrom;
 }
 
-type RecordRename = 'optionPaths' | 'keysAndBodies' | 'keys' | 'names' | 'reparseHosts' | { readonly entry: string };
+type RecordRename = 'optionPaths' | 'keysAndBodies' | 'keys' | 'names' | 'reparseHosts' | 'unrenamed' | { readonly entry: string };
 
 const RECORD_RENAMES = {
 	options: 'optionPaths',
@@ -391,6 +391,8 @@ const RECORD_RENAMES = {
 	spellings: 'keys',
 	ruleCauses: 'keys',
 	undeclaredRules: 'names',
+	reservedCauses: 'unrenamed',
+	undeclaredReserved: 'unrenamed',
 	patchSites: { entry: 'ownerKind' },
 	externalRoles: 'keys',
 	expectDiagnostics: 'names',
@@ -423,6 +425,8 @@ function renamedRecord(value: unknown, as: RecordRename, rename: (name: string) 
 			return renameValue(value, rename);
 		case 'reparseHosts':
 			return isRecord(value) ? renameReparseHosts(value, rename) : value;
+		case 'unrenamed':
+			return value;
 	}
 }
 

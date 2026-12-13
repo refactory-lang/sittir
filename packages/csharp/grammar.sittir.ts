@@ -23,6 +23,12 @@ if (!isChoiceOfStrings(reservedIdentifier)) throw new Error("C#'s upstream _rese
 const CONTEXTUAL_KEYWORDS = reservedIdentifier.members.map((member) => member.value);
 const RESERVED_KEYWORDS = ['abstract', 'as', 'base', 'bool', 'break', 'byte', 'case', 'catch', 'char', 'checked', 'class', 'const', 'continue', 'decimal', 'default', 'delegate', 'do', 'double', 'else', 'enum', 'event', 'explicit', 'extern', 'false', 'finally', 'fixed', 'float', 'for', 'foreach', 'goto', 'if', 'implicit', 'in', 'int', 'interface', 'internal', 'is', 'lock', 'long', 'namespace', 'new', 'null', 'object', 'operator', 'out', 'override', 'params', 'private', 'protected', 'public', 'readonly', 'ref', 'return', 'sbyte', 'sealed', 'short', 'sizeof', 'stackalloc', 'static', 'string', 'struct', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'uint', 'ulong', 'unchecked', 'unsafe', 'ushort', 'using', 'virtual', 'void', 'volatile', 'while'];
 
+const IDENTIFIER_PRODUCTION = 'C# Identifiers: an available_identifier is an identifier_or_keyword that is not a keyword, and only a verbatim `@` prefix makes a keyword a name';
+
+const RESERVED_KEYWORD_WITNESSES = [
+	{ text: 'class C { void F() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION }
+] as const;
+
 const identifierOrContextualKeyword: ReplacingFn = (_$, member) => replaceSymbols(member, (name) => (name === 'identifier' ? '_identifier' : name)) as RuntimeRule;
 
 const realExponent = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', /[0-9][0-9_]*/));
@@ -30,7 +36,7 @@ const realExponent = () => seq(field('marker', choice('e', 'E')), field('exponen
 export default grammar(enrich(base), wire({
 	resolutions,
 	word: ($) => $.identifier,
-	reserved: { global: () => RESERVED_KEYWORDS },
+	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => RESERVED_KEYWORDS) },
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['identifier'],

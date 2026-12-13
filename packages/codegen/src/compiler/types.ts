@@ -165,6 +165,8 @@ export interface RawGrammar {
 	readonly reparseHosts?: ReparseHostsConfig;
 	readonly ruleCauses?: Readonly<Record<string, RuleCauseDeclaration>>;
 	readonly undeclaredRules?: readonly string[];
+	readonly reservedCauses?: Readonly<Record<string, RuleCauseDeclaration>>;
+	readonly undeclaredReserved?: readonly string[];
 	readonly patchSites?: readonly PatchSite[];
 	readonly stages?: EvaluationStages;
 	readonly orphanedSyntheticGroups?: readonly string[];

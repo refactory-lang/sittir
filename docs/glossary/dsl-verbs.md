@@ -146,11 +146,11 @@ Each copy whose origin `inheritsOptions`, mapped to its source, in log order. It
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::RecordRename`
 
-What a kind rename does to one record: `optionPaths` renames option heads, `(kind)` segments and label heads; `keysAndBodies` re-keys the record and renames the kinds its values reference as rule bodies do; `keys` re-keys it and leaves its values; `names` renames the names a list holds, or the lists a record holds; `{ entry }` renames, in each entry of a list, the name under that key; `reparseHosts` renames the hosts' keys, the priority and the gated names.
+What a kind rename does to one record: `optionPaths` renames option heads, `(kind)` segments and label heads; `keysAndBodies` re-keys the record and renames the kinds its values reference as rule bodies do; `keys` re-keys it and leaves its values; `names` renames the names a list holds, or the lists a record holds; `{ entry }` renames, in each entry of a list, the name under that key; `reparseHosts` renames the hosts' keys, the priority and the gated names; `unrenamed` leaves a record whose names are not kind names, the reserved sets' names, as it is.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::RECORD_RENAMES`
 
-The one table of which records a kind rename rewrites, and how. It is typed over every `LayerRecords` key, so a new record fails the type-check until it is given an entry. A rename leaves the old name only as an unreachable blank rule, so every record that holds a kind name follows it, as a key or as a name. The stages are not a record: evaluate evaluates them from the stage bases the layer record carries, which no rename rewrites (`layer-record.ts::StageBases`).
+The one table of which records a kind rename rewrites, and how. It is typed over every `LayerRecords` key, so a new record fails the type-check until it is given an entry. A rename leaves the old name only as an unreachable blank rule, so every record that holds a kind name follows it, as a key or as a name; a record keyed by reserved set names is `unrenamed`. The stages are not a record: evaluate evaluates them from the stage bases the layer record carries, which no rename rewrites (`layer-record.ts::StageBases`).
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::renamedRecord`
 

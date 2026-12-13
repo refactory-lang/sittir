@@ -7041,7 +7041,8 @@ The distinct upstream sources of a resolution: the last name of each source chai
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecords`
 
 The records that cross layers beside the rules, under the names the evaluated grammar gives them: options and labels,
-groups, render-as, visible externals, reparse hosts, refine forms, rule causes and undeclared rules, patch sites,
+groups, render-as, visible externals, reparse hosts, refine forms, rule causes and undeclared rules, the reserved
+sets' causes and undeclared sets, patch sites,
 external roles, the expectations, protected rule names, whitespace collisions and body-pattern zero matches. A
 layer's inherited records pass through `rewriteInherited`, and its own merge over them (`mergedRecords`).
 `RECORD_RENAMES` gives every key its treatment under a kind rename.
@@ -7298,7 +7299,7 @@ base it completed. Each whole copy wire made joins the supertype and inline list
 
 ### `packages/codegen/src/dsl/layer.ts::departsFromBase`
 
-Whether a layer departs from its base: its config declares a `rules:` entry or an `edits:` entry. Only a departing
+Whether a layer departs from its base: its config declares a `rules:` entry, a `reserved:` set or an `edits:` entry. Only a departing
 layer has hand-authored departures to judge, so only the first one records the stage bases
 (`layer-record.ts::StageBases`) evaluate judges them against.
 
