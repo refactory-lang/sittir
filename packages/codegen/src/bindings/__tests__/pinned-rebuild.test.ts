@@ -20,6 +20,11 @@ describe('the pinned child rebuilds the items of a file through the pinned build
 		expect(item?.result).toEqual({ rendered: 'use a::{b::*, c};' });
 	}, 120_000);
 
+	it('builds a node whose only slot is absent without an argument', async () => {
+		const [item] = await runPinned('rebuildFile', { language: 'rust', source: 'use a::{*};\n' });
+		expect(item?.result).toEqual({ rendered: 'use a::{*};' });
+	}, 120_000);
+
 	it('passes a slot the parent builder takes under the slot keys of its child', async () => {
 		const source = 'const A: &str = r"a";\nconst B: &[u8] = br#"say "b""#;\n';
 		const items = await runPinned('rebuildFile', { language: 'rust', source });

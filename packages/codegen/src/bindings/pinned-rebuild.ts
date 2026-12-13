@@ -84,6 +84,7 @@ function rebuild(value: unknown, surface: Surface): unknown {
 	}
 	const config = configOf(value, rows, surface);
 	const held = Object.values(config);
+	if (rows.length === 1 && held.length === 0) return (builder as () => unknown)();
 	if (rows.length === 1 && held.length === 1 && typeof held[0] === 'string') return (builder as (text: string) => unknown)(held[0]);
 	if (rows.length === 1 && held.length === 1 && isTagged(held[0])) return (builder as (arm: object) => unknown)(held[0]);
 	return (builder as (config: object) => unknown)({ ...hoistedOf(value, rows, held), ...config });
