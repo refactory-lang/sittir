@@ -27,6 +27,14 @@ describe('a width breaks the lists of a built node that do not fit', () => {
 		expect(rs.render(call(), { layout: { width: 12 }, argumentsElements: { item: { delimiter: Delimiter.None } } }).toString()).toBe('send(\n    alpha,\n    beta\n)');
 	});
 
+	it('adds no separator to a one-element tuple type or pattern, which would make it a tuple', () => {
+		const tupleType = rs.build.tupleType(rs.build.identifier('S'));
+		const tuplePattern = rs.build.tuplePattern(rs.build.identifier('a'));
+
+		expect(rs.render(tupleType, { layout: { width: 1 } }).toString()).toBe('(\n    S\n)');
+		expect(rs.render(tuplePattern, { layout: { width: 1 } }).toString()).toBe('(\n    a\n)');
+	});
+
 	it('refuses a width that is not a positive column count', () => {
 		expect(() => rs.render(call(), { layout: { width: 0 } }).toString()).toThrow(/layout\/width is not a positive column count/);
 	});

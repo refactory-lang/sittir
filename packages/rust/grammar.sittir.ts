@@ -216,6 +216,10 @@ export default grammar(enrich(base), wire({
 			'item:/separator/","/after': preference('newline'),
 			'item:/delimiter': preference('Delimiter.Trailing')
 		},
+		// One element is a parenthesized type or pattern, and a comma after it
+		// makes a tuple.
+		types: { 'item:/delimiter': preference('Delimiter.None') },
+		tuple_pattern_elements: { 'item:/delimiter': preference('Delimiter.None') },
 
 		_: {
 			'item:/delimiter': preference('Delimiter.TrailingIfBroken'),
