@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (or superpowers:subagent-driven-development when the user chooses it) to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** held. Do not start until the maintainer releases it.
+**Status:** released by the user on 2026-12-13 ("Release and design all"), for sittir-implement, as one of the render options the emitters plan's Task 4 needs. Written on 2026-10-09: check each file, function and sentence against `master` before its task starts, and correct what moved.
 
 **Goal:** A list's gap where the item kind changes takes the run option of the run that ends there, `(K)/run/after`. `engine.styleFrom(...sources)` detects a file's own statement-gap pattern and applies it once, as ordinary engine options. Parsed statement gaps are spelled from options, not from their source text.
 
