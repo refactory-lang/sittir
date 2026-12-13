@@ -14,7 +14,7 @@ const upstream = await languageAt(upstreamPath);
 const ours = await loadLanguageForGrammar('typescript');
 
 describe('a line break after `let` starts its binding, not an automatic semicolon', () => {
-	it.each(['let\nx = 1;', 'let\n  [a] = b;', 'let\n  { a } = b;'])('reads %j as a lexical declaration', (text) => {
+	it.each(['let\nx = 1;', 'let\n  [a] = b;', 'let\n  { a } = b;', 'let\n\u2118 = 1;'])('reads %j as a lexical declaration', (text) => {
 		const branch = read(ours, text);
 		expect(branch.hasError).toBe(false);
 		expect(branch.tree).toContain('(lexical_declaration');

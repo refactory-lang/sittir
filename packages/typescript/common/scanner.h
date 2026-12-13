@@ -128,7 +128,9 @@ static const char *const RESERVED_WORDS[] = {
     "this",     "throw",  "true",     "try",     "typeof",     "var",      "void",     "while",   "with",
 };
 
-static bool is_identifier_part(int32_t c) { return iswalnum(c) || c == '_' || c == '$' || c == '\\'; }
+// A character past ASCII that is not a space can only start or continue a name
+// here, whatever `iswalnum` says of it.
+static bool is_identifier_part(int32_t c) { return iswalnum(c) || c == '_' || c == '$' || c == '\\' || (c > 127 && !iswspace(c)); }
 
 enum AfterLet {
     BINDING,          // a pattern, or a name a binding can take
