@@ -3433,6 +3433,9 @@ export interface NonSpecialToken {
 			| Literal
 			| Identifier;
 	};
+	readonly __refusedWords__?: {
+		readonly content: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
 			NonNullable<
@@ -3672,6 +3675,9 @@ export interface Attribute {
 			| Metavariable
 			| Identifier
 			| ScopedIdentifier;
+	};
+	readonly __refusedWords__?: {
+		readonly path: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<NonNullable<T.Attribute.Config>['path']>;
@@ -4674,6 +4680,9 @@ export interface WherePredicate {
 	readonly __looseHints__?: {
 		readonly bounds: NonEmptyArray<Type | Lifetime | HigherRankedTraitBound>;
 	};
+	readonly __refusedWords__?: {
+		readonly left: _W2;
+	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.WherePredicate.Config>['left']>;
 		readonly bounds: SlotHint<NonNullable<T.WherePredicate.Config>['bounds']>;
@@ -5325,6 +5334,9 @@ export interface UseDeclaration {
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
 	};
+	readonly __refusedWords__?: {
+		readonly argument: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.UseDeclaration.Config>['visibilityModifier'], true>;
 		readonly argument: SlotHint<NonNullable<T.UseDeclaration.Config>['argument']>;
@@ -5388,6 +5400,9 @@ export interface ScopedUseList {
 					| UseWildcard
 			  >
 			| UseClauses;
+	};
+	readonly __refusedWords__?: {
+		readonly path: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<NonNullable<T.ScopedUseList.Config>['path'], true>;
@@ -5532,6 +5547,9 @@ export interface UseAsClause {
 			| Metavariable
 			| Identifier
 			| ScopedIdentifier;
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.UseAsClause.Config>['name']>;
@@ -6899,6 +6917,9 @@ export interface CallExpression {
 	readonly __looseHints__?: {
 		readonly arguments: NonEmptyArray<Argument> | ArgumentsElements;
 	};
+	readonly __refusedWords__?: {
+		readonly function: _W3;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.CallExpression.Config>['function']>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpression.Config>['arguments']>;
@@ -8170,6 +8191,9 @@ export interface UseClauses {
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
+	readonly __refusedWords__?: {
+		readonly items: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
 			NonEmptyArray<
@@ -8418,6 +8442,9 @@ export interface UseWildcardGroup {
 			| Metavariable
 			| Identifier
 			| ScopedIdentifier;
+	};
+	readonly __refusedWords__?: {
+		readonly path: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
@@ -9278,6 +9305,9 @@ export interface VisibilityModifierPubScopeInPath {
 			| Metavariable
 			| Identifier
 			| ScopedIdentifier;
+	};
+	readonly __refusedWords__?: {
+		readonly path: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
@@ -10366,6 +10396,9 @@ export interface RangePatternUpperBounded {
 			| Identifier
 			| ScopedIdentifier;
 	};
+	readonly __refusedWords__?: {
+		readonly end: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.RangePatternUpperBounded.Config>['operator']>;
 		readonly end: SlotHint<NonNullable<T.RangePatternUpperBounded.Config>['end']>;
@@ -10436,6 +10469,10 @@ export interface RangePatternBounded {
 			| Identifier
 			| ScopedIdentifier;
 	};
+	readonly __refusedWords__?: {
+		readonly start: _W1;
+		readonly end: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<NonNullable<T.RangePatternBounded.Config>['start']>;
 		readonly operator: SlotHint<NonNullable<T.RangePatternBounded.Config>['operator']>;
@@ -10488,6 +10525,9 @@ export interface RangePatternLowerBounded {
 			| Metavariable
 			| Identifier
 			| ScopedIdentifier;
+	};
+	readonly __refusedWords__?: {
+		readonly start: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<
@@ -11332,6 +11372,10 @@ export interface QualifiedIdentifier {
 			| GenericType;
 		readonly name: KindEnum<'super', TSKindId.Super> | Identifier;
 	};
+	readonly __refusedWords__?: {
+		readonly qualifier: _W1;
+		readonly name: _W4;
+	};
 	readonly __slotHints__?: {
 		readonly qualifier: SlotHint<NonNullable<T.QualifiedIdentifier.Config>['qualifier'], true>;
 		readonly name: SlotHint<NonNullable<T.QualifiedIdentifier.Config>['name']>;
@@ -11626,6 +11670,79 @@ export interface SignatureMethodDeclaration {
 	readonly returnType: () => Type | undefined;
 	readonly whereClause: () => WhereClause | undefined;
 }
+
+type _W0 =
+	| 'mut'
+	| 'self'
+	| 'super'
+	| 'crate'
+	| 'u8'
+	| 'i8'
+	| 'u16'
+	| 'i16'
+	| 'u32'
+	| 'i32'
+	| 'u64'
+	| 'i64'
+	| 'u128'
+	| 'i128'
+	| 'isize'
+	| 'usize'
+	| 'f32'
+	| 'f64'
+	| 'bool'
+	| 'str'
+	| 'char'
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'default'
+	| 'enum'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'pub'
+	| 'return'
+	| 'static'
+	| 'struct'
+	| 'trait'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while';
+type _W1 = 'self' | 'super' | 'crate';
+type _W2 =
+	| 'u8'
+	| 'i8'
+	| 'u16'
+	| 'i16'
+	| 'u32'
+	| 'i32'
+	| 'u64'
+	| 'i64'
+	| 'u128'
+	| 'i128'
+	| 'isize'
+	| 'usize'
+	| 'f32'
+	| 'f64'
+	| 'bool'
+	| 'str'
+	| 'char';
+type _W3 = 'self';
+type _W4 = 'super';
 
 // Leaf node types
 export type EmptyStatement = TSKindId.EmptyStatement;

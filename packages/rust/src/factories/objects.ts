@@ -14,7 +14,8 @@ import type {
 	RefusingConfig,
 	SupertypeSurface,
 	FoldRead,
-	WidenSlots
+	WidenSlots,
+	RefusedWordsAt
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
@@ -757,7 +758,7 @@ export function buildNonSpecialToken<
 		| TSKindId.WhereKeyword
 		| TSKindId.WhileKeyword
 	>
->(value: V & RefuseUndeclared<V>): T.NonSpecialToken.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.NonSpecialToken, 'content'>>): T.NonSpecialToken.Bound;
 export function buildNonSpecialToken(
 	value: Admit<
 		| T.Literal
@@ -1009,7 +1010,7 @@ export function buildAttributeItem<
 	PathSlot extends T.Attribute.Config['path'],
 	InputSlot extends T.Attribute.Config['input']
 >(
-	config: RefusingConfig<T.Attribute.Config, { path: PathSlot; input: InputSlot }>
+	config: RefusingConfig<T.Attribute.Config, { path: PathSlot; input: InputSlot }, T.Attribute>
 ): ReturnType<typeof _buildAttributeItem>;
 export function buildAttributeItem(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -1085,7 +1086,7 @@ export function buildInnerAttributeItem<
 	PathSlot extends T.Attribute.Config['path'],
 	InputSlot extends T.Attribute.Config['input']
 >(
-	config: RefusingConfig<T.Attribute.Config, { path: PathSlot; input: InputSlot }>
+	config: RefusingConfig<T.Attribute.Config, { path: PathSlot; input: InputSlot }, T.Attribute>
 ): ReturnType<typeof _buildInnerAttributeItem>;
 export function buildInnerAttributeItem(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -1159,7 +1160,7 @@ export function objectInnerAttributeItem$with$attribute(this: WithMembers, ...ar
 export function buildAttribute<
 	PathSlot extends T.Attribute.Config['path'],
 	InputSlot extends T.Attribute.Config['input']
->(config: RefusingConfig<T.Attribute.Config, { path: PathSlot; input: InputSlot }>): T.Attribute.Bound;
+>(config: RefusingConfig<T.Attribute.Config, { path: PathSlot; input: InputSlot }, T.Attribute>): T.Attribute.Bound;
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
 	const _path = kindIdStorage<NonNullable<T.Attribute['_path']>>(config.path);
@@ -3946,7 +3947,9 @@ export function objectWhereClause$with$wherePredicates(this: WithMembers, ...arg
 export function buildWherePredicate<
 	LeftSlot extends T.WherePredicate.Config['left'],
 	BoundsSlot extends T.WherePredicate.Config['bounds']
->(config: RefusingConfig<T.WherePredicate.Config, { left: LeftSlot; bounds: BoundsSlot }>): T.WherePredicate.Bound;
+>(
+	config: RefusingConfig<T.WherePredicate.Config, { left: LeftSlot; bounds: BoundsSlot }, T.WherePredicate>
+): T.WherePredicate.Bound;
 export function buildWherePredicate(config: T.WherePredicate.Config): T.WherePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.WherePredicate, [config]);
 	const _left = kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left);
@@ -5285,7 +5288,8 @@ export function buildUseDeclaration<
 >(
 	config: RefusingConfig<
 		T.UseDeclaration.Config,
-		{ visibilityModifier: VisibilityModifierSlot; argument: ArgumentSlot }
+		{ visibilityModifier: VisibilityModifierSlot; argument: ArgumentSlot },
+		T.UseDeclaration
 	>
 ): T.UseDeclaration.Bound;
 export function buildUseDeclaration(config: T.UseDeclaration.Config): T.UseDeclaration.Bound {
@@ -5375,7 +5379,9 @@ export function objectUseDeclaration$with$argument(this: WithMembers, ...args: u
 export function buildScopedUseList<
 	PathSlot extends T.ScopedUseList.Config['path'],
 	ListSlot extends T.ScopedUseList.Config['list']
->(config?: RefusingConfig<Partial<T.ScopedUseList.Config>, { path: PathSlot; list: ListSlot }>): T.ScopedUseList.Bound;
+>(
+	config?: RefusingConfig<Partial<T.ScopedUseList.Config>, { path: PathSlot; list: ListSlot }, T.ScopedUseList>
+): T.ScopedUseList.Bound;
 export function buildScopedUseList(config: Partial<T.ScopedUseList.Config> = {}): T.ScopedUseList.Bound {
 	currentHandle()?.admit?.(TSKindId.ScopedUseList, [config]);
 	const _path = kindIdStorage<NonNullable<T.ScopedUseList['_path']>>(config.path);
@@ -5493,7 +5499,7 @@ export function buildUseList<
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.UseClauses, 'items'>>
 ): ReturnType<typeof _buildUseList>;
 export function buildUseList<
 	A extends NonEmptyArray<
@@ -5510,7 +5516,7 @@ export function buildUseList<
 			| T.UseWildcard
 		>
 	>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildUseList>;
+>(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.UseClauses, 'items'>>): ReturnType<typeof _buildUseList>;
 export function buildUseList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildUseList(args[0] as Parameters<typeof _buildUseList>[0]);
@@ -5642,7 +5648,9 @@ export function objectUseList$with$useClauses(this: WithMembers, ...args: unknow
 export function buildUseAsClause<
 	NameSlot extends T.UseAsClause.Config['name'],
 	RenameSlot extends T.UseAsClause.Config['rename']
->(config: RefusingConfig<T.UseAsClause.Config, { name: NameSlot; rename: RenameSlot }>): T.UseAsClause.Bound;
+>(
+	config: RefusingConfig<T.UseAsClause.Config, { name: NameSlot; rename: RenameSlot }, T.UseAsClause>
+): T.UseAsClause.Bound;
 export function buildUseAsClause(config: T.UseAsClause.Config): T.UseAsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.UseAsClause, [config]);
 	const _name = kindIdStorage<NonNullable<T.UseAsClause['_name']>>(config.name);
@@ -5709,7 +5717,9 @@ export function buildUseWildcard<
 	V extends Admit<
 		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
->(...value: [value?: V] & RefuseUndeclared<V>): ReturnType<typeof _buildUseWildcard>;
+>(
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.UseWildcardGroup, 'path'>>
+): ReturnType<typeof _buildUseWildcard>;
 export function buildUseWildcard(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildUseWildcard(args[0] as Parameters<typeof _buildUseWildcard>[0]);
@@ -8382,7 +8392,11 @@ export function buildCallExpression<
 	FunctionSlot extends T.CallExpression.Config['function'],
 	ArgumentsSlot extends T.CallExpression.Config['arguments']
 >(
-	config: RefusingConfig<T.CallExpression.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<
+		T.CallExpression.Config,
+		{ function: FunctionSlot; arguments: ArgumentsSlot },
+		T.CallExpression
+	>
 ): T.CallExpression.Bound;
 export function buildCallExpression(config: T.CallExpression.Config): T.CallExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpression, [config]);
@@ -12362,13 +12376,14 @@ export function objectBlockComment$with$content(this: WithMembers, ...args: unkn
 	return callSetter(this, 'content', args);
 }
 
-export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
+export function buildIdentifier<const W extends string>(text: W): LeafLiteral<T.Identifier.Bound['$type'], W> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
-		T.Identifier.Bound['$type']
+		T.Identifier.Bound['$type'],
+		W
 	>;
 }
 
@@ -13357,7 +13372,7 @@ export function buildUseClauses<
 			| T.UseWildcard
 		>
 	>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildUseClauses>;
+>(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.UseClauses, 'items'>>): ReturnType<typeof _buildUseClauses>;
 export function buildUseClauses<
 	A extends NonEmptyArray<
 		Admit<
@@ -13375,7 +13390,7 @@ export function buildUseClauses<
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.UseClauses, 'items'>>
 ): ReturnType<typeof _buildUseClauses>;
 export function buildUseClauses(
 	...args: (
@@ -14838,7 +14853,7 @@ export function buildUseWildcardGroup<
 	V extends Admit<
 		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
->(...value: [value?: V] & RefuseUndeclared<V>): T.UseWildcardGroup.Bound;
+>(...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.UseWildcardGroup, 'path'>>): T.UseWildcardGroup.Bound;
 export function buildUseWildcardGroup(
 	value?: Admit<
 		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
@@ -17371,7 +17386,9 @@ export function buildVisibilityModifierPubScopeInPath<
 	V extends Admit<
 		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
->(value: V & RefuseUndeclared<V>): T.VisibilityModifierPubScopeInPath.Bound;
+>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.VisibilityModifierPubScopeInPath, 'path'>>
+): T.VisibilityModifierPubScopeInPath.Bound;
 export function buildVisibilityModifierPubScopeInPath(
 	value: Admit<
 		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
@@ -20440,7 +20457,7 @@ export function objectMacroDefinitionBrace$with$macroRules(this: WithMembers, ..
 }
 
 export function buildRangePatternUpperBounded<EndSlot extends T.RangePatternUpperBounded.Config['end']>(
-	config: RefusingConfig<T.RangePatternUpperBounded.Config, { end: EndSlot }>
+	config: RefusingConfig<T.RangePatternUpperBounded.Config, { end: EndSlot }, T.RangePatternUpperBounded>
 ): T.RangePatternUpperBounded.Bound;
 export function buildRangePatternUpperBounded(
 	config: T.RangePatternUpperBounded.Config
@@ -20511,7 +20528,7 @@ export function buildRangePatternBounded<
 	StartSlot extends T.RangePatternBounded.Config['start'],
 	EndSlot extends T.RangePatternBounded.Config['end']
 >(
-	config: RefusingConfig<T.RangePatternBounded.Config, { start: StartSlot; end: EndSlot }>
+	config: RefusingConfig<T.RangePatternBounded.Config, { start: StartSlot; end: EndSlot }, T.RangePatternBounded>
 ): T.RangePatternBounded.Bound;
 export function buildRangePatternBounded(config: T.RangePatternBounded.Config): T.RangePatternBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternBounded, [config]);
@@ -20601,7 +20618,9 @@ export function buildRangePatternLowerBounded<
 		| T.Identifier
 		| T.QualifiedIdentifier
 	>
->(value: V & RefuseUndeclared<V>): T.RangePatternLowerBounded.Bound;
+>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RangePatternLowerBounded, 'start'>>
+): T.RangePatternLowerBounded.Bound;
 export function buildRangePatternLowerBounded(
 	value: Admit<
 		| T.LiteralPattern
@@ -23330,7 +23349,11 @@ export function buildQualifiedIdentifier<
 	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'] = undefined,
 	NameSlot extends T.QualifiedIdentifier.Config['name'] = T.QualifiedIdentifier.Config['name']
 >(
-	config: RefusingConfig<T.QualifiedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
+	config: RefusingConfig<
+		T.QualifiedIdentifier.Config,
+		{ qualifier: QualifierSlot; name: NameSlot },
+		T.QualifiedIdentifier
+	>
 ): SupertypeSurface<
 	{
 		readonly $type: TSKindId.QualifiedIdentifier;

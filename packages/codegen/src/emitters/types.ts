@@ -54,7 +54,7 @@ import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, 
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegistered, spellingTypeOf, widenSlotInputs, splicedEnvelopeType, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageMembers, slotSetter, withHoles, type BuiltTypeSurface } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegistered, spellingTypeOf, widenSlotInputs, splicedEnvelopeType, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageMembers, slotSetter, withHoles, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
 import { coOptionalBranchOfNode, constructorTargetKind } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -174,6 +174,12 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	lines.push('// Node types: concrete interfaces');
 
 	const lookupUnion: LookupUnion = makeInliningLookupUnion();
+	const wordUnions: string[] = [];
+	const wordUnionOf = (words: ReadonlyMap<string, string>): string => {
+		const union = stringUnion([...words.keys()]);
+		const index = wordUnions.indexOf(union);
+		return `_W${index === -1 ? wordUnions.push(union) - 1 : index}`;
+	};
 
 	for (const node of structNodes) {
 		generatedTypes.add(node.typeName);
@@ -184,9 +190,11 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			nodeMap,
 			lookupUnion,
 			stampedDiscriminant(node.kind, nodeMap, kindEntries),
-			kindEntries
+			kindEntries,
+			wordUnionOf
 		);
 	}
+	for (const [index, union] of wordUnions.entries()) lines.push(`type _W${index} = ${union};`);
 	lines.push('');
 
 	emitLeafTerminalAliases(lines, leafKinds, nodeMap, generatedTypes, kindEntries);
@@ -1011,7 +1019,8 @@ function emitInterface(
 	nodeMap: NodeMap,
 	lookupUnion: LookupUnion | undefined,
 	kindDiscriminant: string,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	wordUnionOf: (words: ReadonlyMap<string, string>) => string
 ): void {
 	const slots = storageNodeOf(node).slots;
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
@@ -1037,7 +1046,7 @@ function emitInterface(
 		lines.push('  readonly __slotNames__?: {');
 		for (const f of slots) lines.push(`    readonly ${f.storageKey}: ${asciiJson(f.propertyName)};`);
 		lines.push('  };');
-		emitFieldInputHints(lines, slots, node.kind, nodeMap, kindEntries, lookupUnion, narrowing, storageElementOf);
+		emitFieldInputHints(lines, slots, node.kind, nodeMap, kindEntries, lookupUnion, narrowing, storageElementOf, wordUnionOf);
 		emitSlotHints(lines, node, nodeMap, kindEntries);
 		if (aliasContentTypeExpr(node, nodeMap, kindEntries) !== undefined) {
 			lines.push(`  readonly __aliasContent__?: ${node.typeName}.Types;`);
@@ -1496,7 +1505,8 @@ function emitFieldInputHints(
 	kindEntries: readonly KindEnumEntry[],
 	lookupUnion: LookupUnion | undefined,
 	narrowing: FoldNarrowing,
-	storageElementOf: (slot: AssembledNonterminal) => string
+	storageElementOf: (slot: AssembledNonterminal) => string,
+	wordUnionOf: (words: ReadonlyMap<string, string>) => string
 ): void {
 	const hintLines = slots
 		.map((field) => {
@@ -1538,6 +1548,11 @@ function emitFieldInputHints(
 		lines.push(...fromHintLines);
 		lines.push('  };');
 	}
+	const wordLines = slots.flatMap((field) => {
+		const words = wordSiteOf(field, nodeMap, kindEntries);
+		return words === undefined ? [] : [`    readonly ${quoteKey(field.propertyName)}: ${wordUnionOf(words)};`];
+	});
+	if (wordLines.length > 0) lines.push('  readonly __refusedWords__?: {', ...wordLines, '  };');
 }
 
 function emitNamespaceSugarBlock(

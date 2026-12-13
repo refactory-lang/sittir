@@ -45,15 +45,15 @@ export interface HoldsSource {
  * has no address, so it is never `$equals` a node; the leaf read back from its holder is the kind's node, and trivia
  * written through that read stays at that site.
  */
-export interface LeafLiteral<Kind extends number = number> extends HoldsSource {
+export interface LeafLiteral<Kind extends number = number, Text extends string = string> extends HoldsSource {
 	/** The leaf's kind id. */
 	readonly $type: Kind;
 	/**
 	 * The leaf's text.
 	 *
-	 * @returns The text the builder was given.
+	 * @returns The text the builder was given, typed as the literal it was given when the builder saw one.
 	 */
-	$text(): string;
+	$text(): Text;
 	/**
 	 * The leaf's rendered text.
 	 *
@@ -135,7 +135,7 @@ type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
 type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
-type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys> : never;
+type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords> : never;
 type Narrowed<S, R, K extends keyof R, ByKindId> = Omit<S, K> & { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] } & { readonly [NarrowingMember]?: Admit<R> };
 
 type Resolve<R, ByKindId> = R extends number
@@ -273,7 +273,7 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 	? `${number}` extends `${Id & number}`
 		? 'an untyped node has no language'
 		: V extends NodeMarker
-			? never
+			? WordRefusals<V, Declared, Path>
 			: OpenedRefusals<V, Declared, Signed, Depth, Path>
 	: V extends string | number | bigint | boolean
 		? NegativeRefusals<V, Declared, Signed, Path>
@@ -283,7 +283,67 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 				: OpenedRefusals<V, Declared, Signed, Depth, Path>
 			: NegativeRefusals<V, Declared, Signed, Path>;
 
-type NegativeRefusals<V, Declared, Signed extends boolean, Path extends string> = [Declared] extends [never]
+declare const refusedWords: unique symbol;
+
+/**
+ * The words a slot refuses as a word's text, carried by the slot's declared type under an optional key no value holds,
+ * so it changes no type's assignability. A builder's parameter refuses a leaf whose literal text is one of them
+ * ({@link RefuseUndeclared}); the builder refuses the same text at run time where it makes the word.
+ *
+ * @typeParam Words - the refused texts: the slot's reserved words and its keywords.
+ */
+export interface RefusesWords<Words extends string> {
+	readonly [refusedWords]?: Words;
+}
+
+type WordsAt<Declared> = Declared extends unknown ? (typeof refusedWords extends keyof Declared ? NonNullable<Declared[typeof refusedWords]> : never) : never;
+
+type WordRefusals<V, Declared, Path extends string> = V extends LeafLiteral<number, infer Text>
+	? string extends Text
+		? never
+		: Text extends WordsAt<Declared>
+			? Path extends ''
+				? `'${Text}' is a word this slot refuses`
+				: `'${Text}' is a word this slot refuses: ${Path}`
+			: never
+	: never;
+
+type RefusedWordsOf<N> = N extends { readonly __refusedWords__?: infer W } ? W : {};
+
+/**
+ * The words node `N` refuses at slot `Key`, read from the node's words table by the slot's key, as the
+ * {@link RefusesWords} a refusal reads; `never` when the slot refuses none. A builder parameter or setter whose slot
+ * holds a word takes it as the declared type its refusal walks, so it carries the slot's words and nothing of the
+ * slot's own type.
+ *
+ * @typeParam N - the node type that holds the slot.
+ * @typeParam Key - the slot's key, as its config and its setter name it.
+ */
+export type RefusedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? RefusesWords<RefusedWordsOf<N>[Key] & string> : never;
+
+/**
+ * A slot's declared type `V` carrying the words node `N` refuses at slot `Key` ({@link RefusedWordsAt}): on the value,
+ * or on each item of a list. A slot that refuses no word gives `V` unchanged.
+ *
+ * @typeParam V - the slot's declared type.
+ * @typeParam N - the node type that holds the slot.
+ * @typeParam Key - the slot's key, as its config and its setter name it.
+ */
+export type WithRefusedWords<V, N, Key> = [RefusedWordsAt<N, Key>] extends [never] ? V : CarriedWords<V, RefusedWordsAt<N, Key>>;
+
+type CarriedWords<V, Words> = V extends undefined ? V : V extends readonly unknown[] ? { [I in keyof V]: V[I] & Words } : V & Words;
+
+type Shaped<Declared> = Declared extends unknown
+	? typeof refusedWords extends keyof Declared
+		? [Exclude<keyof Declared, typeof refusedWords>] extends [never]
+			? never
+			: Declared
+		: Declared
+	: never;
+
+type WordsOnly<Declared> = [WordsAt<Declared>] extends [never] ? never : RefusesWords<WordsAt<Declared> & string>;
+
+type NegativeRefusals<V, Declared, Signed extends boolean, Path extends string> = [Shaped<Declared>] extends [never]
 	? never
 	: Signed extends true
 		? never
@@ -321,7 +381,7 @@ type ConfigShapes<V, Declared> = V extends { readonly $type: infer Id } ? Tagged
 type Configs<D> = D extends readonly unknown[] | ((...args: never[]) => unknown) | NodeMarker
 	? never
 	: D extends object
-		? D
+		? Shaped<D>
 		: never;
 
 type Tagged<C, Id> = C extends { readonly $type?: infer K } ? (Id extends K ? C : never) : C;
@@ -343,7 +403,7 @@ type ItemRefusals<V extends readonly unknown[], Declared, Signed extends boolean
 		? Refusals<V[number], ItemOf<Declared, number>, Signed, Depth, Path>
 		: { [I in keyof V]-?: Refusals<V[I], ItemOf<Declared, I>, Signed, Depth, Step<Path, I & string>> }[number];
 
-type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D[number]) : never;
+type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D[number]) : WordsOnly<D>;
 
 /**
  * Refuses what a typed parameter cannot hold. An untyped node, one whose `$type` is a plain `number`, has no language,
@@ -363,8 +423,9 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  *   build one.
  * @returns `unknown` when `V` holds nothing refused, otherwise `{ readonly refused: … }`, which no argument carries,
  *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`,
- *   `a negative number is a unary minus applied to a positive literal: <path>`, or
- *   `an input nested too deep to check: <path>`.
+ *   `a negative number is a unary minus applied to a positive literal: <path>`,
+ *   `'<text>' is a word this slot refuses: <path>` for a leaf whose literal text its position's {@link RefusesWords}
+ *   holds, or `an input nested too deep to check: <path>`.
  */
 export type RefuseUndeclared<V, Declared = never, Signed extends boolean = false> = [Refusals<V, Declared, Signed>] extends [never]
 	? unknown
@@ -514,13 +575,13 @@ export type EmptyForm<Empty, F> = (() => Empty) & F;
  * @typeParam Slots - each node-valued field's key, mapped to the type parameter it is inferred as.
  * @returns the config with its node-valued fields inferred, refused when any of them holds an untyped node.
  */
-export type RefusingConfig<Config, Slots> = (Config extends unknown
+export type RefusingConfig<Config, Slots, N = unknown> = (Config extends unknown
 	? { [K in keyof Config]: K extends keyof Slots ? Slots[K] : Config[K] }
 	: never) &
-	RefuseUndeclared<Slots[keyof Slots]>;
+	RefuseUndeclared<Slots, { [K in keyof Slots]: RefusedWordsAt<N, K> }>;
 
-type AdmitsOne<Input, Result> = <V extends Input>(value: V & RefuseUndeclared<V>) => Result;
-type AdmitsEach<Inputs extends readonly unknown[], Result> = <A extends Inputs>(...values: A & RefuseUndeclared<A[number]>) => Result;
+type AdmitsOne<Input, Result, Declared> = <V extends Input>(value: V & RefuseUndeclared<V, Declared>) => Result;
+type AdmitsEach<Inputs extends readonly unknown[], Result, Declared> = <A extends Inputs>(...values: A & RefuseUndeclared<A, Declared>) => Result;
 
 type SetResult<Self, K extends PropertyKey, V, ByBound, Reflect extends boolean> = Reflect extends true
 	? Self
@@ -530,22 +591,22 @@ type ValueSetter<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect ext
 	SlotRest<Of, K> extends true
 		? SlotInput<Of, K> extends infer Rest extends readonly unknown[]
 			? Admit<WidenElements<Rest, SlotConfig<Of, K>>> extends infer Admitted extends readonly unknown[]
-				? AdmitsEach<Admitted, SetResult<Self, K, Rest, ByBound, Reflect>>
+				? AdmitsEach<Admitted, SetResult<Self, K, Rest, ByBound, Reflect>, RefusedWordsAt<Of, K>>
 				: never
 			: never
 		: SlotOptional<Of, K> extends true
-			? AdmitsOne<Admit<SlotInput<Of, K>>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>> &
+			? AdmitsOne<Admit<SlotInput<Of, K>>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>, RefusedWordsAt<Of, K>> &
 					(() => SetResult<Self, K, undefined, ByBound, Reflect>)
-			: AdmitsOne<Admit<SlotInput<Of, K>>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>>;
+			: AdmitsOne<Admit<SlotInput<Of, K>>, SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>, RefusedWordsAt<Of, K>>;
 
 export type ListOptions<O> = O & { readonly $type?: never };
 
 type ListItems<Self, Of, K extends keyof SlotHintsOf<Of>, E, O, ByBound, Reflect extends boolean> = {
 	<A extends readonly Admit<E>[]>(
 		options: ListOptions<O>,
-		...items: A & RefuseUndeclared<A[number]>
+		...items: A & RefuseUndeclared<A, RefusedWordsAt<Of, K>>
 	): SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
-	<A extends readonly Admit<E>[]>(...items: A & RefuseUndeclared<A[number]>): SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
+	<A extends readonly Admit<E>[]>(...items: A & RefuseUndeclared<A, RefusedWordsAt<Of, K>>): SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
 };
 
 type SlotSetterOf<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
@@ -608,12 +669,12 @@ type KeySetter<G, K, Result> = K extends keyof SlotHintsOf<G>
 	? SlotRest<G, K> extends true
 		? SlotInput<G, K> extends infer Rest extends readonly unknown[]
 			? Admit<Rest> extends infer Admitted extends readonly unknown[]
-				? AdmitsEach<Admitted, Result>
+				? AdmitsEach<Admitted, Result, RefusedWordsAt<G, K>>
 				: never
 			: never
 		: SlotOptional<G, K> extends true
-			? AdmitsOne<Admit<SlotInput<G, K>>, Result> & (() => Result)
-			: AdmitsOne<Admit<SlotInput<G, K>>, Result>
+			? AdmitsOne<Admit<SlotInput<G, K>>, Result, RefusedWordsAt<G, K>> & (() => Result)
+			: AdmitsOne<Admit<SlotInput<G, K>>, Result, RefusedWordsAt<G, K>>
 	: never;
 
 type RequiredFlatKeys<F> =
@@ -638,7 +699,7 @@ type ShapeNode<Surface, N, H, F, Present extends boolean, ByChild> = Surface &
 
 type SeatSetter<Surface, N, H, F, ByChild> =
 	F extends FlatHint<infer S, unknown, AnyKeys, infer O>
-		? AdmitsOne<SeatInput<N, S>, ShapeNode<Surface, N, H, F, true, ByChild>> &
+		? AdmitsOne<SeatInput<N, S>, ShapeNode<Surface, N, H, F, true, ByChild>, RefusedWordsAt<N, S>> &
 				(O extends true ? () => ShapeNode<Surface, N, H, F, false, ByChild> : unknown)
 		: never;
 
@@ -659,7 +720,8 @@ type AbsentMembers<Surface, N, H, F, ByChild> =
 				readonly $with: {
 					[P in SoleKey<RequiredFlatKeys<F>>]: AdmitsOne<
 						Admit<SlotInput<G, Keys[P] & keyof SlotHintsOf<G>>>,
-						ShapeNode<Surface, N, H, F, true, ByChild>
+						ShapeNode<Surface, N, H, F, true, ByChild>,
+						RefusedWordsAt<G, Keys[P]>
 					>;
 				} & { [P in S]: SeatSetter<Surface, N, H, F, ByChild> };
 			}
@@ -708,7 +770,8 @@ type BranchNode<Surface, N, B, ByChild, Present extends boolean> = Edited<Surfac
 
 type BranchSetter<Surface, N, B, ByChild, P extends string, Needed extends string> = AdmitsOne<
 	Admit<SlotInput<N, P & keyof SlotHintsOf<N>>>,
-	BranchNode<Surface, N, B, ByChild, true>
+	BranchNode<Surface, N, B, ByChild, true>,
+	RefusedWordsAt<N, P>
 > &
 	(P extends Needed
 		? () => BranchNode<Surface, N, B, ByChild, false>
@@ -723,7 +786,7 @@ type BranchMembers<Surface, N, B, ByChild, Present extends boolean> =
 			} & {
 				readonly $with: Present extends true
 					? { [P in Names]: BranchSetter<Surface, N, B, ByChild, P, Needed> }
-					: { [P in SoleKey<Needed>]: AdmitsOne<Admit<SlotInput<N, P & keyof SlotHintsOf<N>>>, BranchNode<Surface, N, B, ByChild, true>> };
+					: { [P in SoleKey<Needed>]: AdmitsOne<Admit<SlotInput<N, P & keyof SlotHintsOf<N>>>, BranchNode<Surface, N, B, ByChild, true>, RefusedWordsAt<N, P>> };
 			}
 		: never;
 
@@ -743,7 +806,8 @@ export type BranchShapesOf<Surface, N, ByChild> = [BranchOf<N>] extends [never]
 
 type SurfaceOf<N, ByChild, S = Storage<N>> = S &
 	Accessors<N, ByChild> &
-	ListPart<N, ByChild> & {
+	ListPart<N, ByChild> &
+	Pick<N, Extract<keyof N, '__refusedWords__'>> & {
 		readonly __slotHints__?: HintsOf<N>;
 		readonly __flags__?: FlagsHintOf<N>;
 		readonly __slotFlags__?: SlotFlagsHintOf<N>;

@@ -1711,6 +1711,9 @@ export interface PackageClause {
 	readonly __slotNames__?: {
 		readonly _identifier: 'identifier';
 	};
+	readonly __refusedWords__?: {
+		readonly identifier: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly identifier: SlotHint<T.Identifier>;
 	};
@@ -1739,6 +1742,9 @@ export interface ImportSpec {
 	};
 	readonly __inputHints__?: {
 		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier | TSKindId.DotPunctuation> | Identifier;
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.ImportSpec.Config>['name'], true>;
@@ -1786,6 +1792,9 @@ export interface ConstSpec {
 		readonly _name: 'names';
 		readonly _const_spec_group: 'constSpecGroup';
 	};
+	readonly __refusedWords__?: {
+		readonly names: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
 		readonly constSpecGroup: SlotHint<T.ConstSpecGroup, true>;
@@ -1819,6 +1828,9 @@ export interface VarSpec {
 	readonly __slotNames__?: {
 		readonly _name: 'names';
 		readonly _content: 'content';
+	};
+	readonly __refusedWords__?: {
+		readonly names: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
@@ -1873,6 +1885,10 @@ export interface FunctionDeclaration {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly body?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+		readonly returnType: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.FunctionDeclaration.Config>['typeParameters'], true>;
@@ -1923,6 +1939,10 @@ export interface MethodDeclaration {
 		readonly receiver: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly body?: readonly (StatementListArm | EmptyLabeledStatement)[];
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+		readonly returnType: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly receiver: SlotHint<NonNullable<T.MethodDeclaration.Config>['receiver']>;
@@ -1993,6 +2013,9 @@ export interface TypeParameterDeclaration {
 	readonly __looseHints__?: {
 		readonly bounds: NonEmptyArray<Type>;
 	};
+	readonly __refusedWords__?: {
+		readonly names: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
 		readonly bounds: SlotHint<NonNullable<T.TypeParameterDeclaration.Config>['bounds']>;
@@ -2040,6 +2063,10 @@ export interface ParameterDeclaration {
 		readonly _name: 'names';
 		readonly _type: 'type';
 	};
+	readonly __refusedWords__?: {
+		readonly names: _W0;
+		readonly type: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly names: SlotHint<T.Identifier[], true, true>;
 		readonly type: SlotHint<T.Type>;
@@ -2055,6 +2082,10 @@ export interface VariadicParameterDeclaration {
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _type: 'type';
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier, true>;
@@ -2082,6 +2113,10 @@ export interface TypeAlias {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -2130,6 +2165,10 @@ export interface TypeSpec {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
 	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+		readonly type: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.TypeSpec.Config>['typeParameters'], true>;
@@ -2158,6 +2197,9 @@ export interface ExpressionList {
 			| Expression
 		>;
 	};
+	readonly __refusedWords__?: {
+		readonly expressions: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly expressions: SlotHint<NonEmptyArray<T.Expression>, false, true>;
 	};
@@ -2169,6 +2211,9 @@ export interface ParenthesizedType {
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type>;
@@ -2192,6 +2237,9 @@ export interface GenericType {
 	};
 	readonly __looseHints__?: {
 		readonly type_arguments: NonEmptyArray<TypeElem> | TypeElems;
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Identifier | T.QualifiedType>;
@@ -2235,6 +2283,9 @@ export interface PointerType {
 	readonly __slotNames__?: {
 		readonly _type: 'type';
 	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type>;
 	};
@@ -2254,6 +2305,10 @@ export interface ArrayType {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly length: _W0;
+		readonly element: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly length: SlotHint<NonNullable<T.ArrayType.Config>['length']>;
 		readonly element: SlotHint<T.Type>;
@@ -2268,6 +2323,9 @@ export interface ImplicitLengthArrayType {
 	readonly __slotNames__?: {
 		readonly _element: 'element';
 	};
+	readonly __refusedWords__?: {
+		readonly element: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly element: SlotHint<T.Type>;
 	};
@@ -2279,6 +2337,9 @@ export interface SliceType {
 	readonly _element: Type;
 	readonly __slotNames__?: {
 		readonly _element: 'element';
+	};
+	readonly __refusedWords__?: {
+		readonly element: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly element: SlotHint<T.Type>;
@@ -2312,6 +2373,9 @@ export interface NegatedType {
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type>;
@@ -2367,6 +2431,10 @@ export interface FieldDeclaration {
 			| QualifiedType
 			| GenericType
 		)[];
+	};
+	readonly __refusedWords__?: {
+		readonly names: _W0;
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
@@ -2427,6 +2495,10 @@ export interface MethodElem {
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+		readonly returnType: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<NonNullable<T.MethodElem.Config>['parameters']>;
@@ -2449,6 +2521,9 @@ export interface TypeElem {
 	readonly __slotNames__?: {
 		readonly _type: 'types';
 	};
+	readonly __refusedWords__?: {
+		readonly types: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
 	};
@@ -2462,6 +2537,10 @@ export interface MapType {
 	readonly __slotNames__?: {
 		readonly _key: 'key';
 		readonly _value: 'value';
+	};
+	readonly __refusedWords__?: {
+		readonly key: _W0;
+		readonly value: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly key: SlotHint<T.Type>;
@@ -2487,6 +2566,9 @@ export interface FunctionType {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
+	};
+	readonly __refusedWords__?: {
+		readonly result: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly parameters: SlotHint<NonNullable<T.FunctionType.Config>['parameters']>;
@@ -2546,6 +2628,9 @@ export interface ExpressionStatement {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly expression: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
 	};
@@ -2568,6 +2653,10 @@ export interface SendStatement {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly channel: _W0;
+		readonly value: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly channel: SlotHint<NonNullable<T.SendStatement.Config>['channel']>;
 		readonly value: SlotHint<NonNullable<T.SendStatement.Config>['value']>;
@@ -2589,6 +2678,9 @@ export interface ReceiveStatement {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly right: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly receiveStatementGroup: SlotHint<T.ReceiveStatementGroup, true>;
 		readonly right: SlotHint<NonNullable<T.ReceiveStatement.Config>['right']>;
@@ -2608,6 +2700,9 @@ export interface IncStatement {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly expression: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
 	};
@@ -2624,6 +2719,9 @@ export interface DecStatement {
 		readonly expression:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly expression: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
@@ -2741,6 +2839,9 @@ export interface LabeledStatement {
 	readonly __inputHints__?: {
 		readonly statement: KindEnum<'fallthrough' | ';', TSKindId.FallthroughKeyword | TSKindId.Semi> | Statement;
 	};
+	readonly __refusedWords__?: {
+		readonly label: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Identifier>;
 		readonly statement: SlotHint<NonNullable<T.LabeledStatement.Config>['statement']>;
@@ -2755,6 +2856,9 @@ export interface EmptyLabeledStatement {
 	readonly __slotNames__?: {
 		readonly _label: 'label';
 	};
+	readonly __refusedWords__?: {
+		readonly label: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Identifier>;
 	};
@@ -2766,6 +2870,9 @@ export interface BreakStatement {
 	readonly _label?: Identifier;
 	readonly __slotNames__?: {
 		readonly _label: 'label';
+	};
+	readonly __refusedWords__?: {
+		readonly label: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Identifier, true>;
@@ -2779,6 +2886,9 @@ export interface ContinueStatement {
 	readonly __slotNames__?: {
 		readonly _label: 'label';
 	};
+	readonly __refusedWords__?: {
+		readonly label: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Identifier, true>;
 	};
@@ -2790,6 +2900,9 @@ export interface GotoStatement {
 	readonly _identifier: Identifier;
 	readonly __slotNames__?: {
 		readonly _identifier: 'identifier';
+	};
+	readonly __refusedWords__?: {
+		readonly identifier: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly identifier: SlotHint<T.Identifier>;
@@ -2829,6 +2942,9 @@ export interface GoStatement {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly expression: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
 	};
@@ -2845,6 +2961,9 @@ export interface DeferStatement {
 		readonly expression:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly expression: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
@@ -2875,6 +2994,9 @@ export interface IfStatement {
 	};
 	readonly __looseHints__?: {
 		readonly consequence: readonly (StatementListArm | EmptyLabeledStatement)[];
+	};
+	readonly __refusedWords__?: {
+		readonly condition: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly initializer: SlotHint<T.SimpleStatement, true>;
@@ -2910,6 +3032,9 @@ export interface ForStatement {
 	readonly __looseHints__?: {
 		readonly body: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
+	readonly __refusedWords__?: {
+		readonly content: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.ForStatement.Config>['content'], true>;
 		readonly body: SlotHint<NonNullable<T.ForStatement.Config>['body']>;
@@ -2932,6 +3057,9 @@ export interface ForClause {
 		readonly condition?:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly condition: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly initializer: SlotHint<T.SimpleStatement, true>;
@@ -2956,6 +3084,9 @@ export interface RangeClause {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly right: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly receiveStatementGroup: SlotHint<T.ReceiveStatementGroup, true>;
 		readonly right: SlotHint<NonNullable<T.RangeClause.Config>['right']>;
@@ -2978,6 +3109,9 @@ export interface ExpressionSwitchStatement {
 		readonly value?:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly value: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly initializer: SlotHint<T.SimpleStatement, true>;
@@ -3062,6 +3196,9 @@ export interface TypeSwitchStatement {
 	readonly __looseHints__?: {
 		readonly alias?: NonEmptyArray<Expression>;
 	};
+	readonly __refusedWords__?: {
+		readonly value: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly initializer: SlotHint<T.SimpleStatement, true>;
 		readonly alias: SlotHint<NonNullable<T.TypeSwitchStatement.Config>['alias'], true>;
@@ -3090,6 +3227,9 @@ export interface TypeCase {
 	};
 	readonly __looseHints__?: {
 		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
+	};
+	readonly __refusedWords__?: {
+		readonly types: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
@@ -3147,6 +3287,9 @@ export interface ParenthesizedExpression {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly expression: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
 	};
@@ -3175,6 +3318,9 @@ export interface VariadicArgument {
 		readonly expression:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly expression: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
@@ -3244,6 +3390,10 @@ export interface SelectorExpression {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly operand: _W0;
+		readonly field: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly operand: SlotHint<NonNullable<T.SelectorExpression.Config>['operand']>;
 		readonly field: SlotHint<T.Identifier>;
@@ -3267,6 +3417,10 @@ export interface IndexExpression {
 		readonly index:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly operand: _W0;
+		readonly index: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly operand: SlotHint<NonNullable<T.IndexExpression.Config>['operand']>;
@@ -3302,6 +3456,12 @@ export interface SliceExpression {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly operand: _W0;
+		readonly start: _W0;
+		readonly end: _W0;
+		readonly capacity: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly operand: SlotHint<NonNullable<T.SliceExpression.Config>['operand']>;
 		readonly start: SlotHint<NonNullable<T.SliceExpression.Config>['start'], true>;
@@ -3327,6 +3487,10 @@ export interface TypeAssertionExpression {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly operand: _W0;
+		readonly type: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly operand: SlotHint<NonNullable<T.TypeAssertionExpression.Config>['operand']>;
 		readonly type: SlotHint<T.Type>;
@@ -3350,6 +3514,10 @@ export interface TypeConversionExpression {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
+		readonly operand: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type>;
@@ -3377,6 +3545,9 @@ export interface TypeInstantiationExpression {
 	};
 	readonly __looseHints__?: {
 		readonly types: NonEmptyArray<Type> | Types;
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type>;
@@ -3413,6 +3584,9 @@ export interface CompositeLiteral {
 	};
 	readonly __looseHints__?: {
 		readonly body: NonEmptyArray<LiteralElement | KeyedElement> | LiteralValueElements;
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<
@@ -3488,6 +3662,9 @@ export interface LiteralElement {
 			| Expression
 			| LiteralValue;
 	};
+	readonly __refusedWords__?: {
+		readonly content: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.Expression | T.LiteralValue>>;
 	};
@@ -3554,6 +3731,9 @@ export interface FuncLiteral {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly body: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
+	readonly __refusedWords__?: {
+		readonly returnType: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly parameters: SlotHint<NonNullable<T.FuncLiteral.Config>['parameters']>;
 		readonly returnType: SlotHint<T.ParameterList | T.SimpleType, true>;
@@ -3593,6 +3773,9 @@ export interface UnaryExpression {
 		readonly operand:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly operand: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.UnaryExpression.Config>['operator']>;
@@ -3686,6 +3869,10 @@ export interface BinaryExpression {
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
+	readonly __refusedWords__?: {
+		readonly left: _W0;
+		readonly right: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.BinaryExpression.Config>['left']>;
 		readonly operator: SlotHint<NonNullable<T.BinaryExpression.Config>['operator']>;
@@ -3722,6 +3909,10 @@ export interface QualifiedType {
 	readonly __slotNames__?: {
 		readonly _package: 'package';
 		readonly _name: 'name';
+	};
+	readonly __refusedWords__?: {
+		readonly package: _W0;
+		readonly name: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly package: SlotHint<T.Identifier>;
@@ -4250,6 +4441,9 @@ export interface CallExpressionArm1 {
 	readonly __looseHints__?: {
 		readonly arguments: readonly Expression[];
 	};
+	readonly __refusedWords__?: {
+		readonly function: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<T.Identifier>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionArm1.Config>['arguments']>;
@@ -4283,6 +4477,9 @@ export interface CallExpressionArm2 {
 		readonly type_arguments?: NonEmptyArray<TypeElem> | TypeElems;
 		readonly arguments: NonEmptyArray<Expression | VariadicArgument> | ArgumentListElements;
 	};
+	readonly __refusedWords__?: {
+		readonly function: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.CallExpressionArm2.Config>['function']>;
 		readonly typeArguments: SlotHint<NonNullable<T.CallExpressionArm2.Config>['typeArguments'], true>;
@@ -4307,6 +4504,9 @@ export interface ArgumentListElements {
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
+	readonly __refusedWords__?: {
+		readonly items: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Expression | T.VariadicArgument>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
@@ -4324,6 +4524,9 @@ export interface Types {
 	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
+	};
+	readonly __refusedWords__?: {
+		readonly items: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true>;
@@ -4417,6 +4620,9 @@ export interface ConstSpecGroup {
 	readonly __looseHints__?: {
 		readonly value: NonEmptyArray<Expression>;
 	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type, true>;
 		readonly value: SlotHint<NonNullable<T.ConstSpecGroup.Config>['value']>;
@@ -4441,6 +4647,9 @@ export interface VarSpecArm {
 	};
 	readonly __looseHints__?: {
 		readonly value?: NonEmptyArray<Expression>;
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type>;
@@ -4539,6 +4748,9 @@ export interface FieldDeclarationArm {
 		| GenericType;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
+	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>;
@@ -4674,6 +4886,10 @@ export interface SpecialArgumentListGroup {
 		)[];
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
 	};
+	readonly __refusedWords__?: {
+		readonly type: _W0;
+		readonly expressions: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Type>;
 		readonly expressions: SlotHint<
@@ -4694,6 +4910,9 @@ export interface ChannelTypeBidirectional {
 	readonly __slotNames__?: {
 		readonly _value: 'value';
 	};
+	readonly __refusedWords__?: {
+		readonly value: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<T.Type>;
 	};
@@ -4706,6 +4925,9 @@ export interface ChannelTypeSendOnly {
 	readonly __slotNames__?: {
 		readonly _value: 'value';
 	};
+	readonly __refusedWords__?: {
+		readonly value: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<T.Type>;
 	};
@@ -4717,6 +4939,9 @@ export interface ChannelTypeReceiveOnly {
 	readonly _value: Type;
 	readonly __slotNames__?: {
 		readonly _value: 'value';
+	};
+	readonly __refusedWords__?: {
+		readonly value: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<T.Type>;
@@ -4802,11 +5027,68 @@ export interface TypeConstraint {
 	readonly __slotNames__?: {
 		readonly _type: 'types';
 	};
+	readonly __refusedWords__?: {
+		readonly types: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
 	};
 	readonly types: () => NonEmptyArray<Type>;
 }
+
+type _W0 =
+	| 'break'
+	| 'default'
+	| 'func'
+	| 'interface'
+	| 'select'
+	| 'case'
+	| 'defer'
+	| 'go'
+	| 'map'
+	| 'struct'
+	| 'chan'
+	| 'else'
+	| 'goto'
+	| 'package'
+	| 'switch'
+	| 'const'
+	| 'fallthrough'
+	| 'if'
+	| 'range'
+	| 'type'
+	| 'continue'
+	| 'for'
+	| 'import'
+	| 'return'
+	| 'var';
+type _W1 =
+	| 'break'
+	| 'default'
+	| 'func'
+	| 'interface'
+	| 'select'
+	| 'case'
+	| 'defer'
+	| 'go'
+	| 'map'
+	| 'struct'
+	| 'chan'
+	| 'else'
+	| 'goto'
+	| 'package'
+	| 'switch'
+	| 'const'
+	| 'fallthrough'
+	| 'if'
+	| 'range'
+	| 'type'
+	| 'continue'
+	| 'for'
+	| 'import'
+	| 'return'
+	| 'var'
+	| '_';
 
 // Leaf node types
 export type SourceFileText = Terminal<TSKindId.SourceFileText, string>;

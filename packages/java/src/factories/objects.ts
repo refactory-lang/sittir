@@ -12,7 +12,8 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
-	WidenSlots
+	WidenSlots,
+	RefusedWordsAt
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
@@ -623,7 +624,7 @@ export function objectMultilineStringFragment$view(literal: Held, holder: Held):
 }
 
 export function buildStringInterpolation<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.StringInterpolation, 'expression'>>
 ): T.StringInterpolation.Bound;
 export function buildStringInterpolation(value: Admit<T.Expression>): T.StringInterpolation.Bound {
 	const _expression = kindIdStorage<NonNullable<T.StringInterpolation['_expression']>>(value);
@@ -778,7 +779,8 @@ export function buildCastExpression<
 >(
 	config?: RefusingConfig<
 		Partial<T.CastExpression.Config>,
-		{ types: TypesSlot; value: ValueSlot; castExpressionArm: CastExpressionArmSlot }
+		{ types: TypesSlot; value: ValueSlot; castExpressionArm: CastExpressionArmSlot },
+		T.CastExpression
 	>
 ): T.CastExpression.Bound;
 export function buildCastExpression(config: Partial<T.CastExpression.Config> = {}): T.CastExpression.Bound {
@@ -883,7 +885,7 @@ export function buildAssignmentExpression<
 	LeftSlot extends T.AssignmentExpression.Config['left'],
 	RightSlot extends T.AssignmentExpression.Config['right']
 >(
-	config: RefusingConfig<T.AssignmentExpression.Config, { left: LeftSlot; right: RightSlot }>
+	config: RefusingConfig<T.AssignmentExpression.Config, { left: LeftSlot; right: RightSlot }, T.AssignmentExpression>
 ): T.AssignmentExpression.Bound;
 export function buildAssignmentExpression(config: T.AssignmentExpression.Config): T.AssignmentExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentExpression, [config]);
@@ -966,7 +968,9 @@ export function objectAssignmentExpression$with$right(this: WithMembers, ...args
 export function buildBinaryExpression<
 	LeftSlot extends T.BinaryExpression.Config['left'],
 	RightSlot extends T.BinaryExpression.Config['right']
->(config: RefusingConfig<T.BinaryExpression.Config, { left: LeftSlot; right: RightSlot }>): T.BinaryExpression.Bound;
+>(
+	config: RefusingConfig<T.BinaryExpression.Config, { left: LeftSlot; right: RightSlot }, T.BinaryExpression>
+): T.BinaryExpression.Bound;
 export function buildBinaryExpression(config: T.BinaryExpression.Config): T.BinaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryExpression, [config]);
 	const _left = kindIdStorage<NonNullable<T.BinaryExpression['_left']>>(config.left);
@@ -1049,7 +1053,7 @@ export function buildInstanceofExpression<
 	LeftSlot extends T.InstanceofExpression.Config['left'],
 	RightSlot extends T.InstanceofExpression.Config['right']
 >(
-	config: RefusingConfig<T.InstanceofExpression.Config, { left: LeftSlot; right: RightSlot }>
+	config: RefusingConfig<T.InstanceofExpression.Config, { left: LeftSlot; right: RightSlot }, T.InstanceofExpression>
 ): T.InstanceofExpression.Bound;
 export function buildInstanceofExpression(config: T.InstanceofExpression.Config): T.InstanceofExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.InstanceofExpression, [config]);
@@ -1118,7 +1122,7 @@ export function buildLambdaExpression<
 	ParametersSlot extends T.LambdaExpression.Config['parameters'],
 	BodySlot extends T.LambdaExpression.Config['body']
 >(
-	config: RefusingConfig<T.LambdaExpression.Config, { parameters: ParametersSlot; body: BodySlot }>
+	config: RefusingConfig<T.LambdaExpression.Config, { parameters: ParametersSlot; body: BodySlot }, T.LambdaExpression>
 ): T.LambdaExpression.Bound;
 export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [config]);
@@ -1184,7 +1188,7 @@ export function objectLambdaExpression$with$body(this: WithMembers, ...args: unk
 }
 
 export function buildInferredParameters<A extends NonEmptyArray<Admit<T.Identifier>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.InferredParameters, 'elements'>>
 ): T.InferredParameters.Bound;
 export function buildInferredParameters(...children: NonEmptyArray<Admit<T.Identifier>>): T.InferredParameters.Bound {
 	currentHandle()?.admit?.(TSKindId.InferredParameters, children);
@@ -1237,7 +1241,8 @@ export function buildTernaryExpression<
 >(
 	config: RefusingConfig<
 		T.TernaryExpression.Config,
-		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot }
+		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot },
+		T.TernaryExpression
 	>
 ): T.TernaryExpression.Bound;
 export function buildTernaryExpression(config: T.TernaryExpression.Config): T.TernaryExpression.Bound {
@@ -1323,7 +1328,7 @@ export function objectTernaryExpression$with$alternative(this: WithMembers, ...a
 }
 
 export function buildUnaryExpression<OperandSlot extends T.UnaryExpression.Config['operand']>(
-	config: RefusingConfig<T.UnaryExpression.Config, { operand: OperandSlot }>
+	config: RefusingConfig<T.UnaryExpression.Config, { operand: OperandSlot }, T.UnaryExpression>
 ): T.UnaryExpression.Bound;
 export function buildUnaryExpression(config: T.UnaryExpression.Config): T.UnaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnaryExpression, [config]);
@@ -1395,7 +1400,8 @@ export function buildArrayCreationExpression<
 >(
 	config: RefusingConfig<
 		T.ArrayCreationExpression.Config,
-		{ annotations: AnnotationsSlot; type: TypeSlot; content: ContentSlot }
+		{ annotations: AnnotationsSlot; type: TypeSlot; content: ContentSlot },
+		T.ArrayCreationExpression
 	>
 ): T.ArrayCreationExpression.Bound;
 export function buildArrayCreationExpression(
@@ -1484,7 +1490,11 @@ export function buildDimensionsExpr<
 	AnnotationsSlot extends T.DimensionsExpr.Config['annotations'],
 	ExpressionSlot extends T.DimensionsExpr.Config['expression']
 >(
-	config: RefusingConfig<T.DimensionsExpr.Config, { annotations: AnnotationsSlot; expression: ExpressionSlot }>
+	config: RefusingConfig<
+		T.DimensionsExpr.Config,
+		{ annotations: AnnotationsSlot; expression: ExpressionSlot },
+		T.DimensionsExpr
+	>
 ): T.DimensionsExpr.Bound;
 export function buildDimensionsExpr(config: T.DimensionsExpr.Config): T.DimensionsExpr.Bound {
 	currentHandle()?.admit?.(TSKindId.DimensionsExpr, [config]);
@@ -1551,7 +1561,7 @@ export function objectDimensionsExpr$with$expression(this: WithMembers, ...args:
 }
 
 export function buildParenthesizedExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedExpression, 'expression'>>
 ): T.ParenthesizedExpression.Bound;
 export function buildParenthesizedExpression(value: Admit<T.Expression>): T.ParenthesizedExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
@@ -1597,7 +1607,7 @@ export function objectParenthesizedExpression$with$expression(this: WithMembers,
 }
 
 export function buildClassLiteral<V extends Admit<T.UnannotatedType | TSKindId.VoidType>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ClassLiteral, 'content'>>
 ): T.ClassLiteral.Bound;
 export function buildClassLiteral(value: Admit<T.UnannotatedType | TSKindId.VoidType>): T.ClassLiteral.Bound {
 	const _content = kindIdStorage<NonNullable<T.ClassLiteral['_content']>>(value);
@@ -1705,7 +1715,8 @@ export function buildUnqualifiedObjectCreationExpression<
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
-		}
+		},
+		T.UnqualifiedObjectCreationExpression
 	>
 ): T.UnqualifiedObjectCreationExpression.Bound;
 export function buildUnqualifiedObjectCreationExpression(
@@ -1851,7 +1862,9 @@ export function objectUnqualifiedObjectCreationExpression$with$classBody(
 export function buildFieldAccess<
 	ObjectSlot extends T.FieldAccess.Config['object'],
 	PropertySlot extends T.FieldAccess.Config['property']
->(config: RefusingConfig<T.FieldAccess.Config, { object: ObjectSlot; property: PropertySlot }>): T.FieldAccess.Bound;
+>(
+	config: RefusingConfig<T.FieldAccess.Config, { object: ObjectSlot; property: PropertySlot }, T.FieldAccess>
+): T.FieldAccess.Bound;
 export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldAccess['_object']>>(config.object);
@@ -1917,7 +1930,8 @@ export function buildTemplateExpression<
 >(
 	config: RefusingConfig<
 		T.TemplateExpression.Config,
-		{ templateProcessor: TemplateProcessorSlot; templateArgument: TemplateArgumentSlot }
+		{ templateProcessor: TemplateProcessorSlot; templateArgument: TemplateArgumentSlot },
+		T.TemplateExpression
 	>
 ): T.TemplateExpression.Bound;
 export function buildTemplateExpression(config: T.TemplateExpression.Config): T.TemplateExpression.Bound {
@@ -1992,7 +2006,9 @@ export function objectTemplateExpression$with$templateArgument(this: WithMembers
 export function buildArrayAccess<
 	ArraySlot extends T.ArrayAccess.Config['array'],
 	IndexSlot extends T.ArrayAccess.Config['index']
->(config: RefusingConfig<T.ArrayAccess.Config, { array: ArraySlot; index: IndexSlot }>): T.ArrayAccess.Bound;
+>(
+	config: RefusingConfig<T.ArrayAccess.Config, { array: ArraySlot; index: IndexSlot }, T.ArrayAccess>
+): T.ArrayAccess.Bound;
 export function buildArrayAccess(config: T.ArrayAccess.Config): T.ArrayAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayAccess, [config]);
 	const _array = kindIdStorage<NonNullable<T.ArrayAccess['_array']>>(config.array);
@@ -2056,7 +2072,11 @@ export function buildMethodInvocation<
 	ContentSlot extends T.MethodInvocation.Config['content'],
 	ArgumentsSlot extends T.MethodInvocation.Config['arguments']
 >(
-	config: RefusingConfig<T.MethodInvocation.Config, { content: ContentSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<
+		T.MethodInvocation.Config,
+		{ content: ContentSlot; arguments: ArgumentsSlot },
+		T.MethodInvocation
+	>
 ): T.MethodInvocation.Bound;
 export function buildMethodInvocation(config: T.MethodInvocation.Config): T.MethodInvocation.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodInvocation, [config]);
@@ -2153,7 +2173,7 @@ export function objectMethodInvocation$with$arguments(this: WithMembers, ...args
 
 export function buildArgumentList(): T.EmptyArgumentList;
 export function buildArgumentList<A extends Admit<T.Expression[]>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentList, 'expressions'>>
 ): T.ArgumentList.Bound;
 export function buildArgumentList(...children: Admit<T.Expression[]>): T.ArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentList, children);
@@ -2206,7 +2226,8 @@ export function buildMethodReference<
 >(
 	config: RefusingConfig<
 		T.MethodReference.Config,
-		{ content: ContentSlot; typeArguments: TypeArgumentsSlot; name: NameSlot }
+		{ content: ContentSlot; typeArguments: TypeArgumentsSlot; name: NameSlot },
+		T.MethodReference
 	>
 ): T.MethodReference.Bound;
 export function buildMethodReference(config: T.MethodReference.Config): T.MethodReference.Bound {
@@ -2289,7 +2310,7 @@ export function objectMethodReference$with$name(this: WithMembers, ...args: unkn
 
 export function buildTypeArguments(): T.EmptyTypeArguments;
 export function buildTypeArguments<A extends Admit<(T.Type | T.Wildcard)[]>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArguments, 'elements'>>
 ): T.TypeArguments.Bound;
 export function buildTypeArguments(...children: Admit<(T.Type | T.Wildcard)[]>): T.TypeArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArguments, children);
@@ -2429,7 +2450,7 @@ export function objectWildcard$with$wildcardBounds(this: WithMembers, ...args: u
 }
 
 export function buildWildcardBounds<V extends Admit<T.Type | T.WildcardBoundsArm>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WildcardBounds, 'content'>>
 ): T.WildcardBounds.Bound;
 export function buildWildcardBounds(value: Admit<T.Type | T.WildcardBoundsArm>): T.WildcardBounds.Bound {
 	const _content = kindIdStorage<NonNullable<T.WildcardBounds['_content']>>(value);
@@ -2946,7 +2967,7 @@ export function objectPattern$with$content(this: WithMembers, ...args: unknown[]
 export function buildTypePattern<
 	TypeSlot extends T.TypePattern.Config['type'],
 	NameSlot extends T.TypePattern.Config['name']
->(config: RefusingConfig<T.TypePattern.Config, { type: TypeSlot; name: NameSlot }>): T.TypePattern.Bound;
+>(config: RefusingConfig<T.TypePattern.Config, { type: TypeSlot; name: NameSlot }, T.TypePattern>): T.TypePattern.Bound;
 export function buildTypePattern(config: T.TypePattern.Config): T.TypePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TypePattern, [config]);
 	const _final = strictBooleanStorage(config.final);
@@ -3028,7 +3049,11 @@ export function buildRecordPattern<
 	ContentSlot extends T.RecordPattern.Config['content'],
 	RecordPatternBodySlot extends T.RecordPattern.Config['recordPatternBody']
 >(
-	config: RefusingConfig<T.RecordPattern.Config, { content: ContentSlot; recordPatternBody: RecordPatternBodySlot }>
+	config: RefusingConfig<
+		T.RecordPattern.Config,
+		{ content: ContentSlot; recordPatternBody: RecordPatternBodySlot },
+		T.RecordPattern
+	>
 ): T.RecordPattern.Bound;
 export function buildRecordPattern(config: T.RecordPattern.Config): T.RecordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordPattern, [config]);
@@ -3228,7 +3253,9 @@ export function objectRecordPatternComponent$with$content(this: WithMembers, ...
 
 export const buildUnderscorePattern: TSKindId.UnderscorePattern = TSKindId.UnderscorePattern;
 
-export function buildGuard<V extends Admit<T.Expression>>(value: V & RefuseUndeclared<V>): T.Guard.Bound;
+export function buildGuard<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Guard, 'expression'>>
+): T.Guard.Bound;
 export function buildGuard(value: Admit<T.Expression>): T.Guard.Bound {
 	const _expression = kindIdStorage<NonNullable<T.Guard['_expression']>>(value);
 	const handle = currentHandle();
@@ -3319,7 +3346,7 @@ export function objectBlock$with$statements(this: WithMembers, ...args: unknown[
 }
 
 export function buildExpressionStatement<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionStatement, 'expression'>>
 ): T.ExpressionStatement.Bound;
 export function buildExpressionStatement(value: Admit<T.Expression>): T.ExpressionStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ExpressionStatement['_expression']>>(value);
@@ -3368,7 +3395,11 @@ export function buildLabeledStatement<
 	IdentifierSlot extends T.LabeledStatement.Config['identifier'],
 	StatementSlot extends T.LabeledStatement.Config['statement']
 >(
-	config: RefusingConfig<T.LabeledStatement.Config, { identifier: IdentifierSlot; statement: StatementSlot }>
+	config: RefusingConfig<
+		T.LabeledStatement.Config,
+		{ identifier: IdentifierSlot; statement: StatementSlot },
+		T.LabeledStatement
+	>
 ): T.LabeledStatement.Bound;
 export function buildLabeledStatement(config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.LabeledStatement, [config]);
@@ -3435,7 +3466,7 @@ export function objectLabeledStatement$with$statement(this: WithMembers, ...args
 }
 
 export function buildAssertStatement<V extends Admit<T.AssertStatementArm | T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.AssertStatement, 'content'>>
 ): T.AssertStatement.Bound;
 export function buildAssertStatement(value: Admit<T.AssertStatementArm | T.Expression>): T.AssertStatement.Bound {
 	const _content = kindIdStorage<NonNullable<T.AssertStatement['_content']>>(value);
@@ -3567,7 +3598,7 @@ export function objectDoStatement$with$condition(this: WithMembers, ...args: unk
 
 export function buildBreakStatement(): T.EmptyBreakStatement;
 export function buildBreakStatement<V extends Admit<T.Identifier>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.BreakStatement, 'label'>>
 ): T.BreakStatement.Bound;
 export function buildBreakStatement(value?: Admit<T.Identifier>): T.BreakStatement.Bound {
 	const _label = value;
@@ -3614,7 +3645,7 @@ export function objectBreakStatement$with$label(this: WithMembers, ...args: unkn
 
 export function buildContinueStatement(): T.EmptyContinueStatement;
 export function buildContinueStatement<V extends Admit<T.Identifier>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ContinueStatement, 'label'>>
 ): T.ContinueStatement.Bound;
 export function buildContinueStatement(value?: Admit<T.Identifier>): T.ContinueStatement.Bound {
 	const _label = value;
@@ -3661,7 +3692,7 @@ export function objectContinueStatement$with$label(this: WithMembers, ...args: u
 
 export function buildReturnStatement(): T.EmptyReturnStatement;
 export function buildReturnStatement<V extends Admit<T.Expression>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ReturnStatement, 'expression'>>
 ): T.ReturnStatement.Bound;
 export function buildReturnStatement(value?: Admit<T.Expression>): T.ReturnStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ReturnStatement['_expression']>>(value);
@@ -3707,7 +3738,7 @@ export function objectReturnStatement$with$expression(this: WithMembers, ...args
 }
 
 export function buildYieldStatement<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.YieldStatement, 'expression'>>
 ): T.YieldStatement.Bound;
 export function buildYieldStatement(value: Admit<T.Expression>): T.YieldStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.YieldStatement['_expression']>>(value);
@@ -3890,7 +3921,7 @@ export function objectSynchronizedStatement$with$body(this: WithMembers, ...args
 }
 
 export function buildThrowStatement<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ThrowStatement, 'expression'>>
 ): T.ThrowStatement.Bound;
 export function buildThrowStatement(value: Admit<T.Expression>): T.ThrowStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ThrowStatement['_expression']>>(value);
@@ -4041,7 +4072,8 @@ export function buildCatchFormalParameter<
 >(
 	config: RefusingConfig<
 		T.CatchFormalParameter.Config,
-		{ modifiers: ModifiersSlot; catchType: CatchTypeSlot; name: NameSlot; dimensions: DimensionsSlot }
+		{ modifiers: ModifiersSlot; catchType: CatchTypeSlot; name: NameSlot; dimensions: DimensionsSlot },
+		T.CatchFormalParameter
 	>
 ): T.CatchFormalParameter.Bound;
 export function buildCatchFormalParameter(config: T.CatchFormalParameter.Config): T.CatchFormalParameter.Bound {
@@ -4167,7 +4199,7 @@ export function objectCatchFormalParameter$with$dimensions(this: WithMembers, ..
 }
 
 export function buildCatchType<A extends NonEmptyArray<Admit<T.UnannotatedType>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.CatchType, 'unannotatedTypes'>>
 ): T.CatchType.Bound;
 export function buildCatchType(...children: NonEmptyArray<Admit<T.UnannotatedType>>): T.CatchType.Bound {
 	currentHandle()?.admit?.(TSKindId.CatchType, children);
@@ -4630,7 +4662,7 @@ export function objectResourceSpecification$with$resources(this: WithMembers, ..
 }
 
 export function buildResource<V extends Admit<T.ResourceArm | T.Identifier | T.FieldAccess>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Resource, 'content'>>
 ): T.Resource.Bound;
 export function buildResource(value: Admit<T.ResourceArm | T.Identifier | T.FieldAccess>): T.Resource.Bound {
 	const _content = value;
@@ -4888,7 +4920,8 @@ export function buildForStatement<
 >(
 	config: RefusingConfig<
 		T.ForStatement.Config,
-		{ content: ContentSlot; condition: ConditionSlot; updates: UpdatesSlot; body: BodySlot }
+		{ content: ContentSlot; condition: ConditionSlot; updates: UpdatesSlot; body: BodySlot },
+		T.ForStatement
 	>
 ): T.ForStatement.Bound;
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
@@ -5005,7 +5038,8 @@ export function buildEnhancedForStatement<
 			dimensions: DimensionsSlot;
 			value: ValueSlot;
 			body: BodySlot;
-		}
+		},
+		T.EnhancedForStatement
 	>
 ): T.EnhancedForStatement.Bound;
 export function buildEnhancedForStatement(config: T.EnhancedForStatement.Config): T.EnhancedForStatement.Bound {
@@ -5136,7 +5170,7 @@ export function objectEnhancedForStatement$with$body(this: WithMembers, ...args:
 }
 
 export function buildMarkerAnnotation<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MarkerAnnotation, 'name'>>
 ): T.MarkerAnnotation.Bound;
 export function buildMarkerAnnotation(value: Admit<T.Identifier | T.ScopedIdentifier>): T.MarkerAnnotation.Bound {
 	const _name = value;
@@ -5184,7 +5218,9 @@ export function objectMarkerAnnotation$with$name(this: WithMembers, ...args: unk
 export function buildAnnotation<
 	NameSlot extends T.Annotation.Config['name'],
 	ArgumentsSlot extends T.Annotation.Config['arguments']
->(config: RefusingConfig<T.Annotation.Config, { name: NameSlot; arguments: ArgumentsSlot }>): T.Annotation.Bound;
+>(
+	config: RefusingConfig<T.Annotation.Config, { name: NameSlot; arguments: ArgumentsSlot }, T.Annotation>
+): T.Annotation.Bound;
 export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound {
 	currentHandle()?.admit?.(TSKindId.Annotation, [config]);
 	const _name = config.name;
@@ -5278,7 +5314,9 @@ export function buildAnnotationArgumentList<
 	A extends Admit<
 		(T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)[]
 	>
->(...children: A & RefuseUndeclared<A>): T.AnnotationArgumentList.Bound;
+>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.AnnotationArgumentList, 'contents'>>
+): T.AnnotationArgumentList.Bound;
 export function buildAnnotationArgumentList(
 	...children: Admit<
 		(T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)[]
@@ -5339,7 +5377,9 @@ export function objectAnnotationArgumentList$with$contents(this: WithMembers, ..
 export function buildElementValuePair<
 	KeySlot extends T.ElementValuePair.Config['key'],
 	ValueSlot extends T.ElementValuePair.Config['value']
->(config: RefusingConfig<T.ElementValuePair.Config, { key: KeySlot; value: ValueSlot }>): T.ElementValuePair.Bound;
+>(
+	config: RefusingConfig<T.ElementValuePair.Config, { key: KeySlot; value: ValueSlot }, T.ElementValuePair>
+): T.ElementValuePair.Bound;
 export function buildElementValuePair(config: T.ElementValuePair.Config): T.ElementValuePair.Bound {
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [config]);
 	const _key = config.key;
@@ -5407,11 +5447,13 @@ export function buildElementValueArrayInitializer<
 	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
 ): ReturnType<typeof _buildElementValueArrayInitializer>;
 export function buildElementValueArrayInitializer<
 	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildElementValueArrayInitializer>;
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
+): ReturnType<typeof _buildElementValueArrayInitializer>;
 export function buildElementValueArrayInitializer(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildElementValueArrayInitializer(args[0] as Parameters<typeof _buildElementValueArrayInitializer>[0]);
@@ -5556,7 +5598,11 @@ export function buildModuleDeclaration<
 	NameSlot extends T.ModuleDeclaration.Config['name'],
 	BodySlot extends T.ModuleDeclaration.Config['body']
 >(
-	config: RefusingConfig<T.ModuleDeclaration.Config, { annotations: AnnotationsSlot; name: NameSlot; body: BodySlot }>
+	config: RefusingConfig<
+		T.ModuleDeclaration.Config,
+		{ annotations: AnnotationsSlot; name: NameSlot; body: BodySlot },
+		T.ModuleDeclaration
+	>
 ): T.ModuleDeclaration.Bound;
 export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.ModuleDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ModuleDeclaration, [config]);
@@ -5738,7 +5784,7 @@ export function objectModuleBody$with$moduleDirectives(this: WithMembers, ...arg
 }
 
 export function buildRequiresModuleDirective<ModuleSlot extends T.RequiresModuleDirective.Config['module']>(
-	config: RefusingConfig<T.RequiresModuleDirective.Config, { module: ModuleSlot }>
+	config: RefusingConfig<T.RequiresModuleDirective.Config, { module: ModuleSlot }, T.RequiresModuleDirective>
 ): T.RequiresModuleDirective.Bound;
 export function buildRequiresModuleDirective(
 	config: T.RequiresModuleDirective.Config
@@ -5824,7 +5870,11 @@ export function buildExportsModuleDirective<
 	PackageSlot extends T.ExportsModuleDirective.Config['package'],
 	ModulesSlot extends T.ExportsModuleDirective.Config['modules']
 >(
-	config: RefusingConfig<T.ExportsModuleDirective.Config, { package: PackageSlot; modules: ModulesSlot }>
+	config: RefusingConfig<
+		T.ExportsModuleDirective.Config,
+		{ package: PackageSlot; modules: ModulesSlot },
+		T.ExportsModuleDirective
+	>
 ): T.ExportsModuleDirective.Bound;
 export function buildExportsModuleDirective(config: T.ExportsModuleDirective.Config): T.ExportsModuleDirective.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportsModuleDirective, [config]);
@@ -5893,7 +5943,11 @@ export function buildOpensModuleDirective<
 	PackageSlot extends T.OpensModuleDirective.Config['package'],
 	ModulesSlot extends T.OpensModuleDirective.Config['modules']
 >(
-	config: RefusingConfig<T.OpensModuleDirective.Config, { package: PackageSlot; modules: ModulesSlot }>
+	config: RefusingConfig<
+		T.OpensModuleDirective.Config,
+		{ package: PackageSlot; modules: ModulesSlot },
+		T.OpensModuleDirective
+	>
 ): T.OpensModuleDirective.Bound;
 export function buildOpensModuleDirective(config: T.OpensModuleDirective.Config): T.OpensModuleDirective.Bound {
 	currentHandle()?.admit?.(TSKindId.OpensModuleDirective, [config]);
@@ -5959,7 +6013,7 @@ export function objectOpensModuleDirective$with$modules(this: WithMembers, ...ar
 }
 
 export function buildUsesModuleDirective<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.UsesModuleDirective, 'type'>>
 ): T.UsesModuleDirective.Bound;
 export function buildUsesModuleDirective(value: Admit<T.Identifier | T.ScopedIdentifier>): T.UsesModuleDirective.Bound {
 	const _type = value;
@@ -6008,7 +6062,11 @@ export function buildProvidesModuleDirective<
 	ProvidedSlot extends T.ProvidesModuleDirective.Config['provided'],
 	ProvidersSlot extends T.ProvidesModuleDirective.Config['providers']
 >(
-	config: RefusingConfig<T.ProvidesModuleDirective.Config, { provided: ProvidedSlot; providers: ProvidersSlot }>
+	config: RefusingConfig<
+		T.ProvidesModuleDirective.Config,
+		{ provided: ProvidedSlot; providers: ProvidersSlot },
+		T.ProvidesModuleDirective
+	>
 ): T.ProvidesModuleDirective.Bound;
 export function buildProvidesModuleDirective(
 	config: T.ProvidesModuleDirective.Config
@@ -6082,7 +6140,11 @@ export function buildPackageDeclaration<
 	AnnotationsSlot extends T.PackageDeclaration.Config['annotations'],
 	NameSlot extends T.PackageDeclaration.Config['name']
 >(
-	config: RefusingConfig<T.PackageDeclaration.Config, { annotations: AnnotationsSlot; name: NameSlot }>
+	config: RefusingConfig<
+		T.PackageDeclaration.Config,
+		{ annotations: AnnotationsSlot; name: NameSlot },
+		T.PackageDeclaration
+	>
 ): T.PackageDeclaration.Bound;
 export function buildPackageDeclaration(config: T.PackageDeclaration.Config): T.PackageDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.PackageDeclaration, [config]);
@@ -6150,7 +6212,7 @@ export function objectPackageDeclaration$with$name(this: WithMembers, ...args: u
 }
 
 export function buildImportDeclaration<ArgumentSlot extends T.ImportDeclaration.Config['argument']>(
-	config: RefusingConfig<T.ImportDeclaration.Config, { argument: ArgumentSlot }>
+	config: RefusingConfig<T.ImportDeclaration.Config, { argument: ArgumentSlot }, T.ImportDeclaration>
 ): T.ImportDeclaration.Bound;
 export function buildImportDeclaration(config: T.ImportDeclaration.Config): T.ImportDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [config]);
@@ -6216,7 +6278,7 @@ export function objectImportDeclaration$with$argument(this: WithMembers, ...args
 }
 
 export function buildAsterisk<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Asterisk, 'path'>>
 ): T.Asterisk.Bound;
 export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
 	const _path = value;
@@ -6269,7 +6331,8 @@ export function buildEnumDeclaration<
 >(
 	config: RefusingConfig<
 		T.EnumDeclaration.Config,
-		{ modifiers: ModifiersSlot; name: NameSlot; interfaces: InterfacesSlot; body: BodySlot }
+		{ modifiers: ModifiersSlot; name: NameSlot; interfaces: InterfacesSlot; body: BodySlot },
+		T.EnumDeclaration
 	>
 ): T.EnumDeclaration.Bound;
 export function buildEnumDeclaration(config: T.EnumDeclaration.Config): T.EnumDeclaration.Bound {
@@ -6625,7 +6688,8 @@ export function buildEnumConstant<
 >(
 	config: RefusingConfig<
 		T.EnumConstant.Config,
-		{ modifiers: ModifiersSlot; name: NameSlot; arguments: ArgumentsSlot; body: BodySlot }
+		{ modifiers: ModifiersSlot; name: NameSlot; arguments: ArgumentsSlot; body: BodySlot },
+		T.EnumConstant
 	>
 ): T.EnumConstant.Bound;
 export function buildEnumConstant(config: T.EnumConstant.Config): T.EnumConstant.Bound {
@@ -6739,7 +6803,8 @@ export function buildClassDeclaration<
 			implements: ImplementsSlot;
 			permits: PermitsSlot;
 			body: BodySlot;
-		}
+		},
+		T.ClassDeclaration
 	>
 ): T.ClassDeclaration.Bound;
 export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.ClassDeclaration.Bound {
@@ -7152,7 +7217,8 @@ export function buildTypeParameter<
 >(
 	config: RefusingConfig<
 		T.TypeParameter.Config,
-		{ annotations: AnnotationsSlot; identifier: IdentifierSlot; bounds: BoundsSlot }
+		{ annotations: AnnotationsSlot; identifier: IdentifierSlot; bounds: BoundsSlot },
+		T.TypeParameter
 	>
 ): T.TypeParameter.Bound;
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
@@ -7259,7 +7325,7 @@ export function objectTypeParameter$with$bounds(this: WithMembers, ...args: unkn
 }
 
 export function buildTypeBound<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeBound, 'types'>>
 ): T.TypeBound.Bound;
 export function buildTypeBound(...children: NonEmptyArray<Admit<T.Type>>): T.TypeBound.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBound, children);
@@ -7305,7 +7371,9 @@ export function objectTypeBound$with$types(this: WithMembers, ...args: unknown[]
 	return callSetter(this, 'types', args);
 }
 
-export function buildSuperclass<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.Superclass.Bound;
+export function buildSuperclass<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Superclass, 'type'>>
+): T.Superclass.Bound;
 export function buildSuperclass(value: Admit<T.Type>): T.Superclass.Bound {
 	const _type = kindIdStorage<NonNullable<T.Superclass['_type']>>(value);
 	const handle = currentHandle();
@@ -7353,7 +7421,7 @@ export function buildSuperInterfaces<V extends Admit<T.TypeList>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildSuperInterfaces>;
 export function buildSuperInterfaces<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof _buildSuperInterfaces>;
 export function buildSuperInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -7442,7 +7510,7 @@ export function objectSuperInterfaces$with$typeList(this: WithMembers, ...args: 
 }
 
 export function buildTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
 ): T.TypeList.Bound;
 export function buildTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.TypeList.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeList, children);
@@ -7492,7 +7560,7 @@ export function buildPermits<V extends Admit<T.TypeList>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildPermits>;
 export function buildPermits<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof _buildPermits>;
 export function buildPermits(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -7795,7 +7863,8 @@ export function buildConstructorDeclaration<
 			parameters: ParametersSlot;
 			throws: ThrowsSlot;
 			body: BodySlot;
-		}
+		},
+		T.ConstructorDeclaration
 	>
 ): T.ConstructorDeclaration.Bound;
 export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Config): T.ConstructorDeclaration.Bound {
@@ -8177,7 +8246,9 @@ export function objectExplicitConstructorInvocation$with$arguments(this: WithMem
 export function buildScopedIdentifier<
 	ScopeSlot extends T.ScopedIdentifier.Config['scope'],
 	NameSlot extends T.ScopedIdentifier.Config['name']
->(config: RefusingConfig<T.ScopedIdentifier.Config, { scope: ScopeSlot; name: NameSlot }>): T.ScopedIdentifier.Bound;
+>(
+	config: RefusingConfig<T.ScopedIdentifier.Config, { scope: ScopeSlot; name: NameSlot }, T.ScopedIdentifier>
+): T.ScopedIdentifier.Bound;
 export function buildScopedIdentifier(config: T.ScopedIdentifier.Config): T.ScopedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ScopedIdentifier, [config]);
 	const _scope = config.scope;
@@ -8244,7 +8315,8 @@ export function buildFieldDeclaration<
 >(
 	config: RefusingConfig<
 		T.FieldDeclaration.Config,
-		{ modifiers: ModifiersSlot; type: TypeSlot; declarators: DeclaratorsSlot }
+		{ modifiers: ModifiersSlot; type: TypeSlot; declarators: DeclaratorsSlot },
+		T.FieldDeclaration
 	>
 ): T.FieldDeclaration.Bound;
 export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.FieldDeclaration.Bound {
@@ -8342,7 +8414,8 @@ export function buildRecordDeclaration<
 			parameters: ParametersSlot;
 			implements: ImplementsSlot;
 			body: BodySlot;
-		}
+		},
+		T.RecordDeclaration
 	>
 ): T.RecordDeclaration.Bound;
 export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.RecordDeclaration.Bound {
@@ -8538,7 +8611,8 @@ export function buildAnnotationTypeDeclaration<
 >(
 	config: RefusingConfig<
 		T.AnnotationTypeDeclaration.Config,
-		{ modifiers: ModifiersSlot; name: NameSlot; body: BodySlot }
+		{ modifiers: ModifiersSlot; name: NameSlot; body: BodySlot },
+		T.AnnotationTypeDeclaration
 	>
 ): T.AnnotationTypeDeclaration.Bound;
 export function buildAnnotationTypeDeclaration(
@@ -8715,7 +8789,8 @@ export function buildAnnotationTypeElementDeclaration<
 >(
 	config: RefusingConfig<
 		T.AnnotationTypeElementDeclaration.Config,
-		{ modifiers: ModifiersSlot; type: TypeSlot; name: NameSlot; dimensions: DimensionsSlot; value: ValueSlot }
+		{ modifiers: ModifiersSlot; type: TypeSlot; name: NameSlot; dimensions: DimensionsSlot; value: ValueSlot },
+		T.AnnotationTypeElementDeclaration
 	>
 ): T.AnnotationTypeElementDeclaration.Bound;
 export function buildAnnotationTypeElementDeclaration(
@@ -8853,7 +8928,8 @@ export function buildInterfaceDeclaration<
 			extendsInterfaces: ExtendsInterfacesSlot;
 			permits: PermitsSlot;
 			body: BodySlot;
-		}
+		},
+		T.InterfaceDeclaration
 	>
 ): T.InterfaceDeclaration.Bound;
 export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config): T.InterfaceDeclaration.Bound {
@@ -9076,7 +9152,7 @@ export function buildExtendsInterfaces<V extends Admit<T.TypeList>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildExtendsInterfaces>;
 export function buildExtendsInterfaces<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof _buildExtendsInterfaces>;
 export function buildExtendsInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -9259,7 +9335,8 @@ export function buildConstantDeclaration<
 >(
 	config: RefusingConfig<
 		T.ConstantDeclaration.Config,
-		{ modifiers: ModifiersSlot; type: TypeSlot; declarators: DeclaratorsSlot }
+		{ modifiers: ModifiersSlot; type: TypeSlot; declarators: DeclaratorsSlot },
+		T.ConstantDeclaration
 	>
 ): T.ConstantDeclaration.Bound;
 export function buildConstantDeclaration(config: T.ConstantDeclaration.Config): T.ConstantDeclaration.Bound {
@@ -9347,7 +9424,11 @@ export function buildVariableDeclarator<
 	DimensionsSlot extends T.VariableDeclarator.Config['dimensions'],
 	ValueSlot extends T.VariableDeclarator.Config['value']
 >(
-	config: RefusingConfig<T.VariableDeclarator.Config, { name: NameSlot; dimensions: DimensionsSlot; value: ValueSlot }>
+	config: RefusingConfig<
+		T.VariableDeclarator.Config,
+		{ name: NameSlot; dimensions: DimensionsSlot; value: ValueSlot },
+		T.VariableDeclarator
+	>
 ): T.VariableDeclarator.Bound;
 export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.VariableDeclarator.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableDeclarator, [config]);
@@ -9433,10 +9514,10 @@ export function buildArrayInitializer<V extends Admit<T.VariableInitializers>>(
 ): ReturnType<typeof _buildArrayInitializer>;
 export function buildArrayInitializer<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildArrayInitializer>;
 export function buildArrayInitializer<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildArrayInitializer>;
 export function buildArrayInitializer(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -9575,7 +9656,11 @@ export function buildAnnotatedType<
 	AnnotationsSlot extends T.AnnotatedType.Config['annotations'],
 	UnannotatedTypeSlot extends T.AnnotatedType.Config['unannotatedType']
 >(
-	config: RefusingConfig<T.AnnotatedType.Config, { annotations: AnnotationsSlot; unannotatedType: UnannotatedTypeSlot }>
+	config: RefusingConfig<
+		T.AnnotatedType.Config,
+		{ annotations: AnnotationsSlot; unannotatedType: UnannotatedTypeSlot },
+		T.AnnotatedType
+	>
 ): T.AnnotatedType.Bound;
 export function buildAnnotatedType(config: T.AnnotatedType.Config): T.AnnotatedType.Bound {
 	currentHandle()?.admit?.(TSKindId.AnnotatedType, [config]);
@@ -9648,7 +9733,8 @@ export function buildScopedTypeIdentifier<
 >(
 	config: RefusingConfig<
 		T.ScopedTypeIdentifier.Config,
-		{ qualifier: QualifierSlot; annotations: AnnotationsSlot; name: NameSlot }
+		{ qualifier: QualifierSlot; annotations: AnnotationsSlot; name: NameSlot },
+		T.ScopedTypeIdentifier
 	>
 ): T.ScopedTypeIdentifier.Bound;
 export function buildScopedTypeIdentifier(config: T.ScopedTypeIdentifier.Config): T.ScopedTypeIdentifier.Bound {
@@ -9735,7 +9821,11 @@ export function buildGenericType<
 	ContentSlot extends T.GenericType.Config['content'],
 	TypeArgumentsSlot extends T.GenericType.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericType.Config, { content: ContentSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<
+		T.GenericType.Config,
+		{ content: ContentSlot; typeArguments: TypeArgumentsSlot },
+		T.GenericType
+	>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
@@ -9834,7 +9924,9 @@ export function objectGenericType$with$typeArguments(this: WithMembers, ...args:
 export function buildArrayType<
 	ElementSlot extends T.ArrayType.Config['element'],
 	DimensionsSlot extends T.ArrayType.Config['dimensions']
->(config: RefusingConfig<T.ArrayType.Config, { element: ElementSlot; dimensions: DimensionsSlot }>): T.ArrayType.Bound;
+>(
+	config: RefusingConfig<T.ArrayType.Config, { element: ElementSlot; dimensions: DimensionsSlot }, T.ArrayType>
+): T.ArrayType.Bound;
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
 	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
@@ -9906,7 +9998,8 @@ export function buildFormalParameter<
 >(
 	config: RefusingConfig<
 		T.FormalParameter.Config,
-		{ modifiers: ModifiersSlot; type: TypeSlot; name: NameSlot; dimensions: DimensionsSlot }
+		{ modifiers: ModifiersSlot; type: TypeSlot; name: NameSlot; dimensions: DimensionsSlot },
+		T.FormalParameter
 	>
 ): T.FormalParameter.Bound;
 export function buildFormalParameter(config: T.FormalParameter.Config): T.FormalParameter.Bound {
@@ -10013,7 +10106,8 @@ export function buildReceiverParameter<
 >(
 	config: RefusingConfig<
 		T.ReceiverParameter.Config,
-		{ annotations: AnnotationsSlot; unannotatedType: UnannotatedTypeSlot; identifiers: IdentifiersSlot }
+		{ annotations: AnnotationsSlot; unannotatedType: UnannotatedTypeSlot; identifiers: IdentifiersSlot },
+		T.ReceiverParameter
 	>
 ): T.ReceiverParameter.Bound;
 export function buildReceiverParameter(config: T.ReceiverParameter.Config): T.ReceiverParameter.Bound {
@@ -10117,7 +10211,8 @@ export function buildSpreadParameter<
 			unannotatedType: UnannotatedTypeSlot;
 			annotations: AnnotationsSlot;
 			variableDeclarator: VariableDeclaratorSlot;
-		}
+		},
+		T.SpreadParameter
 	>
 ): T.SpreadParameter.Bound;
 export function buildSpreadParameter(config: T.SpreadParameter.Config): T.SpreadParameter.Bound {
@@ -10218,7 +10313,7 @@ export function objectSpreadParameter$with$variableDeclarator(this: WithMembers,
 }
 
 export function buildThrows<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.Throws, 'types'>>
 ): T.Throws.Bound;
 export function buildThrows(...children: NonEmptyArray<Admit<T.Type>>): T.Throws.Bound {
 	currentHandle()?.admit?.(TSKindId.Throws, children);
@@ -10271,7 +10366,8 @@ export function buildLocalVariableDeclaration<
 >(
 	config: RefusingConfig<
 		T.LocalVariableDeclaration.Config,
-		{ modifiers: ModifiersSlot; type: TypeSlot; declarators: DeclaratorsSlot }
+		{ modifiers: ModifiersSlot; type: TypeSlot; declarators: DeclaratorsSlot },
+		T.LocalVariableDeclaration
 	>
 ): T.LocalVariableDeclaration.Bound;
 export function buildLocalVariableDeclaration(
@@ -10383,7 +10479,8 @@ export function buildMethodDeclaration<
 			dimensions: DimensionsSlot;
 			throws: ThrowsSlot;
 			body: BodySlot;
-		}
+		},
+		T.MethodDeclaration
 	>
 ): T.MethodDeclaration.Bound;
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
@@ -10619,7 +10716,8 @@ export function buildCompactConstructorDeclaration<
 >(
 	config: RefusingConfig<
 		T.CompactConstructorDeclaration.Config,
-		{ modifiers: ModifiersSlot; name: NameSlot; body: BodySlot }
+		{ modifiers: ModifiersSlot; name: NameSlot; body: BodySlot },
+		T.CompactConstructorDeclaration
 	>
 ): T.CompactConstructorDeclaration.Bound;
 export function buildCompactConstructorDeclaration(
@@ -10738,14 +10836,15 @@ export const buildSuper: TSKindId.Super = TSKindId.Super;
 
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
-): LeafLiteral<T.Identifier.Bound['$type']> {
+): LeafLiteral<T.Identifier.Bound['$type'], W> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
 	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
-		T.Identifier.Bound['$type']
+		T.Identifier.Bound['$type'],
+		W
 	>;
 }
 
@@ -12182,12 +12281,14 @@ export function objectResources$with$delimiter(this: WithMembers, ...args: unkno
 
 export function buildElementValues<
 	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildElementValues>;
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
+): ReturnType<typeof _buildElementValues>;
 export function buildElementValues<
 	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
 ): ReturnType<typeof _buildElementValues>;
 export function buildElementValues(
 	...args: (
@@ -12550,7 +12651,8 @@ export function buildExplicitConstructorInvocationArm2<
 >(
 	config: RefusingConfig<
 		T.ExplicitConstructorInvocationArm2.Config,
-		{ object: ObjectSlot; typeArguments: TypeArgumentsSlot }
+		{ object: ObjectSlot; typeArguments: TypeArgumentsSlot },
+		T.ExplicitConstructorInvocationArm2
 	>
 ): T.ExplicitConstructorInvocationArm2.Bound;
 export function buildExplicitConstructorInvocationArm2(
@@ -12627,11 +12729,11 @@ export function objectExplicitConstructorInvocationArm2$with$typeArguments(
 }
 
 export function buildVariableInitializers<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildVariableInitializers>;
 export function buildVariableInitializers<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildVariableInitializers>;
 export function buildVariableInitializers(
 	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Expression | T.ArrayInitializer>)[]
@@ -12749,7 +12851,9 @@ export function objectVariableInitializers$with$delimiter(this: WithMembers, ...
 export function buildCastExpressionArm<
 	TypeSlot extends T.CastExpressionArm.Config['type'],
 	ValueSlot extends T.CastExpressionArm.Config['value']
->(config: RefusingConfig<T.CastExpressionArm.Config, { type: TypeSlot; value: ValueSlot }>): T.CastExpressionArm.Bound;
+>(
+	config: RefusingConfig<T.CastExpressionArm.Config, { type: TypeSlot; value: ValueSlot }, T.CastExpressionArm>
+): T.CastExpressionArm.Bound;
 export function buildCastExpressionArm(config: T.CastExpressionArm.Config): T.CastExpressionArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CastExpressionArm, [config]);
 	const _type = kindIdStorage<NonNullable<T.CastExpressionArm['_type']>>(config.type);
@@ -12826,7 +12930,8 @@ export function buildObjectCreationExpressionArm<
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
-		}
+		},
+		T.ObjectCreationExpressionArm
 	>
 ): T.ObjectCreationExpressionArm.Bound;
 export function buildObjectCreationExpressionArm(
@@ -13010,7 +13115,8 @@ export function buildMethodInvocationArm<
 >(
 	config: RefusingConfig<
 		T.MethodInvocationArm.Config,
-		{ object: ObjectSlot; typeArguments: TypeArgumentsSlot; property: PropertySlot }
+		{ object: ObjectSlot; typeArguments: TypeArgumentsSlot; property: PropertySlot },
+		T.MethodInvocationArm
 	>
 ): T.MethodInvocationArm.Bound;
 export function buildMethodInvocationArm(config: T.MethodInvocationArm.Config): T.MethodInvocationArm.Bound {
@@ -13096,7 +13202,7 @@ export function objectMethodInvocationArm$with$property(this: WithMembers, ...ar
 }
 
 export function buildWildcardBoundsArm<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WildcardBoundsArm, 'type'>>
 ): T.WildcardBoundsArm.Bound;
 export function buildWildcardBoundsArm(value: Admit<T.Type>): T.WildcardBoundsArm.Bound {
 	const _type = kindIdStorage<NonNullable<T.WildcardBoundsArm['_type']>>(value);
@@ -13145,7 +13251,7 @@ export function buildSwitchLabelArm<
 	ContentsSlot extends T.SwitchLabelArm.Config['contents'],
 	GuardSlot extends T.SwitchLabelArm.Config['guard']
 >(
-	config: RefusingConfig<T.SwitchLabelArm.Config, { contents: ContentsSlot; guard: GuardSlot }>
+	config: RefusingConfig<T.SwitchLabelArm.Config, { contents: ContentsSlot; guard: GuardSlot }, T.SwitchLabelArm>
 ): T.SwitchLabelArm.Bound;
 export function buildSwitchLabelArm(config: T.SwitchLabelArm.Config): T.SwitchLabelArm.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchLabelArm, [config]);
@@ -13238,7 +13344,8 @@ export function buildRecordPatternComponentArm<
 >(
 	config: RefusingConfig<
 		T.RecordPatternComponentArm.Config,
-		{ unannotatedType: UnannotatedTypeSlot; identifier: IdentifierSlot }
+		{ unannotatedType: UnannotatedTypeSlot; identifier: IdentifierSlot },
+		T.RecordPatternComponentArm
 	>
 ): T.RecordPatternComponentArm.Bound;
 export function buildRecordPatternComponentArm(
@@ -13318,7 +13425,11 @@ export function buildAssertStatementArm<
 	ConditionSlot extends T.AssertStatementArm.Config['condition'],
 	MessageSlot extends T.AssertStatementArm.Config['message']
 >(
-	config: RefusingConfig<T.AssertStatementArm.Config, { condition: ConditionSlot; message: MessageSlot }>
+	config: RefusingConfig<
+		T.AssertStatementArm.Config,
+		{ condition: ConditionSlot; message: MessageSlot },
+		T.AssertStatementArm
+	>
 ): T.AssertStatementArm.Bound;
 export function buildAssertStatementArm(config: T.AssertStatementArm.Config): T.AssertStatementArm.Bound {
 	currentHandle()?.admit?.(TSKindId.AssertStatementArm, [config]);
@@ -13392,7 +13503,8 @@ export function buildResourceArm<
 >(
 	config: RefusingConfig<
 		T.ResourceArm.Config,
-		{ modifiers: ModifiersSlot; type: TypeSlot; name: NameSlot; dimensions: DimensionsSlot; value: ValueSlot }
+		{ modifiers: ModifiersSlot; type: TypeSlot; name: NameSlot; dimensions: DimensionsSlot; value: ValueSlot },
+		T.ResourceArm
 	>
 ): T.ResourceArm.Bound;
 export function buildResourceArm(config: T.ResourceArm.Config): T.ResourceArm.Bound {
@@ -13508,7 +13620,7 @@ export function objectResourceArm$with$value(this: WithMembers, ...args: unknown
 }
 
 export function buildForStatementArm<A extends Admit<T.Expression[]>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ForStatementArm, 'inits'>>
 ): T.ForStatementArm.Bound;
 export function buildForStatementArm(...children: Admit<T.Expression[]>): T.ForStatementArm.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatementArm, children);
@@ -13555,7 +13667,7 @@ export function objectForStatementArm$with$inits(this: WithMembers, ...args: unk
 }
 
 export function buildQualifiedSuper<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.QualifiedSuper, 'object'>>
 ): T.QualifiedSuper.Bound;
 export function buildQualifiedSuper(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedSuper.Bound {
 	const _object = value;
@@ -13601,7 +13713,7 @@ export function objectQualifiedSuper$with$object(this: WithMembers, ...args: unk
 }
 
 export function buildQualifiedThis<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.QualifiedThis, 'object'>>
 ): T.QualifiedThis.Bound;
 export function buildQualifiedThis(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedThis.Bound {
 	const _object = value;
@@ -13691,7 +13803,8 @@ export function buildFormalParametersReceiver<
 >(
 	config: RefusingConfig<
 		T.ReceiverParameter.Config,
-		{ annotations: AnnotationsSlot; unannotatedType: UnannotatedTypeSlot; identifiers: IdentifiersSlot }
+		{ annotations: AnnotationsSlot; unannotatedType: UnannotatedTypeSlot; identifiers: IdentifiersSlot },
+		T.ReceiverParameter
 	>
 ): ReturnType<typeof _buildFormalParametersReceiver>;
 export function buildFormalParametersReceiver(...args: unknown[]) {
@@ -14233,7 +14346,7 @@ export function objectTryStatementFinally$with$finallyClause(this: WithMembers, 
 }
 
 export function buildUpdateExpressionPostfix<ExpressionSlot extends T.UpdateExpressionPostfix.Config['expression']>(
-	config: RefusingConfig<T.UpdateExpressionPostfix.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.UpdateExpressionPostfix.Config, { expression: ExpressionSlot }, T.UpdateExpressionPostfix>
 ): T.UpdateExpressionPostfix.Bound;
 export function buildUpdateExpressionPostfix(
 	config: T.UpdateExpressionPostfix.Config
@@ -14302,7 +14415,7 @@ export function objectUpdateExpressionPostfix$with$operator(this: WithMembers, .
 }
 
 export function buildUpdateExpressionPrefix<ExpressionSlot extends T.UpdateExpressionPrefix.Config['expression']>(
-	config: RefusingConfig<T.UpdateExpressionPrefix.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.UpdateExpressionPrefix.Config, { expression: ExpressionSlot }, T.UpdateExpressionPrefix>
 ): T.UpdateExpressionPrefix.Bound;
 export function buildUpdateExpressionPrefix(config: T.UpdateExpressionPrefix.Config): T.UpdateExpressionPrefix.Bound {
 	currentHandle()?.admit?.(TSKindId.UpdateExpressionPrefix, [config]);

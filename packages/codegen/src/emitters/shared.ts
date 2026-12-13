@@ -887,10 +887,10 @@ export function refusingTypeParam(rest: boolean): string {
 export function refusingParam(
 	label: string,
 	type: string,
-	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string } = {}
+	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string; readonly declared?: string } = {}
 ): RefusingParams {
 	const typeParam = refusingTypeParam(shape.rest === true);
-	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? undefined : type, shape.loose);
+	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? shape.declared : type, shape.loose);
 	const generic: SeatGeneric = shape.rest ? 'Seat' : shape.optional ? 'OptionalConfigSeat' : 'ConfigSeat';
 	return {
 		typeParams: `<${shape.loose === undefined ? '' : 'const '}${typeParam} extends ${type}>`,

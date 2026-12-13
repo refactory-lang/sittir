@@ -6884,7 +6884,7 @@ The two modules `emitTypesModules` produces: `types`, the public type surface th
 
 ### `packages/codegen/src/emitters/types.ts::emitTypesModules`
 
-Emits the types module and its internal sibling in one pass. A declared supertype's union alias and namespace go to `types`; an undeclared one goes to `internal`, and `types` imports it back for the interfaces and hints that name it (a type-only import cycle). Which module a supertype lands in is `isDeclaredSupertype`, with no second predicate. `types` declares an empty `PortableReads`, which a bound grammar's portable module fills by declaration merging (`emitPortableSurface`), so the types emitter needs no fact about bindings.
+Emits the types module and its internal sibling in one pass. A declared supertype's union alias and namespace go to `types`; an undeclared one goes to `internal`, and `types` imports it back for the interfaces and hints that name it (a type-only import cycle). Which module a supertype lands in is `isDeclaredSupertype`, with no second predicate. `types` declares an empty `PortableReads`, which a bound grammar's portable module fills by declaration merging (`emitPortableSurface`), so the types emitter needs no fact about bindings. It interns each distinct union of refused words once, as `_W<n>` declared after the interfaces, and each interface's words table names those.
 
 Given `entryRows`, the internal module also declares `SubBuilderRowKind`: each `ir` sub-builder path with the kind whose `LooseArgs` row declares that entry. It is not public; the per-grammar type test reads it to compare every sub-builder with its row.
 
@@ -12513,7 +12513,7 @@ A refusing overload's type parameter list and parameter list: the two parts of a
 
 ### `packages/codegen/src/emitters/shared.ts::refusingParam`
 
-The refusing form of one parameter, generic over its value. A required value is `label: V & RefuseUndeclared<V>`, a rest `...label: A & RefuseUndeclared<A>`, and an optional value the rest tuple `...label: [label?: V] & RefuseUndeclared<V>`. The optional form is a tuple for two reasons: `label?: V & RefuseUndeclared<V>` reads as a union with `undefined`, against which TypeScript infers a union value one member at a time (`RefusingConfig`), and the tuple reads back through `ArgsOf` as the same optional parameter the kind's row declares. A loose parameter is `const`, as the loose input's other refusals need, and passes its declared input to `RefuseUndeclared`.
+The refusing form of one parameter, generic over its value. A required value is `label: V & RefuseUndeclared<V>`, a rest `...label: A & RefuseUndeclared<A>`, and an optional value the rest tuple `...label: [label?: V] & RefuseUndeclared<V>`. The optional form is a tuple for two reasons: `label?: V & RefuseUndeclared<V>` reads as a union with `undefined`, against which TypeScript infers a union value one member at a time (`RefusingConfig`), and the tuple reads back through `ArgsOf` as the same optional parameter the kind's row declares. A loose parameter is `const`, as the loose input's other refusals need, and passes its declared input to `RefuseUndeclared`. A strict parameter passes `declared` when the caller gives one: the slot's words (`refusedWordsAt`), never the slot's type.
 
 ### `packages/codegen/src/emitters/shared.ts::OPTIONAL_REFUSING`
 
@@ -12721,11 +12721,11 @@ The lines every builder opens its node with: the engine handle in scope (`curren
 
 ### `packages/codegen/src/emitters/factories.ts::refusingWhole`
 
-A positional value's or a rest's refusing form (`refusingParam`), over the parameter's own strict type.
+A positional value's or a rest's refusing form (`refusingParam`), over the parameter's own strict type, with the slot's words, when it refuses some, as its declared input (`refusedWordsAt`).
 
 ### `packages/codegen/src/emitters/factories.ts::refusingSlots`
 
-A config's refusing form: one type parameter per node-valued config slot (`storesNodes`), constrained by the config's own field type and mapped through `RefusingConfig`. Each is named `<ConfigKey>Slot`, so it cannot shadow a name the signature itself uses (`ReturnType`, `T`). A config with numeric text slots keeps its literal check's parameter first, generic over the whole config, so TypeScript's excess-property check no longer reaches the config; it refuses an undeclared key through `RefuseUndeclared` with the strict config as its declared input. `undefined` when the config has neither.
+A config's refusing form: one type parameter per node-valued config slot (`storesNodes`), constrained by the config's own field type and mapped through `RefusingConfig`, which also takes the node type (`nodeType`), whose words its refusal reads per key, when one of the slots refuses words (`wordSiteOf`). Each is named `<ConfigKey>Slot`, so it cannot shadow a name the signature itself uses (`ReturnType`, `T`). A config with numeric text slots keeps its literal check's parameter first, generic over the whole config, so TypeScript's excess-property check no longer reaches the config; it refuses an undeclared key through `RefuseUndeclared` with the strict config as its declared input. `undefined` when the config has neither.
 
 ### `packages/codegen/src/emitters/factories.ts::publicParams`
 
@@ -13212,6 +13212,16 @@ The type text of one kind under a fold at a position that holds it narrowed, wri
 ### `packages/codegen/src/emitters/types.ts::narrowingTypeText`
 
 The type of a fold member's narrowing: the fold's kind discriminant as `$type`, and each narrowed accessor returning its read type. `emitFoldNarrowings` writes it as a `merge` member's internal alias; `foldMemberTypeText` writes it inline for a folded copy. `Resolve` maps it to the fold's surface with those accessors replaced.
+
+### `packages/codegen/src/emitters/types.ts::emitFieldInputHints`
+
+Writes an interface's input-hint members, each present only when some slot has one:
+- `__inputHints__`: the strict config input, keyed by raw field name.
+- `__wrapperHints__`: the wrapper a hoisted slot also admits.
+- `__looseHints__`: the loose widening.
+- `__refusedWords__`: the node's words table, each word slot's key mapped to the interned union of the words it refuses.
+
+The words table comes from `wordSiteOf`, the same site map the run-time check reads. Unlike the other three it is keyed by the slot's key (`propertyName`), the name every surface looks it up by: config key, setter name and loose key alike.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
@@ -14225,7 +14235,7 @@ A kind's `arms` structure entry: each arm `exclusiveArmsOf` reads from the kind'
 
 ### `packages/codegen/src/emitters/factories.ts::leafLiteralTypeOf`
 
-The type a text leaf's builder returns: `LeafLiteral` of the kind's id, read from its bound type, so the builder's result names the kind and holds no read members.
+The type a text leaf's builder returns: `LeafLiteral` of the kind's id, read from its bound type, so the builder's result names the kind and holds no read members. Given a word kind's text type parameter, it is `LeafLiteral<Kind, W>`, carrying the literal text.
 
 ### `packages/codegen/src/emitters/factories.ts::objectMembersOf`
 
@@ -14309,7 +14319,15 @@ Whether the grammar's word builder carries the reserved-word guard: its stamped 
 
 ### `packages/codegen/src/emitters/factories.ts::textFactoryFunction`
 
-The lines of one text-leaf builder: its signature under the given name, the guard statement, and the return of the kind's leaf literal with its view maker, in the objects module's form or the records module's (`leafLiteralLines`). `emitTextFactory` writes it with the kind's view; a guarded word kind's unguarded builder is the same function under `unguardedFactoryName` with the shape guards only.
+The lines of one text-leaf builder: its signature under the given name, the guard statement, and the return of the kind's leaf literal with its view maker, in the objects module's form or the records module's (`leafLiteralLines`). `emitTextFactory` writes it with the kind's view; a guarded word kind's unguarded builder is the same function under `unguardedFactoryName` with the shape guards only. A word kind's builders take `WORD_TEXT_PARAMS`, so they return the literal text in their type.
+
+### `packages/codegen/src/emitters/factories.ts::refusedWordsAt`
+
+The declared type a positional or list builder's refusal walks for a slot that refuses words (`wordSiteOf`): `RefusedWordsAt<T.<Kind>, '<key>'>`, the node's words at the slot's key. A slot that refuses none gives nothing, and its builder's refusal keeps no declared input. It names nothing of the slot's `Config`, which a builder signature must not instantiate (see the types glossary's `RefusedWordsAt`). `refusingParam` passes it to `refuseUndeclared` only for a strict parameter; a loose parameter walks its own loose type, whose values carry the words.
+
+### `packages/codegen/src/emitters/factories.ts::WORD_TEXT_PARAMS`
+
+The type parameters of a word kind's leaf builders: `<const W extends string>`, so the text a caller passes is inferred as its literal and the builder returns `LeafLiteral<Kind, W>`. A word placed in a slot is then checked against the words the slot refuses at compile time. Text known only as `string` stays `string` and is checked at run time where the word is made. The guarded builder narrows its own parameter to `W extends <reserved words> ? never : W`.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

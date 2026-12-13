@@ -463,22 +463,23 @@ export namespace factory {
 			if (shape !== undefined) guards.unshift(`text = numberText(${numberTextArgs(shape)}, text);`);
 			const reservedType = leafReConsts.get(reservedTypeKey(leaf.kind));
 			const reservedGuard = leafReConsts.get(reservedGuardKey(leaf.kind));
+			const word = wordLeafKinds(nodeMap).includes(leaf.kind);
 			if (reservedType === undefined || reservedGuard === undefined)
 				return emitTextFactory(
 					backend,
 					leaf,
-					leafTextParams(leaf),
+					word ? 'text: W' : leafTextParams(leaf),
 					'text',
 					guards.join(' '),
 					kindEntries,
 					ctx,
-					'',
+					word ? WORD_TEXT_PARAMS : '',
 					shape === undefined ? undefined : numericLiteralSignature(leaf.rawFactoryName!, shape, 'text', leafLiteralTypeOf(leaf.typeName)),
 					views
 				);
 			const guarded = [...guards, `if (${reservedGuard}.has(text)) throw new Error(\`${leaf.kind}: '\${text}' is a reserved word\`);`].join(' ');
 			return [
-				emitTextFactory(backend, leaf, `text: W extends ${reservedType} ? never : W`, 'text', guarded, kindEntries, ctx, '<const W extends string>', undefined, views),
+				emitTextFactory(backend, leaf, `text: W extends ${reservedType} ? never : W`, 'text', guarded, kindEntries, ctx, WORD_TEXT_PARAMS, undefined, views),
 				'',
 				...textFactoryFunction(backend, leaf, unguardedFactoryName(leaf.rawFactoryName!), '', 'text: string', 'text', guards.join(' '), kindEntries, ctx)
 			].join('\n');
@@ -1351,8 +1352,12 @@ function strictParamType(param: FactoryParam): string {
 	return param.admitsNodes ? admitNodes(param.strictType) : param.strictType;
 }
 
-function refusingWhole(param: FactoryParam): FactoryParam {
-	return { ...param, generic: refusingParam(param.label, strictParamType(param), { optional: param.optional, rest: param.rest }) };
+function refusingWhole(param: FactoryParam, node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): FactoryParam {
+	return { ...param, generic: refusingParam(param.label, strictParamType(param), { optional: param.optional, rest: param.rest, ...refusedWordsAt(node, slot, nodeMap, kindEntries) }) };
+}
+
+function refusedWordsAt(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): { readonly declared?: string } {
+	return wordSiteOf(slot, nodeMap, kindEntries) === undefined ? {} : { declared: `RefusedWordsAt<T.${node.typeName}, ${asciiJson(slot.propertyName)}>` };
 }
 
 function slotTypeParam(slot: AssembledNonterminal): string {
@@ -1365,14 +1370,18 @@ function refusedConfigSlots(node: FieldCarryingNode, nodeMap: NodeMap): readonly
 
 function refusingSlots(
 	param: FactoryParam,
+	nodeType: string,
 	configType: string,
 	numeric: { readonly typeParam: string; readonly type: string } | undefined,
 	slots: readonly AssembledNonterminal[],
-	defaulted: boolean
+	defaulted: boolean,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[]
 ): RefusingParams | undefined {
 	if (slots.length === 0 && numeric === undefined) return undefined;
 	const slotParams = slots.map((slot) => ({ key: slot.propertyName, name: slotTypeParam(slot), constraint: `${configType}[${asciiJson(slot.propertyName)}]`, required: isRequired(slot) }));
-	const refusing = `RefusingConfig<${param.strictType}, { ${slotParams.map(({ key, name }) => `${quoteKey(key)}: ${name}`).join('; ')} }>`;
+	const words = slots.some((slot) => wordSiteOf(slot, nodeMap, kindEntries) !== undefined) ? `, ${nodeType}` : '';
+	const refusing = `RefusingConfig<${param.strictType}, { ${slotParams.map(({ key, name }) => `${quoteKey(key)}: ${name}`).join('; ')} }${words}>`;
 	const defaultOf = (required: boolean, constraint: string): string => (!defaulted ? '' : ` = ${required ? constraint : 'undefined'}`);
 	return {
 		typeParams: `<${[...(numeric === undefined ? [] : [numeric.typeParam]), ...slotParams.map(({ name, constraint, required }) => `${name} extends ${constraint}${defaultOf(required, constraint)}`)].join(', ')}>`,
@@ -1585,7 +1594,11 @@ function resolveConfigFactorySurface(
 					looseType: slotListTypeOf(spreadFacts.slot, looseElementOf, 'mutable'),
 					rowLooseType: slotListTypeOf(spreadFacts.slot, (s) => `T.${node.typeName}.Loose | ${looseElementOf(s)}`, 'mutable'),
 					...(nonEmpty ? {} : { admitsNodes: true as const })
-				}
+				},
+				node,
+				spreadFacts.slot,
+				nodeMap,
+				kindEntries
 			);
 			return {
 				spreadFacts,
@@ -1608,7 +1621,11 @@ function resolveConfigFactorySurface(
 				rowLooseType: `T.${node.typeName}.Loose`,
 				rowLooseOptional: !spreadFacts.required || nodeStorage.argumentOptional(nodeMap),
 				admitsNodes: true
-			}
+			},
+			node,
+			spreadFacts.slot,
+			nodeMap,
+			kindEntries
 		);
 		return {
 			spreadFacts,
@@ -1641,7 +1658,7 @@ function resolveConfigFactorySurface(
 		};
 		const param: FactoryParam =
 			singleShape === undefined
-				? refusingWhole(valueParam)
+				? refusingWhole(valueParam, node, singleField, nodeMap, kindEntries)
 				: {
 						...valueParam,
 						generic: {
@@ -1689,10 +1706,13 @@ function resolveConfigFactorySurface(
 	};
 	const generic = refusingSlots(
 		configParam,
+		`T.${node.typeName}`,
 		configType,
 		numericSlots === undefined ? undefined : { typeParam: `const C extends ${strictType}`, type: `C & NumericConfig<C, ${numericSlots}> & ${refuseUndeclared('C', strictType)}` },
 		refusedConfigSlots(nodeStorage, nodeMap),
-		nodeStorage.foldedKinds !== undefined
+		nodeStorage.foldedKinds !== undefined,
+		nodeMap,
+		kindEntries
 	);
 	const param: FactoryParam = generic === undefined ? configParam : { ...configParam, generic };
 	return {
@@ -1890,7 +1910,7 @@ function constructorFamilySurface(
 	switch (family) {
 		case 'list': {
 			const list = separatedListSurface(target as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries);
-			const elements = refusingParam('elements', list.elementsType, { rest: true });
+			const elements = refusingParam('elements', list.elementsType, { rest: true, ...refusedWordsAt(target, canonicalSeparatedListField(storageNodeOf(target) as AssembledList), nodeMap, kindEntries) });
 			return list.optionsType === undefined
 				? { params: `...elements: ${list.elementsType}`, declarations: [elements], args: '...elements' }
 				: {
@@ -2731,10 +2751,13 @@ function emitRefineFormFactory(
 	const optionsArg = registered.length === 0 ? '' : ', options';
 	const formGeneric = refusingSlots(
 		{ label: 'config', optional: opt === '?', rest: false, strictType: formConfigType, looseType: formConfigType },
+		`T.${info.typeName}`,
 		formConfigType,
 		undefined,
 		slots.filter((slot) => !narrowed.has(slot.name) && storesNodes(resolveFieldStorageInfo(slot, nodeMap))),
-		false
+		false,
+		nodeMap,
+		kindEntries
 	);
 	if (formGeneric !== undefined) lines.push(`export function ${formFn}${formGeneric.typeParams}(${formGeneric.params}${optionsParam}): ${formBuiltName};`);
 	lines.push(`export function ${formFn}(config${opt}: ${formConfigType}${optionsParam}): ${formBuiltName} {`);
@@ -3534,7 +3557,7 @@ function emitSeparatedListFactory(
 
 	const lines: string[] = [];
 	const listBuiltName = `T.${node.typeName}.Bound`;
-	const elements = refusingParam('elements', elementsType, { rest: true });
+	const elements = refusingParam('elements', elementsType, { rest: true, ...(canonical === undefined ? {} : refusedWordsAt(node, canonical, nodeMap, kindEntries)) });
 	const elementsNarrowed = canonical === undefined ? undefined : foldBuiltType(node, [{ slot: canonical, param: refusingTypeParam(true) }], nodeMap, kindEntries);
 	const elementsBuilt = elementsNarrowed ?? `ReturnType<typeof _${fn}>`;
 	if (hasOptions) {
@@ -3756,7 +3779,7 @@ function textFactoryFunction(
 	ctx: InnerSideCtx
 ): string[] {
 	const typeExpr = factoryTypeDiscriminant(node.kind, ctx.nodeMap, kindEntries);
-	const literal = leafLiteralTypeOf(node.typeName);
+	const literal = leafLiteralTypeOf(node.typeName, typeParams === WORD_TEXT_PARAMS ? 'W' : undefined);
 	const body = [`export function ${fn}${typeParams}(${params}): ${literal} {`];
 	if (guard) body.push(`  ${guard}`);
 	if (backend === 'objects') body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${objectLeafViewOf(node.typeName)}) as unknown as ${literal};`, '}');
@@ -3764,8 +3787,10 @@ function textFactoryFunction(
 	return body;
 }
 
-function leafLiteralTypeOf(typeName: string): string {
-	return `LeafLiteral<T.${typeName}.Bound['$type']>`;
+const WORD_TEXT_PARAMS = '<const W extends string>';
+
+function leafLiteralTypeOf(typeName: string, text?: string): string {
+	return `LeafLiteral<T.${typeName}.Bound['$type']${text === undefined ? '' : `, ${text}`}>`;
 }
 
 function viewTable(views: BuiltViewTable | undefined): BuiltViewTable {
@@ -4010,4 +4035,4 @@ function objectLeafViewOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'WidenSlots'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'WidenSlots', 'RefusedWordsAt'];

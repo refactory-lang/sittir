@@ -300,11 +300,11 @@ What an input admits where it names a node: each member with a numeric `$type` b
 
 ### `packages/types/src/node-surface.ts::ValueSetter`
 
-A slot setter: one value admitted through `Admit` (rest arguments for a repeated slot, each admitted the same way), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node (`RefuseUndeclared`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
+A slot setter: one value admitted through `Admit` (rest arguments for a repeated slot, each admitted the same way), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
 
 ### `packages/types/src/node-surface.ts::ListItems`
 
-A list slot's items form, with and without its options, each item admitted through `Admit`; the options come first as `ListOptions`. Both are generic over the items, and refuse the call when any item is untyped (`RefuseUndeclared`).
+A list slot's items form, with and without its options, each item admitted through `Admit`; the options come first as `ListOptions`. Both are generic over the items, and refuse the call when any item is untyped or is a word the slot refuses (`RefuseUndeclared` against `RefusedWordsAt`).
 
 ### `packages/types/src/node-surface.ts::ListOptions`
 
@@ -385,15 +385,15 @@ From type-fest, the walk takes `KeysOfUnion` for a union's keys (`KeyRefusals`).
 
 ### `packages/types/src/node-surface.ts::AdmitsOne`
 
-A function that admits one value: generic over it, so `RefuseUndeclared` can read what the caller passed. Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
+A function that admits one value: generic over it, so `RefuseUndeclared` can read what the caller passed and check it against `Declared`, the slot's words (`RefusedWordsAt`). Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
 
 ### `packages/types/src/node-surface.ts::AdmitsEach`
 
-The rest form of `AdmitsOne`: generic over the argument tuple, checked over the union of its items, so a repeated slot or a flat key's rest refuses the call when any item is untyped.
+The rest form of `AdmitsOne`: generic over the argument tuple, checked item by item against the slot's words (`ItemOf` hands each item the words), so a repeated slot or a flat key's rest refuses the call when any item is untyped or is a word the slot refuses, naming the item's index.
 
 ### `packages/types/src/node-surface.ts::RefusingConfig`
 
-The refusal sits on the config rather than on each field because of how TypeScript infers a field's parameter. An optional field typed `S & RefuseUndeclared<S>` reads as the union `(S & RefuseUndeclared<S>) | undefined`, and against a union target TypeScript infers `S` from each member of a union value separately and keeps the first. A value that may be a built or a parsed node, `{ $type } & (HoldsTree | { $render })`, then infers as its held-tree member alone and fails. A field typed by the bare parameter infers whole. The mapped config also keeps TypeScript's excess-property check, which an intersection with the config, or one parameter over the whole config, loses.
+The refusal sits on the config rather than on each field because of how TypeScript infers a field's parameter. An optional field typed `S & RefuseUndeclared<S>` reads as the union `(S & RefuseUndeclared<S>) | undefined`, and against a union target TypeScript infers `S` from each member of a union value separately and keeps the first. A value that may be a built or a parsed node, `{ $type } & (HoldsTree | { $render })`, then infers as its held-tree member alone and fails. A field typed by the bare parameter infers whole. The mapped config also keeps TypeScript's excess-property check, which an intersection with the config, or one parameter over the whole config, loses. The refusal walks the inferred slots key by key against node `N`'s words (`RefusedWordsAt<N, K>`), not against `Config`, so a refused word names its key and the signature instantiates nothing of the config.
 
 ### `packages/types/src/node-surface.ts::Refusals`
 
@@ -403,7 +403,7 @@ The walk has one termination rule: it opens at most `WalkDepth` lists and config
 
 ### `packages/types/src/node-surface.ts::MemberRefusals`
 
-One member of a union value. A `$type` that is a plain `number` is an untyped node: `` `${number}` `` is assignable to the template of `$type` only when `$type` is `number` itself, the template of an enum member or a numeric literal being one numeral, while a conditional on `number extends Id` cannot tell them apart, since `number` is assignable to any numeric enum member. A node (`NodeMarker`: a source stamp, or a held tree) ends the walk, since its fields are typed storage; a config that names `$render` or `$source` is no node, and is opened. Any other object with a key is opened (`OpenedRefusals`): a list, a config, a config tagged with a kind, and a function carrying config fields, which the coercer reads as a config. An object with no key, a bare function included, and anything that is no object (leaf text, a kind id, `undefined`) holds nothing.
+One member of a union value. A `$type` that is a plain `number` is an untyped node: `` `${number}` `` is assignable to the template of `$type` only when `$type` is `number` itself, the template of an enum member or a numeric literal being one numeral, while a conditional on `number extends Id` cannot tell them apart, since `number` is assignable to any numeric enum member. A node (`NodeMarker`: a source stamp, or a held tree) ends the walk, since its fields are typed storage, once its words are checked (`WordRefusals`); a config that names `$render` or `$source` is no node, and is opened. Any other object with a key is opened (`OpenedRefusals`): a list, a config, a config tagged with a kind, and a function carrying config fields, which the coercer reads as a config. An object with no key, a bare function included, and anything that is no object (leaf text, a kind id, `undefined`) holds nothing.
 
 ### `packages/types/src/node-surface.ts::OpenedRefusals`
 
@@ -415,7 +415,7 @@ The declared configs a config can be: the config members of its declared shape (
 
 ### `packages/types/src/node-surface.ts::Configs`
 
-The members of a declared shape that a config is checked against: its objects that are neither a list, a function nor a node (`NodeMarker`).
+The members of a declared shape that a config is checked against: its objects that are neither a list, a function nor a node (`NodeMarker`), nor hold only a slot's words (`Shaped`).
 
 ### `packages/types/src/node-surface.ts::Tagged`
 
@@ -439,7 +439,7 @@ A list's items walked beside its declared list's items (`ItemOf`). A tuple, whic
 
 ### `packages/types/src/node-surface.ts::ItemOf`
 
-The declared item at an index: a declared tuple's element there, or a declared list's item type.
+The declared item at an index: a declared tuple's element there, or a declared list's item type. A declared type that is not a list hands each item only the words it carries (`WordsOnly`).
 
 ### `packages/types/src/node-surface.ts::IsOneOf`
 
@@ -1012,7 +1012,7 @@ The refusals a row adds to `RefusingInput`: `RefuseLoneEmptyList` and `RefuseNum
 
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 
-The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and nothing a placed node has: no `$trivia`, `$equals`, `$with` or `toString`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written.
+The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and nothing a placed node has: no `$trivia`, `$equals`, `$with` or `toString`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
 
 ### `packages/types/src/node-surface.ts::FoldRead`
 
@@ -1049,6 +1049,48 @@ The return of a fold's loose builder for input `I`. The builder hands back a nod
 ### `packages/types/src/node-surface.ts::FoldGiven`
 
 What a fold's loose list builder was given, as `FoldBuilt` reads it: the one argument past a leading options object (`AfterOptions`) when `Options`, else the arguments as given. Given a node of its own kind, alone or after an options object, the builder hands it back unchanged (python's `bareTuplePattern({ delimiter: undefined }, tuple)` returns `tuple`), so its return is that node's type, not a new list holding it.
+
+### `packages/types/src/node-surface.ts::RefusesWords`
+
+Its key, `refusedWords`, is a unique symbol that is declared and never defined, so no object literal can name it. Because the property is optional, every value assigns to a type carrying it and that type assigns back: a read node (whose text is `string`), a built node and run-time text all pass. Only a leaf whose literal text is one of the words is refused, by `WordRefusals`. `Admit`'s `NarrowedKeys` skips the key. Counted as a key, it would make a value read as a full node and lose its narrowed accessors.
+
+The words come from one source, the node's words table (`__refusedWords__`), which the codegen writes from the run-time check's site map. Every surface reads them by slot key: `RefusedWordsAt` where only the words are needed, `WithRefusedWords` on the loose bag's values.
+
+### `packages/types/src/node-surface.ts::WordsAt`
+
+The words a declared type carries under `RefusesWords`' key, as a union of their texts; `never` when it carries none. It distributes over a declared union, so the words of every member that carries some count.
+
+### `packages/types/src/node-surface.ts::WordRefusals`
+
+The refusal of a node value placed where its declared type carries words: a word leaf (`LeafLiteral<Kind, Text>`) whose literal text is one of them gives `'<text>' is a word this slot refuses`, followed by `: <path>` below the top. A leaf whose text is `string` is known only at run time, where the builder checks it, so it refuses nothing here; nor does any other node.
+
+### `packages/types/src/node-surface.ts::RefusedWordsOf`
+
+A node type's words table, the generated `__refusedWords__` member: each word slot's key mapped to the union of words it refuses. A node with no word slot has no table, and the lookups through it give nothing.
+
+### `packages/types/src/node-surface.ts::RefusedWordsAt`
+
+Read by the strict config bag per key (`RefusingConfig`), by positional and list builders and by every `$with` setter. No declared type names a node's `Config`. `NonNullable<T.<Kind>.Config>[key]` in a builder's declared type is instantiated with every instantiation of the builder. It pushes TypeScript's checks of unions over every node past its instantiation limit (TS2589 on csharp), at sites that depend on check order: one project passes while another that reaches the same files fails. The walker treats a declared type that holds only these words as shapeless (`Shaped`) and hands it to a list's items (`WordsOnly`).
+
+### `packages/types/src/node-surface.ts::WithRefusedWords`
+
+Used by the loose bag (`LooseConfigBody`), keyed by each field's slot key. There, the declared type the loose builder's refusal walks is the loose input itself, and loose bags nest, so the words ride on each value rather than beside it. A strict surface hands its refusal `RefusedWordsAt` instead; `ConfigOf` carries no words.
+
+### `packages/types/src/node-surface.ts::CarriedWords`
+
+Puts the words on a value, or on each item of a list or tuple. `undefined` stays bare, so an optional slot's absence carries nothing.
+
+### `packages/types/src/node-surface.ts::Shaped`
+
+A declared type with the members that hold only `RefusesWords`' key removed. `Configs` and `NegativeRefusals` read through it, so a words-only declared type (`RefusedWordsAt`) gives no config shape and no number constraint. A value checked against it is checked for words alone. List setters admit element config bags; read as a shape, a words-only declared type would refuse every bag key as unknown. A declared type that has the key next to members of its own, such as a loose value carrying words, keeps its shape.
+
+### `packages/types/src/node-surface.ts::WordsOnly`
+
+What `ItemOf` gives a list's items when the list's declared type is not a list: the words it carries, alone, or `never`. A rest or list setter and a list builder therefore hand their refusal one `RefusedWordsAt`, with no list-shaped variant, and each item is checked for the slot's words.
+
+### `packages/types/src/node-surface.ts::NarrowedKeys`
+
+The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors.
 
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
