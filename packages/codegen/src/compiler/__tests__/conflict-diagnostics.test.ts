@@ -35,7 +35,7 @@ describe('python conflict records', () => {
 
 	it('records one informational conflict-resolution per derived resolution, with its step and conflict', () => {
 		const resolutions = conflictRecords(python).filter((record) => record.code === 'conflict-resolution');
-		expect(resolutions).toHaveLength(10);
+		expect(resolutions).toHaveLength(8);
 		for (const record of resolutions) {
 			expect(record).toMatchObject({ severity: 'info', canProceed: true });
 			expect(Object.keys(record.details ?? {}).sort()).toEqual(['conflict', 'resolution', 'sourceChains', 'step']);
@@ -45,6 +45,7 @@ describe('python conflict records', () => {
 	it('names the upstream conflict sets that no derived resolution needs', () => {
 		const unnecessary = conflictRecords(python).filter((record) => record.code === 'conflict-unnecessary-upstream');
 		expect(unnecessary.map((record) => record.details?.symbols).sort()).toEqual([
+			['named_expression', 'as_pattern'],
 			['print_statement', 'primary_expression'],
 			['type_alias_statement', 'primary_expression'],
 			['with_item', '_collection_elements']

@@ -398,8 +398,7 @@ type argument_named$236_value$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['argument.named']['value']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['argument.named']['value']['pattern.rest'];
 const argument_named$236_value = (value: argument_named$236_value$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -423,9 +422,9 @@ const argument_named$236_value = (value: argument_named$236_value$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -944,8 +943,7 @@ type clause_case_match$161_guard$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['clause.case.match']['guard']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['clause.case.match']['guard']['pattern.rest'];
 const clause_case_match$161_guard = (value: clause_case_match$161_guard$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.ifClause(b.identifier(value));
@@ -969,9 +967,9 @@ const clause_case_match$161_guard = (value: clause_case_match$161_guard$Item) =>
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -1939,8 +1937,7 @@ type clause_case_match$161_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const clause_case_match$161_statements$item = (value: clause_case_match$161_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -2000,9 +1997,9 @@ const clause_case_match$161_statements$item = (value: clause_case_match$161_stat
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -2761,8 +2758,7 @@ type clause_comprehension_for$248_iterables$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['clause.comprehension.for']['iterables']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['clause.comprehension.for']['iterables']['pattern.rest'];
 const clause_comprehension_for$248_iterables = (value: clause_comprehension_for$248_iterables$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -2786,9 +2782,9 @@ const clause_comprehension_for$248_iterables = (value: clause_comprehension_for$
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 219, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 219, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -2921,9 +2917,9 @@ const clause_comprehension_for$248_iterables = (value: clause_comprehension_for$
 			if (
 				(value.body === undefined ||
 					[
-						1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-						212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-						260, 261, 293, 294, 295, 296, 297
+						1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+						213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+						261, 293, 294, 295, 296, 297
 					].includes(expression_lambda$218_body$kind(value.body) ?? -1)) &&
 				value.body !== undefined
 			)
@@ -3376,8 +3372,7 @@ type clause_comprehension_if$249_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['clause.comprehension.if']['condition']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['clause.comprehension.if']['condition']['pattern.rest'];
 const clause_comprehension_if$249_condition = (value: clause_comprehension_if$249_condition$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -3401,9 +3396,9 @@ const clause_comprehension_if$249_condition = (value: clause_comprehension_if$24
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -3982,8 +3977,7 @@ type declaration_function$170_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['declaration.function']['decorators']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.function']['decorators']['pattern.rest'];
 const declaration_function$170_decorators = (value: declaration_function$170_decorators$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
@@ -4008,9 +4002,9 @@ const declaration_function$170_decorators = (value: declaration_function$170_dec
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -4415,9 +4409,9 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -4965,8 +4959,7 @@ type declaration_function$170_returnType$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_function$170_returnType = (value: declaration_function$170_returnType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -4990,9 +4983,9 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -5647,8 +5640,7 @@ type declaration_function$170_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const declaration_function$170_statements$item = (value: declaration_function$170_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -5708,9 +5700,9 @@ const declaration_function$170_statements$item = (value: declaration_function$17
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -6539,8 +6531,7 @@ type declaration_member_constructor$318_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['declaration.member.constructor']['decorators']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.member.constructor']['decorators']['pattern.rest'];
 const declaration_member_constructor$318_decorators = (value: declaration_member_constructor$318_decorators$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
@@ -6565,9 +6556,9 @@ const declaration_member_constructor$318_decorators = (value: declaration_member
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -6972,9 +6963,9 @@ const declaration_member_constructor$318_doc = (value: declaration_member_constr
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -7501,8 +7492,7 @@ type declaration_member_constructor$318_returnType$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_member_constructor$318_returnType = (value: declaration_member_constructor$318_returnType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -7526,9 +7516,9 @@ const declaration_member_constructor$318_returnType = (value: declaration_member
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -8183,8 +8173,7 @@ type declaration_member_constructor$318_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const declaration_member_constructor$318_statements$item = (
 	value: declaration_member_constructor$318_statements$item$Item
 ) => {
@@ -8246,9 +8235,9 @@ const declaration_member_constructor$318_statements$item = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -8882,9 +8871,9 @@ const declaration_member_property_getter$361_decorators = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -9078,9 +9067,9 @@ const declaration_member_property_getter$361_doc = (value: declaration_member_pr
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -9672,8 +9661,7 @@ type declaration_member_property_getter$361_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const declaration_member_property_getter$361_statements$item = (
 	value: declaration_member_property_getter$361_statements$item$Item
 ) => {
@@ -9735,9 +9723,9 @@ const declaration_member_property_getter$361_statements$item = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -10512,8 +10500,7 @@ type declaration_member_property_getter$361_type$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_member_property_getter$361_type = (value: declaration_member_property_getter$361_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -10537,9 +10524,9 @@ const declaration_member_property_getter$361_type = (value: declaration_member_p
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -10909,9 +10896,9 @@ const declaration_member_property_setter$361_decorators = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -11105,9 +11092,9 @@ const declaration_member_property_setter$361_doc = (value: declaration_member_pr
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -11660,8 +11647,7 @@ type declaration_member_property_setter$361_returnType$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_member_property_setter$361_returnType = (
 	value: declaration_member_property_setter$361_returnType$Item
 ) => {
@@ -11687,9 +11673,9 @@ const declaration_member_property_setter$361_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -12344,8 +12330,7 @@ type declaration_member_property_setter$361_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const declaration_member_property_setter$361_statements$item = (
 	value: declaration_member_property_setter$361_statements$item$Item
 ) => {
@@ -12407,9 +12392,9 @@ const declaration_member_property_setter$361_statements$item = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -13208,8 +13193,7 @@ type declaration_parameter$203_default$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['declaration.parameter']['default']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.parameter']['default']['pattern.rest'];
 const declaration_parameter$203_default = (value: declaration_parameter$203_default$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -13233,9 +13217,9 @@ const declaration_parameter$203_default = (value: declaration_parameter$203_defa
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -13795,8 +13779,7 @@ type declaration_parameter$204_default$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['declaration.parameter']['default']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.parameter']['default']['pattern.rest'];
 const declaration_parameter$204_default = (value: declaration_parameter$204_default$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -13820,9 +13803,9 @@ const declaration_parameter$204_default = (value: declaration_parameter$204_defa
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -14398,8 +14381,7 @@ type declaration_parameter$204_type$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_parameter$204_type = (value: declaration_parameter$204_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -14423,9 +14405,9 @@ const declaration_parameter$204_type = (value: declaration_parameter$204_type$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -15017,8 +14999,7 @@ type declaration_parameter$229_type$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_parameter$229_type = (value: declaration_parameter$229_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -15042,9 +15023,9 @@ const declaration_parameter$229_type = (value: declaration_parameter$229_type$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -15590,8 +15571,7 @@ type declaration_type_class$179_bases$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['declaration.type.class']['bases']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.type.class']['bases']['pattern.rest'];
 const declaration_type_class$179_bases$item = (value: declaration_type_class$179_bases$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -15615,9 +15595,9 @@ const declaration_type_class$179_bases$item = (value: declaration_type_class$179
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 205, 207,
-					209, 210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 205, 209,
+					210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -16147,8 +16127,7 @@ type declaration_type_class$179_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['declaration.type.class']['decorators']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.type.class']['decorators']['pattern.rest'];
 const declaration_type_class$179_decorators = (value: declaration_type_class$179_decorators$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
@@ -16173,9 +16152,9 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$179
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -16584,9 +16563,9 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -17167,8 +17146,7 @@ type declaration_type_class$179_members$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const declaration_type_class$179_members$item = (value: declaration_type_class$179_members$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17228,9 +17206,9 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -18104,8 +18082,7 @@ type declaration_type_parameter$315_bounds$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_type_parameter$315_bounds = (value: declaration_type_parameter$315_bounds$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -18129,9 +18106,9 @@ const declaration_type_parameter$315_bounds = (value: declaration_type_parameter
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -18819,8 +18796,7 @@ type declaration_type_type_alias$178_value$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_type_type_alias$178_value = (value: declaration_type_type_alias$178_value$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -18844,9 +18820,9 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -19457,8 +19433,7 @@ type declaration_variable$304_value$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['declaration.variable']['value']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['declaration.variable']['value']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.variable']['value']['pattern.tuple.bare'];
 const declaration_variable$304_value = (value: declaration_variable$304_value$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -19482,9 +19457,9 @@ const declaration_variable$304_value = (value: declaration_variable$304_value$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 220, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 220, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306
 				]
 			)
 		)
@@ -20099,8 +20074,7 @@ type declaration_variable$305_type$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_variable$305_type = (value: declaration_variable$305_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -20124,9 +20098,9 @@ const declaration_variable$305_type = (value: declaration_variable$305_type$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -20736,8 +20710,7 @@ type declaration_variable$306_type$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const declaration_variable$306_type = (value: declaration_variable$306_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -20761,9 +20734,9 @@ const declaration_variable$306_type = (value: declaration_variable$306_type$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -21315,8 +21288,7 @@ type declaration_variable$306_value$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['declaration.variable']['value']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['declaration.variable']['value']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['declaration.variable']['value']['pattern.tuple.bare'];
 const declaration_variable$306_value = (value: declaration_variable$306_value$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -21340,9 +21312,9 @@ const declaration_variable$306_value = (value: declaration_variable$306_value$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -21878,8 +21850,7 @@ type element_pair$241_key$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['element.pair']['key']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['element.pair']['key']['pattern.rest'];
 const element_pair$241_key = (value: element_pair$241_key$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -21903,9 +21874,9 @@ const element_pair$241_key = (value: element_pair$241_key$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -22424,8 +22395,7 @@ type element_pair$241_value$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['element.pair']['value']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['element.pair']['value']['pattern.rest'];
 const element_pair$241_value = (value: element_pair$241_value$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -22449,9 +22419,9 @@ const element_pair$241_value = (value: element_pair$241_value$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -22970,8 +22940,7 @@ type element_spread$173_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['element.spread']['expression']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['element.spread']['expression']['pattern.rest'];
 const element_spread$173_expression = (value: element_spread$173_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -22995,9 +22964,9 @@ const element_spread$173_expression = (value: element_spread$173_expression$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -23516,8 +23485,7 @@ type element_spread_map$174_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['element.spread.map']['expression']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['element.spread.map']['expression']['pattern.rest'];
 const element_spread_map$174_expression = (value: element_spread_map$174_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -23541,9 +23509,9 @@ const element_spread_map$174_expression = (value: element_spread_map$174_express
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -24114,8 +24082,7 @@ type expression_assignment$148_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.assignment']['right']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment']['right']['pattern.rest'];
 const expression_assignment$148_right = (value: expression_assignment$148_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -24139,9 +24106,9 @@ const expression_assignment$148_right = (value: expression_assignment$148_right$
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -24730,8 +24697,7 @@ type expression_assignment_compound_add$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_add$221_right = (value: expression_assignment_compound_add$221_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -24755,9 +24721,9 @@ const expression_assignment_compound_add$221_right = (value: expression_assignme
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -25362,8 +25328,7 @@ type expression_assignment_compound_bitwise_and$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_bitwise_and$221_right = (
 	value: expression_assignment_compound_bitwise_and$221_right$Item
 ) => {
@@ -25389,9 +25354,9 @@ const expression_assignment_compound_bitwise_and$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -25996,8 +25961,7 @@ type expression_assignment_compound_bitwise_or$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_bitwise_or$221_right = (
 	value: expression_assignment_compound_bitwise_or$221_right$Item
 ) => {
@@ -26023,9 +25987,9 @@ const expression_assignment_compound_bitwise_or$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -26630,8 +26594,7 @@ type expression_assignment_compound_bitwise_xor$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_bitwise_xor$221_right = (
 	value: expression_assignment_compound_bitwise_xor$221_right$Item
 ) => {
@@ -26657,9 +26620,9 @@ const expression_assignment_compound_bitwise_xor$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -27259,8 +27222,7 @@ type expression_assignment_compound_divide$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.divide']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.divide']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.divide']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_divide$221_right = (
 	value: expression_assignment_compound_divide$221_right$Item
 ) => {
@@ -27286,9 +27248,9 @@ const expression_assignment_compound_divide$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -27893,8 +27855,7 @@ type expression_assignment_compound_exponent$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.exponent']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.exponent']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.exponent']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_exponent$221_right = (
 	value: expression_assignment_compound_exponent$221_right$Item
 ) => {
@@ -27920,9 +27881,9 @@ const expression_assignment_compound_exponent$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -28527,8 +28488,7 @@ type expression_assignment_compound_floor_divide$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_floor_divide$221_right = (
 	value: expression_assignment_compound_floor_divide$221_right$Item
 ) => {
@@ -28554,9 +28514,9 @@ const expression_assignment_compound_floor_divide$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -29161,8 +29121,7 @@ type expression_assignment_compound_matrix_multiply$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_matrix_multiply$221_right = (
 	value: expression_assignment_compound_matrix_multiply$221_right$Item
 ) => {
@@ -29188,9 +29147,9 @@ const expression_assignment_compound_matrix_multiply$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -29790,8 +29749,7 @@ type expression_assignment_compound_modulo$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.modulo']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.modulo']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.modulo']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_modulo$221_right = (
 	value: expression_assignment_compound_modulo$221_right$Item
 ) => {
@@ -29817,9 +29775,9 @@ const expression_assignment_compound_modulo$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -30424,8 +30382,7 @@ type expression_assignment_compound_multiply$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.multiply']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.multiply']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.multiply']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_multiply$221_right = (
 	value: expression_assignment_compound_multiply$221_right$Item
 ) => {
@@ -30451,9 +30408,9 @@ const expression_assignment_compound_multiply$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -31058,8 +31015,7 @@ type expression_assignment_compound_shift_left$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_shift_left$221_right = (
 	value: expression_assignment_compound_shift_left$221_right$Item
 ) => {
@@ -31085,9 +31041,9 @@ const expression_assignment_compound_shift_left$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -31692,8 +31648,7 @@ type expression_assignment_compound_shift_right$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_shift_right$221_right = (
 	value: expression_assignment_compound_shift_right$221_right$Item
 ) => {
@@ -31719,9 +31674,9 @@ const expression_assignment_compound_shift_right$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -32326,8 +32281,7 @@ type expression_assignment_compound_subtract$221_right$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.assignment.compound.subtract']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.assignment.compound.subtract']['right']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.assignment.compound.subtract']['right']['pattern.tuple.bare'];
 const expression_assignment_compound_subtract$221_right = (
 	value: expression_assignment_compound_subtract$221_right$Item
 ) => {
@@ -32353,9 +32307,9 @@ const expression_assignment_compound_subtract$221_right = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -42575,8 +42529,7 @@ type expression_binary_logical_and$212_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.binary.logical.and']['left']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.binary.logical.and']['left']['pattern.rest'];
 const expression_binary_logical_and$212_left = (value: expression_binary_logical_and$212_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -42600,9 +42553,9 @@ const expression_binary_logical_and$212_left = (value: expression_binary_logical
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -43121,8 +43074,7 @@ type expression_binary_logical_and$212_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.binary.logical.and']['right']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.binary.logical.and']['right']['pattern.rest'];
 const expression_binary_logical_and$212_right = (value: expression_binary_logical_and$212_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -43146,9 +43098,9 @@ const expression_binary_logical_and$212_right = (value: expression_binary_logica
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -43667,8 +43619,7 @@ type expression_binary_logical_or$212_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.binary.logical.or']['left']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.binary.logical.or']['left']['pattern.rest'];
 const expression_binary_logical_or$212_left = (value: expression_binary_logical_or$212_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -43692,9 +43643,9 @@ const expression_binary_logical_or$212_left = (value: expression_binary_logical_
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -44213,8 +44164,7 @@ type expression_binary_logical_or$212_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.binary.logical.or']['right']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.binary.logical.or']['right']['pattern.rest'];
 const expression_binary_logical_or$212_right = (value: expression_binary_logical_or$212_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -44238,9 +44188,9 @@ const expression_binary_logical_or$212_right = (value: expression_binary_logical
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -47386,8 +47336,7 @@ type expression_call$228_arguments$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.call']['arguments']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.call']['arguments']['pattern.rest'];
 const expression_call$228_arguments = (value: expression_call$228_arguments$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -47425,9 +47374,9 @@ const expression_call$228_arguments = (value: expression_call$228_arguments$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 205, 207,
-					209, 210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 205, 209,
+					210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -47968,8 +47917,7 @@ type expression_call$228_arguments$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.call']['arguments']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.call']['arguments']['pattern.rest'];
 const expression_call$228_arguments$item = (value: expression_call$228_arguments$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -47993,9 +47941,9 @@ const expression_call$228_arguments$item = (value: expression_call$228_arguments
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 205, 207,
-					209, 210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 205, 209,
+					210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -48968,8 +48916,7 @@ type expression_collection_list$237_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.collection.list']['elements']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.collection.list']['elements']['pattern.rest'];
 const expression_collection_list$237_elements$item = (value: expression_collection_list$237_elements$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -48993,9 +48940,9 @@ const expression_collection_list$237_elements$item = (value: expression_collecti
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 205, 207, 209,
-					210, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 205, 209, 210,
+					211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -49565,8 +49512,7 @@ type expression_collection_set$238_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.collection.set']['elements']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.collection.set']['elements']['pattern.rest'];
 const expression_collection_set$238_elements$item = (value: expression_collection_set$238_elements$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -49590,9 +49536,9 @@ const expression_collection_set$238_elements$item = (value: expression_collectio
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 205, 207, 209,
-					210, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 205, 209, 210,
+					211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -50133,8 +50079,7 @@ type expression_collection_tuple$239_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.collection.tuple']['elements']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.collection.tuple']['elements']['pattern.rest'];
 const expression_collection_tuple$239_elements$item = (value: expression_collection_tuple$239_elements$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -50158,9 +50103,9 @@ const expression_collection_tuple$239_elements$item = (value: expression_collect
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 205, 207, 209,
-					210, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 205, 209, 210,
+					211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -50693,8 +50638,7 @@ type expression_collection_tuple_bare$186_elements$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.collection.tuple.bare']['elements']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.collection.tuple.bare']['elements']['pattern.rest'];
 const expression_collection_tuple_bare$186_elements = (value: expression_collection_tuple_bare$186_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -50718,9 +50662,9 @@ const expression_collection_tuple_bare$186_elements = (value: expression_collect
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -51242,8 +51186,7 @@ type expression_comprehension_generator$245_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.comprehension.generator']['body']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.comprehension.generator']['body']['pattern.rest'];
 const expression_comprehension_generator$245_body = (value: expression_comprehension_generator$245_body$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -51267,9 +51210,9 @@ const expression_comprehension_generator$245_body = (value: expression_comprehen
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -51819,8 +51762,7 @@ type expression_comprehension_list$242_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.comprehension.list']['body']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.comprehension.list']['body']['pattern.rest'];
 const expression_comprehension_list$242_body = (value: expression_comprehension_list$242_body$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -51844,9 +51786,9 @@ const expression_comprehension_list$242_body = (value: expression_comprehension_
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -52439,8 +52381,7 @@ type expression_comprehension_set$244_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.comprehension.set']['body']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.comprehension.set']['body']['pattern.rest'];
 const expression_comprehension_set$244_body = (value: expression_comprehension_set$244_body$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -52464,9 +52405,9 @@ const expression_comprehension_set$244_body = (value: expression_comprehension_s
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -53014,8 +52955,7 @@ type expression_conditional$250_alternative$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.conditional']['alternative']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.conditional']['alternative']['pattern.rest'];
 const expression_conditional$250_alternative = (value: expression_conditional$250_alternative$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -53039,9 +52979,9 @@ const expression_conditional$250_alternative = (value: expression_conditional$25
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -53560,8 +53500,7 @@ type expression_conditional$250_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.conditional']['condition']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.conditional']['condition']['pattern.rest'];
 const expression_conditional$250_condition = (value: expression_conditional$250_condition$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -53585,9 +53524,9 @@ const expression_conditional$250_condition = (value: expression_conditional$250_
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -54106,8 +54045,7 @@ type expression_conditional$250_consequence$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.conditional']['consequence']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.conditional']['consequence']['pattern.rest'];
 const expression_conditional$250_consequence = (value: expression_conditional$250_consequence$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -54131,9 +54069,9 @@ const expression_conditional$250_consequence = (value: expression_conditional$25
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -54686,8 +54624,7 @@ type expression_interpolation$254_expression$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.tuple.bare'];
 const expression_interpolation$254_expression = (value: expression_interpolation$254_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -54711,9 +54648,9 @@ const expression_interpolation$254_expression = (value: expression_interpolation
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -55293,8 +55230,7 @@ type expression_interpolation$360_expression$Item =
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.tuple.bare']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.tuple.bare'];
 const expression_interpolation$360_expression = (value: expression_interpolation$360_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -55318,9 +55254,9 @@ const expression_interpolation$360_expression = (value: expression_interpolation
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -55884,8 +55820,7 @@ type expression_lambda$218_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest'];
 const expression_lambda$218_body = (value: expression_lambda$218_body$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -55909,9 +55844,9 @@ const expression_lambda$218_body = (value: expression_lambda$218_body$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -56430,8 +56365,7 @@ type expression_lambda$218_body$kind$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest'];
 const expression_lambda$218_body$kind = (value: expression_lambda$218_body$kind$Item): number | undefined => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
@@ -57085,8 +57019,7 @@ type expression_lambda$219_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest'];
 const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -57110,9 +57043,9 @@ const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 219, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 219, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -57245,9 +57178,9 @@ const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 			if (
 				(value.body === undefined ||
 					[
-						1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-						212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-						260, 261, 293, 294, 295, 296, 297
+						1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+						213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+						261, 293, 294, 295, 296, 297
 					].includes(expression_lambda$218_body$kind(value.body) ?? -1)) &&
 				value.body !== undefined
 			)
@@ -57769,8 +57702,7 @@ type expression_parenthesized$246_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.parenthesized']['expression']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.parenthesized']['expression']['pattern.rest'];
 const expression_parenthesized$246_expression = (value: expression_parenthesized$246_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -57794,9 +57726,9 @@ const expression_parenthesized$246_expression = (value: expression_parenthesized
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -58327,8 +58259,7 @@ type expression_subscript$226_index$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.subscript']['index']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.subscript']['index']['pattern.rest'];
 const expression_subscript$226_index = (value: expression_subscript$226_index$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.subscripts(b.identifier(value));
@@ -58354,9 +58285,9 @@ const expression_subscript$226_index = (value: expression_subscript$226_index$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 227, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 227, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -60189,8 +60120,7 @@ type expression_unary_not$211_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.unary.not']['argument']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.unary.not']['argument']['pattern.rest'];
 const expression_unary_not$211_argument = (value: expression_unary_not$211_argument$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -60214,9 +60144,9 @@ const expression_unary_not$211_argument = (value: expression_unary_not$211_argum
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -61174,8 +61104,7 @@ type expression_yield$224_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.yield']['expression']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['expression.yield']['expression']['pattern.rest'];
 const expression_yield$224_expression = (value: expression_yield$224_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -61199,9 +61128,9 @@ const expression_yield$224_expression = (value: expression_yield$224_expression$
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -61843,8 +61772,7 @@ type file$133_statements$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const file$133_statements = (value: file$133_statements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -61904,9 +61832,9 @@ const file$133_statements = (value: file$133_statements$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -62704,8 +62632,7 @@ type identifier_qualified$187_qualifier$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const identifier_qualified$187_qualifier = (value: identifier_qualified$187_qualifier$Item) => {
 	if (typeof value === 'string') {
 		return untexted('identifier.qualified.qualifier', value);
@@ -63290,8 +63217,7 @@ type identifier_qualified$235_qualifier$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -63315,9 +63241,9 @@ const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qual
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -68172,8 +68098,7 @@ type statement_assert$146_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.assert']['condition']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.assert']['condition']['pattern.rest'];
 const statement_assert$146_condition = (value: statement_assert$146_condition$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -68197,9 +68122,9 @@ const statement_assert$146_condition = (value: statement_assert$146_condition$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -68718,8 +68643,7 @@ type statement_assert$146_message$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.assert']['message']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.assert']['message']['pattern.rest'];
 const statement_assert$146_message = (value: statement_assert$146_message$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -68743,9 +68667,9 @@ const statement_assert$146_message = (value: statement_assert$146_message$Item) 
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -69267,8 +69191,7 @@ type statement_delete$151_targets$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.delete']['targets']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.delete']['targets']['pattern.rest'];
 const statement_delete$151_targets = (value: statement_delete$151_targets$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -69292,9 +69215,9 @@ const statement_delete$151_targets = (value: statement_delete$151_targets$Item) 
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -69941,8 +69864,7 @@ type statement_exec$177_globals$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.exec']['globals']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.exec']['globals']['pattern.rest'];
 const statement_exec$177_globals = (value: statement_exec$177_globals$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -69966,9 +69888,9 @@ const statement_exec$177_globals = (value: statement_exec$177_globals$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -70487,8 +70409,7 @@ type statement_exec$177_locals$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.exec']['locals']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.exec']['locals']['pattern.rest'];
 const statement_exec$177_locals = (value: statement_exec$177_locals$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -70512,9 +70433,9 @@ const statement_exec$177_locals = (value: statement_exec$177_locals$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -71176,8 +71097,7 @@ type statement_if$156_alternative$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_if$156_alternative$item = (value: statement_if$156_alternative$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -71237,9 +71157,9 @@ const statement_if$156_alternative$item = (value: statement_if$156_alternative$i
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -72016,8 +71936,7 @@ type statement_if$156_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.if']['condition']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.if']['condition']['pattern.rest'];
 const statement_if$156_condition = (value: statement_if$156_condition$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -72041,9 +71960,9 @@ const statement_if$156_condition = (value: statement_if$156_condition$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -72682,8 +72601,7 @@ type statement_if$156_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_if$156_statements$item = (value: statement_if$156_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -72743,9 +72661,9 @@ const statement_if$156_statements$item = (value: statement_if$156_statements$ite
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -73624,8 +73542,7 @@ type statement_if$157_alternative$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_if$157_alternative$item = (value: statement_if$157_alternative$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73685,9 +73602,9 @@ const statement_if$157_alternative$item = (value: statement_if$157_alternative$i
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -74464,8 +74381,7 @@ type statement_if$157_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.if']['condition']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.if']['condition']['pattern.rest'];
 const statement_if$157_condition = (value: statement_if$157_condition$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -74489,9 +74405,9 @@ const statement_if$157_condition = (value: statement_if$157_condition$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -75130,8 +75046,7 @@ type statement_if$157_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_if$157_statements$item = (value: statement_if$157_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -75191,9 +75106,9 @@ const statement_if$157_statements$item = (value: statement_if$157_statements$ite
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -76130,8 +76045,7 @@ type statement_loop_for_each$162_alternative$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_loop_for_each$162_alternative$item = (value: statement_loop_for_each$162_alternative$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -76191,9 +76105,9 @@ const statement_loop_for_each$162_alternative$item = (value: statement_loop_for_
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -76955,8 +76869,7 @@ type statement_loop_for_each$162_iterable$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.loop.for_each']['iterable']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.loop.for_each']['iterable']['pattern.rest'];
 const statement_loop_for_each$162_iterable = (value: statement_loop_for_each$162_iterable$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -76980,9 +76893,9 @@ const statement_loop_for_each$162_iterable = (value: statement_loop_for_each$162
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -77624,8 +77537,7 @@ type statement_loop_for_each$162_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_loop_for_each$162_statements$item = (value: statement_loop_for_each$162_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -77685,9 +77597,9 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -78625,8 +78537,7 @@ type statement_loop_while$163_alternative$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_loop_while$163_alternative$item = (value: statement_loop_while$163_alternative$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78686,9 +78597,9 @@ const statement_loop_while$163_alternative$item = (value: statement_loop_while$1
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -79447,8 +79358,7 @@ type statement_loop_while$163_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.loop.while']['condition']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.loop.while']['condition']['pattern.rest'];
 const statement_loop_while$163_condition = (value: statement_loop_while$163_condition$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -79472,9 +79382,9 @@ const statement_loop_while$163_condition = (value: statement_loop_while$163_cond
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -80113,8 +80023,7 @@ type statement_loop_while$163_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_loop_while$163_statements$item = (value: statement_loop_while$163_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -80174,9 +80083,9 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$16
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -80954,8 +80863,7 @@ type statement_match$159_subject$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.match']['subject']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.match']['subject']['pattern.rest'];
 const statement_match$159_subject = (value: statement_match$159_subject$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.subjects(b.identifier(value));
@@ -80980,9 +80888,9 @@ const statement_match$159_subject = (value: statement_match$159_subject$Item) =>
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -81663,8 +81571,7 @@ type statement_resource$167_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_resource$167_statements$item = (value: statement_resource$167_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -81724,9 +81631,9 @@ const statement_resource$167_statements$item = (value: statement_resource$167_st
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -82488,8 +82395,7 @@ type statement_return$150_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.return']['expression']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.return']['expression']['pattern.rest'];
 const statement_return$150_expression = (value: statement_return$150_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -82513,9 +82419,9 @@ const statement_return$150_expression = (value: statement_return$150_expression$
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -83037,8 +82943,7 @@ type statement_throw$152_cause$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.throw']['cause']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.throw']['cause']['pattern.rest'];
 const statement_throw$152_cause = (value: statement_throw$152_cause$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -83062,9 +82967,9 @@ const statement_throw$152_cause = (value: statement_throw$152_cause$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
-					261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261,
+					293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -83586,8 +83491,7 @@ type statement_throw$152_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['statement.throw']['expression']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['narrowings']['statement.throw']['expression']['pattern.rest'];
 const statement_throw$152_expression = (value: statement_throw$152_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -83611,9 +83515,9 @@ const statement_throw$152_expression = (value: statement_throw$152_expression$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 207, 209, 210,
-					211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
-					260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 205, 209, 210, 211,
+					212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+					261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -84255,8 +84159,7 @@ type statement_try$164_alternative$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_try$164_alternative$item = (value: statement_try$164_alternative$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -84316,9 +84219,9 @@ const statement_try$164_alternative$item = (value: statement_try$164_alternative
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -85197,8 +85100,7 @@ type statement_try$164_finalizer$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_try$164_finalizer$item = (value: statement_try$164_finalizer$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -85258,9 +85160,9 @@ const statement_try$164_finalizer$item = (value: statement_try$164_finalizer$ite
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -86153,8 +86055,7 @@ type statement_try$164_statements$item$Item =
 	| PythonMap['nodes']['statement.throw']
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
-	| PythonMap['nodes']['statement.try']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['statement.try'];
 const statement_try$164_statements$item = (value: statement_try$164_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -86214,9 +86115,9 @@ const statement_try$164_statements$item = (value: statement_try$164_statements$i
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
-					252, 259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
 				]
 			)
 		)
@@ -86991,8 +86892,7 @@ type type_constrained$234_baseType$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -87016,9 +86916,9 @@ const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -87569,8 +87469,7 @@ type type_constrained$234_constraint$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const type_constrained$234_constraint = (value: type_constrained$234_constraint$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -87594,9 +87493,9 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -88170,8 +88069,7 @@ type type_generic$232_typeArguments$item$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const type_generic$232_typeArguments$item = (value: type_generic$232_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -88195,9 +88093,9 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -88783,8 +88681,7 @@ type type_union$233_left$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const type_union$233_left = (value: type_union$233_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -88808,9 +88705,9 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -89361,8 +89258,7 @@ type type_union$233_right$Item =
 	| PythonMap['nodes']['type.rest']
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union']
-	| Unmapped<'python:as_pattern'>;
+	| PythonMap['nodes']['type.union'];
 const type_union$233_right = (value: type_union$233_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -89386,9 +89282,9 @@ const type_union$233_right = (value: type_union$233_right$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 207, 209, 210, 211,
-					212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-					250, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
+					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)

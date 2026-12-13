@@ -1586,8 +1586,20 @@
             "type": "FIELD",
             "name": "value",
             "content": {
-              "type": "SYMBOL",
-              "name": "expression"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "expression"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "as_pattern"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           }
         ]
@@ -3529,15 +3541,6 @@
           "name": "named_expression",
           "annotations": {
             "variant": "named",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "as_pattern",
-          "annotations": {
-            "variant": "as",
             "variantOf": "expression",
             "definedBy": "enrich"
           }
@@ -10495,10 +10498,6 @@
   ],
   "conflicts": [
     [
-      "as_pattern",
-      "except_clause_exception_as"
-    ],
-    [
       "except_clause_exception_as",
       "except_clause_exception_list"
     ],
@@ -10517,10 +10516,6 @@
     [
       "match_statement",
       "primary_expression"
-    ],
-    [
-      "named_expression",
-      "as_pattern"
     ],
     [
       "pattern",

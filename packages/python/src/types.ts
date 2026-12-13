@@ -1935,8 +1935,7 @@ export enum ExpressionKind {
 	LambdaExpression = 'lambda_expression',
 	PrimaryExpression = 'primary_expression',
 	ConditionalExpression = 'conditional_expression',
-	NamedExpression = 'named_expression',
-	AsPattern = 'as_pattern'
+	NamedExpression = 'named_expression'
 }
 
 export enum PrimaryExpressionKind {
@@ -2694,19 +2693,20 @@ export interface WithStatement {
 
 export interface WithItem {
 	readonly $type: TSKindId.WithItem;
-	readonly _value: Expression;
+	readonly _value: Expression | AsPattern;
 	readonly __slotNames__?: {
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
 		readonly value:
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
-			| Expression;
+			| Expression
+			| AsPattern;
 	};
 	readonly __slotHints__?: {
-		readonly value: SlotHint<NonNullable<T.Expression>>;
+		readonly value: SlotHint<NonNullable<T.Expression | T.AsPattern>>;
 	};
-	readonly value: () => Expression;
+	readonly value: () => Expression | AsPattern;
 }
 
 export interface FunctionDefinition {
@@ -4843,7 +4843,7 @@ export interface WithClauseWithItems {
 		readonly _item: 'items';
 	};
 	readonly __inputHints__?: {
-		readonly item: NonEmptyArray<Expression>;
+		readonly item: NonEmptyArray<Expression | AsPattern>;
 	};
 	readonly __wrapperHints__?: {
 		readonly item: WithItem;
@@ -4853,7 +4853,7 @@ export interface WithClauseWithItems {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
 		readonly $listView: ListViewHint<T.WithItem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 	};
-	readonly items: () => NonEmptyArray<Expression>;
+	readonly items: () => NonEmptyArray<Expression | AsPattern>;
 }
 
 export interface Types {
@@ -5777,7 +5777,7 @@ export interface WithClauseBare {
 		readonly _item: 'items';
 	};
 	readonly __inputHints__?: {
-		readonly item: NonEmptyArray<Expression>;
+		readonly item: NonEmptyArray<Expression | AsPattern>;
 	};
 	readonly __wrapperHints__?: {
 		readonly item: WithItem;
@@ -5787,7 +5787,7 @@ export interface WithClauseBare {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
 		readonly $listView: ListViewHint<T.WithItem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 	};
-	readonly items: () => NonEmptyArray<Expression>;
+	readonly items: () => NonEmptyArray<Expression | AsPattern>;
 }
 
 export interface WithClauseParen {
@@ -5797,7 +5797,7 @@ export interface WithClauseParen {
 		readonly _with_items: 'withItems';
 	};
 	readonly __inputHints__?: {
-		readonly with_items: readonly Expression[];
+		readonly with_items: readonly (Expression | AsPattern)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly with_items: WithClauseWithItems;
@@ -5809,7 +5809,7 @@ export interface WithClauseParen {
 		readonly withItems: SlotHint<NonNullable<T.WithClauseWithItems>>;
 		readonly $listView: ListViewHint<T.WithItem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 	};
-	readonly withItems: () => readonly Expression[];
+	readonly withItems: () => readonly (Expression | AsPattern)[];
 }
 
 export interface SuiteInline {
@@ -6526,8 +6526,7 @@ export type Expression =
 	| Lambda
 	| PrimaryExpression
 	| ConditionalExpression
-	| NamedExpression
-	| AsPattern;
+	| NamedExpression;
 
 export type PrimaryExpression =
 	| Await
@@ -7355,7 +7354,6 @@ export namespace ExpressionList {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -7875,7 +7873,6 @@ export namespace CollectionElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -7926,7 +7923,6 @@ export namespace ForInClause {
 			readonly forKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 			readonly inKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 			readonly iterables?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8034,7 +8030,6 @@ export namespace SimpleStatementsElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly assertStatement?: { readonly after?: WhitespaceKindId };
 				readonly assignmentEq?: { readonly after?: WhitespaceKindId };
 				readonly assignmentType?: { readonly after?: WhitespaceKindId };
@@ -8097,7 +8092,6 @@ export namespace Subjects {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8152,7 +8146,6 @@ export namespace Types {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8199,7 +8192,6 @@ export namespace ArgumentListElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8276,7 +8268,6 @@ export namespace Subscripts {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8389,7 +8380,6 @@ export namespace TupleElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8466,7 +8456,6 @@ export namespace PrintArguments {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8508,7 +8497,6 @@ export namespace PrintChevronArguments {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8607,7 +8595,6 @@ export namespace ExceptClauseExceptionList {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly value?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -8690,7 +8677,6 @@ export namespace ExpressionStatementTuple {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly await?: { readonly after?: WhitespaceKindId };
 				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
@@ -13215,7 +13201,7 @@ export namespace WithItem {
 	}
 	export type Loose = LooseFor<TSKindId.WithItem>;
 	export type LooseConfig = LooseConfigFor<TSKindId.WithItem>;
-	export type BuildArgs = [value: Admit<T.Expression>];
+	export type BuildArgs = [value: Admit<T.Expression | T.AsPattern>];
 	export type LooseArgs = [value: T.WithItem.Loose];
 	export type Kind = TSKindId.WithItem;
 }

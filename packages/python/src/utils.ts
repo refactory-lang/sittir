@@ -1218,7 +1218,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'with_item',
 		required: [['_value', 'value']],
 		single: [['_value', 'WithItem.value']],
-		nodeOnly: [['_value', 'WithItem.value', 'a built Expression', [209]]],
+		nodeOnly: [['_value', 'WithItem.value', 'a built Expression / AsPattern', [207, 209]]],
 		folds: [
 			['_value', 'with_item.value', 218, ['lambda']],
 			['_value', 'with_item.value', 205, ['list_splat_pattern']]
@@ -2715,7 +2715,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_with_items', 'withItems']],
 		single: [['_with_items', 'WithClauseParen.withItems']],
 		nodeOnly: [['_with_items', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [266]]],
-		hoisted: [['withItems', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [169, 209, 266]]],
+		hoisted: [['withItems', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [169, 207, 209, 266]]],
 		config: ['withItems']
 	},
 	310: {

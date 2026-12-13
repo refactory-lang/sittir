@@ -82,8 +82,7 @@ export interface KindMembers {
 		| TSKindId.GeneratorExpression
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
-		| TSKindId.NamedExpression
-		| TSKindId.AsPattern;
+		| TSKindId.NamedExpression;
 	[TSKindId.PrimaryExpression]:
 		| TSKindId.RestPattern
 		| TSKindId.Await
@@ -1092,9 +1091,6 @@ export interface IsGuards {
 		named<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.NamedExpression };
-		as<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.AsPattern };
 	};
 	readonly primaryExpression: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.PrimaryExpression]>;
@@ -1342,7 +1338,7 @@ const _supertype_parameter_ids = new Set<number>([205, 206, 1, 229, 203, 204, 20
 const _supertype_pattern_ids = new Set<number>([205, 1, 226, 225, 201, 202]);
 const _supertype_expression_ids = new Set<number>([
 	218, 217, 211, 212, 205, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-	70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148, 207
+	70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
 ]);
 const _supertype_primaryExpression_ids = new Set<number>([
 	205, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70, 214, 225, 226,
@@ -1492,7 +1488,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_LambdaExpression_guard = _g(TSKindId.LambdaExpression);
 	const _kind_ConditionalExpression_guard = _g(TSKindId.ConditionalExpression);
 	const _kind_NamedExpression_guard = _g(TSKindId.NamedExpression);
-	const _kind_AsPattern_guard = _g(TSKindId.AsPattern);
 	const _kind_Await_guard = _g(TSKindId.Await);
 	const _kind_BinaryOperator_guard = _g(TSKindId.BinaryOperator);
 	const _kind_String_guard = _g(TSKindId.String);
@@ -1584,6 +1579,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_KeyValuePattern_guard = _g(TSKindId.KeyValuePattern);
 	const _kind_ParametersElements_guard = _g(TSKindId.ParametersElements);
 	const _kind_Patterns_guard = _g(TSKindId.Patterns);
+	const _kind_AsPattern_guard = _g(TSKindId.AsPattern);
 	const _kind_LambdaWithinForInClause_guard = _g(TSKindId.LambdaWithinForInClause);
 	const _kind_Slice_guard = _g(TSKindId.Slice);
 	const _kind_SplatType_guard = _g(TSKindId.SplatType);
@@ -1878,8 +1874,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		lambda: _kind_LambdaExpression_guard,
 		primary: _supertype_primaryExpression_guard,
 		conditional: _kind_ConditionalExpression_guard,
-		named: _kind_NamedExpression_guard,
-		as: _kind_AsPattern_guard
+		named: _kind_NamedExpression_guard
 	});
 	return Object.freeze({
 		module: _kind_Module_guard,

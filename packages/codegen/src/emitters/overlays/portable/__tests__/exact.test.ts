@@ -115,7 +115,7 @@ describe('exactSlotsOf, python', () => {
 
 	it("takes a slot's set from its read routes where no claim's level declares the slot: a constant's value", () => {
 		const set = setIn(python, 'declaration.constant', 'value');
-		expect(set.unmapped).toEqual(['python:as_pattern']);
+		expect(set.unmapped).toEqual([]);
 		expect(set.kinds).toContain('declaration.variable');
 	});
 

@@ -104,7 +104,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -213,7 +212,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -419,7 +417,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -541,7 +538,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -691,7 +687,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -810,7 +805,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -918,7 +912,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -1038,7 +1031,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -1169,7 +1161,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -1281,7 +1272,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
 				| T.Attribute.Parsed
@@ -1397,7 +1387,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -1539,7 +1528,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -1689,7 +1677,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -1815,7 +1802,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -1956,7 +1942,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -2106,7 +2091,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -2232,7 +2216,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -2374,7 +2357,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -2524,7 +2506,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -2650,7 +2631,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -2791,7 +2771,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -2941,7 +2920,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -3131,7 +3109,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -3256,7 +3233,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -3405,7 +3381,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -3555,7 +3530,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -3681,7 +3655,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -3798,7 +3771,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -3914,7 +3886,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -4023,7 +3994,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -4194,7 +4164,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -4332,7 +4301,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -4447,7 +4415,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -4581,7 +4548,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -4693,7 +4659,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
 				| T.Attribute.Parsed
@@ -5816,7 +5781,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -5922,7 +5886,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6031,7 +5994,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6137,7 +6099,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6246,7 +6207,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6355,7 +6315,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6472,7 +6431,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6595,7 +6553,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6719,7 +6676,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6844,7 +6800,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -6969,7 +6924,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7094,7 +7048,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7219,7 +7172,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7344,7 +7296,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7469,7 +7420,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7594,7 +7544,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7719,7 +7668,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7844,7 +7792,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -7969,7 +7916,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -8094,7 +8040,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -8219,7 +8164,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -11811,7 +11755,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -11917,7 +11860,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -12025,7 +11967,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -12131,7 +12072,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -12240,7 +12180,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -12346,7 +12285,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -13284,7 +13222,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -13479,7 +13416,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -13596,7 +13532,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -13717,7 +13652,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -13832,7 +13766,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -13943,7 +13876,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -14055,7 +13987,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Unmapped<'python:as_pattern'>
 								| T.Attribute.Parsed
 								| T.Await.Parsed
 								| T.BinaryOperator.Parsed
@@ -14169,7 +14100,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Unmapped<'python:as_pattern'>
 								| T.Attribute.Parsed
 								| T.Await.Parsed
 								| T.BinaryOperator.Parsed
@@ -14281,7 +14211,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -14395,7 +14324,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -14518,7 +14446,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -14632,7 +14559,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -14738,7 +14664,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -14844,7 +14769,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -14958,7 +14882,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -15082,7 +15005,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -15204,7 +15126,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Unmapped<'python:as_pattern'>
 								| T.Attribute.Parsed
 								| T.Await.Parsed
 								| T.BinaryOperator.Parsed
@@ -15315,7 +15236,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Unmapped<'python:as_pattern'>
 								| T.Attribute.Parsed
 								| T.Await.Parsed
 								| T.BinaryOperator.Parsed
@@ -15512,7 +15432,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -15622,7 +15541,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -15728,7 +15646,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -15834,7 +15751,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -15944,7 +15860,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -16387,7 +16302,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -16581,7 +16495,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -16690,7 +16603,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -16843,7 +16755,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -16974,7 +16885,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -17092,7 +17002,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'type.nullable'>
 								| V.Read<PythonMap, 'type.rest'>
 								| V.Read<PythonMap, 'type.union'>
-								| V.Unmapped<'python:as_pattern'>
 								| T.Attribute.Parsed
 								| T.Await.Parsed
 								| T.BinaryOperator.Parsed
@@ -18210,7 +18119,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -18316,7 +18224,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -18472,7 +18379,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -18600,7 +18506,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -18733,7 +18638,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -18839,7 +18743,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -18996,7 +18899,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -19116,7 +19018,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -19266,7 +19167,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -19449,7 +19349,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -19569,7 +19468,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -19720,7 +19618,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -19896,7 +19793,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -20015,7 +19911,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -20165,7 +20060,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -20289,7 +20183,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -20403,7 +20296,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -20509,7 +20401,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -20663,7 +20554,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -20786,7 +20676,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -20895,7 +20784,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -21002,7 +20890,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -21155,7 +21042,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -21318,7 +21204,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -21482,7 +21367,6 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| V.Unmapped<'python:as_pattern'>
 				| T.AssertStatement.Parsed
 				| T.AssignmentEq.Parsed
 				| T.AssignmentTyped.Parsed
@@ -21609,7 +21493,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -21721,7 +21604,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -21837,7 +21719,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -21952,7 +21833,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -22074,7 +21954,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -22186,7 +22065,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| V.Unmapped<'python:as_pattern'>
 				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
@@ -41724,7 +41602,6 @@ export interface PythonMap extends V.GrammarMap {
 
 declare module '@sittir/types/vocabulary' {
 	interface UnmappedKinds {
-		readonly 'python:as_pattern': T.AsPattern.Parsed;
 		readonly 'python:key_value_pattern': T.KeyValuePattern.Parsed;
 	}
 }

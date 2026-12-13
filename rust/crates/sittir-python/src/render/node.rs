@@ -152,7 +152,7 @@ pub enum AnyNode {
     #[kind(kind::TYPED_DEFAULT_PARAMETER)]
     TypedDefaultParameter(Box<TypedDefaultParameterNode>),
     #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
+    AsPattern(Box<AsPatternNode>),
     #[kind(kind::NOT_OPERATOR)]
     NotOperator(NotOperatorNode),
     #[kind(kind::BOOLEAN_OPERATOR)]
@@ -2929,8 +2929,6 @@ pub enum ExpressionNode {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
 }
@@ -2945,7 +2943,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::PrimaryExpression(t) => t.prepare(ctx),
             ExpressionNode::ConditionalExpression(t) => t.prepare(ctx),
             ExpressionNode::NamedExpression(t) => t.prepare(ctx),
-            ExpressionNode::AsPattern(t) => t.prepare(ctx),
             ExpressionNode::Verbatim(t) => t.prepare(ctx),
         }
     }
@@ -2958,7 +2955,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::PrimaryExpression(t) => t.gap_edges(),
             ExpressionNode::ConditionalExpression(t) => t.gap_edges(),
             ExpressionNode::NamedExpression(t) => t.gap_edges(),
-            ExpressionNode::AsPattern(t) => t.gap_edges(),
             ExpressionNode::Verbatim(t) => t.gap_edges(),
         }
     }
@@ -2971,7 +2967,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::PrimaryExpression(t) => t.snapshot_edge(),
             ExpressionNode::ConditionalExpression(t) => t.snapshot_edge(),
             ExpressionNode::NamedExpression(t) => t.snapshot_edge(),
-            ExpressionNode::AsPattern(t) => t.snapshot_edge(),
             ExpressionNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
@@ -2984,7 +2979,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::PrimaryExpression(t) => t.source_coordinate(),
             ExpressionNode::ConditionalExpression(t) => t.source_coordinate(),
             ExpressionNode::NamedExpression(t) => t.source_coordinate(),
-            ExpressionNode::AsPattern(t) => t.source_coordinate(),
             ExpressionNode::Verbatim(t) => t.source_coordinate(),
         }
     }
@@ -3006,7 +3000,6 @@ impl ::sittir_core::view::KindOf for ExpressionNode {
             Self::PrimaryExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => false,
         }
     }
@@ -3029,7 +3022,6 @@ impl ::sittir_core::view::KindOf for ExpressionNodeRecord<'_> {
             Self::PrimaryExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => false,
         }
     }
@@ -4939,8 +4931,6 @@ pub enum ExpressionStatementContentNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::EXPRESSION_STATEMENT_TUPLE)]
     ExpressionStatementTuple(ExpressionStatementTupleNode),
     #[kind(kind::ASSIGNMENT_EQ)]
@@ -5011,7 +5001,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::RestPattern(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            ExpressionStatementContentNodeSlot::AsPattern(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::AssignmentEq(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::AssignmentType(t) => t.prepare(ctx),
@@ -5066,7 +5055,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::RestPattern(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::NamedExpression(t) => t.gap_edges(),
-            ExpressionStatementContentNodeSlot::AsPattern(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::AssignmentEq(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::AssignmentType(t) => t.gap_edges(),
@@ -5121,7 +5109,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::RestPattern(t) => t.snapshot_edge(),
             ExpressionStatementContentNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             ExpressionStatementContentNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::AsPattern(t) => t.snapshot_edge(),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(t) => t.snapshot_edge(),
             ExpressionStatementContentNodeSlot::AssignmentEq(t) => t.snapshot_edge(),
             ExpressionStatementContentNodeSlot::AssignmentType(t) => t.snapshot_edge(),
@@ -5176,7 +5163,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::RestPattern(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            ExpressionStatementContentNodeSlot::AsPattern(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::AssignmentEq(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::AssignmentType(t) => t.source_coordinate(),
@@ -5240,7 +5226,6 @@ impl ::sittir_core::view::KindOf for ExpressionStatementContentNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionStatementTuple(inner) => inner.kind_in(kinds),
             Self::AssignmentEq(inner) => inner.kind_in(kinds),
             Self::AssignmentType(inner) => inner.kind_in(kinds),
@@ -5298,7 +5283,6 @@ impl ::sittir_core::render::Render for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::RestPattern(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::ConditionalExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::NamedExpression(inner) => inner.render(w),
-            ExpressionStatementContentNodeSlot::AsPattern(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::AssignmentEq(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::AssignmentType(inner) => inner.render(w),
@@ -5357,7 +5341,6 @@ impl ::sittir_core::view::KindOf for ExpressionStatementContentNodeSlotRecord<'_
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionStatementTuple(inner) => inner.kind_in(kinds),
             Self::AssignmentEq(inner) => inner.kind_in(kinds),
             Self::AssignmentType(inner) => inner.kind_in(kinds),
@@ -5415,7 +5398,6 @@ impl ::sittir_core::render::Render for ExpressionStatementContentNodeSlotRecord<
             ExpressionStatementContentNodeSlotRecord::RestPattern(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            ExpressionStatementContentNodeSlotRecord::AsPattern(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::ExpressionStatementTuple(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::AssignmentEq(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::AssignmentType(inner) => inner.render(w),
@@ -5513,8 +5495,6 @@ pub enum ReturnStatementExpressionsNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::EXPRESSION_LIST)]
     ExpressionList(ExpressionListNode),
     #[kind(kind::TRUE)]
@@ -5575,7 +5555,6 @@ impl ::sittir_core::prepare::Prepare for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::RestPattern(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            ReturnStatementExpressionsNodeSlot::AsPattern(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::ExpressionList(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::True(_) => Ok(()),
             ReturnStatementExpressionsNodeSlot::False(_) => Ok(()),
@@ -5625,7 +5604,6 @@ impl ::sittir_core::prepare::Prepare for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::RestPattern(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::NamedExpression(t) => t.gap_edges(),
-            ReturnStatementExpressionsNodeSlot::AsPattern(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::ExpressionList(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::True(edges) => Some(edges),
             ReturnStatementExpressionsNodeSlot::False(edges) => Some(edges),
@@ -5675,7 +5653,6 @@ impl ::sittir_core::prepare::Prepare for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::RestPattern(t) => t.snapshot_edge(),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             ReturnStatementExpressionsNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            ReturnStatementExpressionsNodeSlot::AsPattern(t) => t.snapshot_edge(),
             ReturnStatementExpressionsNodeSlot::ExpressionList(t) => t.snapshot_edge(),
             ReturnStatementExpressionsNodeSlot::True(_) => None,
             ReturnStatementExpressionsNodeSlot::False(_) => None,
@@ -5725,7 +5702,6 @@ impl ::sittir_core::prepare::Prepare for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::RestPattern(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            ReturnStatementExpressionsNodeSlot::AsPattern(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::ExpressionList(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::True(_) => None,
             ReturnStatementExpressionsNodeSlot::False(_) => None,
@@ -5784,7 +5760,6 @@ impl ::sittir_core::view::KindOf for ReturnStatementExpressionsNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -5837,7 +5812,6 @@ impl ::sittir_core::render::Render for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::RestPattern(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::NamedExpression(inner) => inner.render(w),
-            ReturnStatementExpressionsNodeSlot::AsPattern(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::ExpressionList(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             ReturnStatementExpressionsNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -5891,7 +5865,6 @@ impl ::sittir_core::view::KindOf for ReturnStatementExpressionsNodeSlotRecord<'_
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -5944,7 +5917,6 @@ impl ::sittir_core::render::Render for ReturnStatementExpressionsNodeSlotRecord<
             ReturnStatementExpressionsNodeSlotRecord::RestPattern(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            ReturnStatementExpressionsNodeSlotRecord::AsPattern(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::ExpressionList(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             ReturnStatementExpressionsNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -6251,6 +6223,520 @@ impl ::sittir_core::render::Render for ForStatementTargetNodeSlotRecord<'_> {
             ForStatementTargetNodeSlotRecord::ListPattern(inner) => inner.render(w),
             ForStatementTargetNodeSlotRecord::BareTuplePattern(inner) => inner.render(w),
             ForStatementTargetNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = WithItemValueNodeSlotRecord)]
+pub enum WithItemValueNodeSlot {
+    #[kind(kind::COMPARISON_OPERATOR)]
+    ComparisonOperator(ComparisonOperatorNode),
+    #[kind(kind::NOT_OPERATOR)]
+    NotOperator(NotOperatorNode),
+    #[kind(kind::BOOLEAN_OPERATOR)]
+    BooleanOperator(BooleanOperatorNode),
+    #[kind(display(kind::LAMBDA_EXPRESSION))]
+    LambdaExpression(LambdaExpressionNode),
+    #[kind(kind::AWAIT)]
+    Await(AwaitNode),
+    #[kind(kind::BINARY_OPERATOR)]
+    BinaryOperator(BinaryOperatorNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::STRING)]
+    String(StringNode),
+    #[kind(kind::CONCATENATED_STRING)]
+    ConcatenatedString(ConcatenatedStringNode),
+    #[kind(kind::INTEGER_HEX_LONG)]
+    IntegerHexLong(IntegerHexLongNode),
+    #[kind(kind::INTEGER_HEX_PLAIN)]
+    IntegerHexPlain(IntegerHexPlainNode),
+    #[kind(kind::INTEGER_OCTAL_LONG)]
+    IntegerOctalLong(IntegerOctalLongNode),
+    #[kind(kind::INTEGER_OCTAL_PLAIN)]
+    IntegerOctalPlain(IntegerOctalPlainNode),
+    #[kind(kind::INTEGER_BINARY_LONG)]
+    IntegerBinaryLong(IntegerBinaryLongNode),
+    #[kind(kind::INTEGER_BINARY_PLAIN)]
+    IntegerBinaryPlain(IntegerBinaryPlainNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_LONG)]
+    IntegerLegacyOctalLong(IntegerLegacyOctalLongNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_PLAIN)]
+    IntegerLegacyOctalPlain(IntegerLegacyOctalPlainNode),
+    #[kind(kind::INTEGER_DECIMAL_LONG)]
+    IntegerDecimalLong(IntegerDecimalLongNode),
+    #[kind(kind::INTEGER_DECIMAL_IMAGINARY)]
+    IntegerDecimalImaginary(IntegerDecimalImaginaryNode),
+    #[kind(kind::INTEGER_DECIMAL_PLAIN)]
+    IntegerDecimalPlain(IntegerDecimalPlainNode),
+    #[kind(kind::FLOAT_POINT)]
+    FloatPoint(FloatPointNode),
+    #[kind(kind::FLOAT_LEADING_POINT)]
+    FloatLeadingPoint(FloatLeadingPointNode),
+    #[kind(kind::FLOAT_SCIENTIFIC)]
+    FloatScientific(FloatScientificNode),
+    #[kind(kind::UNARY_OPERATOR)]
+    UnaryOperator(UnaryOperatorNode),
+    #[kind(kind::ATTRIBUTE)]
+    Attribute(AttributeNode),
+    #[kind(kind::SUBSCRIPT)]
+    Subscript(SubscriptNode),
+    #[kind(kind::CALL)]
+    Call(CallNode),
+    #[kind(kind::LIST)]
+    List(ListNode),
+    #[kind(kind::LIST_COMPREHENSION)]
+    ListComprehension(ListComprehensionNode),
+    #[kind(kind::DICTIONARY)]
+    Dictionary(DictionaryNode),
+    #[kind(kind::DICTIONARY_COMPREHENSION)]
+    DictionaryComprehension(DictionaryComprehensionNode),
+    #[kind(kind::SET)]
+    Set(SetNode),
+    #[kind(kind::SET_COMPREHENSION)]
+    SetComprehension(SetComprehensionNode),
+    #[kind(kind::TUPLE)]
+    Tuple(TupleNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::GENERATOR_EXPRESSION)]
+    GeneratorExpression(GeneratorExpressionNode),
+    #[kind(display(kind::REST_PATTERN))]
+    RestPattern(RestPatternNode),
+    #[kind(kind::CONDITIONAL_EXPRESSION)]
+    ConditionalExpression(ConditionalExpressionNode),
+    #[kind(kind::NAMED_EXPRESSION)]
+    NamedExpression(NamedExpressionNode),
+    #[kind(kind::AS_PATTERN)]
+    AsPattern(Box<AsPatternNode>),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::sittir_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::sittir_core::options::Edges),
+    #[kind(kind::NONE)]
+    #[node(edged)]
+    None(::sittir_core::options::Edges),
+    #[kind(kind::ELLIPSIS)]
+    #[node(edged)]
+    Ellipsis(::sittir_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for WithItemValueNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            WithItemValueNodeSlot::ComparisonOperator(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::NotOperator(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::BooleanOperator(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::LambdaExpression(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Await(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::BinaryOperator(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Identifier(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::String(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::FloatPoint(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::FloatScientific(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::UnaryOperator(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Attribute(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Subscript(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Call(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::List(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::ListComprehension(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Dictionary(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Set(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::SetComprehension(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::Tuple(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::RestPattern(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::NamedExpression(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::AsPattern(t) => t.prepare(ctx),
+            WithItemValueNodeSlot::True(_) => Ok(()),
+            WithItemValueNodeSlot::False(_) => Ok(()),
+            WithItemValueNodeSlot::None(_) => Ok(()),
+            WithItemValueNodeSlot::Ellipsis(_) => Ok(()),
+            WithItemValueNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            WithItemValueNodeSlot::ComparisonOperator(t) => t.gap_edges(),
+            WithItemValueNodeSlot::NotOperator(t) => t.gap_edges(),
+            WithItemValueNodeSlot::BooleanOperator(t) => t.gap_edges(),
+            WithItemValueNodeSlot::LambdaExpression(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Await(t) => t.gap_edges(),
+            WithItemValueNodeSlot::BinaryOperator(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Identifier(t) => t.gap_edges(),
+            WithItemValueNodeSlot::String(t) => t.gap_edges(),
+            WithItemValueNodeSlot::ConcatenatedString(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerHexLong(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
+            WithItemValueNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
+            WithItemValueNodeSlot::FloatPoint(t) => t.gap_edges(),
+            WithItemValueNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
+            WithItemValueNodeSlot::FloatScientific(t) => t.gap_edges(),
+            WithItemValueNodeSlot::UnaryOperator(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Attribute(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Subscript(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Call(t) => t.gap_edges(),
+            WithItemValueNodeSlot::List(t) => t.gap_edges(),
+            WithItemValueNodeSlot::ListComprehension(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Dictionary(t) => t.gap_edges(),
+            WithItemValueNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Set(t) => t.gap_edges(),
+            WithItemValueNodeSlot::SetComprehension(t) => t.gap_edges(),
+            WithItemValueNodeSlot::Tuple(t) => t.gap_edges(),
+            WithItemValueNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            WithItemValueNodeSlot::GeneratorExpression(t) => t.gap_edges(),
+            WithItemValueNodeSlot::RestPattern(t) => t.gap_edges(),
+            WithItemValueNodeSlot::ConditionalExpression(t) => t.gap_edges(),
+            WithItemValueNodeSlot::NamedExpression(t) => t.gap_edges(),
+            WithItemValueNodeSlot::AsPattern(t) => t.gap_edges(),
+            WithItemValueNodeSlot::True(edges) => Some(edges),
+            WithItemValueNodeSlot::False(edges) => Some(edges),
+            WithItemValueNodeSlot::None(edges) => Some(edges),
+            WithItemValueNodeSlot::Ellipsis(edges) => Some(edges),
+            WithItemValueNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            WithItemValueNodeSlot::ComparisonOperator(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::NotOperator(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::BooleanOperator(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::LambdaExpression(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Await(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::BinaryOperator(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Identifier(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::String(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::ConcatenatedString(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerHexLong(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerHexPlain(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerOctalLong(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerOctalPlain(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerBinaryLong(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerBinaryPlain(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerLegacyOctalLong(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerLegacyOctalPlain(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerDecimalLong(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerDecimalImaginary(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::IntegerDecimalPlain(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::FloatPoint(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::FloatLeadingPoint(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::FloatScientific(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::UnaryOperator(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Attribute(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Subscript(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Call(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::List(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::ListComprehension(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Dictionary(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::DictionaryComprehension(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Set(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::SetComprehension(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::Tuple(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::GeneratorExpression(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::RestPattern(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::NamedExpression(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::AsPattern(t) => t.snapshot_edge(),
+            WithItemValueNodeSlot::True(_) => None,
+            WithItemValueNodeSlot::False(_) => None,
+            WithItemValueNodeSlot::None(_) => None,
+            WithItemValueNodeSlot::Ellipsis(_) => None,
+            WithItemValueNodeSlot::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            WithItemValueNodeSlot::ComparisonOperator(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::NotOperator(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::BooleanOperator(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::LambdaExpression(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Await(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::BinaryOperator(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Identifier(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::String(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::FloatPoint(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::FloatScientific(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::UnaryOperator(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Attribute(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Subscript(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Call(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::List(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::ListComprehension(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Dictionary(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Set(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::SetComprehension(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::Tuple(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::RestPattern(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::NamedExpression(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::AsPattern(t) => t.source_coordinate(),
+            WithItemValueNodeSlot::True(_) => None,
+            WithItemValueNodeSlot::False(_) => None,
+            WithItemValueNodeSlot::None(_) => None,
+            WithItemValueNodeSlot::Ellipsis(_) => None,
+            WithItemValueNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for WithItemValueNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::LambdaExpression(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::RestPattern(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::AsPattern(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::sittir_core::types::KindId(63)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(99), ::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for WithItemValueNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            WithItemValueNodeSlot::ComparisonOperator(inner) => inner.render(w),
+            WithItemValueNodeSlot::NotOperator(inner) => inner.render(w),
+            WithItemValueNodeSlot::BooleanOperator(inner) => inner.render(w),
+            WithItemValueNodeSlot::LambdaExpression(inner) => inner.render(w),
+            WithItemValueNodeSlot::Await(inner) => inner.render(w),
+            WithItemValueNodeSlot::BinaryOperator(inner) => inner.render(w),
+            WithItemValueNodeSlot::Identifier(inner) => inner.render(w),
+            WithItemValueNodeSlot::String(inner) => inner.render(w),
+            WithItemValueNodeSlot::ConcatenatedString(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerHexLong(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerHexPlain(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerOctalLong(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
+            WithItemValueNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
+            WithItemValueNodeSlot::FloatPoint(inner) => inner.render(w),
+            WithItemValueNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
+            WithItemValueNodeSlot::FloatScientific(inner) => inner.render(w),
+            WithItemValueNodeSlot::UnaryOperator(inner) => inner.render(w),
+            WithItemValueNodeSlot::Attribute(inner) => inner.render(w),
+            WithItemValueNodeSlot::Subscript(inner) => inner.render(w),
+            WithItemValueNodeSlot::Call(inner) => inner.render(w),
+            WithItemValueNodeSlot::List(inner) => inner.render(w),
+            WithItemValueNodeSlot::ListComprehension(inner) => inner.render(w),
+            WithItemValueNodeSlot::Dictionary(inner) => inner.render(w),
+            WithItemValueNodeSlot::DictionaryComprehension(inner) => inner.render(w),
+            WithItemValueNodeSlot::Set(inner) => inner.render(w),
+            WithItemValueNodeSlot::SetComprehension(inner) => inner.render(w),
+            WithItemValueNodeSlot::Tuple(inner) => inner.render(w),
+            WithItemValueNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            WithItemValueNodeSlot::GeneratorExpression(inner) => inner.render(w),
+            WithItemValueNodeSlot::RestPattern(inner) => inner.render(w),
+            WithItemValueNodeSlot::ConditionalExpression(inner) => inner.render(w),
+            WithItemValueNodeSlot::NamedExpression(inner) => inner.render(w),
+            WithItemValueNodeSlot::AsPattern(inner) => inner.as_ref().render(w),
+            WithItemValueNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
+            WithItemValueNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
+            WithItemValueNodeSlot::None(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(70), edges, w, render_none),
+            WithItemValueNodeSlot::Ellipsis(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(63), edges, w, render_ellipsis),
+            WithItemValueNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for WithItemValueNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::LambdaExpression(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::RestPattern(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::AsPattern(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::sittir_core::types::KindId(63)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(99), ::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for WithItemValueNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            WithItemValueNodeSlotRecord::ComparisonOperator(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::NotOperator(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::BooleanOperator(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::LambdaExpression(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Await(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Identifier(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::String(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::FloatPoint(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::FloatScientific(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Attribute(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Subscript(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Call(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::List(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::ListComprehension(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Dictionary(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Set(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::SetComprehension(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::Tuple(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::RestPattern(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::NamedExpression(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::AsPattern(inner) => inner.render(w),
+            WithItemValueNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
+            WithItemValueNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
+            WithItemValueNodeSlotRecord::None(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(70), edges, w, render_none),
+            WithItemValueNodeSlotRecord::Ellipsis(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(63), edges, w, render_ellipsis),
+            WithItemValueNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -7656,8 +8142,6 @@ pub enum AugmentedAssignmentRightNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::EXPRESSION_LIST)]
     ExpressionList(ExpressionListNode),
     #[kind(display(kind::BARE_TUPLE_PATTERN))]
@@ -7722,7 +8206,6 @@ impl ::sittir_core::prepare::Prepare for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::RestPattern(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            AugmentedAssignmentRightNodeSlot::AsPattern(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::ExpressionList(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::BareTuplePattern(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::Yield(t) => t.prepare(ctx),
@@ -7774,7 +8257,6 @@ impl ::sittir_core::prepare::Prepare for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::RestPattern(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::NamedExpression(t) => t.gap_edges(),
-            AugmentedAssignmentRightNodeSlot::AsPattern(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::ExpressionList(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::BareTuplePattern(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::Yield(t) => t.gap_edges(),
@@ -7826,7 +8308,6 @@ impl ::sittir_core::prepare::Prepare for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::RestPattern(t) => t.snapshot_edge(),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             AugmentedAssignmentRightNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            AugmentedAssignmentRightNodeSlot::AsPattern(t) => t.snapshot_edge(),
             AugmentedAssignmentRightNodeSlot::ExpressionList(t) => t.snapshot_edge(),
             AugmentedAssignmentRightNodeSlot::BareTuplePattern(t) => t.snapshot_edge(),
             AugmentedAssignmentRightNodeSlot::Yield(t) => t.snapshot_edge(),
@@ -7878,7 +8359,6 @@ impl ::sittir_core::prepare::Prepare for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::RestPattern(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            AugmentedAssignmentRightNodeSlot::AsPattern(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::ExpressionList(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::BareTuplePattern(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::Yield(t) => t.source_coordinate(),
@@ -7939,7 +8419,6 @@ impl ::sittir_core::view::KindOf for AugmentedAssignmentRightNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
@@ -7994,7 +8473,6 @@ impl ::sittir_core::render::Render for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::RestPattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::NamedExpression(inner) => inner.render(w),
-            AugmentedAssignmentRightNodeSlot::AsPattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::ExpressionList(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::BareTuplePattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::Yield(inner) => inner.render(w),
@@ -8050,7 +8528,6 @@ impl ::sittir_core::view::KindOf for AugmentedAssignmentRightNodeSlotRecord<'_> 
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
@@ -8105,7 +8582,6 @@ impl ::sittir_core::render::Render for AugmentedAssignmentRightNodeSlotRecord<'_
             AugmentedAssignmentRightNodeSlotRecord::RestPattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            AugmentedAssignmentRightNodeSlotRecord::AsPattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::ExpressionList(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::BareTuplePattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::Yield(inner) => inner.render(w),
@@ -8202,8 +8678,6 @@ pub enum YieldContentNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::EXPRESSION_LIST)]
     ExpressionList(ExpressionListNode),
     #[kind(kind::TRUE)]
@@ -8265,7 +8739,6 @@ impl ::sittir_core::prepare::Prepare for YieldContentNodeSlot {
             YieldContentNodeSlot::RestPattern(t) => t.prepare(ctx),
             YieldContentNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             YieldContentNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            YieldContentNodeSlot::AsPattern(t) => t.prepare(ctx),
             YieldContentNodeSlot::ExpressionList(t) => t.prepare(ctx),
             YieldContentNodeSlot::True(_) => Ok(()),
             YieldContentNodeSlot::False(_) => Ok(()),
@@ -8316,7 +8789,6 @@ impl ::sittir_core::prepare::Prepare for YieldContentNodeSlot {
             YieldContentNodeSlot::RestPattern(t) => t.gap_edges(),
             YieldContentNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             YieldContentNodeSlot::NamedExpression(t) => t.gap_edges(),
-            YieldContentNodeSlot::AsPattern(t) => t.gap_edges(),
             YieldContentNodeSlot::ExpressionList(t) => t.gap_edges(),
             YieldContentNodeSlot::True(edges) => Some(edges),
             YieldContentNodeSlot::False(edges) => Some(edges),
@@ -8367,7 +8839,6 @@ impl ::sittir_core::prepare::Prepare for YieldContentNodeSlot {
             YieldContentNodeSlot::RestPattern(t) => t.snapshot_edge(),
             YieldContentNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             YieldContentNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            YieldContentNodeSlot::AsPattern(t) => t.snapshot_edge(),
             YieldContentNodeSlot::ExpressionList(t) => t.snapshot_edge(),
             YieldContentNodeSlot::True(_) => None,
             YieldContentNodeSlot::False(_) => None,
@@ -8418,7 +8889,6 @@ impl ::sittir_core::prepare::Prepare for YieldContentNodeSlot {
             YieldContentNodeSlot::RestPattern(t) => t.source_coordinate(),
             YieldContentNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             YieldContentNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            YieldContentNodeSlot::AsPattern(t) => t.source_coordinate(),
             YieldContentNodeSlot::ExpressionList(t) => t.source_coordinate(),
             YieldContentNodeSlot::True(_) => None,
             YieldContentNodeSlot::False(_) => None,
@@ -8478,7 +8948,6 @@ impl ::sittir_core::view::KindOf for YieldContentNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -8532,7 +9001,6 @@ impl ::sittir_core::render::Render for YieldContentNodeSlot {
             YieldContentNodeSlot::RestPattern(inner) => inner.render(w),
             YieldContentNodeSlot::ConditionalExpression(inner) => inner.render(w),
             YieldContentNodeSlot::NamedExpression(inner) => inner.render(w),
-            YieldContentNodeSlot::AsPattern(inner) => inner.render(w),
             YieldContentNodeSlot::ExpressionList(inner) => inner.render(w),
             YieldContentNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             YieldContentNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -8587,7 +9055,6 @@ impl ::sittir_core::view::KindOf for YieldContentNodeSlotRecord<'_> {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -8641,7 +9108,6 @@ impl ::sittir_core::render::Render for YieldContentNodeSlotRecord<'_> {
             YieldContentNodeSlotRecord::RestPattern(inner) => inner.render(w),
             YieldContentNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             YieldContentNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            YieldContentNodeSlotRecord::AsPattern(inner) => inner.render(w),
             YieldContentNodeSlotRecord::ExpressionList(inner) => inner.render(w),
             YieldContentNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             YieldContentNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -8914,8 +9380,6 @@ pub enum TypeContentNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::SPLAT_TYPE)]
     SplatType(SplatTypeNode),
     #[kind(kind::GENERIC_TYPE)]
@@ -8984,7 +9448,6 @@ impl ::sittir_core::prepare::Prepare for TypeContentNodeSlot {
             TypeContentNodeSlot::RestPattern(t) => t.prepare(ctx),
             TypeContentNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             TypeContentNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            TypeContentNodeSlot::AsPattern(t) => t.prepare(ctx),
             TypeContentNodeSlot::SplatType(t) => t.prepare(ctx),
             TypeContentNodeSlot::GenericType(t) => t.prepare(ctx),
             TypeContentNodeSlot::UnionType(t) => t.prepare(ctx),
@@ -9038,7 +9501,6 @@ impl ::sittir_core::prepare::Prepare for TypeContentNodeSlot {
             TypeContentNodeSlot::RestPattern(t) => t.gap_edges(),
             TypeContentNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             TypeContentNodeSlot::NamedExpression(t) => t.gap_edges(),
-            TypeContentNodeSlot::AsPattern(t) => t.gap_edges(),
             TypeContentNodeSlot::SplatType(t) => t.gap_edges(),
             TypeContentNodeSlot::GenericType(t) => t.gap_edges(),
             TypeContentNodeSlot::UnionType(t) => t.gap_edges(),
@@ -9092,7 +9554,6 @@ impl ::sittir_core::prepare::Prepare for TypeContentNodeSlot {
             TypeContentNodeSlot::RestPattern(t) => t.snapshot_edge(),
             TypeContentNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             TypeContentNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            TypeContentNodeSlot::AsPattern(t) => t.snapshot_edge(),
             TypeContentNodeSlot::SplatType(t) => t.snapshot_edge(),
             TypeContentNodeSlot::GenericType(t) => t.snapshot_edge(),
             TypeContentNodeSlot::UnionType(t) => t.snapshot_edge(),
@@ -9146,7 +9607,6 @@ impl ::sittir_core::prepare::Prepare for TypeContentNodeSlot {
             TypeContentNodeSlot::RestPattern(t) => t.source_coordinate(),
             TypeContentNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             TypeContentNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            TypeContentNodeSlot::AsPattern(t) => t.source_coordinate(),
             TypeContentNodeSlot::SplatType(t) => t.source_coordinate(),
             TypeContentNodeSlot::GenericType(t) => t.source_coordinate(),
             TypeContentNodeSlot::UnionType(t) => t.source_coordinate(),
@@ -9209,7 +9669,6 @@ impl ::sittir_core::view::KindOf for TypeContentNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::SplatType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::UnionType(inner) => inner.kind_in(kinds),
@@ -9266,7 +9725,6 @@ impl ::sittir_core::render::Render for TypeContentNodeSlot {
             TypeContentNodeSlot::RestPattern(inner) => inner.render(w),
             TypeContentNodeSlot::ConditionalExpression(inner) => inner.render(w),
             TypeContentNodeSlot::NamedExpression(inner) => inner.render(w),
-            TypeContentNodeSlot::AsPattern(inner) => inner.render(w),
             TypeContentNodeSlot::SplatType(inner) => inner.render(w),
             TypeContentNodeSlot::GenericType(inner) => inner.render(w),
             TypeContentNodeSlot::UnionType(inner) => inner.render(w),
@@ -9324,7 +9782,6 @@ impl ::sittir_core::view::KindOf for TypeContentNodeSlotRecord<'_> {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::SplatType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::UnionType(inner) => inner.kind_in(kinds),
@@ -9381,7 +9838,6 @@ impl ::sittir_core::render::Render for TypeContentNodeSlotRecord<'_> {
             TypeContentNodeSlotRecord::RestPattern(inner) => inner.render(w),
             TypeContentNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             TypeContentNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            TypeContentNodeSlotRecord::AsPattern(inner) => inner.render(w),
             TypeContentNodeSlotRecord::SplatType(inner) => inner.render(w),
             TypeContentNodeSlotRecord::GenericType(inner) => inner.render(w),
             TypeContentNodeSlotRecord::UnionType(inner) => inner.render(w),
@@ -9568,8 +10024,6 @@ pub enum ParenthesizedExpressionExpressionNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::YIELD)]
     Yield(YieldNode),
     #[kind(kind::TRUE)]
@@ -9630,7 +10084,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedExpressionExpressionNodeSl
             ParenthesizedExpressionExpressionNodeSlot::RestPattern(t) => t.prepare(ctx),
             ParenthesizedExpressionExpressionNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             ParenthesizedExpressionExpressionNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            ParenthesizedExpressionExpressionNodeSlot::AsPattern(t) => t.prepare(ctx),
             ParenthesizedExpressionExpressionNodeSlot::Yield(t) => t.prepare(ctx),
             ParenthesizedExpressionExpressionNodeSlot::True(_) => Ok(()),
             ParenthesizedExpressionExpressionNodeSlot::False(_) => Ok(()),
@@ -9680,7 +10133,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedExpressionExpressionNodeSl
             ParenthesizedExpressionExpressionNodeSlot::RestPattern(t) => t.gap_edges(),
             ParenthesizedExpressionExpressionNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             ParenthesizedExpressionExpressionNodeSlot::NamedExpression(t) => t.gap_edges(),
-            ParenthesizedExpressionExpressionNodeSlot::AsPattern(t) => t.gap_edges(),
             ParenthesizedExpressionExpressionNodeSlot::Yield(t) => t.gap_edges(),
             ParenthesizedExpressionExpressionNodeSlot::True(edges) => Some(edges),
             ParenthesizedExpressionExpressionNodeSlot::False(edges) => Some(edges),
@@ -9730,7 +10182,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedExpressionExpressionNodeSl
             ParenthesizedExpressionExpressionNodeSlot::RestPattern(t) => t.snapshot_edge(),
             ParenthesizedExpressionExpressionNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             ParenthesizedExpressionExpressionNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            ParenthesizedExpressionExpressionNodeSlot::AsPattern(t) => t.snapshot_edge(),
             ParenthesizedExpressionExpressionNodeSlot::Yield(t) => t.snapshot_edge(),
             ParenthesizedExpressionExpressionNodeSlot::True(_) => None,
             ParenthesizedExpressionExpressionNodeSlot::False(_) => None,
@@ -9780,7 +10231,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedExpressionExpressionNodeSl
             ParenthesizedExpressionExpressionNodeSlot::RestPattern(t) => t.source_coordinate(),
             ParenthesizedExpressionExpressionNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             ParenthesizedExpressionExpressionNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            ParenthesizedExpressionExpressionNodeSlot::AsPattern(t) => t.source_coordinate(),
             ParenthesizedExpressionExpressionNodeSlot::Yield(t) => t.source_coordinate(),
             ParenthesizedExpressionExpressionNodeSlot::True(_) => None,
             ParenthesizedExpressionExpressionNodeSlot::False(_) => None,
@@ -9839,7 +10289,6 @@ impl ::sittir_core::view::KindOf for ParenthesizedExpressionExpressionNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -9892,7 +10341,6 @@ impl ::sittir_core::render::Render for ParenthesizedExpressionExpressionNodeSlot
             ParenthesizedExpressionExpressionNodeSlot::RestPattern(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlot::ConditionalExpression(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlot::NamedExpression(inner) => inner.render(w),
-            ParenthesizedExpressionExpressionNodeSlot::AsPattern(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlot::Yield(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             ParenthesizedExpressionExpressionNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -9946,7 +10394,6 @@ impl ::sittir_core::view::KindOf for ParenthesizedExpressionExpressionNodeSlotRe
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -9999,7 +10446,6 @@ impl ::sittir_core::render::Render for ParenthesizedExpressionExpressionNodeSlot
             ParenthesizedExpressionExpressionNodeSlotRecord::RestPattern(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            ParenthesizedExpressionExpressionNodeSlotRecord::AsPattern(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlotRecord::Yield(inner) => inner.render(w),
             ParenthesizedExpressionExpressionNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             ParenthesizedExpressionExpressionNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -10092,8 +10538,6 @@ pub enum CollectionElementsItemNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::YIELD)]
     Yield(YieldNode),
     #[kind(kind::LIST_SPLAT)]
@@ -10158,7 +10602,6 @@ impl ::sittir_core::prepare::Prepare for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::RestPattern(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            CollectionElementsItemNodeSlot::AsPattern(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::Yield(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::ListSplat(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(t) => t.prepare(ctx),
@@ -10210,7 +10653,6 @@ impl ::sittir_core::prepare::Prepare for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::RestPattern(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::NamedExpression(t) => t.gap_edges(),
-            CollectionElementsItemNodeSlot::AsPattern(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::Yield(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::ListSplat(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(t) => t.gap_edges(),
@@ -10262,7 +10704,6 @@ impl ::sittir_core::prepare::Prepare for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::RestPattern(t) => t.snapshot_edge(),
             CollectionElementsItemNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             CollectionElementsItemNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            CollectionElementsItemNodeSlot::AsPattern(t) => t.snapshot_edge(),
             CollectionElementsItemNodeSlot::Yield(t) => t.snapshot_edge(),
             CollectionElementsItemNodeSlot::ListSplat(t) => t.snapshot_edge(),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(t) => t.snapshot_edge(),
@@ -10314,7 +10755,6 @@ impl ::sittir_core::prepare::Prepare for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::RestPattern(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            CollectionElementsItemNodeSlot::AsPattern(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::Yield(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::ListSplat(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(t) => t.source_coordinate(),
@@ -10375,7 +10815,6 @@ impl ::sittir_core::view::KindOf for CollectionElementsItemNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
@@ -10430,7 +10869,6 @@ impl ::sittir_core::render::Render for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::RestPattern(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::ConditionalExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::NamedExpression(inner) => inner.render(w),
-            CollectionElementsItemNodeSlot::AsPattern(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::Yield(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::ListSplat(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(inner) => inner.render(w),
@@ -10486,7 +10924,6 @@ impl ::sittir_core::view::KindOf for CollectionElementsItemNodeSlotRecord<'_> {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
@@ -10541,7 +10978,6 @@ impl ::sittir_core::render::Render for CollectionElementsItemNodeSlotRecord<'_> 
             CollectionElementsItemNodeSlotRecord::RestPattern(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            CollectionElementsItemNodeSlotRecord::AsPattern(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::Yield(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::ListSplat(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::ParenthesizedListSplat(inner) => inner.render(w),
@@ -10636,8 +11072,6 @@ pub enum ForInClauseIterablesNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::TRUE)]
     #[node(edged)]
     True(::sittir_core::options::Edges),
@@ -10696,7 +11130,6 @@ impl ::sittir_core::prepare::Prepare for ForInClauseIterablesNodeSlot {
             ForInClauseIterablesNodeSlot::RestPattern(t) => t.prepare(ctx),
             ForInClauseIterablesNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             ForInClauseIterablesNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            ForInClauseIterablesNodeSlot::AsPattern(t) => t.prepare(ctx),
             ForInClauseIterablesNodeSlot::True(_) => Ok(()),
             ForInClauseIterablesNodeSlot::False(_) => Ok(()),
             ForInClauseIterablesNodeSlot::None(_) => Ok(()),
@@ -10745,7 +11178,6 @@ impl ::sittir_core::prepare::Prepare for ForInClauseIterablesNodeSlot {
             ForInClauseIterablesNodeSlot::RestPattern(t) => t.gap_edges(),
             ForInClauseIterablesNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             ForInClauseIterablesNodeSlot::NamedExpression(t) => t.gap_edges(),
-            ForInClauseIterablesNodeSlot::AsPattern(t) => t.gap_edges(),
             ForInClauseIterablesNodeSlot::True(edges) => Some(edges),
             ForInClauseIterablesNodeSlot::False(edges) => Some(edges),
             ForInClauseIterablesNodeSlot::None(edges) => Some(edges),
@@ -10794,7 +11226,6 @@ impl ::sittir_core::prepare::Prepare for ForInClauseIterablesNodeSlot {
             ForInClauseIterablesNodeSlot::RestPattern(t) => t.snapshot_edge(),
             ForInClauseIterablesNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             ForInClauseIterablesNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            ForInClauseIterablesNodeSlot::AsPattern(t) => t.snapshot_edge(),
             ForInClauseIterablesNodeSlot::True(_) => None,
             ForInClauseIterablesNodeSlot::False(_) => None,
             ForInClauseIterablesNodeSlot::None(_) => None,
@@ -10843,7 +11274,6 @@ impl ::sittir_core::prepare::Prepare for ForInClauseIterablesNodeSlot {
             ForInClauseIterablesNodeSlot::RestPattern(t) => t.source_coordinate(),
             ForInClauseIterablesNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             ForInClauseIterablesNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            ForInClauseIterablesNodeSlot::AsPattern(t) => t.source_coordinate(),
             ForInClauseIterablesNodeSlot::True(_) => None,
             ForInClauseIterablesNodeSlot::False(_) => None,
             ForInClauseIterablesNodeSlot::None(_) => None,
@@ -10901,7 +11331,6 @@ impl ::sittir_core::view::KindOf for ForInClauseIterablesNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
@@ -10953,7 +11382,6 @@ impl ::sittir_core::render::Render for ForInClauseIterablesNodeSlot {
             ForInClauseIterablesNodeSlot::RestPattern(inner) => inner.render(w),
             ForInClauseIterablesNodeSlot::ConditionalExpression(inner) => inner.render(w),
             ForInClauseIterablesNodeSlot::NamedExpression(inner) => inner.render(w),
-            ForInClauseIterablesNodeSlot::AsPattern(inner) => inner.render(w),
             ForInClauseIterablesNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             ForInClauseIterablesNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
             ForInClauseIterablesNodeSlot::None(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(70), edges, w, render_none),
@@ -11006,7 +11434,6 @@ impl ::sittir_core::view::KindOf for ForInClauseIterablesNodeSlotRecord<'_> {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
@@ -11058,7 +11485,6 @@ impl ::sittir_core::render::Render for ForInClauseIterablesNodeSlotRecord<'_> {
             ForInClauseIterablesNodeSlotRecord::RestPattern(inner) => inner.render(w),
             ForInClauseIterablesNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             ForInClauseIterablesNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            ForInClauseIterablesNodeSlotRecord::AsPattern(inner) => inner.render(w),
             ForInClauseIterablesNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             ForInClauseIterablesNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
             ForInClauseIterablesNodeSlotRecord::None(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(70), edges, w, render_none),
@@ -11532,8 +11958,6 @@ pub enum ArgumentListElementsItemNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::LIST_SPLAT)]
     ListSplat(ListSplatNode),
     #[kind(kind::DICTIONARY_SPLAT)]
@@ -11600,7 +12024,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::RestPattern(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            ArgumentListElementsItemNodeSlot::AsPattern(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::ListSplat(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::DictionarySplat(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(t) => t.prepare(ctx),
@@ -11653,7 +12076,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::RestPattern(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.gap_edges(),
-            ArgumentListElementsItemNodeSlot::AsPattern(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::ListSplat(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::DictionarySplat(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(t) => t.gap_edges(),
@@ -11706,7 +12128,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::RestPattern(t) => t.snapshot_edge(),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::AsPattern(t) => t.snapshot_edge(),
             ArgumentListElementsItemNodeSlot::ListSplat(t) => t.snapshot_edge(),
             ArgumentListElementsItemNodeSlot::DictionarySplat(t) => t.snapshot_edge(),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(t) => t.snapshot_edge(),
@@ -11759,7 +12180,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::RestPattern(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            ArgumentListElementsItemNodeSlot::AsPattern(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::ListSplat(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::DictionarySplat(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(t) => t.source_coordinate(),
@@ -11821,7 +12241,6 @@ impl ::sittir_core::view::KindOf for ArgumentListElementsItemNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::DictionarySplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
@@ -11877,7 +12296,6 @@ impl ::sittir_core::render::Render for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::RestPattern(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::NamedExpression(inner) => inner.render(w),
-            ArgumentListElementsItemNodeSlot::AsPattern(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::ListSplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::DictionarySplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(inner) => inner.render(w),
@@ -11934,7 +12352,6 @@ impl ::sittir_core::view::KindOf for ArgumentListElementsItemNodeSlotRecord<'_> 
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::DictionarySplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
@@ -11990,7 +12407,6 @@ impl ::sittir_core::render::Render for ArgumentListElementsItemNodeSlotRecord<'_
             ArgumentListElementsItemNodeSlotRecord::RestPattern(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            ArgumentListElementsItemNodeSlotRecord::AsPattern(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::ListSplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::DictionarySplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::ParenthesizedListSplat(inner) => inner.render(w),
@@ -12246,8 +12662,6 @@ pub enum SubscriptsElementsNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::SLICE)]
     Slice(Box<SliceNode>),
     #[kind(kind::TRUE)]
@@ -12308,7 +12722,6 @@ impl ::sittir_core::prepare::Prepare for SubscriptsElementsNodeSlot {
             SubscriptsElementsNodeSlot::RestPattern(t) => t.prepare(ctx),
             SubscriptsElementsNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             SubscriptsElementsNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            SubscriptsElementsNodeSlot::AsPattern(t) => t.prepare(ctx),
             SubscriptsElementsNodeSlot::Slice(t) => t.prepare(ctx),
             SubscriptsElementsNodeSlot::True(_) => Ok(()),
             SubscriptsElementsNodeSlot::False(_) => Ok(()),
@@ -12358,7 +12771,6 @@ impl ::sittir_core::prepare::Prepare for SubscriptsElementsNodeSlot {
             SubscriptsElementsNodeSlot::RestPattern(t) => t.gap_edges(),
             SubscriptsElementsNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             SubscriptsElementsNodeSlot::NamedExpression(t) => t.gap_edges(),
-            SubscriptsElementsNodeSlot::AsPattern(t) => t.gap_edges(),
             SubscriptsElementsNodeSlot::Slice(t) => t.gap_edges(),
             SubscriptsElementsNodeSlot::True(edges) => Some(edges),
             SubscriptsElementsNodeSlot::False(edges) => Some(edges),
@@ -12408,7 +12820,6 @@ impl ::sittir_core::prepare::Prepare for SubscriptsElementsNodeSlot {
             SubscriptsElementsNodeSlot::RestPattern(t) => t.snapshot_edge(),
             SubscriptsElementsNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             SubscriptsElementsNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            SubscriptsElementsNodeSlot::AsPattern(t) => t.snapshot_edge(),
             SubscriptsElementsNodeSlot::Slice(t) => t.snapshot_edge(),
             SubscriptsElementsNodeSlot::True(_) => None,
             SubscriptsElementsNodeSlot::False(_) => None,
@@ -12458,7 +12869,6 @@ impl ::sittir_core::prepare::Prepare for SubscriptsElementsNodeSlot {
             SubscriptsElementsNodeSlot::RestPattern(t) => t.source_coordinate(),
             SubscriptsElementsNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             SubscriptsElementsNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            SubscriptsElementsNodeSlot::AsPattern(t) => t.source_coordinate(),
             SubscriptsElementsNodeSlot::Slice(t) => t.source_coordinate(),
             SubscriptsElementsNodeSlot::True(_) => None,
             SubscriptsElementsNodeSlot::False(_) => None,
@@ -12517,7 +12927,6 @@ impl ::sittir_core::view::KindOf for SubscriptsElementsNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Slice(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -12570,7 +12979,6 @@ impl ::sittir_core::render::Render for SubscriptsElementsNodeSlot {
             SubscriptsElementsNodeSlot::RestPattern(inner) => inner.render(w),
             SubscriptsElementsNodeSlot::ConditionalExpression(inner) => inner.render(w),
             SubscriptsElementsNodeSlot::NamedExpression(inner) => inner.render(w),
-            SubscriptsElementsNodeSlot::AsPattern(inner) => inner.render(w),
             SubscriptsElementsNodeSlot::Slice(inner) => inner.as_ref().render(w),
             SubscriptsElementsNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             SubscriptsElementsNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -12624,7 +13032,6 @@ impl ::sittir_core::view::KindOf for SubscriptsElementsNodeSlotRecord<'_> {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::Slice(inner) => inner.kind_in(kinds),
             Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
@@ -12677,7 +13084,6 @@ impl ::sittir_core::render::Render for SubscriptsElementsNodeSlotRecord<'_> {
             SubscriptsElementsNodeSlotRecord::RestPattern(inner) => inner.render(w),
             SubscriptsElementsNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             SubscriptsElementsNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            SubscriptsElementsNodeSlotRecord::AsPattern(inner) => inner.render(w),
             SubscriptsElementsNodeSlotRecord::Slice(inner) => inner.render(w),
             SubscriptsElementsNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
             SubscriptsElementsNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
@@ -13010,8 +13416,6 @@ pub enum AssignmentEqValueNodeSlot {
     ConditionalExpression(ConditionalExpressionNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::AS_PATTERN)]
-    AsPattern(AsPatternNode),
     #[kind(kind::EXPRESSION_LIST)]
     ExpressionList(ExpressionListNode),
     #[kind(display(kind::BARE_TUPLE_PATTERN))]
@@ -13082,7 +13486,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentEqValueNodeSlot {
             AssignmentEqValueNodeSlot::RestPattern(t) => t.prepare(ctx),
             AssignmentEqValueNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
             AssignmentEqValueNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            AssignmentEqValueNodeSlot::AsPattern(t) => t.prepare(ctx),
             AssignmentEqValueNodeSlot::ExpressionList(t) => t.prepare(ctx),
             AssignmentEqValueNodeSlot::BareTuplePattern(t) => t.prepare(ctx),
             AssignmentEqValueNodeSlot::Yield(t) => t.prepare(ctx),
@@ -13137,7 +13540,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentEqValueNodeSlot {
             AssignmentEqValueNodeSlot::RestPattern(t) => t.gap_edges(),
             AssignmentEqValueNodeSlot::ConditionalExpression(t) => t.gap_edges(),
             AssignmentEqValueNodeSlot::NamedExpression(t) => t.gap_edges(),
-            AssignmentEqValueNodeSlot::AsPattern(t) => t.gap_edges(),
             AssignmentEqValueNodeSlot::ExpressionList(t) => t.gap_edges(),
             AssignmentEqValueNodeSlot::BareTuplePattern(t) => t.gap_edges(),
             AssignmentEqValueNodeSlot::Yield(t) => t.gap_edges(),
@@ -13192,7 +13594,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentEqValueNodeSlot {
             AssignmentEqValueNodeSlot::RestPattern(t) => t.snapshot_edge(),
             AssignmentEqValueNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
             AssignmentEqValueNodeSlot::NamedExpression(t) => t.snapshot_edge(),
-            AssignmentEqValueNodeSlot::AsPattern(t) => t.snapshot_edge(),
             AssignmentEqValueNodeSlot::ExpressionList(t) => t.snapshot_edge(),
             AssignmentEqValueNodeSlot::BareTuplePattern(t) => t.snapshot_edge(),
             AssignmentEqValueNodeSlot::Yield(t) => t.snapshot_edge(),
@@ -13247,7 +13648,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentEqValueNodeSlot {
             AssignmentEqValueNodeSlot::RestPattern(t) => t.source_coordinate(),
             AssignmentEqValueNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
             AssignmentEqValueNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            AssignmentEqValueNodeSlot::AsPattern(t) => t.source_coordinate(),
             AssignmentEqValueNodeSlot::ExpressionList(t) => t.source_coordinate(),
             AssignmentEqValueNodeSlot::BareTuplePattern(t) => t.source_coordinate(),
             AssignmentEqValueNodeSlot::Yield(t) => t.source_coordinate(),
@@ -13311,7 +13711,6 @@ impl ::sittir_core::view::KindOf for AssignmentEqValueNodeSlot {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
@@ -13369,7 +13768,6 @@ impl ::sittir_core::render::Render for AssignmentEqValueNodeSlot {
             AssignmentEqValueNodeSlot::RestPattern(inner) => inner.render(w),
             AssignmentEqValueNodeSlot::ConditionalExpression(inner) => inner.render(w),
             AssignmentEqValueNodeSlot::NamedExpression(inner) => inner.render(w),
-            AssignmentEqValueNodeSlot::AsPattern(inner) => inner.render(w),
             AssignmentEqValueNodeSlot::ExpressionList(inner) => inner.render(w),
             AssignmentEqValueNodeSlot::BareTuplePattern(inner) => inner.render(w),
             AssignmentEqValueNodeSlot::Yield(inner) => inner.render(w),
@@ -13428,7 +13826,6 @@ impl ::sittir_core::view::KindOf for AssignmentEqValueNodeSlotRecord<'_> {
             Self::RestPattern(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::AsPattern(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
@@ -13486,7 +13883,6 @@ impl ::sittir_core::render::Render for AssignmentEqValueNodeSlotRecord<'_> {
             AssignmentEqValueNodeSlotRecord::RestPattern(inner) => inner.render(w),
             AssignmentEqValueNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
             AssignmentEqValueNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            AssignmentEqValueNodeSlotRecord::AsPattern(inner) => inner.render(w),
             AssignmentEqValueNodeSlotRecord::ExpressionList(inner) => inner.render(w),
             AssignmentEqValueNodeSlotRecord::BareTuplePattern(inner) => inner.render(w),
             AssignmentEqValueNodeSlotRecord::Yield(inner) => inner.render(w),
@@ -16609,7 +17005,7 @@ pub struct WithItemNode {
     height: u16,
     #[wire(key = "_value")]
     #[slot(field = field::VALUE, word = 2, width = 1, forms = 3, built = 2)]
-    pub value: ::sittir_core::SlotValue<ExpressionNode>,
+    pub value: ::sittir_core::SlotValue<WithItemValueNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for WithItemNode {
@@ -19332,10 +19728,10 @@ pub struct AsPatternNode {
     height: u16,
     #[wire(key = "_expression")]
     #[slot(field = field::EXPRESSION, word = 2, width = 1, forms = 3, built = 2)]
-    pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
+    pub expression: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_alias")]
     #[slot(field = field::ALIAS, word = 3, width = 1, forms = 1, built = 3)]
-    pub alias: ::sittir_core::SlotValue<Box<AsPatternTargetNode>>,
+    pub alias: ::sittir_core::SlotValue<AsPatternTargetNode>,
 }
 
 impl ::sittir_core::view::KindOf for AsPatternNode {
@@ -29421,7 +29817,7 @@ pub struct AsPatternTargetNode {
     height: u16,
     #[wire(key = "_content")]
     #[slot(word = 2, width = 1, forms = 3, built = 2)]
-    pub content: ::sittir_core::SlotValue<Box<ExpressionNode>>,
+    pub content: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
 impl ::sittir_core::view::KindOf for AsPatternTargetNode {
@@ -32770,15 +33166,6 @@ impl ::sittir_core::prepare::SeatTarget for TypedDefaultParameterNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for AsPatternNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(207)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
 impl ::sittir_core::prepare::SeatTarget for NotOperatorNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(211)) {
@@ -33414,7 +33801,6 @@ impl ::sittir_core::prepare::SeatTarget for ExpressionNode {
             Self::PrimaryExpression(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Verbatim { .. } => None,
         }
     }
@@ -33554,7 +33940,6 @@ impl ::sittir_core::prepare::SeatTarget for ExpressionStatementContentNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::AssignmentEq(t) => t.seat_target(table, ctx),
             Self::AssignmentType(t) => t.seat_target(table, ctx),
             Self::AssignmentTyped(t) => t.seat_target(table, ctx),
@@ -33596,7 +33981,6 @@ impl ::sittir_core::prepare::SeatTarget for ReturnStatementExpressionsNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::ExpressionList { .. } | Self::Verbatim { .. } => None,
         }
     }
@@ -33620,6 +34004,42 @@ impl ::sittir_core::prepare::SeatTarget for ForStatementTargetNodeSlot {
             Self::TuplePattern(t) => t.seat_target(table, ctx),
             Self::ListPattern(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::BareTuplePattern { .. } | Self::Verbatim { .. } => None,
+        }
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for WithItemValueNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::ComparisonOperator(t) => t.seat_target(table, ctx),
+            Self::NotOperator(t) => t.seat_target(table, ctx),
+            Self::BooleanOperator(t) => t.seat_target(table, ctx),
+            Self::LambdaExpression(t) => t.seat_target(table, ctx),
+            Self::Await(t) => t.seat_target(table, ctx),
+            Self::BinaryOperator(t) => t.seat_target(table, ctx),
+            Self::String(t) => t.seat_target(table, ctx),
+            Self::ConcatenatedString(t) => t.seat_target(table, ctx),
+            Self::True(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(68)).map(|site| (edges, site)),
+            Self::False(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(69)).map(|site| (edges, site)),
+            Self::None(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(70)).map(|site| (edges, site)),
+            Self::UnaryOperator(t) => t.seat_target(table, ctx),
+            Self::Attribute(t) => t.seat_target(table, ctx),
+            Self::Subscript(t) => t.seat_target(table, ctx),
+            Self::Call(t) => t.seat_target(table, ctx),
+            Self::List(t) => t.seat_target(table, ctx),
+            Self::ListComprehension(t) => t.seat_target(table, ctx),
+            Self::Dictionary(t) => t.seat_target(table, ctx),
+            Self::DictionaryComprehension(t) => t.seat_target(table, ctx),
+            Self::Set(t) => t.seat_target(table, ctx),
+            Self::SetComprehension(t) => t.seat_target(table, ctx),
+            Self::Tuple(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::GeneratorExpression(t) => t.seat_target(table, ctx),
+            Self::Ellipsis(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(63)).map(|site| (edges, site)),
+            Self::RestPattern(t) => t.seat_target(table, ctx),
+            Self::ConditionalExpression(t) => t.seat_target(table, ctx),
+            Self::NamedExpression(t) => t.seat_target(table, ctx),
+            Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::AsPattern { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -33722,7 +34142,6 @@ impl ::sittir_core::prepare::SeatTarget for AugmentedAssignmentRightNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Yield(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::ExpressionList { .. } | Self::BareTuplePattern { .. } | Self::Verbatim { .. } => None,
         }
@@ -33760,7 +34179,6 @@ impl ::sittir_core::prepare::SeatTarget for YieldContentNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::YieldFromClause { .. } | Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::ExpressionList { .. } | Self::Verbatim { .. } => None,
         }
     }
@@ -33816,7 +34234,6 @@ impl ::sittir_core::prepare::SeatTarget for TypeContentNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::SplatType(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
             Self::UnionType(t) => t.seat_target(table, ctx),
@@ -33867,7 +34284,6 @@ impl ::sittir_core::prepare::SeatTarget for ParenthesizedExpressionExpressionNod
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Yield(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::Verbatim { .. } => None,
         }
@@ -33905,7 +34321,6 @@ impl ::sittir_core::prepare::SeatTarget for CollectionElementsItemNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Yield(t) => t.seat_target(table, ctx),
             Self::ListSplat(t) => t.seat_target(table, ctx),
             Self::ParenthesizedListSplat(t) => t.seat_target(table, ctx),
@@ -33945,7 +34360,6 @@ impl ::sittir_core::prepare::SeatTarget for ForInClauseIterablesNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::Verbatim { .. } => None,
         }
     }
@@ -33982,7 +34396,6 @@ impl ::sittir_core::prepare::SeatTarget for ArgumentListElementsItemNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::ListSplat(t) => t.seat_target(table, ctx),
             Self::DictionarySplat(t) => t.seat_target(table, ctx),
             Self::ParenthesizedListSplat(t) => t.seat_target(table, ctx),
@@ -34041,7 +34454,6 @@ impl ::sittir_core::prepare::SeatTarget for SubscriptsElementsNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Slice(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::Verbatim { .. } => None,
         }
@@ -34097,7 +34509,6 @@ impl ::sittir_core::prepare::SeatTarget for AssignmentEqValueNodeSlot {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::Yield(t) => t.seat_target(table, ctx),
             Self::AssignmentEq(t) => t.seat_target(table, ctx),
             Self::AssignmentType(t) => t.seat_target(table, ctx),
@@ -34200,7 +34611,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ListPattern(t) => t.seat_target(table, ctx),
             Self::DefaultParameter(t) => t.seat_target(table, ctx),
             Self::TypedDefaultParameter(t) => t.seat_target(table, ctx),
-            Self::AsPattern(t) => t.seat_target(table, ctx),
             Self::NotOperator(t) => t.seat_target(table, ctx),
             Self::BooleanOperator(t) => t.seat_target(table, ctx),
             Self::BinaryOperator(t) => t.seat_target(table, ctx),
@@ -34260,7 +34670,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::RestPattern(t) => t.seat_target(table, ctx),
             Self::MapRestPattern(t) => t.seat_target(table, ctx),
             Self::LambdaExpression(t) => t.seat_target(table, ctx),
-            Self::Module { .. } | Self::ImportPrefix { .. } | Self::RelativeImport { .. } | Self::ImportList { .. } | Self::Chevron { .. } | Self::NamedExpressionLhs { .. } | Self::ElifClause { .. } | Self::ElseClause { .. } | Self::MatchBlock { .. } | Self::FinallyClause { .. } | Self::WithItem { .. } | Self::Parameters { .. } | Self::LambdaParameters { .. } | Self::TypeParameter { .. } | Self::ArgumentList { .. } | Self::Block { .. } | Self::ExpressionList { .. } | Self::SimplePattern { .. } | Self::UnionPattern { .. } | Self::ParametersElements { .. } | Self::Patterns { .. } | Self::CollectionElements { .. } | Self::StringContent { .. } | Self::Interpolation { .. } | Self::FormatSpecifier { .. } | Self::FormatSpecifierText { .. } | Self::TypeConversion { .. } | Self::Identifier { .. } | Self::Comment { .. } | Self::SimpleStatementsElements { .. } | Self::Subjects { .. } | Self::WithClauseWithItems { .. } | Self::Types { .. } | Self::ArgumentListElements { .. } | Self::ListPatternCasePatterns { .. } | Self::DictPatternElements { .. } | Self::Subscripts { .. } | Self::DictionaryElements { .. } | Self::SliceGroup { .. } | Self::TypeParams { .. } | Self::TypeParamsItems { .. } | Self::TuplePatternElements { .. } | Self::TupleElements { .. } | Self::ExceptClauseExceptionAs { .. } | Self::PrintArguments { .. } | Self::PrintChevronArguments { .. } | Self::ClassPatternArguments { .. } | Self::ComprehensionClauses { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::EscapeSequenceUnicodeFixed { .. } | Self::EscapeSequenceUnicodeWide { .. } | Self::EscapeSequenceHex { .. } | Self::EscapeSequenceOctal { .. } | Self::EscapeSequenceLineBreak { .. } | Self::EscapeSequenceSimple { .. } | Self::EscapeSequenceNamed { .. } | Self::LineContinuationNewline { .. } | Self::ExceptClauseExceptionList { .. } | Self::ExceptClauseException { .. } | Self::ParenthesizedImportList { .. } | Self::ExpressionStatementTuple { .. } | Self::WithClauseBare { .. } | Self::WithClauseParen { .. } | Self::SuiteInline { .. } | Self::SuiteBlock { .. } | Self::SuiteEmpty { .. } | Self::YieldFromClause { .. } | Self::StringStart { .. } | Self::StringFragment { .. } | Self::EscapeInterpolation { .. } | Self::StringEnd { .. } | Self::BlockClassDeclaration { .. } | Self::SuiteBlockClassDeclaration { .. } | Self::Names { .. } | Self::BareTuplePattern { .. } | Self::AsPatternTarget { .. } | Self::FormatExpression { .. } | Self::MethodDeclaration { .. } | Self::WildcardImport { .. } | Self::NotEscapeSequence { .. } | Self::LineContinuationNul { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::ImportKeyword { .. } | Self::Dot { .. } | Self::FromKeyword { .. } | Self::FutureUKeyword { .. } | Self::AsKeyword { .. } | Self::Star { .. } | Self::GtGt { .. } | Self::AssertKeyword { .. } | Self::Comma { .. } | Self::ColonEq { .. } | Self::ReturnKeyword { .. } | Self::DelKeyword { .. } | Self::RaiseKeyword { .. } | Self::PassKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::IfKeyword { .. } | Self::Colon { .. } | Self::ElifKeyword { .. } | Self::ElseKeyword { .. } | Self::MatchKeyword { .. } | Self::CaseKeyword { .. } | Self::AsyncKeyword { .. } | Self::ForKeyword { .. } | Self::InKeyword { .. } | Self::WhileKeyword { .. } | Self::TryKeyword { .. } | Self::ExceptKeyword { .. } | Self::FinallyKeyword { .. } | Self::WithKeyword { .. } | Self::DefKeyword { .. } | Self::DashGt { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::StarStar { .. } | Self::GlobalKeyword { .. } | Self::NonlocalKeyword { .. } | Self::ExecKeyword { .. } | Self::TypeKeyword { .. } | Self::Eq { .. } | Self::ClassKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::At { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::Dash { .. } | Self::Plus { .. } | Self::NotKeyword { .. } | Self::AndKeyword { .. } | Self::OrKeyword { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::SlashSlash { .. } | Self::Pipe { .. } | Self::Amp { .. } | Self::Caret { .. } | Self::LtLt { .. } | Self::Tilde { .. } | Self::LambdaKeyword { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::AtEq { .. } | Self::SlashSlashEq { .. } | Self::PercentEq { .. } | Self::StarStarEq { .. } | Self::GtGtEq { .. } | Self::LtLtEq { .. } | Self::AmpEq { .. } | Self::CaretEq { .. } | Self::PipeEq { .. } | Self::YieldKeyword { .. } | Self::Bslash { .. } | Self::AwaitKeyword { .. } | Self::PrintKeyword { .. } | Self::Underscore { .. } | Self::Lt { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::GtEq { .. } | Self::Gt { .. } | Self::LtGt { .. } | Self::NotIn { .. } | Self::IsKeyword { .. } | Self::IsNot { .. } | Self::InitUKeyword { .. } | Self::Verbatim { .. } => None,
+            Self::Module { .. } | Self::ImportPrefix { .. } | Self::RelativeImport { .. } | Self::ImportList { .. } | Self::Chevron { .. } | Self::NamedExpressionLhs { .. } | Self::ElifClause { .. } | Self::ElseClause { .. } | Self::MatchBlock { .. } | Self::FinallyClause { .. } | Self::WithItem { .. } | Self::Parameters { .. } | Self::LambdaParameters { .. } | Self::TypeParameter { .. } | Self::ArgumentList { .. } | Self::Block { .. } | Self::ExpressionList { .. } | Self::SimplePattern { .. } | Self::UnionPattern { .. } | Self::ParametersElements { .. } | Self::Patterns { .. } | Self::AsPattern { .. } | Self::CollectionElements { .. } | Self::StringContent { .. } | Self::Interpolation { .. } | Self::FormatSpecifier { .. } | Self::FormatSpecifierText { .. } | Self::TypeConversion { .. } | Self::Identifier { .. } | Self::Comment { .. } | Self::SimpleStatementsElements { .. } | Self::Subjects { .. } | Self::WithClauseWithItems { .. } | Self::Types { .. } | Self::ArgumentListElements { .. } | Self::ListPatternCasePatterns { .. } | Self::DictPatternElements { .. } | Self::Subscripts { .. } | Self::DictionaryElements { .. } | Self::SliceGroup { .. } | Self::TypeParams { .. } | Self::TypeParamsItems { .. } | Self::TuplePatternElements { .. } | Self::TupleElements { .. } | Self::ExceptClauseExceptionAs { .. } | Self::PrintArguments { .. } | Self::PrintChevronArguments { .. } | Self::ClassPatternArguments { .. } | Self::ComprehensionClauses { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::EscapeSequenceUnicodeFixed { .. } | Self::EscapeSequenceUnicodeWide { .. } | Self::EscapeSequenceHex { .. } | Self::EscapeSequenceOctal { .. } | Self::EscapeSequenceLineBreak { .. } | Self::EscapeSequenceSimple { .. } | Self::EscapeSequenceNamed { .. } | Self::LineContinuationNewline { .. } | Self::ExceptClauseExceptionList { .. } | Self::ExceptClauseException { .. } | Self::ParenthesizedImportList { .. } | Self::ExpressionStatementTuple { .. } | Self::WithClauseBare { .. } | Self::WithClauseParen { .. } | Self::SuiteInline { .. } | Self::SuiteBlock { .. } | Self::SuiteEmpty { .. } | Self::YieldFromClause { .. } | Self::StringStart { .. } | Self::StringFragment { .. } | Self::EscapeInterpolation { .. } | Self::StringEnd { .. } | Self::BlockClassDeclaration { .. } | Self::SuiteBlockClassDeclaration { .. } | Self::Names { .. } | Self::BareTuplePattern { .. } | Self::AsPatternTarget { .. } | Self::FormatExpression { .. } | Self::MethodDeclaration { .. } | Self::WildcardImport { .. } | Self::NotEscapeSequence { .. } | Self::LineContinuationNul { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::ImportKeyword { .. } | Self::Dot { .. } | Self::FromKeyword { .. } | Self::FutureUKeyword { .. } | Self::AsKeyword { .. } | Self::Star { .. } | Self::GtGt { .. } | Self::AssertKeyword { .. } | Self::Comma { .. } | Self::ColonEq { .. } | Self::ReturnKeyword { .. } | Self::DelKeyword { .. } | Self::RaiseKeyword { .. } | Self::PassKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::IfKeyword { .. } | Self::Colon { .. } | Self::ElifKeyword { .. } | Self::ElseKeyword { .. } | Self::MatchKeyword { .. } | Self::CaseKeyword { .. } | Self::AsyncKeyword { .. } | Self::ForKeyword { .. } | Self::InKeyword { .. } | Self::WhileKeyword { .. } | Self::TryKeyword { .. } | Self::ExceptKeyword { .. } | Self::FinallyKeyword { .. } | Self::WithKeyword { .. } | Self::DefKeyword { .. } | Self::DashGt { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::StarStar { .. } | Self::GlobalKeyword { .. } | Self::NonlocalKeyword { .. } | Self::ExecKeyword { .. } | Self::TypeKeyword { .. } | Self::Eq { .. } | Self::ClassKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::At { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::Dash { .. } | Self::Plus { .. } | Self::NotKeyword { .. } | Self::AndKeyword { .. } | Self::OrKeyword { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::SlashSlash { .. } | Self::Pipe { .. } | Self::Amp { .. } | Self::Caret { .. } | Self::LtLt { .. } | Self::Tilde { .. } | Self::LambdaKeyword { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::AtEq { .. } | Self::SlashSlashEq { .. } | Self::PercentEq { .. } | Self::StarStarEq { .. } | Self::GtGtEq { .. } | Self::LtLtEq { .. } | Self::AmpEq { .. } | Self::CaretEq { .. } | Self::PipeEq { .. } | Self::YieldKeyword { .. } | Self::Bslash { .. } | Self::AwaitKeyword { .. } | Self::PrintKeyword { .. } | Self::Underscore { .. } | Self::Lt { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::GtEq { .. } | Self::Gt { .. } | Self::LtGt { .. } | Self::NotIn { .. } | Self::IsKeyword { .. } | Self::IsNot { .. } | Self::InitUKeyword { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -37561,7 +37971,6 @@ fn render_expression(t: &ExpressionNode, w: &mut dyn ::sittir_core::render::Rend
         ExpressionNode::PrimaryExpression(inner) => inner.render(w),
         ExpressionNode::ConditionalExpression(inner) => inner.render(w),
         ExpressionNode::NamedExpression(inner) => inner.render(w),
-        ExpressionNode::AsPattern(inner) => inner.render(w),
         ExpressionNode::Verbatim(inner) => inner.render(w),
     }
 }
@@ -37576,7 +37985,6 @@ fn render_expression_record(t: &ExpressionNodeRecord<'_>, w: &mut dyn ::sittir_c
         ExpressionNodeRecord::PrimaryExpression(inner) => inner.render(w),
         ExpressionNodeRecord::ConditionalExpression(inner) => inner.render(w),
         ExpressionNodeRecord::NamedExpression(inner) => inner.render(w),
-        ExpressionNodeRecord::AsPattern(inner) => inner.render(w),
         ExpressionNodeRecord::Verbatim(inner) => inner.render(w),
     }
 }
@@ -39230,7 +39638,7 @@ pub fn render_node_parts(
 const _: () = assert!(::core::mem::size_of::<AliasedImportNode>() <= 256, "AliasedImportNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArgumentListElementsNode>() <= 256, "ArgumentListElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArgumentListNode>() <= 256, "ArgumentListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<AsPatternNode>() <= 256, "AsPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<AsPatternNode>() > 256, "AsPatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AsPatternTargetNode>() <= 256, "AsPatternTargetNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<AssertStatementNode>() > 256, "AssertStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AssignmentEqNode>() <= 256, "AssignmentEqNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -39422,7 +39830,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldFromClauseNode>() <= 256, "YieldFromClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldNode>() <= 256, "YieldNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNameNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, ComplexPatternRealNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, ForInClauseIterablesNodeSlot, ForInClauseTrailingCommaNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, DictionaryElementsItemNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentEqValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, RestPatternPatternNodeSlot, MapRestPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, DecoratorNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, SubjectsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, ExceptClauseExceptionAsNode, CaseTuplePatternNode, CaseListPatternNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentEqNode, AssignmentTypeNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, RestPatternNode, MapRestPatternNode, AsPatternTargetNode, LambdaExpressionNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, AtNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNameNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, WithItemValueNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, ComplexPatternRealNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, ForInClauseIterablesNodeSlot, ForInClauseTrailingCommaNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, DictionaryElementsItemNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentEqValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, RestPatternPatternNodeSlot, MapRestPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, DecoratorNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, SubjectsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, ExceptClauseExceptionAsNode, CaseTuplePatternNode, CaseListPatternNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentEqNode, AssignmentTypeNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, RestPatternNode, MapRestPatternNode, AsPatternTargetNode, LambdaExpressionNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, AtNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AliasedImportNode>() == 152, "AliasedImportNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -39442,9 +39850,9 @@ const _: () = assert!(::core::mem::size_of::<ArgumentListNode>() == 64, "Argumen
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AsKeywordNode>() == 0, "AsKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AsPatternNode>() == 96, "AsPatternNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AsPatternNode>() == 432, "AsPatternNode is not the 432 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AsPatternTargetNode>() == 56, "AsPatternTargetNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AsPatternTargetNode>() == 216, "AsPatternTargetNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AssertKeywordNode>() == 0, "AssertKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -40139,6 +40547,8 @@ const _: () = assert!(::core::mem::size_of::<WithClauseParenNode>() == 64, "With
 const _: () = assert!(::core::mem::size_of::<WithClauseWithItemsNode>() == 48, "WithClauseWithItemsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<WithItemNode>() == 216, "WithItemNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<WithItemValueNodeSlot>() == 200, "WithItemValueNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<WithKeywordNode>() == 0, "WithKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

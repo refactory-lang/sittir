@@ -40,50 +40,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between as_pattern, except_clause_exception_as on ':' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "as_pattern",
-          "except_clause_exception_as"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "as_pattern"
-        ],
-        [
-          "except_clause_exception_as",
-          "except_clause_exception",
-          "except_clause"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'try'",
-          "':'",
-          "suite_inline",
-          "'except'",
-          "expression",
-          "'as'",
-          "expression"
-        ],
-        "lookahead": "':'",
-        "interpretations": [
-          "as_pattern",
-          "except_clause_exception_as"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "python",
     "message": "conflict between except_clause_exception_as, except_clause_exception_list on ':' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -275,44 +231,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between named_expression, as_pattern on 'as' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "named_expression",
-          "as_pattern"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "named_expression"
-        ],
-        [
-          "as_pattern"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_named_expression_lhs",
-          "':='",
-          "expression"
-        ],
-        "lookahead": "'as'",
-        "interpretations": [
-          "as_pattern",
-          "named_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "python",
     "message": "conflict between pattern, primary_expression on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -439,6 +357,20 @@
       "symbols": [
         "with_item",
         "_collection_elements"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "python",
+    "message": "upstream declares the conflict named_expression, as_pattern, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "named_expression",
+        "as_pattern"
       ]
     }
   },
@@ -1060,6 +992,6 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:91598: TS2345 Argument of type '[{ code: LeafLiteral<TSKindId.Identifier> | Bound | Parsed; globals: number | NamedExpression.Bound | NotOperator.Bound | BooleanOperator.Bound | BinaryOperator.Bound | UnaryOperator.Bound | ... 73 more ... | undefined; locals: number | ... 78 more ... | undefined; }]' is not assignable to parameter of type '[config: { readonly code: ConfigFieldValue<ExecStatement, \"code\">; readonly globals?: ConfigFieldValue<ExecStatement, \"globals\">; readonly locals?: ConfigFieldValue<...>; } & ..., options?: unknown] | ...'."
+    "message": "portable/build.ts:91494: TS2345 Argument of type '[{ code: LeafLiteral<TSKindId.Identifier> | Bound | Parsed; globals: number | NamedExpression.Bound | NotOperator.Bound | BooleanOperator.Bound | BinaryOperator.Bound | UnaryOperator.Bound | ... 72 more ... | undefined; locals: number | ... 77 more ... | undefined; }]' is not assignable to parameter of type '[config: { readonly code: ConfigFieldValue<ExecStatement, \"code\">; readonly globals?: ConfigFieldValue<ExecStatement, \"globals\">; readonly locals?: ConfigFieldValue<...>; } & ..., options?: unknown] | ...'."
   }
 ]

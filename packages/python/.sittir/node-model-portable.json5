@@ -9298,15 +9298,7 @@
             }
           ]
         }
-      ],
-      "container": {
-        "slot": "value",
-        "kinds": [
-          "expression"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      ]
     },
     "with_statement": {
       "vocab": "statement.resource",

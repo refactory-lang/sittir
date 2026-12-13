@@ -2963,8 +2963,10 @@ function withWithStatement(node: object, setter: string, args: readonly unknown[
 	throw new Error(`with_statement has no $with.${setter}`);
 }
 
-export function buildWithItem<V extends Admit<T.Expression>>(value: V & RefuseUndeclared<V>): T.WithItem.Bound;
-export function buildWithItem(value: Admit<T.Expression>): T.WithItem.Bound {
+export function buildWithItem<V extends Admit<T.Expression | T.AsPattern>>(
+	value: V & RefuseUndeclared<V>
+): T.WithItem.Bound;
+export function buildWithItem(value: Admit<T.Expression | T.AsPattern>): T.WithItem.Bound {
 	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
@@ -2978,7 +2980,7 @@ export function buildWithItem(value: Admit<T.Expression>): T.WithItem.Bound {
 	});
 }
 
-function buildWithItem$patch(source: object, value: Admit<T.Expression>): T.WithItem.Bound {
+function buildWithItem$patch(source: object, value: Admit<T.Expression | T.AsPattern>): T.WithItem.Bound {
 	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
@@ -2995,7 +2997,7 @@ function withWithItem(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.AsPattern>>) =>
 				rebuilt(node, handle, () => buildWithItem$patch(node, value))
 			);
 	}
@@ -6656,7 +6658,7 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 		[
 			[
 				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148, 207
+				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6681,7 +6683,7 @@ function buildAsPattern$patch(source: object, config: T.AsPattern.Config): T.AsP
 		[
 			[
 				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148, 207
+				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6729,7 +6731,7 @@ function buildAsPattern$set(
 				[
 					[
 						217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68,
-						69, 70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148, 207
+						69, 70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148
 					],
 					(v: unknown) => buildAsPatternTarget(v as never)
 				]

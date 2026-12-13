@@ -169,6 +169,14 @@ const LEGACY_OCTAL_WITNESSES = [
 
 const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 
+const AS_BINDING_PRODUCTION =
+	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
+
+const AS_OUTSIDE_WITH_WITNESSES = [
+	{ text: 'x = a as b\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'as_pattern' }], kind: 'assignment', production: AS_BINDING_PRODUCTION },
+	{ text: 'f(a as b)\n', form: ['(', { symbol: 'as_pattern' }, ')'], kind: 'argument_list', production: AS_BINDING_PRODUCTION }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'python',
@@ -540,6 +548,8 @@ export default grammar(enrich(base), wire({
 			1: variant('tuple')
 		},
 
+		with_item: { 0: ($) => field('value', choice($.expression, $.as_pattern)) },
+
 		with_clause: {
 			0: variant('bare', { default: true }),
 			1: variant('paren')
@@ -576,6 +586,7 @@ export default grammar(enrich(base), wire({
 			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier))
 		),
 		_match_block: reauthored('accepts-invalid-syntax', MATCH_BLOCK_WITNESSES, ($, original) => original.members[0]),
+		expression: reauthored('accepts-invalid-syntax', AS_OUTSIDE_WITH_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('as_pattern')) })),
 		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) => choice($.expression, $.expression_list, $.pattern_list, $.yield)),
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
 			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment)) })

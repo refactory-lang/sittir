@@ -125,7 +125,6 @@ describe('emitGrammarMap, python', () => {
 		expect(registry.trimEnd().split('\n')).toEqual([
 			'declare module "@sittir/types/vocabulary" {',
 			'\tinterface UnmappedKinds {',
-			'\t\treadonly "python:as_pattern": T.AsPattern.Parsed;',
 			'\t\treadonly "python:key_value_pattern": T.KeyValuePattern.Parsed;',
 			'\t}',
 			'}'
@@ -173,8 +172,10 @@ describe('emitGrammarMap, python', () => {
 		expect(flags).toContain('\t\treadonly "declaration.constant": never;');
 	});
 
-	it("types a slot no claim's level declares by what its routes read: a constant's value admits the node no path claims", () => {
-		expect(armsAt(map, 'declaration.constant', 'value')).toContain('V.Unmapped<"python:as_pattern">');
+	it("types a slot no claim's level declares by what its routes read: a constant's value admits the reads of its routes, and no node outside a path", () => {
+		const value = armsAt(map, 'declaration.constant', 'value');
+		expect(value).toContain('V.Read<PythonMap, "declaration.variable">');
+		expect(value.filter((arm) => arm.startsWith('V.Unmapped'))).toEqual([]);
 		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
 	});
 

@@ -78,7 +78,6 @@ export interface SubBuilderRowKind {
 	'escapeSequence.simple': TSKindId.EscapeSequenceSimple;
 	'escapeSequence.unicodeFixed': TSKindId.EscapeSequenceUnicodeFixed;
 	'escapeSequence.unicodeWide': TSKindId.EscapeSequenceUnicodeWide;
-	'expression.as': TSKindId.AsPattern;
 	'expression.boolean': TSKindId.BooleanOperator;
 	'expression.comparison': TSKindId.ComparisonOperator;
 	'expression.conditional': TSKindId.ConditionalExpression;

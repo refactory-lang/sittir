@@ -43,7 +43,18 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 		[]
 	],
 	['C16', 'try:\n    pass\nexcept* E:\n    pass\n', 'clause.catch', { type: 'E', $modifiers: ['group'] }, ['$flags']],
-	['Y14', 'match x:\n    case A | B | C:\n        pass\n', 'pattern.or', { patterns: [expect.objectContaining({ name: 'A' }), expect.objectContaining({ name: 'B' }), expect.objectContaining({ name: 'C' })] }, ['left', 'right']]
+	['Y14', 'match x:\n    case A | B | C:\n        pass\n', 'pattern.or', { patterns: [expect.objectContaining({ name: 'A' }), expect.objectContaining({ name: 'B' }), expect.objectContaining({ name: 'C' })] }, ['left', 'right']],
+	['Y20', 'with a as b:\n    pass\n', 'element.resource', { value: 'a', target: 'b' }, []],
+	['Y20', 'try:\n    pass\nexcept E as e:\n    pass\n', 'clause.catch', { type: 'E', name: 'e' }, []]
+];
+
+const refused: ReadonlyArray<readonly [row: string, source: string]> = [
+	['Y20', 'x = a as b\n'],
+	['Y20', 'f(a as b)\n']
+];
+
+const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [
+	['Y20', 'with (a as b, c as d):\n    pass\n', 'statement.resource', { resources: [{ value: 'a', target: 'b' }, { value: 'c', target: 'd' }] }, 'with a as b, c as d:\n    pass\n']
 ];
 
 describe.each(Object.entries(engines))('python reads take the compiler names, and build back, in %s storage', (_, engine) => {
@@ -58,5 +69,19 @@ describe.each(Object.entries(engines))('python reads take the compiler names, an
 		expect(found).toMatchObject(read);
 		for (const member of gone) expect(found).not.toHaveProperty(member);
 		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(source);
+	});
+
+	it.each(refused)('%s: %j is refused at parse, as CPython refuses it', (_row, source) => {
+		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
+	});
+
+	it.each(normalized)('%s: %j reads %s, and builds the preferred form', async (_row, source, path, read, built) => {
+		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
+		expect(parsed.$errors).toHaveLength(0);
+		const { read: readOf, build } = await runtime;
+		const [found] = readsAt(readOf(parsed as never), path);
+		expect(found, path).toBeDefined();
+		expect(found).toMatchObject(read);
+		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(built);
 	});
 });

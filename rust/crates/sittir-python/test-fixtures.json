@@ -32918,7 +32918,7 @@
     "pattern": "as_pattern",
     "sourceIn": "a as b",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (a as b)"
+    "wrappedText": "with a as b:\n  c"
   },
   {
     "expectedOutput": "b",
@@ -32943,7 +32943,7 @@
     "pattern": "as_pattern_target",
     "sourceIn": "b",
     "wrappedOffset": 10,
-    "wrappedText": "_ = (a as b)"
+    "wrappedText": "with a as b:\n  c"
   },
   {
     "expectedOutput": "async for c in d:\n        [e async for f in g]\n",
@@ -175034,7 +175034,7 @@
     "pattern": "as_pattern",
     "sourceIn": "a as b",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (a as b)"
+    "wrappedText": "with a as b:\n  c"
   },
   {
     "expectedOutput": "open('d') as d",
@@ -175101,7 +175101,7 @@
     "pattern": "as_pattern",
     "sourceIn": "open('d') as d",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (open('d') as d)"
+    "wrappedText": "with open('d') as d:\n  c"
   },
   {
     "expectedOutput": "open('e') as e",
@@ -175168,7 +175168,7 @@
     "pattern": "as_pattern",
     "sourceIn": "open('e') as e",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (open('e') as e)"
+    "wrappedText": "with open('e') as e:\n  c"
   },
   {
     "expectedOutput": "e as f",
@@ -175200,7 +175200,7 @@
     "pattern": "as_pattern",
     "sourceIn": "e as f",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (e as f)"
+    "wrappedText": "with e as f:\n  c"
   },
   {
     "expectedOutput": "g as h",
@@ -175232,7 +175232,7 @@
     "pattern": "as_pattern",
     "sourceIn": "g as h",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (g as h)"
+    "wrappedText": "with g as h:\n  c"
   },
   {
     "expectedOutput": "b",
@@ -175257,7 +175257,7 @@
     "pattern": "as_pattern_target",
     "sourceIn": "b",
     "wrappedOffset": 10,
-    "wrappedText": "_ = (a as b)"
+    "wrappedText": "with a as b:\n  c"
   },
   {
     "expectedOutput": "d",
@@ -175282,7 +175282,7 @@
     "pattern": "as_pattern_target",
     "sourceIn": "d",
     "wrappedOffset": 10,
-    "wrappedText": "_ = (a as d)"
+    "wrappedText": "with a as d:\n  c"
   },
   {
     "expectedOutput": "e",
@@ -175307,7 +175307,7 @@
     "pattern": "as_pattern_target",
     "sourceIn": "e",
     "wrappedOffset": 10,
-    "wrappedText": "_ = (a as e)"
+    "wrappedText": "with a as e:\n  c"
   },
   {
     "expectedOutput": "f",
@@ -175332,7 +175332,7 @@
     "pattern": "as_pattern_target",
     "sourceIn": "f",
     "wrappedOffset": 10,
-    "wrappedText": "_ = (a as f)"
+    "wrappedText": "with a as f:\n  c"
   },
   {
     "expectedOutput": "h",
@@ -175357,7 +175357,7 @@
     "pattern": "as_pattern_target",
     "sourceIn": "h",
     "wrappedOffset": 10,
-    "wrappedText": "_ = (a as h)"
+    "wrappedText": "with a as h:\n  c"
   },
   {
     "expectedOutput": "c\n",
