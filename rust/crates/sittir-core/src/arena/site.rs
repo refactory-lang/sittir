@@ -205,7 +205,7 @@ const SITE_HOLDERS: usize = 8;
 /// more.
 #[derive(Debug, Default)]
 pub struct SiteRows {
-    held: [Option<HolderSites>; SITE_HOLDERS],
+    held: Vec<HolderSites>,
 }
 
 /// Where `node_site` stands in one holder's run: the site it was last
@@ -244,12 +244,19 @@ pub fn node_site(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>
     let holder = Address(name.address());
     let Some([word, item]) = name.site() else { return Ok(super::NodeSite::Record(holder)) };
     let site = CellSite { word, item };
-    let at = rows.held.iter().position(|held| held.as_ref().is_some_and(|held| held.holder == holder));
-    rows.held[..=at.unwrap_or(SITE_HOLDERS - 1)].rotate_right(1);
-    let held = match &mut rows.held[0] {
-        Some(held) if held.holder == holder => held,
-        place => place.insert(HolderSites { holder, last: None, search: super::side::RowSearch::default() }),
-    };
+    let at = rows.held.iter().position(|held| held.holder == holder).unwrap_or_else(|| {
+        let fresh = HolderSites { holder, last: None, search: super::side::RowSearch::default() };
+        if rows.held.len() < SITE_HOLDERS {
+            rows.held.reserve_exact(SITE_HOLDERS - rows.held.len());
+            rows.held.push(fresh);
+            rows.held.len() - 1
+        } else {
+            rows.held[SITE_HOLDERS - 1] = fresh;
+            SITE_HOLDERS - 1
+        }
+    });
+    rows.held[..=at].rotate_right(1);
+    let held = &mut rows.held[0];
     if let Some((_, found)) = held.last.filter(|&(asked, _)| asked == site) {
         return Ok(found);
     }
