@@ -8,6 +8,7 @@
 //! template with no `{}` is written whole when the slot is present, which is
 //! how a boolean primitive renders its keyword.
 
+use crate::output::ListPlace;
 use crate::render::{Render, RenderResult, RenderSink};
 use crate::slot::SlotValue;
 use crate::types::KindId;
@@ -253,25 +254,42 @@ impl<S: Slot> Render for View<'_, S> {
 /// The items of a list slot named in a template but absent from the node.
 pub const NO_ITEMS: &[&str] = &[];
 
+/// One side of a list's separator: the arm the node carries, else the site
+/// whose arm the resolved options give. Neither writes nothing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SeparatorSpacing {
+    pub stamped: Option<crate::types::KindId>,
+    pub site: Option<crate::types::SiteId>,
+}
+
+impl SeparatorSpacing {
+    fn write(self, w: &mut dyn RenderSink) {
+        match (self.stamped, self.site) {
+            (Some(arm), _) => w.site(arm),
+            (None, Some(site)) => w.separator_at(site),
+            (None, None) => {}
+        }
+    }
+}
+
 /// A repeated slot with everything its rendering needs. Between items every
 /// separator part is written; a leading flank writes the token and what
 /// follows it, a trailing flank what precedes it and the token, so the
 /// list's edges never carry whitespace the surrounding template did not ask
 /// for. `head` and `tail` (spacing) sit inside the template's text and, like
-/// it, are written only when there are items. `before`/`after` are whitespace
-/// arms (`KindId::BLANK` = none) the list carries; `head`/`tail` are spacing sites the
-/// writer reads from its resolved options.
+/// it, are written only when there are items. `head`/`tail` are spacing sites
+/// the writer reads from its resolved options.
 #[derive(Debug, Clone, Copy)]
 pub struct ListView<'a, L: SlotItems> {
     pub items: L,
     /// The list's surrounding text, `{}` standing for the joined items.
     pub template: &'a str,
-    /// Whitespace site written before the separator token.
-    pub before: crate::types::KindId,
+    /// The spacing before the separator token.
+    pub before: SeparatorSpacing,
     /// The separator token itself; empty for an unseparated repeat.
     pub token: &'a str,
-    /// Whitespace site written after the separator token.
-    pub after: crate::types::KindId,
+    /// The spacing after the separator token.
+    pub after: SeparatorSpacing,
     pub leading: bool,
     pub trailing: bool,
     /// Spacing site read from the resolved options inside the template, before the first item.
@@ -356,19 +374,22 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         }
         let (prefix, suffix) = split_template(self.template);
         write_literal(prefix, w)?;
+        w.list_open();
+        w.list_gap(ListPlace::Head);
         if let Some(head) = self.head {
             w.flank_at(head);
         }
         if self.leading {
             w.text(self.token)?;
-            w.site(self.after);
+            self.after.write(w);
         }
         for (i, item) in (0..self.items.count()).filter_map(|i| Some((i, self.items.item(i)?))) {
             if i > 0 {
                 let blank = w.take_blank_seam();
-                w.site(self.before);
+                self.before.write(w);
                 w.text(self.token)?;
-                w.site(self.after);
+                w.list_gap(ListPlace::AfterSeparator);
+                self.after.write(w);
                 if let Some(blank) = blank {
                     w.restore_seam(blank);
                 }
@@ -381,12 +402,14 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         }
         w.take_blank_seam();
         if self.trailing {
-            w.site(self.before);
+            self.before.write(w);
             w.text(self.token)?;
         }
+        w.list_gap(ListPlace::Tail);
         if let Some(tail) = self.tail {
             w.flank_at(tail);
         }
+        w.list_close();
         write_literal(suffix, w)
     }
 }

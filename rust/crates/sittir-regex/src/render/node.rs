@@ -10,7 +10,7 @@
 #![allow(clippy::used_underscore_items, reason = "A hidden kind's const is named for its grammar rule, whose leading underscore marks it hidden, not unused")]
 #![allow(clippy::unnecessary_wraps, clippy::trivially_copy_pass_by_ref, clippy::needless_pass_by_value, reason = "each generated function role has one signature: a render function takes its node by reference and returns RenderResult, and a conversion into AnyNode takes its node by value, whatever one body needs")]
 
-use ::sittir_core::view::{KindOf, KindTest, View, ListView, NO_ITEMS};
+use ::sittir_core::view::{KindOf, KindTest, View, ListView, SeparatorSpacing, NO_ITEMS};
 use ::sittir_core::render::Render;
 use ::sittir_core::types::{KindId, Source, Span};
 
@@ -6132,8 +6132,8 @@ fn render_alternation<N: AlternationFields + ?Sized>(node: &N, w: &mut dyn ::sit
         items: node.terms(),
         template: "{}",
         token: "|",
-        before: KindId::BLANK,
-        after: KindId::BLANK,
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: None, site: None },
         leading: false,
         trailing: false,
         head: None,
@@ -6150,8 +6150,8 @@ fn render_term<N: TermFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::rend
         items: node.term_group(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: KindId::BLANK,
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: None, site: None },
         leading: false,
         trailing: false,
         head: None,
@@ -6206,8 +6206,8 @@ fn render_character_class<N: CharacterClassFields + ?Sized>(node: &N, w: &mut dy
         items: node.class_atoms(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: KindId::BLANK,
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: None, site: None },
         leading: false,
         trailing: false,
         head: None,

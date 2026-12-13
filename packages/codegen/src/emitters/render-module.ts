@@ -848,8 +848,8 @@ function buildTypedTemplateBody(
 					: undefined;
 			const wireKey = rustStringLiteral(slotWireKey(f.storageName));
 			const spacing = spacingFieldExprs(plan, node, f.name);
-			const spaced = (site: string | undefined): string =>
-				site === undefined ? 'KindId::BLANK' : `${site}.unwrap_or(KindId::BLANK)`;
+			const spaced = (side: { readonly stamped?: string; readonly site?: string }): string =>
+				`SeparatorSpacing { stamped: ${side.stamped ?? 'None'}, site: ${side.site ?? 'None'} }`;
 			bound.add(ident);
 			if (separatorText !== undefined) lines.push(`    let ${ident}_separator: fn(KindId) -> &'static str = ${separatorText};`);
 			lines.push(`    let ${ident} = ListView {`);
@@ -1602,7 +1602,7 @@ function commonRustUseImports(): string {
 		'#![allow(clippy::unnecessary_wraps, clippy::trivially_copy_pass_by_ref, clippy::needless_pass_by_value, reason = "each generated function role has one signature: a render function takes its node by reference and returns RenderResult, and a conversion into AnyNode takes its node by value, whatever one body needs")]'
 	);
 	lines.push('');
-	lines.push('use ::sittir_core::view::{KindOf, KindTest, View, ListView, NO_ITEMS};');
+	lines.push('use ::sittir_core::view::{KindOf, KindTest, View, ListView, SeparatorSpacing, NO_ITEMS};');
 	lines.push('use ::sittir_core::render::Render;');
 	lines.push('use ::sittir_core::types::{KindId, Source, Span};');
 	lines.push('');
@@ -3042,13 +3042,18 @@ function spacingFieldExprs(
 	plan: RenderPlan,
 	node: AssembledNode | undefined,
 	fieldName: string
-): { readonly before?: string; readonly after?: string; readonly head?: string; readonly tail?: string } {
+): {
+	readonly before: { readonly stamped?: string; readonly site?: string };
+	readonly after: { readonly stamped?: string; readonly site?: string };
+	readonly head?: string;
+	readonly tail?: string;
+} {
 	const sites = listSitesOf(plan, node, fieldName);
-	const expr = (site: SpacingSite | undefined): string | undefined =>
-		site === undefined ? undefined : `node.${rustFieldIdent(site.fieldIdent)}()`;
-	const flank = (site: SpacingSite | undefined): string | undefined =>
+	const id = (site: SpacingSite | undefined): string | undefined =>
 		site === undefined ? undefined : `Some(options::${site.constName})`;
-	return { before: expr(sites.before), after: expr(sites.after), head: flank(sites.head), tail: flank(sites.tail) };
+	const separator = (site: SpacingSite | undefined) =>
+		site === undefined ? {} : { stamped: `node.${rustFieldIdent(site.fieldIdent)}()`, site: id(site) };
+	return { before: separator(sites.before), after: separator(sites.after), head: id(sites.head), tail: id(sites.tail) };
 }
 
 function listSitesOf(
@@ -3398,10 +3403,6 @@ function prepareStructImpl(
 		const delim = nodeStorage instanceof AssembledList ? delimiterSiteOf(plan, nodeStorage) : undefined;
 		if (kindEdgeSidesOf(plan, node).size > 0) body.push(prepareEdgesLine(plan, node, templateBody));
 		body.push(...slotGapFills(node, fillFields));
-		for (const site of synthesizedSpacingSites(plan, node)) {
-			if (!carriesPerNodeValue(site)) continue;
-			body.push(`    ${PREPARE_MOD}::Setting::fill(&mut parts.${rustFieldIdent(site.fieldIdent)}, overlay, ctx.options.site_arm(options::${site.constName}).arm);`);
-		}
 		body.push(...seatLoops(seated));
 		if (delim !== undefined) {
 			const fallback = `ctx.options.delimiter_at(options::${delim.constName})`;

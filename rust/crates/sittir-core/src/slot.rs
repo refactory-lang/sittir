@@ -338,6 +338,18 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn site_at(&mut self, site: crate::types::SiteId) {
         self.w.site_at(site);
     }
+    fn separator_at(&mut self, site: crate::types::SiteId) {
+        self.w.separator_at(site);
+    }
+    fn list_open(&mut self) {
+        self.w.list_open();
+    }
+    fn list_gap(&mut self, place: crate::output::ListPlace) {
+        self.w.list_gap(place);
+    }
+    fn list_close(&mut self) {
+        self.w.list_close();
+    }
     fn edge(&mut self, kind: crate::types::KindId, side: crate::options::Side, stamped: Option<crate::options::EdgeArm>) {
         self.w.edge(kind, side, stamped);
     }

@@ -705,6 +705,18 @@ pub trait RenderSink {
     /// with the site's default strength when the arm is its default. Unlike
     /// `site`, which writes a given arm, this names a site and looks it up.
     fn site_at(&mut self, site: crate::types::SiteId);
+    /// A list separator's site, looked up as `site_at` does but written as
+    /// `site` writes an arm: an unstamped separator weighs what a stamped one
+    /// does. A sink that knows no strengths writes it as a plain site.
+    fn separator_at(&mut self, site: crate::types::SiteId) {
+        self.site_at(site);
+    }
+    /// A list with items opens, before its head gap.
+    fn list_open(&mut self) {}
+    /// Which gap of the open list comes next.
+    fn list_gap(&mut self, _: crate::output::ListPlace) {}
+    /// The open list closes, after its tail gap.
+    fn list_close(&mut self) {}
     /// A list's start or end flank site, looked up as `site_at` does. At one
     /// gap, a flank mark beats any other mark of equal strength; a sink that
     /// knows no strengths writes it as a plain site.

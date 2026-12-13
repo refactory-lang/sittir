@@ -10,7 +10,7 @@
 #![allow(clippy::used_underscore_items, reason = "A hidden kind's const is named for its grammar rule, whose leading underscore marks it hidden, not unused")]
 #![allow(clippy::unnecessary_wraps, clippy::trivially_copy_pass_by_ref, clippy::needless_pass_by_value, reason = "each generated function role has one signature: a render function takes its node by reference and returns RenderResult, and a conversion into AnyNode takes its node by value, whatever one body needs")]
 
-use ::sittir_core::view::{KindOf, KindTest, View, ListView, NO_ITEMS};
+use ::sittir_core::view::{KindOf, KindTest, View, ListView, SeparatorSpacing, NO_ITEMS};
 use ::sittir_core::render::Render;
 use ::sittir_core::types::{KindId, Source, Span};
 
@@ -1857,7 +1857,6 @@ fn prepare_program<N: ProgramPrepare + ?Sized>(node: &mut N, overlay: &mut N::Ov
     ::sittir_core::prepare::fill_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks);
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(33), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_definitions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.definitions, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.definitions_separator_space, overlay, ctx.options.site_arm(options::SITE_PROGRAM_DEFINITIONS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.definitions, overlay, options::SEATS_PROGRAM_DEFINITIONS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.definitions, overlay, ctx)?;
     Ok(())
@@ -2568,7 +2567,6 @@ fn prepare_parameters<N: ParametersPrepare + ?Sized>(node: &mut N, overlay: &mut
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(43), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.elements_separator_space, overlay, ctx.options.site_arm(options::SITE_PARAMETERS_ELEMENTS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_PARAMETERS_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
@@ -2730,8 +2728,6 @@ fn prepare_list<N: ListPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(44), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_definitions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.definitions, overlay, slot.as_deref()); }
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.definitions_separator_space, overlay, ctx.options.site_arm(options::SITE_LIST_DEFINITIONS_SEPARATOR_SPACE).arm);
-    ::sittir_core::prepare::Setting::fill(&mut parts.elements_separator_space, overlay, ctx.options.site_arm(options::SITE_LIST_ELEMENTS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.definitions, overlay, options::SEATS_LIST_DEFINITIONS, ctx);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_LIST_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.definitions, overlay, ctx)?;
@@ -2821,8 +2817,6 @@ fn prepare_grouping<N: GroupingPrepare + ?Sized>(node: &mut N, overlay: &mut N::
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(45), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_grouping_group"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.grouping_group, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.elements_separator_space, overlay, ctx.options.site_arm(options::SITE_GROUPING_ELEMENTS_SEPARATOR_SPACE).arm);
-    ::sittir_core::prepare::Setting::fill(&mut parts.grouping_group_separator_space, overlay, ctx.options.site_arm(options::SITE_GROUPING_GROUPING_GROUP_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_GROUPING_ELEMENTS, ctx);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.grouping_group, overlay, options::SEATS_GROUPING_GROUPING_GROUP, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.grouping_group, overlay, ctx)?;
@@ -2908,7 +2902,6 @@ fn prepare_missing_node<N: MissingNodePrepare + ?Sized>(node: &mut N, overlay: &
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(46), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.elements_separator_space, overlay, ctx.options.site_arm(options::SITE_MISSING_NODE_ELEMENTS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_MISSING_NODE_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
@@ -2993,7 +2986,6 @@ fn prepare_anonymous_node<N: AnonymousNodePrepare + ?Sized>(node: &mut N, overla
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(47), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.elements_separator_space, overlay, ctx.options.site_arm(options::SITE_ANONYMOUS_NODE_ELEMENTS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_ANONYMOUS_NODE_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
@@ -3702,7 +3694,6 @@ fn prepare_named_node_plain<N: NamedNodePlainPrepare + ?Sized>(node: &mut N, ove
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(61), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.elements_separator_space, overlay, ctx.options.site_arm(options::SITE_NAMED_NODE_PLAIN_ELEMENTS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_NAMED_NODE_PLAIN_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.named_node_group, overlay, ctx)?;
@@ -3794,7 +3785,6 @@ fn prepare_named_node_supertyped<N: NamedNodeSupertypedPrepare + ?Sized>(node: &
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(62), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.elements_separator_space, overlay, ctx.options.site_arm(options::SITE_NAMED_NODE_SUPERTYPED_ELEMENTS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_NAMED_NODE_SUPERTYPED_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.supertype, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
@@ -3881,7 +3871,6 @@ fn prepare_named_node_group_children<N: NamedNodeGroupChildrenPrepare + ?Sized>(
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(63), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_named_node_expressions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.named_node_expressions, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.named_node_expressions_separator_space, overlay, ctx.options.site_arm(options::SITE_NAMED_NODE_GROUP_CHILDREN_NAMED_NODE_EXPRESSIONS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.named_node_expressions, overlay, options::SEATS_NAMED_NODE_GROUP_CHILDREN_NAMED_NODE_EXPRESSIONS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.named_node_expressions, overlay, ctx)?;
     Ok(())
@@ -3968,7 +3957,6 @@ fn prepare_named_node_group_anchored_last<N: NamedNodeGroupAnchoredLastPrepare +
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(64), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_named_node_expressions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.named_node_expressions, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::Setting::fill(&mut parts.named_node_expressions_separator_space, overlay, ctx.options.site_arm(options::SITE_NAMED_NODE_GROUP_ANCHORED_LAST_NAMED_NODE_EXPRESSIONS_SEPARATOR_SPACE).arm);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.named_node_expressions, overlay, options::SEATS_NAMED_NODE_GROUP_ANCHORED_LAST_NAMED_NODE_EXPRESSIONS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.named_node_expressions, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.last, overlay, ctx)?;
@@ -4957,8 +4945,8 @@ fn render_program<N: ProgramFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core
         items: node.definitions(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.definitions_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.definitions_separator_space(), site: Some(options::SITE_PROGRAM_DEFINITIONS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_PROGRAM_DEFINITIONS_START),
@@ -5028,8 +5016,8 @@ fn render_string_content<N: StringContentFields + ?Sized>(node: &N, w: &mut dyn 
         items: node.content(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: KindId::BLANK,
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: None, site: None },
         leading: false,
         trailing: false,
         head: None,
@@ -5051,8 +5039,8 @@ fn render_parameters<N: ParametersFields + ?Sized>(node: &N, w: &mut dyn ::sitti
         items: node.elements(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.elements_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_PARAMETERS_ELEMENTS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_PARAMETERS_ELEMENTS_START),
@@ -5079,8 +5067,8 @@ fn render_list<N: ListFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::rend
         items: node.definitions(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.definitions_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.definitions_separator_space(), site: Some(options::SITE_LIST_DEFINITIONS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: None,
@@ -5092,8 +5080,8 @@ fn render_list<N: ListFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::rend
         items: node.elements(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.elements_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_LIST_ELEMENTS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: None,
@@ -5118,8 +5106,8 @@ fn render_grouping<N: GroupingFields + ?Sized>(node: &N, w: &mut dyn ::sittir_co
         items: node.elements(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.elements_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_GROUPING_ELEMENTS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: None,
@@ -5131,8 +5119,8 @@ fn render_grouping<N: GroupingFields + ?Sized>(node: &N, w: &mut dyn ::sittir_co
         items: node.grouping_group(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.grouping_group_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.grouping_group_separator_space(), site: Some(options::SITE_GROUPING_GROUPING_GROUP_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: None,
@@ -5157,8 +5145,8 @@ fn render_missing_node<N: MissingNodeFields + ?Sized>(node: &N, w: &mut dyn ::si
         items: node.elements(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.elements_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_MISSING_NODE_ELEMENTS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_MISSING_NODE_ELEMENTS_START),
@@ -5188,8 +5176,8 @@ fn render_anonymous_node<N: AnonymousNodeFields + ?Sized>(node: &N, w: &mut dyn 
         items: node.elements(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.elements_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_ANONYMOUS_NODE_ELEMENTS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_ANONYMOUS_NODE_ELEMENTS_START),
@@ -5305,8 +5293,8 @@ fn render_named_node_plain<N: NamedNodePlainFields + ?Sized>(node: &N, w: &mut d
         items: node.elements(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.elements_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_NAMED_NODE_PLAIN_ELEMENTS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_NAMED_NODE_PLAIN_ELEMENTS_START),
@@ -5336,8 +5324,8 @@ fn render_named_node_supertyped<N: NamedNodeSupertypedFields + ?Sized>(node: &N,
         items: node.elements(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.elements_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_NAMED_NODE_SUPERTYPED_ELEMENTS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_NAMED_NODE_SUPERTYPED_ELEMENTS_START),
@@ -5371,8 +5359,8 @@ fn render_named_node_group_children<N: NamedNodeGroupChildrenFields + ?Sized>(no
         items: node.named_node_expressions(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.named_node_expressions_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.named_node_expressions_separator_space(), site: Some(options::SITE_NAMED_NODE_GROUP_CHILDREN_NAMED_NODE_EXPRESSIONS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_NAMED_NODE_GROUP_CHILDREN_NAMED_NODE_EXPRESSIONS_START),
@@ -5397,8 +5385,8 @@ fn render_named_node_group_anchored_last<N: NamedNodeGroupAnchoredLastFields + ?
         items: node.named_node_expressions(),
         template: "{}",
         token: "",
-        before: KindId::BLANK,
-        after: node.named_node_expressions_separator_space().unwrap_or(KindId::BLANK),
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.named_node_expressions_separator_space(), site: Some(options::SITE_NAMED_NODE_GROUP_ANCHORED_LAST_NAMED_NODE_EXPRESSIONS_SEPARATOR_SPACE) },
         leading: false,
         trailing: false,
         head: Some(options::SITE_NAMED_NODE_GROUP_ANCHORED_LAST_NAMED_NODE_EXPRESSIONS_START),

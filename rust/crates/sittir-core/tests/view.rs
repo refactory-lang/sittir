@@ -8,7 +8,8 @@ use sittir_core::KindId;
 use sittir_core::render::{render_to_string, Render, RenderResult, RenderSink, WhitespaceTable};
 use sittir_core::options::{ResolvedOptions, SiteSpec};
 use sittir_core::spacing::{SpacingWriter, WordMatcher};
-use sittir_core::view::{ListView, View, NO_ITEMS};
+use sittir_core::output::{GapFacts, ListPlace, Output};
+use sittir_core::view::{ListView, SeparatorSpacing, View, NO_ITEMS};
 use sittir_core::SlotValue;
 
 const TIGHT: KindId = KindId(1);
@@ -132,6 +133,10 @@ fn presence_follows_the_slot_shape() {
     assert!(!list(&[], TIGHT, "", TIGHT, false, false).is_present());
 }
 
+fn stamped(kind: KindId) -> SeparatorSpacing {
+    SeparatorSpacing { stamped: Some(kind), site: None }
+}
+
 fn list<'a>(
     items: &'a [SlotValue<Word>],
     before: KindId,
@@ -143,9 +148,9 @@ fn list<'a>(
     ListView {
         items,
         template: "{}",
-        before,
+        before: stamped(before),
         token,
-        after,
+        after: stamped(after),
         leading,
         trailing,
         head: None,
@@ -212,9 +217,9 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
     let view = ListView {
         items: &items,
         template: "in{}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: SPACE,
+        after: stamped(SPACE),
         leading: true,
         trailing: true,
         head: Some(sittir_core::types::SiteId(0)),
@@ -226,9 +231,9 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
     let none = ListView {
         items: NO_ITEMS,
         template: "in{}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: TIGHT,
+        after: stamped(TIGHT),
         leading: false,
         trailing: false,
         head: None,
@@ -245,9 +250,9 @@ fn template_is_outside_head_and_tail() {
     let view = ListView {
         items: &items,
         template: "{{{}}}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: TIGHT,
+        after: stamped(TIGHT),
         leading: false,
         trailing: false,
         head: Some(sittir_core::types::SiteId(0)),
@@ -264,9 +269,9 @@ fn optional_elements_still_take_separators() {
     let view = ListView {
         items: &items,
         template: "{}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: TIGHT,
+        after: stamped(TIGHT),
         leading: false,
         trailing: false,
         head: None,
@@ -302,9 +307,9 @@ fn spelled_list<L: sittir_core::view::SlotItems>(items: L) -> ListView<'static, 
     ListView {
         items,
         template: "[{}]",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: SPACE,
+        after: stamped(SPACE),
         leading: false,
         trailing: true,
         head: None,
@@ -320,4 +325,56 @@ fn a_list_over_items_made_on_demand_renders_as_over_a_slice() {
     assert_eq!(rt(&spelled_list(Spelled(&["a", "b", "c"]))), rt(&spelled_list(&slice)));
     assert_eq!(rt(&spelled_list(Spelled(&["a", "b", "c"]))), "[a, b, c,]");
     assert_eq!(rt(&spelled_list(Spelled(&[]))), "");
+}
+
+#[test]
+fn a_separator_with_no_stamp_resolves_its_site_and_a_stamped_one_keeps_its_arm() {
+    let items = [node("a"), node("b")];
+    let site = Some(sittir_core::types::SiteId(0));
+    let unset = ListView { after: SeparatorSpacing { stamped: None, site }, ..list(&items, TIGHT, ",", SPACE, false, false) };
+    assert_eq!(rt_with_sites(&unset), "a,\nb");
+    let set = ListView { after: SeparatorSpacing { stamped: Some(SPACE), site }, ..unset };
+    assert_eq!(rt_with_sites(&set), "a, b");
+}
+
+#[derive(Default)]
+struct Calls(Vec<String>);
+
+impl Output for Calls {
+    const LAYS_OUT: bool = true;
+    fn text(&mut self, s: &str) -> std::fmt::Result {
+        self.0.push(s.to_string());
+        Ok(())
+    }
+    fn gap(&mut self, _: &str, _: GapFacts) -> std::fmt::Result {
+        Ok(())
+    }
+    fn indent(&mut self, _: &str, _: usize) -> std::fmt::Result {
+        Ok(())
+    }
+    fn list_open(&mut self) {
+        self.0.push("open".to_string());
+    }
+    fn list_gap(&mut self, place: ListPlace) {
+        self.0.push(format!("{place:?}"));
+    }
+    fn list_close(&mut self) {
+        self.0.push("close".to_string());
+    }
+    fn trailing_if_broken(&mut self, _: &str) -> std::fmt::Result {
+        Ok(())
+    }
+    fn finish(&mut self) -> std::fmt::Result {
+        Ok(())
+    }
+}
+
+#[test]
+fn a_list_reports_where_it_opens_separates_and_closes() {
+    let items = [node("a"), node("b")];
+    let mut out = Calls::default();
+    let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE);
+    ListView { template: "({})", ..list(&items, TIGHT, ",", SPACE, false, false) }.render(&mut w).unwrap();
+    w.finish().unwrap();
+    assert_eq!(out.0, ["(", "open", "Head", "a", ",", "AfterSeparator", "b", "Tail", "close", ")"]);
 }

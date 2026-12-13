@@ -1812,6 +1812,25 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.seam_arm(crate::slot::SeamArm { arm, strength });
     }
 
+    fn separator_at(&mut self, site: crate::types::SiteId) {
+        debug_assert!(self.options.is_some(), "a render that writes option sites must attach the resolved options");
+        if let Some(options) = self.options {
+            self.site_with(options.site_arm(site).arm, SeamStrength::Declared);
+        }
+    }
+
+    fn list_open(&mut self) {
+        self.inner.list_open();
+    }
+
+    fn list_gap(&mut self, place: crate::output::ListPlace) {
+        self.inner.list_gap(place);
+    }
+
+    fn list_close(&mut self) {
+        self.inner.list_close();
+    }
+
     fn flank_at(&mut self, site: crate::types::SiteId) {
         self.option_site(site, true);
     }
