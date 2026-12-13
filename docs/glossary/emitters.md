@@ -13071,9 +13071,17 @@ A kind's native node slots in number order, the list `nodeSlotNumbers` numbers (
 
 A slot of a kind's native node struct: the model slot, the node that owns it (the kind itself, or the hidden helper its slot comes from), and whether the struct holds it optional although its model slot may be required, as it does a helper's slot.
 
-### `packages/codegen/src/emitters/render-module.ts::delimiterExpr`
+### `packages/codegen/src/emitters/render-module.ts::leadingExprOf`
 
-The Rust expression a `ListView`'s `leading` or `trailing` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field for that side (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has.
+The Rust expression a `ListView`'s `leading` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has.
+
+### `packages/codegen/src/emitters/render-module.ts::trailingExprOf`
+
+The `Trailing` a `ListView`'s `trailing` takes for a delimiter mode: `Always` for `mandatory`, `No` for `none`, and for `optional` `Trailing::of` the node's `delimiter` field, which answers `IfBroken` when the node asks for the separator only on a broken list.
+
+### `packages/codegen/src/emitters/render-module.ts::TRAILING_ALWAYS`
+
+The one spelling of `Trailing::Always`, shared by a mandatory trailing mode and by a list whose single element needs its separator.
 
 ### `packages/codegen/src/emitters/render-module.ts::anyNodeUnitsOf`
 
