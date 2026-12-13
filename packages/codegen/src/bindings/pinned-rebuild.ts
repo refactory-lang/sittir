@@ -45,6 +45,8 @@ class Refusal extends Error {}
 
 const isTagged = (value: unknown): value is { readonly $type: number } => typeof value === 'object' && value !== null && !Array.isArray(value) && '$type' in value && typeof (value as { $type: unknown }).$type === 'number' && Object.getPrototypeOf(value) === Object.prototype;
 
+const isBag = (value: unknown): value is { readonly $type: number } => isTagged(value) && !('$render' in value);
+
 const isNode = (value: unknown): value is PinnedNode => typeof value === 'object' && value !== null && '$type' in value;
 
 const camel = (name: string): string => name.charAt(0).toLowerCase() + name.slice(1);
@@ -84,7 +86,12 @@ function rebuild(value: unknown, surface: Surface): unknown {
 	const held = Object.values(config);
 	if (rows.length === 1 && held.length === 1 && typeof held[0] === 'string') return (builder as (text: string) => unknown)(held[0]);
 	if (rows.length === 1 && held.length === 1 && isTagged(held[0])) return (builder as (arm: object) => unknown)(held[0]);
-	return (builder as (config: object) => unknown)(config);
+	return (builder as (config: object) => unknown)({ ...hoistedOf(value, rows, held), ...config });
+}
+
+function hoistedOf(parent: PinnedNode, rows: readonly SlotRow[], held: readonly unknown[]): Record<string, unknown> {
+	const entries = held.filter(isBag).flatMap((child) => Object.entries(child));
+	return Object.fromEntries(entries.filter(([key]) => typeof parent[key] === 'function' && !rows.some(([accessor]) => accessor === key)));
 }
 
 function configOf(value: PinnedNode, rows: readonly SlotRow[], surface: Surface): Record<string, unknown> {
