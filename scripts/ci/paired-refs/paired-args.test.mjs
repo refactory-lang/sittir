@@ -12,7 +12,7 @@ const after = (args, flag) => {
 };
 const versionsOf = (args) => args.slice(0, args.findIndex((arg) => arg.startsWith('--')));
 
-test('measures each tree in object and arena storage, and compares as the summary always did', () => {
+test('measures each tree in object and arena storage, and compares each storage like for like and feature in arena storage with feature in object storage', () => {
 	const args = pairedArgs(run());
 	assert.deepEqual(versionsOf(args), [
 		'base=/t/base',
@@ -28,13 +28,16 @@ test('measures each tree in object and arena storage, and compares as the summar
 		'master/base',
 		'master-arena/base-arena',
 		'feature/master',
-		'feature-arena/base',
-		'feature-arena/master'
+		'feature-arena/feature'
 	]);
 	assert.deepEqual(after(args, '--identity'), ['base']);
 	assert.deepEqual(after(args, '--profile'), ['release']);
 	assert.deepEqual(after(args, '--gc'), []);
 	assert.equal(after(args, '--rows'), undefined);
+});
+
+test('gives a run whose merge base is master three comparisons, the arena one against feature in object storage', () => {
+	assert.deepEqual(after(pairedArgs(run({ refs: refs({ baseCodeEqualsMaster: true }) })), '--versus'), ['feature/master', 'feature-arena/master-arena', 'feature-arena/feature']);
 });
 
 test('lets master stand for a merge base whose code equals it', () => {
@@ -44,12 +47,12 @@ test('lets master stand for a merge base whose code equals it', () => {
 	assert.deepEqual(after(args, '--identity'), ['master']);
 });
 
-test('compares each candidate with the base and with feature, in both storages', () => {
+test('compares each candidate with the base and with feature, in both storages, and with itself across storages', () => {
 	const args = pairedArgs(run({ refs: refs({ candidates: { split: { commit: 'c', ref: 'perf/split' } } }) }));
 	assert.deepEqual(versionsOf(args).slice(-2), ['split=/t/split', 'split-arena=/t/split@arena']);
 	assert.deepEqual(
 		after(args, '--versus').filter((comparison) => comparison.includes('split')),
-		['split/base', 'split-arena/base-arena', 'split/feature', 'split-arena/feature-arena', 'split-arena/base']
+		['split/base', 'split-arena/base-arena', 'split/feature', 'split-arena/feature-arena', 'split-arena/split']
 	);
 });
 

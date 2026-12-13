@@ -44,7 +44,7 @@ export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, kind
 			[`${tree}-arena`, 'feature-arena']
 		])
 	];
-	const crossStorage = [['feature-arena', base], ['feature-arena', 'master'], ...candidates.map((tree) => [`${tree}-arena`, base])];
+	const crossStorage = [['feature-arena', 'feature'], ...candidates.map((tree) => [`${tree}-arena`, tree])];
 	const versus = [...new Set([...likeForLike, ...crossStorage].filter(([other, against]) => measured.has(other) && measured.has(against)).map(([other, against]) => `${other}/${against}`))];
 	const named = identity === 'base' ? base : identity;
 	if (![...refTrees, ...candidates].includes(named)) throw new Error(`identity ${identity} is none of ${[...refTrees, ...candidates].join(', ')}`);
