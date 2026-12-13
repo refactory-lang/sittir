@@ -2666,7 +2666,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	347: {
 		kind: 'template_literal_type',
-		nodeOnly: [['_elements', 'TemplateLiteralType.elements', 'buildTemplateChars(\u2026)', [175, 346]]],
+		nodeOnly: [['_elements', 'TemplateLiteralType.elements', 'buildTemplateChars(\u2026)', [101, 175, 346]]],
 		lists: [['elements', false, 0]]
 	},
 	348: {

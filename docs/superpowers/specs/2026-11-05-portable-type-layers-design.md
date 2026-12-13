@@ -119,6 +119,13 @@ These layers are hard to follow and to change. They also give the wrong answer a
 - **Unmapped** means a grammar kind with no vocabulary-derived namespace, kind or subkind: no path at all. That's what `V.Unmapped<'<grammar>:<kind>'>` names, and it's the kind's real low-level node type, not a phantom shape.
 - It isn't a language feature, because giving a kind a path is a claim. A kind leaves Unmapped when a claim maps it, into the vocabulary or into a language feature.
 - Under a contract an unmapped value is fully opaque, and it fits only where a default admits `V.Unmapped`.
+- **A seat kind no claim reads stops generation** (`portable-kind-unclaimed`). A branch or envelope kind that a slot can hold, with no arm, that no claim, container, fold or text, token or leaf seat reads, would read as its raw node. The guard finds a kind through its node's stamped kind id, never its name. The 49 such kinds on `master` when the guard landed are floored per kind in each grammar's `expectDiagnostics`, which the user approved on 2026-12-12 ("Approve all floors"). Each floor falls to 0 through work design owns:
+  - go's 17 and java's 26, through each grammar's claim coverage;
+  - python: `key_value_pattern` through a claim, and `as_pattern` through a patch that confines it to with items, since python rejects `x = a as b`;
+  - rust: `impl_item_negative_clause` through a claim, and `impl_item_positive_clause` through a variance patch for its `;` form, which rustc rejects;
+  - typescript: `extends_clause_single` through a claim, and `type_query_subscript_expression`, an arm the parser never yields, through a reauthoring cause for such an arm, then its drop.
+
+  A floor whose kind gains a claim is stale and stops generation, so the floors only fall.
 
 ### Raw reads
 
