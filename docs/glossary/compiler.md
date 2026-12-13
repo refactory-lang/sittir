@@ -1863,6 +1863,10 @@ A render rule's structure, as the fold check compares templates: each fixed toke
 
 A template layout with every slot's name erased, its multiplicity and the fixed tokens kept. The bindings derivation compares layouts this way, as it compares slots without their names, because the fields its own edits add are not yet in the model it reads.
 
+### `packages/codegen/src/compiler/link.ts::withoutReferences`
+
+The grammar with every reference to the named externals gone from its rules, applied to the `sentinel` externals before link reads any rule. A rule, sequence or choice a removal empties goes with it; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
+
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 
 ```text

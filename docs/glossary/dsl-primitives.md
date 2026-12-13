@@ -484,7 +484,7 @@ The options object of a refine form. `default` names the refine form the emitted
  *
  * Sittir-specific DSL addition. Indent-sensitive grammars annotate
  * external tokens with their structural role (`indent` / `dedent` /
- * `newline`) inline in the externals callback:
+ * `newline` / `sentinel`) inline in the externals callback:
  *
  *     externals: ($, prev) => [
  *         ...prev,
@@ -499,6 +499,11 @@ The options object of a refine form. `default` names the refine form the emitted
  * evaluates the callback, which records the bindings as its record's
  * `externalRoles`. Link reads them from `raw.externalRoles` to drive
  * its symbol-resolution behavior.
+ *
+ * `sentinel` marks a zero-width external the scanner never emits: it is
+ * placed in a rule so that the scanner can see, from whether the token is
+ * valid, where the parser is. Link drops every reference to it and mints no
+ * kind for it, so it reaches tree-sitter's grammar only.
  *
  * The accumulator is scoped to one layer pass via a save/restore
  * pattern (see `withRoleScope`), so nested layer passes don't leak

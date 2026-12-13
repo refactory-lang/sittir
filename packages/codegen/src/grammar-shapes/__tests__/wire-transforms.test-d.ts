@@ -189,8 +189,8 @@ describe('IsPreferencePath mirrors parsePreferencePath', () => {
 });
 
 describe('the authoring role() takes a symbol', () => {
-	it('is typed as a symbol reference plus one of the three role names', () => {
+	it('is typed as a symbol reference plus one of the four role names', () => {
 		expectTypeOf(role).parameter(0).toEqualTypeOf<SymbolRule<string>>();
-		expectTypeOf(role).parameter(1).toEqualTypeOf<'indent' | 'dedent' | 'newline'>();
+		expectTypeOf(role).parameter(1).toEqualTypeOf<'indent' | 'dedent' | 'newline' | 'sentinel'>();
 	});
 });
