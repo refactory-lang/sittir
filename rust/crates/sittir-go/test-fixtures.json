@@ -31012,7 +31012,7 @@
                       "_expression": [
                         {
                           "$type": 121,
-                          "_content": "\\u0000"
+                          "_content": "u0000"
                         }
                       ]
                     }
@@ -31033,7 +31033,7 @@
                       "_expression": [
                         {
                           "$type": 122,
-                          "_content": "\\U01234567"
+                          "_content": "U01234567"
                         }
                       ]
                     }
@@ -31230,7 +31230,7 @@
                   "_expression": [
                     {
                       "$type": 121,
-                      "_content": "\\u0000"
+                      "_content": "u0000"
                     }
                   ]
                 }
@@ -31251,7 +31251,7 @@
                   "_expression": [
                     {
                       "$type": 122,
-                      "_content": "\\U01234567"
+                      "_content": "U01234567"
                     }
                   ]
                 }
@@ -31387,7 +31387,7 @@
                 "_expression": [
                   {
                     "$type": 121,
-                    "_content": "\\u0000"
+                    "_content": "u0000"
                   }
                 ]
               }
@@ -31408,7 +31408,7 @@
                 "_expression": [
                   {
                     "$type": 122,
-                    "_content": "\\U01234567"
+                    "_content": "U01234567"
                   }
                 ]
               }
@@ -31537,7 +31537,7 @@
               "_expression": [
                 {
                   "$type": 121,
-                  "_content": "\\u0000"
+                  "_content": "u0000"
                 }
               ]
             }
@@ -31558,7 +31558,7 @@
               "_expression": [
                 {
                   "$type": 122,
-                  "_content": "\\U01234567"
+                  "_content": "U01234567"
                 }
               ]
             }
@@ -31755,7 +31755,7 @@
           "_expression": [
             {
               "$type": 121,
-              "_content": "\\u0000"
+              "_content": "u0000"
             }
           ]
         }
@@ -31794,7 +31794,7 @@
           "_expression": [
             {
               "$type": 122,
-              "_content": "\\U01234567"
+              "_content": "U01234567"
             }
           ]
         }
@@ -31951,7 +31951,7 @@
         "_expression": [
           {
             "$type": 121,
-            "_content": "\\u0000"
+            "_content": "u0000"
           }
         ]
       }
@@ -31981,7 +31981,7 @@
         "_expression": [
           {
             "$type": 122,
-            "_content": "\\U01234567"
+            "_content": "U01234567"
           }
         ]
       }
@@ -32117,7 +32117,7 @@
       "_expression": [
         {
           "$type": 121,
-          "_content": "\\u0000"
+          "_content": "u0000"
         }
       ]
     },
@@ -32144,7 +32144,7 @@
       "_expression": [
         {
           "$type": 122,
-          "_content": "\\U01234567"
+          "_content": "U01234567"
         }
       ]
     },
@@ -32256,7 +32256,7 @@
     "grammar": "go",
     "input": {
       "$type": 121,
-      "_content": "\\u0000"
+      "_content": "u0000"
     },
     "kind": "render",
     "pattern": "rune_literal_escaped_little_u",
@@ -32278,7 +32278,7 @@
     "grammar": "go",
     "input": {
       "$type": 122,
-      "_content": "\\U01234567"
+      "_content": "U01234567"
     },
     "kind": "render",
     "pattern": "rune_literal_escaped_big_u",

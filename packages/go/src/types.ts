@@ -4755,7 +4755,7 @@ export interface RuneLiteralEscapedOctalByte {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
+		readonly content: SlotHint<string | number | bigint>;
 	};
 	readonly content: () => string;
 }
@@ -13675,12 +13675,12 @@ export namespace RuneLiteralEscapedHexByte {
 	}
 	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedHexByte>;
 	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedHexByte>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
 	export type Kind = TSKindId.RuneLiteralEscapedHexByte;
 }
 export namespace RuneLiteralEscapedOctalByte {
-	export type Config = ConfigFor<TSKindId.RuneLiteralEscapedOctalByte>;
+	export type Config = WidenSlots<ConfigFor<TSKindId.RuneLiteralEscapedOctalByte>, { content: number | bigint }>;
 	export interface Bound extends BoundOf<T.RuneLiteralEscapedOctalByte, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RuneLiteralEscapedOctalByte['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -13698,10 +13698,17 @@ export namespace RuneLiteralEscapedOctalByte {
 		>;
 		readonly $snapshot: () => Snapshot<T.RuneLiteralEscapedOctalByte['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedOctalByte>;
-	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedOctalByte>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type Loose =
+		| LooseFor<TSKindId.RuneLiteralEscapedOctalByte>
+		| WidenSlots<LooseConfigFor<TSKindId.RuneLiteralEscapedOctalByte>, { content: number | bigint }>
+		| number
+		| bigint;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.RuneLiteralEscapedOctalByte>,
+		{ content: number | bigint }
+	>;
+	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `'\\${string}'`, affix: false];
+	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `'\\${string}'`, affix: false];
 	export type Kind = TSKindId.RuneLiteralEscapedOctalByte;
 }
 export namespace RuneLiteralEscapedLittleU {
@@ -13725,8 +13732,8 @@ export namespace RuneLiteralEscapedLittleU {
 	}
 	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedLittleU>;
 	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedLittleU>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
 	export type Kind = TSKindId.RuneLiteralEscapedLittleU;
 }
 export namespace RuneLiteralEscapedBigU {
@@ -13750,8 +13757,8 @@ export namespace RuneLiteralEscapedBigU {
 	}
 	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedBigU>;
 	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedBigU>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `'${string}'`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `'\\${string}'`, affix: false];
 	export type Kind = TSKindId.RuneLiteralEscapedBigU;
 }
 export namespace RuneLiteralEscapedChar {

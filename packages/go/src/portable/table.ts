@@ -88666,9 +88666,9 @@ export const build: PortableBuildTable = {
 									at: [122, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source:
-											'^(?:\\\\U(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$',
+										source: '^(?:(?:U[0-9a-fA-F]{8}))$',
 										flags: 'u'
 									}
 								}
@@ -88706,6 +88706,7 @@ export const build: PortableBuildTable = {
 									at: [123, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
 										source: '^(?:a|b|f|n|r|t|v|\\\\|\'|")$',
 										flags: 'u'
@@ -88716,7 +88717,6 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					carriesNode: true,
 					when: [
 						{
 							variant: 'rune_literal',
@@ -88746,8 +88746,9 @@ export const build: PortableBuildTable = {
 									at: [119, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source: '^(?:\\\\x(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$',
+										source: '^(?:(?:x[0-9a-fA-F]{2}))$',
 										flags: 'u'
 									}
 								}
@@ -88785,8 +88786,9 @@ export const build: PortableBuildTable = {
 									at: [121, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source: '^(?:\\\\u(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$',
+										source: '^(?:(?:u[0-9a-fA-F]{4}))$',
 										flags: 'u'
 									}
 								}
@@ -88824,8 +88826,9 @@ export const build: PortableBuildTable = {
 									at: [120, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source: '^(?:\\\\(?:[0-7])(?:[0-7])(?:[0-7]))$',
+										source: '^(?:(?:[0-7]{3}))$',
 										flags: 'u'
 									}
 								}

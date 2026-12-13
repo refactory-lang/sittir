@@ -5,28 +5,28 @@ import type { TokenInterior } from '@sittir/common/utils';
 /** Slot structure of every token whose lexed text carries literal affixes, flags or enums around its content. */
 export const TOKEN_INTERIORS = {
 	char_literal_escaped_hex: {
-		regex: "^(?<byte>b)?'(?<content>\\\\(?:x[0-9a-fA-F]{2}))'$",
+		regex: "^(?<byte>b)?'\\\\(?<content>(?:x[0-9a-fA-F]{2}))'$",
 		slots: [
 			{ name: 'byte', propertyName: 'byte', flag: true },
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
 	char_literal_escaped_simple: {
-		regex: "^(?<byte>b)?'(?<content>\\\\(?:[^xu]))'$",
+		regex: "^(?<byte>b)?'\\\\(?<content>(?:[^xu]))'$",
 		slots: [
 			{ name: 'byte', propertyName: 'byte', flag: true },
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
 	char_literal_escaped_unicode_braced: {
-		regex: "^(?<byte>b)?'(?<content>\\\\(?:u\\{[0-9a-fA-F]+\\}))'$",
+		regex: "^(?<byte>b)?'\\\\(?<content>(?:u\\{[0-9a-fA-F]+\\}))'$",
 		slots: [
 			{ name: 'byte', propertyName: 'byte', flag: true },
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
 	char_literal_escaped_unicode_fixed: {
-		regex: "^(?<byte>b)?'(?<content>\\\\(?:u[0-9a-fA-F]{4}))'$",
+		regex: "^(?<byte>b)?'\\\\(?<content>(?:u[0-9a-fA-F]{4}))'$",
 		slots: [
 			{ name: 'byte', propertyName: 'byte', flag: true },
 			{ name: 'content', propertyName: 'content' }

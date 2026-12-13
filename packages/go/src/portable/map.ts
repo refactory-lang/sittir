@@ -4870,7 +4870,19 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'package'>;
 		};
 		readonly 'literal.character': {
-			readonly content: '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | string;
+			readonly content:
+				| V.Read<GoMap, 'literal.string.escape'>
+				| '"'
+				| "'"
+				| '\\'
+				| 'a'
+				| 'b'
+				| 'f'
+				| 'n'
+				| 'r'
+				| 't'
+				| 'v'
+				| string;
 			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'literal.number.float': {

@@ -13867,7 +13867,7 @@ An arm's text form together with the name of the portable slot that routes to it
 
 ### `packages/codegen/src/emitters/interior.ts::collidesWithEarlier`
 
-Whether the arm at this position shares a portable slot with an arm before it and collides with that arm's text form. A build tries arms in table order and takes the first whose pattern admits the value, so only the later arm loses its values, and its read carries the parsed node. Go's rune escape is the case: `'\n'` read as `n` would rebuild as the plain rune `'n'`.
+Whether the arm at this position shares a portable slot with an arm before it and collides with that arm's text form. A build tries arms in table order and takes the first whose pattern admits the value, so only the later arm loses its values, and its read carries the parsed node. Only forms of the same part collide (`RoutedTextForm::part`): go's rune escapes and rust's character escapes read their text as a `literal.string.escape` part and their plain arms as text, so `'\n'` reads as the escape `n` and never rebuilds as the plain `'n'`.
 
 ### `packages/codegen/src/emitters/interior.ts::InteriorTextForm::fixed`
 
@@ -13888,6 +13888,14 @@ The arm's text form.
 ### `packages/codegen/src/emitters/interior.ts::bareNumberShape`
 
 The number shape of the bare value a kind's loose entry takes as its whole text: the shape of its interior when the kind is a lexed leaf that takes a bare string, otherwise that of its sole numeric slot, `undefined` when it takes none. `numericInputRefusal` (the coercer's own refusal) and `numericSeatRefusal` (a seat's) both read it, so a bare number is judged one way wherever it is refused.
+
+### `packages/codegen/src/emitters/interior.ts::RoutedTextForm::part`
+
+The part the arm's text seat reads as, if any. Text forms of one slot collide only when their parts are the same, since a part seat and a plain text seat never take the same value.
+
+### `packages/codegen/src/emitters/interior.ts::affixedInterior`
+
+An own-text leaf's affixes, for the reader that reads its one slot by them: its interior must be its open text, the slot, then its close text. Adjacent literals of the interior are joined first, so an affix the rule spells as several literals (go's rune escape writes `'` and then `\`) is still that affix. Any other interior fails with `own-text-interior-not-affixed`.
 
 ### `packages/codegen/src/types/diagnostics.ts::PickDiagnosticCode`
 

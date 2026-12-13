@@ -813,6 +813,16 @@ describe('node read facts', () => {
 		expect(nodeArgs(leaf, ownId(leaf), scanned, (leaf as AbstractAssembledCompound).slots)).toMatch(/, affixes = \("\\\\", ""\), scanned$/);
 	});
 
+	it('reads an own-text leaf whose interior spells an affix as several literals', () => {
+		const leaf = node('ShebangNode') as AssembledNode & { readonly interiorTree: readonly unknown[] };
+		const [first, ...rest] = leaf.interiorTree;
+		expect(first).toEqual({ lit: '#!' });
+		const split = Object.assign(Object.create(Object.getPrototypeOf(leaf) as object) as object, leaf, {
+			interiorTree: [{ lit: '#' }, { lit: '!' }, ...rest]
+		}) as AssembledNode;
+		expect(nodeArgs(split, ownId(leaf), ctx, (split as AbstractAssembledCompound).slots)).toMatch(/, affixes = \("#!", "\\n"\)$/);
+	});
+
 	it('refuses an own-text leaf whose interior is not its affixes around its one slot', () => {
 		const leaf = node('EscapeSequenceSimpleNode') as AssembledNode & { readonly interiorTree: readonly unknown[] };
 		const widened = Object.assign(Object.create(Object.getPrototypeOf(leaf) as object) as object, leaf, {

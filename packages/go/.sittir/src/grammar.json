@@ -9336,21 +9336,15 @@
                 "value": "\\"
               },
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "x"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  }
-                ]
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "x[0-9a-fA-F]{2}"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },
@@ -9382,21 +9376,15 @@
                 "value": "\\"
               },
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-7]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-7]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-7]"
-                  }
-                ]
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[0-7]{3}"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },
@@ -9428,29 +9416,15 @@
                 "value": "\\"
               },
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "u"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  }
-                ]
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "u[0-9a-fA-F]{4}"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },
@@ -9482,45 +9456,15 @@
                 "value": "\\"
               },
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "U"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[0-9a-fA-F]"
-                  }
-                ]
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "U[0-9a-fA-F]{8}"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },

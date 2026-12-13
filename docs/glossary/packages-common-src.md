@@ -1674,6 +1674,10 @@ Whether a structure states a member as an arm's `spelled` test spells it: the wo
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
 
+### `packages/common/src/portable/facts.ts::partIs`
+
+Whether a value is one part of the given path: a structure of that `$path` with a string `$value`. The interpreter's seat test and the generated builders' arm tests and slot converters share it.
+
 ### `packages/common/src/portable/read.ts::PortableCarry`
 
 What a read carries past the structure: unclaimed, a scalar or text, or a set of flags.

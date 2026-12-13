@@ -382,6 +382,10 @@ export default grammar(enrich(base), wire({
 			'0/1/0/0': field('byte'),
 			'0/2/0/0': field('byte'),
 			'0/3/0/0': field('byte'),
+			'0/0/0/2/1': field('content'),
+			'0/1/0/2/1': field('content'),
+			'0/2/0/2/1': field('content'),
+			'0/3/0/2/1': field('content'),
 			'1/0/0': field('byte')
 		},
 		escape_sequence: {

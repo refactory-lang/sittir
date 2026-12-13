@@ -28456,7 +28456,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Form<never, never, { readonly $value: false }>;
 		};
 		readonly 'literal.character': {
-			readonly content: string;
+			readonly content: V.Read<RustMap, 'literal.string.escape'> | string;
 			readonly $forms: V.Form<'content', '$value'> | V.Form<'$value', 'content'>;
 		};
 		readonly 'literal.number.float': {

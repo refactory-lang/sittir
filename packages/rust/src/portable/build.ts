@@ -9,7 +9,7 @@ import type {
 	ScopedTypeIdentifier,
 	ScopedTypeIdentifierInExpressionPosition
 } from '../types-internal.js';
-import { literalValueIs, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
+import { literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -696,25 +696,34 @@ const clause_let$287_pattern = (value: clause_let$287_pattern$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -1323,25 +1332,34 @@ const clause_let$287_value = (value: clause_let$287_value$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -1954,25 +1972,34 @@ const clause_let_chain$288_left = (value: clause_let_chain$288_left$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -2579,25 +2606,34 @@ const clause_let_chain$288_rights = (value: clause_let_chain$288_rights$Item) =>
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -3837,25 +3873,34 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -4713,25 +4758,34 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -6447,25 +6501,34 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -7274,25 +7337,34 @@ const declaration_type_parameter_value$219_default = (value: declaration_type_pa
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -8469,25 +8541,34 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -8745,25 +8826,34 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -9558,25 +9648,34 @@ const declaration_variable$222_value = (value: declaration_variable$222_value$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -10191,25 +10290,34 @@ const element_attributed$363_value = (value: element_attributed$363_value$Item) 
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -10844,25 +10952,34 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -11386,25 +11503,34 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -11872,25 +11998,34 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -12358,25 +12493,34 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -12844,25 +12988,34 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -13330,25 +13483,34 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -13816,25 +13978,34 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -14291,25 +14462,34 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -14766,25 +14946,34 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -15241,25 +15430,34 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -15718,25 +15916,34 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -16195,25 +16402,34 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -16672,25 +16888,34 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -17158,25 +17383,34 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -17650,25 +17884,34 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -18142,25 +18385,34 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -18634,25 +18886,34 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -19128,25 +19389,34 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -19622,25 +19892,34 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -20116,25 +20395,34 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.nonSpecialToken(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.nonSpecialToken(literal_character$148(value));
@@ -20692,25 +20980,34 @@ const element_struct_base$285_value = (value: element_struct_base$285_value$Item
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -21438,25 +21735,34 @@ const element_struct_field$284_value = (value: element_struct_field$284_value$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -22282,25 +22588,34 @@ const expression_assignment$270_left = (value: expression_assignment$270_left$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -22901,25 +23216,34 @@ const expression_assignment$270_right = (value: expression_assignment$270_right$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -23520,25 +23844,34 @@ const expression_assignment_compound_add$271_left = (value: expression_assignmen
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -24139,25 +24472,34 @@ const expression_assignment_compound_add$271_right = (value: expression_assignme
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -24760,25 +25102,34 @@ const expression_assignment_compound_bitwise_and$271_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -25381,25 +25732,34 @@ const expression_assignment_compound_bitwise_and$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -26002,25 +26362,34 @@ const expression_assignment_compound_bitwise_or$271_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -26623,25 +26992,34 @@ const expression_assignment_compound_bitwise_or$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -27244,25 +27622,34 @@ const expression_assignment_compound_bitwise_xor$271_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -27865,25 +28252,34 @@ const expression_assignment_compound_bitwise_xor$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -28484,25 +28880,34 @@ const expression_assignment_compound_divide$271_left = (value: expression_assign
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -29105,25 +29510,34 @@ const expression_assignment_compound_divide$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -29724,25 +30138,34 @@ const expression_assignment_compound_modulo$271_left = (value: expression_assign
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -30345,25 +30768,34 @@ const expression_assignment_compound_modulo$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -30966,25 +31398,34 @@ const expression_assignment_compound_multiply$271_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -31587,25 +32028,34 @@ const expression_assignment_compound_multiply$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -32208,25 +32658,34 @@ const expression_assignment_compound_shift_left$271_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -32829,25 +33288,34 @@ const expression_assignment_compound_shift_left$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -33450,25 +33918,34 @@ const expression_assignment_compound_shift_right$271_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -34071,25 +34548,34 @@ const expression_assignment_compound_shift_right$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -34692,25 +35178,34 @@ const expression_assignment_compound_subtract$271_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -35313,25 +35808,34 @@ const expression_assignment_compound_subtract$271_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -35932,25 +36436,34 @@ const expression_await$306_expression = (value: expression_await$306_expression$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -36551,25 +37064,34 @@ const expression_binary_arithmetic_add$269_left = (value: expression_binary_arit
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -37170,25 +37692,34 @@ const expression_binary_arithmetic_add$269_right = (value: expression_binary_ari
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -37789,25 +38320,34 @@ const expression_binary_arithmetic_divide$269_left = (value: expression_binary_a
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -38408,25 +38948,34 @@ const expression_binary_arithmetic_divide$269_right = (value: expression_binary_
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -39027,25 +39576,34 @@ const expression_binary_arithmetic_modulo$269_left = (value: expression_binary_a
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -39646,25 +40204,34 @@ const expression_binary_arithmetic_modulo$269_right = (value: expression_binary_
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -40265,25 +40832,34 @@ const expression_binary_arithmetic_multiply$269_left = (value: expression_binary
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -40886,25 +41462,34 @@ const expression_binary_arithmetic_multiply$269_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -41505,25 +42090,34 @@ const expression_binary_arithmetic_subtract$269_left = (value: expression_binary
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -42126,25 +42720,34 @@ const expression_binary_arithmetic_subtract$269_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -42745,25 +43348,34 @@ const expression_binary_bitwise_and$269_left = (value: expression_binary_bitwise
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -43364,25 +43976,34 @@ const expression_binary_bitwise_and$269_right = (value: expression_binary_bitwis
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -43983,25 +44604,34 @@ const expression_binary_bitwise_or$269_left = (value: expression_binary_bitwise_
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -44602,25 +45232,34 @@ const expression_binary_bitwise_or$269_right = (value: expression_binary_bitwise
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -45221,25 +45860,34 @@ const expression_binary_bitwise_xor$269_left = (value: expression_binary_bitwise
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -45840,25 +46488,34 @@ const expression_binary_bitwise_xor$269_right = (value: expression_binary_bitwis
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -46459,25 +47116,34 @@ const expression_binary_comparison_equal$269_left = (value: expression_binary_co
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -47078,25 +47744,34 @@ const expression_binary_comparison_equal$269_right = (value: expression_binary_c
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -47697,25 +48372,34 @@ const expression_binary_comparison_greater$269_left = (value: expression_binary_
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -48316,25 +49000,34 @@ const expression_binary_comparison_greater$269_right = (value: expression_binary
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -48937,25 +49630,34 @@ const expression_binary_comparison_greater_equal$269_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -49558,25 +50260,34 @@ const expression_binary_comparison_greater_equal$269_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -50177,25 +50888,34 @@ const expression_binary_comparison_less$269_left = (value: expression_binary_com
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -50796,25 +51516,34 @@ const expression_binary_comparison_less$269_right = (value: expression_binary_co
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -51417,25 +52146,34 @@ const expression_binary_comparison_less_equal$269_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -52038,25 +52776,34 @@ const expression_binary_comparison_less_equal$269_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -52659,25 +53406,34 @@ const expression_binary_comparison_not_equal$269_left = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -53280,25 +54036,34 @@ const expression_binary_comparison_not_equal$269_right = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -53899,25 +54664,34 @@ const expression_binary_logical_and$269_left = (value: expression_binary_logical
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -54518,25 +55292,34 @@ const expression_binary_logical_and$269_right = (value: expression_binary_logica
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -55137,25 +55920,34 @@ const expression_binary_logical_or$269_left = (value: expression_binary_logical_
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -55756,25 +56548,34 @@ const expression_binary_logical_or$269_right = (value: expression_binary_logical
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -56375,25 +57176,34 @@ const expression_binary_shift_left$269_count = (value: expression_binary_shift_l
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -56994,25 +57804,34 @@ const expression_binary_shift_left$269_operand = (value: expression_binary_shift
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -57613,25 +58432,34 @@ const expression_binary_shift_right$269_count = (value: expression_binary_shift_
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -58232,25 +59060,34 @@ const expression_binary_shift_right$269_operand = (value: expression_binary_shif
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -58916,25 +59753,34 @@ const expression_cast_conversion$272_expression = (value: expression_cast_conver
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -59727,25 +60573,34 @@ const expression_collection_list$436_elements$item = (value: expression_collecti
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -60346,25 +61201,34 @@ const expression_collection_list_repeat$435_element = (value: expression_collect
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -60965,25 +61829,34 @@ const expression_collection_list_repeat$435_length = (value: expression_collecti
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -61655,25 +62528,34 @@ const expression_collection_tuple$279_elements$item = (value: expression_collect
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -63136,25 +64018,34 @@ const expression_lambda$369_statements = (value: expression_lambda$369_statement
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -63791,25 +64682,34 @@ const expression_lambda$369_trailingExpression = (value: expression_lambda$369_t
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -64409,25 +65309,34 @@ const expression_lambda$370_body = (value: expression_lambda$370_body$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -65648,25 +66557,34 @@ const expression_lambda$370_statements = (value: expression_lambda$370_statement
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -66303,25 +67221,34 @@ const expression_lambda$370_trailingExpression = (value: expression_lambda$370_t
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -66922,25 +67849,34 @@ const expression_member$307_object = (value: expression_member$307_object$Item) 
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -67592,25 +68528,34 @@ const expression_parenthesized$278_expression = (value: expression_parenthesized
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -68211,25 +69156,34 @@ const expression_propagate$267_argument = (value: expression_propagate$267_argum
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -68830,25 +69784,34 @@ const expression_range$391_start = (value: expression_range$391_start$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -69449,25 +70412,34 @@ const expression_range$392_end = (value: expression_range$392_end$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -70068,25 +71040,34 @@ const expression_range_exclusive$390_end = (value: expression_range_exclusive$39
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -70687,25 +71668,34 @@ const expression_range_exclusive$390_start = (value: expression_range_exclusive$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -71306,25 +72296,34 @@ const expression_range_exclusive$391_start = (value: expression_range_exclusive$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -71925,25 +72924,34 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -72544,25 +73552,34 @@ const expression_range_inclusive$390_end = (value: expression_range_inclusive$39
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -73163,25 +74180,34 @@ const expression_range_inclusive$390_start = (value: expression_range_inclusive$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -73782,25 +74808,34 @@ const expression_range_inclusive_legacy$390_end = (value: expression_range_inclu
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -74401,25 +75436,34 @@ const expression_range_inclusive_legacy$390_start = (value: expression_range_inc
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -75020,25 +76064,34 @@ const expression_reference$371_argument = (value: expression_reference$371_argum
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -75639,25 +76692,34 @@ const expression_reference$372_argument = (value: expression_reference$372_argum
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -76258,25 +77320,34 @@ const expression_reference$373_argument = (value: expression_reference$373_argum
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -76877,25 +77948,34 @@ const expression_reference$374_argument = (value: expression_reference$374_argum
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -77496,25 +78576,34 @@ const expression_subscript$305_index = (value: expression_subscript$305_index$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -78115,25 +79204,34 @@ const expression_subscript$305_object = (value: expression_subscript$305_object$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -78734,25 +79832,34 @@ const expression_unary_deref$266_argument = (value: expression_unary_deref$266_a
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -79353,25 +80460,34 @@ const expression_unary_negation$266_argument = (value: expression_unary_negation
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -79972,25 +81088,34 @@ const expression_unary_not$266_argument = (value: expression_unary_not$266_argum
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -80591,25 +81716,34 @@ const expression_yield$274_expression = (value: expression_yield$274_expression$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -81027,11 +82161,18 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_character$145_content$Item = string;
+type literal_character$145_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| RustMap['nodes']['literal.string.escape'];
 const literal_character$145_content = (value: literal_character$145_content$Item) => {
 	if (typeof value === 'string') {
 		return value;
 	}
+	if (partIs(value, 'literal.string.escape')) return unbuilt('literal.character.content', value);
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -81040,10 +82181,17 @@ const literal_character$145_content = (value: literal_character$145_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$147_content$Item = string;
+type literal_character$147_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| RustMap['nodes']['literal.string.escape'];
 const literal_character$147_content = (value: literal_character$147_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81053,10 +82201,17 @@ const literal_character$147_content = (value: literal_character$147_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$148_content$Item = string;
+type literal_character$148_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| RustMap['nodes']['literal.string.escape'];
 const literal_character$148_content = (value: literal_character$148_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81066,10 +82221,17 @@ const literal_character$148_content = (value: literal_character$148_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$149_content$Item = string;
+type literal_character$149_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| RustMap['nodes']['literal.string.escape'];
 const literal_character$149_content = (value: literal_character$149_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81079,10 +82241,17 @@ const literal_character$149_content = (value: literal_character$149_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$150_content$Item = string;
+type literal_character$150_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| RustMap['nodes']['literal.string.escape'];
 const literal_character$150_content = (value: literal_character$150_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -81593,25 +82762,34 @@ const pattern_as$324_pattern = (value: pattern_as$324_pattern$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -81859,25 +83037,34 @@ const pattern_expression_call_construct$317_arguments$item = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -82276,25 +83463,34 @@ const pattern_list$316_elements$item = (value: pattern_list$316_elements$item$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -82574,25 +83770,34 @@ const pattern_or$386_left = (value: pattern_or$386_left$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -82842,25 +84047,34 @@ const pattern_or$386_right = (value: pattern_or$386_right$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -83110,25 +84324,34 @@ const pattern_or$387_right = (value: pattern_or$387_right$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -83344,25 +84567,34 @@ const pattern_range$421_start = (value: pattern_range$421_start$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -83531,25 +84763,34 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$419_end$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -83718,25 +84959,34 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -83905,25 +85155,34 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$420_st
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -84092,25 +85351,34 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -84279,25 +85547,34 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$419_end$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -84466,25 +85743,34 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -84653,25 +85939,34 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$420_st
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -84840,25 +86135,34 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -85027,25 +86331,34 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -85270,25 +86583,34 @@ const pattern_reference_value$325_pattern = (value: pattern_reference_value$325_
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -85568,25 +86890,34 @@ const pattern_struct_field$415_pattern = (value: pattern_struct_field$415_patter
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -85865,25 +87196,34 @@ const pattern_tuple$315_elements$item = (value: pattern_tuple$315_elements$item$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -87058,25 +88398,34 @@ const statement_block$312_statements = (value: statement_block$312_statements$It
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -87713,25 +89062,34 @@ const statement_block$312_trailingExpression = (value: statement_block$312_trail
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -88884,25 +90242,34 @@ const statement_block_async$309_statements = (value: statement_block_async$309_s
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -89539,25 +90906,34 @@ const statement_block_async$309_trailingExpression = (value: statement_block_asy
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -90710,25 +92086,34 @@ const statement_block_const$299_statements = (value: statement_block_const$299_s
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -91365,25 +92750,34 @@ const statement_block_const$299_trailingExpression = (value: statement_block_con
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -92536,25 +93930,34 @@ const statement_block_generator$310_statements = (value: statement_block_generat
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -93193,25 +94596,34 @@ const statement_block_generator$310_trailingExpression = (
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -94364,25 +95776,34 @@ const statement_block_try$311_statements = (value: statement_block_try$311_state
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -95019,25 +96440,34 @@ const statement_block_try$311_trailingExpression = (value: statement_block_try$3
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -96190,25 +97620,34 @@ const statement_block_unsafe$308_statements = (value: statement_block_unsafe$308
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -96845,25 +98284,34 @@ const statement_block_unsafe$308_trailingExpression = (value: statement_block_un
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -97464,25 +98912,34 @@ const statement_break$303_expression = (value: statement_break$303_expression$It
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -98158,25 +99615,34 @@ const statement_if$286_condition = (value: statement_if$286_condition$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -99329,25 +100795,34 @@ const statement_if$286_statements = (value: statement_if$286_statements$Item) =>
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -99984,25 +101459,34 @@ const statement_if$286_trailingExpression = (value: statement_if$286_trailingExp
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -101291,25 +102775,34 @@ const statement_loop$297_statements = (value: statement_loop$297_statements$Item
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -101946,25 +103439,34 @@ const statement_loop$297_trailingExpression = (value: statement_loop$297_trailin
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -102565,25 +104067,34 @@ const statement_loop_for_each$298_iterable = (value: statement_loop_for_each$298
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -103752,25 +105263,34 @@ const statement_loop_for_each$298_statements = (value: statement_loop_for_each$2
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -104048,25 +105568,34 @@ const statement_loop_for_each$298_target = (value: statement_loop_for_each$298_t
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -104675,25 +106204,34 @@ const statement_loop_for_each$298_trailingExpression = (value: statement_loop_fo
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -105306,25 +106844,34 @@ const statement_loop_while$296_condition = (value: statement_loop_while$296_cond
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -106493,25 +108040,34 @@ const statement_loop_while$296_statements = (value: statement_loop_while$296_sta
 			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return b.expressionStatement.withSemi(literal_character$145(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$150(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$147(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$149(value));
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement.withSemi(literal_character$148(value));
@@ -107148,25 +108704,34 @@ const statement_loop_while$296_trailingExpression = (value: statement_loop_while
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -107767,25 +109332,34 @@ const statement_return$273_expression = (value: statement_return$273_expression$
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);
@@ -108572,25 +110146,34 @@ const type_array$239_length = (value: type_array$239_length$Item) => {
 			return literal_boolean_true$118(value);
 		case 'character':
 		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
 				return literal_character$145(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$150(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$147(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$149(value);
 			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$148(value);

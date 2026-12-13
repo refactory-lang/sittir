@@ -162,7 +162,7 @@ describe('the portable read', () => {
 	});
 
 	it('builds a character in the form whose spelling admits it: an escape builds the escape form', () => {
-		expect(readFirst("let c = '\\'';").value).toEqual({ $path: 'literal.character', content: "\\'" });
+		expect(readFirst("let c = '\\'';").value).toEqual({ $path: 'literal.character', content: { $path: 'literal.string.escape', $value: "'" } });
 		for (const source of ["let c = 'a';", "let c = '\\'';", "let c = '\\n';", "let c = '\\x41';", "let c = '\\u{0}';"]) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 

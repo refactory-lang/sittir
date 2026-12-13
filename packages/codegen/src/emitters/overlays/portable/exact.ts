@@ -3,7 +3,7 @@ import type { PortableBuildArm } from '@sittir/types';
 import { type ModelNode, type SlotModel } from '../../../bindings/facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { derive, levelSlots, type Derivation, type Scalar } from '../../../bindings/derive.ts';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, readEntriesLookup, valueTokensOf, type ReadEntry } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, partsOf, readEntriesLookup, valueTokensOf, type ReadEntry } from '../../../bindings/routes.ts';
 import { type SlotStep } from '@sittir/model/node-model-portable';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
@@ -249,9 +249,14 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 					const at = carried.get(path) ?? carried.set(path, new Map()).get(path)!;
 					at.set(name, [...(at.get(name) ?? []), slot]);
 				}
-	const routeKinds = (path: string, name: string): { readonly kinds: readonly string[]; readonly texts: readonly string[]; readonly interior: boolean; readonly owned: ReadonlyMap<string, ReadonlySet<string>> } => {
+	const parts = partsOf(routes);
+	const routeKinds = (
+		path: string,
+		name: string
+	): { readonly kinds: readonly string[]; readonly texts: readonly string[]; readonly interior: boolean; readonly parts: readonly string[]; readonly owned: ReadonlyMap<string, ReadonlySet<string>> } => {
 		const slots = carried.get(path)?.get(name) ?? [];
 		const kinds = new Set<string>(slots.flatMap((slot) => slot.kinds));
+		const heldParts = new Set<string>();
 		const owned = new Map<string, Set<string>>([['', new Set(slots.flatMap((slot) => slot.kinds))]]);
 		const texts = new Set<string>(slots.flatMap((slot) => slot.terminals));
 		let interior = false;
@@ -268,7 +273,11 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 					const last = route.path?.at(-1);
 					const owner = last === undefined ? undefined : modelNode(model, last.owner);
 					const lexed = owner?.modelType === 'lexedPattern' ? owner.slots.find((at) => at.name === last?.slot) : undefined;
-					if (owner?.modelType === 'lexedPattern' && lexed?.storage !== 'boolean' && lexed?.fixedTokens !== true) interior = true;
+					if (owner?.modelType === 'lexedPattern' && lexed?.storage !== 'boolean' && lexed?.fixedTokens !== true) {
+						const part = parts.get(owner.kind);
+						if (part === undefined) interior = true;
+						else heldParts.add(part);
+					}
 					const pinned = route.route === 'nested' ? capturedKinds(route) : null;
 					const held = new Set(concreteKinds(model, slotKinds));
 					const tested = route.path === undefined ? undefined : sure.present(route.path);
@@ -285,7 +294,7 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 					if (!narrowed && pinned === null && route.route === 'slot') for (const text of route.slot.terminals) texts.add(text);
 				}
 			}
-		return { kinds: [...kinds].sort(), texts: [...texts].sort(), interior, owned };
+		return { kinds: [...kinds].sort(), texts: [...texts].sort(), interior, parts: [...heldParts].sort(), owned };
 	};
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const divergent: string[] = [];
@@ -365,13 +374,13 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 		for (const [slot, declared] of vocabulary.slots(path)) {
 			if (declared.flag) continue;
 			const level = slotLevelOf(path, slot);
-			const { kinds: routed, texts: terminals, interior, owned } = routeKinds(path, slot);
-			if (level === undefined && routed.length === 0 && terminals.length === 0 && !interior) continue;
+			const { kinds: routed, texts: terminals, interior, parts: held, owned } = routeKinds(path, slot);
+			if (level === undefined && routed.length === 0 && terminals.length === 0 && !interior && held.length === 0) continue;
 			const arms = level === undefined ? [] : [...levelSlots(own, level).get(slot)!.kinds];
 			const read = readsIn(routed);
 			const unmapped = read.unmapped.map((kind) => `${grammarInput.grammar}:${kind}`);
 			const scalars: readonly Scalar[] = interior || read.varies ? ['string'] : [];
-			const set: ExactSet = { arms, kinds: [...new Set(read.paths)].sort(), unmapped: [...new Set(unmapped)].sort(), texts: [...new Set([...read.texts, ...terminals])].sort(), scalars, raw: rawAt(read.claimed), narrowings: narrowingsAt(path, slot, owned) };
+			const set: ExactSet = { arms, kinds: [...new Set([...read.paths, ...held])].sort(), unmapped: [...new Set(unmapped)].sort(), texts: [...new Set([...read.texts, ...terminals])].sort(), scalars, raw: rawAt(read.claimed), narrowings: narrowingsAt(path, slot, owned) };
 			(out.get(path) ?? out.set(path, new Map()).get(path)!).set(slot, set);
 		}
 	if (divergent.length > 0) throw new Error(`portable: a slot holding a fold admits nothing every one of its kinds admits: ${divergent.join('; ')}`);

@@ -1636,6 +1636,10 @@ The slot of the same arm whose anchored route reads this list route's first item
 
 The holder slot whose count divides this route's list slot, decided when the table is emitted: the slot has two routes that one owner of an arm builds together, that reach apart (`reachApart`) and that seat a kind in common, so an item's kind does not tell its place, and this route is the second. The vocabulary declares the count as the path's `split` slot, as rustc_ast keeps a type alias's where clauses (`TyAliasWhereClauses.split`), and a path that declares none fails the table emitter. The read writes the count, the number of items read before this route, when this route reads an item. The interpreter builds the first `split` items through the other route and the rest through this one; with no count stated, the whole list builds through the other route, the place every context accepts. The generated build leaves a slot with two routes to the interpreter.
 
+### `packages/types/src/portable-build.ts::PortableSeat::part`
+
+The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
+
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 
 The legacy form of the inclusive range expression: a sub-kind of `Expression.Range.Inclusive`, with the `$kind` `expression.range.inclusive.legacy`, claimed by the `r` pattern.

@@ -114,8 +114,7 @@ export const TOKEN_INTERIORS = {
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_escaped_big_u: {
-		regex:
-			"^'(?<content>\\\\U(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))'$",
+		regex: "^'\\\\(?<content>(?:U[0-9a-fA-F]{8}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_escaped_char: {
@@ -123,15 +122,15 @@ export const TOKEN_INTERIORS = {
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_escaped_hex_byte: {
-		regex: "^'(?<content>\\\\x(?:[0-9a-fA-F])(?:[0-9a-fA-F]))'$",
+		regex: "^'\\\\(?<content>(?:x[0-9a-fA-F]{2}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_escaped_little_u: {
-		regex: "^'(?<content>\\\\u(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))'$",
+		regex: "^'\\\\(?<content>(?:u[0-9a-fA-F]{4}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_escaped_octal_byte: {
-		regex: "^'(?<content>\\\\(?:[0-7])(?:[0-7])(?:[0-7]))'$",
+		regex: "^'\\\\(?<content>(?:[0-7]{3}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_plain: { regex: "^'(?<content>(?:[^'\\\\]))'$", slots: [{ name: 'content', propertyName: 'content' }] }

@@ -8,6 +8,9 @@ const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);
 export const literalValueIs = (value: unknown, literal: boolean | number): boolean =>
 	value === literal || (typeof value === 'bigint' && typeof literal === 'number' && Number.isInteger(literal) && value === BigInt(literal));
 
+export const partIs = (value: unknown, part: string): value is { readonly $path: string; readonly $value: string } =>
+	typeof value === 'object' && value !== null && (value as { readonly $path?: unknown }).$path === part && typeof (value as { readonly $value?: unknown }).$value === 'string';
+
 export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { readonly spelled: string }>): string | readonly [string] => (list === true ? [value] : value);
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);

@@ -231,6 +231,10 @@ export function valueTokensOf(routes: GrammarRoutes, fixedText: { has(kind: stri
 	);
 }
 
+export function partsOf(routes: GrammarRoutes): ReadonlyMap<string, string> {
+	return new Map([...routes.readEntries].flatMap(([kind, entries]) => entries.flatMap(({ claim }) => (claim.part === undefined ? [] : [[kind, claim.part] as const]))));
+}
+
 export function modelNode(model: SlotModel, kind: string): ModelNode | undefined {
 	return model.get(kind) ?? model.get(`_${kind}`);
 }

@@ -59,6 +59,7 @@ export interface ClaimFact {
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
 	readonly value?: boolean | number;
+	readonly part?: string;
 	readonly token?: string;
 }
 

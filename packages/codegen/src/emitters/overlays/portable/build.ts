@@ -30,7 +30,7 @@ import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-se
 import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
@@ -397,6 +397,9 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const literals = valueTokensOf(routes, fixedText);
 	const declaredValues = new Map<string, boolean | number>();
 	for (const [kind, entries] of routes.readEntries) for (const { claim } of entries) if (claim.value !== undefined) declaredValues.set(kind, claim.value);
+	const declaredParts = partsOf(routes);
+	for (const [kind, part] of declaredParts)
+		if (!declares(part, VALUE)) throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', ownerKind: kind, message: `${kind} reads as a part of ${part}, which holds no text $value` });
 	const kindValueScalars = new Map<string, VocabularyScalar>();
 	for (const [kind, entries] of routes.readEntries) {
 		const scalars = entries.flatMap((entry) => valueScalarOf(entry.vocab) ?? []);
@@ -616,7 +619,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		if (presenceSlot(seat.slot)) presenceDiagnostics.set(`${seat.holder.kind} ${seat.slot.name}`, { code: 'portable-presence-unflagged', path: seat.holder.kind, kinds: [], holder: seat.holder.kind, slot: seat.slot.name });
 		const leaf = defaultLeaf(seat.slot, seat.kinds, valued);
 		const tokens = tokensOf(seat);
-		const interior = interiorSlotGuards(seat.holder.kind, seat.holder).find(({ slot }) => slot === seat.slot.name);
+		const guards = interiorSlotGuards(seat.holder.kind, seat.holder);
+		const interior = guards.find(({ slot }) => slot === seat.slot.name);
+		const part = interior === undefined ? undefined : declaredParts.get(seat.holder.kind);
+		if (part !== undefined && guards.length !== 1)
+			throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', ownerKind: seat.holder.kind, message: `${seat.holder.kind} reads as a part of ${part}, but its interior holds ${guards.length} text slots, not one` });
 		const guard = leaf === undefined ? interior?.regex : leaf.pattern;
 		if (interior?.values !== undefined) textChoices[`${seat.holder.kindId!} ${seat.key}`] = interior.values;
 		const contents = contentsOf(seat);
@@ -626,6 +633,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		...(seat.refined.size === 0 ? {} : { refined: sortedIds([...seat.refined].flatMap((kind) => typeOf(kind) ?? [])) }),
 		...(leaf === undefined ? {} : { leaf: leaf.leaf, texts: leaf.texts }),
 		...(interior === undefined ? {} : { text: true as const }),
+		...(part === undefined ? {} : { part }),
 		...(tokens === undefined ? {} : { tokens }),
 		...(guard === undefined ? {} : { pattern: { source: guard.source, flags: guard.flags } }),
 		...(seat.within.length === 0 ? {} : { within: read ? outerKinded(seat) : seat.within }),
@@ -1813,7 +1821,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			if (routes.length !== 1 || routes[0]!.steps.length !== 1 || node === undefined) return undefined;
 			const slot = storageNodeOf(node).slots.find((held) => held.propertyName === routes[0]!.steps[0]!.key);
 			const form = slot === undefined ? undefined : interiorTextForm(node, slot.name);
-			return form === undefined ? undefined : { name: routes[0]!.name, form };
+			const part = declaredParts.get(arm.kind);
+			return form === undefined ? undefined : { name: routes[0]!.name, form, ...(part === undefined ? {} : { part }) };
 		};
 		const textForms = ordered.map((arm) => textFormOf(arm));
 		paths[path] = {

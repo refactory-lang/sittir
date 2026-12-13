@@ -115,6 +115,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const and = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '&&', right)));
 	const paren = (value: Expression) => t.parenthesizedExpression.sequence(value);
 	const typeIs = (value: Operand, name: string) => binary(t.unaryExpression({ operator: 'typeof', argument: value }), '===', str(name));
+	const partIs = (value: Primary, part: string) => call(id(uses('partIs')), value, str(part));
+	const partOf = (route: PortableSlotRoute): string | undefined => route.seats.find((seat) => seat.part !== undefined)?.part;
+	const partedOf = (owner: string, name: string): readonly string[] =>
+		[...new Set((rowOf(owner)?.arms ?? []).flatMap((arm) => arm.slots.flatMap((route) => (route.name === name ? (partOf(route) ?? []) : []))))].sort();
 	const ternary = (condition: Operand, consequence: Expression, alternative: Expression) => t.ternaryExpression({ condition, consequence, alternative });
 	const ret = (value?: Expression) => t.returnStatement(value);
 	const block = (...statements: Statement[]) => t.statementBlock(...statements);
@@ -445,9 +449,17 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				.filter((route) => route.name === name)
 				.map((route): Operand | true => {
 					const given = statedValue(path, value, name, structure);
+					const part = partOf(route);
+					const parted = partedOf(path, name);
 					const spelled = (text: Primary): Operand | true => {
+						if (part !== undefined) {
+							const fit = spelledFit(arm, route, dot(text, '$value'));
+							return paren(and([partIs(text, part), ...(fit === true ? [] : fit === false ? [t.false] : [fit])])!);
+						}
 						const fit = spelledFit(arm, route, text);
-						return fit === true ? true : fit === false ? notText(text) : paren(binary(notText(text), '||', fit));
+						const other = parted.length === 0 ? true : and(parted.map((held) => t.unaryExpression({ operator: '!', argument: partIs(text, held) })))!;
+						if (other === true) return fit === true ? true : fit === false ? notText(text) : paren(binary(notText(text), '||', fit));
+						return paren(ternary(notText(text), other, fit === true ? t.true : fit === false ? t.false : fit));
 					};
 					if (isListed(route)) {
 						const fit = spelledFit(arm, route, id('item'));
@@ -869,8 +881,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const exactSlotOf = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute) => {
+		const parted = partedOf(owner, slot.name);
 		const exact = exactOf(owner, arm, slot.name) ?? fail(`${slot.name} has no exact set`);
-		const structures = exact.paths.filter((path) => viewed.has(path) && !textKinds.has(path));
+		const structures = exact.paths.filter((path) => viewed.has(path) && !textKinds.has(path) && !parted.includes(path));
 		const pathsOf = (takers: readonly (readonly [string, string | undefined])[]): string[] => [...new Set(takers.flatMap(([, path]) => path ?? []))].filter((path) => !structures.includes(path)).sort();
 		const valued = [slot, ...(rowOf(owner)?.arms ?? []).flatMap((other) => other.slots.filter((route) => route.name === slot.name))].flatMap((route) => Object.entries(route.takers ?? {}));
 		const free = exact.string || exact.paths.some(textTyped);
@@ -878,6 +891,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			owner,
 			name: slot.name,
 			exact,
+			parted,
 			structures,
 			decided: input.decided[owner]?.[slot.name],
 			tails: input.tails?.[owner]?.[slot.name] ?? {},
@@ -904,13 +918,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [t.switchStatement({ value: paren(dot(value, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [otherwise()] })) })];
 	};
 
-	const itemTypeOf = (name: string, { owner, name: slotName, exact, structures, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean): Statement => {
+	const itemTypeOf = (name: string, { owner, name: slotName, exact, parted, structures, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean): Statement => {
 		const nodesAt = (path: string): TypeNode =>
 			exact.narrowed.includes(path) ? t.lookupType({ type: t.lookupType({ type: t.lookupType({ type: t.lookupType({ type: input.map, indexType: t.literalType(str('narrowings')) }), indexType: t.literalType(str(owner)) }), indexType: t.literalType(str(slotName)) }), indexType: t.literalType(str(path)) }) : nodesType(path);
 		const scalarType = (scalar: string): TypeNode => (scalar === 'true' ? t.literalType(t.true) : scalar === 'false' ? t.literalType(t.false) : scalar === 'integer' || scalar === 'float' ? 'number' : scalar);
 		const valueOf = (path: string): TypeNode => union([...new Set(valued.flatMap(([scalar, taker]) => (taker === path ? [scalar === 'integer' || scalar === 'float' ? 'number' : scalar] : [])))].map(scalarType));
 		const items: TypeNode[] = [
 			...(exact.string || (texts && !free && exact.texts.length === 0) ? ['string'] : []),
+			...parted.map((held) => objectTypeOf([['$path', t.literalType(str(held))], ['$value', 'string']])),
 			...exact.texts.map((literal) => t.literalType(str(literal))),
 			...exact.paths.filter(textTyped).map((path) => typeRef(uses('Text'), input.map, t.literalType(str(path)))),
 			...exact.scalars.map(scalarType),
@@ -952,8 +967,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const at = exactSlotOf(owner, arm, slot);
 		const statements: Statement[] = [];
 		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', 'null'), ret('null')));
-		const text = stringBranch(owner, arm, at.exact, slot, skip, value, every, at.texted);
-		statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
+		const part = partOf(slot);
+		const text = stringBranch(owner, arm, at.exact, slot, skip, part === undefined ? value : dot(value, '$value'), every, at.texted);
+		if (part === undefined) statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
+		else statements.push(when(typeIs(value, 'string'), untexted(`${owner}.${slot.name}`, value)), when(partIs(value, part), block(...(text ?? [untexted(`${owner}.${slot.name}`, dot(value, '$value'))]))));
+		for (const held of at.parted) if (held !== part) statements.push(when(partIs(value, held), unbuilt(`${owner}.${slot.name}`, value)));
 		statements.push(...scalarBranches(owner, slot, skip, value, at.exact.scalars));
 		statements.push(when(call(id(uses('isNode')), value), block(...placedByKind(owner, slot, skip, value))));
 		const refused = () => unbuilt(`${owner}.${slot.name}`, value);
@@ -1747,8 +1765,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
 						...(Object.values(input.narrowings).some((name) => live.has(name)) ? [typeImport([...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort(), input.imports.internal)] : []),
-						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'spelledValueIs'].some((name) => live.has(name))
-							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
+						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].some((name) => live.has(name))
+							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
 							: []),
 						...(live.has('isNode')
 							? [

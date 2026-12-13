@@ -2120,6 +2120,10 @@ Whether the capture is tested by the container's read.
 
 The fields the kind's form spells as one fixed word, by the kind that spells each: a field that holds no slot because simplify stripped its word. A capture on one routes as a spelled member (`routes.ts::spelledFieldOf`).
 
+### `packages/codegen/src/bindings/facts.ts::ClaimFact::part`
+
+The path whose part the claimed kind's text reads as, from the pattern's `#set! part "<path>"` directive at its top. A part claim names no kind: an outer claim of the same path already names the kind its pattern captures, and the part claim says only how that kind's text reads. So kind renames and merges leave it out.
+
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
 The read entries that claim a kind: the entries on the kind itself, else those of the nearest supertype that has any. The one lookup the typed reads, the exact slots and the build table ask, so no emitter keeps its own list of claimed kinds.
@@ -2215,6 +2219,10 @@ Whether a model slot holds many values: a repeated slot, or a slot whose chain e
 ### `packages/codegen/src/bindings/routes.ts::splittingHolds`
 
 Keeps a `nested` route's `holds` only where a route of another name lands on the same path, the one place a child test has to tell two captures' items apart; any other route drops it and reads every kind its slot admits, as before the fact was stamped. A child test on a capture alone at its path restates what the grammar slot admits there, and names the kind as the pattern writes it rather than as the slot stores it: rust's method receiver tests `(parameter name: (self))`, whose seat stores `receiver_parameter_declaration`, and typescript's tests `pattern: (this)`, a slot of the receiver itself rather than a kind its seat holds. Narrowing by such a test would drop those receivers. It runs before `excludingSiblings`, which reads the kept `holds`.
+
+### `packages/codegen/src/bindings/routes.ts::partsOf`
+
+Each read kind whose claim declares a part, to that part's path. The build table's seat stamp and the exact slot sets both read this one derivation.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

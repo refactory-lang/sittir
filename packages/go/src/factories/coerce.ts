@@ -5950,7 +5950,7 @@ export function coerceToRuneLiteralEscapedHexByte(
 				'content',
 				() =>
 					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedHexByte_content)
+						? spelledInterior(input, "'\\", "'", F._slotRe_buildRuneLiteralEscapedHexByte_content)
 						: input,
 				TSKindId.RuneLiteralEscapedHexByte
 			),
@@ -5963,11 +5963,13 @@ export function coerceToRuneLiteralEscapedHexByte(
 export function resolveRuneLiteralEscapedOctalByte_content(
 	value: T.RuneLiteralEscapedOctalByte.LooseConfig['content']
 ): Admit<T.RuneLiteralEscapedOctalByte['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText(8, '0', value)
+		: _resolveOne<string>(value, _K0, _K0);
 }
 
 export function coerceToRuneLiteralEscapedOctalByte<const I extends T.RuneLiteralEscapedOctalByte.Loose>(
-	input: RefusingInput<I, T.RuneLiteralEscapedOctalByte.Loose>
+	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.RuneLiteralEscapedOctalByte.Loose>
 ): ReturnType<typeof F.buildRuneLiteralEscapedOctalByte>;
 export function coerceToRuneLiteralEscapedOctalByte(
 	input: T.RuneLiteralEscapedOctalByte.Loose
@@ -5975,20 +5977,17 @@ export function coerceToRuneLiteralEscapedOctalByte(
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralEscapedOctalByte>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralEscapedOctalByte))
 		currentHandle()?.admit?.(TSKindId.RuneLiteralEscapedOctalByte, [input], undefined, true);
+	const _value = configFieldOr(
+		input,
+		'content',
+		() =>
+			typeof input === 'string'
+				? spelledInterior(input, "'\\", "'", F._slotRe_buildRuneLiteralEscapedOctalByte_content)
+				: input,
+		TSKindId.RuneLiteralEscapedOctalByte
+	);
 	return F.buildRuneLiteralEscapedOctalByte(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedOctalByte_content)
-						: input,
-				TSKindId.RuneLiteralEscapedOctalByte
-			),
-			_K0,
-			_K0
-		)
+		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -6014,7 +6013,7 @@ export function coerceToRuneLiteralEscapedLittleU(
 				'content',
 				() =>
 					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedLittleU_content)
+						? spelledInterior(input, "'\\", "'", F._slotRe_buildRuneLiteralEscapedLittleU_content)
 						: input,
 				TSKindId.RuneLiteralEscapedLittleU
 			),
@@ -6046,7 +6045,7 @@ export function coerceToRuneLiteralEscapedBigU(
 				'content',
 				() =>
 					typeof input === 'string'
-						? spelledInterior(input, "'", "'", F._slotRe_buildRuneLiteralEscapedBigU_content)
+						? spelledInterior(input, "'\\", "'", F._slotRe_buildRuneLiteralEscapedBigU_content)
 						: input,
 				TSKindId.RuneLiteralEscapedBigU
 			),

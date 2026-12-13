@@ -54,11 +54,12 @@ export function textFormsCollide(earlier: InteriorTextForm, later: InteriorTextF
 export interface RoutedTextForm {
 	readonly name: string;
 	readonly form: InteriorTextForm;
+	readonly part?: string;
 }
 
 export function collidesWithEarlier(forms: readonly (RoutedTextForm | undefined)[], at: number): boolean {
 	const own = forms[at];
-	return own !== undefined && forms.slice(0, at).some((earlier) => earlier?.name === own.name && textFormsCollide(earlier.form, own.form));
+	return own !== undefined && forms.slice(0, at).some((earlier) => earlier?.name === own.name && earlier.part === own.part && textFormsCollide(earlier.form, own.form));
 }
 
 function entryName(entry: InteriorEntry): string | undefined {
@@ -96,9 +97,15 @@ export function affixedInterior(node: AssembledNode): AffixedInterior | undefine
 		{ slot: own.slot.name, pattern: '' },
 		...(own.close === '' ? [] : [{ lit: own.close }])
 	];
+	const joined = tree.reduce<InteriorNode[]>((out, entry) => {
+		const last = out.at(-1);
+		if (last !== undefined && 'lit' in last && 'lit' in entry) out[out.length - 1] = { lit: last.lit + entry.lit };
+		else out.push(entry);
+		return out;
+	}, []);
 	const fits =
-		tree.length === expected.length &&
-		tree.every((entry, i) => {
+		joined.length === expected.length &&
+		joined.every((entry, i) => {
 			const want = expected[i]!;
 			if ('lit' in want) return 'lit' in entry && entry.lit === want.lit;
 			return 'slot' in want && 'slot' in entry && entry.slot === want.slot && entry.optional !== true;

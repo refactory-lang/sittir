@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -84,6 +84,18 @@ const mountable = (frame: Frame, mount: string): boolean =>
 
 const mountOnto = (frame: Frame, mount: string): void => {
 	if (frame.mount === undefined || nests(mount, frame.mount)) frame.builder = frame.mount = mount;
+};
+
+const partIn = (seats: readonly PortableSeat[], item: unknown): item is { readonly $path: string; readonly $value: string } =>
+	seats.some((seat) => seat.part !== undefined && partIs(item, seat.part) && spells(seat, item.$value));
+
+const parted = new WeakMap<readonly PortableBuildArm[], ReadonlySet<string>>();
+const partedSlots = (arms: readonly PortableBuildArm[]): ReadonlySet<string> => {
+	const known = parted.get(arms);
+	if (known !== undefined) return known;
+	const names = new Set(arms.flatMap((arm) => arm.slots.filter((slot) => slot.seats.some((seat) => seat.part !== undefined)).map((slot) => slot.name)));
+	parted.set(arms, names);
+	return names;
 };
 
 const isStructure = (value: unknown): value is PortableStructure =>
@@ -371,7 +383,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if ('text' in test) return structure.$value === test.text;
 			if ('literal' in test) return literalValueIs(structure.$value, test.literal);
 			if ('spelled' in test) return spelledValueIs(structure[test.spelled], test.value, test.list === true);
-			if ('variant' in test) return spelledBy(arm, structure);
+			if ('variant' in test) return spelledBy(arm, structure, arms);
 			const value = structure[test.slot];
 			if (value === undefined) return true;
 			const slot = arm.slots.find((m) => m.name === test.slot);
@@ -602,6 +614,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const described = (item: unknown): string =>
 			isStructure(item) ? item.$path : typeof item === 'string' ? `"${item}"` : hasKind(item) ? nameOf(item.$type) : typeof item;
 		const coerced = (item: unknown, slot: PortableSlotRoute, path: string): unknown => {
+			if (partIn(slot.seats, item)) return item.$value;
 			if ((typeof item !== 'boolean' && !isNumber(item)) || slot.seats.some((seat) => seatTakes(seat, item))) return item;
 			const scalar = taken(item, slot);
 			if (scalar === undefined) throw new Error(`portable build: ${path}'s ${slot.name} builds no ${typeof item === 'boolean' ? item : `${numberScalar(item)} number`}`);
@@ -665,9 +678,9 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const takesList = (route: PortableSlotRoute): boolean => takesMany(route) || route.list === true;
 		const seatsIn = (offered: readonly PortableSeat[], item: unknown): boolean =>
 			isStructure(item)
-				? pick(item, offered) !== undefined
+				? partIn(offered, item) || pick(item, offered) !== undefined
 				: typeof item === 'string'
-					? tokenKind(item, offered) !== undefined || offered.some((seat) => (seat.leaf !== undefined || seat.text === true) && spells(seat, item))
+					? tokenKind(item, offered) !== undefined || offered.some((seat) => (seat.leaf !== undefined || (seat.text === true && seat.part === undefined)) && spells(seat, item))
 					: !hasKind(item) || offered.some((seat) => seatHolds(seat, item.$type, table.folds));
 		const readKeeps = (route: PortableSlotRoute, item: unknown): boolean => {
 			const { reads } = route;
@@ -772,10 +785,11 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		};
 		const routesOf = (arm: PortableBuildArm, name: string): readonly PortableSlotRoute[] =>
 			builtSlots(arm).filter((slot, i, slots) => slot.name === name && !slots.slice(0, i).some((other) => other.name === name && sameSteps(other, slot)));
-		const spelledBy = (arm: PortableBuildArm, structure: PortableStructure): boolean =>
+		const spelledBy = (arm: PortableBuildArm, structure: PortableStructure, arms: readonly PortableBuildArm[]): boolean =>
 			builtSlots(arm).every((slot) => {
-				const texts = listOf(structure[slot.name]).filter((item) => typeof item === 'string');
-				if (slot === arm.content) return texts.every((text) => slot.seats.some((seat) => spells(seat, text)));
+				const parted = partedSlots(arms).has(slot.name);
+				const texts = listOf(structure[slot.name]).filter((item) => typeof item === 'string' || (parted && isStructure(item)));
+				if (slot === arm.content) return texts.every((text) => (typeof text === 'string' ? slot.seats.some((seat) => spells(seat, text)) : partIn(slot.seats, text)));
 				return texts.length === 0 || routesOf(arm, slot.name).some((route) => texts.every((text) => seats(route, text)));
 			});
 		const spell = (template: PortableTemplate, structure: PortableStructure): string => {

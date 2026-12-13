@@ -328,7 +328,10 @@ export function portableReader({ language, table, kindName, classify, factsOf, f
 	};
 	const readValue = (value: unknown, carried: PortableCarried | undefined, seats?: readonly PortableSeat[]): unknown => {
 		const kind = kindOfValue(value);
-		if (kind === undefined) return value;
+		if (kind === undefined) {
+			const part = typeof value === 'string' ? seats?.find((seat) => seat.part !== undefined)?.part : undefined;
+			return part === undefined ? value : { $path: part, $value: value };
+		}
 		if (typeof value !== 'number') {
 			const scanned = table.tokens?.[kind];
 			if (opaque(value)) {

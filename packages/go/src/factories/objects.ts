@@ -163,12 +163,10 @@ export const _slotRe_buildImaginaryLiteralArm9Arm3_content =
 export const _slotRe_buildCommentArm1_content = /^(?:(?:[^\x0A]*))$/u;
 export const _slotRe_buildCommentArm2_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
 export const _slotRe_buildRuneLiteralPlain_content = /^(?:(?:[^'\\]))$/u;
-export const _slotRe_buildRuneLiteralEscapedHexByte_content = /^(?:\\x(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
-export const _slotRe_buildRuneLiteralEscapedOctalByte_content = /^(?:\\(?:[0-7])(?:[0-7])(?:[0-7]))$/u;
-export const _slotRe_buildRuneLiteralEscapedLittleU_content =
-	/^(?:\\u(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
-export const _slotRe_buildRuneLiteralEscapedBigU_content =
-	/^(?:\\U(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u;
+export const _slotRe_buildRuneLiteralEscapedHexByte_content = /^(?:(?:x[0-9a-fA-F]{2}))$/u;
+export const _slotRe_buildRuneLiteralEscapedOctalByte_content = /^(?:(?:[0-7]{3}))$/u;
+export const _slotRe_buildRuneLiteralEscapedLittleU_content = _slotRe_buildEscapeSequenceArm4_content;
+export const _slotRe_buildRuneLiteralEscapedBigU_content = _slotRe_buildEscapeSequenceArm5_content;
 export const _slotRe_buildRuneLiteralEscapedChar_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
 export const _delimited_buildCommentArm2: DelimitedSpec = {
 	kind: 'comment_arm2',
@@ -12509,7 +12507,7 @@ export function objectRuneLiteralPlain$with$content(this: WithMembers, ...args: 
 }
 
 export function buildRuneLiteralEscapedHexByte(content: string, affix?: true): T.RuneLiteralEscapedHexByte.Bound;
-export function buildRuneLiteralEscapedHexByte(text: `'${string}'`, affix: false): T.RuneLiteralEscapedHexByte.Bound;
+export function buildRuneLiteralEscapedHexByte(text: `'\\${string}'`, affix: false): T.RuneLiteralEscapedHexByte.Bound;
 export function buildRuneLiteralEscapedHexByte(
 	input: string,
 	affix: boolean = true
@@ -12518,7 +12516,7 @@ export function buildRuneLiteralEscapedHexByte(
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_escaped_hex_byte');
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_hex_byte');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -12566,22 +12564,25 @@ export function objectRuneLiteralEscapedHexByte$with$content(this: WithMembers, 
 	return callSetter(this, 'content', args);
 }
 
-export function buildRuneLiteralEscapedOctalByte(content: string, affix?: true): T.RuneLiteralEscapedOctalByte.Bound;
+export function buildRuneLiteralEscapedOctalByte<const N extends string | number | bigint>(
+	content: N & NumericLiteral<N, true>,
+	affix?: true
+): T.RuneLiteralEscapedOctalByte.Bound;
 export function buildRuneLiteralEscapedOctalByte(
-	text: `'${string}'`,
+	text: `'\\${string}'`,
 	affix: false
 ): T.RuneLiteralEscapedOctalByte.Bound;
 export function buildRuneLiteralEscapedOctalByte(
-	input: string,
+	input: string | number | bigint,
 	affix: boolean = true
 ): T.RuneLiteralEscapedOctalByte.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_escaped_octal_byte');
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_octal_byte');
 	}
-	const _content = value;
+	const _content = numberText(8, '0', value);
 	if (typeof _content !== 'string')
 		throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildRuneLiteralEscapedOctalByte_content.test(_content))
@@ -12614,7 +12615,7 @@ function buildRuneLiteralEscapedOctalByte$with(node: Held, setter: string, args:
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
 				rebuilt(node, handle, () => buildRuneLiteralEscapedOctalByte(value))
 			);
 	}
@@ -12628,7 +12629,7 @@ export function objectRuneLiteralEscapedOctalByte$with$content(this: WithMembers
 }
 
 export function buildRuneLiteralEscapedLittleU(content: string, affix?: true): T.RuneLiteralEscapedLittleU.Bound;
-export function buildRuneLiteralEscapedLittleU(text: `'${string}'`, affix: false): T.RuneLiteralEscapedLittleU.Bound;
+export function buildRuneLiteralEscapedLittleU(text: `'\\${string}'`, affix: false): T.RuneLiteralEscapedLittleU.Bound;
 export function buildRuneLiteralEscapedLittleU(
 	input: string,
 	affix: boolean = true
@@ -12637,7 +12638,7 @@ export function buildRuneLiteralEscapedLittleU(
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_escaped_little_u');
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_little_u');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -12686,13 +12687,13 @@ export function objectRuneLiteralEscapedLittleU$with$content(this: WithMembers, 
 }
 
 export function buildRuneLiteralEscapedBigU(content: string, affix?: true): T.RuneLiteralEscapedBigU.Bound;
-export function buildRuneLiteralEscapedBigU(text: `'${string}'`, affix: false): T.RuneLiteralEscapedBigU.Bound;
+export function buildRuneLiteralEscapedBigU(text: `'\\${string}'`, affix: false): T.RuneLiteralEscapedBigU.Bound;
 export function buildRuneLiteralEscapedBigU(input: string, affix: boolean = true): T.RuneLiteralEscapedBigU.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'", "'", 'rune_literal_escaped_big_u');
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_big_u');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')

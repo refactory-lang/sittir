@@ -2757,12 +2757,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('rune_literal_escaped_hex_byte', () => {
 		it('factory produces correct type', () => {
-			const node = ir.runeLiteralEscapedHexByte('\\x00');
+			const node = ir.runeLiteralEscapedHexByte('x00');
 			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedHexByte);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralEscapedHexByte('\\x00');
+			const node = ir.runeLiteralEscapedHexByte('x00');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2770,12 +2770,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('rune_literal_escaped_octal_byte', () => {
 		it('factory produces correct type', () => {
-			const node = ir.runeLiteralEscapedOctalByte('\\000');
+			const node = ir.runeLiteralEscapedOctalByte('000');
 			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedOctalByte);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralEscapedOctalByte('\\000');
+			const node = ir.runeLiteralEscapedOctalByte('000');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2783,12 +2783,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('rune_literal_escaped_little_u', () => {
 		it('factory produces correct type', () => {
-			const node = ir.runeLiteralEscapedLittleU('\\u0000');
+			const node = ir.runeLiteralEscapedLittleU('u0000');
 			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedLittleU);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralEscapedLittleU('\\u0000');
+			const node = ir.runeLiteralEscapedLittleU('u0000');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2796,12 +2796,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('rune_literal_escaped_big_u', () => {
 		it('factory produces correct type', () => {
-			const node = ir.runeLiteralEscapedBigU('\\U00000000');
+			const node = ir.runeLiteralEscapedBigU('U00000000');
 			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedBigU);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralEscapedBigU('\\U00000000');
+			const node = ir.runeLiteralEscapedBigU('U00000000');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
