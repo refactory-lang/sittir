@@ -14006,7 +14006,7 @@
     "wrappedText": "fn _f() { let _ = ap.as_va_list; }"
   },
   {
-    "expectedOutput": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse::*;\n",
+    "expectedOutput": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse ::*;\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -14328,13 +14328,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (use_declaration argument: (identifier)) statements: (use_declaration argument: (qualified_identifier qualifier: (identifier) name: (identifier))) statements: (use_declaration argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (use_as_clause name: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) rename: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list use_clauses: (use_clauses item: (identifier) item: (identifier))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))))) statements: (use_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (self_module) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list use_clauses: (use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier)))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (identifier) item: (identifier)))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard (use_wildcard_group path: (identifier))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group))))",
-    "expectedSourceOut": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse::*;\n",
+    "expectedSourceOut": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse ::*;\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse::*;\n"
+    "wrappedText": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse ::*;\n"
   },
   {
     "expectedOutput": "use abc;",
@@ -14833,7 +14833,7 @@
     "wrappedText": "use my::{*};"
   },
   {
-    "expectedOutput": "use::*;",
+    "expectedOutput": "use ::*;",
     "grammar": "rust",
     "input": {
       "$type": 223,
@@ -14851,13 +14851,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(use_declaration argument: (use_wildcard (use_wildcard_group)))",
-    "expectedSourceOut": "use::*;",
+    "expectedSourceOut": "use ::*;",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "use_declaration",
     "sourceIn": "use ::*;",
     "wrappedOffset": 0,
-    "wrappedText": "use::*;"
+    "wrappedText": "use ::*;"
   },
   {
     "expectedOutput": "phrases::japanese",
@@ -31042,7 +31042,7 @@
     "wrappedText": "trait Foo {\n    const X: u8;\n}"
   },
   {
-    "expectedOutput": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut::c_char;\n",
+    "expectedOutput": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut ::c_char;\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -31090,13 +31090,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (static_item name: (identifier) type: (primitive_type) value: (integer_literal_decimal)) statements: (static_item mutable: (mutable_specifier) name: (identifier) type: (pointer_type_mut writable: (mutable_specifier) type: (qualified_identifier name: (identifier)))))",
-    "expectedSourceOut": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut::c_char;\n",
+    "expectedSourceOut": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut ::c_char;\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut ::c_char;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut::c_char;\n"
+    "wrappedText": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut ::c_char;\n"
   },
   {
     "expectedOutput": "static N: i32 = 5;",
@@ -31131,7 +31131,7 @@
     "wrappedText": "static N: i32 = 5;"
   },
   {
-    "expectedOutput": "static mut __progname: *mut::c_char;",
+    "expectedOutput": "static mut __progname: *mut ::c_char;",
     "grammar": "rust",
     "input": {
       "$type": 206,
@@ -31159,13 +31159,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(static_item mutable: (mutable_specifier) name: (identifier) type: (pointer_type_mut writable: (mutable_specifier) type: (qualified_identifier name: (identifier))))",
-    "expectedSourceOut": "static mut __progname: *mut::c_char;",
+    "expectedSourceOut": "static mut __progname: *mut ::c_char;",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "static_item",
     "sourceIn": "static mut __progname: *mut ::c_char;",
     "wrappedOffset": 0,
-    "wrappedText": "static mut __progname: *mut::c_char;"
+    "wrappedText": "static mut __progname: *mut ::c_char;"
   },
   {
     "expectedOutput": "5",
@@ -31190,7 +31190,7 @@
     "wrappedText": "fn _f() { let _ = 5; }"
   },
   {
-    "expectedOutput": "*mut::c_char",
+    "expectedOutput": "*mut ::c_char",
     "grammar": "rust",
     "input": {
       "$type": 389,
@@ -31209,13 +31209,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(pointer_type_mut writable: (mutable_specifier) type: (qualified_identifier name: (identifier)))",
-    "expectedSourceOut": "*mut::c_char",
+    "expectedSourceOut": "*mut ::c_char",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "pointer_type_mut",
     "sourceIn": "*mut ::c_char",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = *mut::c_char;"
+    "wrappedText": "type _X = *mut ::c_char;"
   },
   {
     "expectedOutput": "::c_char",

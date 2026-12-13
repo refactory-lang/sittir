@@ -1,4 +1,4 @@
-import type { GrammarRule, PrecRuleUnion } from './grammar-json.ts';
+import type { GrammarRule, PrecRuleUnion } from '@sittir/model/grammar-json';
 import type { FieldPlaceholder } from '../dsl/primitives/field.ts';
 import type { VariantPlaceholder } from '../dsl/primitives/variant.ts';
 import type { AliasPlaceholder } from '../dsl/primitives/alias.ts';
@@ -12,7 +12,7 @@ import type { MergePlaceholder } from '../dsl/primitives/merge.ts';
 import type { RenamePlaceholder } from '../dsl/primitives/rename.ts';
 import type { RefinePlaceholder } from '../dsl/primitives/refine.ts';
 import type { FieldLike } from '../types/runtime-shapes.ts';
-import type { ReplacingFn } from '../dsl/transform/transform.ts';
+import type { ReplacingFn } from '@sittir/model/transform';
 
 type PeelPrec<N> = N extends PrecRuleUnion ? PeelPrec<N['content']> : N;
 

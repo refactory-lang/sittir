@@ -38,10 +38,20 @@
 			"import": "./src/effects.ts",
 			"default": "./src/effects.ts"
 		},
+		"./enrich-type": {
+			"types": "./src/enrich-type.ts",
+			"import": "./src/enrich-type.ts",
+			"default": "./src/enrich-type.ts"
+		},
 		"./error-kind": {
 			"types": "./src/error-kind.ts",
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
+		},
+		"./grammar-json": {
+			"types": "./src/grammar-json.ts",
+			"import": "./src/grammar-json.ts",
+			"default": "./src/grammar-json.ts"
 		},
 		"./node-model": {
 			"types": "./src/node-model.ts",
@@ -72,6 +82,21 @@
 			"types": "./src/render-body.ts",
 			"import": "./src/render-body.ts",
 			"default": "./src/render-body.ts"
+		},
+		"./runtime-shapes": {
+			"types": "./src/runtime-shapes.ts",
+			"import": "./src/runtime-shapes.ts",
+			"default": "./src/runtime-shapes.ts"
+		},
+		"./transform": {
+			"types": "./src/transform.ts",
+			"import": "./src/transform.ts",
+			"default": "./src/transform.ts"
+		},
+		"./wire": {
+			"types": "./src/wire.ts",
+			"import": "./src/wire.ts",
+			"default": "./src/wire.ts"
 		}
 	},
 	"engines": {

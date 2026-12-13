@@ -1,4 +1,4 @@
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { isBlank, rulesEqual } from '../rule-patterns.ts';
 import { spelledTokenText } from '../symbol-table.ts';
 import { renameRule } from './symbol-renames.ts';

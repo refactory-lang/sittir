@@ -1541,31 +1541,6 @@ extras types cleanly.
 	 */
 ```
 
-### `packages/codegen/src/dsl/wire/wire.ts::SittirRuleFn`
-
-```text
-// LOOSE-INTERNAL / NARROW-PUBLIC split (Phase-4 resolution to the
-// contravariance wall):
-//
-// `SittirRuleFn` is the INTERNAL rules-map element type. wire's own builder
-// fns — `makeDeferredContentFn`, `buildPatchedParentFn`, `wiredPatchedParent`,
-// `patternReplacingRuleFn`, and auto-groups' `makeStaticRuleFn` — return
-// sittir's dual-runtime raw rule shapes (lowercase + sittir-only variants,
-// heterogeneous literals, typed `unknown`/`RuntimeRule`), BROADER than
-// tree-sitter's `RuleOrLiteral`, so the return MUST stay `unknown`.
-//
-// The PARAMS are `any`, NOT `unknown` — this is load-bearing. The PUBLIC
-// authoring callbacks `WireConfig.rules` exposes are narrow
-// (`($: GrammarSymbols<…>) => unknown`). A narrow `$: GrammarSymbols` fn is
-// assignable to a loose `$: any` param (any is bivariant-compatible) but NOT
-// to `$: unknown` (function params are contravariant — `unknown` demands the
-// fn accept anything, which a `GrammarSymbols`-typed `$` does not). With
-// `$: unknown` the narrow public fns wouldn't flow into
-// `WireContext.rules: Record<string, SittirRuleFn>` without a cast; `$: any`
-// lets them flow with zero cast. The internal machinery still consumes this
-// loose type unchanged.
-```
-
 ### `packages/codegen/src/dsl/wire/wire.ts::baseDeclares`
 
 Whether the base grammar (the enriched base, with or without its `grammar` wrapper) declares a property. `wire()` wraps a callback for `extras`, `externals` or `precedences` when the config defines it or the base declares it, so a rename registered while the rules evaluated reaches the base's own entries even when the config never mentions the property.

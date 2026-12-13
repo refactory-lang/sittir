@@ -3,9 +3,9 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import { baseRulesOf } from '../codegen/src/dsl/shared.ts';
 import { replaceSymbols } from '../codegen/src/dsl/rule-patterns.ts';
-import type { ReplacingFn } from '../codegen/src/dsl/transform/transform.ts';
-import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
-import type { RuntimeRule } from '../codegen/src/types/runtime-shapes.ts';
+import type { ReplacingFn } from '@sittir/model/transform';
+import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '@sittir/model/grammar-json';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { alias, enrich, field, preference, reauthored, refine, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));

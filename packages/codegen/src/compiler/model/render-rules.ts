@@ -7,6 +7,7 @@ import { findAnonEntryForLiteralText, findEntryForLiteralText, modelKindOfEntry,
 import { aliasTargetOf, guaranteesOne, isRepeatedMultiplicity, type Multiplicity, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '../../types/rule.ts';
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
+import { realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
 import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, layoutNodeOf, leftmostTerminalImmediate, slotWrittenAt, storageNodeOf, type AdmitsOnlyTightCtx } from './node-map.ts';
 import { resolveFieldStorageInfo } from './field-storage.ts';
@@ -33,6 +34,7 @@ export interface SpacingPart {
 	readonly spacing: SpacingAddress;
 	readonly defaultArm: Layout;
 	readonly origin?: SeamOrigin;
+	readonly outward?: true;
 	readonly edgeLiterals?: readonly string[];
 	readonly arms: readonly Layout[];
 }
@@ -127,6 +129,7 @@ export interface RuleSpacingSite {
 	readonly edgeArm?: EdgeArm;
 	readonly kindEdge?: true;
 	readonly padding?: true;
+	readonly outward?: true;
 }
 
 export interface EdgeArm {
@@ -157,6 +160,7 @@ type Bag = {
 	readonly edgeLiterals?: readonly string[];
 	readonly default?: true;
 	readonly origin?: SeamOrigin;
+	readonly outward?: true;
 };
 
 const bag = (rule: RenderRule): Bag => rule as unknown as Bag;
@@ -386,7 +390,7 @@ function whitespaceChoice(part: SpacingPart, arms: readonly Layout[], symbols: S
 			nonterminal: true,
 			spacing: part.spacing,
 			arm,
-			...(arm === part.defaultArm ? { default: true as const, ...(part.origin === undefined ? {} : { origin: part.origin }) } : {})
+			...(arm === part.defaultArm ? { default: true as const, ...(part.origin === undefined ? {} : { origin: part.origin }), ...(part.outward === undefined ? {} : { outward: part.outward }) } : {})
 		}))
 	} as unknown as RenderRule;
 }
@@ -425,6 +429,7 @@ function partOf(choice: RenderRule): SpacingPart {
 		spacing: members[0]!.spacing!,
 		defaultArm: armOf(defaultMember),
 		...(defaultMember.origin === 'word-default' ? { origin: defaultMember.origin } : {}),
+		...(defaultMember.outward === undefined ? {} : { outward: defaultMember.outward }),
 		...(edgeLiterals === undefined ? {} : { edgeLiterals }),
 		arms: members.map(armOf)
 	};
@@ -719,11 +724,12 @@ function seamChoice(
 	resolver: DefaultResolver,
 	seams: SeamArms,
 	edgeLiterals?: readonly string[],
-	wordShaped: boolean = false
+	wordShaped: boolean = false,
+	outward: boolean = false
 ): RenderRule {
 	const { arm, origin } = resolver.resolveSeam(kind, address, seams, wordShaped);
 	return whitespaceChoice(
-		{ fieldName: spacingLabelOf(address), spacing: address, defaultArm: arm, origin, ...(edgeLiterals === undefined ? {} : { edgeLiterals }), arms: seams.arms },
+		{ fieldName: spacingLabelOf(address), spacing: address, defaultArm: arm, origin, ...(outward ? { outward: true as const } : {}), ...(edgeLiterals === undefined ? {} : { edgeLiterals }), arms: seams.arms },
 		seams.arms,
 		seams.symbols
 	);
@@ -826,10 +832,36 @@ function gluedBefore(rule: RenderRule): RenderRule {
 	return { ...(rule as object), staticSeamBefore: 'glued' } as unknown as RenderRule;
 }
 
-function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfig, resolver: DefaultResolver, seams: SeamArms): RenderRule {
+const writesNothing: EmptinessCtx<RenderRule> = {
+	settled(rule) {
+		if (!guaranteesOne(bag(rule).multiplicity)) return true;
+		return walker.childrenOf(rule).length === 0 ? false : undefined;
+	},
+	children: (rule) => walker.childrenOf(rule),
+	isChoice: (rule) => rule.type === CHOICE
+};
+
+function opensRule(before: readonly RenderRule[]): boolean {
+	return before.every((m) => isAnyWhitespaceChoice(m) || realizesEmpty(m, writesNothing));
+}
+
+function leftEdgeSeqIdsOf(rule: RenderRule, out: Set<string> = new Set()): ReadonlySet<string> {
+	const r = bag(rule);
+	if (r.type === CHOICE) for (const arm of r.members ?? []) leftEdgeSeqIdsOf(arm, out);
+	if (r.type !== SEQ || r.multiplicity === 'optional' || r.id === undefined) return out;
+	out.add(r.id);
+	for (const member of r.members ?? []) {
+		leftEdgeSeqIdsOf(member, out);
+		if (!opensRule([member])) break;
+	}
+	return out;
+}
+
+function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfig, resolver: DefaultResolver, seams: SeamArms, leftEdge: ReadonlySet<string>): RenderRule {
 	const r = bag(rule);
 	if (r.type !== SEQ || r.members === undefined || r.members.length < 2 || flanksOf(rule) !== undefined) return rule;
 	const members: RenderRule[] = [r.members[0]!];
+	const atLeftEdge = r.id !== undefined && leftEdge.has(r.id);
 	let changed = false;
 	for (let i = 1; i < r.members.length; i++) {
 		const left = members[members.length - 1]!;
@@ -840,7 +872,7 @@ function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfi
 				const rightEdge = edgeMember(right, 'first');
 				const rightToken = seamNameOf(rightEdge ?? right, kind, config);
 				if (rightToken !== undefined) {
-					const seam = seamChoice(kind, { at: 'seam', token: rightToken, side: 'before' }, resolver, seams, undefined, isKeywordSeam(rightEdge ?? right, config));
+					const seam = seamChoice(kind, { at: 'seam', token: rightToken, side: 'before' }, resolver, seams, undefined, isKeywordSeam(rightEdge ?? right, config), atLeftEdge && opensRule(r.members.slice(0, i)));
 					members.push({ ...(seam as object), inAbsentBranch: true } as unknown as RenderRule);
 				}
 			} else if (multiplicity !== undefined)
@@ -881,7 +913,7 @@ function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfi
 				changed = true;
 			}
 			if (rightToken !== undefined && !(rightEdge !== undefined && isAnyWhitespaceChoice(rightEdge))) {
-				const seam = seamChoice(kind, { at: 'seam', token: rightToken, side: 'before' }, resolver, seams, undefined, isKeywordSeam(rightEdge ?? right, config));
+				const seam = seamChoice(kind, { at: 'seam', token: rightToken, side: 'before' }, resolver, seams, undefined, isKeywordSeam(rightEdge ?? right, config), atLeftEdge && opensRule(r.members.slice(0, i)));
 				if (rightEdge === undefined) members.push(seam);
 				else right = withEdgeSeam(right, seam, 'first');
 				changed = true;
@@ -1118,7 +1150,8 @@ export function seamRenderRules(
 				continue;
 			}
 			const kindConfig: RenderRulesConfig = { ...immediateConfig, choiceArmNodes: choiceArmNodesOf(rule) };
-			const visit = (r: RenderRule): RenderRule => withTokenSeams(r, kind, kindConfig, resolver, seams);
+			const leftEdge = leftEdgeSeqIdsOf(rule);
+			const visit = (r: RenderRule): RenderRule => withTokenSeams(r, kind, kindConfig, resolver, seams, leftEdge);
 			const seamed = isLexedKind(kind, config.nodeMap) || tokenInterior(kind) ? rule : visit(walker.map(rule, visit));
 			const insideTrivia = tokenInterior(kind) && !triviaKinds(config.nodeMap).has(kind);
 			const grammarRoot = config.nodeMap.nodes.get(kind)?.grammarRoot === true;
@@ -1195,9 +1228,13 @@ export function spacingSitesOf(renderRules: RenderRules, nodeMap: NodeMap): Rule
 				defaultArm: part.defaultArm,
 				arms: part.arms,
 				...(part.origin === 'word-default' ? { origin: part.origin } : {}),
+				...(part.outward === undefined ? {} : { outward: part.outward }),
 				...(part.edgeLiterals === undefined ? {} : { edgeLiterals: part.edgeLiterals }),
 				...stamp
 			});
+		} else if (prior.outward !== undefined && part.outward === undefined) {
+			const { outward: _outward, ...joined } = prior;
+			out.set(key, joined);
 		}
 	};
 	const visit = (kind: string, r: RenderRule): void => {

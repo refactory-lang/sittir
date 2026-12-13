@@ -47,6 +47,7 @@ const EXPECTED = [
 	'profile',
 	'profile-factory',
 	'propose-14',
+	'rebuild-gaps',
 	'separated-lists',
 	'sync-base',
 	'test-durations',

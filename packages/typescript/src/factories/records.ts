@@ -15174,11 +15174,11 @@ function withTemplateType(node: object, setter: string, args: readonly unknown[]
 	throw new Error(`template_type has no $with.${setter}`);
 }
 
-export function buildTemplateLiteralType<A extends Admit<(T.TemplateChars | T.TemplateType)[]>>(
+export function buildTemplateLiteralType<A extends Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TemplateLiteralType.Bound;
 export function buildTemplateLiteralType(
-	...children: Admit<(T.TemplateChars | T.TemplateType)[]>
+	...children: Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>
 ): T.TemplateLiteralType.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, children);
 	const _elements = rejectBareText(children, 'TemplateLiteralType.elements', 'buildTemplateChars(\u2026)');
@@ -15196,7 +15196,7 @@ export function buildTemplateLiteralType(
 
 function buildTemplateLiteralType$patch(
 	source: object,
-	...children: Admit<(T.TemplateChars | T.TemplateType)[]>
+	...children: Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>
 ): T.TemplateLiteralType.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, children);
 	const _elements = rejectBareText(children, 'TemplateLiteralType.elements', 'buildTemplateChars(\u2026)');
@@ -15215,7 +15215,7 @@ function withTemplateLiteralType(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: Admit<T.TemplateChars | T.TemplateType>[]) =>
+			return applySetter(args, (...vs: Admit<T.TemplateChars | T.EscapeSequence | T.TemplateType>[]) =>
 				rebuilt(node, handle, () => buildTemplateLiteralType$patch(node, ...restItems('elements', vs)))
 			);
 	}

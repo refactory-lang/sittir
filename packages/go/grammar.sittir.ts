@@ -1,7 +1,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { FieldRule, GrammarRule, SeqRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import type { FieldRule, GrammarRule, SeqRule } from '@sittir/model/grammar-json';
 import { copy, enrich, field, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const GENERIC_TYPE_MISREAD = [

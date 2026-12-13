@@ -31546,6 +31546,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.template': {
 			readonly elements:
 				| V.Read<TypeScriptMap, 'element.template.substitution'>
+				| V.Read<TypeScriptMap, 'literal.string.escape'>
 				| V.Read<TypeScriptMap, 'literal.string.text'>;
 		};
 		readonly 'type.tuple': {
@@ -59536,6 +59537,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.template': {
 			readonly elements: {
 				readonly 'element.template.substitution': 'substitution';
+				readonly 'literal.string.escape': 'escape';
 				readonly 'literal.string.text': 'text';
 			};
 		};

@@ -256,7 +256,7 @@ export function planRenderOptions(
 			wireKey: `_${field}`,
 			defaultId: armIdOf(kindEntries, defaultArm, at),
 			allowedIds,
-			strength: seamStrength(site.origin),
+			strength: seamStrength(site.outward && site.origin === 'literal-default' ? 'cascade' : site.origin),
 			...(place === undefined ? {} : { spacing: place }),
 			...(site.seat === undefined ? {} : { seat: { ...site.seat, ...stampOf(nodeMap, site.seat.kind) } }),
 			...(site.path === undefined ? {} : { path: site.path }),

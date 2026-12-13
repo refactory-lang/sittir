@@ -2295,3 +2295,23 @@ Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked o
 ### `packages/codegen/src/bindings/input.ts::ResolvedModelNode`
 
 A node of the record as the bindings read it: the written node, with an alias entry spread into a node that keeps its `storageNode`, so a reader finds an alias by its own kind and the node that stores it.
+
+### `packages/codegen/src/bindings/pinned-rebuild.ts::RebuildLanguage`
+
+The language of a file the pinned child rebuilds: `typescript` or `rust`, each parsed and built by the pinned build's package of that name.
+
+### `packages/codegen/src/bindings/pinned-rebuild.ts::RebuildFileInput`
+
+One file for the pinned child to rebuild: its language and its source.
+
+### `packages/codegen/src/bindings/pinned-rebuild.ts::RebuiltFileItem`
+
+One top-level item of a rebuilt file: its source text, and either the render of what the pinned builders made of it or the first line of the reason they refused.
+
+### `packages/codegen/src/bindings/pinned-rebuild.ts::rebuildFileInProcess`
+
+Parses the file with the pinned engine, reads each top-level item's slots with the accessors the pinned build's `querySlots` table names for its kind, builds the item again through the pinned builders from the item's children built the same way, and renders it. A kind with no slots is built from its source text; a node whose only slot is its items is built from those items as arguments; any other node is built from a config keyed by slot accessor. A kind the pinned builders have no builder for, and any error a builder or the render raises, refuses that one item.
+
+### `packages/codegen/src/bindings/read.ts::rebuildFile`
+
+`rebuildFile` mode of the pinned child: `rebuildFileInProcess` for one file.

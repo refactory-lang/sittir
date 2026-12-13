@@ -1,4 +1,4 @@
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import { type ConcreteSighting, hasBit, NO_ENTRY, type SeamClosure } from './closure.ts';
 import { contentOf, type GrammarView, type Token, unwrap } from './grammar-view.ts';
 import { ENTRY, type SeamWalk } from './walk.ts';

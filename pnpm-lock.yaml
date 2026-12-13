@@ -185,6 +185,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -201,6 +204,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -217,6 +223,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -239,6 +248,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -255,6 +267,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -271,6 +286,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -287,6 +305,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -376,6 +397,9 @@ importers:
         specifier: workspace:*
         version: link:../types
     devDependencies:
+      '@sittir/model':
+        specifier: workspace:*
+        version: link:../model
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
