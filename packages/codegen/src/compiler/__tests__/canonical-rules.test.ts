@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { canonicalRuleTree } from '../canonical-rules.ts';
-import { type Rule, sym } from '../../types/rule.ts';
+import { type Rule, sym } from '@sittir/model/rule';
 
 describe('canonicalGrammar keeps the rules tree-sitter keeps', () => {
 	it('keeps a hidden rule referenced only from the extras, and prunes one referenced from nowhere', async () => {

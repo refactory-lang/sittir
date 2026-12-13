@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from '../alias-distributed.ts';
 import { symbolFactsOf, type SymbolSource } from '../../../dsl/rule-patterns.ts';
 import { catalogSymbolSource, predictedSymbolSourceOf, type KindEntryLike } from '../../../dsl/symbol-table.ts';
-import type { AnyRule } from '../../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 
 const S = (value: string) => ({ type: 'STRING', value });
 const P = (value: string) => ({ type: 'PATTERN', value });

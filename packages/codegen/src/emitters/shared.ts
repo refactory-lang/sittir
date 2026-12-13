@@ -60,7 +60,7 @@ import {
 	valueStorageOf
 } from '../compiler/model/field-storage.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
-import type { DelimiterMode } from '../types/rule.ts';
+import type { DelimiterMode } from '@sittir/model/rule';
 
 export { isAuthoredCompound, canonicalSeparatedListField };
 

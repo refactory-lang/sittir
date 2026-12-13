@@ -33,6 +33,11 @@
 			"import": "./src/delimiter.ts",
 			"default": "./src/delimiter.ts"
 		},
+		"./diagnostics": {
+			"types": "./src/diagnostics.ts",
+			"import": "./src/diagnostics.ts",
+			"default": "./src/diagnostics.ts"
+		},
 		"./effects": {
 			"types": "./src/effects.ts",
 			"import": "./src/effects.ts",
@@ -52,6 +57,11 @@
 			"types": "./src/grammar-json.ts",
 			"import": "./src/grammar-json.ts",
 			"default": "./src/grammar-json.ts"
+		},
+		"./multiplicity": {
+			"types": "./src/multiplicity.ts",
+			"import": "./src/multiplicity.ts",
+			"default": "./src/multiplicity.ts"
 		},
 		"./node-model": {
 			"types": "./src/node-model.ts",
@@ -73,10 +83,30 @@
 			"import": "./src/render-body.ts",
 			"default": "./src/render-body.ts"
 		},
+		"./rule": {
+			"types": "./src/rule.ts",
+			"import": "./src/rule.ts",
+			"default": "./src/rule.ts"
+		},
+		"./rule-annotations-brand": {
+			"types": "./src/rule-annotations-brand.ts",
+			"import": "./src/rule-annotations-brand.ts",
+			"default": "./src/rule-annotations-brand.ts"
+		},
+		"./rule-types": {
+			"types": "./src/rule-types.ts",
+			"import": "./src/rule-types.ts",
+			"default": "./src/rule-types.ts"
+		},
 		"./runtime-shapes": {
 			"types": "./src/runtime-shapes.ts",
 			"import": "./src/runtime-shapes.ts",
 			"default": "./src/runtime-shapes.ts"
+		},
+		"./spacing": {
+			"types": "./src/spacing.ts",
+			"import": "./src/spacing.ts",
+			"default": "./src/spacing.ts"
 		},
 		"./transform": {
 			"types": "./src/transform.ts",
@@ -121,6 +151,11 @@
 				"types": "./dist/error-kind.d.ts",
 				"import": "./dist/error-kind.js",
 				"default": "./dist/error-kind.js"
+			},
+			"./multiplicity": {
+				"types": "./dist/multiplicity.d.ts",
+				"import": "./dist/multiplicity.js",
+				"default": "./dist/multiplicity.js"
 			}
 		}
 	}

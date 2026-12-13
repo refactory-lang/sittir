@@ -7,8 +7,8 @@ import type { LeadMatch } from '@sittir/model/effects';
 import type { GrammarRecord } from '../dsl/rule-patterns.ts';
 import { fieldedHeadListOf, isParserHiddenName, symbolFactsOf } from '../dsl/rule-patterns.ts';
 import { predictedEntriesOf, renameAwareSymbolSource } from '../dsl/symbol-table.ts';
-import type { Rule } from '../types/rule.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { Rule } from '@sittir/model/rule';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { BindingFacts, ClaimFact } from './facts.ts';
 import { boundKindName } from './names.ts';
 

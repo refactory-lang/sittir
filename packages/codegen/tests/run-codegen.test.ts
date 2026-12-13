@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { runCodegen, runFullRegen, runGrammarDiagnosticsPreflight, type CodegenOptions } from '../src/run-codegen.ts';
-import type { GrammarDiagnostic } from '../src/compiler/diagnostics/grammar-diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 describe('run-codegen library surface', () => {
 	it('exports runCodegen and runFullRegen as functions', () => {

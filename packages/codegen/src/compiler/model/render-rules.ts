@@ -4,8 +4,9 @@ import { admitsWhitespaceMember, SPACE_MEMBER } from '../../dsl/whitespace.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../types.ts';
 import { findAnonEntryForLiteralText, findEntryForLiteralText, modelKindOfEntry, type KindEntryLike } from '../../dsl/symbol-table.ts';
-import { aliasTargetOf, guaranteesOne, isRepeatedMultiplicity, type Multiplicity, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '../../types/rule.ts';
-import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { aliasTargetOf, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '@sittir/model/rule';
+import { guaranteesOne, isRepeatedMultiplicity, type Multiplicity } from '@sittir/model/multiplicity';
+import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
@@ -26,7 +27,7 @@ import {
 	type Whitespace,
 	type Layout
 } from '../../dsl/primitives/spacing.ts';
-import type { FlankSide, SeamAddress, SeparatorSide, SpacingAddress } from '../../types/spacing.ts';
+import type { FlankSide, SeamAddress, SeparatorSide, SpacingAddress } from '@sittir/model/spacing';
 import { slotElementKinds } from './slot-kinds.ts';
 
 export interface SpacingPart {

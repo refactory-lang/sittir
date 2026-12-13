@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Rule } from '../../types/rule.ts';
-import type { RuleAnnotations } from '../../types/rule-annotations-brand.ts';
+import type { Rule } from '@sittir/model/rule';
+import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
 import { makeAnnotations, mergeAnnotations, mergeOwnAnnotations, readAnnotations } from '../../dsl/annotations.ts';
 
 declare const rule: Rule<'link'>;

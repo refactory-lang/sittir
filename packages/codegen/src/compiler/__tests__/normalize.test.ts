@@ -10,7 +10,7 @@ import {
 	SEQ,
 	STRING,
 	SYMBOL,
-} from '../../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import {
 	normalizeGrammar,
@@ -22,7 +22,7 @@ import {
 	factorChoiceBranches
 } from '../normalize.ts';
 import { classifyNode } from '../assemble.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { LinkedGrammar, ExternalRole } from '../types.ts';
 
 function makeLinked(rules: Record<string, Rule<'link'>>, overrides?: Partial<LinkedGrammar>): LinkedGrammar {

@@ -1,6 +1,6 @@
 import type { EvaluatedGrammar } from '../compiler/types.ts';
 import type { GrammarJson } from '@sittir/model/grammar-json';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { AutomaticVariants } from './automatic-variants.ts';
 import type { ConflictResolutionsInput } from './conflict-resolutions.ts';
 import type { GrammarResult } from './enrich.ts';

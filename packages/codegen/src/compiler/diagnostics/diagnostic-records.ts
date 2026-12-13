@@ -1,5 +1,5 @@
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
-import type { RuleId } from '../../types/rule.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { RuleId } from '@sittir/model/rule';
 import type { PatchSite } from '../../dsl/wire/wire.ts';
 import type { RuleCatalog } from '../types.ts';
 import type { StageDiagnoses } from '../stage.ts';

@@ -37,7 +37,7 @@ import type { ModelMount, ModelSlot } from '@sittir/model/node-model-portable';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
-import { CHOICE, SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
 	AbstractAssembledCompound,
 	AssembledLexedPattern,

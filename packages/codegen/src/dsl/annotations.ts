@@ -1,8 +1,8 @@
 import { isRuleNode, positionsWithin } from '../compiler/diagnostics/rule-positions.ts';
 import { isEmptyChoice } from './rule-patterns.ts';
-import type { LabelProvenance, Placement } from '../types/rule.ts';
-import type { RuleAnnotations } from '../types/rule-annotations-brand.ts';
-import { ALIAS, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import type { LabelProvenance, Placement } from '@sittir/model/rule';
+import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
+import { ALIAS, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 export function withAnnotations<R>(rule: R, extra: RuleAnnotationsShape): R {
 	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotationsShape };

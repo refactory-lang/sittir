@@ -1,8 +1,8 @@
 import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { stampAutomaticVariants } from '../../dsl/automatic-variants.ts';
 import { predictedSymbolSourceOf } from '../../dsl/symbol-table.ts';

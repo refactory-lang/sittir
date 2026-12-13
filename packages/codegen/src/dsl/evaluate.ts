@@ -1,6 +1,6 @@
-import { EOF, FIELD, PATTERN, STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
-import { sym } from '../types/rule.ts';
-import type { AliasRule, FieldRule, Rule, StringRule, SymbolRule, TokenRule } from '../types/rule.ts';
+import { EOF, FIELD, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { sym } from '@sittir/model/rule';
+import type { AliasRule, FieldRule, Rule, StringRule, SymbolRule, TokenRule } from '@sittir/model/rule';
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
@@ -10,7 +10,7 @@ import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, type LayerRecords, type StageBases, type SynthesizedRules } from './layer-record.ts';
 import { pathToFileURL } from 'node:url';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { sha256File } from '../util/content-hash.ts';
 import type { GrammarResult } from './enrich.ts';
 import type { ProjectedGrammar } from './verbs/effects.ts';

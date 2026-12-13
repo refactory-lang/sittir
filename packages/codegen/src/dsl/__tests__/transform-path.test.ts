@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { parsePath, applyPath } from '../transform/transform-path.ts';
 import { transform as transformRule } from '../transform/transform.ts';
 import { withWireContext } from '../wire/wire.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 import { readAnnotations } from '../annotations.ts';
 import { field } from '../primitives/field.ts';

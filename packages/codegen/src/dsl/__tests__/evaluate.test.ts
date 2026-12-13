@@ -1,4 +1,4 @@
-import { CHOICE, OPTIONAL, REPEAT, REPEAT1, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, OPTIONAL, REPEAT, REPEAT1, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -23,7 +23,7 @@ import { diagnoseStage, unexpectableExpectEntries } from '../../compiler/diagnos
 import { diagnoseGrammar } from '../../compiler/compile.ts';
 import { predictedIdTablesOf } from '../symbol-table.ts';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());

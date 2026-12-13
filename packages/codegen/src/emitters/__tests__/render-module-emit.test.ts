@@ -22,7 +22,7 @@ import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-dis
 import { decidedKindOf } from '../kind-id-rust.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { PATTERN, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { runTemplateEmitter } from '../templates.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { generatedFieldIds, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';

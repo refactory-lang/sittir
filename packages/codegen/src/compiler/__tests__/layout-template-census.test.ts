@@ -5,8 +5,8 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import type { Body, BodyNode, IfNode } from '@sittir/model/render-body';
 import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
-import type { RenderRule } from '../../types/rule.ts';
-import { STRING, SYMBOL } from '../../types/rule-types.ts';
+import type { RenderRule } from '@sittir/model/rule';
+import { STRING, SYMBOL } from '@sittir/model/rule-types';
 import { AbstractAssembledCompound, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { role, withRoleScope } from '../primitives/role.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const sym = (name: string): Rule => ({ type: 'SYMBOL', name }) as Rule;
 

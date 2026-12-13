@@ -1,10 +1,10 @@
 import { AbstractAssembledCompound } from '../../compiler/model/node-map.ts';
 import { describe, expect, it } from 'vitest';
-import { CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledKeyword, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { emitKindGatedLiterals, emitRule, type EmitCtx } from '../templates.ts';
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 
 const keyword = (kind: string) =>
 	Object.defineProperties(Object.create(AssembledKeyword.prototype) as object, {

@@ -18,8 +18,9 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, RuleAnnotations } from '../types/rule.ts';
+} from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@sittir/model/rule';
+import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
 import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
 import type { ParserLanguage } from '../engine-loader.ts';
 import type { ParserRecord } from '../transpile/compile-parser.ts';

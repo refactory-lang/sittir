@@ -1,6 +1,6 @@
-import { CHOICE, SEQ, STRING, SYMBOL } from '../types/rule-types.ts';
+import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { DEDENT_TEXT, INDENT_TEXT, isDepthText } from './primitives/spacing.ts';
-import type { Rule } from '../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { nodelessExtrasRun, ruleListParts, rulesEqual, type RuleListEntry } from './rule-patterns.ts';
 import { LAYOUT_SUPERTYPE } from './primitives/spacing.ts';
 

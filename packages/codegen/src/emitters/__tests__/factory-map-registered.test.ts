@@ -1,6 +1,6 @@
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { describe, expect, it } from 'vitest';
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { AssembledBranch, AssembledNonterminal, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTables, withParseName } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { buildFactoryMap } from '../../compiler/model/factory-map.ts';

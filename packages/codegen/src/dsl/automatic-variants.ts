@@ -1,5 +1,5 @@
 import { annotationsOf, withAnnotations, withoutDefinedBy } from './annotations.ts';
-import type { Rule } from '../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { RuleAnnotationsShape } from './annotations.ts';
 import { armNameOf, undisplayedKindAddress } from './arm-names.ts';
 import { collectSymbolRefs } from '../util/reachable-rules.ts';

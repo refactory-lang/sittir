@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { lead } from '../primitives/lead.ts';
 import { match } from '../primitives/narrow.ts';
 import type { GrammarRecord } from '../rule-patterns.ts';

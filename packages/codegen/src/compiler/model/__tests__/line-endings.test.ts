@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ALIAS, CHOICE, PATTERN, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '../../../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule } from '../../../types/rule.ts';
+import { ALIAS, CHOICE, PATTERN, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@sittir/model/rule';
 import type { RuleListEntry } from '../../../dsl/rule-patterns.ts';
 import { admittedLineEndings, type LineGrammar } from '../line-endings.ts';
 import { CharSet } from '../pattern-automaton.ts';

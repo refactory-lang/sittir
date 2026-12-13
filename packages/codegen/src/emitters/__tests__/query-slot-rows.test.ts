@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { FIELD, PATTERN, SEQ, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
 import { flatten } from '../../compiler/flatten.ts';
-import type { SeqRule } from '../../types/rule.ts';
+import type { SeqRule } from '@sittir/model/rule';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { querySlotRows } from '../client-utils.ts';
 

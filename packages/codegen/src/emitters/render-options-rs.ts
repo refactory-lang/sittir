@@ -1,4 +1,4 @@
-import type { SeamOrigin } from '../types/rule.ts';
+import type { SeamOrigin } from '@sittir/model/rule';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
@@ -15,7 +15,7 @@ import type { DisplayUnions, DisplayUnionMember } from '@sittir/model/node-model
 import { displayNameOf } from '../compiler/model/display-name.ts';
 import { admitsDepth, type EdgeArm } from '../compiler/model/render-rules.ts';
 import { DEDENT_TEXT, INDENT_TEXT, depthBreakOf, siteKey } from '../dsl/primitives/spacing.ts';
-import type { SeamAddress, SeparatorSide, SpacingAddress } from '../types/spacing.ts';
+import type { SeamAddress, SeparatorSide, SpacingAddress } from '@sittir/model/spacing';
 import { pathOf } from '../compiler/model/site-addresses.ts';
 import { comparePreferencePaths, formatPreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
 import { distinctNamer, toScreamingSnakeCase } from '../compiler/model/casing.ts';

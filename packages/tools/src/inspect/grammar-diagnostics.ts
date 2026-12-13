@@ -19,7 +19,8 @@
  *   2  --stage and no stages were evaluated
  */
 
-import { evaluateGrammar, invoke, type GeneratedIdTables, type GrammarDiagnostic, type RawGrammar } from '../codegen-surface.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { evaluateGrammar, invoke, type GeneratedIdTables, type RawGrammar } from '../codegen-surface.ts';
 
 export type DiagnosedStage = 'raw' | 'enriched';
 

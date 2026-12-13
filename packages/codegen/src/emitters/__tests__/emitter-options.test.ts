@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { deriveAddressTables, hintEmitterOf, renderOptionsModule, type ArmTypeResolver } from '../options.ts';
 import type { PreferenceArm, SitePreference } from '../../compiler/model/site-preferences.ts';
 import { parseSpacingAddress, siteKey, spacingLabelOf } from '../../dsl/primitives/spacing.ts';
-import type { SpacingAddress } from '../../types/spacing.ts';
+import type { SpacingAddress } from '@sittir/model/spacing';
 import { makeSiteKindsNodeMap } from '../../__tests__/helpers/node-map-fixtures.ts';
 
 const armType: ArmTypeResolver = (arm) => (arm.kind === undefined ? arm.value : `TSKindId.${arm.kind}`);

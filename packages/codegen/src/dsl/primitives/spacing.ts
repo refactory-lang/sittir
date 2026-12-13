@@ -1,4 +1,4 @@
-import type { FlankSide, SeparatorSide, SpacingAddress } from '../../types/spacing.ts';
+import type { FlankSide, SeparatorSide, SpacingAddress } from '@sittir/model/spacing';
 
 export const LAYOUT_SUPERTYPE = '_layout';
 export const DEPTH_KINDS = ['indent', 'dedent'] as const;

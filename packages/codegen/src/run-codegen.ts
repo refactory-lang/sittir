@@ -10,18 +10,10 @@ import { compileForGeneration, generate } from './generate.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import type { Compilation } from './compiler/compile.ts';
-import {
-	GrammarDiagnosticError,
-	blockedRecords,
-	formatGrammarDiagnostics,
-	writeDiagnostics,
-	writeGrammarDiagnosticsJson,
-	fromDroppedTokens,
-	fromHelperSlotRead,
-	fromSlotGrouping,
-	type GrammarDiagnostic
-} from './compiler/diagnostics/grammar-diagnostics.ts';
-import { EmitHaltedError, type Diagnostic } from './types/diagnostics.ts';
+import { GrammarDiagnosticError, blockedRecords, formatGrammarDiagnostics, writeDiagnostics, writeGrammarDiagnosticsJson, fromDroppedTokens, fromHelperSlotRead, fromSlotGrouping } from './compiler/diagnostics/grammar-diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { EmitHaltedError } from './types/diagnostics.ts';
+import type { Diagnostic } from '@sittir/model/diagnostics';
 import { drainUnnamedChoiceSlots } from './compiler/collect-slots.ts';
 import { transpileOverrides } from './transpile/transpile-overrides.ts';
 import { pruneOrphanedPlaceholderRules } from './transpile/prune-grammar-json.ts';

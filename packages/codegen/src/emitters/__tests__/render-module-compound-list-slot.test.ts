@@ -3,10 +3,11 @@ import { emittedTemplates } from './support/emitted-templates.ts';
 import { slot } from '../render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
-import { PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
-import type { DelimiterMode, RenderRule } from '../../types/rule.ts';
-import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { DelimiterMode, RenderRule } from '@sittir/model/rule';
+import { EmitHaltedError } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { emitRenderModule } from '../render-module.ts';
 import { findEntryForLiteralText, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';

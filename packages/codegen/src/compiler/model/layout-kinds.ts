@@ -14,7 +14,7 @@ import { displayNameOf } from './display-name.ts';
 import { DEDENT_TEXT, DEPTH_KINDS, INDENT_TEXT, LAYOUT_SUPERTYPE, type Layout } from '../../dsl/primitives/spacing.ts';
 import { CharSet, leadingChars, patternDfa, trailingChars } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
-import { isRepeatedMultiplicity } from '../../types/rule.ts';
+import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 import { INDENT_MEMBERS, NEWLINE_MEMBER, SPACE_MEMBER, TIGHT_MEMBER, canonicalText } from '../../dsl/whitespace.ts';
 
 export function declaresWhitespace(nodeMap: Pick<NodeMap, 'nodes'>): boolean {

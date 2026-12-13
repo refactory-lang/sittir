@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { branches } from '../render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { droppedLiteralTexts } from '../templates.ts';
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 
 const literal = (value: string) => ({ type: 'STRING', value, nonterminal: false }) as unknown as RenderRule;
 const seq = (...members: RenderRule[]) => ({ type: 'SEQ', members }) as unknown as RenderRule;

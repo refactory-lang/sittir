@@ -1,7 +1,8 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { PortableMountCall } from '@sittir/types';
 import type { NodeMap } from '../types.ts';
-import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
+import { EmitHaltedError } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,

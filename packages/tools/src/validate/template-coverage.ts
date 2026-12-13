@@ -26,6 +26,7 @@
  * its source.
  */
 
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NODE_MODEL_FILE, grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
@@ -889,9 +890,7 @@ function loadNodeModelFacts(grammar: string): NodeModelFacts {
 	return { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, leafKinds, modelFieldsByKind };
 }
 
-interface UnionSlotRoutedDiagnostic {
-	code: string;
-	ownerKind?: string;
+interface UnionSlotRoutedDiagnostic extends Pick<GrammarDiagnostic, 'code' | 'ownerKind'> {
 	details?: { unionSlot?: string; degenerateFields?: string[] };
 }
 

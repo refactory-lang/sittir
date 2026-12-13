@@ -1,4 +1,4 @@
-import type { Rule } from '../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { isParserHiddenName, ruleListParts, type RuleListEntry, type SymbolSource } from './rule-patterns.ts';
 import { predictedSymbolSourceOf } from './symbol-table.ts';

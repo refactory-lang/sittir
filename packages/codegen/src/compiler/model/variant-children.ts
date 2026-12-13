@@ -1,7 +1,7 @@
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import { ALIAS, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts';
+import { ALIAS, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types';
 import { readAnnotations, type RuleAnnotationsShape } from '../../dsl/annotations.ts';
-import type { AliasRule, LabelProvenance, Rule, SymbolRef, SymbolRule } from '../../types/rule.ts';
+import type { AliasRule, LabelProvenance, Rule, SymbolRef, SymbolRule } from '@sittir/model/rule';
 import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 
 export interface VariantChild {

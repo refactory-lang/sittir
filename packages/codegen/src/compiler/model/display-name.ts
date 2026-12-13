@@ -1,6 +1,6 @@
 import type { NodeMap } from '../types.ts';
 import { findAnonEntryForLiteralText, type KindEntryLike } from '../../dsl/symbol-table.ts';
-import { aliasTargetOf, storageNameOf, type SymbolRule } from '../../types/rule.ts';
+import { aliasTargetOf, storageNameOf, type SymbolRule } from '@sittir/model/rule';
 import { isParserHiddenName } from '../../dsl/rule-patterns.ts';
 import { undisplayedKindAddress } from '../../dsl/arm-names.ts';
 

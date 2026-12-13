@@ -1,4 +1,4 @@
-import { CHOICE, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';

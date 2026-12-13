@@ -1,7 +1,7 @@
-import type { RenderRule } from '../../types/rule.ts';
-import { guaranteesOne } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
+import { guaranteesOne } from '@sittir/model/multiplicity';
 import type { ReservedWordsets } from '../types.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,

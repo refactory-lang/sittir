@@ -13,7 +13,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 import { DEDENT_TEXT, INDENT_TEXT } from './primitives/spacing.ts';
 import type {
 	AliasRule,
@@ -37,8 +37,9 @@ import type {
 	SupertypeRule,
 	SymbolRule,
 	TokenRule,
-} from '../types/rule.ts';
-import { guaranteesOne, isRepeatedMultiplicity, sym } from '../types/rule.ts';
+} from '@sittir/model/rule';
+import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+import { sym } from '@sittir/model/rule';
 import { isSpliceableBareMember, withoutBlankMembers } from './rule-patterns.ts';
 import { combineMultiplicity, type LeafMultiplicity } from './rule-transforms.ts';
 import { absorbIds, withAttrsFrom, withId } from './rule-attrs.ts';

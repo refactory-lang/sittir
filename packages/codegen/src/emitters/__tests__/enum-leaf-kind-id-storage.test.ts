@@ -1,4 +1,4 @@
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import {
 	AssembledBranch,
@@ -10,7 +10,7 @@ import {
 	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
-import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
+import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
 import { layoutNodes, makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { fieldTypeComponents, kindEnumSpelledEntries, kindEnumTextEntries } from '../shared.ts';

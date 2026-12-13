@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { relative } from 'node:path';
 import { portableRowHasFacts } from '@sittir/common/engine';
@@ -29,7 +30,7 @@ import {
 	VOCABULARY_DIR
 } from '@sittir/codegen/bindings';
 import { REPO_ROOT, assertGrammar, grammarPackageDir, type GrammarName } from '@sittir/codegen/grammars';
-import { compileGrammarOf, evaluateGrammar, invoke, load, type GrammarDiagnostic } from '../codegen-surface.ts';
+import { compileGrammarOf, evaluateGrammar, invoke, load } from '../codegen-surface.ts';
 import { readNodeModelFile } from '../validate/common.ts';
 
 export { VOCABULARY_DIR, vocabularyDisagreements };

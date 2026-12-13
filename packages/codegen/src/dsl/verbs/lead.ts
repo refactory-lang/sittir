@@ -1,4 +1,4 @@
-import type { AnyRule, Rule } from '../../types/rule.ts';
+import type { AnyRule, Rule } from '@sittir/model/rule';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { withHoistedAnnotation } from '../annotations.ts';
 import { collapseSingletonMintOrdinals, visibleGroupSynthName } from '../automatic-groups.ts';

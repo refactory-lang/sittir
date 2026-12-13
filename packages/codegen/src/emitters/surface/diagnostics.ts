@@ -4,7 +4,8 @@ import { blockedRecords, EXPECT_DIAGNOSTICS_STALE, type AssembledDiagnosis, expe
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
-import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
+import { EmitHaltedError } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { textlessLeafKinds } from '../built-from-text.ts';
 import { collectInteriors } from '../interior.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';

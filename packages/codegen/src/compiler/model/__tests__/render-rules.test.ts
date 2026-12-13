@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEDENT_TEXT, INDENT_TEXT, spacingLabelOf } from '../../../dsl/primitives/spacing.ts';
 import type { NodeMap } from '../../types.ts';
-import type { RenderRule } from '../../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { flanksOf, isSeamChoice, mixedSeamChoices, resolveRenderRules, seamChoiceDefault, seamPartOf, seamRenderRules, spaceRenderRules, spacedSeparatorOf, spacingSitesOf } from '../render-rules.ts';
 import { AssembledBranch, AssembledEnum, AssembledKeyword, AssembledSupertype, AssembledPunctuation } from '../node-map.ts';
 import { preference } from '../../../dsl/primitives/preference.ts';

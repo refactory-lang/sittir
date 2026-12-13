@@ -28,7 +28,7 @@ import { affixedInterior } from './interior.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
 import { rustStringLiteral } from '../util/string-literal.ts';
-import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';

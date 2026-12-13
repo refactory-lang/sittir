@@ -2,7 +2,7 @@ import { sameConflictSet, upstreamSourcesOf } from '../../dsl/conflict-resolutio
 import { boundNameOf } from '../../dsl/bind.ts';
 import type { ConflictReport } from '../../transpile/conflict-summary.ts';
 import type { DerivationResult, FailedGenerate } from '../../transpile/derive-conflicts.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RawGrammar } from '../types.ts';
 
 type UnresolvableReason = Extract<DerivationResult, { kind: 'unresolvable' }>['reason'];

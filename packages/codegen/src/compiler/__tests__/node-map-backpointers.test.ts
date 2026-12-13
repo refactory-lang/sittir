@@ -1,4 +1,4 @@
-import { PATTERN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { structuralBuilder } from '../../dsl/builders.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
@@ -7,7 +7,7 @@ import { normalizeGrammar } from '../normalize.ts';
 import { assemble, AssembleCtx } from '../assemble.ts';
 import type { AssembledBranch } from '../model/node-map.ts';
 import type { RawGrammar } from '../types.ts';
-import type { ChoiceRule, RenderRule, Rule } from '../../types/rule.ts';
+import type { ChoiceRule, RenderRule, Rule } from '@sittir/model/rule';
 
 /**
  * PR0 Task 1.3 — NodeMap back-pointer maps.

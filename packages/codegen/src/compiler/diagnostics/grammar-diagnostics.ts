@@ -24,16 +24,17 @@ import {
 	type GeneratedIdTables,
 	type KindEntryLike
 } from '../../dsl/symbol-table.ts';
-import type { CompilerDiagnostic, Diagnostic, GrammarDiagnostic, PickDiagnosticCode } from '../../types/diagnostics.ts';
+import type { CompilerDiagnostic, PickDiagnosticCode } from '../../types/diagnostics.ts';
+import type { Diagnostic, GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from './alias-distributed.ts';
 import { emptyChoiceRecords } from './empty-choice.ts';
 import { flaggedPatternRecords } from './flagged-pattern.ts';
 import { patternBacktrackingRecords } from './pattern-backtracking.ts';
 import { isParserHiddenName, isTerminalRootRule, ruleListParts, symbolFactsOf } from '../../dsl/rule-patterns.ts';
-import { ALIAS, SYMBOL } from '../../types/rule-types.ts';
+import { ALIAS, SYMBOL } from '@sittir/model/rule-types';
 import { eofPlacements } from '../../dsl/eof-placement.ts';
 import { rootRuleName } from '../../util/reachable-rules.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { lineTerminated, triviaKinds } from '../model/trivia.ts';
 import { indentChars, indentProblemOf } from '../model/layout-kinds.ts';
 
@@ -44,7 +45,6 @@ import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
 import { SITE_EDITS_KEY } from '../../dsl/wire/wire.ts';
 import { unresolvedEnumTextsOf } from '../model/field-storage.ts';
 
-export type { GrammarDiagnostic };
 
 export interface AssembledDiagnosis {
 	readonly evaluated: RawGrammar;

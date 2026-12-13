@@ -1,4 +1,4 @@
-import { IMMEDIATE_TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { IMMEDIATE_TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
 	isPrecWrapper as isPrecWrapperShape,
 	isContainerType,

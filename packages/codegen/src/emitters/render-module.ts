@@ -7,7 +7,7 @@ import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { isDepthText, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
-import type { SpacingAddress } from '../types/spacing.ts';
+import type { SpacingAddress } from '@sittir/model/spacing';
 import {
 	displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, layoutNodeOf, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import { NEWLINE_KINDS, PREFERRED_NEWLINE, breakingKindsOfText, TIGHT_KINDS, layoutKindsOfText, leafEdgesOf } from '../compiler/model/layout-kinds.ts';
@@ -124,7 +124,7 @@ import { type Body } from '@sittir/model/render-body';
 import { findEntryForLiteralText, generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { joinArmOf, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import type { CodegenEmitter } from './emitter.ts';
-import type { Rule } from '../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import type { GrammarName } from '../grammars.ts';
 import type { HelperSlotRead } from '../compiler/diagnostics/grammar-diagnostics.ts';

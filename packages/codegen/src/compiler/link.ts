@@ -17,7 +17,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 import type {
 	AliasRule,
 	AnyRule,
@@ -32,9 +32,9 @@ import type {
 	Repeat1Rule,
 	SymbolRule,
 	StringRule
-} from '../types/rule.ts';
+} from '@sittir/model/rule';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
-import { aliasTargetOf, storageNameOf } from '../types/rule.ts';
+import { aliasTargetOf, storageNameOf } from '@sittir/model/rule';
 import { assertNever } from '../polymorph-variant.ts';
 import {
 	isSeq,
@@ -47,7 +47,7 @@ import {
 	isRepeat,
 	isOptional,
 	isField
-} from '../types/rule.ts';
+} from '@sittir/model/rule';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
 import { isGroupBody, type CycleRole } from '../dsl/rule-transforms.ts';
 import { simpleCycles, stronglyConnected, subsetsOfSize } from './loops.ts';

@@ -12,10 +12,10 @@ import { stampConfigFacts } from '../../compiler/model/node-map.ts';
  * it through the pipeline, and inspects emitted source text.
  */
 
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { deriveSurface } from '../../compiler/model/surface.ts';
 import { describe, it, expect } from 'vitest';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { LinkedGrammar, RawGrammar, RefineForm } from '../../compiler/types.ts';
 import { linkPredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';

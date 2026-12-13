@@ -1,10 +1,10 @@
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import type { NodeMap } from '../../compiler/types.ts';
-import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
+import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
 import {
 	AssembledBranch,
 	AssembledPattern,

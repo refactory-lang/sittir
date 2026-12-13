@@ -10,7 +10,7 @@ import {
 	STRING,
 	SYMBOL,
 	TOKEN,
-} from '../../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 // PR-P Task 2: TERMINAL removed from import — TerminalRule deleted from Rule union.
 import { makeAnnotations } from '../../dsl/annotations.ts';
 import { describe, it, expect } from 'vitest';
@@ -18,7 +18,7 @@ import { deriveVariantChildren } from '../model/variant-children.ts';
 import { link, enrichPositions, computeParentSets, liftSeparators, LinkCtx, canonicalizeRuleLiterals, reportKindIdStampMisses, type KindIdStampMisses } from '../link.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import type { Rule, SymbolRef, SymbolRule, StringRule, PatternRule } from '../../types/rule.ts';
+import type { Rule, SymbolRef, SymbolRule, StringRule, PatternRule } from '@sittir/model/rule';
 import type { RawGrammar } from '../types.ts';
 import { readAnnotations } from '../../dsl/annotations.ts';
 import { DiagnosticSink, type CompilerDiagnostic } from '../../types/diagnostics.ts';

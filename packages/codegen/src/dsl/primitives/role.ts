@@ -1,4 +1,4 @@
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { ExternalRole } from '../../types/ir.ts';
 import { isSymbolLike } from '../../types/runtime-shapes.ts';
 

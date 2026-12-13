@@ -1,5 +1,5 @@
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { emittedTemplates } from './support/emitted-templates.ts';
 import { EMPTY, slot } from '../render-body.ts';
 import { describe, expect, it } from 'vitest';
@@ -13,7 +13,7 @@ import {
 } from '../../compiler/model/node-map.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
-import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
+import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
 import type { NodeMap } from '../../compiler/types.ts';
 import { emitRenderModule } from '../render-module.ts';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';

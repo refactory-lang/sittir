@@ -1,7 +1,7 @@
 import { flatOrderParses, flatSlotOrder, slotNameInBody, type ChoicePartition, type PartitionTree } from '../compiler/model/choice-partition.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { isBuilderTextLeaf, ownedSlotsOf, seamNeedsSpace, slotWrittenAt, wordCharPredicate } from '../compiler/model/node-map.ts';
 import { isNonterminalRuleType, collectFixedLiteral, ruleListParts } from '../dsl/rule-patterns.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -24,7 +24,8 @@ import {
 	isFixedTextLeaf
 } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledNode, AssembledNonterminal, NodeOrTerminal, SeamEdgeClass, StorageNode } from '../compiler/model/node-map.ts';
-import type { Rule, RuleBase, RenderRule, Multiplicity, SeamOrigin, RuleSeparator } from '../types/rule.ts';
+import type { Rule, RuleBase, RenderRule, SeamOrigin, RuleSeparator } from '@sittir/model/rule';
+import type { Multiplicity } from '@sittir/model/multiplicity';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
 import type { DroppedTokens, MisplacedToken } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { DEDENT_TEXT, INDENT_TEXT, type Layout } from '../dsl/primitives/spacing.ts';
@@ -50,7 +51,7 @@ import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, EMPTY, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, concat, edgeChar, equalBodies, gate, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, slot as slotRef, text, weight, writesTokenSeam, withJoinArm, armTests } from './render-body.ts';
 import { type Body, type BodyNode, type IfArm } from '@sittir/model/render-body';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
-import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
 
 export interface EmitTemplatesConfig {
 	grammar: string;

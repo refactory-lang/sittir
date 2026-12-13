@@ -1,5 +1,5 @@
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { Rule } from '@sittir/model/rule';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { undisplayedKindAddress } from '../arm-names.ts';
 import type { EnrichRuleOrigin } from '../enrich-ctx.ts';

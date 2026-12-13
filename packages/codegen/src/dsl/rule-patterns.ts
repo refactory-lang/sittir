@@ -22,8 +22,8 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '../types/rule.ts';
+} from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '@sittir/model/rule';
 import type {
 	PatternRule as GrammarPatternRule,
 	StringRule as GrammarStringRule,
@@ -133,8 +133,8 @@ export function isSpliceableBareMember(rule: Rule<'normalize'>): rule is SeqRule
 		rule.multiplicity === undefined
 	);
 }
-import type { DelimiterMode } from '../types/rule.ts';
-import { isRepeatedMultiplicity } from '../types/rule.ts';
+import type { DelimiterMode } from '@sittir/model/rule';
+import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 
 interface SeparatorFact {
 	readonly value: RuntimeRule;

@@ -1,6 +1,6 @@
 import { EMPTY_SEPARATOR_TOKEN, SEPARATOR_LABEL } from '../../dsl/primitives/spacing.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import type { SpacingAddress } from '../../types/spacing.ts';
+import type { SpacingAddress } from '@sittir/model/spacing';
 import {
 	comparePreferencePaths,
 	parsePreferencePath,
@@ -12,7 +12,7 @@ import { displayNameOf } from './display-name.ts';
 import { writtenWordOf } from './node-map.ts';
 import type { AddressLabel, PathDeclaration } from '../../dsl/wire/options-block.ts';
 import type { SupertypeMembers } from './supertype-members.ts';
-import type { SeamOrigin } from '../../types/rule.ts';
+import type { SeamOrigin } from '@sittir/model/rule';
 import type { EdgeArm } from './render-rules.ts';
 
 export interface SiteAddressInput {

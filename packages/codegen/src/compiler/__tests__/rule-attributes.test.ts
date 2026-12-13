@@ -1,6 +1,7 @@
-import { CHOICE, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import type { AnyRule, Multiplicity, Rule, SymbolRule } from '../../types/rule.ts';
+import type { AnyRule, Rule, SymbolRule } from '@sittir/model/rule';
+import type { Multiplicity } from '@sittir/model/multiplicity';
 import { isNonterminalRuleType } from '../../dsl/rule-patterns.ts';
 
 const str = (value: string): Rule => ({ type: STRING, value });

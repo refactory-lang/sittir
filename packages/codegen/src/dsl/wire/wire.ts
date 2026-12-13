@@ -4,8 +4,8 @@ import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/
 import { withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType } from '../../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
-import type { AnyRule } from '../../types/rule.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { AnyRule } from '@sittir/model/rule';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { RuleWalker } from '../rule-walker.ts';
 import { transform as transformFn, withDirectVariants } from '../transform/transform.ts';
 import { isPreference, type PreferencePlaceholder } from '../primitives/preference.ts';
@@ -61,7 +61,7 @@ import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
 import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
-import { STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 export type RenderAsConfig = ($: Record<string, AuthoringRule>) => Record<string, unknown>;
 

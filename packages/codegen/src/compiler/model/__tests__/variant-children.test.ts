@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { deriveVariantChildren, variantChildrenOf, variantChildrenOfGrammar } from '../variant-children.ts';
 import { armNameOf } from '../../../dsl/arm-names.ts';
 import { makeAnnotations } from '../../../dsl/annotations.ts';
-import type { Rule } from '../../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const variantOf = (parent: string, variant: string) => ({ annotations: makeAnnotations({ variant, variantOf: parent }) });
 

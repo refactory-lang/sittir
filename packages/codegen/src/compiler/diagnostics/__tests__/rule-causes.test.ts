@@ -4,7 +4,7 @@ import type { RawGrammar } from '../../types.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
 import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
 import type { StageDiagnosis } from '../../stage.ts';
-import type { GrammarDiagnostic } from '../../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RuleCauseDeclaration } from '../../../dsl/primitives/rule-cause.ts';
 
 function enriched(partial: Partial<StageDiagnosis>): StageDiagnosis {

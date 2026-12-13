@@ -13,12 +13,12 @@
  * `collectSlots` wrapper-free input).
  */
 
-import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect, afterEach } from 'vitest';
 import { collectSlots, setUnnamedChoiceWarner } from '../collect-slots.ts';
 import { flatten } from '../flatten.ts';
 import { AssembleDiagnosticsCollector, isTerminalValue } from '../model/node-map.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const sym = (name: string): Rule<'link'> => ({ type: SYMBOL, name });
 const str = (value: string): Rule<'link'> => ({ type: STRING, value });

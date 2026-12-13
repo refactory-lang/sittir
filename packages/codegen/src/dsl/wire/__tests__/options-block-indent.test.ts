@@ -8,7 +8,7 @@ import { BOOTSTRAP_INDENT_UNIT } from '../../../grammars.ts';
 import { AssembledKeyword, AssembledSupertype } from '../../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { CHOICE, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 const kinds = new Set(['body']);
 

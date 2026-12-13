@@ -1,5 +1,5 @@
-import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRule } from './rule.ts';
-import { IMMEDIATE_TOKEN, TOKEN } from './rule-types.ts'; // @rule-type-consts
+import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRule } from '@sittir/model/rule';
+import { IMMEDIATE_TOKEN, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { asLexed } from '../util/pattern-pieces.ts';
 
 type SymbolLike = { type: 'SYMBOL'; name: string };

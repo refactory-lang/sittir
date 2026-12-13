@@ -14,9 +14,9 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '../types/rule-types.ts'; // @rule-type-consts
-import type { ChoiceRule, RenderRule, Rule, RuleId, RuleSeparator, SeqRule } from '../types/rule.ts';
-import { isSingle } from '../types/rule.ts';
+} from '@sittir/model/rule-types'; // @rule-type-consts
+import type { ChoiceRule, RenderRule, Rule, RuleId, RuleSeparator, SeqRule } from '@sittir/model/rule';
+import { isSingle } from '@sittir/model/multiplicity';
 import { fuseHeadRepeatLists } from '../dsl/rule-transforms.ts';
 import { selfReferentialFoldOf, collectFixedLiteral } from '../dsl/rule-patterns.ts';
 import { runToFixpoint } from './fixpoint.ts';

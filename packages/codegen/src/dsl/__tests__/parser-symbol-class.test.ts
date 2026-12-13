@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { AnyRule } from '../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import { stableGrammars } from '../../grammars.ts';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import type { RuleListEntry } from '../rule-patterns.ts';

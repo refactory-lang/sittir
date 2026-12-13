@@ -227,8 +227,6 @@ export type LinkedGrammar = ReturnType<CodegenSurface['link']['link']>;
 export type SimplifiedGrammar = ReturnType<CodegenSurface['normalize']['normalizeGrammar']>;
 export type AssembledNodeMap = ReturnType<CodegenSurface['assemble']['assemble']>;
 export type Compilation = Awaited<ReturnType<CodegenSurface['compile']['compileGrammar']>>;
-export type GrammarDiagnostic =
-	import('../../codegen/src/compiler/diagnostics/grammar-diagnostics.ts').GrammarDiagnostic;
 export type FactorySlotMeta = import('../../codegen/src/compiler/model/factory-map.ts').FactorySlotMeta;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;

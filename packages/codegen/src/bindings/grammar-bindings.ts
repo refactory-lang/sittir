@@ -17,7 +17,7 @@ import {
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { Lead } from '../dsl/verbs/effects.ts';
 import { fieldRules, fieldThrough, isEnrichedField, isRecord, OPAQUE_RULES, optionalContentOf, supertypesOf, symbolNames, unwrapPrec, type GrammarRecord } from '../dsl/rule-patterns.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
 import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';

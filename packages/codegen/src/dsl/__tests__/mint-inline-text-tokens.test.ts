@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mintInlineTextTokens } from '../rule-transforms.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const pattern = (value: string) => ({ type: 'PATTERN', value }) as unknown as Rule;
 const str = (value: string) => ({ type: 'STRING', value }) as unknown as Rule;

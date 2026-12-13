@@ -16,8 +16,8 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '../types/rule-types.ts'; // @rule-type-consts
-import type { Rule, RuleId, SymbolRef } from '../types/rule.ts';
+} from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Rule, RuleId, SymbolRef } from '@sittir/model/rule';
 import { classifyByType } from '../dsl/rule-patterns.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { collectOrphanedRules } from '../util/reachable-rules.ts';

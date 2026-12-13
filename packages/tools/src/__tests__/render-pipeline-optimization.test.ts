@@ -1,6 +1,6 @@
 import { NO_JOINS } from '../../../codegen/src/compiler/model/join-seams/index.ts';
 import type { GeneratedKindEntry } from '../../../codegen/src/dsl/symbol-table.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../../codegen/src/types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 
 import { AssembledBranch, AssembledKeyword, AssembledPattern, stampConfigFacts } from '../../../codegen/src/compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../../../codegen/src/dsl/symbol-table.ts';
-import type { RenderRule, SimplifiedRule } from '../../../codegen/src/types/rule.ts';
+import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import type { NodeMap } from '../../../codegen/src/compiler/types.ts';
 import { emitRenderModule } from '../../../codegen/src/emitters/render-module.ts';
 import { emittedTemplates } from '../../../codegen/src/emitters/__tests__/support/emitted-templates.ts';

@@ -1,5 +1,5 @@
 import type { GrammarRule } from '@sittir/model/grammar-json';
-import type { Rule, RuleId } from '../../../types/rule.ts';
+import type { Rule, RuleId } from '@sittir/model/rule';
 import { canonicalRuleTree } from '../../canonical-rules.ts';
 import { rebasedRuleId, ruleIdOwner } from '../../rule-catalog.ts';
 

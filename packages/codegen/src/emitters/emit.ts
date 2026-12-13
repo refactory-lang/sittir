@@ -5,7 +5,7 @@ import { isBuilderlessPunctuationLeaf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledEnum, AssembledKeyword, AssembledList, AssembledPattern, AssembledPunctuation, AuthoredCompound, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { DiagnosticSink, EmitHaltedError } from '../types/diagnostics.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../compiler/model/render-rules.ts';
-import type { Rule as EvaluatedRule } from '../types/rule.ts';
+import type { Rule as EvaluatedRule } from '@sittir/model/rule';
 import type { NodeMap } from '../compiler/types.ts';
 import { collectGeneratedKindEntries, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { EmittedTemplates } from './templates.ts';

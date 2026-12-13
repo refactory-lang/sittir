@@ -1,4 +1,4 @@
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { visibleGroupSynthName } from '../automatic-groups.ts';
 import { isRecord, type SymbolSource } from '../rule-patterns.ts';
 import { isEnrichGroupLiftSymbol } from '../transform/transform-path.ts';

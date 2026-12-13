@@ -7,7 +7,7 @@ import { makeSiteKindsNodeMap, displayFamilyNodeMap } from '../../__tests__/help
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
 const kindEntries = [

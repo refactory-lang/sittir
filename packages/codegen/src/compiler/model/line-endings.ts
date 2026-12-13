@@ -1,5 +1,5 @@
-import { ALIAS, CHOICE, PATTERN, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule } from '../../types/rule.ts';
+import { ALIAS, CHOICE, PATTERN, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@sittir/model/rule';
 import type { NodeMap } from '../types.ts';
 import { SyntacticRuleWalker, isLexedBoundary } from '../../dsl/rule-walker.ts';
 import { nodelessExtrasRun, nodelessExtrasSource, type RuleListEntry } from '../../dsl/rule-patterns.ts';

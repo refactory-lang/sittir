@@ -1,8 +1,8 @@
 import { tokenBodyKey, tokenBodyOwners } from '../../../dsl/rule-transforms.ts';
 import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
 import type { ExternalRole } from '../../../types/ir.ts';
-import type { Rule } from '../../../types/rule.ts';
-import type { SeamRole } from '../../../types/spacing.ts';
+import type { Rule } from '@sittir/model/rule';
+import type { SeamRole } from '@sittir/model/spacing';
 import { matchesWordShape, ruleToRegexSource, wordCharClass } from '../../../util/word-matcher.ts';
 import {
 	acceptsSomeStartingWith,

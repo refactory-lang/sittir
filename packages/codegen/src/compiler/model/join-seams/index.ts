@@ -4,8 +4,8 @@ import { collectGeneratedKindEntries, modelKindOfEntry, type BuiltParser, type G
 import type { GrammarRule } from '@sittir/model/grammar-json';
 import { canonical } from '../../../transpile/evaluate-for-derivation.ts';
 import type { ExternalRole } from '../../../types/ir.ts';
-import type { AnyRule, Rule, RuleId } from '../../../types/rule.ts';
-import type { SeamRole } from '../../../types/spacing.ts';
+import type { AnyRule, Rule, RuleId } from '@sittir/model/rule';
+import type { SeamRole } from '@sittir/model/spacing';
 import { ownRuleIds, ruleIdsWithin } from '../../../dsl/rule-attrs.ts';
 import { sha256 } from '../../../util/content-hash.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';

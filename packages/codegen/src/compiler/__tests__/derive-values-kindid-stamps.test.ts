@@ -15,11 +15,11 @@
  * stamped.
  */
 
-import { CHOICE, PATTERN, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { AssembledKeyword, AssembledPunctuation, deriveValuesForRule, type DeriveCtx } from '../model/node-map.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import type { Rule, StringRule } from '../../types/rule.ts';
+import type { Rule, StringRule } from '@sittir/model/rule';
 
 const kindEntries: readonly GeneratedKindEntry[] = [
 	{ kind: 'identifier', id: 1 },

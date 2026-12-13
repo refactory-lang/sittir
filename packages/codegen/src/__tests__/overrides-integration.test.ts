@@ -1,4 +1,4 @@
-import { SEQ } from '../types/rule-types.ts'; // @rule-type-consts
+import { SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';

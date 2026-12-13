@@ -1,4 +1,4 @@
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { assemblePredicted, assembleUnsurfaced } from './linked.ts';
 import type { NodeMapWithIdTables } from './node-map-fixtures.ts';

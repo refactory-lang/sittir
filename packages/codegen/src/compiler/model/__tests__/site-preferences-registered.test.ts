@@ -1,6 +1,6 @@
 import type { GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
 import { describe, expect, it } from 'vitest';
-import type { RenderRule } from '../../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { AssembledBranch, AssembledNonterminal, stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTablesFixture, withParseName } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { collectSitePreferences, registerOptions, undeclaredSeparatorSites } from '../site-preferences.ts';

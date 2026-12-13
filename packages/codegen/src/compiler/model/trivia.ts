@@ -13,13 +13,13 @@ import {
 import { endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
-import { SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { extrasClosure } from '../../dsl/extras.ts';
 import { DEDENT_TEXT, isDepthText } from '../../dsl/primitives/spacing.ts';
 import { admitsWhitespaceMember } from '../../dsl/whitespace.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 
 const triviaKindsByNodeMap = new WeakMap<NodeMap, ReadonlySet<string>>();
 const lineTerminatedByNodeMap = new WeakMap<NodeMap, Map<string, boolean | undefined>>();
