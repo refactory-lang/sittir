@@ -20,6 +20,7 @@
 //! Wrap the destination ONCE at the root render call. Wrapping per
 //! nesting level instead monomorphizes recursive render paths into an
 //! infinitely growing wrapper type (E0275) — don't.
+use crate::output::{GapFacts, Output};
 use crate::layout_kinds::LayoutKinds;
 
 mod depth;
@@ -184,8 +185,8 @@ struct Frame {
 /// `RenderSink` call, never as a character in the text stream.
 ///
 /// a seam following `"fn "` has `last = ' '` (not word-class) → no insert.
-pub struct SpacingWriter<'a, W: std::fmt::Write + ?Sized> {
-    inner: &'a mut W,
+pub struct SpacingWriter<'a, O: Output + ?Sized> {
+    inner: &'a mut O,
     last: Option<char>,
     word: &'a WordMatcher,
     table: Option<&'a crate::render::WhitespaceTable>,
@@ -661,8 +662,8 @@ impl Shift {
     }
 }
 
-impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
-    pub fn new(inner: &'a mut W, word: &'a WordMatcher) -> Self {
+impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
+    pub fn new(inner: &'a mut O, word: &'a WordMatcher) -> Self {
         Self {
             inner,
             last: None,
@@ -826,9 +827,7 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
         }
         self.indent_pending = false;
         self.line_depth = self.levels();
-        let indent = self.indent_of(self.line_depth);
-        self.emit(&indent)?;
-        if let Some(last) = indent.chars().next_back() {
+        if let Some(last) = self.emit_indent(self.line_depth)? {
             self.last = Some(last);
         }
         Ok(())
@@ -840,9 +839,16 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
     /// a hole, the hole's indentation and a unit for each level opened since
     /// its fill began (`hole_indent`).
     fn indent_of(&self, levels: usize) -> String {
+        let (base, depth) = self.indent_parts(levels);
+        [base, &self.indent.repeat(depth)].concat()
+    }
+
+    /// A line `levels` deep as the text before its units and the number of
+    /// units.
+    fn indent_parts(&self, levels: usize) -> (&str, usize) {
         match self.hole_indent.as_ref() {
-            Some((base, from)) => [base.as_str(), &self.indent.repeat(levels.saturating_sub(*from))].concat(),
-            None => self.indent.repeat(levels),
+            Some((base, from)) => (base.as_str(), levels.saturating_sub(*from)),
+            None => ("", levels),
         }
     }
 
@@ -1065,8 +1071,44 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
                 buffer.push_str(s);
                 Ok(())
             }
-            None => self.inner.write_str(s),
+            None => self.inner.text(s),
         }
+    }
+
+    /// Writes a resolved gap, as `emit` writes text.
+    fn emit_gap(&mut self, s: &str, facts: GapFacts) -> std::fmt::Result {
+        match self.deferring.as_mut() {
+            Some(buffer) => {
+                buffer.push_str(s);
+                Ok(())
+            }
+            None => self.inner.gap(s, facts),
+        }
+    }
+
+    /// Writes a line's indentation, `levels` deep (`indent_parts`), and
+    /// returns its last character.
+    fn emit_indent(&mut self, levels: usize) -> Result<Option<char>, std::fmt::Error> {
+        let unit = self.indent;
+        let (base, depth) = self.indent_parts(levels);
+        let base = base.to_owned();
+        let last = if depth == 0 { None } else { unit.chars().next_back() };
+        let last = last.or_else(|| base.chars().next_back());
+        match self.deferring.as_mut() {
+            Some(buffer) => {
+                buffer.push_str(&base);
+                for _ in 0..depth {
+                    buffer.push_str(unit);
+                }
+            }
+            None => {
+                if !base.is_empty() {
+                    self.inner.text(&base)?;
+                }
+                self.inner.indent(unit, depth)?;
+            }
+        }
+        Ok(last)
     }
 
     /// Whether writing `s` next would start a new line: it opens with a line
@@ -1181,8 +1223,18 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
     /// only; `last` is always updated from the real text so the first
     /// NORMAL seam after an adjacent run sees the true preceding character.
     fn write_text(&mut self, s: &str) -> std::fmt::Result {
+        self.write_as(s, None)
+    }
+
+    /// `write_text`, or with `gap` the write of a resolved gap, which reaches
+    /// the output even when it spells nothing.
+    fn write_as(&mut self, s: &str, gap: Option<GapFacts>) -> std::fmt::Result {
         let Some(first) = s.chars().next() else {
-            return Ok(()); // empty write: context untouched (mark survives too)
+            // empty write: context untouched (mark survives too)
+            return match gap {
+                Some(facts) => self.emit_gap(s, facts),
+                None => Ok(()),
+            };
         };
         let mut indented = false;
         if let Some(tail) = self.tail.take().filter(|_| !s.starts_with('\n')) {
@@ -1207,7 +1259,10 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
                 }
             }
         }
-        self.emit(s)?;
+        match gap {
+            Some(facts) => self.emit_gap(s, facts)?,
+            None => self.emit(s)?,
+        }
         self.last = s.chars().next_back();
         if self.last.is_some_and(|c| !c.is_whitespace()) {
             self.joins_next = self.join_at.next;
@@ -1279,7 +1334,8 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
             self.flushed_template = Some(payload.set);
         }
         let text = self.payload_text(payload);
-        self.write_text(text)
+        let facts = GapFacts { admits_break: payload.set.has(LayoutKinds::NEWLINE), explicit: false };
+        self.write_as(text, Some(facts))
     }
 
     /// Merges a mark's payload into the held one: a stronger mark replaces a
@@ -1616,11 +1672,11 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
         self.clear_payload();
         self.tail = None;
         debug_assert_eq!(self.depth.at_end().depth(), 0, "a render must dedent every indent it opens");
-        Ok(())
+        self.inner.finish()
     }
 }
 
-impl<W: std::fmt::Write + ?Sized> crate::render::RenderSink for SpacingWriter<'_, W> {
+impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn join_arm(&mut self, arm: crate::render::JoinArm) {
         self.join_pending = self.join_pending.or(arm);
     }

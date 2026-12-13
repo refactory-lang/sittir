@@ -1028,6 +1028,29 @@ pub fn render_edged(kind: KindId, edges: &crate::options::Edges, w: &mut dyn Ren
     Ok(())
 }
 
+/// The one writer a generated root renders through, a node's or a record's:
+/// built from the render context, and a document when `document` says so of
+/// the root.
+pub fn write_root(
+    ctx: &crate::prepare::RenderContext<'_>,
+    word: &WordMatcher,
+    table: &WhitespaceTable,
+    document: &dyn Fn(&dyn RenderSink) -> bool,
+    root: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
+) -> Result<String, RenderError> {
+    let mut out = String::new();
+    let w = SpacingWriter::new(&mut out, word)
+        .with_table(table)
+        .with_indent(&ctx.options.indent)
+        .with_sources(ctx.sources)
+        .with_options(ctx.options);
+    let document = document(&w);
+    let mut w = w.with_document(document);
+    root(&mut w)?;
+    w.finish()?;
+    Ok(out)
+}
+
 /// One writer, one render, one `finish`: the shape every root render has.
 pub fn render_to_string(
     value: &dyn Render,

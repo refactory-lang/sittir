@@ -5613,20 +5613,14 @@ pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::Ren
     render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| node.render(w))
 }
 
-/// The one writer a root renders through, a node's or a record's: built
-/// from the render context, and a document when `document` says so of it.
+/// Write one root through `sittir_core`'s writer under this grammar's
+/// word matcher and whitespace table.
 fn render_root(
     ctx: &::sittir_core::prepare::RenderContext<'_>,
-    document: impl FnOnce(&dyn ::sittir_core::render::RenderSink) -> bool,
-    root: impl FnOnce(&mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult,
+    document: impl Fn(&dyn ::sittir_core::render::RenderSink) -> bool,
+    mut root: impl FnMut(&mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult,
 ) -> Result<String, ::sittir_core::render::RenderError> {
-    let mut s = String::new();
-    let w = ::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources).with_options(ctx.options);
-    let document = document(&w);
-    let mut w = w.with_document(document);
-    root(&mut w)?;
-    w.finish()?;
-    Ok(s)
+    ::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, &document, &mut root)
 }
 
 ::sittir_core::records_codec! {
