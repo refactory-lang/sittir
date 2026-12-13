@@ -1,6 +1,6 @@
 # Layout options for built output
 
-**Status:** draft for the user's approval, 2026-12-13.
+**Status:** approved by the user, 2026-12-13 ("Approve as written").
 **Scope:** the native writer and the render options of rust and typescript, as built output uses them.
 
 ## Intent
@@ -76,7 +76,7 @@ The boundary edge meets the next item's `before` edge at the gap, and the seam l
 
 **Option.** `render.layout.width`: a column count, given at engine level or per call. Unset, the writer is the code it is today. A tab counts as 2 columns when a line is measured. It is written as `\t`, and no option changes that.
 
-The October note also named a `breaking` key to select the rule. With `group` as its only value it is left out until a second rule ships. That departs from the October note's option names and is the user's to confirm.
+The October note also named a `breaking` key to select the rule. With `group` as its only value it is left out until a second rule ships (the user, 2026-12-13: "Leave it out for now").
 
 **Which gaps may break.** The writer may turn a gap into a line break only when all of these hold:
 - the gap is a separated list's head gap (before its first item), a gap after one of its separators, or its tail gap (after its last item);
@@ -95,7 +95,7 @@ The October note also named a `breaking` key to select the rule. With `group` as
 
 A broken list's items sit one level deeper than the line its opening is on, and its tail returns to that level. This is the writer's rule, not the grammar's depth arms, so it holds in every grammar.
 
-A node rendered on its own is laid out from column 0, as its indentation already is (the maintainer, 2026-11-27). The census renders each item on its own, and an emitter renders a whole module, so both are laid out. This replaces the October ruling that a fragment renders flat, and is the user's to confirm.
+A node rendered on its own is laid out from column 0, as its indentation already is (the maintainer, 2026-11-27). The census renders each item on its own, and an emitter renders a whole module, so both are laid out. This replaces the October ruling that a fragment renders flat (the user, 2026-12-13: "From column 0").
 
 | built | `width` | output |
 |---|---|---|
