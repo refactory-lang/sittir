@@ -27,7 +27,7 @@ import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics
 import { Delimiter } from '@sittir/model/delimiter';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
-import { builtSlots, builtSteps, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
+import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
@@ -47,6 +47,8 @@ import {
 	AssembledLexedPattern,
 	AssembledPattern,
 	AssembledSupertype,
+	AssembledBranch,
+	AssembledEnvelope,
 	buildableMembersOf,
 	hasOptionalElements,
 	isDelimiterToken,
@@ -206,6 +208,31 @@ const splitIn = (slots: readonly PortableSlotRoute[], owners: readonly (readonly
 		divided.add(slots[shared[1]!]!);
 	}
 	return (route: PortableSlotRoute): PortableSlotRoute => (divided.has(route) ? { ...route, split: SPLIT } : route);
+};
+
+const unclaimedIn = (table: PortableBuildTable, structural: (kind: number) => string | undefined): PickDiagnostic[] => {
+	const containing = containerSlots(table);
+	const folded = new Set(Object.entries(table.folds ?? {}).flatMap(([fold, members]) => [Number(fold), ...members]));
+	const built = new Set(Object.values(table.paths).flatMap((row) => row.arms.map((arm) => arm.kind)));
+	const sites = new Map<string, Set<string>>();
+	for (const [path, row] of Object.entries(table.paths))
+		for (const arm of row.arms)
+			for (const route of [...arm.slots, ...(arm.readOnly ?? [])])
+				for (const seat of route.seats) {
+					if (seat.text === true) continue;
+					for (const id of seat.kinds) {
+						const kind = structural(id);
+						if (kind === undefined || built.has(id) || containing.has(id) || folded.has(id)) continue;
+						if (seat.contents?.[id] !== undefined || Object.values(seat.tokens ?? {}).includes(id) || (seat.texts ?? []).includes(id)) continue;
+						if (route.reads !== undefined && !route.reads.includes(id)) continue;
+						(sites.get(kind) ?? sites.set(kind, new Set()).get(kind)!).add(JSON.stringify([path, route.name]));
+					}
+				}
+	return [...sites].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([kind, at]) => {
+		const seated = [...at].map((site) => JSON.parse(site) as [string, string]).sort(([a, x], [b, y]) => (a < b ? -1 : a > b ? 1 : x < y ? -1 : x > y ? 1 : 0));
+		const [path, slot] = seated[0]!;
+		return { code: 'portable-kind-unclaimed', path, kinds: [kind], holder: kind, slot, slots: seated.map(([at, name]) => `${at}.${name}`) };
+	});
 };
 
 function conflicts(a: PortableSlotRoute, b: PortableSlotRoute): boolean {
@@ -1852,19 +1879,25 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			return node.kindId === undefined || members.length === 0 ? [] : [[node.kindId, members] as const];
 		})
 		.sort(([a], [b]) => a - b);
+	const table: PortableBuildTable = {
+		builders: Object.fromEntries([...builders].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
+		...(optionKeys.size === 0 ? {} : { options: Object.fromEntries([...optionKeys].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
+		...(branches.size === 0 ? {} : { branches: Object.fromEntries([...branches].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
+		paths: withTakers(paths, (kind) => kindEntries.find((entry) => entry.id === kind)?.kind ?? String(kind), diagnostics),
+		...(Object.keys(values).length === 0 ? {} : { values }),
+		...(tokens.length === 0 ? {} : { tokens: Object.fromEntries(tokens) }),
+		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
+		features,
+		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) })
+	};
+	const structuralKinds = new Map<number, string>();
+	for (const node of nodeMap.nodes.values()) {
+		const storage = storageNodeOf(node);
+		if (node.kindId !== undefined && !structuralKinds.has(node.kindId) && (storage instanceof AssembledBranch || storage instanceof AssembledEnvelope)) structuralKinds.set(node.kindId, node.kind);
+	}
 	return {
-		table: {
-			builders: Object.fromEntries([...builders].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
-			...(optionKeys.size === 0 ? {} : { options: Object.fromEntries([...optionKeys].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
-			...(branches.size === 0 ? {} : { branches: Object.fromEntries([...branches].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
-			paths: withTakers(paths, (kind) => kindEntries.find((entry) => entry.id === kind)?.kind ?? String(kind), diagnostics),
-			...(Object.keys(values).length === 0 ? {} : { values }),
-			...(tokens.length === 0 ? {} : { tokens: Object.fromEntries(tokens) }),
-			...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
-			features,
-			...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) })
-		},
-		diagnostics,
+		table,
+		diagnostics: [...diagnostics, ...unclaimedIn(table, (id) => structuralKinds.get(id))],
 		presetCarried,
 		totalIntegerReads,
 		freeTextClosedBy,

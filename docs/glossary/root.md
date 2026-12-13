@@ -923,7 +923,7 @@ The bindings are checked against the grammar's composed vocabulary before the
 portable emit (`vocabularyDiagnostics`), so a claim on a path the vocabulary
 does not declare stops the run before anything is built from it.
 
-The build table's pick diagnostics pass the same gate. `portable-presence-unflagged` and `portable-preset-stepless` are errors (`REFUSED_PORTABLE_CODES`), so a route that seats a presence slot as a slot, or a claim whose preset takes no step, stops the run at gen, where no build would otherwise refuse it; every other pick diagnostic is a warning.
+The build table's pick diagnostics pass the same gate. `portable-presence-unflagged` and `portable-preset-stepless` are errors (`REFUSED_PORTABLE_CODES`), so a route that seats a presence slot as a slot, or a claim whose preset takes no step, stops the run at gen, where no build would otherwise refuse it. `portable-kind-unclaimed` is an error too (`FLOORED_PORTABLE_CODES`), but the grammar may floor its kinds in `expectDiagnostics`: the table's records are gated with those floors, and a floor that matches no record is stale. Every other pick diagnostic is a warning.
 
 #### body
 

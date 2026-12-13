@@ -860,11 +860,15 @@ The `missing-parser-tables` record: a generated grammar's package has no parser.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::staleExpectEntries`
 
-One blocking `expect-diagnostics-stale` record per `expectDiagnostics` entry (a code and a kind) that no raised record matches, in the authored spelling or the bound one. An entry floors a record only by matching it, so an entry that matches nothing floors nothing today and would hide the diagnostic if it came back. The surface runs it (`emitters/surface/diagnostics.ts::placedAt`) once the full record set of a compile is known: the stage, patch-site and collected records with the surface's own records (`render-as-entry-missing`, interior backtracking) spliced in, so an expectation of a code only the surface raises is met, not stale. The code is unexpectable (`EXPECT_DIAGNOSTICS_STALE`).
+One blocking `expect-diagnostics-stale` record per `expectDiagnostics` entry (a code and a kind) that no raised record matches, in the authored spelling or the bound one. An entry floors a record only by matching it, so an entry that matches nothing floors nothing today and would hide the diagnostic if it came back. `judged` names the codes a caller has every record of. The surface runs it (`emitters/surface/diagnostics.ts::placedAt`) for every code but the portable table's once the full record set of a compile is known: the stage, patch-site and collected records with the surface's own records (`render-as-entry-missing`, interior backtracking) spliced in, so an expectation of a code only the surface raises is met, not stale. `generate.ts::generate` runs it for the table's codes (`PICK_DIAGNOSTIC_CODES`) once the table is built. The code is unexpectable (`EXPECT_DIAGNOSTICS_STALE`).
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::REFUSED_PORTABLE_CODES`
 
 The pick diagnostic codes that stop generation: `portable-presence-unflagged` and `portable-preset-stepless`. Each names a table entry that no read or build can apply, so `generate.ts::generate` raises it as an error with `canProceed: false`; every other pick diagnostic is a warning. `UNEXPECTABLE_CODES` holds them too, so no grammar's `expectDiagnostics` can silence one for good. A one-run `allowDiagnostics` still lets a run through, as for every refused code, and that run's table holds the entry no read or build can apply.
+
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::FLOORED_PORTABLE_CODES`
+
+The pick diagnostic codes that stop generation unless the grammar floors the kind: `portable-kind-unclaimed`. `generate.ts::generate` raises each as an error with `canProceed: false` and gates the table's records with the grammar's `expectDiagnostics`, so an entry floors one kind, and a floor whose kind a claim now reads is stale and stops the run. The floor list falls kind by kind and never grows unnoticed.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::EXPECT_DIAGNOSTICS_STALE`
 

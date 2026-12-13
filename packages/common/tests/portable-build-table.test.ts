@@ -387,6 +387,8 @@ describe('the portable build table', () => {
 
 	const expectedDiagnostics: Readonly<Record<keyof typeof languages, readonly string[]>> = {
 		python: [
+			'portable-kind-unclaimed argument.named.value',
+			'portable-kind-unclaimed pattern.map.elements',
 			'portable-narrowing-intersected pattern.list.elements',
 			'portable-narrowing-intersected pattern.tuple.bare.elements',
 			'portable-narrowing-intersected pattern.tuple.elements',
@@ -396,12 +398,14 @@ describe('the portable build table', () => {
 			'portable-integer-partial literal.number.integer.binary',
 			'portable-integer-partial literal.number.integer.hex',
 			'portable-integer-partial literal.number.integer.octal',
+			'portable-kind-unclaimed declaration.extension.traitClause',
+			'portable-kind-unclaimed declaration.extension.traitClause',
 			'portable-narrowing-intersected pattern.expression.call.construct.type'
 		],
-		typescript: []
+		typescript: ['portable-kind-unclaimed clause.extends.types', 'portable-kind-unclaimed expression.instantiation.function']
 	};
 
-	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: the pick leaves no codegen diagnostic but the integer reads and the intersected narrowings named here', (grammar) => {
+	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: the pick leaves no codegen diagnostic but the integer reads, the intersected narrowings and the floored unclaimed seat kinds named here', (grammar) => {
 		const diagnostics = JSON.parse(readFileSync(new URL(`../../${grammar}/.sittir/grammar-diagnostics.json`, import.meta.url), 'utf8')) as
 			| readonly { readonly code: string; readonly message: string }[]
 			| { readonly diagnostics: readonly { readonly code: string; readonly message: string }[] };

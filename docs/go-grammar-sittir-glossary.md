@@ -35,3 +35,7 @@ an expression can both be the word `identifier` (`make(T, n)`), so the two
 positional slots would hold the same kind and nothing would tell them apart
 (`untagged-slot-ambiguous`). The edits name the type at `0` `type` and each
 expression at `1/0/1` `expression`; the edit at `2/0` names the trailing comma.
+
+### `expectDiagnostics` (`packages/go/grammar.sittir.ts`)
+
+The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. They are seated by forms the vocabulary has no claim for yet: every file's top level (`source_file_arm1`, `source_file_arm2`), the type forms `interface_type_group` and `map_type`, `for_clause` and `range_clause`, the spec groups and arms (`const_spec_group`, `var_spec_arm`, `field_declaration_arm`, `import_spec_list_group`, `type_declaration_group`), `literal_value`, `send_statement`, `communication_case`, `statement_list_arm`, `field_declaration_list_group` and `call_expression_arm1`. Each leaves when a claim reads it.

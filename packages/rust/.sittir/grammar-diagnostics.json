@@ -544,6 +544,26 @@
   {
     "scope": "grammar",
     "grammar": "rust",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "impl_item_negative_clause",
+    "slotName": "traitClause",
+    "message": "declaration.extension.traitClause: impl_item_negative_clause is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "impl_item_positive_clause",
+    "slotName": "traitClause",
+    "message": "declaration.extension.traitClause: impl_item_positive_clause is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
     "code": "portable-narrowing-intersected",
     "severity": "info",
     "canProceed": true,

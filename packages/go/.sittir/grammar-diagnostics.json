@@ -2255,6 +2255,176 @@
   {
     "scope": "grammar",
     "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "call_expression_arm1",
+    "slotName": "content",
+    "message": "expression.call.content: call_expression_arm1 is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "communication_case",
+    "slotName": "statement",
+    "message": "statement.labeled.statement: communication_case is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "const_spec_group",
+    "slotName": "constSpecGroup",
+    "message": "declaration.constant.constSpecGroup: const_spec_group is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "field_declaration_arm",
+    "slotName": "fieldDeclarationArm",
+    "message": "declaration.member.field.fieldDeclarationArm: field_declaration_arm is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "field_declaration_list_group",
+    "slotName": "fieldDeclarationList",
+    "message": "type.object.fieldDeclarationList: field_declaration_list_group is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "for_clause",
+    "slotName": "content",
+    "message": "statement.loop.counted.content: for_clause is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "import_spec_list_group",
+    "slotName": "content",
+    "message": "statement.import.content: import_spec_list_group is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "interface_type_group",
+    "slotName": "types",
+    "message": "clause.bounds.types: interface_type_group is seated here and at 31 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "literal_value",
+    "slotName": "body",
+    "message": "expression.collection.list.body: literal_value is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "map_type",
+    "slotName": "types",
+    "message": "clause.bounds.types: map_type is seated here and at 31 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "range_clause",
+    "slotName": "content",
+    "message": "statement.loop.for_each.content: range_clause is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "send_statement",
+    "slotName": "initializer",
+    "message": "statement.if.initializer: send_statement is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "source_file_arm1",
+    "slotName": "elements",
+    "message": "file.elements: source_file_arm1 is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "source_file_arm2",
+    "slotName": "elements",
+    "message": "file.elements: source_file_arm2 is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "statement_list_arm",
+    "slotName": "statementList",
+    "message": "clause.case.switch.statementList: statement_list_arm is seated here and at 1 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "type_declaration_group",
+    "slotName": "statement",
+    "message": "statement.labeled.statement: type_declaration_group is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "var_spec_arm",
+    "slotName": "content",
+    "message": "declaration.variable.content: var_spec_arm is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,

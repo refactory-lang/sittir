@@ -498,6 +498,8 @@ export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-con
 
 export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
 
+export const FLOORED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-kind-unclaimed']);
+
 const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'shared-slot-choice',
 	'slot-choice-text-lost',
@@ -555,12 +557,13 @@ export function unexpectableExpectEntries(
 
 export function staleExpectEntries(
 	raw: Pick<RawGrammar, 'name' | 'expectDiagnostics' | 'renamedFrom'>,
-	raised: readonly GrammarDiagnostic[]
+	raised: readonly GrammarDiagnostic[],
+	judged: (code: string) => boolean
 ): GrammarDiagnostic[] {
 	const seen = new Set(raised.map((record) => `${record.code}\0${record.ownerKind}`));
 	const spellings = (kind: string): readonly string[] => (raw.renamedFrom === undefined ? [kind] : [kind, boundNameOf(raw.renamedFrom)(kind)]);
 	return Object.entries(raw.expectDiagnostics ?? {}).flatMap(([code, kinds]) =>
-		kinds
+		(judged(code) ? kinds : [])
 			.filter((kind) => !spellings(kind).some((spelling) => seen.has(`${code}\0${spelling}`)))
 			.map((kind) => ({
 				scope: 'grammar' as const,

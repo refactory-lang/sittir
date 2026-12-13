@@ -25,7 +25,26 @@ export default grammar(enrich(base), wire({
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['int_literal_arm1', 'int_literal_arm4', 'int_literal_arm5'],
 		'unclassifiable-shape': ['field_declaration', 'slice_expression'],
-		'union-slot-mixed-row': ['field_declaration']
+		'union-slot-mixed-row': ['field_declaration'],
+		'portable-kind-unclaimed': [
+			'call_expression_arm1',
+			'communication_case',
+			'const_spec_group',
+			'field_declaration_arm',
+			'field_declaration_list_group',
+			'for_clause',
+			'import_spec_list_group',
+			'interface_type_group',
+			'literal_value',
+			'map_type',
+			'range_clause',
+			'send_statement',
+			'source_file_arm1',
+			'source_file_arm2',
+			'statement_list_arm',
+			'type_declaration_group',
+			'var_spec_arm'
+		]
 	},
 	rules: {
 		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>

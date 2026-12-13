@@ -541,7 +541,8 @@ export default grammar(enrich(base), wire({
 			'_simple_pattern',
 			'primary_expression',
 			'print_statement'
-		]
+		],
+		'portable-kind-unclaimed': ['as_pattern', 'key_value_pattern']
 	},
 	rules: {
 		integer: reauthored('semantic-gap', LEGACY_OCTAL_WITNESSES, ($, original) => {

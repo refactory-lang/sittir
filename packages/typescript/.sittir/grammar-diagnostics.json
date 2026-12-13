@@ -2826,6 +2826,26 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "extends_clause_single",
+    "slotName": "types",
+    "message": "clause.extends.types: extends_clause_single is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "type_query_subscript_expression",
+    "slotName": "function",
+    "message": "expression.instantiation.function: type_query_subscript_expression is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,

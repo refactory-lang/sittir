@@ -68,3 +68,7 @@ Upstream's corpus entry "floating point literals" holds `0x5.4;`, which parses
 with an error, so the validators leave the entry out. The local entry "floating
 point literals, each hex one with its binary exponent" is that entry with
 `0x5.4p0;` in its place.
+
+### `expectDiagnostics` (`packages/java/grammar.sittir.ts`)
+
+The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. They are seated by forms the vocabulary has no claim for yet: `package_declaration`, the module directives (`exports`, `opens`, `provides`, `requires`, `uses`), `annotation_type_declaration`, `annotated_type`, `variable_declarator`, `formal_parameters_list`, `constructor_body`, `enum_body`, `synchronized_statement`, `try_statement_catches`, `catch_formal_parameter`, the annotation element forms (`element_value_pair`, `element_value_array_initializer`), `wildcard`, and the arms of array and object creation, assert, cast, record pattern components, resources and switch labels. Each leaves when a claim reads it.
