@@ -614,7 +614,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, displayFamilies));
 	const generated = ctx.config.generated === true;
 	if (!generated) ctx.diagnostics.push(...fixpoint().diagnostics);
-	const own = ownRecordsOf(wire, { supertypes: [...symbolNamesOf(supertypes)], roles, unmatchedGroups: unmatchedGroupPatterns(rules, baseRules, wire) });
+	const own = ownRecordsOf(wire, { supertypes: [...symbolNamesOf(supertypes)], roles, unmatchedGroups: unmatchedGroupPatterns(rules, baseRules, wire, effects) });
 	const record: LayerRecord = {
 		depth,
 		upstream: ctx.upstream,
