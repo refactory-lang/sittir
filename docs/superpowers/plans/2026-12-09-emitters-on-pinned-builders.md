@@ -18,7 +18,7 @@
 ## Global Constraints
 
 **Output**
-- Byte-identical, in every generated file of all eight grammars. TypeScript is compared as written, after oxfmt; Rust is compared as written.
+- What a generated file says doesn't change; its layout may. A difference from today's text is one of layout, and a render option reproduces today's layout: rendered with it, the file is byte-identical to today's. TypeScript is compared after oxfmt; Rust as written. A layout no render option reproduces is a gap, and its fix is that render option, added upstream.
 
 **Emitters**
 - **No fallback.** An emitter never falls back to a string, a parsed snippet or a verbatim node.
@@ -32,7 +32,7 @@
 - Their modules import nothing from `@sittir/*` but `@sittir/model`, which the pinned type check reads from the workspace, as it reads codegen's own files (model package spec, "The end state"). Other shared types come in by relative path, as `bindings/portable-emit-input.ts` does today.
 
 **Gaps**
-- A construct the pinned builders can't express, or a Rust layout the pinned renderer can't reproduce, is `emit-pinned-gap`. It halts generation.
+- A construct the pinned builders can't express is `emit-pinned-gap`. It halts generation. A layout of today's text that no render option of the pinned renderer reproduces is a layout gap, which the census finds (Task 4).
 - The fix lands in the grammar package on master, then a pin bump. Nothing works around it.
 
 **Generation**
@@ -315,16 +315,17 @@ Not measured: trivia. The rebuild passes none of the item's comments or blank li
 ### Task 4: Close the census's gaps upstream
 
 Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here when the report lands.
-- Each fix lands in the grammar package on master (a builder, the renderer or a layout option), through the grammar workflow, with its own gates.
+- Each fix lands in the grammar package on master (a builder, the renderer or a render option), through the grammar workflow, with its own gates.
+- **Layout** (the user, 2026-12-12: "i'm okay if the format of the emitted code changes"): emitters write the renderer's defaults and pass no render options. A default that is wrong against the reference (rustfmt, tsc's printer) is fixed at the default, as an API row. The census keeps one render-option table per grammar and renders each differing item a second time with it. An item equal under the table is reproduced and listed with the options it needed; `differing` counts only the gaps.
 - The typed walker (`bindings/pinned-rebuild.ts`) is the one rebuild: once it covers what `buildFactoryNodeFromReference` does, the wrapped-tree dispatch in `packages/tools/src/validate/common.ts` and its callers (`exercise`, the factory-storage validator, `emit-factory-source`) are deleted in a task of their own.
-- After the last fix, one pin bump as in Task 2, without the package-list change.
+- After the last fix, one pin bump as in Task 2, without the package-list change. The bump that takes the vocabulary tooling PR's item 25 also removes the pinned emitter's cast at `genericTypesIn`, which stands until the pin's types carry item 25.
 - A gap whose upstream fix the user rules out is recorded here, and its module stays out of the migration until it is ruled on.
 
 - [x] **Step 1: Rule each "no builder" kind.** Every one is the walker's: the pinned `build` has no entry for an arm kind, and the parent's builder resolves an arm from a bag tagged with its kind id (`{ $type: <kind id>, ...slots }`), so `bindings/pinned-rebuild.ts` hands the parent that bag, or the kind's text when it has no slots, and a builder whose only slot is text takes that text. No builder goes upstream. Refused items fall from 50,248 to 1,803 and equal items rise from 20,218 to 47,933 (see Task 4 notes).
 - [x] **Step 2: A typescript grammar patch for the 21 files.** Witness: `tsc` accepts `` `\\${string}` ``. Red: those 21 files parse in the pinned typescript parser. Gates: the typescript grammar workflow's. The cause was `template_literal_type`, whose repeat omitted `escape_sequence` although `template_string` has it: any escape in a template literal type was an error (`` `\\` `` too). The patch is `reauthored('rejects-valid-syntax', ...)` in `packages/typescript/grammar.sittir.ts`, with three witnesses. Red first: `packages/typescript/tests/template-literal-type-escape.test.ts` (four sources fail before it). The patch moves two counts: typescript's claimed kinds with a per-value raw arm rise from 65 to 66 (`template_literal_type` is now claimed through an opaque raw arm as `template_string` and the two quoted strings already are, since it holds an `escape_sequence`, which the typed portable module doesn't read; the user granted the rise). Its retirement: the engine-api item that reads a string's escapes portably takes the opaque arm off all four kinds, so the count falls below 65 (owner: engine-api), and the delimited census's `guard-excludes-closer` from 9 to 10 (the leaf is the escape sequence's content, closer a backtick, `unguarded` still 0). After it, all 21 files parse in the workspace parser; the census reads the pinned build, so its 21 parse failures stay until the pin bumps.
-- [ ] **Step 3: The Rust renderer writes a leading `::` path with the space before it** (19,986 items in 32 files). Red: the census's `differing` has none of that class.
-- [ ] **Step 4: The Rust layout of a macro invocation's token tree** (1,923 items), **a bracketed list** (380), **a call** (24) and the 35 others the census leaves.
-- [ ] **Step 5: The typescript layout of an object type or literal** (1,461 items in 87 files) and the 67 others.
+- [ ] **Step 3: A leading `::` takes the space before it** (19,986 items in 32 files). The space is the one after `use`, `impl` or `=` (the user, 2026-12-12: "that can be recorded as the space after use"). A literal token's before-site whose left slot isn't required writes its default at cascade strength, stamped by codegen, so that declared space wins and the `::` joining two segments stays tight (the user: "D: edge strength"). Red: rust's default render of `use ::a::B;`, `impl ::a::T for X {}` and `type T = ::a::b::C;`. Every grammar's qualifying sites are listed, and each default that moves is an API row. Measured on an experiment build: rust's `differing` 22,348 → 8,926.
+- [ ] **Step 4: The Rust layout of a macro invocation's token tree** (1,923 items), **a bracketed list** (380), **a call** (24), the derive list's `, ::a` and the 35 others the census leaves. Each class is probed against the existing sites; a layout no site reproduces is a gap and gets its site, as an API row. A token tree's body is built as token nodes, never handed over as text.
+- [ ] **Step 5: The typescript layout of an object type or literal** (1,461 items in 87 files) and the 67 others, probed against the existing sites after oxfmt.
 - [x] **Step 6: `_template_chars` takes a `$` that no `{` follows** (1,766 items in 18 files): the builder refuses the text of a template string such as `the $type tag`. The source was `renderAs`'s declaration of the external token in `packages/typescript/grammar.sittir.ts`, which excluded every `$`; it now excludes only a `$` that opens a substitution. The census reads the pinned build, so these items stay refused until the pin bumps; `packages/typescript/tests/template-chars-dollar.test.ts` is the red and the green.
 - [x] **Step 7: A `UseWildcard`'s arm group** (16 items): the parent's builder takes the arm as its argument, not under a key named for the group; the walker does that for a node whose only slot holds an arm. Eight of the sixteen items then render; the other eight reach `raw_string_literal_start.prefix: text must be a string: undefined`, a Rust raw string whose `prefix` is empty.
 - [ ] **Step 8: Delete the wrapped-tree dispatch** once the walker covers it, in a task of its own.
